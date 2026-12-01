@@ -359,6 +359,7 @@ jobs:
         with:
           distribution: "zulu"
           java-version: '17'
+          problem-matcher: true
 
       - name: Check secrets
         run: |

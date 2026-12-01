@@ -55,6 +55,7 @@ jobs:
       with:
         distribution: "zulu"
         java-version: '17.0.10+7'
+        problem-matcher: true
     - name: Prepare firebase config
       run: make secret
       env:
