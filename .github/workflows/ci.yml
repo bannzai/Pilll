@@ -1,3 +1,6 @@
+# build-ios-debug は macOS の runner を 5 分以上使うため PR の push では動かさない。次の行の印がある workflow は、
+# auto-merge-pr.sh がマージの前に PR の head で workflow_dispatch で起動して成功を確かめる
+# dispatch-before-merge: paths-ignore=\.md$
 name: ci
 
 permissions:
@@ -31,7 +34,7 @@ jobs:
     - run: flutter analyze --no-pub --no-fatal-infos --fatal-warnings
   build-ios-debug:
     runs-on: macos-26
-    if: ${{ !contains(github.event.pull_request.title, '[Skip CI]') }}
+    if: ${{ github.event_name != 'pull_request' && !contains(github.event.pull_request.title, '[Skip CI]') }}
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Prepare firebase config
