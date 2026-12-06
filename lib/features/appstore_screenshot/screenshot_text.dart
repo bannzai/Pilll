@@ -22,15 +22,15 @@ class ScreenshotCopy {
   /// null の場合はタイトル全体を白で表示する。
   final String? titleAccentWord;
 
-  /// 指定言語・ページのコピーを返す。
-  ///
-  /// 対象言語に定義が無ければ en、en にも無ければ p1 のコピーへフォールバックする。
   /// コピーを定義済みの言語コードの一覧。
   static List<String> get definedLanguages => _copies.keys.toList();
 
   /// [lang] に定義済みのページ番号の一覧。未定義の言語は空。
   static List<int> definedPages({required String lang}) => _copies[lang]?.keys.toList() ?? [];
 
+  /// 指定言語・ページのコピーを返す。
+  ///
+  /// 対象言語に定義が無ければ en、en にも無ければ p1 のコピーへフォールバックする。
   static ScreenshotCopy of({required String lang, required int page}) {
     return _copies[lang]?[page] ?? _copies['en']?[page] ?? _copies['en']![1]!;
   }

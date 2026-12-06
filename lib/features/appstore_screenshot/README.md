@@ -12,7 +12,7 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 
 1 枚のスクリーンショットは次のレイヤ構造で構成する。
 
-1. 背景 `LinearGradient`（2色） … `screenshot_background.dart`
+1. 背景（ページごとの 2 色のグラデーション。日本語のメイン商品ページ用の横長だけは、掲載中の画像と同じ単色と円） … `screenshot_background.dart`
 2. 上部にキャッチコピー（タイトル＋サブタイトル） … `screenshot_text.dart`
 3. コード描画の iPhone フレーム（角丸・ベゼル・Dynamic Island・影） … `device_frame_overlay.dart`
 4. フレーム内に論理サイズ 430×932 で描いた Mock 画面を実寸へ拡大 … `mock_screens/`
@@ -85,7 +85,8 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 - **ページ追加**: `mock_screens/` に専用 Mock を追加し、`screenshot_page.dart` の
   `_mockScreen` と `screenshot_variant.dart` の並び順を更新する。
 - **バリアント追加**: `screenshot_variant.dart` に「名前 → ページ並び順」を追記する。
-- **デバイス追加**: `screenshot_device.dart` に同じフィールド構成で別インスタンスを追加し、`all` に加える。
+- **デバイス追加**: `screenshot_device.dart` に同じフィールド構成で別インスタンスを追加する。Simulator に載せて撮るデバイスは `all` に加える
+  （Simulator に無い寸法で widget test のハーネスからだけ使うデバイスは `all` に入れない。例: iPhone 6.5" 横）。
   帯とフレームの座標を直接持つため、縦（帯が上・フレームが下）と横（帯が左・フレームが右）のどちらも
   `frame_layout.dart` を変えずに定義できる。カタログアプリの全画面プレビューは載っている画面の縦横比で
-  `all` から選ぶため、Simulator の機種を変えるだけで新しいデバイスを撮れる。
+  `all` から選ぶため、`all` に加えたデバイスは Simulator の機種を変えるだけで撮れる。

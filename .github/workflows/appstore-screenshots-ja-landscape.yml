@@ -70,3 +70,16 @@ jobs:
           name: ja-landscape-screenshots
           path: scripts/generate_screenshots/artifacts/ja-landscape
           if-no-files-found: error
+      # ストアへ上げる縦長（iPhone 6.7"）は macOS Runner の Simulator 実撮影（appstore-screenshots.yml）が正式経路。
+      # ここでは同じページ・同じ並びを同じ Mock で描き、ページを足した時に縦長の描画が壊れていないかだけを
+      # macOS Runner を使わずに確かめる。ja と en に絞るのは、レイアウトの確認には 2 言語で足りるため
+      # （ja は全角、en は欧文の折り返し）。
+      - name: Render portrait previews
+        env:
+          SCREENSHOT_LANGS: ja,en
+        run: flutter test test/appstore_screenshot/generate_screenshots_test.dart
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portrait-previews
+          path: scripts/generate_screenshots/artifacts/_variant-main
+          if-no-files-found: error
