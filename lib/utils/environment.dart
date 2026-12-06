@@ -17,8 +17,22 @@ abstract class Environment {
   //
   // App Store スクリーンショットのカタログアプリ（SCREENSHOT_CATALOG）でも止める。繰り返しのアニメーションが動いていると、
   // 撮影の瞬間によって絵が変わる（今日のピルの波紋の中心の点が、ピルマークの残りの回数の数字に重なって写る）ため。
-  static bool get disableWidgetAnimation =>
-      (const bool.fromEnvironment('DISABLE_WIDGET_ANIMATION') || const bool.fromEnvironment('SCREENSHOT_CATALOG')) && isDevelopment;
+  static bool get disableWidgetAnimation => resolveDisableWidgetAnimation(
+        disablesWidgetAnimation: const bool.fromEnvironment('DISABLE_WIDGET_ANIMATION'),
+        isScreenshotCatalog: const bool.fromEnvironment('SCREENSHOT_CATALOG'),
+        isDevelopment: isDevelopment,
+      );
+
+  /// [disablesWidgetAnimation] (dart-define の DISABLE_WIDGET_ANIMATION)・[isScreenshotCatalog] (dart-define の SCREENSHOT_CATALOG) と
+  /// [isDevelopment] (開発用の flavor か) から、繰り返しのアニメーションを止めるかを返す。
+  /// 本番のビルドは dart-define の値を使わず、常に止めない
+  static bool resolveDisableWidgetAnimation({
+    required bool disablesWidgetAnimation,
+    required bool isScreenshotCatalog,
+    required bool isDevelopment,
+  }) {
+    return (disablesWidgetAnimation || isScreenshotCatalog) && isDevelopment;
+  }
 
   static const siwaServiceIdentifier = String.fromEnvironment(
     'SIWA_SERVICE_IDENTIFIIER',

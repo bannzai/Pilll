@@ -41,4 +41,42 @@ void main() {
           productionURL);
     });
   });
+
+  group('#Environment.resolveDisableWidgetAnimation', () {
+    test('開発用のビルドで DISABLE_WIDGET_ANIMATION だけが指定されている時は止める', () {
+      expect(
+        Environment.resolveDisableWidgetAnimation(disablesWidgetAnimation: true, isScreenshotCatalog: false, isDevelopment: true),
+        isTrue,
+      );
+    });
+
+    // App Store スクリーンショットのカタログアプリは、撮影の瞬間で絵が変わらないよう止める
+    test('開発用のビルドで SCREENSHOT_CATALOG だけが指定されている時は止める', () {
+      expect(
+        Environment.resolveDisableWidgetAnimation(disablesWidgetAnimation: false, isScreenshotCatalog: true, isDevelopment: true),
+        isTrue,
+      );
+    });
+
+    test('開発用のビルドでどちらも指定されていない時は止めない', () {
+      expect(
+        Environment.resolveDisableWidgetAnimation(disablesWidgetAnimation: false, isScreenshotCatalog: false, isDevelopment: true),
+        isFalse,
+      );
+    });
+
+    test('本番のビルドでは SCREENSHOT_CATALOG が指定されていても止めない', () {
+      expect(
+        Environment.resolveDisableWidgetAnimation(disablesWidgetAnimation: false, isScreenshotCatalog: true, isDevelopment: false),
+        isFalse,
+      );
+    });
+
+    test('本番のビルドでは DISABLE_WIDGET_ANIMATION が指定されていても止めない', () {
+      expect(
+        Environment.resolveDisableWidgetAnimation(disablesWidgetAnimation: true, isScreenshotCatalog: false, isDevelopment: false),
+        isFalse,
+      );
+    });
+  });
 }

@@ -5,7 +5,8 @@ App Store 用スクリーンショットを生成するための Widget 群。
 正式なストア用画像は`ScreenshotCatalogApp`をiPhone 15 Pro Max Simulatorで実描画し、
 Maestroから1290×2796のPNGとして撮影する。widget test
 （`test/appstore_screenshot/generate_screenshots_test.dart`）は同じWidgetを使う高速プレビューで、
-レイアウト調整に使用する。撮影・出力の仕組みや実行スクリプトは
+レイアウト調整に使用する。日本語のメイン商品ページ用の横長（2688×1242）だけは、この寸法の Simulator が
+無いため widget test がストア用画像を生成する。撮影・出力の仕組みや実行スクリプトは
 `scripts/generate_screenshots/README.md`を参照。
 
 ## 役割・使い方

@@ -17,7 +17,7 @@ import 'package:pilll/utils/environment.dart';
 
 /// App Store スクリーンショットを widget test で撮影して PNG 出力するハーネス。
 ///
-/// シミュレータ・実機ビルド不要。`tester.view` に 6.7" の物理サイズを設定し、
+/// シミュレータ・実機ビルド不要。`tester.view` に SCREENSHOT_DEVICE のデバイスの物理サイズを設定し、
 /// RepaintBoundary を toImage → PNG bytes → File 書き出しする。
 ///
 /// 環境変数:
@@ -29,7 +29,7 @@ import 'package:pilll/utils/environment.dart';
 ///   capture_duo_screenshots.sh で、ここは organize_screenshots.dart の対象外の _preview-{device} へ出す。
 ///   iphone65-landscape は日本語のメイン商品ページ用の横長 2688×1242 で、この寸法の Simulator が無いため
 ///   このハーネスが正式な生成経路。ページの並びは SCREENSHOT_VARIANT ではなく japaneseLandscapeExtraPages で決まり、
-///   掲載中の 4 枚の続きの番号（5.png〜）で artifacts/ja-landscape へ出す。SCREENSHOT_LANGS=ja で使う）
+///   掲載中の 4 枚の続きの番号（5.png〜）で artifacts/ja-landscape へ出す。言語は SCREENSHOT_LANGS に関わらず ja だけを描く）
 ///
 /// バリアントごとにページの表示順が異なる（CPP 対応）。出力ファイル名の index は
 /// バリアントの並び順における位置（0 始まり）にする。
@@ -42,7 +42,8 @@ void main() {
   final device = _deviceFromEnv();
   final variant = (Platform.environment['SCREENSHOT_VARIANT'] ?? '').trim().isEmpty ? 'main' : Platform.environment['SCREENSHOT_VARIANT']!.trim();
   final order = device == ScreenshotDevice.iPhone65Landscape ? japaneseLandscapeExtraPages : screenshotVariantOrder(variant: variant);
-  final langs = _langsFromEnv();
+  // 横長は日本語のメイン商品ページ専用で、出力先のパスに言語を含まない。ほかの言語を描くと同じファイルを上書きするため ja に固定する。
+  final langs = device == ScreenshotDevice.iPhone65Landscape ? const ['ja'] : _langsFromEnv();
   final pageFilter = _pageFilterFromEnv();
 
   // 読み込んだフォントのファミリー名。テーマの fontFamilyFallback に使う。
@@ -59,7 +60,7 @@ void main() {
   });
 
   // 全32言語×全ページの生成は flutter test 既定の10分タイムアウトを超えるため無効化する。
-  // これはロジック検証ではなく PNG 生成ハーネス（高速プレビュー経路）のため、フォント
+  // これはロジック検証ではなく PNG 生成ハーネス（縦長の高速プレビューと、日本語の横長の正式な生成）のため、フォント
   // (gitignore 対象の scripts/generate_screenshots/fonts/)が無い環境(CI 等)では skip する。
   // ロケール・枚数のロジック回帰はフォント不要の screenshot_locale_test.dart が担う。
   // 実行するには先に `bash scripts/generate_screenshots/fetch_fonts.sh` でフォントを取得する。

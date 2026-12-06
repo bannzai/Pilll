@@ -7,6 +7,8 @@ App Store 用スクリーンショットを生成・配置するスクリプト�
 - **高速プレビュー: widget test レンダラ** — `generate_appstore_screenshots.sh`。
   シミュレータ・実機ビルド不要で速いが、テスト用フォントで描画するため実機と細部が異なる。
   レイアウト確認やコピー調整の反復に使う。
+  例外として、日本語のメイン商品ページ用の横長（2688×1242）だけは、この寸法の Simulator が無いため
+  widget test レンダラがストア提出用の画像を生成する（下の「ja の横長ページ」）。
 
 描画に使う Widget は `lib/features/appstore_screenshot/`（両経路で共通）。
 Simulator 経路のカタログアプリは `lib/features/appstore_screenshot/screenshot_catalog_app.dart`、
@@ -58,7 +60,7 @@ cp cpp/assets/ja-appstore-202607/*.png scripts/generate_screenshots/artifacts/ja
 
 ```sh
 bash scripts/generate_screenshots/fetch_fonts.sh
-SCREENSHOT_DEVICE=iphone65-landscape SCREENSHOT_LANGS=ja flutter test test/appstore_screenshot/generate_screenshots_test.dart
+SCREENSHOT_DEVICE=iphone65-landscape flutter test test/appstore_screenshot/generate_screenshots_test.dart
 ```
 
 **前提（この worktree に無い場合は用意が必要。すべて gitignore 済みのシークレット/設定）:**
@@ -179,6 +181,8 @@ generate_appstore_screenshots.sh -l LANGS -n PAGES --variant NAME
        └─ 各 (言語, ページ):
             L と MaterialApp.locale を対象ロケールへ差し替え
             → screenshotPage() を 1290×2796 で描画
+              （SCREENSHOT_DEVICE=iphone65-landscape の時は ja だけを 2688×1242 で描き、
+               artifacts/ja-landscape/{掲載中の 4 枚の続きの番号}.png へ出す）
             → RepaintBoundary.toImage → PNG
             → artifacts/_variant-{NAME}/{fastlaneロケール}/{idx}_APP_IPHONE_67_{idx}.png
             （SCREENSHOT_DEVICE=duo-outer|duo-inner を渡すと iPhone Duo の寸法で描き、

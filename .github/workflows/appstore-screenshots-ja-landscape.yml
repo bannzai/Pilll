@@ -45,7 +45,6 @@ jobs:
       - name: Generate screenshots
         env:
           SCREENSHOT_DEVICE: iphone65-landscape
-          SCREENSHOT_LANGS: ja
         run: flutter test test/appstore_screenshot/generate_screenshots_test.dart
       - name: Verify dimensions
         run: |
