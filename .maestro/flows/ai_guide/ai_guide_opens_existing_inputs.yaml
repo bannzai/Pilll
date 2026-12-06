@@ -111,11 +111,11 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - inputText: "5"
 - tapOn: "読み取る"
+# 行の見出しと日付は 1 つの要素の文字として読まれるため (maestro-e2e run 47616451225 では、ダイアログが出ているのに見出しだけの指定が一致しなかった)、後ろの日付まで含めて指定する。
+# 服用再開予定日が選択済みであること (「未設定」ではなく月/日が出ている) もここで確かめる
 - extendedWaitUntil:
-    visible: "服用再開予定日 \\(任意\\)"
+    visible: "服用再開予定日 \\(任意\\)[\\s\\S]*[0-9]+/[0-9]+[\\s\\S]*"
     timeout: 10000
-# 服用再開予定日が選択済み (「未設定」ではない)
-- assertNotVisible: "未設定"
 - takeScreenshot: "maestro-artifacts/ai_guide/4_begin_rest_duration_5_days"
 - tapOn: "服用をお休みする"
 - extendedWaitUntil:
