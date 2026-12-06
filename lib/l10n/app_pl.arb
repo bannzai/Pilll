@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Twoja druga połówka otrzyma tę wiadomość w LINE",
   "partnerLineNotificationDefaultMessage": "Przyjęcie dzisiejszego leku nie zostało jeszcze zapisane\nZapytaj ją, jak się czuje",
   "partnerLineNotificationPartner": "Partner",
-  "partnerLineNotificationLinked": "Połączono"
+  "partnerLineNotificationLinked": "Połączono",
+  "partnerLineNotificationNotLinked": "Niepołączone"
 }

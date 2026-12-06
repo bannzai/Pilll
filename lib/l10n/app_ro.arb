@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Partenerul tău va primi acest mesaj pe LINE",
   "partnerLineNotificationDefaultMessage": "Administrarea medicamentului de astăzi nu a fost încă înregistrată\nÎntreab-o cum se simte",
   "partnerLineNotificationPartner": "Partener",
-  "partnerLineNotificationLinked": "Conectat"
+  "partnerLineNotificationLinked": "Conectat",
+  "partnerLineNotificationNotLinked": "Neconectat"
 }

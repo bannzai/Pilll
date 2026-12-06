@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "파트너에게 LINE으로 이 메시지가 전송돼요",
   "partnerLineNotificationDefaultMessage": "오늘 약을 먹은 기록이 아직 없어요\n가볍게 안부를 물어봐 주세요",
   "partnerLineNotificationPartner": "파트너",
-  "partnerLineNotificationLinked": "연결됨"
+  "partnerLineNotificationLinked": "연결됨",
+  "partnerLineNotificationNotLinked": "연결되지 않음"
 }

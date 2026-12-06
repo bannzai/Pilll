@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "તમારા સાથીને આ સંદેશ LINE પર મળશે",
   "partnerLineNotificationDefaultMessage": "આજની દવા લીધાની નોંધ હજી થઈ નથી\nકૃપા કરીને તેમની ખબર પૂછો",
   "partnerLineNotificationPartner": "જીવનસાથી",
-  "partnerLineNotificationLinked": "જોડાયેલ છે"
+  "partnerLineNotificationLinked": "જોડાયેલ છે",
+  "partnerLineNotificationNotLinked": "જોડાયેલ નથી"
 }

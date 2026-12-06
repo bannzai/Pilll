@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Partneri juaj do ta marrë këtë mesazh në LINE",
   "partnerLineNotificationDefaultMessage": "Marrja e ilaçit të sotëm nuk është regjistruar ende\nJu lutemi, pyeteni si ndihet",
   "partnerLineNotificationPartner": "Partneri",
-  "partnerLineNotificationLinked": "E lidhur"
+  "partnerLineNotificationLinked": "E lidhur",
+  "partnerLineNotificationNotLinked": "Nuk është lidhur"
 }

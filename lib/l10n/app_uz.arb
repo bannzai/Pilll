@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Hamrohingiz bu xabarni LINE orqali oladi",
   "partnerLineNotificationDefaultMessage": "Bugungi dori qabul qilingani hali qayd etilmagan\nIltimos, uning holidan xabar oling",
   "partnerLineNotificationPartner": "Juftingiz",
-  "partnerLineNotificationLinked": "Ulangan"
+  "partnerLineNotificationLinked": "Ulangan",
+  "partnerLineNotificationNotLinked": "Bogʻlanmagan"
 }

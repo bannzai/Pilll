@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Вашиот партнер ќе ја добие оваа порака преку LINE",
   "partnerLineNotificationDefaultMessage": "Денешното земање на лекот сè уште не е запишано\nВе молиме, прашајте ја како е",
   "partnerLineNotificationPartner": "Партнер",
-  "partnerLineNotificationLinked": "Поврзано"
+  "partnerLineNotificationLinked": "Поврзано",
+  "partnerLineNotificationNotLinked": "Не е поврзано"
 }

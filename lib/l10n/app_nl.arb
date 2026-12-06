@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Je partner ontvangt dit bericht via LINE",
   "partnerLineNotificationDefaultMessage": "De medicatie van vandaag is nog niet geregistreerd\nVraag haar gerust even hoe het gaat",
   "partnerLineNotificationPartner": "Partner",
-  "partnerLineNotificationLinked": "Gekoppeld"
+  "partnerLineNotificationLinked": "Gekoppeld",
+  "partnerLineNotificationNotLinked": "Niet gekoppeld"
 }

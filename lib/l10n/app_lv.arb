@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Jūsu partneris saņems šo ziņu lietotnē LINE",
   "partnerLineNotificationDefaultMessage": "Šodienas zāļu lietošana vēl nav atzīmēta\nLūdzu, apvaicājieties, kā viņai klājas",
   "partnerLineNotificationPartner": "Partneris",
-  "partnerLineNotificationLinked": "Savienots"
+  "partnerLineNotificationLinked": "Savienots",
+  "partnerLineNotificationNotLinked": "Nav sasaistīts"
 }

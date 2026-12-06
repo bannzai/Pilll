@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Kumppanisi saa tämän viestin LINEssa",
   "partnerLineNotificationDefaultMessage": "Tämän päivän lääkkeen ottoa ei ole vielä merkitty\nKysy häneltä, mitä kuuluu",
   "partnerLineNotificationPartner": "Kumppani",
-  "partnerLineNotificationLinked": "Yhdistetty"
+  "partnerLineNotificationLinked": "Yhdistetty",
+  "partnerLineNotificationNotLinked": "Ei yhdistetty"
 }

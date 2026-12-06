@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "ההודעה הזו תישלח לבן או לבת הזוג דרך LINE",
   "partnerLineNotificationDefaultMessage": "נטילת התרופה של היום עדיין לא תועדה\nכדאי לשאול לשלומה",
   "partnerLineNotificationPartner": "בן או בת זוג",
-  "partnerLineNotificationLinked": "מקושר"
+  "partnerLineNotificationLinked": "מקושר",
+  "partnerLineNotificationNotLinked": "לא מקושר"
 }

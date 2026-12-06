@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "आपके साथी को यह संदेश LINE पर मिलेगा",
   "partnerLineNotificationDefaultMessage": "आज की दवा लेने की जानकारी अभी दर्ज नहीं हुई है\nकृपया उनका हाल पूछ लें",
   "partnerLineNotificationPartner": "साथी",
-  "partnerLineNotificationLinked": "जुड़ा हुआ"
+  "partnerLineNotificationLinked": "जुड़ा हुआ",
+  "partnerLineNotificationNotLinked": "लिंक नहीं किया गया"
 }

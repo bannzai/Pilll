@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "നിങ്ങളുടെ പങ്കാളിക്ക് ഈ സന്ദേശം LINE വഴി ലഭിക്കും",
   "partnerLineNotificationDefaultMessage": "ഇന്നത്തെ മരുന്ന് കഴിച്ചത് ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല\nദയവായി അവരുടെ വിശേഷം ചോദിക്കൂ",
   "partnerLineNotificationPartner": "പങ്കാളി",
-  "partnerLineNotificationLinked": "ബന്ധിപ്പിച്ചിരിക്കുന്നു"
+  "partnerLineNotificationLinked": "ബന്ധിപ്പിച്ചിരിക്കുന്നു",
+  "partnerLineNotificationNotLinked": "ബന്ധിപ്പിച്ചിട്ടില്ല"
 }

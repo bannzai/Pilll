@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Bydd eich partner yn cael y neges hon ar LINE",
   "partnerLineNotificationDefaultMessage": "Nid yw meddyginiaeth heddiw wedi'i chofnodi eto\nGofynnwch yn garedig sut mae hi",
   "partnerLineNotificationPartner": "Partner",
-  "partnerLineNotificationLinked": "Wedi cysylltu"
+  "partnerLineNotificationLinked": "Wedi cysylltu",
+  "partnerLineNotificationNotLinked": "Heb ei gysylltu"
 }

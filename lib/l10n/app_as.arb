@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "এই বাৰ্তাটো আপোনাৰ সংগীয়ে LINEত লাভ কৰিব",
   "partnerLineNotificationDefaultMessage": "আজিৰ ঔষধ খোৱাৰ তথ্য এতিয়াও নথিভুক্ত হোৱা নাই\nঅনুগ্ৰহ কৰি এবাৰ খবৰ লওক",
   "partnerLineNotificationPartner": "সংগী",
-  "partnerLineNotificationLinked": "সংযোগ হৈ আছে"
+  "partnerLineNotificationLinked": "সংযোগ হৈ আছে",
+  "partnerLineNotificationNotLinked": "সংযোগ কৰা হোৱা নাই"
 }

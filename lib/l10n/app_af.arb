@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Jou maat sal hierdie boodskap op LINE ontvang",
   "partnerLineNotificationDefaultMessage": "Vandag se medisyne is nog nie aangeteken nie\nVra asseblief hoe dit gaan",
   "partnerLineNotificationPartner": "Lewensmaat",
-  "partnerLineNotificationLinked": "Gekoppel"
+  "partnerLineNotificationLinked": "Gekoppel",
+  "partnerLineNotificationNotLinked": "Nie gekoppel nie"
 }

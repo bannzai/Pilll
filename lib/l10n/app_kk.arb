@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Серіктесіңіз бұл хабарламаны LINE арқылы алады",
   "partnerLineNotificationDefaultMessage": "Бүгінгі дәріні қабылдау әлі тіркелмеген\nӨтінеміз, оның жағдайын сұраңыз",
   "partnerLineNotificationPartner": "Серіктес",
-  "partnerLineNotificationLinked": "Байланыстырылған"
+  "partnerLineNotificationLinked": "Байланыстырылған",
+  "partnerLineNotificationNotLinked": "Байланыстырылмаған"
 }

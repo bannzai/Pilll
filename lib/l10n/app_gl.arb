@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "A túa parella recibirá esta mensaxe por LINE",
   "partnerLineNotificationDefaultMessage": "A toma do medicamento de hoxe aínda non se rexistrou\nPregúntalle como está",
   "partnerLineNotificationPartner": "Parella",
-  "partnerLineNotificationLinked": "Vinculado"
+  "partnerLineNotificationLinked": "Vinculado",
+  "partnerLineNotificationNotLinked": "Sen vincular"
 }

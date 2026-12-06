@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "La teva parella rebrà aquest missatge per LINE",
   "partnerLineNotificationDefaultMessage": "La presa del medicament d'avui encara no s'ha registrat\nPots preguntar-li com està?",
   "partnerLineNotificationPartner": "Parella",
-  "partnerLineNotificationLinked": "Vinculat"
+  "partnerLineNotificationLinked": "Vinculat",
+  "partnerLineNotificationNotLinked": "Sense vincular"
 }

@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Zure bikotekideak mezu hau jasoko du LINE bidez",
   "partnerLineNotificationDefaultMessage": "Gaurko sendagaia hartzea ez da oraindik erregistratu\nGalde iezaiozu nola dagoen",
   "partnerLineNotificationPartner": "Bikotekidea",
-  "partnerLineNotificationLinked": "Lotuta"
+  "partnerLineNotificationLinked": "Lotuta",
+  "partnerLineNotificationNotLinked": "Lotu gabe"
 }

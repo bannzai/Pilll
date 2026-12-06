@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Партньорът ви ще получи това съобщение в LINE",
   "partnerLineNotificationDefaultMessage": "Днешният прием на лекарството още не е отбелязан\nМоля, попитайте я как е",
   "partnerLineNotificationPartner": "Партньор",
-  "partnerLineNotificationLinked": "Свързано"
+  "partnerLineNotificationLinked": "Свързано",
+  "partnerLineNotificationNotLinked": "Не е свързан"
 }

@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Таны хамтрагч энэ зурвасыг LINE-ээр хүлээн авна",
   "partnerLineNotificationDefaultMessage": "Өнөөдрийн эм уусныг хараахан тэмдэглээгүй байна\nБие нь ямар байгааг асуугаарай",
   "partnerLineNotificationPartner": "Хань",
-  "partnerLineNotificationLinked": "Холбогдсон"
+  "partnerLineNotificationLinked": "Холбогдсон",
+  "partnerLineNotificationNotLinked": "Холбогдоогүй"
 }

@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Partneren din får denne meldingen på LINE",
   "partnerLineNotificationDefaultMessage": "Dagens medisin er ikke registrert ennå\nSpør gjerne hvordan hun har det",
   "partnerLineNotificationPartner": "Partner",
-  "partnerLineNotificationLinked": "Tilkoblet"
+  "partnerLineNotificationLinked": "Tilkoblet",
+  "partnerLineNotificationNotLinked": "Ikke tilknyttet"
 }

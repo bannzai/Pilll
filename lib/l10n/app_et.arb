@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Sinu partner saab selle sõnumi LINE'is",
   "partnerLineNotificationDefaultMessage": "Tänane ravimi võtmine pole veel kirja pandud\nKüsi temalt, kuidas tal läheb",
   "partnerLineNotificationPartner": "Partner",
-  "partnerLineNotificationLinked": "Ühendatud"
+  "partnerLineNotificationLinked": "Ühendatud",
+  "partnerLineNotificationNotLinked": "Pole seotud"
 }

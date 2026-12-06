@@ -605,5 +605,6 @@
   "partnerLineNotificationMessageDescription": "Matatanggap ng kapareha ninyo ang mensaheng ito sa LINE",
   "partnerLineNotificationDefaultMessage": "Hindi pa naitatala ang pag-inom ng gamot ngayong araw\nKumustahin ninyo po siya",
   "partnerLineNotificationPartner": "Kapareha",
-  "partnerLineNotificationLinked": "Nakakonekta"
+  "partnerLineNotificationLinked": "Nakakonekta",
+  "partnerLineNotificationNotLinked": "Hindi pa nakaugnay"
 }
