@@ -102,7 +102,8 @@ extension AIGuide {
   /// 一覧のどの月曜でもない 12-09 を選んだ (日曜始まりでは 12-14 を選んだ)
   static func dateList(today: Date, calendar: Calendar) -> String {
     let formatter = DateFormatter()
-    formatter.calendar = calendar
+    // 年は西暦で書く。端末の暦法が和暦・仏暦だと calendar の年が元号の年・仏暦の年になり、モデルが返す日付を Dart 側の DateTime.tryParse が西暦として誤って読むため
+    formatter.calendar = Calendar(identifier: .gregorian)
     formatter.timeZone = calendar.timeZone
     formatter.locale = Locale(identifier: "ja_JP")
     formatter.dateFormat = "yyyy-MM-dd (E)"

@@ -258,6 +258,85 @@ void main() {
       });
     });
 
+    group('今日飲むピル番号の変更 (連番の表示で表示番号の設定がある時)', () {
+      /// 連番の表示で [displayNumberSetting] を持つピルシートグループ (2020-09-18 まで服用済み、28 錠と 24 錠) に、何枚目かの無い番号 [pillNumber] を当てはめた結果
+      AIGuideProposal changeTodayPillNumber({
+        required PillSheetGroupDisplayNumberSetting displayNumberSetting,
+        required int pillNumber,
+      }) {
+        final pillSheetGroup = buildPillSheetGroup(
+          pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
+          lastTakenDate: DateTime.parse('2020-09-18'),
+          restDurations: [],
+        ).copyWith(displayNumberSetting: displayNumberSetting);
+        return aiGuideProposal(
+          answer: {
+            'operation': 'changeTodayPillNumber',
+            'pillNumberInPillSheet': pillNumber
+          },
+          pillSheetGroup: pillSheetGroup,
+          activePillSheet: pillSheetGroup.pillSheets[0],
+        );
+      }
+
+      test('始まりの番号が 10 の時、記録画面の 10 番は 1 枚目の 1 番になる', () {
+        final result = changeTodayPillNumber(
+          displayNumberSetting:
+              const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+          pillNumber: 10,
+        ) as AIGuideProposalChangeTodayPillNumber;
+        expect(result.pillSheetPageIndex, 0);
+        expect(result.pillNumberInPillSheet, 1);
+      });
+      test('始まりの番号が 10 の時、記録画面の 15 番は 1 枚目の 6 番になる', () {
+        final result = changeTodayPillNumber(
+          displayNumberSetting:
+              const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+          pillNumber: 15,
+        ) as AIGuideProposalChangeTodayPillNumber;
+        expect(result.pillSheetPageIndex, 0);
+        expect(result.pillNumberInPillSheet, 6);
+      });
+      test('始まりの番号が 10 の時、始まりより小さい 9 番は存在しないピルとして返す', () {
+        expect(
+          (changeTodayPillNumber(
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+            pillNumber: 9,
+          ) as AIGuideProposalInvalid)
+              .message,
+          L.aiGuidePillNumberNotFound,
+        );
+      });
+      test('始まりの番号が 10 の時、最後のピルの 61 番は 2 枚目の 24 番になり、62 番は存在しない', () {
+        final result = changeTodayPillNumber(
+          displayNumberSetting:
+              const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+          pillNumber: 61,
+        ) as AIGuideProposalChangeTodayPillNumber;
+        expect(result.pillSheetPageIndex, 1);
+        expect(result.pillNumberInPillSheet, 24);
+        expect(
+          changeTodayPillNumber(
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+            pillNumber: 62,
+          ),
+          isA<AIGuideProposalInvalid>(),
+        );
+      });
+      test('終わりの番号が 28 で同じ番号が 2 回出る時は、今日 (9/19) に近い日のピルにする', () {
+        // 1 番は 1 枚目の 1 番 (9/1、今日の 18 日前) と 2 枚目の 1 番 (9/29、今日の 10 日後) の 2 つ
+        final result = changeTodayPillNumber(
+          displayNumberSetting:
+              const PillSheetGroupDisplayNumberSetting(endPillNumber: 28),
+          pillNumber: 1,
+        ) as AIGuideProposalChangeTodayPillNumber;
+        expect(result.pillSheetPageIndex, 1);
+        expect(result.pillNumberInPillSheet, 1);
+      });
+    });
+
     group('服用お休みの開始', () {
       // 最後に飲んだ日が 2020-09-18 のため、服用お休みの開始日は 2020-09-19
       /// 服用お休みの開始の答えを当てはめた結果。null の値は答えのキーごと省く

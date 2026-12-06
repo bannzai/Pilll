@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
@@ -64,40 +65,35 @@ AIGuideProposal aiGuideProposal({
       if (pillNumber is! int || (pillSheetNumber != null && pillSheetNumber is! int)) {
         return AIGuideProposalInvalid(message: L.aiGuideUnsupportedRequest);
       }
-      final pillSheetTypes = pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList();
-      // 連番の表示では画面の番号がピルシートをまたいで続くため、何枚目かが書かれていない番号は連番として読む (SettingPillSheetView の番号の表示と同じ数え方)
-      final pillSheetPageIndex = pillSheetNumber is int
-          ? pillSheetNumber - 1
-          : pillSheetGroup.pillSheetAppearanceMode.isSequential
-              ? pillSheetTypes.indexed
-                  .where(
-                    (indexedPillSheetType) =>
-                        pillNumber <=
-                        summarizedPillCountWithPillSheetTypesToIndex(
-                              pillSheetTypes: pillSheetTypes,
-                              toIndex: indexedPillSheetType.$1,
-                            ) +
-                            indexedPillSheetType.$2.totalCount,
-                  )
-                  .firstOrNull
-                  ?.$1
-              : activePillSheet.groupIndex;
-      if (pillSheetPageIndex == null || pillSheetPageIndex < 0 || pillSheetPageIndex >= pillSheetTypes.length) {
-        return AIGuideProposalInvalid(message: L.aiGuidePillNumberNotFound);
+      if (pillSheetNumber is! int && pillSheetGroup.pillSheetAppearanceMode.isSequential) {
+        // 連番の表示では、記録画面の番号は表示番号の設定 (始まりの番号・終わりの番号) と服用お休みで決まり、ピルシートの中の番号と一致しない。
+        // 記録画面で見た番号として読み、同じ番号のピルを探す。周期で同じ番号が何度も出る時は、今日に一番近い日のピルにする
+        final pillMark = pillSheetGroup.pillNumbersForCyclicSequential
+            .where((pillMark) => pillMark.number == pillNumber)
+            .sortedBy<num>((pillMark) => daysBetween(today(), pillMark.date).abs())
+            .firstOrNull;
+        if (pillMark == null) {
+          return AIGuideProposalInvalid(message: L.aiGuidePillNumberNotFound);
+        }
+        return AIGuideProposalChangeTodayPillNumber(
+          pillSheetPageIndex: pillMark.pillSheet.groupIndex,
+          pillNumberInPillSheet: pillSheetGroup.pillNumbersForCyclicSequential
+                  .takeWhile((element) => element != pillMark)
+                  .where((element) => element.pillSheet.groupIndex == pillMark.pillSheet.groupIndex)
+                  .length +
+              1,
+        );
       }
-      final pillNumberInPillSheet = pillSheetNumber == null && pillSheetGroup.pillSheetAppearanceMode.isSequential
-          ? pillNumber -
-              summarizedPillCountWithPillSheetTypesToIndex(
-                pillSheetTypes: pillSheetTypes,
-                toIndex: pillSheetPageIndex,
-              )
-          : pillNumber;
-      if (pillNumberInPillSheet < 1 || pillNumberInPillSheet > pillSheetTypes[pillSheetPageIndex].totalCount) {
+      final pillSheetPageIndex = pillSheetNumber is int ? pillSheetNumber - 1 : activePillSheet.groupIndex;
+      if (pillSheetPageIndex < 0 ||
+          pillSheetPageIndex >= pillSheetGroup.pillSheets.length ||
+          pillNumber < 1 ||
+          pillNumber > pillSheetGroup.pillSheets[pillSheetPageIndex].pillSheetType.totalCount) {
         return AIGuideProposalInvalid(message: L.aiGuidePillNumberNotFound);
       }
       return AIGuideProposalChangeTodayPillNumber(
         pillSheetPageIndex: pillSheetPageIndex,
-        pillNumberInPillSheet: pillNumberInPillSheet,
+        pillNumberInPillSheet: pillNumber,
       );
     case 'beginRestDuration':
       if (pillSheetGroup.lastActiveRestDuration != null) {
