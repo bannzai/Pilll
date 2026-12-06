@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Við látum maka þinn vita ef ekki hefur verið skráð að pillan hafi verið tekin fyrir þennan tíma.",
   "partnerLineNotificationMessage": "Skilaboð sem maki þinn fær",
   "partnerLineNotificationMessageDescription": "Maki þinn fær þessi skilaboð í LINE",
-  "partnerLineNotificationDefaultMessage": "Ekki hefur enn verið skráð að lyfið hafi verið tekið í dag\nSpurðu hana endilega hvernig henni líður"
+  "partnerLineNotificationDefaultMessage": "Ekki hefur enn verið skráð að lyfið hafi verið tekið í dag\nSpurðu hana endilega hvernig henni líður",
+  "partnerLineNotificationPartner": "Maki"
 }

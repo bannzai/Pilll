@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Nous préviendrons votre partenaire si aucune prise de pilule n’est enregistrée à cette heure.",
   "partnerLineNotificationMessage": "Message que recevra votre partenaire",
   "partnerLineNotificationMessageDescription": "Votre partenaire recevra ce message sur LINE",
-  "partnerLineNotificationDefaultMessage": "La prise du médicament d’aujourd’hui n’a pas encore été enregistrée\nDemandez-lui gentiment comment elle va"
+  "partnerLineNotificationDefaultMessage": "La prise du médicament d’aujourd’hui n’a pas encore été enregistrée\nDemandez-lui gentiment comment elle va",
+  "partnerLineNotificationPartner": "Partenaire"
 }

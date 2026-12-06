@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Ha eddig az időpontig nincs rögzítve a tabletta szedése, értesítjük a partneredet.",
   "partnerLineNotificationMessage": "Üzenet, amelyet a partnered kap",
   "partnerLineNotificationMessageDescription": "A partnered ezt az üzenetet a LINE-on kapja meg",
-  "partnerLineNotificationDefaultMessage": "A mai gyógyszer bevétele még nincs rögzítve\nKérdezd meg, hogy van"
+  "partnerLineNotificationDefaultMessage": "A mai gyógyszer bevétele még nincs rögzítve\nKérdezd meg, hogy van",
+  "partnerLineNotificationPartner": "Partner"
 }

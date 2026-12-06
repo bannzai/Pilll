@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "এই সময়ের মধ্যে পিল খাওয়ার রেকর্ড না থাকলে আপনার সঙ্গীকে জানানো হবে।",
   "partnerLineNotificationMessage": "আপনার সঙ্গী যে বার্তাটি পাবেন",
   "partnerLineNotificationMessageDescription": "আপনার সঙ্গী LINE-এ এই বার্তাটি পাবেন",
-  "partnerLineNotificationDefaultMessage": "আজকের ওষুধ খাওয়ার তথ্য এখনও নথিভুক্ত হয়নি\nদয়া করে একটু খোঁজ নিন"
+  "partnerLineNotificationDefaultMessage": "আজকের ওষুধ খাওয়ার তথ্য এখনও নথিভুক্ত হয়নি\nদয়া করে একটু খোঁজ নিন",
+  "partnerLineNotificationPartner": "সঙ্গী"
 }

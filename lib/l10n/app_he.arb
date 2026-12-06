@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "אם נטילת הגלולה לא תירשם עד שעה זו, תישלח הודעה לבן או בת הזוג.",
   "partnerLineNotificationMessage": "ההודעה שתישלח לבן או לבת הזוג",
   "partnerLineNotificationMessageDescription": "ההודעה הזו תישלח לבן או לבת הזוג דרך LINE",
-  "partnerLineNotificationDefaultMessage": "נטילת התרופה של היום עדיין לא תועדה\nכדאי לשאול לשלומה"
+  "partnerLineNotificationDefaultMessage": "נטילת התרופה של היום עדיין לא תועדה\nכדאי לשאול לשלומה",
+  "partnerLineNotificationPartner": "בן או בת זוג"
 }

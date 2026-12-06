@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Avisaremos a túa parella se a esta hora non rexistraches a toma da pílula.",
   "partnerLineNotificationMessage": "Mensaxe que recibirá a túa parella",
   "partnerLineNotificationMessageDescription": "A túa parella recibirá esta mensaxe por LINE",
-  "partnerLineNotificationDefaultMessage": "A toma do medicamento de hoxe aínda non se rexistrou\nPregúntalle como está"
+  "partnerLineNotificationDefaultMessage": "A toma do medicamento de hoxe aínda non se rexistrou\nPregúntalle como está",
+  "partnerLineNotificationPartner": "Parella"
 }

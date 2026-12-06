@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "ఈ సమయానికి మాత్ర తీసుకున్నట్లు నమోదు లేకపోతే, మీ భాగస్వామికి తెలియజేస్తాం.",
   "partnerLineNotificationMessage": "మీ భాగస్వామికి అందే సందేశం",
   "partnerLineNotificationMessageDescription": "మీ భాగస్వామికి ఈ సందేశం LINE ద్వారా అందుతుంది",
-  "partnerLineNotificationDefaultMessage": "ఈ రోజు మందు తీసుకున్నట్లు ఇంకా నమోదు కాలేదు\nదయచేసి ఆమెను పలకరించి ఎలా ఉన్నారో అడగండి"
+  "partnerLineNotificationDefaultMessage": "ఈ రోజు మందు తీసుకున్నట్లు ఇంకా నమోదు కాలేదు\nదయచేసి ఆమెను పలకరించి ఎలా ఉన్నారో అడగండి",
+  "partnerLineNotificationPartner": "జీవిత భాగస్వామి"
 }

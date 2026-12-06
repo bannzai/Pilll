@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Pasangan anda akan dimaklumkan jika pengambilan pil belum direkodkan pada waktu ini.",
   "partnerLineNotificationMessage": "Mesej yang akan diterima pasangan anda",
   "partnerLineNotificationMessageDescription": "Pasangan anda akan menerima mesej ini melalui LINE",
-  "partnerLineNotificationDefaultMessage": "Pengambilan ubat hari ini belum direkodkan\nSila tanya khabarnya"
+  "partnerLineNotificationDefaultMessage": "Pengambilan ubat hari ini belum direkodkan\nSila tanya khabarnya",
+  "partnerLineNotificationPartner": "Pasangan"
 }

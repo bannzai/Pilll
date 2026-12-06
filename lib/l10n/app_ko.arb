@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "이 시간까지 약 복용 기록이 없으면 파트너에게 알려드려요.",
   "partnerLineNotificationMessage": "파트너에게 전달될 메시지",
   "partnerLineNotificationMessageDescription": "파트너에게 LINE으로 이 메시지가 전송돼요",
-  "partnerLineNotificationDefaultMessage": "오늘 약을 먹은 기록이 아직 없어요\n가볍게 안부를 물어봐 주세요"
+  "partnerLineNotificationDefaultMessage": "오늘 약을 먹은 기록이 아직 없어요\n가볍게 안부를 물어봐 주세요",
+  "partnerLineNotificationPartner": "파트너"
 }

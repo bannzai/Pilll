@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "මෙම වේලාව වන විට පෙත්ත ගත් බව සටහන් වී නොමැති නම්, ඔබේ සහකරුට හෝ සහකාරියට දැනුම් දෙන්නෙමු.",
   "partnerLineNotificationMessage": "ඔබේ සහකරුට ලැබෙන පණිවිඩය",
   "partnerLineNotificationMessageDescription": "ඔබේ සහකරුට හෝ සහකාරියට මෙම පණිවිඩය LINE හරහා ලැබේ",
-  "partnerLineNotificationDefaultMessage": "අද ඖෂධය ගත් බව තවම සටහන් කර නැහැ\nකරුණාකර ඇයගේ සුවදුක් විමසන්න"
+  "partnerLineNotificationDefaultMessage": "අද ඖෂධය ගත් බව තවම සටහන් කර නැහැ\nකරුණාකර ඇයගේ සුවදුක් විමසන්න",
+  "partnerLineNotificationPartner": "සහකරු හෝ සහකාරිය"
 }

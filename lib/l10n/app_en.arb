@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Your partner will be notified if you haven't recorded taking your pill by this time.",
   "partnerLineNotificationMessage": "Message your partner will receive",
   "partnerLineNotificationMessageDescription": "Your partner will receive this message on LINE",
-  "partnerLineNotificationDefaultMessage": "Today's medication hasn't been logged yet\nPlease check in with her"
+  "partnerLineNotificationDefaultMessage": "Today's medication hasn't been logged yet\nPlease check in with her",
+  "partnerLineNotificationPartner": "Partner"
 }

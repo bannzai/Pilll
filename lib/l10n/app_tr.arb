@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Bu saate kadar hapı aldığınız kaydedilmemişse partnerinize haber vereceğiz.",
   "partnerLineNotificationMessage": "Partnerinizin alacağı mesaj",
   "partnerLineNotificationMessageDescription": "Partneriniz bu mesajı LINE üzerinden alacak",
-  "partnerLineNotificationDefaultMessage": "Bugünkü ilaç alımı henüz kaydedilmedi\nLütfen ona nasıl olduğunu sorun"
+  "partnerLineNotificationDefaultMessage": "Bugünkü ilaç alımı henüz kaydedilmedi\nLütfen ona nasıl olduğunu sorun",
+  "partnerLineNotificationPartner": "Partner"
 }

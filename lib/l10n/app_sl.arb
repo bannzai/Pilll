@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Če do te ure jemanje tabletke ne bo zabeleženo, bomo obvestili vašega partnerja.",
   "partnerLineNotificationMessage": "Sporočilo, ki ga bo prejel vaš partner",
   "partnerLineNotificationMessageDescription": "Vaš partner bo to sporočilo prejel prek LINE",
-  "partnerLineNotificationDefaultMessage": "Današnje jemanje zdravila še ni zabeleženo\nProsimo, vprašajte jo, kako je"
+  "partnerLineNotificationDefaultMessage": "Današnje jemanje zdravila še ni zabeleženo\nProsimo, vprašajte jo, kako je",
+  "partnerLineNotificationPartner": "Partner"
 }

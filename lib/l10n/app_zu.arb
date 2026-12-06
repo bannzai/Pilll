@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Sizokwazisa umlingani wakho uma kungakabhalwa ukuthi uliphuzile iphilisi kuze kube yilesi sikhathi.",
   "partnerLineNotificationMessage": "Umlayezo ozotholwa umuntu othandana naye",
   "partnerLineNotificationMessageDescription": "Umlingani wakho uzothola lo mlayezo ku-LINE",
-  "partnerLineNotificationDefaultMessage": "Ukuphuza umuthi wanamuhla akukakabhalwa phansi\nSicela umbuze ukuthi unjani"
+  "partnerLineNotificationDefaultMessage": "Ukuphuza umuthi wanamuhla akukakabhalwa phansi\nSicela umbuze ukuthi unjani",
+  "partnerLineNotificationPartner": "Umlingani"
 }

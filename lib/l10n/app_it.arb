@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Avviseremo la persona con cui condividi le notifiche se entro quest’ora non risulta registrata l’assunzione della pillola.",
   "partnerLineNotificationMessage": "Messaggio che riceverà il tuo partner",
   "partnerLineNotificationMessageDescription": "La tua persona partner riceverà questo messaggio su LINE",
-  "partnerLineNotificationDefaultMessage": "L'assunzione del farmaco di oggi non è ancora stata registrata\nChiedile come sta"
+  "partnerLineNotificationDefaultMessage": "L'assunzione del farmaco di oggi non è ancora stata registrata\nChiedile come sta",
+  "partnerLineNotificationPartner": "Partner"
 }

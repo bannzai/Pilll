@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Энэ цаг хүртэл эм уусныг тэмдэглээгүй бол таны хамтрагчид мэдэгдэнэ.",
   "partnerLineNotificationMessage": "Таны хамтрагчид очих зурвас",
   "partnerLineNotificationMessageDescription": "Таны хамтрагч энэ зурвасыг LINE-ээр хүлээн авна",
-  "partnerLineNotificationDefaultMessage": "Өнөөдрийн эм уусныг хараахан тэмдэглээгүй байна\nБие нь ямар байгааг асуугаарай"
+  "partnerLineNotificationDefaultMessage": "Өнөөдрийн эм уусныг хараахан тэмдэглээгүй байна\nБие нь ямар байгааг асуугаарай",
+  "partnerLineNotificationPartner": "Хань"
 }

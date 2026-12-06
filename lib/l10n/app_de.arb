@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Wenn bis zu dieser Uhrzeit keine Pilleneinnahme eingetragen ist, benachrichtigen wir deine Partnerperson.",
   "partnerLineNotificationMessage": "Nachricht an deinen Partner",
   "partnerLineNotificationMessageDescription": "Dein Partner erhält diese Nachricht über LINE",
-  "partnerLineNotificationDefaultMessage": "Die Einnahme des Medikaments wurde heute noch nicht eingetragen\nFrag sie doch kurz, wie es ihr geht"
+  "partnerLineNotificationDefaultMessage": "Die Einnahme des Medikaments wurde heute noch nicht eingetragen\nFrag sie doch kurz, wie es ihr geht",
+  "partnerLineNotificationPartner": "Partner"
 }

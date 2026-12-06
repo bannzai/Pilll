@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Αν δεν έχει καταγραφεί η λήψη του χαπιού έως αυτή την ώρα, θα ειδοποιήσουμε το άτομο που έχετε ορίσει ως σύντροφό σας.",
   "partnerLineNotificationMessage": "Μήνυμα που θα λάβει ο σύντροφός σας",
   "partnerLineNotificationMessageDescription": "Ο σύντροφός σας θα λάβει αυτό το μήνυμα στο LINE",
-  "partnerLineNotificationDefaultMessage": "Η σημερινή λήψη του φαρμάκου δεν έχει καταγραφεί ακόμη\nΡωτήστε την, παρακαλώ, πώς είναι"
+  "partnerLineNotificationDefaultMessage": "Η σημερινή λήψη του φαρμάκου δεν έχει καταγραφεί ακόμη\nΡωτήστε την, παρακαλώ, πώς είναι",
+  "partnerLineNotificationPartner": "Σύντροφος"
 }

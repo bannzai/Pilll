@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "We laten je partner weten als je vóór dit tijdstip niet hebt vastgelegd dat je de pil hebt ingenomen.",
   "partnerLineNotificationMessage": "Bericht dat je partner ontvangt",
   "partnerLineNotificationMessageDescription": "Je partner ontvangt dit bericht via LINE",
-  "partnerLineNotificationDefaultMessage": "De medicatie van vandaag is nog niet geregistreerd\nVraag haar gerust even hoe het gaat"
+  "partnerLineNotificationDefaultMessage": "De medicatie van vandaag is nog niet geregistreerd\nVraag haar gerust even hoe het gaat",
+  "partnerLineNotificationPartner": "Partner"
 }

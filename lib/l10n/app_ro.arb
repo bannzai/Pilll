@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Dacă până la această oră nu este înregistrată luarea pilulei, îți vom anunța partenerul.",
   "partnerLineNotificationMessage": "Mesajul pe care îl va primi partenerul tău",
   "partnerLineNotificationMessageDescription": "Partenerul tău va primi acest mesaj pe LINE",
-  "partnerLineNotificationDefaultMessage": "Administrarea medicamentului de astăzi nu a fost încă înregistrată\nÎntreab-o cum se simte"
+  "partnerLineNotificationDefaultMessage": "Administrarea medicamentului de astăzi nu a fost încă înregistrată\nÎntreab-o cum se simte",
+  "partnerLineNotificationPartner": "Partener"
 }

@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "如果到这个时间还没有服药记录，我们会通知你的伴侣。",
   "partnerLineNotificationMessage": "伴侣将收到的消息",
   "partnerLineNotificationMessageDescription": "你的伴侣会通过 LINE 收到这条消息",
-  "partnerLineNotificationDefaultMessage": "今天的服药记录还没有填写\n请关心一下她吧"
+  "partnerLineNotificationDefaultMessage": "今天的服药记录还没有填写\n请关心一下她吧",
+  "partnerLineNotificationPartner": "伴侣"
 }

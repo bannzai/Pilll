@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "ຈະແຈ້ງໃຫ້ຄູ່ຂອງທ່ານຊາບ ຖ້າຮອດເວລານີ້ແລ້ວຍັງບໍ່ມີບັນທຶກການກິນຢາເມັດ.",
   "partnerLineNotificationMessage": "ຂໍ້ຄວາມທີ່ຄູ່ຂອງທ່ານຈະໄດ້ຮັບ",
   "partnerLineNotificationMessageDescription": "ຄູ່ຂອງທ່ານຈະໄດ້ຮັບຂໍ້ຄວາມນີ້ຜ່ານ LINE",
-  "partnerLineNotificationDefaultMessage": "ການກິນຢາຂອງມື້ນີ້ຍັງບໍ່ໄດ້ບັນທຶກ\nກະລຸນາຖາມໄຖ່ວ່າລາວເປັນແນວໃດ"
+  "partnerLineNotificationDefaultMessage": "ການກິນຢາຂອງມື້ນີ້ຍັງບໍ່ໄດ້ບັນທຶກ\nກະລຸນາຖາມໄຖ່ວ່າລາວເປັນແນວໃດ",
+  "partnerLineNotificationPartner": "ຄູ່ຮັກ"
 }

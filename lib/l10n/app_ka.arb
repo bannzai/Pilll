@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "თუ ამ დროისთვის აბის მიღება არ იქნება ჩაწერილი, თქვენს პარტნიორს შევატყობინებთ.",
   "partnerLineNotificationMessage": "შეტყობინება, რომელსაც თქვენი პარტნიორი მიიღებს",
   "partnerLineNotificationMessageDescription": "თქვენი პარტნიორი ამ შეტყობინებას LINE-ით მიიღებს",
-  "partnerLineNotificationDefaultMessage": "დღევანდელი წამლის მიღება ჯერ არ არის აღრიცხული\nგთხოვთ, ჰკითხოთ, როგორ არის"
+  "partnerLineNotificationDefaultMessage": "დღევანდელი წამლის მიღება ჯერ არ არის აღრიცხული\nგთხოვთ, ჰკითხოთ, როგორ არის",
+  "partnerLineNotificationPartner": "პარტნიორი"
 }

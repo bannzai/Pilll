@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "या वेळेपर्यंत गोळी घेतल्याची नोंद नसेल, तर तुमच्या जोडीदाराला कळवले जाईल.",
   "partnerLineNotificationMessage": "तुमच्या जोडीदाराला मिळणारा संदेश",
   "partnerLineNotificationMessageDescription": "तुमच्या जोडीदाराला हा संदेश LINE वर मिळेल",
-  "partnerLineNotificationDefaultMessage": "आजचे औषध घेतल्याची नोंद अजून झालेली नाही\nकृपया त्यांची विचारपूस करा"
+  "partnerLineNotificationDefaultMessage": "आजचे औषध घेतल्याची नोंद अजून झालेली नाही\nकृपया त्यांची विचारपूस करा",
+  "partnerLineNotificationPartner": "जोडीदार"
 }

@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Ak do tohto času nebude zaznamenané užitie tabletky, upozorníme vášho partnera.",
   "partnerLineNotificationMessage": "Správa, ktorú dostane váš partner",
   "partnerLineNotificationMessageDescription": "Váš partner dostane túto správu cez LINE",
-  "partnerLineNotificationDefaultMessage": "Dnešné užitie lieku ešte nie je zaznamenané\nProsím, opýtajte sa jej, ako sa má"
+  "partnerLineNotificationDefaultMessage": "Dnešné užitie lieku ešte nie je zaznamenané\nProsím, opýtajte sa jej, ako sa má",
+  "partnerLineNotificationPartner": "Partner"
 }

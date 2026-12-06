@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Осы уақытқа дейін таблетка қабылдау тіркелмесе, серігіңізге хабарлаймыз.",
   "partnerLineNotificationMessage": "Серіктесіңіз алатын хабарлама",
   "partnerLineNotificationMessageDescription": "Серіктесіңіз бұл хабарламаны LINE арқылы алады",
-  "partnerLineNotificationDefaultMessage": "Бүгінгі дәріні қабылдау әлі тіркелмеген\nӨтінеміз, оның жағдайын сұраңыз"
+  "partnerLineNotificationDefaultMessage": "Бүгінгі дәріні қабылдау әлі тіркелмеген\nӨтінеміз, оның жағдайын сұраңыз",
+  "partnerLineNotificationPartner": "Серіктес"
 }

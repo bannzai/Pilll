@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "આ સમય સુધી ગોળી લીધી હોવાની નોંધ ન હોય તો તમારા સાથીને જાણ કરવામાં આવશે.",
   "partnerLineNotificationMessage": "તમારા સાથીને મળનારો સંદેશ",
   "partnerLineNotificationMessageDescription": "તમારા સાથીને આ સંદેશ LINE પર મળશે",
-  "partnerLineNotificationDefaultMessage": "આજની દવા લીધાની નોંધ હજી થઈ નથી\nકૃપા કરીને તેમની ખબર પૂછો"
+  "partnerLineNotificationDefaultMessage": "આજની દવા લીધાની નોંધ હજી થઈ નથી\nકૃપા કરીને તેમની ખબર પૂછો",
+  "partnerLineNotificationPartner": "જીવનસાથી"
 }

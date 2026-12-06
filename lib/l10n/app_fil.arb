@@ -603,5 +603,6 @@
   "partnerLineNotificationTimeDescription": "Aabisuhan ang inyong partner kung wala pang tala ng pag-inom ng pildoras sa oras na ito.",
   "partnerLineNotificationMessage": "Mensaheng matatanggap ng inyong partner",
   "partnerLineNotificationMessageDescription": "Matatanggap ng kapareha ninyo ang mensaheng ito sa LINE",
-  "partnerLineNotificationDefaultMessage": "Hindi pa naitatala ang pag-inom ng gamot ngayong araw\nKumustahin ninyo po siya"
+  "partnerLineNotificationDefaultMessage": "Hindi pa naitatala ang pag-inom ng gamot ngayong araw\nKumustahin ninyo po siya",
+  "partnerLineNotificationPartner": "Kapareha"
 }
