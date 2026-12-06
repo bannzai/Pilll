@@ -134,5 +134,63 @@ void main() {
       expect(find.byType(AIGuideRow, skipOffstage: false), findsNothing);
       expect(find.byType(TextButton), findsOneWidget);
     });
+
+    testWidgets('文章で入力するページから確定して先頭の画面まで閉じた時 (服用お休みの開始・再開) は、先頭の画面を閉じない',
+        (WidgetTester tester) async {
+      final pillSheetGroup = PillSheetGroup(
+        id: 'group_id',
+        pillSheetIDs: ['pill_sheet_id'],
+        pillSheets: [
+          PillSheet.v1(
+            id: 'pill_sheet_id',
+            groupIndex: 0,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime.parse('2020-09-01'),
+            lastTakenDate: DateTime.parse('2020-09-18'),
+            createdAt: DateTime.parse('2020-09-01'),
+          ),
+        ],
+        createdAt: DateTime.parse('2020-09-01'),
+        pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [isAIGuideAvailableProvider.overrideWith((ref) => true)],
+          child: MaterialApp(
+            // 先頭の画面 (記録画面の代わり) の上に、行を置いた画面 (設定のシートの代わり) を積む
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => Material(
+                          child: AIGuideRow(
+                              pillSheetGroup: pillSheetGroup,
+                              activePillSheet: pillSheetGroup.pillSheets[0])),
+                    ),
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(TextButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ListTile));
+      await tester.pumpAndSettle();
+      expect(find.byType(AIGuidePage), findsOneWidget);
+
+      // 服用お休みの開始・再開を確定した時の閉じ方 (showBeginManualRestDurationDialog・endManualRestDuration と同じ)
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .popUntil((route) => route.isFirst);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AIGuidePage, skipOffstage: false), findsNothing);
+      expect(find.byType(AIGuideRow, skipOffstage: false), findsNothing);
+      expect(find.byType(TextButton), findsOneWidget);
+    });
   });
 }

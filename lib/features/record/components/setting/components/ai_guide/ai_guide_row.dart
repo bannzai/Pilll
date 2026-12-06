@@ -41,8 +41,10 @@ class AIGuideRow extends ConsumerWidget {
           ),
         );
         // 文章で入力するページから戻ったら、この行がある設定のシートも閉じる。シートは開いた時点のピルシートの値を持ち続けるため、
-        // 番号を変えた後にシートの服用お休みの行から保存すると、変更前の値で上書きしてしまう (同じ一覧の TodayPillNumber の行と同じ閉じ方)
-        if (context.mounted) Navigator.of(context).pop();
+        // 番号を変えた後にシートの服用お休みの行から保存すると、変更前の値で上書きしてしまう (同じ一覧の TodayPillNumber の行と同じ閉じ方)。
+        // 服用お休みの開始・再開を確定した時は、その処理が popUntil で先頭の画面までシートごと閉じている。その時に pop すると先頭の画面まで閉じるため、
+        // シートがまだ一番上に残っている時だけ閉じる
+        if (context.mounted && ModalRoute.of(context)?.isCurrent == true) Navigator.of(context).pop();
       },
     );
   }
