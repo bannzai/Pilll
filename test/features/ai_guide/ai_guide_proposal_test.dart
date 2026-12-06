@@ -350,7 +350,9 @@ void main() {
         expect(
             (beginRestDuration(
               endKind: 'dayCount',
-              dayCount: 100000000000,
+              // DateTime(year, month, day + 日数) が ArgumentError を投げる大きさ。これより大きい 100000000000 は
+              // 内部の計算があふれて例外にならないため、範囲の検証が無い時に落ちることを確かめられない
+              dayCount: 100000000,
               date: null,
             ) as AIGuideProposalInvalid)
                 .message,
