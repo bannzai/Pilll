@@ -14,6 +14,9 @@ class SettingPillSheetView extends StatelessWidget {
   final int pageIndex;
   final PillSheetAppearanceMode appearanceMode;
   final List<PillSheetType> pillSheetTypes;
+
+  /// 連番の表示 (sequential / cyclicSequential) の番号の始まりと終わりを決める、ピルシートグループの表示番号の設定。null の時は 1 から数え、終わりの番号で 1 に戻らない
+  final PillSheetGroupDisplayNumberSetting? displayNumberSetting;
   final int? selectedPillNumberIntoPillSheet;
   final Function(int pageIndex, int pillNumberInPillSheet) markSelected;
 
@@ -24,6 +27,7 @@ class SettingPillSheetView extends StatelessWidget {
     required this.pageIndex,
     required this.pillSheetTypes,
     required this.appearanceMode,
+    required this.displayNumberSetting,
     required this.selectedPillNumberIntoPillSheet,
     required this.markSelected,
   });
@@ -67,7 +71,7 @@ class SettingPillSheetView extends StatelessWidget {
           pillNumber: Text(
             () {
               if (appearanceMode.isSequential) {
-                return '${offset + pillNumberInPillSheet}';
+                return '${_sequentialPillNumber(serializedPillNumber: offset + pillNumberInPillSheet)}';
               } else {
                 return '$pillNumberInPillSheet';
               }
@@ -93,6 +97,22 @@ class SettingPillSheetView extends StatelessWidget {
         ),
       );
     });
+  }
+
+  /// ピルシートグループの先頭から数えて [serializedPillNumber] 番目 (1 始まり) のピルの、連番の表示の番号を返す。
+  /// 記録画面の番号 (PillSheetGroup.pillNumbersForCyclicSequential) と同じく、表示番号の設定の始まりから数え、終わりの番号を超えたら 1 に戻す。
+  /// 服用お休みでは 1 に戻さない。番号の変更を保存すると服用お休みが消える (ChangePillNumber が restDurations を空にする) ため、保存した後の記録画面の番号と揃う
+  int _sequentialPillNumber({required int serializedPillNumber}) {
+    final endPillNumber = displayNumberSetting?.endPillNumber;
+    // 始まりの番号が無い時の 1 は、記録画面の番号を出す PillSheetGroup._pillNumbersForCyclicSequential の既定と揃えるため
+    var pillNumber = displayNumberSetting?.beginPillNumber ?? 1;
+    for (var i = 1; i < serializedPillNumber; i++) {
+      pillNumber += 1;
+      if (endPillNumber != null && pillNumber > endPillNumber) {
+        pillNumber = 1;
+      }
+    }
+    return pillNumber;
   }
 
   PillMarkType _pillMarkTypeFor({required int pillNumberInPillSheet}) {

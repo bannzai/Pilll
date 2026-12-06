@@ -30,7 +30,8 @@ void main() {
     return PillSheet.v1(
       id: firestoreIDGenerator(),
       groupIndex: groupIndex,
-      beginDate: DateTime.parse("2020-09-01").add(Duration(days: 28 * groupIndex)),
+      beginDate:
+          DateTime.parse("2020-09-01").add(Duration(days: 28 * groupIndex)),
       lastTakenDate: null,
       createdAt: now(),
       typeInfo: PillSheetTypeInfo(
@@ -49,7 +50,8 @@ void main() {
         changePillNumberProvider.overrideWith(
           (ref) => ChangePillNumber(
             batchFactory: MockBatchFactory(),
-            batchSetPillSheetModifiedHistory: MockBatchSetPillSheetModifiedHistory(),
+            batchSetPillSheetModifiedHistory:
+                MockBatchSetPillSheetModifiedHistory(),
             batchSetPillSheetGroup: MockBatchSetPillSheetGroup(),
           ),
         ),
@@ -71,7 +73,8 @@ void main() {
         SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-05"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-05"));
 
         final pillSheetGroup = PillSheetGroup(
           pillSheetIDs: ["sheet_id"],
@@ -109,7 +112,8 @@ void main() {
         SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-05"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-05"));
 
         final pillSheetGroup = PillSheetGroup(
           pillSheetIDs: ["sheet_id_1", "sheet_id_2"],
@@ -144,7 +148,8 @@ void main() {
         SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-05"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-05"));
 
         await tester.pumpWidget(
           page(
