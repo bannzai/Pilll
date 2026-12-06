@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "الرسالة التي تصل إلى شريككِ",
   "partnerLineNotificationMessageDescription": "ستصل هذه الرسالة إلى شريككِ عبر LINE",
   "partnerLineNotificationDefaultMessage": "لم يُسجَّل دواء اليوم بعد\nيرجى الاطمئنان عليها بكلمة لطيفة",
-  "partnerLineNotificationPartner": "الشريك"
+  "partnerLineNotificationPartner": "الشريك",
+  "partnerLineNotificationLinked": "تم الربط"
 }

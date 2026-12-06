@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Ujumbe atakaopokea mwenzi wako",
   "partnerLineNotificationMessageDescription": "Mwenzi wako atapokea ujumbe huu kupitia LINE",
   "partnerLineNotificationDefaultMessage": "Matumizi ya dawa ya leo bado hayajarekodiwa\nTafadhali muulize anaendeleaje",
-  "partnerLineNotificationPartner": "Mwenza"
+  "partnerLineNotificationPartner": "Mwenza",
+  "partnerLineNotificationLinked": "Imeunganishwa"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "پیامی که شریک زندگی شما دریافت می‌کند",
   "partnerLineNotificationMessageDescription": "شریک شما این پیام را در LINE دریافت می‌کند",
   "partnerLineNotificationDefaultMessage": "مصرف داروی امروز هنوز ثبت نشده است\nلطفاً حال او را بپرسید",
-  "partnerLineNotificationPartner": "شریک زندگی"
+  "partnerLineNotificationPartner": "شریک زندگی",
+  "partnerLineNotificationLinked": "متصل است"
 }

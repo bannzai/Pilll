@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Partnerinizin alacağı mesaj",
   "partnerLineNotificationMessageDescription": "Partneriniz bu mesajı LINE üzerinden alacak",
   "partnerLineNotificationDefaultMessage": "Bugünkü ilaç alımı henüz kaydedilmedi\nLütfen ona nasıl olduğunu sorun",
-  "partnerLineNotificationPartner": "Partner"
+  "partnerLineNotificationPartner": "Partner",
+  "partnerLineNotificationLinked": "Bağlandı"
 }

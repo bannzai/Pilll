@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "آپ کے ساتھی کو ملنے والا پیغام",
   "partnerLineNotificationMessageDescription": "آپ کے ساتھی کو یہ پیغام LINE پر موصول ہوگا",
   "partnerLineNotificationDefaultMessage": "آج کی دوا لینے کا اندراج ابھی نہیں ہوا\nبراہِ کرم ان کی خیریت دریافت کریں",
-  "partnerLineNotificationPartner": "شریکِ حیات"
+  "partnerLineNotificationPartner": "شریکِ حیات",
+  "partnerLineNotificationLinked": "منسلک ہے"
 }

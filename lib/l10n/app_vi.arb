@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Tin nhắn mà người bạn đời của bạn sẽ nhận",
   "partnerLineNotificationMessageDescription": "Người đồng hành của bạn sẽ nhận được tin nhắn này qua LINE",
   "partnerLineNotificationDefaultMessage": "Việc uống thuốc hôm nay vẫn chưa được ghi nhận\nBạn hãy hỏi thăm cô ấy nhé",
-  "partnerLineNotificationPartner": "Người yêu hoặc bạn đời"
+  "partnerLineNotificationPartner": "Người yêu hoặc bạn đời",
+  "partnerLineNotificationLinked": "Đã kết nối"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Žinutė, kurią gaus jūsų partneris",
   "partnerLineNotificationMessageDescription": "Jūsų partneris šią žinutę gaus per LINE",
   "partnerLineNotificationDefaultMessage": "Šiandienos vaisto vartojimas dar nepažymėtas\nPrašome pasiteirauti, kaip ji laikosi",
-  "partnerLineNotificationPartner": "Partneris"
+  "partnerLineNotificationPartner": "Partneris",
+  "partnerLineNotificationLinked": "Susieta"
 }

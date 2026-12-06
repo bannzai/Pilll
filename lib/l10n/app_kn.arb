@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಲುಪುವ ಸಂದೇಶ",
   "partnerLineNotificationMessageDescription": "ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ಈ ಸಂದೇಶ LINE ಮೂಲಕ ತಲುಪುತ್ತದೆ",
   "partnerLineNotificationDefaultMessage": "ಇಂದಿನ ಔಷಧ ಸೇವನೆಯ ಮಾಹಿತಿ ಇನ್ನೂ ದಾಖಲಾಗಿಲ್ಲ\nದಯವಿಟ್ಟು ಅವರ ಯೋಗಕ್ಷೇಮ ವಿಚಾರಿಸಿ",
-  "partnerLineNotificationPartner": "ಸಂಗಾತಿ"
+  "partnerLineNotificationPartner": "ಸಂಗಾತಿ",
+  "partnerLineNotificationLinked": "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ"
 }

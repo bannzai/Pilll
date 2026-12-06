@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ମିଳିବାକୁ ଥିବା ବାର୍ତ୍ତା",
   "partnerLineNotificationMessageDescription": "ଆପଣଙ୍କ ସାଥୀ LINEରେ ଏହି ବାର୍ତ୍ତା ପାଇବେ",
   "partnerLineNotificationDefaultMessage": "ଆଜିର ଔଷଧ ଖାଇବାର ତଥ୍ୟ ଏପର୍ଯ୍ୟନ୍ତ ଲେଖାଯାଇନାହିଁ\nଦୟାକରି ତାଙ୍କ ଖବର ପଚାରନ୍ତୁ",
-  "partnerLineNotificationPartner": "ଜୀବନସାଥୀ"
+  "partnerLineNotificationPartner": "ଜୀବନସାଥୀ",
+  "partnerLineNotificationLinked": "ସଂଯୁକ୍ତ ଅଛି"
 }

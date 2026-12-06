@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Μήνυμα που θα λάβει ο σύντροφός σας",
   "partnerLineNotificationMessageDescription": "Ο σύντροφός σας θα λάβει αυτό το μήνυμα στο LINE",
   "partnerLineNotificationDefaultMessage": "Η σημερινή λήψη του φαρμάκου δεν έχει καταγραφεί ακόμη\nΡωτήστε την, παρακαλώ, πώς είναι",
-  "partnerLineNotificationPartner": "Σύντροφος"
+  "partnerLineNotificationPartner": "Σύντροφος",
+  "partnerLineNotificationLinked": "Συνδεδεμένο"
 }

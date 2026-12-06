@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Nachricht an deinen Partner",
   "partnerLineNotificationMessageDescription": "Dein Partner erhält diese Nachricht über LINE",
   "partnerLineNotificationDefaultMessage": "Die Einnahme des Medikaments wurde heute noch nicht eingetragen\nFrag sie doch kurz, wie es ihr geht",
-  "partnerLineNotificationPartner": "Partner"
+  "partnerLineNotificationPartner": "Partner",
+  "partnerLineNotificationLinked": "Verbunden"
 }

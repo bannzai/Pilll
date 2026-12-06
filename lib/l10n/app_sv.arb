@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Meddelandet som din partner får",
   "partnerLineNotificationMessageDescription": "Din partner får det här meddelandet via LINE",
   "partnerLineNotificationDefaultMessage": "Dagens medicin har inte registrerats ännu\nFråga gärna hur hon mår",
-  "partnerLineNotificationPartner": "Partner"
+  "partnerLineNotificationPartner": "Partner",
+  "partnerLineNotificationLinked": "Ansluten"
 }

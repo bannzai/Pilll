@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "هغه پیغام چې ستاسو ملګری به یې ترلاسه کړي",
   "partnerLineNotificationMessageDescription": "ستاسو ملګري ته به دا پیغام د LINE له لارې ورسېږي",
   "partnerLineNotificationDefaultMessage": "د نن ورځې د درملو اخیستل لا نه دي ثبت شوي\nمهرباني وکړئ د هغې پوښتنه وکړئ",
-  "partnerLineNotificationPartner": "د ژوند ملګری"
+  "partnerLineNotificationPartner": "د ژوند ملګری",
+  "partnerLineNotificationLinked": "نښلول شوی"
 }

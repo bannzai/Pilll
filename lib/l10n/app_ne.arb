@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "तपाईंको पार्टनरले पाउने सन्देश",
   "partnerLineNotificationMessageDescription": "तपाईंको साथीले यो सन्देश LINE मा प्राप्त गर्नुहुनेछ",
   "partnerLineNotificationDefaultMessage": "आजको औषधि खाएको विवरण अझै टिपिएको छैन\nकृपया उहाँको हालखबर सोध्नुहोस्",
-  "partnerLineNotificationPartner": "जीवनसाथी"
+  "partnerLineNotificationPartner": "जीवनसाथी",
+  "partnerLineNotificationLinked": "जोडिएको छ"
 }

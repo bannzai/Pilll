@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Таны хамтрагчид очих зурвас",
   "partnerLineNotificationMessageDescription": "Таны хамтрагч энэ зурвасыг LINE-ээр хүлээн авна",
   "partnerLineNotificationDefaultMessage": "Өнөөдрийн эм уусныг хараахан тэмдэглээгүй байна\nБие нь ямар байгааг асуугаарай",
-  "partnerLineNotificationPartner": "Хань"
+  "partnerLineNotificationPartner": "Хань",
+  "partnerLineNotificationLinked": "Холбогдсон"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "আপনার সঙ্গী যে বার্তাটি পাবেন",
   "partnerLineNotificationMessageDescription": "আপনার সঙ্গী LINE-এ এই বার্তাটি পাবেন",
   "partnerLineNotificationDefaultMessage": "আজকের ওষুধ খাওয়ার তথ্য এখনও নথিভুক্ত হয়নি\nদয়া করে একটু খোঁজ নিন",
-  "partnerLineNotificationPartner": "সঙ্গী"
+  "partnerLineNotificationPartner": "সঙ্গী",
+  "partnerLineNotificationLinked": "সংযুক্ত আছে"
 }

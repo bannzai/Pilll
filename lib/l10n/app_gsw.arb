@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Nachricht, wo din Partner überchunnt",
   "partnerLineNotificationMessageDescription": "Din Partner überchunnt die Nachricht uf LINE",
   "partnerLineNotificationDefaultMessage": "S Medikament vo hüt isch no nöd iitreit\nFrag si doch churz, wie s ire gaht",
-  "partnerLineNotificationPartner": "Partner"
+  "partnerLineNotificationPartner": "Partner",
+  "partnerLineNotificationLinked": "Verbunde"
 }

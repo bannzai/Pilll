@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "ข้อความที่จะส่งถึงคู่ของคุณ",
   "partnerLineNotificationMessageDescription": "คู่ของคุณจะได้รับข้อความนี้ทาง LINE ค่ะ",
   "partnerLineNotificationDefaultMessage": "ยังไม่มีบันทึกการทานยาของวันนี้ค่ะ\nลองถามไถ่เธอสักนิดนะคะ",
-  "partnerLineNotificationPartner": "คู่รัก"
+  "partnerLineNotificationPartner": "คู่รัก",
+  "partnerLineNotificationLinked": "เชื่อมต่อแล้ว"
 }

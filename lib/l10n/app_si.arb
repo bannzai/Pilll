@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "ඔබේ සහකරුට ලැබෙන පණිවිඩය",
   "partnerLineNotificationMessageDescription": "ඔබේ සහකරුට හෝ සහකාරියට මෙම පණිවිඩය LINE හරහා ලැබේ",
   "partnerLineNotificationDefaultMessage": "අද ඖෂධය ගත් බව තවම සටහන් කර නැහැ\nකරුණාකර ඇයගේ සුවදුක් විමසන්න",
-  "partnerLineNotificationPartner": "සහකරු හෝ සහකාරිය"
+  "partnerLineNotificationPartner": "සහකරු හෝ සහකාරිය",
+  "partnerLineNotificationLinked": "සම්බන්ධ කර ඇත"
 }

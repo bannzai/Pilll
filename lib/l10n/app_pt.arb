@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Mensagem que seu parceiro receberá",
   "partnerLineNotificationMessageDescription": "Sua parceria receberá esta mensagem pelo LINE",
   "partnerLineNotificationDefaultMessage": "O uso do medicamento de hoje ainda não foi registrado\nPergunte como ela está",
-  "partnerLineNotificationPartner": "Parceiro(a)"
+  "partnerLineNotificationPartner": "Parceiro(a)",
+  "partnerLineNotificationLinked": "Conexão ativa"
 }

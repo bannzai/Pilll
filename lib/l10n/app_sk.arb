@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Správa, ktorú dostane váš partner",
   "partnerLineNotificationMessageDescription": "Váš partner dostane túto správu cez LINE",
   "partnerLineNotificationDefaultMessage": "Dnešné užitie lieku ešte nie je zaznamenané\nProsím, opýtajte sa jej, ako sa má",
-  "partnerLineNotificationPartner": "Partner"
+  "partnerLineNotificationPartner": "Partner",
+  "partnerLineNotificationLinked": "Prepojené"
 }

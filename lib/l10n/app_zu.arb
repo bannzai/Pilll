@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Umlayezo ozotholwa umuntu othandana naye",
   "partnerLineNotificationMessageDescription": "Umlingani wakho uzothola lo mlayezo ku-LINE",
   "partnerLineNotificationDefaultMessage": "Ukuphuza umuthi wanamuhla akukakabhalwa phansi\nSicela umbuze ukuthi unjani",
-  "partnerLineNotificationPartner": "Umlingani"
+  "partnerLineNotificationPartner": "Umlingani",
+  "partnerLineNotificationLinked": "Kuxhunyiwe"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ ਮਿਲਣ ਵਾਲਾ ਸੁਨੇਹਾ",
   "partnerLineNotificationMessageDescription": "ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ ਇਹ ਸੁਨੇਹਾ LINE 'ਤੇ ਮਿਲੇਗਾ",
   "partnerLineNotificationDefaultMessage": "ਅੱਜ ਦੀ ਦਵਾਈ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਹਾਲੇ ਦਰਜ ਨਹੀਂ ਹੋਇਆ\nਕਿਰਪਾ ਕਰਕੇ ਉਨ੍ਹਾਂ ਦਾ ਹਾਲ ਪੁੱਛ ਲਓ",
-  "partnerLineNotificationPartner": "ਜੀਵਨ ਸਾਥੀ"
+  "partnerLineNotificationPartner": "ਜੀਵਨ ਸਾਥੀ",
+  "partnerLineNotificationLinked": "ਕਨੈਕਟ ਹੈ"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Mesej yang akan diterima pasangan anda",
   "partnerLineNotificationMessageDescription": "Pasangan anda akan menerima mesej ini melalui LINE",
   "partnerLineNotificationDefaultMessage": "Pengambilan ubat hari ini belum direkodkan\nSila tanya khabarnya",
-  "partnerLineNotificationPartner": "Pasangan"
+  "partnerLineNotificationPartner": "Pasangan",
+  "partnerLineNotificationLinked": "Disambungkan"
 }

@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "Паведамленне, якое атрымае ваш партнёр",
   "partnerLineNotificationMessageDescription": "Ваш партнёр атрымае гэтае паведамленне ў LINE",
   "partnerLineNotificationDefaultMessage": "Сённяшні прыём лекаў яшчэ не адзначаны\nКалі ласка, пацікаўцеся, як яе справы",
-  "partnerLineNotificationPartner": "Партнёр"
+  "partnerLineNotificationPartner": "Партнёр",
+  "partnerLineNotificationLinked": "Звязана"
 }

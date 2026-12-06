@@ -604,5 +604,6 @@
   "partnerLineNotificationMessage": "შეტყობინება, რომელსაც თქვენი პარტნიორი მიიღებს",
   "partnerLineNotificationMessageDescription": "თქვენი პარტნიორი ამ შეტყობინებას LINE-ით მიიღებს",
   "partnerLineNotificationDefaultMessage": "დღევანდელი წამლის მიღება ჯერ არ არის აღრიცხული\nგთხოვთ, ჰკითხოთ, როგორ არის",
-  "partnerLineNotificationPartner": "პარტნიორი"
+  "partnerLineNotificationPartner": "პარტნიორი",
+  "partnerLineNotificationLinked": "დაკავშირებულია"
 }
