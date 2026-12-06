@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "إذا لم يُسجَّل تناول حبة اليوم بحلول وقت الإشعار، فسنرسل إشعارًا واحدًا يوميًا إلى شريككِ عبر LINE.",
   "partnerLineNotificationTime": "وقت إشعار الشريك",
   "partnerLineNotificationTimeDescription": "سنُبلغ شريككِ إذا لم يُسجَّل تناول الحبة بحلول هذا الوقت",
-  "partnerLineNotificationMessage": "الرسالة التي تصل إلى شريككِ"
+  "partnerLineNotificationMessage": "الرسالة التي تصل إلى شريككِ",
+  "partnerLineNotificationMessageDescription": "ستصل هذه الرسالة إلى شريككِ عبر LINE"
 }

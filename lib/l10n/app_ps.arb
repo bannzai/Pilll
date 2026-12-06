@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "که د خبرتیا تر وخته د نن ورځې د ګولۍ اخیستل ثبت شوي نه وي، ستاسو ملګري ته به د LINE له لارې په ورځ کې یو خبرتیا ولېږل شي.",
   "partnerLineNotificationTime": "ملګري ته د خبر ورکولو وخت",
   "partnerLineNotificationTimeDescription": "که تر دې وخته د ګولۍ اخیستل ثبت شوي نه وي، ستاسو ملګري ته به خبر ورکړو.",
-  "partnerLineNotificationMessage": "هغه پیغام چې ستاسو ملګری به یې ترلاسه کړي"
+  "partnerLineNotificationMessage": "هغه پیغام چې ستاسو ملګری به یې ترلاسه کړي",
+  "partnerLineNotificationMessageDescription": "ستاسو ملګري ته به دا پیغام د LINE له لارې ورسېږي"
 }

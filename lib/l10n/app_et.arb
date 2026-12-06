@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Kui tänase pilli võtmine pole teavituse ajaks kirjas, saadame su partnerile LINE’is ühe teavituse päevas.",
   "partnerLineNotificationTime": "Partneri teavitamise aeg",
   "partnerLineNotificationTimeDescription": "Kui selleks ajaks pole pilli võtmist kirja pandud, anname su partnerile teada.",
-  "partnerLineNotificationMessage": "Sõnum, mille su partner saab"
+  "partnerLineNotificationMessage": "Sõnum, mille su partner saab",
+  "partnerLineNotificationMessageDescription": "Sinu partner saab selle sõnumi LINE'is"
 }

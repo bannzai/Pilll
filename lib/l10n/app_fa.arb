@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "اگر مصرف قرص امروز تا زمان اعلان ثبت نشده باشد، روزی یک اعلان از طریق LINE برای شریک زندگی‌تان ارسال می‌شود.",
   "partnerLineNotificationTime": "زمان اطلاع به شریک زندگی",
   "partnerLineNotificationTimeDescription": "اگر تا این ساعت مصرف قرص ثبت نشده باشد، به شریک زندگی شما اطلاع می‌دهیم.",
-  "partnerLineNotificationMessage": "پیامی که شریک زندگی شما دریافت می‌کند"
+  "partnerLineNotificationMessage": "پیامی که شریک زندگی شما دریافت می‌کند",
+  "partnerLineNotificationMessageDescription": "شریک شما این پیام را در LINE دریافت می‌کند"
 }

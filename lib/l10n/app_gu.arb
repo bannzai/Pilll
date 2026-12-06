@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "સૂચનાના સમય સુધીમાં આજની ગોળી લીધી હોવાની નોંધ ન થઈ હોય, તો તમારા પાર્ટનરને LINE પર દિવસમાં એક સૂચના મોકલવામાં આવશે.",
   "partnerLineNotificationTime": "સાથીને જાણ કરવાનો સમય",
   "partnerLineNotificationTimeDescription": "આ સમય સુધી ગોળી લીધી હોવાની નોંધ ન હોય તો તમારા સાથીને જાણ કરવામાં આવશે.",
-  "partnerLineNotificationMessage": "તમારા સાથીને મળનારો સંદેશ"
+  "partnerLineNotificationMessage": "તમારા સાથીને મળનારો સંદેશ",
+  "partnerLineNotificationMessageDescription": "તમારા સાથીને આ સંદેશ LINE પર મળશે"
 }

@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "If today’s pill hasn’t been recorded by the notification time, we’ll send your partner one notification a day on LINE.",
   "partnerLineNotificationTime": "Time to notify your partner",
   "partnerLineNotificationTimeDescription": "Your partner will be notified if you haven't recorded taking your pill by this time.",
-  "partnerLineNotificationMessage": "Message your partner will receive"
+  "partnerLineNotificationMessage": "Message your partner will receive",
+  "partnerLineNotificationMessageDescription": "Your partner will receive this message on LINE"
 }

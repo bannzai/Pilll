@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Si a l’hora de l’avís encara no has registrat la píndola d’avui, enviarem un avís al dia a la teva parella per LINE.",
   "partnerLineNotificationTime": "Hora d’avisar la parella",
   "partnerLineNotificationTimeDescription": "Si a aquesta hora no has registrat la presa de la píndola, avisarem la teva parella.",
-  "partnerLineNotificationMessage": "Missatge que rebrà la teva parella"
+  "partnerLineNotificationMessage": "Missatge que rebrà la teva parella",
+  "partnerLineNotificationMessageDescription": "La teva parella rebrà aquest missatge per LINE"
 }

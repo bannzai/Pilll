@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Dacă pilula de azi nu este înregistrată până la ora notificării, vom trimite partenerului sau partenerei tale o notificare pe zi prin LINE.",
   "partnerLineNotificationTime": "Ora de anunțare a partenerului",
   "partnerLineNotificationTimeDescription": "Dacă până la această oră nu este înregistrată luarea pilulei, îți vom anunța partenerul.",
-  "partnerLineNotificationMessage": "Mesajul pe care îl va primi partenerul tău"
+  "partnerLineNotificationMessage": "Mesajul pe care îl va primi partenerul tău",
+  "partnerLineNotificationMessageDescription": "Partenerul tău va primi acest mesaj pe LINE"
 }

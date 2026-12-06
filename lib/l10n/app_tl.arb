@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Kung hindi pa po nakatala ang pag-inom ninyo ng pildoras ngayong araw sa oras ng abiso, magpapadala kami ng isang abiso bawat araw sa LINE ng kapareha ninyo.",
   "partnerLineNotificationTime": "Oras ng pag-abiso sa inyong kapareha",
   "partnerLineNotificationTimeDescription": "Aabisuhan ang inyong kapareha kung wala pang tala ng pag-inom ng pildoras sa oras na ito.",
-  "partnerLineNotificationMessage": "Mensahe na matatanggap ng inyong kapareha"
+  "partnerLineNotificationMessage": "Mensahe na matatanggap ng inyong kapareha",
+  "partnerLineNotificationMessageDescription": "Matatanggap ng kapareha ninyo ang mensaheng ito sa LINE"
 }

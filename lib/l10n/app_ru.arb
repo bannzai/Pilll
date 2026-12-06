@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Если к моменту уведомления приём сегодняшней таблетки не будет отмечен, мы отправим вашему партнёру одно уведомление в день через LINE.",
   "partnerLineNotificationTime": "Время уведомления партнёра",
   "partnerLineNotificationTimeDescription": "Если к этому времени приём таблетки не будет записан, мы уведомим вашего партнёра.",
-  "partnerLineNotificationMessage": "Сообщение, которое получит ваш партнёр"
+  "partnerLineNotificationMessage": "Сообщение, которое получит ваш партнёр",
+  "partnerLineNotificationMessageDescription": "Ваш партнёр получит это сообщение в LINE"
 }

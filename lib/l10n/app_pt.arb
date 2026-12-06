@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Se a pílula de hoje não estiver registrada até o horário do aviso, enviaremos uma notificação por dia para seu parceiro ou sua parceira pelo LINE.",
   "partnerLineNotificationTime": "Horário para avisar seu parceiro",
   "partnerLineNotificationTimeDescription": "Avisaremos sua parceria se você não registrar que tomou a pílula até este horário.",
-  "partnerLineNotificationMessage": "Mensagem que seu parceiro receberá"
+  "partnerLineNotificationMessage": "Mensagem que seu parceiro receberá",
+  "partnerLineNotificationMessageDescription": "Sua parceria receberá esta mensagem pelo LINE"
 }

@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "ຖ້າຍັງບໍ່ໄດ້ບັນທຶກການກິນຢາເມັດຂອງມື້ນີ້ເມື່ອເຖິງເວລາແຈ້ງເຕືອນ ຈະສົ່ງການແຈ້ງເຕືອນຫາຄູ່ຂອງທ່ານຜ່ານ LINE ມື້ລະເທື່ອ.",
   "partnerLineNotificationTime": "ເວລາແຈ້ງໃຫ້ຄູ່ຮັກຮູ້",
   "partnerLineNotificationTimeDescription": "ຈະແຈ້ງໃຫ້ຄູ່ຂອງທ່ານຊາບ ຖ້າຮອດເວລານີ້ແລ້ວຍັງບໍ່ມີບັນທຶກການກິນຢາເມັດ.",
-  "partnerLineNotificationMessage": "ຂໍ້ຄວາມທີ່ຄູ່ຂອງທ່ານຈະໄດ້ຮັບ"
+  "partnerLineNotificationMessage": "ຂໍ້ຄວາມທີ່ຄູ່ຂອງທ່ານຈະໄດ້ຮັບ",
+  "partnerLineNotificationMessageDescription": "ຄູ່ຂອງທ່ານຈະໄດ້ຮັບຂໍ້ຄວາມນີ້ຜ່ານ LINE"
 }

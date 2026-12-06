@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "የዛሬው ክኒን መወሰዱ እስከ ማሳወቂያው ሰዓት ካልተመዘገበ፣ ለአጋርዎ በLINE በቀን አንድ ጊዜ ማሳወቂያ ይላካል።",
   "partnerLineNotificationTime": "ለአጋርዎ ማሳወቂያ ሰዓት",
   "partnerLineNotificationTimeDescription": "በዚህ ሰዓት ክኒን መውሰድ ካልተመዘገበ፣ ለአጋርዎ እናሳውቃለን።",
-  "partnerLineNotificationMessage": "ለአጋርዎ የሚደርስ መልዕክት"
+  "partnerLineNotificationMessage": "ለአጋርዎ የሚደርስ መልዕክት",
+  "partnerLineNotificationMessageDescription": "ይህ መልዕክት ለአጋርዎ በLINE ይደርሳል"
 }

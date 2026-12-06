@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Ef inntaka pillunnar í dag hefur ekki verið skráð þegar tilkynningartíminn rennur upp, sendum við maka þínum eina tilkynningu á dag í LINE.",
   "partnerLineNotificationTime": "Tími til að láta maka vita",
   "partnerLineNotificationTimeDescription": "Við látum maka þinn vita ef ekki hefur verið skráð að pillan hafi verið tekin fyrir þennan tíma.",
-  "partnerLineNotificationMessage": "Skilaboð sem maki þinn fær"
+  "partnerLineNotificationMessage": "Skilaboð sem maki þinn fær",
+  "partnerLineNotificationMessageDescription": "Maki þinn fær þessi skilaboð í LINE"
 }

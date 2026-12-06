@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Wenn d Iinahm vo de hütige Pille bis zur Erinnerigsziit nöd iitreit isch, schicked mir dim Partner oder dinere Partnerin einisch am Tag e Nachricht über LINE.",
   "partnerLineNotificationTime": "Ziit, zum dim Partner Bscheid z gäh",
   "partnerLineNotificationTimeDescription": "Mir säged dim Partner Bscheid, wänn bis zu dere Ziit kei Pillen-Iinahm iitreit isch.",
-  "partnerLineNotificationMessage": "Nachricht, wo din Partner überchunnt"
+  "partnerLineNotificationMessage": "Nachricht, wo din Partner überchunnt",
+  "partnerLineNotificationMessageDescription": "Din Partner überchunnt die Nachricht uf LINE"
 }

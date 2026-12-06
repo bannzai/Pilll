@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Jos tämän päivän pillerin ottamista ei ole kirjattu ilmoitusaikaan mennessä, lähetämme kumppanillesi yhden ilmoituksen päivässä LINEssa.",
   "partnerLineNotificationTime": "Kumppanille ilmoittamisen aika",
   "partnerLineNotificationTimeDescription": "Ilmoitamme kumppanillesi, jos pillerin ottamista ei ole kirjattu tähän mennessä.",
-  "partnerLineNotificationMessage": "Viesti, jonka kumppanisi saa"
+  "partnerLineNotificationMessage": "Viesti, jonka kumppanisi saa",
+  "partnerLineNotificationMessageDescription": "Kumppanisi saa tämän viestin LINEssa"
 }

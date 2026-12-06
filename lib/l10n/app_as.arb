@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "জাননী দিয়াৰ সময়লৈকে আজিৰ পিল খোৱাৰ তথ্য ৰেকৰ্ড নোহোৱা থাকিলে, আপোনাৰ সংগীৰ LINE-লৈ দিনটোত এবাৰ জাননী পঠোৱা হ’ব।",
   "partnerLineNotificationTime": "সংগীক জনোৱাৰ সময়",
   "partnerLineNotificationTimeDescription": "এই সময়ৰ ভিতৰত আপুনি পিল খোৱাৰ তথ্য নথিভুক্ত নকৰিলে আপোনাৰ সংগীক জনোৱা হ’ব।",
-  "partnerLineNotificationMessage": "আপোনাৰ সংগীয়ে পোৱা বাৰ্তা"
+  "partnerLineNotificationMessage": "আপোনাৰ সংগীয়ে পোৱা বাৰ্তা",
+  "partnerLineNotificationMessageDescription": "এই বাৰ্তাটো আপোনাৰ সংগীয়ে LINEত লাভ কৰিব"
 }

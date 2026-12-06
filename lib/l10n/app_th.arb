@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "หากถึงเวลาแจ้งเตือนแล้วแต่ยังไม่มีบันทึกการทานยาเม็ดของวันนี้ ระบบจะส่งการแจ้งเตือนไปยัง LINE ของคู่ของคุณวันละหนึ่งครั้งค่ะ",
   "partnerLineNotificationTime": "เวลาแจ้งคู่รัก",
   "partnerLineNotificationTimeDescription": "หากถึงเวลานี้แล้วยังไม่มีบันทึกการทานยา เราจะแจ้งให้คู่ของคุณทราบค่ะ",
-  "partnerLineNotificationMessage": "ข้อความที่จะส่งถึงคู่ของคุณ"
+  "partnerLineNotificationMessage": "ข้อความที่จะส่งถึงคู่ของคุณ",
+  "partnerLineNotificationMessageDescription": "คู่ของคุณจะได้รับข้อความนี้ทาง LINE ค่ะ"
 }

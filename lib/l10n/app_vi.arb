@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "Nếu đến giờ thông báo mà hôm nay vẫn chưa ghi nhận việc uống thuốc, chúng tôi sẽ gửi một thông báo mỗi ngày đến LINE của người đồng hành cùng bạn.",
   "partnerLineNotificationTime": "Giờ thông báo cho bạn đời",
   "partnerLineNotificationTimeDescription": "Nếu đến giờ này chưa có ghi chép về việc uống thuốc, chúng tôi sẽ thông báo cho người đồng hành của bạn.",
-  "partnerLineNotificationMessage": "Tin nhắn mà người bạn đời của bạn sẽ nhận"
+  "partnerLineNotificationMessage": "Tin nhắn mà người bạn đời của bạn sẽ nhận",
+  "partnerLineNotificationMessageDescription": "Người đồng hành của bạn sẽ nhận được tin nhắn này qua LINE"
 }

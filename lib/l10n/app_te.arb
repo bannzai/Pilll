@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "నోటిఫికేషన్ సమయానికి ఈ రోజు మాత్ర తీసుకున్నట్లు నమోదు కాకపోతే, మీ భాగస్వామికి LINE ద్వారా రోజుకు ఒక నోటిఫికేషన్ పంపబడుతుంది.",
   "partnerLineNotificationTime": "భాగస్వామికి తెలియజేసే సమయం",
   "partnerLineNotificationTimeDescription": "ఈ సమయానికి మాత్ర తీసుకున్నట్లు నమోదు లేకపోతే, మీ భాగస్వామికి తెలియజేస్తాం.",
-  "partnerLineNotificationMessage": "మీ భాగస్వామికి అందే సందేశం"
+  "partnerLineNotificationMessage": "మీ భాగస్వామికి అందే సందేశం",
+  "partnerLineNotificationMessageDescription": "మీ భాగస్వామికి ఈ సందేశం LINE ద్వారా అందుతుంది"
 }

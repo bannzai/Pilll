@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "បើមិនទាន់បានកត់ត្រាការលេបថ្នាំគ្រាប់ថ្ងៃនេះនៅពេលដល់ម៉ោងជូនដំណឹងទេ យើងនឹងផ្ញើការជូនដំណឹងមួយដងក្នុងមួយថ្ងៃទៅដៃគូរបស់អ្នកតាម LINE។",
   "partnerLineNotificationTime": "ម៉ោងជូនដំណឹងទៅដៃគូ",
   "partnerLineNotificationTimeDescription": "យើងនឹងជូនដំណឹងដល់ដៃគូរបស់អ្នក ប្រសិនបើមិនទាន់មានកំណត់ត្រាថាបានលេបថ្នាំគ្រាប់ត្រឹមម៉ោងនេះ។",
-  "partnerLineNotificationMessage": "សារដែលដៃគូរបស់អ្នកនឹងទទួលបាន"
+  "partnerLineNotificationMessage": "សារដែលដៃគូរបស់អ្នកនឹងទទួលបាន",
+  "partnerLineNotificationMessageDescription": "ដៃគូរបស់អ្នកនឹងទទួលបានសារនេះតាម LINE"
 }

@@ -601,5 +601,6 @@
   "partnerLineNotificationDescription": "জানানোর সময় পর্যন্ত আজকের পিল খাওয়ার তথ্য নথিভুক্ত না থাকলে, আপনার সঙ্গীর LINE-এ দিনে একটি বিজ্ঞপ্তি পাঠানো হবে।",
   "partnerLineNotificationTime": "সঙ্গীকে জানানোর সময়",
   "partnerLineNotificationTimeDescription": "এই সময়ের মধ্যে পিল খাওয়ার রেকর্ড না থাকলে আপনার সঙ্গীকে জানানো হবে।",
-  "partnerLineNotificationMessage": "আপনার সঙ্গী যে বার্তাটি পাবেন"
+  "partnerLineNotificationMessage": "আপনার সঙ্গী যে বার্তাটি পাবেন",
+  "partnerLineNotificationMessageDescription": "আপনার সঙ্গী LINE-এ এই বার্তাটি পাবেন"
 }
