@@ -81,24 +81,29 @@ class MockStatusBar extends StatelessWidget {
                     ),
                   ),
                 const SizedBox(width: 6),
-                Container(
-                  width: 24,
-                  height: 12,
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: TextColor.main, width: 1),
-                    borderRadius: BorderRadius.circular(3),
-                  ),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Container(width: 15, color: TextColor.main),
-                  ),
-                ),
-                Container(
-                  width: 2,
-                  height: 5,
-                  margin: const EdgeInsets.only(left: 1),
-                  decoration: const BoxDecoration(color: TextColor.main),
+                // バッテリーの本体と端子。端子は本体の上下中央に付くため、下揃えの電波強度バーとは別の Row で中央に揃える。
+                Row(
+                  children: [
+                    Container(
+                      width: 24,
+                      height: 12,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: TextColor.main, width: 1),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(width: 15, color: TextColor.main),
+                      ),
+                    ),
+                    Container(
+                      width: 2,
+                      height: 5,
+                      margin: const EdgeInsets.only(left: 1),
+                      decoration: const BoxDecoration(color: TextColor.main),
+                    ),
+                  ],
                 ),
               ],
             ),

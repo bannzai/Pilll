@@ -53,14 +53,20 @@ GitHub Actions（`.github/workflows/appstore-screenshots-ja-landscape.yml`。Lin
 ```sh
 gh workflow run appstore-screenshots-ja-landscape.yml --ref <ブランチ>
 gh run download <run ID> -n ja-landscape-screenshots -D scripts/generate_screenshots/artifacts/ja-landscape
+# ここまでが成功してから、apply_variant.sh main が置いた縦長の画像を消して横長の 8 枚だけにする
+find fastlane/screenshots/ja -maxdepth 1 -type f -name '*.png' -delete
 cp cpp/assets/ja-appstore-202607/*.png scripts/generate_screenshots/artifacts/ja-landscape/*.png fastlane/screenshots/ja/
 ```
+
+workflow は生成した PNG から alpha チャンネルを除去する（App Store Connect は alpha 付きのスクリーンショットを受け付けない）。
 
 手元で生成する時は、フォントを取得してからハーネスを実行する:
 
 ```sh
 bash scripts/generate_screenshots/fetch_fonts.sh
 SCREENSHOT_DEVICE=iphone65-landscape flutter test test/appstore_screenshot/generate_screenshots_test.dart
+# ハーネスの PNG は alpha チャンネル付きなので除去する
+for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do magick "$png" -alpha remove -alpha off "$png"; done
 ```
 
 **前提（この worktree に無い場合は用意が必要。すべて gitignore 済みのシークレット/設定）:**

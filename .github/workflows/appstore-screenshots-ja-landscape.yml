@@ -46,7 +46,14 @@ jobs:
         env:
           SCREENSHOT_DEVICE: iphone65-landscape
         run: flutter test test/appstore_screenshot/generate_screenshots_test.dart
-      - name: Verify dimensions
+      # Flutter の toByteData(format: png) は alpha チャンネル付きの PNG を書き出す。App Store Connect は alpha 付きの
+      # スクリーンショットを受け付けない（capture_duo_screenshots.sh の simctl の PNG と同じ扱い）ため除去する。
+      - name: Remove alpha channel
+        run: |
+          for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do
+            convert "$png" -alpha remove -alpha off "$png"
+          done
+      - name: Verify dimensions and alpha
         run: |
           count=0
           for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do
@@ -56,6 +63,13 @@ jobs:
               echo "寸法が 2688 x 1242 ではありません: $png ($size)" >&2
               exit 1
             fi
+            channels="$(identify -format '%[channels]' "$png")"
+            case "$channels" in
+              *a*)
+                echo "alpha チャンネルが残っています: $png ($channels)" >&2
+                exit 1
+                ;;
+            esac
             count=$((count + 1))
           done
           # 生成する枚数は lib/features/appstore_screenshot/screenshot_variant.dart の japaneseLandscapeExtraPages の要素数
