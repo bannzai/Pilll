@@ -7,12 +7,24 @@ import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/partner_line_notification/page.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
+import 'package:pilll/provider/partner_line_link.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/environment.dart';
 
+/// 設定の行を押した時に、パートナーへの LINE 通知の設定画面を開いてよいかを返す。
+/// プレミアムかトライアル中なら開く。どちらでもなくても、パートナーとの連携が残っている
+/// (partnerLineLinkedDateTime が null でない) なら、連携をやめられるように開く。
+bool canOpenPartnerLineNotificationPage({
+  required bool isTrial,
+  required bool isPremium,
+  required DateTime? partnerLineLinkedDateTime,
+}) {
+  return isTrial || isPremium || partnerLineLinkedDateTime != null;
+}
+
 /// 設定画面の、パートナーの LINE へ飲み忘れを知らせる機能の行。
-/// プレミアムかトライアル中ならその設定画面を開き、どちらでもなければプレミアムの紹介を表示する。
+/// 押した時に canOpenPartnerLineNotificationPage が true なら設定画面を開き、false ならプレミアムの紹介を表示する。
 /// Remote Config の partnerLineNotificationEnabled が false の間は、開発用ビルドを除いて何も表示しない。
 /// 表示しない時に区切り線だけが残らないよう、行の下の区切り線もこの Widget が持つ。
 class PartnerLineNotificationRow extends ConsumerWidget {
@@ -60,12 +72,18 @@ class PartnerLineNotificationRow extends ConsumerWidget {
               fontSize: 14,
             ),
           ),
-          onTap: () {
+          onTap: () async {
             analytics.logEvent(name: 'did_select_partner_line_notification');
-            if (isTrial || isPremium) {
-              Navigator.of(context).push(PartnerLineNotificationPageRoute.route());
+            if (canOpenPartnerLineNotificationPage(
+              isTrial: isTrial,
+              isPremium: isPremium,
+              // プレミアムでもトライアル中でもない時だけ、連携が残っているかをサーバーに聞く。聞けなかった時は連携なしとして扱う
+              partnerLineLinkedDateTime:
+                  isTrial || isPremium ? null : await ref.read(partnerLineLinkedDateTimeProvider.future).catchError((_) => null),
+            )) {
+              if (context.mounted) Navigator.of(context).push(PartnerLineNotificationPageRoute.route());
             } else {
-              showPremiumIntroductionSheet(context, source: PaywallSource.settingsPartnerLineNotificationRow);
+              if (context.mounted) showPremiumIntroductionSheet(context, source: PaywallSource.settingsPartnerLineNotificationRow);
             }
           },
         ),

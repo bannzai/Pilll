@@ -71,6 +71,40 @@ void main() {
     });
   });
 
+  group('#canOpenPartnerLineNotificationPage', () {
+    test('プレミアムなら、連携が無くても true', () {
+      expect(
+          canOpenPartnerLineNotificationPage(
+              isTrial: false, isPremium: true, partnerLineLinkedDateTime: null),
+          isTrue);
+    });
+
+    test('トライアル中なら、連携が無くても true', () {
+      expect(
+          canOpenPartnerLineNotificationPage(
+              isTrial: true, isPremium: false, partnerLineLinkedDateTime: null),
+          isTrue);
+    });
+
+    test('プレミアムでもトライアル中でもなく、連携も無ければ false', () {
+      expect(
+          canOpenPartnerLineNotificationPage(
+              isTrial: false,
+              isPremium: false,
+              partnerLineLinkedDateTime: null),
+          isFalse);
+    });
+
+    test('プレミアムでもトライアル中でもなくても、連携が残っていれば true (連携をやめられるようにする)', () {
+      expect(
+          canOpenPartnerLineNotificationPage(
+              isTrial: false,
+              isPremium: false,
+              partnerLineLinkedDateTime: DateTime.utc(2026, 12, 5)),
+          isTrue);
+    });
+  });
+
   group('#PremiumBadge', () {
     testWidgets('プレミアムのユーザーにはプレミアムのバッジを表示しない', (tester) async {
       await tester.pumpWidget(subject(isTrial: false, isPremium: true));
