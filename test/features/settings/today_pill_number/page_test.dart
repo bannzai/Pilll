@@ -162,5 +162,46 @@ void main() {
         },
       );
     });
+
+    group('最初に表示するピルシート', () {
+      testWidgets('initialSelectedPill が null の時は、今までどおり 1 枚目を最初に表示する',
+          (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1200, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await pumpPageIgnoringPillSheetOverflow(
+            tester, buildPage(initialSelectedPill: null));
+
+        expect(
+            tester
+                .widget<PageView>(find.byType(PageView))
+                .controller
+                ?.initialPage,
+            0);
+      });
+
+      testWidgets('initialSelectedPill が 2 枚目の 3 番の時は、選択済みのピルがある 2 枚目を最初に表示する',
+          (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1200, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await pumpPageIgnoringPillSheetOverflow(
+          tester,
+          buildPage(initialSelectedPill: (
+            pillSheetPageIndex: 1,
+            pillNumberInPillSheet: 3
+          )),
+        );
+
+        expect(
+            tester
+                .widget<PageView>(find.byType(PageView))
+                .controller
+                ?.initialPage,
+            1);
+      });
+    });
   });
 }

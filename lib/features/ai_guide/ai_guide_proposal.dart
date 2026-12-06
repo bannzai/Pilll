@@ -110,6 +110,9 @@ AIGuideProposal aiGuideProposal({
       switch (answer['endKind']) {
         case 'notSpecified':
           endDate = null;
+        case 'dayCount' when dayCount is int && (dayCount < 1 || dayCount > PillSheetGroupRestDurationDomain.maxRestDurationDays):
+          // モデルが返した極端な日数では日付の計算が ArgumentError になるため、計算の前に選べる範囲かを見る
+          return AIGuideProposalInvalid(message: L.aiGuideResumeDateOutOfRange);
         case 'dayCount' when dayCount is int:
           // 「5日間休む」は書いた日から数えた日数として読む。服用お休みの開始日は最後に飲んだ日の翌日で、飲み忘れが続いていると今日より前になるため
           endDate = (restDurationBeginDate.isBefore(today()) ? today() : restDurationBeginDate).addDays(dayCount);

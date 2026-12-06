@@ -336,6 +336,26 @@ void main() {
                 .message,
             L.aiGuideResumeDateOutOfRange);
       });
+      test('日数が負の時は選べない日付として返す', () {
+        expect(
+            (beginRestDuration(
+              endKind: 'dayCount',
+              dayCount: -1,
+              date: null,
+            ) as AIGuideProposalInvalid)
+                .message,
+            L.aiGuideResumeDateOutOfRange);
+      });
+      test('日付の計算ができないほど大きな日数でも、例外にならず選べない日付として返す', () {
+        expect(
+            (beginRestDuration(
+              endKind: 'dayCount',
+              dayCount: 100000000000,
+              date: null,
+            ) as AIGuideProposalInvalid)
+                .message,
+            L.aiGuideResumeDateOutOfRange);
+      });
       test('飲み忘れが続いて開始日が今日より前の時も、日数は今日から数える', () {
         final pillSheetGroup = buildPillSheetGroup(
           pillSheetAppearanceMode: PillSheetAppearanceMode.number,

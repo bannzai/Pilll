@@ -14,12 +14,16 @@ class SettingTodayPillNumberPillSheetList extends HookConsumerWidget {
   final Function(int pageIndex, int pillNumberInPillSheet) markSelected;
   final PillSheetAppearanceMode pillSheetAppearanceMode;
 
+  /// 最初に表示するピルシートの index。選択済みのピルがあるピルシートを最初に見せるために渡す
+  final int initialPageIndex;
+
   const SettingTodayPillNumberPillSheetList({
     super.key,
     required this.pillSheetTypes,
     required this.selectedTodayPillNumberIntoPillSheet,
     required this.markSelected,
     required this.pillSheetAppearanceMode,
+    required this.initialPageIndex,
   });
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -29,6 +33,7 @@ class SettingTodayPillNumberPillSheetList extends HookConsumerWidget {
       builder: (context, constraints) => HookBuilder(
         builder: (context) {
           final pageController = usePageController(
+            initialPage: initialPageIndex,
             viewportFraction: (PillSheetViewLayout.width + 20) / constraints.maxWidth,
             keys: [constraints.maxWidth],
           );
