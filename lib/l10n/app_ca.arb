@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
   "partnerLineNotificationTitle": "Avisar la teva parella per LINE",
   "partnerLineNotificationRowDescription": "El dia que no prenguis la píndola, avisarem la teva parella per LINE",
-  "partnerLineNotificationDescription": "Si a l’hora de l’avís encara no has registrat la píndola d’avui, enviarem un avís al dia a la teva parella per LINE."
+  "partnerLineNotificationDescription": "Si a l’hora de l’avís encara no has registrat la píndola d’avui, enviarem un avís al dia a la teva parella per LINE.",
+  "partnerLineNotificationTime": "Hora d’avisar la parella"
 }

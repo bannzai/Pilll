@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą",
   "partnerLineNotificationTitle": "Praneškite partneriui per LINE",
   "partnerLineNotificationRowDescription": "Tą dieną, kai pamiršite išgerti piliulę, pranešime jūsų partneriui per LINE",
-  "partnerLineNotificationDescription": "Jei iki pranešimo laiko šiandienos piliulės vartojimas nebus pažymėtas, jūsų partneriui per LINE išsiųsime po vieną pranešimą per dieną."
+  "partnerLineNotificationDescription": "Jei iki pranešimo laiko šiandienos piliulės vartojimas nebus pažymėtas, jūsų partneriui per LINE išsiųsime po vieną pranešimą per dieną.",
+  "partnerLineNotificationTime": "Laikas pranešti partneriui"
 }

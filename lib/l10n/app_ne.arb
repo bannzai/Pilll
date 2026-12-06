@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "एपमा अहिले मर्मतसम्भार भइरहेको छ\nकृपया केही बेर पर्खनुहोस्\nर फेरि प्रयास गर्नुहोस्",
   "partnerLineNotificationTitle": "LINE मार्फत आफ्नो साथीलाई जानकारी दिनुहोस्",
   "partnerLineNotificationRowDescription": "चक्की खान छुटेको दिन तपाईंको साथीलाई LINE मार्फत जानकारी दिइनेछ",
-  "partnerLineNotificationDescription": "सूचना दिने समयसम्म आजको चक्की खाएको रेकर्ड नभएमा, तपाईंको पार्टनरलाई LINE मार्फत दिनमा एउटा सूचना पठाइनेछ।"
+  "partnerLineNotificationDescription": "सूचना दिने समयसम्म आजको चक्की खाएको रेकर्ड नभएमा, तपाईंको पार्टनरलाई LINE मार्फत दिनमा एउटा सूचना पठाइनेछ।",
+  "partnerLineNotificationTime": "साथीलाई जानकारी दिने समय"
 }

@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត",
   "partnerLineNotificationTitle": "ជូនដំណឹងដល់ដៃគូតាម LINE",
   "partnerLineNotificationRowDescription": "នៅថ្ងៃដែលអ្នកភ្លេចលេបថ្នាំគ្រាប់ យើងនឹងជូនដំណឹងដល់ដៃគូរបស់អ្នកតាម LINE",
-  "partnerLineNotificationDescription": "បើមិនទាន់បានកត់ត្រាការលេបថ្នាំគ្រាប់ថ្ងៃនេះនៅពេលដល់ម៉ោងជូនដំណឹងទេ យើងនឹងផ្ញើការជូនដំណឹងមួយដងក្នុងមួយថ្ងៃទៅដៃគូរបស់អ្នកតាម LINE។"
+  "partnerLineNotificationDescription": "បើមិនទាន់បានកត់ត្រាការលេបថ្នាំគ្រាប់ថ្ងៃនេះនៅពេលដល់ម៉ោងជូនដំណឹងទេ យើងនឹងផ្ញើការជូនដំណឹងមួយដងក្នុងមួយថ្ងៃទៅដៃគូរបស់អ្នកតាម LINE។",
+  "partnerLineNotificationTime": "ម៉ោងជូនដំណឹងទៅដៃគូ"
 }

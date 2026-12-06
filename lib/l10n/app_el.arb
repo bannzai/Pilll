@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά",
   "partnerLineNotificationTitle": "Ειδοποίηση συντρόφου μέσω LINE",
   "partnerLineNotificationRowDescription": "Την ημέρα που δεν παίρνετε το χάπι σας, ειδοποιούμε τον σύντροφό σας μέσω LINE",
-  "partnerLineNotificationDescription": "Αν η λήψη του σημερινού χαπιού δεν έχει καταγραφεί έως την ώρα ειδοποίησης, θα στέλνουμε μία ειδοποίηση την ημέρα στον σύντροφό σας μέσω LINE."
+  "partnerLineNotificationDescription": "Αν η λήψη του σημερινού χαπιού δεν έχει καταγραφεί έως την ώρα ειδοποίησης, θα στέλνουμε μία ειδοποίηση την ημέρα στον σύντροφό σας μέσω LINE.",
+  "partnerLineNotificationTime": "Ώρα ειδοποίησης του συντρόφου"
 }

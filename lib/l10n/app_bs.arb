@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo",
   "partnerLineNotificationTitle": "Obavijestite partnera putem LINE-a",
   "partnerLineNotificationRowDescription": "Na dan kada zaboravite uzeti pilulu, Vaš partner će dobiti obavijest putem LINE-a",
-  "partnerLineNotificationDescription": "Ako do vremena za obavijest današnje uzimanje pilule nije zabilježeno, Vašem partneru ćemo poslati jednu obavijest dnevno putem LINE-a."
+  "partnerLineNotificationDescription": "Ako do vremena za obavijest današnje uzimanje pilule nije zabilježeno, Vašem partneru ćemo poslati jednu obavijest dnevno putem LINE-a.",
+  "partnerLineNotificationTime": "Vrijeme obavještavanja partnera"
 }

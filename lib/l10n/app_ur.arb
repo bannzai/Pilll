@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "ایپ کی دیکھ بھال جاری ہے\nبراہِ کرم کچھ دیر انتظار کریں\nاور دوبارہ کوشش کریں",
   "partnerLineNotificationTitle": "LINE پر اپنے ساتھی کو اطلاع دیں",
   "partnerLineNotificationRowDescription": "جس دن گولی لینا رہ جائے، اُس دن آپ کے ساتھی کو LINE پر اطلاع دی جائے گی",
-  "partnerLineNotificationDescription": "اگر اطلاع کے وقت تک آج کی گولی لینے کا ریکارڈ درج نہ ہو، تو آپ کے ساتھی کو LINE پر دن میں ایک اطلاع بھیجی جائے گی۔"
+  "partnerLineNotificationDescription": "اگر اطلاع کے وقت تک آج کی گولی لینے کا ریکارڈ درج نہ ہو، تو آپ کے ساتھی کو LINE پر دن میں ایک اطلاع بھیجی جائے گی۔",
+  "partnerLineNotificationTime": "ساتھی کو اطلاع دینے کا وقت"
 }

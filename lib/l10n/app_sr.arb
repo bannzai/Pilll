@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново",
   "partnerLineNotificationTitle": "Обавестите партнера путем LINE",
   "partnerLineNotificationRowDescription": "На дан када не узмете пилулу, обавестићемо Вашег партнера преко LINE-а",
-  "partnerLineNotificationDescription": "Ако до времена за обавештење није забележено узимање данашње пилуле, Вашем партнеру ћемо послати једно обавештење дневно преко LINE-а."
+  "partnerLineNotificationDescription": "Ако до времена за обавештење није забележено узимање данашње пилуле, Вашем партнеру ћемо послати једно обавештење дневно преко LINE-а.",
+  "partnerLineNotificationTime": "Време за обавештавање партнера"
 }

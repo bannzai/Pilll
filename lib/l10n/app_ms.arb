@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
   "partnerLineNotificationTitle": "Maklumkan pasangan anda melalui LINE",
   "partnerLineNotificationRowDescription": "Pada hari anda terlupa mengambil pil, pasangan anda akan dimaklumkan melalui LINE",
-  "partnerLineNotificationDescription": "Jika pengambilan pil hari ini belum direkodkan apabila tiba waktu pemberitahuan, kami akan menghantar satu pemberitahuan sehari kepada pasangan anda melalui LINE."
+  "partnerLineNotificationDescription": "Jika pengambilan pil hari ini belum direkodkan apabila tiba waktu pemberitahuan, kami akan menghantar satu pemberitahuan sehari kepada pasangan anda melalui LINE.",
+  "partnerLineNotificationTime": "Masa untuk memaklumkan pasangan"
 }

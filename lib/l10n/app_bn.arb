@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "অ্যাপটি এখন রক্ষণাবেক্ষণের জন্য বন্ধ আছে\nঅনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে\nআবার চেষ্টা করুন",
   "partnerLineNotificationTitle": "LINE-এ সঙ্গীকে জানান",
   "partnerLineNotificationRowDescription": "যেদিন আপনি পিল খেতে ভুলে যান, সেদিন আপনার সঙ্গীকে LINE-এ জানানো হবে",
-  "partnerLineNotificationDescription": "জানানোর সময় পর্যন্ত আজকের পিল খাওয়ার তথ্য নথিভুক্ত না থাকলে, আপনার সঙ্গীর LINE-এ দিনে একটি বিজ্ঞপ্তি পাঠানো হবে।"
+  "partnerLineNotificationDescription": "জানানোর সময় পর্যন্ত আজকের পিল খাওয়ার তথ্য নথিভুক্ত না থাকলে, আপনার সঙ্গীর LINE-এ দিনে একটি বিজ্ঞপ্তি পাঠানো হবে।",
+  "partnerLineNotificationTime": "সঙ্গীকে জানানোর সময়"
 }

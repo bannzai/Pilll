@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Қосымшада қазір техникалық қызмет көрсету жүріп жатыр\nБіраз күтіп\nқайта байқап көріңіз",
   "partnerLineNotificationTitle": "Серігіңізге LINE арқылы хабарлаңыз",
   "partnerLineNotificationRowDescription": "Таблетканы қабылдауды ұмытып кеткен күні серігіңізге LINE арқылы хабарлаймыз",
-  "partnerLineNotificationDescription": "Хабарлау уақытына дейін бүгінгі таблетканы қабылдау тіркелмесе, серіктесіңізге LINE арқылы күніне бір хабарлама жіберіледі."
+  "partnerLineNotificationDescription": "Хабарлау уақытына дейін бүгінгі таблетканы қабылдау тіркелмесе, серіктесіңізге LINE арқылы күніне бір хабарлама жіберіледі.",
+  "partnerLineNotificationTime": "Серіктеске хабарлау уақыты"
 }

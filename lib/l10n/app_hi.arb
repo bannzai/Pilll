@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "ऐप में अभी रखरखाव का काम चल रहा है\nकृपया थोड़ी देर प्रतीक्षा करें\nऔर फिर से कोशिश करें",
   "partnerLineNotificationTitle": "LINE पर अपने साथी को सूचित करें",
   "partnerLineNotificationRowDescription": "जिस दिन गोली लेना छूट जाए, उस दिन आपके पार्टनर को LINE पर सूचना भेजी जाएगी",
-  "partnerLineNotificationDescription": "सूचना के समय तक आज की गोली लेने का रिकॉर्ड दर्ज न होने पर, आपके पार्टनर को LINE पर दिन में एक सूचना भेजी जाएगी।"
+  "partnerLineNotificationDescription": "सूचना के समय तक आज की गोली लेने का रिकॉर्ड दर्ज न होने पर, आपके पार्टनर को LINE पर दिन में एक सूचना भेजी जाएगी।",
+  "partnerLineNotificationTime": "साथी को सूचित करने का समय"
 }

@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "O aplicativo está em manutenção\nAguarde um pouco\ne tente novamente",
   "partnerLineNotificationTitle": "Avisar seu parceiro pelo LINE",
   "partnerLineNotificationRowDescription": "No dia em que você não tomar a pílula, avisaremos seu parceiro pelo LINE",
-  "partnerLineNotificationDescription": "Se a pílula de hoje não estiver registrada até o horário do aviso, enviaremos uma notificação por dia para seu parceiro ou sua parceira pelo LINE."
+  "partnerLineNotificationDescription": "Se a pílula de hoje não estiver registrada até o horário do aviso, enviaremos uma notificação por dia para seu parceiro ou sua parceira pelo LINE.",
+  "partnerLineNotificationTime": "Horário para avisar seu parceiro"
 }

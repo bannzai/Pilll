@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Aplikacioni është aktualisht në mirëmbajtje\nJu lutemi, prisni pak\ndhe provoni përsëri",
   "partnerLineNotificationTitle": "Njoftoni partnerin përmes LINE",
   "partnerLineNotificationRowDescription": "Ditën kur nuk e merrni pilulën, do ta njoftojmë partnerin tuaj përmes LINE",
-  "partnerLineNotificationDescription": "Nëse marrja e pilulës së sotme nuk është regjistruar deri në orën e njoftimit, do t’i dërgojmë partnerit ose partneres suaj një njoftim në ditë në LINE."
+  "partnerLineNotificationDescription": "Nëse marrja e pilulës së sotme nuk është regjistruar deri në orën e njoftimit, do t’i dërgojmë partnerit ose partneres suaj një njoftim në ditë në LINE.",
+  "partnerLineNotificationTime": "Ora për të njoftuar partnerin"
 }

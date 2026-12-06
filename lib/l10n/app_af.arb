@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Die app is tans vir onderhoud gesluit\nWag asseblief 'n rukkie\nen probeer dan weer",
   "partnerLineNotificationTitle": "Laat jou maat via LINE weet",
   "partnerLineNotificationRowDescription": "Op dae wanneer jy jou pil nie geneem het nie, stuur ons ’n kennisgewing na jou maat se LINE",
-  "partnerLineNotificationDescription": "As vandag se pil nog nie teen die kennisgewingstyd aangeteken is nie, stuur ons een kennisgewing per dag na jou maat se LINE."
+  "partnerLineNotificationDescription": "As vandag se pil nog nie teen die kennisgewingstyd aangeteken is nie, stuur ons een kennisgewing per dag na jou maat se LINE.",
+  "partnerLineNotificationTime": "Tyd om jou maat in kennis te stel"
 }

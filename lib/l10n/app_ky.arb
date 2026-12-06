@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз",
   "partnerLineNotificationTitle": "Өнөктөшүңүзгө LINE аркылуу кабарлаңыз",
   "partnerLineNotificationRowDescription": "Таблетканы ичүүнү унуткан күнү өнөктөшүңүзгө LINE аркылуу кабарлайбыз",
-  "partnerLineNotificationDescription": "Билдирүү убактысына чейин бүгүнкү таблетканы ичкениңиз катталбаса, өнөктөшүңүзгө LINE аркылуу күнүнө бир билдирүү жөнөтүлөт."
+  "partnerLineNotificationDescription": "Билдирүү убактысына чейин бүгүнкү таблетканы ичкениңиз катталбаса, өнөктөшүңүзгө LINE аркылуу күнүнө бир билдирүү жөнөтүлөт.",
+  "partnerLineNotificationTime": "Өнөктөшкө кабарлоо убактысы"
 }

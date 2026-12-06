@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Ứng dụng đang được bảo trì\nVui lòng đợi một lát\nrồi thử lại",
   "partnerLineNotificationTitle": "Thông báo cho bạn đời qua LINE",
   "partnerLineNotificationRowDescription": "Vào ngày bạn quên uống thuốc, chúng tôi sẽ báo cho người đồng hành của bạn qua LINE",
-  "partnerLineNotificationDescription": "Nếu đến giờ thông báo mà hôm nay vẫn chưa ghi nhận việc uống thuốc, chúng tôi sẽ gửi một thông báo mỗi ngày đến LINE của người đồng hành cùng bạn."
+  "partnerLineNotificationDescription": "Nếu đến giờ thông báo mà hôm nay vẫn chưa ghi nhận việc uống thuốc, chúng tôi sẽ gửi một thông báo mỗi ngày đến LINE của người đồng hành cùng bạn.",
+  "partnerLineNotificationTime": "Giờ thông báo cho bạn đời"
 }

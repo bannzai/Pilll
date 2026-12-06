@@ -598,5 +598,6 @@
   "maintenanceDefaultMessage": "Viðhald stendur nú yfir á appinu\nBíddu aðeins\nog reyndu svo aftur",
   "partnerLineNotificationTitle": "Láta maka þinn vita í gegnum LINE",
   "partnerLineNotificationRowDescription": "Ef þú gleymir að taka pilluna látum við maka þinn vita í LINE þann dag",
-  "partnerLineNotificationDescription": "Ef inntaka pillunnar í dag hefur ekki verið skráð þegar tilkynningartíminn rennur upp, sendum við maka þínum eina tilkynningu á dag í LINE."
+  "partnerLineNotificationDescription": "Ef inntaka pillunnar í dag hefur ekki verið skráð þegar tilkynningartíminn rennur upp, sendum við maka þínum eina tilkynningu á dag í LINE.",
+  "partnerLineNotificationTime": "Tími til að láta maka vita"
 }
