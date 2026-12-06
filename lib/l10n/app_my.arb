@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ဒီနေ့ ဆေးသောက်ထားကြောင်း မမှတ်တမ်းတင်ရသေးပါ\nကျေးဇူးပြုပြီး သူ့အခြေအနေကို မေးကြည့်ပေးပါ",
   "partnerLineNotificationPartner": "လက်တွဲဖော်",
   "partnerLineNotificationLinked": "ချိတ်ဆက်ထားပါသည်",
-  "partnerLineNotificationNotLinked": "မချိတ်ဆက်ရသေးပါ"
+  "partnerLineNotificationNotLinked": "မချိတ်ဆက်ရသေးပါ",
+  "partnerLineNotificationInvite": "လက်တွဲဖော်ကို ဖိတ်ခေါ်ပါ"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ଆଜିର ଔଷଧ ଖାଇବାର ତଥ୍ୟ ଏପର୍ଯ୍ୟନ୍ତ ଲେଖାଯାଇନାହିଁ\nଦୟାକରି ତାଙ୍କ ଖବର ପଚାରନ୍ତୁ",
   "partnerLineNotificationPartner": "ଜୀବନସାଥୀ",
   "partnerLineNotificationLinked": "ସଂଯୁକ୍ତ ଅଛି",
-  "partnerLineNotificationNotLinked": "ସଂଯୋଗ ହୋଇନାହିଁ"
+  "partnerLineNotificationNotLinked": "ସଂଯୋଗ ହୋଇନାହିଁ",
+  "partnerLineNotificationInvite": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଆମନ୍ତ୍ରଣ କରନ୍ତୁ"
 }

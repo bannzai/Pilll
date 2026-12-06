@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ఈ రోజు మందు తీసుకున్నట్లు ఇంకా నమోదు కాలేదు\nదయచేసి ఆమెను పలకరించి ఎలా ఉన్నారో అడగండి",
   "partnerLineNotificationPartner": "జీవిత భాగస్వామి",
   "partnerLineNotificationLinked": "కనెక్ట్ అయింది",
-  "partnerLineNotificationNotLinked": "అనుసంధానించబడలేదు"
+  "partnerLineNotificationNotLinked": "అనుసంధానించబడలేదు",
+  "partnerLineNotificationInvite": "మీ భాగస్వామిని ఆహ్వానించండి"
 }

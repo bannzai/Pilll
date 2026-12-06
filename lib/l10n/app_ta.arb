@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "இன்றைய மருந்தை எடுத்துக்கொண்டது இன்னும் பதிவு செய்யப்படவில்லை\nதயவுசெய்து அவரிடம் நலம் விசாரியுங்கள்",
   "partnerLineNotificationPartner": "இணையர்",
   "partnerLineNotificationLinked": "இணைக்கப்பட்டுள்ளது",
-  "partnerLineNotificationNotLinked": "இணைக்கப்படவில்லை"
+  "partnerLineNotificationNotLinked": "இணைக்கப்படவில்லை",
+  "partnerLineNotificationInvite": "உங்கள் துணையை அழையுங்கள்"
 }

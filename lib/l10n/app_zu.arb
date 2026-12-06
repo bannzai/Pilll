@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Ukuphuza umuthi wanamuhla akukakabhalwa phansi\nSicela umbuze ukuthi unjani",
   "partnerLineNotificationPartner": "Umlingani",
   "partnerLineNotificationLinked": "Kuxhunyiwe",
-  "partnerLineNotificationNotLinked": "Akukaxhunyaniswa"
+  "partnerLineNotificationNotLinked": "Akukaxhunyaniswa",
+  "partnerLineNotificationInvite": "Sicela umeme umlingani wakho"
 }

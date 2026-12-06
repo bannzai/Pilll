@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Przyjęcie dzisiejszego leku nie zostało jeszcze zapisane\nZapytaj ją, jak się czuje",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Połączono",
-  "partnerLineNotificationNotLinked": "Niepołączone"
+  "partnerLineNotificationNotLinked": "Niepołączone",
+  "partnerLineNotificationInvite": "Zaproś partnera"
 }

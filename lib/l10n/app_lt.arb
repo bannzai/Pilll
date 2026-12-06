@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Šiandienos vaisto vartojimas dar nepažymėtas\nPrašome pasiteirauti, kaip ji laikosi",
   "partnerLineNotificationPartner": "Partneris",
   "partnerLineNotificationLinked": "Susieta",
-  "partnerLineNotificationNotLinked": "Nesusieta"
+  "partnerLineNotificationNotLinked": "Nesusieta",
+  "partnerLineNotificationInvite": "Pakvieskite partnerį"
 }

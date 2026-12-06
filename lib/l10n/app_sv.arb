@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Dagens medicin har inte registrerats ännu\nFråga gärna hur hon mår",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Ansluten",
-  "partnerLineNotificationNotLinked": "Inte kopplat"
+  "partnerLineNotificationNotLinked": "Inte kopplat",
+  "partnerLineNotificationInvite": "Bjud in din partner"
 }

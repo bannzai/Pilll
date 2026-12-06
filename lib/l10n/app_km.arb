@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ការលេបថ្នាំថ្ងៃនេះមិនទាន់បានកត់ត្រាទេ\nសូមសួរនាំពីសុខទុក្ខរបស់គាត់",
   "partnerLineNotificationPartner": "ដៃគូ",
   "partnerLineNotificationLinked": "បានភ្ជាប់",
-  "partnerLineNotificationNotLinked": "មិនទាន់បានភ្ជាប់"
+  "partnerLineNotificationNotLinked": "មិនទាន់បានភ្ជាប់",
+  "partnerLineNotificationInvite": "អញ្ជើញដៃគូរបស់អ្នក"
 }

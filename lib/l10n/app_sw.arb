@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Matumizi ya dawa ya leo bado hayajarekodiwa\nTafadhali muulize anaendeleaje",
   "partnerLineNotificationPartner": "Mwenza",
   "partnerLineNotificationLinked": "Imeunganishwa",
-  "partnerLineNotificationNotLinked": "Haijaunganishwa"
+  "partnerLineNotificationNotLinked": "Haijaunganishwa",
+  "partnerLineNotificationInvite": "Mwalike mwenzi wako"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Pengambilan ubat hari ini belum direkodkan\nSila tanya khabarnya",
   "partnerLineNotificationPartner": "Pasangan",
   "partnerLineNotificationLinked": "Disambungkan",
-  "partnerLineNotificationNotLinked": "Belum dipautkan"
+  "partnerLineNotificationNotLinked": "Belum dipautkan",
+  "partnerLineNotificationInvite": "Jemput pasangan anda"
 }

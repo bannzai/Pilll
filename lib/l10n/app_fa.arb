@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "مصرف داروی امروز هنوز ثبت نشده است\nلطفاً حال او را بپرسید",
   "partnerLineNotificationPartner": "شریک زندگی",
   "partnerLineNotificationLinked": "متصل است",
-  "partnerLineNotificationNotLinked": "متصل نشده"
+  "partnerLineNotificationNotLinked": "متصل نشده",
+  "partnerLineNotificationInvite": "دعوت از شریک زندگی"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Minum obat hari ini belum dicatat\nTanyakan kabarnya, ya",
   "partnerLineNotificationPartner": "Pasangan",
   "partnerLineNotificationLinked": "Terhubung",
-  "partnerLineNotificationNotLinked": "Belum terhubung"
+  "partnerLineNotificationNotLinked": "Belum terhubung",
+  "partnerLineNotificationInvite": "Undang pasangan Anda"
 }

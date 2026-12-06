@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "آج کی دوا لینے کا اندراج ابھی نہیں ہوا\nبراہِ کرم ان کی خیریت دریافت کریں",
   "partnerLineNotificationPartner": "شریکِ حیات",
   "partnerLineNotificationLinked": "منسلک ہے",
-  "partnerLineNotificationNotLinked": "منسلک نہیں"
+  "partnerLineNotificationNotLinked": "منسلک نہیں",
+  "partnerLineNotificationInvite": "اپنے ساتھی کو دعوت دیں"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Dnešní užití léku ještě není zaznamenáno\nZeptejte se jí prosím, jak se má",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Propojeno",
-  "partnerLineNotificationNotLinked": "Nepropojeno"
+  "partnerLineNotificationNotLinked": "Nepropojeno",
+  "partnerLineNotificationInvite": "Pozvat partnera"
 }

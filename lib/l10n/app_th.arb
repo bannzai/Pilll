@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ยังไม่มีบันทึกการทานยาของวันนี้ค่ะ\nลองถามไถ่เธอสักนิดนะคะ",
   "partnerLineNotificationPartner": "คู่รัก",
   "partnerLineNotificationLinked": "เชื่อมต่อแล้ว",
-  "partnerLineNotificationNotLinked": "ยังไม่ได้เชื่อมต่อ"
+  "partnerLineNotificationNotLinked": "ยังไม่ได้เชื่อมต่อ",
+  "partnerLineNotificationInvite": "เชิญคู่ของคุณ"
 }

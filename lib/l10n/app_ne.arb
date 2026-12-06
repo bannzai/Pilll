@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "आजको औषधि खाएको विवरण अझै टिपिएको छैन\nकृपया उहाँको हालखबर सोध्नुहोस्",
   "partnerLineNotificationPartner": "जीवनसाथी",
   "partnerLineNotificationLinked": "जोडिएको छ",
-  "partnerLineNotificationNotLinked": "लिङ्क गरिएको छैन"
+  "partnerLineNotificationNotLinked": "लिङ्क गरिएको छैन",
+  "partnerLineNotificationInvite": "आफ्नो साथीलाई निम्तो दिनुहोस्"
 }

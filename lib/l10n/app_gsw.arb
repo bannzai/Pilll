@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "S Medikament vo hüt isch no nöd iitreit\nFrag si doch churz, wie s ire gaht",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Verbunde",
-  "partnerLineNotificationNotLinked": "Nöd verchnüpft"
+  "partnerLineNotificationNotLinked": "Nöd verchnüpft",
+  "partnerLineNotificationInvite": "Lad din Partner ii"
 }

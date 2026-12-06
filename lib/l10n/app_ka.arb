@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "დღევანდელი წამლის მიღება ჯერ არ არის აღრიცხული\nგთხოვთ, ჰკითხოთ, როგორ არის",
   "partnerLineNotificationPartner": "პარტნიორი",
   "partnerLineNotificationLinked": "დაკავშირებულია",
-  "partnerLineNotificationNotLinked": "დაკავშირებული არ არის"
+  "partnerLineNotificationNotLinked": "დაკავშირებული არ არის",
+  "partnerLineNotificationInvite": "პარტნიორის მოწვევა"
 }

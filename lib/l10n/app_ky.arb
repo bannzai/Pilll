@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Бүгүнкү дарыны ичүү азырынча каттала элек\nСураныч, анын ал-абалын сураңыз",
   "partnerLineNotificationPartner": "Өнөктөш",
   "partnerLineNotificationLinked": "Байланышкан",
-  "partnerLineNotificationNotLinked": "Байланыштырылган эмес"
+  "partnerLineNotificationNotLinked": "Байланыштырылган эмес",
+  "partnerLineNotificationInvite": "Өнөктөшүңүздү чакырыңыз"
 }

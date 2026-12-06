@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Өнөөдрийн эм уусныг хараахан тэмдэглээгүй байна\nБие нь ямар байгааг асуугаарай",
   "partnerLineNotificationPartner": "Хань",
   "partnerLineNotificationLinked": "Холбогдсон",
-  "partnerLineNotificationNotLinked": "Холбогдоогүй"
+  "partnerLineNotificationNotLinked": "Холбогдоогүй",
+  "partnerLineNotificationInvite": "Хамтрагчаа урина уу"
 }

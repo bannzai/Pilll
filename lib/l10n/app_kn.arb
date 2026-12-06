@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ಇಂದಿನ ಔಷಧ ಸೇವನೆಯ ಮಾಹಿತಿ ಇನ್ನೂ ದಾಖಲಾಗಿಲ್ಲ\nದಯವಿಟ್ಟು ಅವರ ಯೋಗಕ್ಷೇಮ ವಿಚಾರಿಸಿ",
   "partnerLineNotificationPartner": "ಸಂಗಾತಿ",
   "partnerLineNotificationLinked": "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ",
-  "partnerLineNotificationNotLinked": "ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ"
+  "partnerLineNotificationNotLinked": "ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ",
+  "partnerLineNotificationInvite": "ನಿಮ್ಮ ಸಂಗಾತಿಯನ್ನು ಆಹ್ವಾನಿಸಿ"
 }

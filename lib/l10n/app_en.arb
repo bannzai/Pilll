@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Today's medication hasn't been logged yet\nPlease check in with her",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Connected",
-  "partnerLineNotificationNotLinked": "Not linked"
+  "partnerLineNotificationNotLinked": "Not linked",
+  "partnerLineNotificationInvite": "Invite your partner"
 }

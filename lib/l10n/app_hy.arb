@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Այսօրվա դեղի ընդունումը դեռ չի գրանցվել\nԽնդրում ենք հարցնել, թե ինչպես է նա",
   "partnerLineNotificationPartner": "Զուգընկեր",
   "partnerLineNotificationLinked": "Կապակցված է",
-  "partnerLineNotificationNotLinked": "Կապակցված չէ"
+  "partnerLineNotificationNotLinked": "Կապակցված չէ",
+  "partnerLineNotificationInvite": "Հրավիրեք Ձեր զուգընկերոջը"
 }

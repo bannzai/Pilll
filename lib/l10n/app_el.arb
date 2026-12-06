@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Η σημερινή λήψη του φαρμάκου δεν έχει καταγραφεί ακόμη\nΡωτήστε την, παρακαλώ, πώς είναι",
   "partnerLineNotificationPartner": "Σύντροφος",
   "partnerLineNotificationLinked": "Συνδεδεμένο",
-  "partnerLineNotificationNotLinked": "Δεν έχει συνδεθεί"
+  "partnerLineNotificationNotLinked": "Δεν έχει συνδεθεί",
+  "partnerLineNotificationInvite": "Προσκαλέστε τον σύντροφό σας"
 }

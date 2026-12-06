@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Bugünkü dərman qəbulu hələ qeyd edilməyib\nZəhmət olmasa, halını soruşun",
   "partnerLineNotificationPartner": "Partnyor",
   "partnerLineNotificationLinked": "Əlaqələndirilib",
-  "partnerLineNotificationNotLinked": "Əlaqələndirilməyib"
+  "partnerLineNotificationNotLinked": "Əlaqələndirilməyib",
+  "partnerLineNotificationInvite": "Partnyorunuzu dəvət edin"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "נטילת התרופה של היום עדיין לא תועדה\nכדאי לשאול לשלומה",
   "partnerLineNotificationPartner": "בן או בת זוג",
   "partnerLineNotificationLinked": "מקושר",
-  "partnerLineNotificationNotLinked": "לא מקושר"
+  "partnerLineNotificationNotLinked": "לא מקושר",
+  "partnerLineNotificationInvite": "להזמין את בן או בת הזוג"
 }

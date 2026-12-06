@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Bugünkü ilaç alımı henüz kaydedilmedi\nLütfen ona nasıl olduğunu sorun",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Bağlandı",
-  "partnerLineNotificationNotLinked": "Bağlanmadı"
+  "partnerLineNotificationNotLinked": "Bağlanmadı",
+  "partnerLineNotificationInvite": "Partnerinizi davet edin"
 }

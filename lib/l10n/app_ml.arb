@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ഇന്നത്തെ മരുന്ന് കഴിച്ചത് ഇതുവരെ രേഖപ്പെടുത്തിയിട്ടില്ല\nദയവായി അവരുടെ വിശേഷം ചോദിക്കൂ",
   "partnerLineNotificationPartner": "പങ്കാളി",
   "partnerLineNotificationLinked": "ബന്ധിപ്പിച്ചിരിക്കുന്നു",
-  "partnerLineNotificationNotLinked": "ബന്ധിപ്പിച്ചിട്ടില്ല"
+  "partnerLineNotificationNotLinked": "ബന്ധിപ്പിച്ചിട്ടില്ല",
+  "partnerLineNotificationInvite": "പങ്കാളിയെ ക്ഷണിക്കൂ"
 }

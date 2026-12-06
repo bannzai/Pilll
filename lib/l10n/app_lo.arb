@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ການກິນຢາຂອງມື້ນີ້ຍັງບໍ່ໄດ້ບັນທຶກ\nກະລຸນາຖາມໄຖ່ວ່າລາວເປັນແນວໃດ",
   "partnerLineNotificationPartner": "ຄູ່ຮັກ",
   "partnerLineNotificationLinked": "ເຊື່ອມຕໍ່ແລ້ວ",
-  "partnerLineNotificationNotLinked": "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່"
+  "partnerLineNotificationNotLinked": "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່",
+  "partnerLineNotificationInvite": "ເຊີນຄູ່ຂອງທ່ານ"
 }

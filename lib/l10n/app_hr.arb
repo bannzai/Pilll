@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Današnje uzimanje lijeka još nije zabilježeno\nMolimo vas, pitajte je kako je",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Povezano",
-  "partnerLineNotificationNotLinked": "Nije povezano"
+  "partnerLineNotificationNotLinked": "Nije povezano",
+  "partnerLineNotificationInvite": "Pozovite partnera"
 }

@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "የዛሬው መድኃኒት እስካሁን አልተመዘገበም\nእባክዎ እንዴት እንደሆኑ ይጠይቋቸው",
   "partnerLineNotificationPartner": "የትዳር አጋር",
   "partnerLineNotificationLinked": "ተገናኝቷል",
-  "partnerLineNotificationNotLinked": "አልተገናኘም"
+  "partnerLineNotificationNotLinked": "አልተገናኘም",
+  "partnerLineNotificationInvite": "አጋርዎን ይጋብዙ"
 }

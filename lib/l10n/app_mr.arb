@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "आजचे औषध घेतल्याची नोंद अजून झालेली नाही\nकृपया त्यांची विचारपूस करा",
   "partnerLineNotificationPartner": "जोडीदार",
   "partnerLineNotificationLinked": "जोडलेले आहे",
-  "partnerLineNotificationNotLinked": "जोडलेले नाही"
+  "partnerLineNotificationNotLinked": "जोडलेले नाही",
+  "partnerLineNotificationInvite": "तुमच्या जोडीदाराला आमंत्रित करा"
 }

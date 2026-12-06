@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "今天的服药记录还没有填写\n请关心一下她吧",
   "partnerLineNotificationPartner": "伴侣",
   "partnerLineNotificationLinked": "已连接",
-  "partnerLineNotificationNotLinked": "未关联"
+  "partnerLineNotificationNotLinked": "未关联",
+  "partnerLineNotificationInvite": "邀请伴侣"
 }

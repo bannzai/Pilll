@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Сегодняшний приём лекарства ещё не отмечен\nПожалуйста, спросите, как у неё дела",
   "partnerLineNotificationPartner": "Партнёр",
   "partnerLineNotificationLinked": "Подключено",
-  "partnerLineNotificationNotLinked": "Не связано"
+  "partnerLineNotificationNotLinked": "Не связано",
+  "partnerLineNotificationInvite": "Пригласить партнёра"
 }

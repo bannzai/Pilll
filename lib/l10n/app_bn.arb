@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "আজকের ওষুধ খাওয়ার তথ্য এখনও নথিভুক্ত হয়নি\nদয়া করে একটু খোঁজ নিন",
   "partnerLineNotificationPartner": "সঙ্গী",
   "partnerLineNotificationLinked": "সংযুক্ত আছে",
-  "partnerLineNotificationNotLinked": "সংযুক্ত নয়"
+  "partnerLineNotificationNotLinked": "সংযুক্ত নয়",
+  "partnerLineNotificationInvite": "সঙ্গীকে আমন্ত্রণ জানান"
 }

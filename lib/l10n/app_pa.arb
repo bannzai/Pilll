@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "ਅੱਜ ਦੀ ਦਵਾਈ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਹਾਲੇ ਦਰਜ ਨਹੀਂ ਹੋਇਆ\nਕਿਰਪਾ ਕਰਕੇ ਉਨ੍ਹਾਂ ਦਾ ਹਾਲ ਪੁੱਛ ਲਓ",
   "partnerLineNotificationPartner": "ਜੀਵਨ ਸਾਥੀ",
   "partnerLineNotificationLinked": "ਕਨੈਕਟ ਹੈ",
-  "partnerLineNotificationNotLinked": "ਲਿੰਕ ਨਹੀਂ ਕੀਤਾ"
+  "partnerLineNotificationNotLinked": "ਲਿੰਕ ਨਹੀਂ ਕੀਤਾ",
+  "partnerLineNotificationInvite": "ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਸੱਦਾ ਦਿਓ"
 }

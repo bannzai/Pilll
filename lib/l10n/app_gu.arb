@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "આજની દવા લીધાની નોંધ હજી થઈ નથી\nકૃપા કરીને તેમની ખબર પૂછો",
   "partnerLineNotificationPartner": "જીવનસાથી",
   "partnerLineNotificationLinked": "જોડાયેલ છે",
-  "partnerLineNotificationNotLinked": "જોડાયેલ નથી"
+  "partnerLineNotificationNotLinked": "જોડાયેલ નથી",
+  "partnerLineNotificationInvite": "તમારા સાથીને આમંત્રિત કરો"
 }

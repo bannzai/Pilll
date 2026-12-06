@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "오늘 약을 먹은 기록이 아직 없어요\n가볍게 안부를 물어봐 주세요",
   "partnerLineNotificationPartner": "파트너",
   "partnerLineNotificationLinked": "연결됨",
-  "partnerLineNotificationNotLinked": "연결되지 않음"
+  "partnerLineNotificationNotLinked": "연결되지 않음",
+  "partnerLineNotificationInvite": "파트너 초대하기"
 }

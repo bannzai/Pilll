@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "لم يُسجَّل دواء اليوم بعد\nيرجى الاطمئنان عليها بكلمة لطيفة",
   "partnerLineNotificationPartner": "الشريك",
   "partnerLineNotificationLinked": "تم الربط",
-  "partnerLineNotificationNotLinked": "غير مرتبط"
+  "partnerLineNotificationNotLinked": "غير مرتبط",
+  "partnerLineNotificationInvite": "دعوة الشريك"
 }

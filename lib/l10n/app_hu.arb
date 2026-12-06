@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "A mai gyógyszer bevétele még nincs rögzítve\nKérdezd meg, hogy van",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Összekapcsolva",
-  "partnerLineNotificationNotLinked": "Nincs összekapcsolva"
+  "partnerLineNotificationNotLinked": "Nincs összekapcsolva",
+  "partnerLineNotificationInvite": "Hívd meg a párodat"
 }

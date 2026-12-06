@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Ekki hefur enn verið skráð að lyfið hafi verið tekið í dag\nSpurðu hana endilega hvernig henni líður",
   "partnerLineNotificationPartner": "Maki",
   "partnerLineNotificationLinked": "Tengt",
-  "partnerLineNotificationNotLinked": "Ekki tengt"
+  "partnerLineNotificationNotLinked": "Ekki tengt",
+  "partnerLineNotificationInvite": "Bjóddu maka þínum"
 }

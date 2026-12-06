@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "Dagens medicin er endnu ikke registreret\nSpørg gerne, hvordan hun har det",
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Forbundet",
-  "partnerLineNotificationNotLinked": "Ikke tilknyttet"
+  "partnerLineNotificationNotLinked": "Ikke tilknyttet",
+  "partnerLineNotificationInvite": "Inviter din partner"
 }

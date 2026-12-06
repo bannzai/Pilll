@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "د نن ورځې د درملو اخیستل لا نه دي ثبت شوي\nمهرباني وکړئ د هغې پوښتنه وکړئ",
   "partnerLineNotificationPartner": "د ژوند ملګری",
   "partnerLineNotificationLinked": "نښلول شوی",
-  "partnerLineNotificationNotLinked": "لا نه دی نښلول شوی"
+  "partnerLineNotificationNotLinked": "لا نه دی نښلول شوی",
+  "partnerLineNotificationInvite": "خپل ملګري ته بلنه ورکړئ"
 }

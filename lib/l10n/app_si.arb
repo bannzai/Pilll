@@ -606,5 +606,6 @@
   "partnerLineNotificationDefaultMessage": "අද ඖෂධය ගත් බව තවම සටහන් කර නැහැ\nකරුණාකර ඇයගේ සුවදුක් විමසන්න",
   "partnerLineNotificationPartner": "සහකරු හෝ සහකාරිය",
   "partnerLineNotificationLinked": "සම්බන්ධ කර ඇත",
-  "partnerLineNotificationNotLinked": "සම්බන්ධ කර නැත"
+  "partnerLineNotificationNotLinked": "සම්බන්ධ කර නැත",
+  "partnerLineNotificationInvite": "ඔබේ සහකරු හෝ සහකාරියට ආරාධනා කරන්න"
 }
