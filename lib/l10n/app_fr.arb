@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "À quel jour de votre cycle de prise de pilules commence la plaquette ?",
   "yazFlexBeginPillNumberPageNote": "Veuillez répondre selon le nombre de jours écoulés depuis la fin de la pause précédant le début de la plaquette",
   "yazFlexNextInputIsRestDuration": "À l’étape suivante, vous indiquerez votre pause précédente",
-  "maintenanceDefaultMessage": "L’application est en cours de maintenance\nVeuillez patienter un moment\npuis réessayer"
+  "maintenanceDefaultMessage": "L’application est en cours de maintenance\nVeuillez patienter un moment\npuis réessayer",
+  "partnerLineNotificationTitle": "Prévenir votre partenaire via LINE"
 }

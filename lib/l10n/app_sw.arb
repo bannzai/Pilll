@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Pakiti ya vidonge huanza siku ya ngapi ya mzunguko wa kumeza vidonge?",
   "yazFlexBeginPillNumberPageNote": "Tafadhali jibu kulingana na idadi ya siku zilizopita tangu mapumziko ya kabla ya kuanza pakiti ya vidonge yalipoisha",
   "yazFlexNextInputIsRestDuration": "Kisha, tafadhali weka kipindi cha awali cha mapumziko ya kumeza vidonge",
-  "maintenanceDefaultMessage": "Programu inafanyiwa matengenezo kwa sasa\nTafadhali subiri kwa muda\nkisha ujaribu tena"
+  "maintenanceDefaultMessage": "Programu inafanyiwa matengenezo kwa sasa\nTafadhali subiri kwa muda\nkisha ujaribu tena",
+  "partnerLineNotificationTitle": "Mjulishe mwenzi kupitia LINE"
 }

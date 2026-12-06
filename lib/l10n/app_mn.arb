@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Эм уух мөчлөгийн хэд дэх өдөр блистер эхэлж байна вэ?",
   "yazFlexBeginPillNumberPageNote": "Эмийн блистерийг эхлүүлэхийн өмнөх завсарлага дууссанаас хойш хэдэн өдөр өнгөрснийг үндэслэн хариулна уу",
   "yazFlexNextInputIsRestDuration": "Дараагийн алхамд өмнөх завсарлагаа оруулна",
-  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу"
+  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу",
+  "partnerLineNotificationTitle": "Хамтрагчдаа LINE-ээр мэдэгдэнэ үү"
 }

@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Kurią jūsų tablečių vartojimo ciklo dieną prasideda lizdinė plokštelė?",
   "yazFlexBeginPillNumberPageNote": "Atsakykite pagal tai, kiek dienų praėjo nuo pertraukos, buvusios prieš pradedant lizdinę plokštelę, pabaigos",
   "yazFlexNextInputIsRestDuration": "Toliau įvesite ankstesnę tablečių vartojimo pertrauką",
-  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą"
+  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą",
+  "partnerLineNotificationTitle": "Praneškite partneriui per LINE"
 }

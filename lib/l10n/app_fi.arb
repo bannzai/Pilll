@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Monesko ottokerta jaksossa liuskan ensimmäinen pilleri on?",
   "yazFlexBeginPillNumberPageNote": "Vastaa sen mukaan, montako päivää on kulunut ennen liuskan aloittamista pidetyn taukojakson päättymisestä",
   "yazFlexNextInputIsRestDuration": "Seuraavaksi voit lisätä edellisen taukojakson",
-  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen"
+  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen",
+  "partnerLineNotificationTitle": "Ilmoita kumppanillesi LINEssä"
 }

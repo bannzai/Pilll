@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Op welke dag van je pilcyclus begint de strip?",
   "yazFlexBeginPillNumberPageNote": "Beantwoord de vraag op basis van het aantal dagen sinds de stopweek vóór de start van de strip eindigde",
   "yazFlexNextInputIsRestDuration": "Hierna kun je je vorige stopweek invullen",
-  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw"
+  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw",
+  "partnerLineNotificationTitle": "Laat je partner via LINE weten"
 }

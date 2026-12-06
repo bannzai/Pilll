@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Həb vərəqinin başlanğıcı dövr üzrə neçənci qəbuldur?",
   "yazFlexBeginPillNumberPageNote": "Zəhmət olmasa, həb blisterinə başlamazdan əvvəlki fasilə bitəndən neçə gün keçdiyinə əsasən cavab verin",
   "yazFlexNextInputIsRestDuration": "Növbəti addımda əvvəlki fasilə müddətini daxil edin",
-  "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin"
+  "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin",
+  "partnerLineNotificationTitle": "Partnyorunuza LINE vasitəsilə bildirin"
 }

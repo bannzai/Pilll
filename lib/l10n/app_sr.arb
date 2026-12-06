@@ -595,5 +595,6 @@
   "yazFlexBeginPillNumberPageTitle": "Ког дана циклуса узимања пилула почиње блистер?",
   "yazFlexBeginPillNumberPageNote": "Молимо Вас, одговорите према броју дана од краја паузе пре почетка блистера",
   "yazFlexNextInputIsRestDuration": "Следеће ћете унети претходну паузу у узимању пилула",
-  "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново"
+  "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново",
+  "partnerLineNotificationTitle": "Обавестите партнера путем LINE"
 }
