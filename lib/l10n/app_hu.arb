@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Ez egy meghívó a Pilll-től. Nyisd meg az alábbi linket, és küldd el változtatás nélkül a LINE-on.\n{url}",
   "partnerLineNotificationRefresh": "Kapcsolat állapotának frissítése",
   "partnerLineNotificationUnlink": "Kapcsolat megszüntetése",
-  "partnerLineNotificationUnlinkConfirmTitle": "Megszüntetnéd a kapcsolatot a partnereddel?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Megszüntetnéd a kapcsolatot a partnereddel?",
+  "partnerLineNotificationUnlinkConfirmMessage": "A partnered többé nem kap értesítéseket a LINE-on"
 }

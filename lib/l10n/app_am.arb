@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "ከPilll የተላከ ግብዣ ነው። እባክዎ ከታች ያለውን አገናኝ ይክፈቱና በLINE እንዳለ ይላኩ።\n{url}",
   "partnerLineNotificationRefresh": "የግንኙነቱን ሁኔታ አድስ",
   "partnerLineNotificationUnlink": "ግንኙነቱን ያቋርጡ",
-  "partnerLineNotificationUnlinkConfirmTitle": "ከአጋርዎ ጋር ያለውን ግንኙነት ማቋረጥ ይፈልጋሉ?"
+  "partnerLineNotificationUnlinkConfirmTitle": "ከአጋርዎ ጋር ያለውን ግንኙነት ማቋረጥ ይፈልጋሉ?",
+  "partnerLineNotificationUnlinkConfirmMessage": "ለአጋርዎ በLINE የሚላኩ ማሳወቂያዎች ከእንግዲህ በኋላ አይደርሱም"
 }

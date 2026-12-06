@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "זו הזמנה מ־Pilll. יש לפתוח את הקישור שלמטה ולשלוח אותו כפי שהוא דרך LINE.\n{url}",
   "partnerLineNotificationRefresh": "רענון מצב החיבור",
   "partnerLineNotificationUnlink": "ביטול הקישור",
-  "partnerLineNotificationUnlinkConfirmTitle": "לנתק את הקישור עם בן או בת הזוג?"
+  "partnerLineNotificationUnlinkConfirmTitle": "לנתק את הקישור עם בן או בת הזוג?",
+  "partnerLineNotificationUnlinkConfirmMessage": "התראות לא יישלחו עוד לבן או לבת הזוג דרך LINE"
 }

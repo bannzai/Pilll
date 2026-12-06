@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Pilll에서 보낸 초대예요. 아래 링크를 열고 LINE에서 그대로 보내 주세요.\n{url}",
   "partnerLineNotificationRefresh": "연결 상태 새로고침",
   "partnerLineNotificationUnlink": "연결 해제하기",
-  "partnerLineNotificationUnlinkConfirmTitle": "파트너와의 연결을 해제할까요?"
+  "partnerLineNotificationUnlinkConfirmTitle": "파트너와의 연결을 해제할까요?",
+  "partnerLineNotificationUnlinkConfirmMessage": "파트너에게 LINE 알림이 더 이상 전달되지 않아요"
 }

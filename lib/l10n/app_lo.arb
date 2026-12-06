@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "ນີ້ແມ່ນຄຳເຊີນຈາກ Pilll. ກະລຸນາເປີດລິ້ງຂ້າງລຸ່ມ ແລ້ວສົ່ງຕໍ່ໃນ LINE ຕາມນັ້ນເລີຍ.\n{url}",
   "partnerLineNotificationRefresh": "ອັບເດດສະຖານະການເຊື່ອມຕໍ່",
   "partnerLineNotificationUnlink": "ຍົກເລີກການເຊື່ອມຕໍ່",
-  "partnerLineNotificationUnlinkConfirmTitle": "ຕ້ອງການຍົກເລີກການເຊື່ອມຕໍ່ກັບຄູ່ຂອງທ່ານບໍ?"
+  "partnerLineNotificationUnlinkConfirmTitle": "ຕ້ອງການຍົກເລີກການເຊື່ອມຕໍ່ກັບຄູ່ຂອງທ່ານບໍ?",
+  "partnerLineNotificationUnlinkConfirmMessage": "ຄູ່ຂອງທ່ານຈະບໍ່ໄດ້ຮັບການແຈ້ງເຕືອນຜ່ານ LINE ອີກແລ້ວ"
 }

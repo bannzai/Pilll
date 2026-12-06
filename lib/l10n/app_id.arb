@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Ini undangan dari Pilll. Silakan buka tautan di bawah dan kirimkan apa adanya melalui LINE.\n{url}",
   "partnerLineNotificationRefresh": "Perbarui status keterhubungan",
   "partnerLineNotificationUnlink": "Putuskan tautan",
-  "partnerLineNotificationUnlinkConfirmTitle": "Ingin memutuskan hubungan dengan pasangan Anda?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Ingin memutuskan hubungan dengan pasangan Anda?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Pasangan Anda tidak akan lagi menerima pemberitahuan melalui LINE"
 }

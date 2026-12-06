@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Dyma wahoddiad gan Pilll. Agorwch y ddolen isod a'i hanfon fel y mae drwy LINE, os gwelwch yn dda.\n{url}",
   "partnerLineNotificationRefresh": "Adnewyddu statws y cysylltiad",
   "partnerLineNotificationUnlink": "Datgysylltwch",
-  "partnerLineNotificationUnlinkConfirmTitle": "Ydych chi am ddatgysylltu oddi wrth eich partner?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Ydych chi am ddatgysylltu oddi wrth eich partner?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Ni fydd hysbysiadau'n cyrraedd eich partner drwy LINE mwyach"
 }

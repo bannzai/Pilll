@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Imbitasyon po ito mula sa Pilll. Pakibuksan ang link sa ibaba at ipadala ito nang walang pagbabago sa LINE.\n{url}",
   "partnerLineNotificationRefresh": "I-refresh ang katayuan ng pagkakaugnay",
   "partnerLineNotificationUnlink": "Alisin ang pagkakaugnay",
-  "partnerLineNotificationUnlinkConfirmTitle": "Gusto po ba ninyong alisin ang koneksyon sa inyong kapareha?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Gusto po ba ninyong alisin ang koneksyon sa inyong kapareha?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Hindi na po makakatanggap ng mga abiso ang inyong partner sa LINE"
 }

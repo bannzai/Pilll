@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "இது Pilll-இலிருந்து வந்த அழைப்பு. கீழே உள்ள இணைப்பைத் திறந்து, அதை மாற்றாமல் LINE மூலம் அனுப்புங்கள்.\n{url}",
   "partnerLineNotificationRefresh": "இணைப்பு நிலையைப் புதுப்பியுங்கள்",
   "partnerLineNotificationUnlink": "இணைப்பை நீக்குங்கள்",
-  "partnerLineNotificationUnlinkConfirmTitle": "உங்கள் துணையுடனான இணைப்பை நீக்க விரும்புகிறீர்களா?"
+  "partnerLineNotificationUnlinkConfirmTitle": "உங்கள் துணையுடனான இணைப்பை நீக்க விரும்புகிறீர்களா?",
+  "partnerLineNotificationUnlinkConfirmMessage": "உங்கள் துணைக்கு இனி LINE வழியாக அறிவிப்புகள் கிடைக்காது"
 }

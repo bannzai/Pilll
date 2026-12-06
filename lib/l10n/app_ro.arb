@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Aceasta este o invitație de la Pilll. Deschide linkul de mai jos și trimite-l nemodificat prin LINE.\n{url}",
   "partnerLineNotificationRefresh": "Actualizează starea conexiunii",
   "partnerLineNotificationUnlink": "Deconectează",
-  "partnerLineNotificationUnlinkConfirmTitle": "Vrei să întrerupi conectarea cu partenerul?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Vrei să întrerupi conectarea cu partenerul?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Partenerul tău nu va mai primi notificări prin LINE"
 }

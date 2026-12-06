@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Ini jemputan daripada Pilll. Sila buka pautan di bawah dan hantarkannya tanpa perubahan melalui LINE.\n{url}",
   "partnerLineNotificationRefresh": "Kemas kini status sambungan",
   "partnerLineNotificationUnlink": "Nyahpaut",
-  "partnerLineNotificationUnlinkConfirmTitle": "Adakah anda mahu memutuskan sambungan dengan pasangan anda?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Adakah anda mahu memutuskan sambungan dengan pasangan anda?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Pasangan anda tidak akan menerima pemberitahuan melalui LINE lagi"
 }

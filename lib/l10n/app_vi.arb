@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Đây là lời mời từ Pilll. Vui lòng mở liên kết bên dưới và gửi nguyên như vậy qua LINE nhé.\n{url}",
   "partnerLineNotificationRefresh": "Cập nhật trạng thái liên kết",
   "partnerLineNotificationUnlink": "Hủy liên kết",
-  "partnerLineNotificationUnlinkConfirmTitle": "Bạn có muốn ngắt kết nối với người đồng hành không?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Bạn có muốn ngắt kết nối với người đồng hành không?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Người đồng hành của bạn sẽ không còn nhận được thông báo qua LINE"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Dette er en invitasjon fra Pilll. Åpne lenken nedenfor, og send den videre uendret i LINE.\n{url}",
   "partnerLineNotificationRefresh": "Oppdater tilkoblingsstatus",
   "partnerLineNotificationUnlink": "Fjern koblingen",
-  "partnerLineNotificationUnlinkConfirmTitle": "Vil du koble fra partneren din?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Vil du koble fra partneren din?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Partneren din får ikke lenger varsler via LINE"
 }

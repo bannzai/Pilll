@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Toto je pozvánka od Pilll. Otevřete prosím odkaz níže a odešlete ho beze změn přes LINE.\n{url}",
   "partnerLineNotificationRefresh": "Aktualizovat stav propojení",
   "partnerLineNotificationUnlink": "Zrušit propojení",
-  "partnerLineNotificationUnlinkConfirmTitle": "Chcete zrušit propojení s partnerem?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Chcete zrušit propojení s partnerem?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Oznámení už nebudou vašemu partnerovi chodit přes LINE"
 }

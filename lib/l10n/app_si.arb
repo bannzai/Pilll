@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "මෙය Pilll වෙතින් ලැබුණු ආරාධනයකි. කරුණාකර පහත සබැඳිය විවෘත කර, එය වෙනස් නොකර LINE හරහා යවන්න.\n{url}",
   "partnerLineNotificationRefresh": "සම්බන්ධතාවයේ තත්ත්වය යාවත්කාලීන කරන්න",
   "partnerLineNotificationUnlink": "සම්බන්ධතාව ඉවත් කරන්න",
-  "partnerLineNotificationUnlinkConfirmTitle": "ඔබේ සහකරු සමඟ ඇති සම්බන්ධතාව විසන්ධි කිරීමට අවශ්‍යද?"
+  "partnerLineNotificationUnlinkConfirmTitle": "ඔබේ සහකරු සමඟ ඇති සම්බන්ධතාව විසන්ධි කිරීමට අවශ්‍යද?",
+  "partnerLineNotificationUnlinkConfirmMessage": "ඔබේ සහකරුට හෝ සහකාරියට තවදුරටත් LINE හරහා දැනුම්දීම් නොලැබේ"
 }

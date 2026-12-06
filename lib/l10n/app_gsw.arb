@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Das isch e Iiladig vo Pilll. Mach de Link unde uf und schick en genau so über LINE.\n{url}",
   "partnerLineNotificationRefresh": "Verbindigsstatus aktualisiere",
   "partnerLineNotificationUnlink": "Verbindig uflöse",
-  "partnerLineNotificationUnlinkConfirmTitle": "Wotsch d Verbindig mit dim Partner ufhebe?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Wotsch d Verbindig mit dim Partner ufhebe?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Din Partner überchunnt kei Mitteilige meh über LINE"
 }

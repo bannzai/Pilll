@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Du hast eine Einladung von Pilll erhalten. Öffne den Link unten und sende ihn unverändert über LINE.\n{url}",
   "partnerLineNotificationRefresh": "Verbindungsstatus aktualisieren",
   "partnerLineNotificationUnlink": "Verknüpfung aufheben",
-  "partnerLineNotificationUnlinkConfirmTitle": "Möchtest du die Verbindung zu deinem Partner aufheben?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Möchtest du die Verbindung zu deinem Partner aufheben?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Dein Partner erhält keine Benachrichtigungen mehr über LINE"
 }

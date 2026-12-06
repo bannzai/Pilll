@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Bu Pilllʼdan taklif. Iltimos, quyidagi havolani oching va uni oʻzgartirmasdan LINE orqali yuboring.\n{url}",
   "partnerLineNotificationRefresh": "Bogʻlanish holatini yangilang",
   "partnerLineNotificationUnlink": "Ulanishni uzing",
-  "partnerLineNotificationUnlinkConfirmTitle": "Hamkoringiz bilan aloqani uzmoqchimisiz?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Hamkoringiz bilan aloqani uzmoqchimisiz?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Hamkoringizga endi LINE orqali bildirishnomalar yetib bormaydi"
 }

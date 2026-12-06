@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Este é um convite do Pilll. Abra o link abaixo e envie como está pelo LINE.\n{url}",
   "partnerLineNotificationRefresh": "Atualizar o status da conexão",
   "partnerLineNotificationUnlink": "Desvincular",
-  "partnerLineNotificationUnlinkConfirmTitle": "Quer desvincular sua conta da do seu parceiro?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Quer desvincular sua conta da do seu parceiro?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Seu parceiro não receberá mais avisos pelo LINE"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Энэ бол Pilll-ээс ирсэн урилга юм. Доорх холбоосыг нээгээд өөрчлөлгүйгээр LINE-ээр илгээнэ үү.\n{url}",
   "partnerLineNotificationRefresh": "Холболтын төлөвийг шинэчилнэ үү",
   "partnerLineNotificationUnlink": "Холболтыг салгах",
-  "partnerLineNotificationUnlinkConfirmTitle": "Хамтрагчтайгаа холбогдсон холбоосыг салгах уу?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Хамтрагчтайгаа холбогдсон холбоосыг салгах уу?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Таны хамтрагч LINE-ээр мэдэгдэл хүлээн авахаа болино"
 }

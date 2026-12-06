@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Pilll-en gonbidapena da hau. Ireki beheko esteka eta bidali bere horretan LINE bidez.\n{url}",
   "partnerLineNotificationRefresh": "Eguneratu loturaren egoera",
   "partnerLineNotificationUnlink": "Kendu lotura",
-  "partnerLineNotificationUnlinkConfirmTitle": "Bikotekidearekin duzun lotura eten nahi duzu?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Bikotekidearekin duzun lotura eten nahi duzu?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Zure bikotekideak ez du aurrerantzean jakinarazpenik jasoko LINE bidez"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Lesi isimemo esivela ku-Pilll. Sicela uvule isixhumanisi esingezansi bese usithumela ku-LINE singashintshiwe.\n{url}",
   "partnerLineNotificationRefresh": "Sicela uvuselele isimo sokuxhumana",
   "partnerLineNotificationUnlink": "Sicela unqamule ukuxhumana",
-  "partnerLineNotificationUnlinkConfirmTitle": "Ungathanda ukunqamula ukuxhumana nomlingani wakho?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Ungathanda ukunqamula ukuxhumana nomlingani wakho?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Umlingani wakho ngeke esazithola izaziso nge-LINE"
 }

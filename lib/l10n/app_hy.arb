@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Սա հրավեր է Pilll-ից։ Խնդրում ենք բացել ստորև նշված հղումը և այն առանց փոփոխության ուղարկել LINE-ով։\n{url}",
   "partnerLineNotificationRefresh": "Թարմացնել կապի կարգավիճակը",
   "partnerLineNotificationUnlink": "Անջատել կապը",
-  "partnerLineNotificationUnlinkConfirmTitle": "Ցանկանո՞ւմ եք դադարեցնել կապը Ձեր զուգընկերոջ հետ։"
+  "partnerLineNotificationUnlinkConfirmTitle": "Ցանկանո՞ւմ եք դադարեցնել կապը Ձեր զուգընկերոջ հետ։",
+  "partnerLineNotificationUnlinkConfirmMessage": "Ձեր զուգընկերն այլևս LINE-ով ծանուցումներ չի ստանա"
 }

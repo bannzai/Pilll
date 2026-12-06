@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Þetta er boð frá Pilll. Opnaðu tengilinn hér að neðan og sendu hann óbreyttan í LINE.\n{url}",
   "partnerLineNotificationRefresh": "Uppfæra stöðu tengingar",
   "partnerLineNotificationUnlink": "Aftengja",
-  "partnerLineNotificationUnlinkConfirmTitle": "Viltu rjúfa tenginguna við maka þinn?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Viltu rjúfa tenginguna við maka þinn?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Maki þinn fær ekki lengur tilkynningar í LINE"
 }

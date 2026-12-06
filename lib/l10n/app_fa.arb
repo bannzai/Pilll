@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "این دعوت‌نامه‌ای از Pilll است. لطفاً پیوند زیر را باز کنید و همان‌طور که هست از طریق LINE بفرستید.\n{url}",
   "partnerLineNotificationRefresh": "به‌روزرسانی وضعیت اتصال",
   "partnerLineNotificationUnlink": "لغو پیوند",
-  "partnerLineNotificationUnlinkConfirmTitle": "می‌خواهید ارتباط با شریک زندگی‌تان را قطع کنید؟"
+  "partnerLineNotificationUnlinkConfirmTitle": "می‌خواهید ارتباط با شریک زندگی‌تان را قطع کنید؟",
+  "partnerLineNotificationUnlinkConfirmMessage": "اعلان‌ها دیگر از طریق LINE به شریک شما نمی‌رسند"
 }

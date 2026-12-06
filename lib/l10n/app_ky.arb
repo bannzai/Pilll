@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Бул — Pilll колдонмосунан чакыруу. Төмөнкү шилтемени ачып, аны өзгөртпөстөн LINE аркылуу жөнөтүңүз.\n{url}",
   "partnerLineNotificationRefresh": "Байланыш абалын жаңыртыңыз",
   "partnerLineNotificationUnlink": "Байланышты үзүңүз",
-  "partnerLineNotificationUnlinkConfirmTitle": "Өнөктөшүңүз менен байланышты үзгүңүз келеби?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Өнөктөшүңүз менен байланышты үзгүңүз келеби?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Өнөктөшүңүзгө LINE аркылуу билдирүүлөр эми келбейт"
 }

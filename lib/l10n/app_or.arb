@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "ଏହା Pilll ପକ୍ଷରୁ ଏକ ନିମନ୍ତ୍ରଣ। ଦୟାକରି ତଳେ ଥିବା ଲିଙ୍କ୍‌ଟି ଖୋଲନ୍ତୁ ଏବଂ ଏହାକୁ ଯେମିତି ଅଛି ସେମିତି LINE ରେ ପଠାନ୍ତୁ।\n{url}",
   "partnerLineNotificationRefresh": "ସଂଯୋଗ ସ୍ଥିତି ଅଦ୍ୟତନ କରନ୍ତୁ",
   "partnerLineNotificationUnlink": "ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ କରନ୍ତୁ",
-  "partnerLineNotificationUnlinkConfirmTitle": "ଆପଣ ନିଜ ସାଥୀଙ୍କ ସହ ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?"
+  "partnerLineNotificationUnlinkConfirmTitle": "ଆପଣ ନିଜ ସାଥୀଙ୍କ ସହ ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?",
+  "partnerLineNotificationUnlinkConfirmMessage": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଆଉ LINE ରେ ବିଜ୍ଞପ୍ତି ପହଞ୍ଚିବ ନାହିଁ"
 }

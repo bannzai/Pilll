@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "دا د Pilll له خوا بلنه ده. مهرباني وکړئ لاندې تړونی پرانیزئ او هماغسې یې د LINE له لارې ولېږئ.\n{url}",
   "partnerLineNotificationRefresh": "د نښلون حالت تازه کړئ",
   "partnerLineNotificationUnlink": "اړیکه پرې کړئ",
-  "partnerLineNotificationUnlinkConfirmTitle": "ایا غواړئ له خپل ملګري سره اړیکه پرې کړئ؟"
+  "partnerLineNotificationUnlinkConfirmTitle": "ایا غواړئ له خپل ملګري سره اړیکه پرې کړئ؟",
+  "partnerLineNotificationUnlinkConfirmMessage": "ستاسو ملګري ته به نور د LINE له لارې خبرتیاوې نه رسېږي"
 }

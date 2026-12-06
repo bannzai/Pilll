@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "ეს არის მოწვევა Pilll-ისგან. გთხოვთ, გახსნათ ქვემოთ მოცემული ბმული და უცვლელად გაგზავნოთ LINE-ით.\n{url}",
   "partnerLineNotificationRefresh": "კავშირის სტატუსის განახლება",
   "partnerLineNotificationUnlink": "კავშირის გაუქმება",
-  "partnerLineNotificationUnlinkConfirmTitle": "გსურთ პარტნიორთან კავშირის გაწყვეტა?"
+  "partnerLineNotificationUnlinkConfirmTitle": "გსურთ პარტნიორთან კავშირის გაწყვეტა?",
+  "partnerLineNotificationUnlinkConfirmMessage": "თქვენს პარტნიორს LINE-ით შეტყობინებები აღარ მიუვა"
 }

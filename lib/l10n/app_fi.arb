@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Tämä on kutsu Pillliltä. Avaa alla oleva linkki ja lähetä se sellaisenaan LINEssa.\n{url}",
   "partnerLineNotificationRefresh": "Päivitä yhteyden tila",
   "partnerLineNotificationUnlink": "Poista yhteys",
-  "partnerLineNotificationUnlinkConfirmTitle": "Haluatko katkaista yhteyden kumppaniisi?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Haluatko katkaista yhteyden kumppaniisi?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Kumppanisi ei enää saa ilmoituksia LINEssa"
 }

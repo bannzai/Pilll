@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "ဒါက Pilll ကနေ ပို့တဲ့ ဖိတ်ကြားချက်ပါ။ ကျေးဇူးပြုပြီး အောက်က လင့်ခ်ကို ဖွင့်ပြီး ပြင်ဆင်မှုမလုပ်ဘဲ LINE ကနေ ပို့ပေးပါ။\n{url}",
   "partnerLineNotificationRefresh": "ချိတ်ဆက်မှုအခြေအနေကို ပြန်လည်စစ်ဆေးပါ",
   "partnerLineNotificationUnlink": "ချိတ်ဆက်မှုဖြုတ်ရန်",
-  "partnerLineNotificationUnlinkConfirmTitle": "လက်တွဲဖော်နှင့် ချိတ်ဆက်မှုကို ဖြုတ်လိုပါသလား?"
+  "partnerLineNotificationUnlinkConfirmTitle": "လက်တွဲဖော်နှင့် ချိတ်ဆက်မှုကို ဖြုတ်လိုပါသလား?",
+  "partnerLineNotificationUnlinkConfirmMessage": "သင့်လက်တွဲဖော်ထံ LINE မှတစ်ဆင့် အသိပေးချက်များ မရောက်တော့ပါ"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Šis ir uzaicinājums no Pilll. Lūdzu, atveriet tālāk norādīto saiti un nosūtiet to bez izmaiņām, izmantojot LINE.\n{url}",
   "partnerLineNotificationRefresh": "Atjauniniet savienojuma statusu",
   "partnerLineNotificationUnlink": "Atvienot",
-  "partnerLineNotificationUnlinkConfirmTitle": "Vai vēlaties pārtraukt saikni ar partneri?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Vai vēlaties pārtraukt saikni ar partneri?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Jūsu partneris vairs nesaņems paziņojumus lietotnē LINE"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Ovo je pozivnica iz aplikacije Pilll. Molimo Vas, otvorite poveznicu ispod i pošaljite je bez izmjena putem LINE-a.\n{url}",
   "partnerLineNotificationRefresh": "Osvježite status povezivanja",
   "partnerLineNotificationUnlink": "Prekinite povezivanje",
-  "partnerLineNotificationUnlinkConfirmTitle": "Želite li prekinuti povezivanje s partnerom?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Želite li prekinuti povezivanje s partnerom?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Obavijesti više neće stizati Vašem partneru putem LINE-a"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Huu ni mwaliko kutoka Pilll. Tafadhali fungua kiungo kilicho hapa chini na ukitume bila kukibadilisha kupitia LINE.\n{url}",
   "partnerLineNotificationRefresh": "Tafadhali sasisha hali ya muunganisho",
   "partnerLineNotificationUnlink": "Tafadhali tenganisha",
-  "partnerLineNotificationUnlinkConfirmTitle": "Ungependa kusitisha muunganisho na mwenzi wako?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Ungependa kusitisha muunganisho na mwenzi wako?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Mwenza wako hatapokea tena arifa kupitia LINE"
 }

@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "这是来自 Pilll 的邀请。请打开下方链接，并通过 LINE 原样发送。\n{url}",
   "partnerLineNotificationRefresh": "刷新关联状态",
   "partnerLineNotificationUnlink": "取消关联",
-  "partnerLineNotificationUnlinkConfirmTitle": "要解除与伴侣的关联吗？"
+  "partnerLineNotificationUnlinkConfirmTitle": "要解除与伴侣的关联吗？",
+  "partnerLineNotificationUnlinkConfirmMessage": "你的伴侣将不再通过 LINE 收到通知"
 }

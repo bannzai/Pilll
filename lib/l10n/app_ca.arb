@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "És una invitació de Pilll. Obre l'enllaç de sota i envia'l tal com és per LINE.\n{url}",
   "partnerLineNotificationRefresh": "Actualitza l’estat de la vinculació",
   "partnerLineNotificationUnlink": "Desvincula",
-  "partnerLineNotificationUnlinkConfirmTitle": "Vols desvincular-te de la teva parella?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Vols desvincular-te de la teva parella?",
+  "partnerLineNotificationUnlinkConfirmMessage": "La teva parella deixarà de rebre avisos per LINE"
 }

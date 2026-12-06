@@ -612,5 +612,6 @@
   "partnerLineNotificationInviteShareText": "Bu, Pilll'den bir davet. Lütfen aşağıdaki bağlantıyı açın ve olduğu gibi LINE üzerinden gönderin.\n{url}",
   "partnerLineNotificationRefresh": "Bağlantı durumunu yenileyin",
   "partnerLineNotificationUnlink": "Bağlantıyı kaldırın",
-  "partnerLineNotificationUnlinkConfirmTitle": "Partnerinizle bağlantıyı kaldırmak istiyor musunuz?"
+  "partnerLineNotificationUnlinkConfirmTitle": "Partnerinizle bağlantıyı kaldırmak istiyor musunuz?",
+  "partnerLineNotificationUnlinkConfirmMessage": "Partneriniz artık LINE üzerinden bildirim almayacak"
 }
