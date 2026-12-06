@@ -10,6 +10,7 @@ appId: com.mizuki.Ohashi.Pilll.dev
 # ページを戻る矢印 (AppBar leading の IconButton) は tooltip が無く text/id で指定できないため、
 # lifetime_offer フローと同じく座標 (point: "8%,8%") でタップし、戻った先の文言の表示で座標のずれを検知する。
 # takeScreenshot の保存先は maestro-e2e workflow が artifact に上げるディレクトリ (.github/scripts/maestro-e2e-run.sh の ARTIFACT_DIR)。
+# スクロールの待ち時間 (60000・waitToSettleTimeoutMs: 500) は、同じ設定画面をスクロールする add_pill_sheet_group フローと同じ値。
 
 - launchApp:
     clearState: true
@@ -18,6 +19,23 @@ appId: com.mizuki.Ohashi.Pilll.dev
       notifications: allow
 - waitForAnimationToEnd
 - runFlow: ../feature_appeal/subflows/initial_setup.yaml
+- waitForAnimationToEnd
+
+# 初期設定のサブフローは今日のピル番号を「まだ分からない」で進めるためピルシートが無く、開発者オプションの行は
+# ピルシートがある時だけ出る (maestro-e2e run 47609744519 の失敗時の画面で、行が無いことを確認)。ピルシートを追加してから進む。
+# 60000 は add_pill_sheet_group フローと同じ値 (CI の Simulator でユーザーの作り直しを含む起動に時間がかかるため)
+- extendedWaitUntil:
+    visible: "ピルシートを追加"
+    timeout: 60000
+- tapOn: "ピルシートを追加"
+- extendedWaitUntil:
+    visible: "追加"
+    timeout: 10000
+- waitForAnimationToEnd
+- tapOn: "追加"
+- extendedWaitUntil:
+    notVisible: "追加"
+    timeout: 20000
 - waitForAnimationToEnd
 
 - tapOn:
@@ -29,7 +47,8 @@ appId: com.mizuki.Ohashi.Pilll.dev
     element:
       text: "文章で入力する \\(AIガイド\\).*"
     direction: DOWN
-    timeout: 20000
+    timeout: 60000
+    waitToSettleTimeoutMs: 500
 - tapOn: "文章で入力する \\(AIガイド\\).*"
 - waitForAnimationToEnd
 - assertVisible: "モデルの答えを選択"
@@ -37,14 +56,14 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - assertVisible: "やりたいことを文章で書くと[\\s\\S]*"
 - assertVisible: "読み取る"
-- takeScreenshot: "maestro-artifacts/ai_guide_1_page"
+- takeScreenshot: "maestro-artifacts/ai_guide/1_page"
 - inputText: "15"
 - tapOn: "読み取る"
 - extendedWaitUntil:
     visible: "ピル番号の変更"
     timeout: 10000
 - assertVisible: "今日.*[\\s\\S]*飲む・飲んだピルの番号をタップ"
-- takeScreenshot: "maestro-artifacts/ai_guide_2_today_pill_number_15"
+- takeScreenshot: "maestro-artifacts/ai_guide/2_today_pill_number_15"
 - tapOn:
     point: "8%,8%"
 - waitForAnimationToEnd
@@ -64,7 +83,7 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - extendedWaitUntil:
     visible: "その番号のピルはピルシートにありません"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/ai_guide_3_pill_number_not_found"
+- takeScreenshot: "maestro-artifacts/ai_guide/3_pill_number_not_found"
 - tapOn:
     point: "8%,8%"
 - waitForAnimationToEnd
@@ -97,7 +116,7 @@ appId: com.mizuki.Ohashi.Pilll.dev
     timeout: 10000
 # 服用再開予定日が選択済み (「未設定」ではない)
 - assertNotVisible: "未設定"
-- takeScreenshot: "maestro-artifacts/ai_guide_4_begin_rest_duration_5_days"
+- takeScreenshot: "maestro-artifacts/ai_guide/4_begin_rest_duration_5_days"
 - tapOn: "服用をお休みする"
 - extendedWaitUntil:
     visible: "服用お休みを開始しました"
@@ -112,7 +131,8 @@ appId: com.mizuki.Ohashi.Pilll.dev
     element:
       text: "文章で入力する \\(AIガイド\\).*"
     direction: DOWN
-    timeout: 20000
+    timeout: 60000
+    waitToSettleTimeoutMs: 500
 - tapOn: "文章で入力する \\(AIガイド\\).*"
 - waitForAnimationToEnd
 - tapOn: "服用の再開"
@@ -122,7 +142,7 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - extendedWaitUntil:
     visible: "服用を再開しますか？"
     timeout: 10000
-- takeScreenshot: "maestro-artifacts/ai_guide_5_resume_taking_confirm"
+- takeScreenshot: "maestro-artifacts/ai_guide/5_resume_taking_confirm"
 - tapOn: "服用再開"
 - extendedWaitUntil:
     visible: "服用のお休み期間が終了しました"
