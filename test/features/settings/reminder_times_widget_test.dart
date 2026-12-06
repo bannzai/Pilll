@@ -32,6 +32,8 @@ void main() {
           durationMenstruation: 2,
           isOnReminder: false,
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           pillSheetTypes: [PillSheetType.pillsheet_21],
           reminderTimes: [ReminderTime(hour: 10, minute: 0)],
         );
@@ -67,6 +69,8 @@ void main() {
         durationMenstruation: 2,
         isOnReminder: false,
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
         pillSheetTypes: [PillSheetType.pillsheet_21],
         reminderTimes: [
           ReminderTime(hour: 10, minute: 0),

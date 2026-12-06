@@ -97,6 +97,8 @@ class MockRecordScreen extends StatelessWidget {
       durationMenstruation: 4,
       reminderTimes: [],
       timezoneDatabaseName: null,
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
       isOnReminder: true,
     );
     // マーケティング訴求のため、生理予定日ハイライト等が出るプレミアム状態で表示する。

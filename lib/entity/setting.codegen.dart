@@ -163,6 +163,19 @@ class Setting with _$Setting {
     /// timezone パッケージで使用されるタイムゾーン識別子です。
     /// nullの場合は端末のローカルタイムゾーンが使用されます。
     required String? timezoneDatabaseName,
+
+    /// パートナーの LINE へ飲み忘れを知らせる時刻
+    ///
+    /// ユーザーのタイムゾーンでこの時刻になっても今日の服用が記録されていない時に、
+    /// サーバーがパートナーの LINE へ partnerNotificationMessage を送ります。
+    /// nullの場合は、パートナーへの通知をまだ設定していません。
+    required ReminderTime? partnerNotificationTime,
+
+    /// パートナーの LINE へ送る文面
+    ///
+    /// ユーザーが自分で書いた文面です。
+    /// nullの場合は、パートナーへの通知をまだ設定していません。
+    required String? partnerNotificationMessage,
   }) = _Setting;
 
   factory Setting.fromJson(Map<String, dynamic> json) => _$SettingFromJson(json);
@@ -197,6 +210,23 @@ class Setting with _$Setting {
       }
       return element;
     });
+  }
+
+  /// パートナーへ知らせる時刻の初期値を取得する
+  ///
+  /// 最も遅いリマインダー時刻の1時間後を返します。
+  /// 1時間後が翌日になる場合は、同じ日のうちに知らせるため23:50を返します。
+  /// reminderTimesが空の場合は22:00を返します。
+  ReminderTime get defaultPartnerNotificationTime {
+    if (reminderTimes.isEmpty) {
+      return const ReminderTime(hour: 22, minute: 0);
+    }
+    final latestReminderTime =
+        reminderTimes.reduce((value, element) => value.hour * 60 + value.minute >= element.hour * 60 + element.minute ? value : element);
+    if (latestReminderTime.hour >= 23) {
+      return const ReminderTime(hour: 23, minute: 50);
+    }
+    return ReminderTime(hour: latestReminderTime.hour + 1, minute: latestReminderTime.minute);
   }
 }
 

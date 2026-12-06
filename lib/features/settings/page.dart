@@ -27,6 +27,7 @@ import 'package:pilll/features/settings/components/rows/list_explain.dart';
 import 'package:pilll/features/settings/components/rows/reminder_notification_customize_word.dart';
 import 'package:pilll/features/settings/components/rows/notification_in_rest_duration.dart';
 import 'package:pilll/features/settings/components/rows/notification_time.dart';
+import 'package:pilll/features/settings/components/rows/partner_line_notification.dart';
 import 'package:pilll/features/settings/components/rows/oss_license.dart';
 import 'package:pilll/features/settings/components/rows/pill_sheet_remove.dart';
 import 'package:pilll/features/settings/components/rows/premium_introduction.dart';
@@ -245,6 +246,11 @@ class SettingPageBody extends StatelessWidget {
                             isTrial: user.isTrial,
                             isPremium: user.isPremium,
                             trialDeadlineDate: user.trialDeadlineDate,
+                          ),
+                          _separator(),
+                          PartnerLineNotificationRow(
+                            isTrial: user.isTrial,
+                            isPremium: user.isPremium,
                           ),
                           _separator(),
                         ],

@@ -59,6 +59,8 @@ class MockMenstruationScreen extends StatelessWidget {
       durationMenstruation: 4,
       reminderTimes: [],
       timezoneDatabaseName: null,
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
       isOnReminder: true,
     );
 

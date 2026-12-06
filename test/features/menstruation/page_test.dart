@@ -34,6 +34,8 @@ const _setting = Setting(
   durationMenstruation: 0,
   isOnReminder: true,
   timezoneDatabaseName: 'Asia/Tokyo',
+  partnerNotificationTime: null,
+  partnerNotificationMessage: null,
 );
 
 /// today() が [date] を返すようにする

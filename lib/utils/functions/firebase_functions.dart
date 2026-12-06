@@ -41,6 +41,27 @@ extension FirebaseFunctionsExt on FirebaseFunctions {
     }
     return response['data']['isAlreadyExist'] as bool;
   }
+
+  /// パートナーに送る招待のリンクを発行して返す。
+  /// リンクを開くと、連携コードの文が入力済みの状態で LINE の公式アカウントのトークが開く。
+  /// プレミアムでもトライアル中でもないユーザーが呼ぶと FirebaseFunctionsException を投げる。
+  Future<String> issuePartnerLineLinkCode() async {
+    return mapToJSON((await httpsCallable('issuePartnerLineLinkCode').call()).data)['url'] as String;
+  }
+
+  /// パートナーの LINE と連携した日時を返す。連携していなければ null を返す。
+  Future<DateTime?> fetchPartnerLineLink() async {
+    final linkedDateTime = mapToJSON((await httpsCallable('fetchPartnerLineLink').call()).data)['linkedDateTime'] as String?;
+    if (linkedDateTime == null) {
+      return null;
+    }
+    return DateTime.parse(linkedDateTime);
+  }
+
+  /// パートナーの LINE との連携を消す。連携していない時は何も起きない。
+  Future<void> unlinkPartnerLine() async {
+    await httpsCallable('unlinkPartnerLine').call();
+  }
 }
 
 // Map<String, dynamic>.fromだけだとネストした子要素が_Map<Object? Object?>のままになる
