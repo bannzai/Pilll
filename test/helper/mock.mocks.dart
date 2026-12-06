@@ -137,9 +137,19 @@ class _Fake$SettingCopyWith_6<$Res> extends _i1.SmartFake
         );
 }
 
-class _FakePillSheetGroup_7 extends _i1.SmartFake
+class _FakeSetting_7 extends _i1.SmartFake implements _i5.Setting {
+  _FakeSetting_7(
+    Object parent,
+    Invocation parentInvocation,
+  ) : super(
+          parent,
+          parentInvocation,
+        );
+}
+
+class _FakePillSheetGroup_8 extends _i1.SmartFake
     implements _i7.PillSheetGroup {
-  _FakePillSheetGroup_7(
+  _FakePillSheetGroup_8(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -148,8 +158,8 @@ class _FakePillSheetGroup_7 extends _i1.SmartFake
         );
 }
 
-class _FakeMenstruation_8 extends _i1.SmartFake implements _i8.Menstruation {
-  _FakeMenstruation_8(
+class _FakeMenstruation_9 extends _i1.SmartFake implements _i8.Menstruation {
+  _FakeMenstruation_9(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -158,9 +168,9 @@ class _FakeMenstruation_8 extends _i1.SmartFake implements _i8.Menstruation {
         );
 }
 
-class _FakeDocumentReference_9<T extends Object?> extends _i1.SmartFake
+class _FakeDocumentReference_10<T extends Object?> extends _i1.SmartFake
     implements _i3.DocumentReference<T> {
-  _FakeDocumentReference_9(
+  _FakeDocumentReference_10(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -169,9 +179,9 @@ class _FakeDocumentReference_9<T extends Object?> extends _i1.SmartFake
         );
 }
 
-class _FakeCollectionReference_10<T extends Object?> extends _i1.SmartFake
+class _FakeCollectionReference_11<T extends Object?> extends _i1.SmartFake
     implements _i3.CollectionReference<T> {
-  _FakeCollectionReference_10(
+  _FakeCollectionReference_11(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -180,8 +190,8 @@ class _FakeCollectionReference_10<T extends Object?> extends _i1.SmartFake
         );
 }
 
-class _FakeFuture_11<T1> extends _i1.SmartFake implements _i9.Future<T1> {
-  _FakeFuture_11(
+class _FakeFuture_12<T1> extends _i1.SmartFake implements _i9.Future<T1> {
+  _FakeFuture_12(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -190,8 +200,8 @@ class _FakeFuture_11<T1> extends _i1.SmartFake implements _i9.Future<T1> {
         );
 }
 
-class _FakeOfferings_12 extends _i1.SmartFake implements _i10.Offerings {
-  _FakeOfferings_12(
+class _FakeOfferings_13 extends _i1.SmartFake implements _i10.Offerings {
+  _FakeOfferings_13(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -200,8 +210,8 @@ class _FakeOfferings_12 extends _i1.SmartFake implements _i10.Offerings {
         );
 }
 
-class _FakeBatchFactory_13 extends _i1.SmartFake implements _i11.BatchFactory {
-  _FakeBatchFactory_13(
+class _FakeBatchFactory_14 extends _i1.SmartFake implements _i11.BatchFactory {
+  _FakeBatchFactory_14(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -210,9 +220,9 @@ class _FakeBatchFactory_13 extends _i1.SmartFake implements _i11.BatchFactory {
         );
 }
 
-class _FakeBatchSetPillSheetModifiedHistory_14 extends _i1.SmartFake
+class _FakeBatchSetPillSheetModifiedHistory_15 extends _i1.SmartFake
     implements _i12.BatchSetPillSheetModifiedHistory {
-  _FakeBatchSetPillSheetModifiedHistory_14(
+  _FakeBatchSetPillSheetModifiedHistory_15(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -221,9 +231,9 @@ class _FakeBatchSetPillSheetModifiedHistory_14 extends _i1.SmartFake
         );
 }
 
-class _FakeBatchSetPillSheetGroup_15 extends _i1.SmartFake
+class _FakeBatchSetPillSheetGroup_16 extends _i1.SmartFake
     implements _i13.BatchSetPillSheetGroup {
-  _FakeBatchSetPillSheetGroup_15(
+  _FakeBatchSetPillSheetGroup_16(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -232,8 +242,8 @@ class _FakeBatchSetPillSheetGroup_15 extends _i1.SmartFake
         );
 }
 
-class _FakeUser_16 extends _i1.SmartFake implements _i4.User {
-  _FakeUser_16(
+class _FakeUser_17 extends _i1.SmartFake implements _i4.User {
+  _FakeUser_17(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -242,9 +252,9 @@ class _FakeUser_16 extends _i1.SmartFake implements _i4.User {
         );
 }
 
-class _FakeFlutterLocalNotificationsPlugin_17 extends _i1.SmartFake
+class _FakeFlutterLocalNotificationsPlugin_18 extends _i1.SmartFake
     implements _i14.FlutterLocalNotificationsPlugin {
-  _FakeFlutterLocalNotificationsPlugin_17(
+  _FakeFlutterLocalNotificationsPlugin_18(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -253,8 +263,8 @@ class _FakeFlutterLocalNotificationsPlugin_17 extends _i1.SmartFake
         );
 }
 
-class _FakeFirebaseApp_18 extends _i1.SmartFake implements _i15.FirebaseApp {
-  _FakeFirebaseApp_18(
+class _FakeFirebaseApp_19 extends _i1.SmartFake implements _i15.FirebaseApp {
+  _FakeFirebaseApp_19(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -263,9 +273,9 @@ class _FakeFirebaseApp_18 extends _i1.SmartFake implements _i15.FirebaseApp {
         );
 }
 
-class _FakeFirebaseFunctionsPlatform_19 extends _i1.SmartFake
+class _FakeFirebaseFunctionsPlatform_20 extends _i1.SmartFake
     implements _i16.FirebaseFunctionsPlatform {
-  _FakeFirebaseFunctionsPlatform_19(
+  _FakeFirebaseFunctionsPlatform_20(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -274,9 +284,9 @@ class _FakeFirebaseFunctionsPlatform_19 extends _i1.SmartFake
         );
 }
 
-class _FakeHttpsCallable_20 extends _i1.SmartFake
+class _FakeHttpsCallable_21 extends _i1.SmartFake
     implements _i17.HttpsCallable {
-  _FakeHttpsCallable_20(
+  _FakeHttpsCallable_21(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -285,9 +295,9 @@ class _FakeHttpsCallable_20 extends _i1.SmartFake
         );
 }
 
-class _FakeHttpsCallablePlatform_21 extends _i1.SmartFake
+class _FakeHttpsCallablePlatform_22 extends _i1.SmartFake
     implements _i16.HttpsCallablePlatform {
-  _FakeHttpsCallablePlatform_21(
+  _FakeHttpsCallablePlatform_22(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -296,9 +306,9 @@ class _FakeHttpsCallablePlatform_21 extends _i1.SmartFake
         );
 }
 
-class _FakeHttpsCallableResult_22<T1> extends _i1.SmartFake
+class _FakeHttpsCallableResult_23<T1> extends _i1.SmartFake
     implements _i17.HttpsCallableResult<T1> {
-  _FakeHttpsCallableResult_22(
+  _FakeHttpsCallableResult_23(
     Object parent,
     Invocation parentInvocation,
   ) : super(
@@ -699,6 +709,33 @@ class MockSetting extends _i1.Mock implements _i5.Setting {
       ) as _i5.$SettingCopyWith<_i5.Setting>);
 
   @override
+  _i5.Setting preparedForPartnerInvite({
+    required String? message,
+    required String? defaultMessage,
+  }) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #preparedForPartnerInvite,
+          [],
+          {
+            #message: message,
+            #defaultMessage: defaultMessage,
+          },
+        ),
+        returnValue: _FakeSetting_7(
+          this,
+          Invocation.method(
+            #preparedForPartnerInvite,
+            [],
+            {
+              #message: message,
+              #defaultMessage: defaultMessage,
+            },
+          ),
+        ),
+      ) as _i5.Setting);
+
+  @override
   Map<String, dynamic> toJson() => (super.noSuchMethod(
         Invocation.method(
           #toJson,
@@ -739,7 +776,7 @@ class MockBatchSetPillSheetGroup extends _i1.Mock
             pillSheetGroup,
           ],
         ),
-        returnValue: _FakePillSheetGroup_7(
+        returnValue: _FakePillSheetGroup_8(
           this,
           Invocation.method(
             #call,
@@ -931,7 +968,7 @@ class MockSetMenstruation extends _i1.Mock implements _i23.SetMenstruation {
           #call,
           [menstruation],
         ),
-        returnValue: _i9.Future<_i8.Menstruation>.value(_FakeMenstruation_8(
+        returnValue: _i9.Future<_i8.Menstruation>.value(_FakeMenstruation_9(
           this,
           Invocation.method(
             #call,
@@ -971,7 +1008,7 @@ class MockBeginMenstruation extends _i1.Mock implements _i23.BeginMenstruation {
             end,
           ],
         ),
-        returnValue: _i9.Future<_i8.Menstruation>.value(_FakeMenstruation_8(
+        returnValue: _i9.Future<_i8.Menstruation>.value(_FakeMenstruation_9(
           this,
           Invocation.method(
             #call,
@@ -1008,7 +1045,7 @@ class MockDatabaseConnection extends _i1.Mock
           #userReference,
           [],
         ),
-        returnValue: _FakeDocumentReference_9<_i4.User>(
+        returnValue: _FakeDocumentReference_10<_i4.User>(
           this,
           Invocation.method(
             #userReference,
@@ -1023,7 +1060,7 @@ class MockDatabaseConnection extends _i1.Mock
           #userRawReference,
           [],
         ),
-        returnValue: _FakeDocumentReference_9<Object?>(
+        returnValue: _FakeDocumentReference_10<Object?>(
           this,
           Invocation.method(
             #userRawReference,
@@ -1039,7 +1076,7 @@ class MockDatabaseConnection extends _i1.Mock
           #diarySettingReference,
           [],
         ),
-        returnValue: _FakeDocumentReference_9<_i25.DiarySetting>(
+        returnValue: _FakeDocumentReference_10<_i25.DiarySetting>(
           this,
           Invocation.method(
             #diarySettingReference,
@@ -1054,7 +1091,7 @@ class MockDatabaseConnection extends _i1.Mock
           #diariesReference,
           [],
         ),
-        returnValue: _FakeCollectionReference_10<_i26.Diary>(
+        returnValue: _FakeCollectionReference_11<_i26.Diary>(
           this,
           Invocation.method(
             #diariesReference,
@@ -1070,7 +1107,7 @@ class MockDatabaseConnection extends _i1.Mock
           #diaryReference,
           [diary],
         ),
-        returnValue: _FakeDocumentReference_9<_i26.Diary>(
+        returnValue: _FakeDocumentReference_10<_i26.Diary>(
           this,
           Invocation.method(
             #diaryReference,
@@ -1086,7 +1123,7 @@ class MockDatabaseConnection extends _i1.Mock
           #userPrivateRawReference,
           [],
         ),
-        returnValue: _FakeDocumentReference_9<Object?>(
+        returnValue: _FakeDocumentReference_10<Object?>(
           this,
           Invocation.method(
             #userPrivateRawReference,
@@ -1102,7 +1139,7 @@ class MockDatabaseConnection extends _i1.Mock
           #menstruationsReference,
           [],
         ),
-        returnValue: _FakeCollectionReference_10<_i8.Menstruation>(
+        returnValue: _FakeCollectionReference_11<_i8.Menstruation>(
           this,
           Invocation.method(
             #menstruationsReference,
@@ -1119,7 +1156,7 @@ class MockDatabaseConnection extends _i1.Mock
           #menstruationReference,
           [menstruationID],
         ),
-        returnValue: _FakeDocumentReference_9<_i8.Menstruation>(
+        returnValue: _FakeDocumentReference_10<_i8.Menstruation>(
           this,
           Invocation.method(
             #menstruationReference,
@@ -1136,7 +1173,7 @@ class MockDatabaseConnection extends _i1.Mock
               [],
             ),
             returnValue:
-                _FakeCollectionReference_10<_i21.PillSheetModifiedHistory>(
+                _FakeCollectionReference_11<_i21.PillSheetModifiedHistory>(
               this,
               Invocation.method(
                 #pillSheetModifiedHistoriesReference,
@@ -1156,7 +1193,7 @@ class MockDatabaseConnection extends _i1.Mock
               {#pillSheetModifiedHistoryID: pillSheetModifiedHistoryID},
             ),
             returnValue:
-                _FakeDocumentReference_9<_i21.PillSheetModifiedHistory>(
+                _FakeDocumentReference_10<_i21.PillSheetModifiedHistory>(
               this,
               Invocation.method(
                 #pillSheetModifiedHistoryReference,
@@ -1173,7 +1210,7 @@ class MockDatabaseConnection extends _i1.Mock
           #pillSheetGroupsReference,
           [],
         ),
-        returnValue: _FakeCollectionReference_10<_i7.PillSheetGroup>(
+        returnValue: _FakeCollectionReference_11<_i7.PillSheetGroup>(
           this,
           Invocation.method(
             #pillSheetGroupsReference,
@@ -1190,7 +1227,7 @@ class MockDatabaseConnection extends _i1.Mock
           #pillSheetGroupReference,
           [pillSheetGroupID],
         ),
-        returnValue: _FakeDocumentReference_9<_i7.PillSheetGroup>(
+        returnValue: _FakeDocumentReference_10<_i7.PillSheetGroup>(
           this,
           Invocation.method(
             #pillSheetGroupReference,
@@ -1206,7 +1243,7 @@ class MockDatabaseConnection extends _i1.Mock
           #schedulesReference,
           [],
         ),
-        returnValue: _FakeCollectionReference_10<_i27.Schedule>(
+        returnValue: _FakeCollectionReference_11<_i27.Schedule>(
           this,
           Invocation.method(
             #schedulesReference,
@@ -1222,7 +1259,7 @@ class MockDatabaseConnection extends _i1.Mock
           #scheduleReference,
           [scheduleID],
         ),
-        returnValue: _FakeDocumentReference_9<_i27.Schedule>(
+        returnValue: _FakeDocumentReference_10<_i27.Schedule>(
           this,
           Invocation.method(
             #scheduleReference,
@@ -1238,7 +1275,7 @@ class MockDatabaseConnection extends _i1.Mock
           #inquiriesReference,
           [],
         ),
-        returnValue: _FakeCollectionReference_10<_i28.Inquiry>(
+        returnValue: _FakeCollectionReference_11<_i28.Inquiry>(
           this,
           Invocation.method(
             #inquiriesReference,
@@ -1253,7 +1290,7 @@ class MockDatabaseConnection extends _i1.Mock
           #pilllAds,
           [],
         ),
-        returnValue: _FakeDocumentReference_9<_i29.PilllAds?>(
+        returnValue: _FakeDocumentReference_10<_i29.PilllAds?>(
           this,
           Invocation.method(
             #pilllAds,
@@ -1279,7 +1316,7 @@ class MockDatabaseConnection extends _i1.Mock
               ),
               (T v) => _i9.Future<T>.value(v),
             ) ??
-            _FakeFuture_11<T>(
+            _FakeFuture_12<T>(
               this,
               Invocation.method(
                 #transaction,
@@ -1347,7 +1384,7 @@ class MockPurchaseService extends _i1.Mock implements _i32.PurchaseService {
           #fetchOfferings,
           [],
         ),
-        returnValue: _i9.Future<_i10.Offerings>.value(_FakeOfferings_12(
+        returnValue: _i9.Future<_i10.Offerings>.value(_FakeOfferings_13(
           this,
           Invocation.method(
             #fetchOfferings,
@@ -1368,7 +1405,7 @@ class MockRevertTakePill extends _i1.Mock implements _i33.RevertTakePill {
   @override
   _i11.BatchFactory get batchFactory => (super.noSuchMethod(
         Invocation.getter(#batchFactory),
-        returnValue: _FakeBatchFactory_13(
+        returnValue: _FakeBatchFactory_14(
           this,
           Invocation.getter(#batchFactory),
         ),
@@ -1378,7 +1415,7 @@ class MockRevertTakePill extends _i1.Mock implements _i33.RevertTakePill {
   _i12.BatchSetPillSheetModifiedHistory get batchSetPillSheetModifiedHistory =>
       (super.noSuchMethod(
         Invocation.getter(#batchSetPillSheetModifiedHistory),
-        returnValue: _FakeBatchSetPillSheetModifiedHistory_14(
+        returnValue: _FakeBatchSetPillSheetModifiedHistory_15(
           this,
           Invocation.getter(#batchSetPillSheetModifiedHistory),
         ),
@@ -1387,7 +1424,7 @@ class MockRevertTakePill extends _i1.Mock implements _i33.RevertTakePill {
   @override
   _i13.BatchSetPillSheetGroup get batchSetPillSheetGroup => (super.noSuchMethod(
         Invocation.getter(#batchSetPillSheetGroup),
-        returnValue: _FakeBatchSetPillSheetGroup_15(
+        returnValue: _FakeBatchSetPillSheetGroup_16(
           this,
           Invocation.getter(#batchSetPillSheetGroup),
         ),
@@ -1425,7 +1462,7 @@ class MockTakePill extends _i1.Mock implements _i34.TakePill {
   @override
   _i11.BatchFactory get batchFactory => (super.noSuchMethod(
         Invocation.getter(#batchFactory),
-        returnValue: _FakeBatchFactory_13(
+        returnValue: _FakeBatchFactory_14(
           this,
           Invocation.getter(#batchFactory),
         ),
@@ -1435,7 +1472,7 @@ class MockTakePill extends _i1.Mock implements _i34.TakePill {
   _i12.BatchSetPillSheetModifiedHistory get batchSetPillSheetModifiedHistory =>
       (super.noSuchMethod(
         Invocation.getter(#batchSetPillSheetModifiedHistory),
-        returnValue: _FakeBatchSetPillSheetModifiedHistory_14(
+        returnValue: _FakeBatchSetPillSheetModifiedHistory_15(
           this,
           Invocation.getter(#batchSetPillSheetModifiedHistory),
         ),
@@ -1444,7 +1481,7 @@ class MockTakePill extends _i1.Mock implements _i34.TakePill {
   @override
   _i13.BatchSetPillSheetGroup get batchSetPillSheetGroup => (super.noSuchMethod(
         Invocation.getter(#batchSetPillSheetGroup),
-        returnValue: _FakeBatchSetPillSheetGroup_15(
+        returnValue: _FakeBatchSetPillSheetGroup_16(
           this,
           Invocation.getter(#batchSetPillSheetGroup),
         ),
@@ -1533,7 +1570,7 @@ class MockFetchOrCreateUser extends _i1.Mock implements _i30.FetchOrCreateUser {
           #call,
           [uid],
         ),
-        returnValue: _i9.Future<_i4.User>.value(_FakeUser_16(
+        returnValue: _i9.Future<_i4.User>.value(_FakeUser_17(
           this,
           Invocation.method(
             #call,
@@ -1642,7 +1679,7 @@ class MockLocalNotificationService extends _i1.Mock
   @override
   _i14.FlutterLocalNotificationsPlugin get plugin => (super.noSuchMethod(
         Invocation.getter(#plugin),
-        returnValue: _FakeFlutterLocalNotificationsPlugin_17(
+        returnValue: _FakeFlutterLocalNotificationsPlugin_18(
           this,
           Invocation.getter(#plugin),
         ),
@@ -1779,7 +1816,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i17.FirebaseFunctions {
   @override
   _i15.FirebaseApp get app => (super.noSuchMethod(
         Invocation.getter(#app),
-        returnValue: _FakeFirebaseApp_18(
+        returnValue: _FakeFirebaseApp_19(
           this,
           Invocation.getter(#app),
         ),
@@ -1788,7 +1825,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i17.FirebaseFunctions {
   @override
   _i16.FirebaseFunctionsPlatform get delegate => (super.noSuchMethod(
         Invocation.getter(#delegate),
-        returnValue: _FakeFirebaseFunctionsPlatform_19(
+        returnValue: _FakeFirebaseFunctionsPlatform_20(
           this,
           Invocation.getter(#delegate),
         ),
@@ -1811,7 +1848,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i17.FirebaseFunctions {
           [name],
           {#options: options},
         ),
-        returnValue: _FakeHttpsCallable_20(
+        returnValue: _FakeHttpsCallable_21(
           this,
           Invocation.method(
             #httpsCallable,
@@ -1832,7 +1869,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i17.FirebaseFunctions {
           [url],
           {#options: options},
         ),
-        returnValue: _FakeHttpsCallable_20(
+        returnValue: _FakeHttpsCallable_21(
           this,
           Invocation.method(
             #httpsCallableFromUrl,
@@ -1853,7 +1890,7 @@ class MockFirebaseFunctions extends _i1.Mock implements _i17.FirebaseFunctions {
           [uri],
           {#options: options},
         ),
-        returnValue: _FakeHttpsCallable_20(
+        returnValue: _FakeHttpsCallable_21(
           this,
           Invocation.method(
             #httpsCallableFromUri,
@@ -1893,7 +1930,7 @@ class MockHttpsCallable extends _i1.Mock implements _i17.HttpsCallable {
   @override
   _i16.HttpsCallablePlatform get delegate => (super.noSuchMethod(
         Invocation.getter(#delegate),
-        returnValue: _FakeHttpsCallablePlatform_21(
+        returnValue: _FakeHttpsCallablePlatform_22(
           this,
           Invocation.getter(#delegate),
         ),
@@ -1907,7 +1944,7 @@ class MockHttpsCallable extends _i1.Mock implements _i17.HttpsCallable {
           [parameters],
         ),
         returnValue: _i9.Future<_i17.HttpsCallableResult<T>>.value(
-            _FakeHttpsCallableResult_22<T>(
+            _FakeHttpsCallableResult_23<T>(
           this,
           Invocation.method(
             #call,
