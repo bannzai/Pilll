@@ -37,3 +37,10 @@ const List<int> japaneseLandscapeExtraPages = [8, 9, 6, 7];
 /// 掲載中の横長スクリーンショットの枚数。[japaneseLandscapeExtraPages] の出力ファイルの番号をこの次から振るために使う。
 /// 枚数は cpp/assets/ja-appstore-202607 のファイル数（1.png〜4.png）。
 const int japaneseLandscapeLiveScreenshotCount = 4;
+
+/// iPhone Duo のスクリーンショットに並べるページ番号の並び。
+///
+/// iPhone Duo の撮影（scripts/generate_screenshots/capture_duo_screenshots.sh）は 1〜7 ページだけを撮る。
+/// 8・9 ページを足した main の並びをそのまま使うと、撮っていないページを配置しようとして失敗するため、
+/// 配置（scripts/generate_screenshots/organize_duo_screenshots.dart）はこの並びを使う。
+const List<int> iPhoneDuoPages = [1, 2, 3, 4, 5, 6, 7];

@@ -101,7 +101,7 @@ CPP 5種1125枚、合計1458枚。
 ## iPhone Duo（外側 1398×2034・内側 2853×2007）
 
 Apple の Screenshot specifications（ https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ）
-に載る iPhone Duo の寸法で、1〜7 ページ × 32 言語を撮る（8・9 ページは iPhone Duo では撮らない。`capture_duo_screenshots.sh` が撮るページ番号を持つ）。内側は仕様が縦（2007×2853）も受け付けるが、
+に載る iPhone Duo の寸法で、1〜7 ページ × 32 言語を撮る（8・9 ページは iPhone Duo では撮らない。撮るページは `capture_duo_screenshots.sh`、配置するページは `screenshot_variant.dart` の `iPhoneDuoPages` が持つ）。内側は仕様が縦（2007×2853）も受け付けるが、
 開いた姿勢の Simulator が回転なしで横長（2853×2007）を返すため横で作る。
 正式経路と同じカタログアプリを iPhone Duo Simulator に載せ、姿勢（閉じた = 外側、開いた = 内側）
 ごとに全言語を撮る。全画面プレビューは画面の縦横比から `ScreenshotDevice` を選ぶため、

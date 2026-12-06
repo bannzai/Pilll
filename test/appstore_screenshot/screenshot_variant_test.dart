@@ -104,6 +104,17 @@ void main() {
     });
   });
 
+  group('#iPhoneDuoPages', () {
+    // capture_duo_screenshots.sh が撮るのは 1〜7 ページ。撮っていないページを並べると配置が失敗する
+    test('iPhone Duo で撮る 1〜7 ページだけを、番号順に並べている', () {
+      expect(iPhoneDuoPages, [1, 2, 3, 4, 5, 6, 7]);
+    });
+
+    test('1日2回服用（8）とヤーズフレックス（9）を含まない', () {
+      expect(iPhoneDuoPages.toSet().intersection({8, 9}), isEmpty);
+    });
+  });
+
   group('#japaneseLandscapeExtraPages', () {
     test('1日2回服用（8）・ヤーズフレックス（9）・カレンダー（6）・服用履歴（7）の順に並ぶ', () {
       expect(japaneseLandscapeExtraPages, [8, 9, 6, 7]);
