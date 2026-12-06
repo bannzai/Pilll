@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Bikotekideari jakinarazteko ordua",
   "partnerLineNotificationTimeDescription": "Ordu honetarako pilula hartu duzula erregistratu ez baduzu, bikotekideari jakinaraziko diogu.",
   "partnerLineNotificationMessage": "Zure bikotekideak jasoko duen mezua",
-  "partnerLineNotificationMessageDescription": "Zure bikotekideak mezu hau jasoko du LINE bidez"
+  "partnerLineNotificationMessageDescription": "Zure bikotekideak mezu hau jasoko du LINE bidez",
+  "partnerLineNotificationDefaultMessage": "Gaurko sendagaia hartzea ez da oraindik erregistratu\nGalde iezaiozu nola dagoen"
 }

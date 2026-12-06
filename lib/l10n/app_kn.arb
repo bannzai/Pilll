@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "ಸಂಗಾತಿಗೆ ತಿಳಿಸುವ ಸಮಯ",
   "partnerLineNotificationTimeDescription": "ಈ ಸಮಯದೊಳಗೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡ ದಾಖಲೆ ಇಲ್ಲದಿದ್ದರೆ ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ.",
   "partnerLineNotificationMessage": "ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಲುಪುವ ಸಂದೇಶ",
-  "partnerLineNotificationMessageDescription": "ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ಈ ಸಂದೇಶ LINE ಮೂಲಕ ತಲುಪುತ್ತದೆ"
+  "partnerLineNotificationMessageDescription": "ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ಈ ಸಂದೇಶ LINE ಮೂಲಕ ತಲುಪುತ್ತದೆ",
+  "partnerLineNotificationDefaultMessage": "ಇಂದಿನ ಔಷಧ ಸೇವನೆಯ ಮಾಹಿತಿ ಇನ್ನೂ ದಾಖಲಾಗಿಲ್ಲ\nದಯವಿಟ್ಟು ಅವರ ಯೋಗಕ್ಷೇಮ ವಿಚಾರಿಸಿ"
 }

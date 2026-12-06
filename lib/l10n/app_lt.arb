@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Laikas pranešti partneriui",
   "partnerLineNotificationTimeDescription": "Jei iki šio laiko nebus užregistruotas tabletės išgėrimas, pranešime jūsų partneriui.",
   "partnerLineNotificationMessage": "Žinutė, kurią gaus jūsų partneris",
-  "partnerLineNotificationMessageDescription": "Jūsų partneris šią žinutę gaus per LINE"
+  "partnerLineNotificationMessageDescription": "Jūsų partneris šią žinutę gaus per LINE",
+  "partnerLineNotificationDefaultMessage": "Šiandienos vaisto vartojimas dar nepažymėtas\nPrašome pasiteirauti, kaip ji laikosi"
 }

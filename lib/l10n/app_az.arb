@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Partnyora bildiriş vaxtı",
   "partnerLineNotificationTimeDescription": "Bu vaxta qədər həb qəbulunuz qeyd olunmayıbsa, tərəfdaşınıza xəbər verəcəyik.",
   "partnerLineNotificationMessage": "Partnyorunuza çatacaq mesaj",
-  "partnerLineNotificationMessageDescription": "Bu mesaj partnyorunuza LINE vasitəsilə çatacaq"
+  "partnerLineNotificationMessageDescription": "Bu mesaj partnyorunuza LINE vasitəsilə çatacaq",
+  "partnerLineNotificationDefaultMessage": "Bugünkü dərman qəbulu hələ qeyd edilməyib\nZəhmət olmasa, halını soruşun"
 }

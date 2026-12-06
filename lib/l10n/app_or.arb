@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "ସାଥୀଙ୍କୁ ଜଣାଇବାର ସମୟ",
   "partnerLineNotificationTimeDescription": "ଏହି ସମୟ ସୁଦ୍ଧା ଆପଣ ବଟିକା ନେଇଥିବାର ରେକର୍ଡ ନଥିଲେ, ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଜଣାଯିବ।",
   "partnerLineNotificationMessage": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ମିଳିବାକୁ ଥିବା ବାର୍ତ୍ତା",
-  "partnerLineNotificationMessageDescription": "ଆପଣଙ୍କ ସାଥୀ LINEରେ ଏହି ବାର୍ତ୍ତା ପାଇବେ"
+  "partnerLineNotificationMessageDescription": "ଆପଣଙ୍କ ସାଥୀ LINEରେ ଏହି ବାର୍ତ୍ତା ପାଇବେ",
+  "partnerLineNotificationDefaultMessage": "ଆଜିର ଔଷଧ ଖାଇବାର ତଥ୍ୟ ଏପର୍ଯ୍ୟନ୍ତ ଲେଖାଯାଇନାହିଁ\nଦୟାକରି ତାଙ୍କ ଖବର ପଚାରନ୍ତୁ"
 }

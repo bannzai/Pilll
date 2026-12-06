@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Hora d’avisar la parella",
   "partnerLineNotificationTimeDescription": "Si a aquesta hora no has registrat la presa de la píndola, avisarem la teva parella.",
   "partnerLineNotificationMessage": "Missatge que rebrà la teva parella",
-  "partnerLineNotificationMessageDescription": "La teva parella rebrà aquest missatge per LINE"
+  "partnerLineNotificationMessageDescription": "La teva parella rebrà aquest missatge per LINE",
+  "partnerLineNotificationDefaultMessage": "La presa del medicament d'avui encara no s'ha registrat\nPots preguntar-li com està?"
 }

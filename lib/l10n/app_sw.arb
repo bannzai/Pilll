@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Wakati wa kumjulisha mwenzi",
   "partnerLineNotificationTimeDescription": "Tutamjulisha mwenza wako ikiwa kumeza kidonge hakutakuwa kumerekodiwa kufikia wakati huu.",
   "partnerLineNotificationMessage": "Ujumbe atakaopokea mwenzi wako",
-  "partnerLineNotificationMessageDescription": "Mwenzi wako atapokea ujumbe huu kupitia LINE"
+  "partnerLineNotificationMessageDescription": "Mwenzi wako atapokea ujumbe huu kupitia LINE",
+  "partnerLineNotificationDefaultMessage": "Matumizi ya dawa ya leo bado hayajarekodiwa\nTafadhali muulize anaendeleaje"
 }

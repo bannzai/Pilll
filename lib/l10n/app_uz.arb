@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Sherigingizga xabar berish vaqti",
   "partnerLineNotificationTimeDescription": "Agar shu vaqtgacha tabletkani ichganingiz qayd etilmagan bo‘lsa, sherigingizga xabar beramiz.",
   "partnerLineNotificationMessage": "Juftingiz oladigan xabar",
-  "partnerLineNotificationMessageDescription": "Hamrohingiz bu xabarni LINE orqali oladi"
+  "partnerLineNotificationMessageDescription": "Hamrohingiz bu xabarni LINE orqali oladi",
+  "partnerLineNotificationDefaultMessage": "Bugungi dori qabul qilingani hali qayd etilmagan\nIltimos, uning holidan xabar oling"
 }

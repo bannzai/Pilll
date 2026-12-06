@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "துணைக்குத் தெரிவிக்கும் நேரம்",
   "partnerLineNotificationTimeDescription": "இந்த நேரத்திற்குள் மாத்திரை எடுத்ததாகப் பதிவு இல்லையெனில், உங்கள் துணைக்குத் தெரிவிக்கப்படும்.",
   "partnerLineNotificationMessage": "உங்கள் துணைக்கு வரும் செய்தி",
-  "partnerLineNotificationMessageDescription": "உங்கள் துணைக்கு இந்தச் செய்தி LINE மூலம் சென்றடையும்"
+  "partnerLineNotificationMessageDescription": "உங்கள் துணைக்கு இந்தச் செய்தி LINE மூலம் சென்றடையும்",
+  "partnerLineNotificationDefaultMessage": "இன்றைய மருந்தை எடுத்துக்கொண்டது இன்னும் பதிவு செய்யப்படவில்லை\nதயவுசெய்து அவரிடம் நலம் விசாரியுங்கள்"
 }

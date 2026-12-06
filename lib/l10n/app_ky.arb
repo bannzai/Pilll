@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Өнөктөшкө кабарлоо убактысы",
   "partnerLineNotificationTimeDescription": "Бул убакытка чейин таблетка ичкениңиз катталбаса, өнөктөшүңүзгө кабарлайбыз.",
   "partnerLineNotificationMessage": "Өнөктөшүңүз ала турган билдирүү",
-  "partnerLineNotificationMessageDescription": "Өнөктөшүңүз бул билдирүүнү LINE аркылуу алат"
+  "partnerLineNotificationMessageDescription": "Өнөктөшүңүз бул билдирүүнү LINE аркылуу алат",
+  "partnerLineNotificationDefaultMessage": "Бүгүнкү дарыны ичүү азырынча каттала элек\nСураныч, анын ал-абалын сураңыз"
 }

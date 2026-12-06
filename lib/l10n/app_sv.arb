@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Tid för att meddela din partner",
   "partnerLineNotificationTimeDescription": "Vi meddelar din partner om du inte har registrerat att du tagit pillret vid den här tiden.",
   "partnerLineNotificationMessage": "Meddelandet som din partner får",
-  "partnerLineNotificationMessageDescription": "Din partner får det här meddelandet via LINE"
+  "partnerLineNotificationMessageDescription": "Din partner får det här meddelandet via LINE",
+  "partnerLineNotificationDefaultMessage": "Dagens medicin har inte registrerats ännu\nFråga gärna hur hon mår"
 }

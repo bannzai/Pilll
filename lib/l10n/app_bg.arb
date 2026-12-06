@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Час за известяване на партньора",
   "partnerLineNotificationTimeDescription": "Ако до този час няма запис за взето хапче, ще уведомим партньора ви.",
   "partnerLineNotificationMessage": "Съобщението, което ще получи партньорът ви",
-  "partnerLineNotificationMessageDescription": "Партньорът ви ще получи това съобщение в LINE"
+  "partnerLineNotificationMessageDescription": "Партньорът ви ще получи това съобщение в LINE",
+  "partnerLineNotificationDefaultMessage": "Днешният прием на лекарството още не е отбелязан\nМоля, попитайте я как е"
 }

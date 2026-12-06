@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Laiks paziņot partnerim",
   "partnerLineNotificationTimeDescription": "Ja līdz šim laikam nebūs reģistrēta tabletes lietošana, paziņosim jūsu partnerim.",
   "partnerLineNotificationMessage": "Ziņa, ko saņems jūsu partneris",
-  "partnerLineNotificationMessageDescription": "Jūsu partneris saņems šo ziņu lietotnē LINE"
+  "partnerLineNotificationMessageDescription": "Jūsu partneris saņems šo ziņu lietotnē LINE",
+  "partnerLineNotificationDefaultMessage": "Šodienas zāļu lietošana vēl nav atzīmēta\nLūdzu, apvaicājieties, kā viņai klājas"
 }

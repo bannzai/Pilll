@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Tidspunkt for å varsle partneren",
   "partnerLineNotificationTimeDescription": "Vi gir partneren din beskjed hvis du ikke har registrert at du har tatt p-pillen innen dette tidspunktet.",
   "partnerLineNotificationMessage": "Meldingen partneren din får",
-  "partnerLineNotificationMessageDescription": "Partneren din får denne meldingen på LINE"
+  "partnerLineNotificationMessageDescription": "Partneren din får denne meldingen på LINE",
+  "partnerLineNotificationDefaultMessage": "Dagens medisin er ikke registrert ennå\nSpør gjerne hvordan hun har det"
 }

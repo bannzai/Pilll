@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Ora për të njoftuar partnerin",
   "partnerLineNotificationTimeDescription": "Nëse deri në këtë orë nuk është regjistruar marrja e pilulës, do të njoftojmë partnerin tuaj.",
   "partnerLineNotificationMessage": "Mesazhi që do të marrë partneri juaj",
-  "partnerLineNotificationMessageDescription": "Partneri juaj do ta marrë këtë mesazh në LINE"
+  "partnerLineNotificationMessageDescription": "Partneri juaj do ta marrë këtë mesazh në LINE",
+  "partnerLineNotificationDefaultMessage": "Marrja e ilaçit të sotëm nuk është regjistruar ende\nJu lutemi, pyeteni si ndihet"
 }

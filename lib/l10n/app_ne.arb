@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "साथीलाई जानकारी दिने समय",
   "partnerLineNotificationTimeDescription": "यो समयसम्म चक्की खाएको रेकर्ड नभएमा तपाईंको पार्टनरलाई जानकारी दिइनेछ।",
   "partnerLineNotificationMessage": "तपाईंको पार्टनरले पाउने सन्देश",
-  "partnerLineNotificationMessageDescription": "तपाईंको साथीले यो सन्देश LINE मा प्राप्त गर्नुहुनेछ"
+  "partnerLineNotificationMessageDescription": "तपाईंको साथीले यो सन्देश LINE मा प्राप्त गर्नुहुनेछ",
+  "partnerLineNotificationDefaultMessage": "आजको औषधि खाएको विवरण अझै टिपिएको छैन\nकृपया उहाँको हालखबर सोध्नुहोस्"
 }

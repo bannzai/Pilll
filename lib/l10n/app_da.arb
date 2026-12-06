@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Tidspunkt for besked til partner",
   "partnerLineNotificationTimeDescription": "Vi giver din partner besked, hvis du ikke har registreret din p-pille inden dette tidspunkt.",
   "partnerLineNotificationMessage": "Besked, som din partner modtager",
-  "partnerLineNotificationMessageDescription": "Din partner får denne besked på LINE"
+  "partnerLineNotificationMessageDescription": "Din partner får denne besked på LINE",
+  "partnerLineNotificationDefaultMessage": "Dagens medicin er endnu ikke registreret\nSpørg gerne, hvordan hun har det"
 }

@@ -602,5 +602,6 @@
   "partnerLineNotificationTime": "Զուգընկերոջը ծանուցելու ժամը",
   "partnerLineNotificationTimeDescription": "Եթե մինչև այս ժամը դեղահաբի ընդունումը գրանցված չլինի, մենք կտեղեկացնենք Ձեր զուգընկերոջը։",
   "partnerLineNotificationMessage": "Հաղորդագրություն, որը կստանա Ձեր զուգընկերը",
-  "partnerLineNotificationMessageDescription": "Ձեր զուգընկերը այս հաղորդագրությունը կստանա LINE-ով"
+  "partnerLineNotificationMessageDescription": "Ձեր զուգընկերը այս հաղորդագրությունը կստանա LINE-ով",
+  "partnerLineNotificationDefaultMessage": "Այսօրվա դեղի ընդունումը դեռ չի գրանցվել\nԽնդրում ենք հարցնել, թե ինչպես է նա"
 }
