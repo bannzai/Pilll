@@ -42,11 +42,32 @@ void main() {
           const ReminderTime(hour: 22, minute: 40));
     });
 
-    test('最も遅い通知時刻が 22:59 なら 23:59 (1 時間後が同じ日に収まる最後)', () {
+    test('最も遅い通知時刻が 22:50 なら 23:50 (1 時間後がその日の最後の判定に間に合う最後)', () {
+      expect(
+          settingOf(reminderTimes: [const ReminderTime(hour: 22, minute: 50)])
+              .defaultPartnerNotificationTime,
+          const ReminderTime(hour: 23, minute: 50));
+    });
+
+    test('最も遅い通知時刻が 22:51 なら、1 時間後が最後の判定より後になるので 23:50', () {
+      expect(
+          settingOf(reminderTimes: [const ReminderTime(hour: 22, minute: 51)])
+              .defaultPartnerNotificationTime,
+          const ReminderTime(hour: 23, minute: 50));
+    });
+
+    test('最も遅い通知時刻が 22:59 でも 23:50', () {
       expect(
           settingOf(reminderTimes: [const ReminderTime(hour: 22, minute: 59)])
               .defaultPartnerNotificationTime,
-          const ReminderTime(hour: 23, minute: 59));
+          const ReminderTime(hour: 23, minute: 50));
+    });
+
+    test('最も遅い通知時刻が 22:49 なら 23:49', () {
+      expect(
+          settingOf(reminderTimes: [const ReminderTime(hour: 22, minute: 49)])
+              .defaultPartnerNotificationTime,
+          const ReminderTime(hour: 23, minute: 49));
     });
 
     test('最も遅い通知時刻が 23:00 なら、1 時間後が翌日になるので 23:50', () {

@@ -13,6 +13,7 @@ import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
 /// パートナーの LINE へ知らせる時刻を表示し、タップで時刻を選び直して保存する行。
 /// まだ時刻を保存していない時は Setting.defaultPartnerNotificationTime を表示する。
+/// 選べる時刻に上限は置かない。23:51〜23:59 を選んだ時は、サーバーがその日の最後の判定 (23:50) で送る。
 class PartnerNotificationTimeRow extends HookConsumerWidget {
   /// 表示と保存の元にする、ユーザーの現在の設定
   final Setting setting;

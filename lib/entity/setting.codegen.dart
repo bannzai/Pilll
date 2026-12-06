@@ -215,7 +215,7 @@ class Setting with _$Setting {
   /// パートナーへ知らせる時刻の初期値を取得する
   ///
   /// 最も遅いリマインダー時刻の1時間後を返します。
-  /// 1時間後が翌日になる場合は、同じ日のうちに知らせる時刻を返します。
+  /// 1時間後がその日の最後の判定の時刻より後になる場合は、同じ日のうちに知らせる時刻を返します。
   /// reminderTimesが空の場合も、固定の時刻を返します。
   ReminderTime get defaultPartnerNotificationTime {
     if (reminderTimes.isEmpty) {
@@ -224,9 +224,9 @@ class Setting with _$Setting {
     }
     final latestReminderTime =
         reminderTimes.reduce((value, element) => value.hour * 60 + value.minute >= element.hour * 60 + element.minute ? value : element);
-    if (latestReminderTime.hour >= 23) {
-      // サーバーは10分おき (毎時 0, 10, ..., 50 分) に、その日のうちに知らせる時刻を過ぎたかを判定する。
-      // 23:50 はその日の最後の判定に間に合う、いちばん遅い時刻
+    // サーバーは10分おき (毎時 0, 10, ..., 50 分) に、その日のうちに知らせる時刻を過ぎたかを判定する。
+    // 23:50 はその日の最後の判定の時刻で、1時間後がそれより後 (最も遅い通知時刻が 22:51 以降) になる時は 23:50 にする
+    if (latestReminderTime.hour * 60 + latestReminderTime.minute + 60 > 23 * 60 + 50) {
       return const ReminderTime(hour: 23, minute: 50);
     }
     return ReminderTime(hour: latestReminderTime.hour + 1, minute: latestReminderTime.minute);
