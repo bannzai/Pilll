@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
@@ -27,7 +28,7 @@ bool canOpenPartnerLineNotificationPage({
 /// 押した時に canOpenPartnerLineNotificationPage が true なら設定画面を開き、false ならプレミアムの紹介を表示する。
 /// Remote Config の partnerLineNotificationEnabled が false の間は、開発用ビルドを除いて何も表示しない。
 /// 表示しない時に区切り線だけが残らないよう、行の下の区切り線もこの Widget が持つ。
-class PartnerLineNotificationRow extends ConsumerWidget {
+class PartnerLineNotificationRow extends HookConsumerWidget {
   /// ユーザーがトライアル中か
   final bool isTrial;
 
@@ -45,6 +46,8 @@ class PartnerLineNotificationRow extends ConsumerWidget {
     if (!ref.watch(remoteConfigParameterProvider).partnerLineNotificationEnabled && !Environment.isDevelopment) {
       return const SizedBox.shrink();
     }
+    // 連携の有無をサーバーに聞いている間か。待っている間に押し直されて、画面や紹介が重なって開くのを防ぐ
+    final isCheckingPartnerLineLink = useRef(false);
     return Column(
       children: [
         ListTile(
@@ -74,16 +77,24 @@ class PartnerLineNotificationRow extends ConsumerWidget {
           ),
           onTap: () async {
             analytics.logEvent(name: 'did_select_partner_line_notification');
-            if (canOpenPartnerLineNotificationPage(
-              isTrial: isTrial,
-              isPremium: isPremium,
-              // プレミアムでもトライアル中でもない時だけ、連携が残っているかをサーバーに聞く。聞けなかった時は連携なしとして扱う
-              partnerLineLinkedDateTime:
-                  isTrial || isPremium ? null : await ref.read(partnerLineLinkedDateTimeProvider.future).catchError((_) => null),
-            )) {
-              if (context.mounted) Navigator.of(context).push(PartnerLineNotificationPageRoute.route());
-            } else {
-              if (context.mounted) showPremiumIntroductionSheet(context, source: PaywallSource.settingsPartnerLineNotificationRow);
+            if (isCheckingPartnerLineLink.value) {
+              return;
+            }
+            isCheckingPartnerLineLink.value = true;
+            try {
+              if (canOpenPartnerLineNotificationPage(
+                isTrial: isTrial,
+                isPremium: isPremium,
+                // プレミアムでもトライアル中でもない時だけ、連携が残っているかをサーバーに聞く。聞けなかった時は連携なしとして扱う
+                partnerLineLinkedDateTime:
+                    isTrial || isPremium ? null : await ref.read(partnerLineLinkedDateTimeProvider.future).catchError((_) => null),
+              )) {
+                if (context.mounted) Navigator.of(context).push(PartnerLineNotificationPageRoute.route());
+              } else {
+                if (context.mounted) showPremiumIntroductionSheet(context, source: PaywallSource.settingsPartnerLineNotificationRow);
+              }
+            } finally {
+              isCheckingPartnerLineLink.value = false;
             }
           },
         ),
