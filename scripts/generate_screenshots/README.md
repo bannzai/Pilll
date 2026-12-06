@@ -101,7 +101,7 @@ CPP 5種1125枚、合計1458枚。
 ## iPhone Duo（外側 1398×2034・内側 2853×2007）
 
 Apple の Screenshot specifications（ https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ）
-に載る iPhone Duo の寸法で、同じ 9 ページ × 32 言語を撮る。内側は仕様が縦（2007×2853）も受け付けるが、
+に載る iPhone Duo の寸法で、1〜7 ページ × 32 言語を撮る（8・9 ページは iPhone Duo では撮らない。`capture_duo_screenshots.sh` が撮るページ番号を持つ）。内側は仕様が縦（2007×2853）も受け付けるが、
 開いた姿勢の Simulator が回転なしで横長（2853×2007）を返すため横で作る。
 正式経路と同じカタログアプリを iPhone Duo Simulator に載せ、姿勢（閉じた = 外側、開いた = 内側）
 ごとに全言語を撮る。全画面プレビューは画面の縦横比から `ScreenshotDevice` を選ぶため、
@@ -153,11 +153,11 @@ dart run scripts/generate_screenshots/organize_duo_screenshots.dart
 （App Store > バージョン > iPhone Duo の枠へドラッグ）か、`APP_IPHONE_DUO` に対応した
 `asc`（rorkai/App-Store-Connect-CLI 5.12.0 以降。`asc --version` で確認）で行う:
 
-外側と内側は 1 つの枠（最大 10 枚）に入るため、`organize_duo_screenshots.dart` が出す 18 枚すべては登録できない。
+外側と内側は 1 つの枠（最大 10 枚）に入るため、`organize_duo_screenshots.dart` が出す 14 枚すべては登録できない。
 どの 10 枚を選ぶかは配信時に決め、選んだ 10 枚だけを集めたディレクトリを作ってから渡す
 （ロケールのディレクトリをそのまま渡すと、ファイル名順で外側と内側が交互に並び、上限を超えた分が失敗する）:
 
-外側の先頭 7 ページを先に並べたい時は、コピー先で外側に 0〜6、内側に 7〜9 の番号を付け直す（展開後の名前は `<idx>` ごとに
+外側を先に並べたい時は、コピー先で外側に 0〜6、内側に 7〜9 の番号を付け直す（展開後の名前は `<idx>` ごとに
 INNER と OUTER が交互に並ぶ。asc がファイル名順に上げるかは未確認で、順序を名前で固定しておく方が安全）:
 
 ```sh

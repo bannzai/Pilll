@@ -11,22 +11,17 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_record_page
 /// ピルシートの番号ではなく「休薬明けから何日目か」を、ヘッダーとピルマークの上の番号に表示する
 /// （どちらも本番部品が [mockYazFlexPillSheetGroup] の cyclicSequential の設定から導出する）。
 class MockYazFlexScreen extends StatelessWidget {
-  const MockYazFlexScreen({super.key, required this.lang});
-
-  /// 日付・曜日・番号単位の言語切替に使う arb 言語コード。
-  final String lang;
-
-  /// 固定サンプルデータの基準日。ピルシートの Mock（#2）と同じ日にして、並べた時に日付が食い違わないようにする。
-  static final DateTime fixedToday = DateTime(2026, 7, 18);
+  const MockYazFlexScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    applyFixedToday(fixedToday);
-    final pillSheetGroup = mockYazFlexPillSheetGroup(today: fixedToday);
+    applyFixedToday(mockRecordPageFixedToday);
+    final pillSheetGroup = mockYazFlexPillSheetGroup(today: mockRecordPageFixedToday);
     return MockRecordPageBody(
-      today: fixedToday,
+      today: mockRecordPageFixedToday,
       pillSheetGroup: pillSheetGroup,
       activePillSheet: pillSheetGroup.pillSheets[mockYazFlexActivePillSheetIndex],
+      showsMenstruationAnnouncementBar: false,
     );
   }
 }

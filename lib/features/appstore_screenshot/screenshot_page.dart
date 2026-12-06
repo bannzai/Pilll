@@ -60,9 +60,9 @@ Widget _mockScreen({required String lang, required int page}) {
     case 7:
       return MockMedicationHistoryScreen(lang: lang);
     case 8:
-      return MockTwiceDailyScreen(lang: lang);
+      return const MockTwiceDailyScreen();
     case 9:
-      return MockYazFlexScreen(lang: lang);
+      return const MockYazFlexScreen();
     default:
       return MockRecordScreen(lang: lang);
   }

@@ -90,7 +90,12 @@ void main() {
       final today = DateTime(2026, 7, 18);
       applyFixedToday(today);
 
-      expect(mockYazFlexPillSheetGroup(today: today).pillSheets.skip(2).map((pillSheet) => pillSheet.lastTakenOrZeroPillNumber), [0, 0, 0]);
+      expect(
+          mockYazFlexPillSheetGroup(today: today)
+              .pillSheets
+              .skip(2)
+              .map((pillSheet) => pillSheet.lastTakenOrZeroPillNumber),
+          [0, 0, 0]);
     });
   });
 }

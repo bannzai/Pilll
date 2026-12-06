@@ -12,22 +12,17 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_record_page
 /// 今日の 2 回のうち 1 回だけ服用した状態を見せる。今日のピルのマークに残りの回数「1」が出て、
 /// ボタンは「飲んだ」のまま残る（どちらも本番部品が [mockTwiceDailyPillSheetGroup] のデータから導出する）。
 class MockTwiceDailyScreen extends StatelessWidget {
-  const MockTwiceDailyScreen({super.key, required this.lang});
-
-  /// 日付・曜日・番号単位の言語切替に使う arb 言語コード。
-  final String lang;
-
-  /// 固定サンプルデータの基準日。ピルシートの Mock（#2）と同じ日にして、並べた時に日付が食い違わないようにする。
-  static final DateTime fixedToday = DateTime(2026, 7, 18);
+  const MockTwiceDailyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    applyFixedToday(fixedToday);
-    final pillSheetGroup = mockTwiceDailyPillSheetGroup(today: fixedToday);
+    applyFixedToday(mockRecordPageFixedToday);
+    final pillSheetGroup = mockTwiceDailyPillSheetGroup(today: mockRecordPageFixedToday);
     return MockRecordPageBody(
-      today: fixedToday,
+      today: mockRecordPageFixedToday,
       pillSheetGroup: pillSheetGroup,
       activePillSheet: pillSheetGroup.pillSheets.first,
+      showsMenstruationAnnouncementBar: false,
     );
   }
 }
@@ -40,6 +35,7 @@ PillSheetGroup mockTwiceDailyPillSheetGroup({required DateTime today}) {
   const todayPillNumber = 16;
   const pillTakenCount = 2;
   final beginDate = today.subtract(const Duration(days: todayPillNumber - 1));
+  // 朝の 1 回目を済ませた時刻。朝と夜の 2 回のうち朝だけを服用済みに見せるための値で、8 時であること自体は画面に出ない。
   final morning = DateTime(today.year, today.month, today.day, 8);
   final pillSheetID = firestoreIDGenerator();
   return PillSheetGroup(

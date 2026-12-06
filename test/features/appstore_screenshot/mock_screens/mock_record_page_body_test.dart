@@ -5,6 +5,7 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_components.
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_record_page_body.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_twice_daily_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_yaz_flex_screen.dart';
+import 'package:pilll/features/feature_appeal/menstruation/menstruation_announcement_bar.dart';
 import 'package:pilll/features/record/components/button/record_page_button.dart';
 import 'package:pilll/features/record/components/header/today_taken_pill_number.dart';
 import 'package:pilll/features/record/components/pill_sheet/record_page_pill_sheet_list.dart';
@@ -52,6 +53,48 @@ void main() {
   });
 
   group("#MockRecordPageBody", () {
+    testWidgets(
+        "showsMenstruationAnnouncementBar が true の時は、生理の記録・予測の案内の帯が表示される",
+        (tester) async {
+      final today = DateTime(2026, 7, 18);
+      applyFixedToday(today);
+      final pillSheetGroup = mockYazFlexPillSheetGroup(today: today);
+
+      await pumpMockRecordPageBody(
+        tester,
+        body: MockRecordPageBody(
+          today: today,
+          pillSheetGroup: pillSheetGroup,
+          activePillSheet:
+              pillSheetGroup.pillSheets[mockYazFlexActivePillSheetIndex],
+          showsMenstruationAnnouncementBar: true,
+        ),
+      );
+
+      expect(find.byType(MenstruationAnnouncementBar), findsOneWidget);
+    });
+
+    testWidgets(
+        "showsMenstruationAnnouncementBar が false の時は、生理の記録・予測の案内の帯が表示されない",
+        (tester) async {
+      final today = DateTime(2026, 7, 18);
+      applyFixedToday(today);
+      final pillSheetGroup = mockYazFlexPillSheetGroup(today: today);
+
+      await pumpMockRecordPageBody(
+        tester,
+        body: MockRecordPageBody(
+          today: today,
+          pillSheetGroup: pillSheetGroup,
+          activePillSheet:
+              pillSheetGroup.pillSheets[mockYazFlexActivePillSheetIndex],
+          showsMenstruationAnnouncementBar: false,
+        ),
+      );
+
+      expect(find.byType(MenstruationAnnouncementBar), findsNothing);
+    });
+
     testWidgets("1日2回服用のグループを渡すと、ヘッダー・ピルシート・ボタンの本番部品がそのグループで描画される", (
       tester,
     ) async {
@@ -65,6 +108,7 @@ void main() {
           today: today,
           pillSheetGroup: pillSheetGroup,
           activePillSheet: pillSheetGroup.pillSheets.first,
+          showsMenstruationAnnouncementBar: false,
         ),
       );
 
@@ -110,6 +154,7 @@ void main() {
           today: today,
           pillSheetGroup: pillSheetGroup,
           activePillSheet: pillSheetGroup.pillSheets.first,
+          showsMenstruationAnnouncementBar: false,
         ),
       );
 
@@ -136,6 +181,7 @@ void main() {
           pillSheetGroup: pillSheetGroup,
           activePillSheet:
               pillSheetGroup.pillSheets[mockYazFlexActivePillSheetIndex],
+          showsMenstruationAnnouncementBar: false,
         ),
       );
 
@@ -170,6 +216,7 @@ void main() {
           pillSheetGroup: pillSheetGroup,
           activePillSheet:
               pillSheetGroup.pillSheets[mockYazFlexActivePillSheetIndex],
+          showsMenstruationAnnouncementBar: false,
         ),
       );
 
