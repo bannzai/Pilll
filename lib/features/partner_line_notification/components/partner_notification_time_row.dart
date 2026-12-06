@@ -47,7 +47,7 @@ class PartnerNotificationTimeRow extends HookConsumerWidget {
         analytics.logEvent(name: 'did_select_partner_notification_time');
         showModalBottomSheet(
           context: context,
-          builder: (BuildContext context) {
+          builder: (BuildContext sheetContext) {
             return TimePicker(
               initialDateTime: partnerNotificationTime.dateTime(),
               done: (dateTime) {
@@ -61,10 +61,11 @@ class PartnerNotificationTimeRow extends HookConsumerWidget {
                       ),
                     ),
                   ).catchError((error) {
+                    // 保存はシートを閉じた後に失敗し得るため、閉じたシートではなく行の context でエラーを出す
                     if (context.mounted) showErrorAlert(context, error);
                   }),
                 );
-                Navigator.pop(context);
+                Navigator.pop(sheetContext);
               },
             );
           },
