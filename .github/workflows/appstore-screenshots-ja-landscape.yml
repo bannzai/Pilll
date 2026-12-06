@@ -50,6 +50,9 @@ jobs:
       # スクリーンショットを受け付けない（capture_duo_screenshots.sh の simctl の PNG と同じ扱い）ため除去する。
       - name: Remove alpha channel
         run: |
+          # ubuntu-latest の runner に ImageMagick が入っていない (convert: command not found で失敗した) ため入れる
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
           for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do
             convert "$png" -alpha remove -alpha off "$png"
           done
