@@ -337,6 +337,46 @@ void main() {
       });
     });
 
+    group('今日飲むピル番号の変更 (連番の表示で服用お休みがある時)', () {
+      /// 連番の表示で 1 枚目に [restDurations] を持つピルシートグループに、何枚目かの無い番号 15 を当てはめた結果
+      AIGuideProposalChangeTodayPillNumber changeTodayPillNumberTo15(
+          {required List<RestDuration> restDurations}) {
+        final pillSheetGroup = buildPillSheetGroup(
+          pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
+          lastTakenDate: DateTime.parse('2020-09-18'),
+          restDurations: restDurations,
+        );
+        return aiGuideProposal(
+          answer: {
+            'operation': 'changeTodayPillNumber',
+            'pillNumberInPillSheet': 15
+          },
+          pillSheetGroup: pillSheetGroup,
+          activePillSheet: pillSheetGroup.pillSheets[0],
+        ) as AIGuideProposalChangeTodayPillNumber;
+      }
+
+      test('終わった服用お休み (9/6〜9/11) がある時も、確定した後に今日が 15 番になる 1 枚目の 15 番を選ぶ', () {
+        // 番号の変更の保存は服用お休みを消すため、服用お休みで番号が 1 に戻る今の記録画面の 15 番 (ピルシートの 20 番目) ではなく、15 番目のピルにする
+        final result = changeTodayPillNumberTo15(
+          restDurations: [
+            RestDuration(
+                id: 'rest_duration_id',
+                beginDate: DateTime.parse('2020-09-06'),
+                endDate: DateTime.parse('2020-09-11'),
+                createdDate: DateTime.parse('2020-09-06')),
+          ],
+        );
+        expect(result.pillSheetPageIndex, 0);
+        expect(result.pillNumberInPillSheet, 15);
+      });
+      test('服用お休みが無い時は、1 枚目の 15 番を選ぶ', () {
+        final result = changeTodayPillNumberTo15(restDurations: []);
+        expect(result.pillSheetPageIndex, 0);
+        expect(result.pillNumberInPillSheet, 15);
+      });
+    });
+
     group('服用お休みの開始', () {
       // 最後に飲んだ日が 2020-09-18 のため、服用お休みの開始日は 2020-09-19
       /// 服用お休みの開始の答えを当てはめた結果。null の値は答えのキーごと省く

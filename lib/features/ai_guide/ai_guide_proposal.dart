@@ -67,8 +67,21 @@ AIGuideProposal aiGuideProposal({
       }
       if (pillSheetNumber is! int && pillSheetGroup.pillSheetAppearanceMode.isSequential) {
         // 連番の表示では、記録画面の番号は表示番号の設定 (始まりの番号・終わりの番号) と服用お休みで決まり、ピルシートの中の番号と一致しない。
-        // 記録画面で見た番号として読み、同じ番号のピルを探す。周期で同じ番号が何度も出る時は、今日に一番近い日のピルにする
-        final pillMark = pillSheetGroup.pillNumbersForCyclicSequential
+        // 書かれた番号は、確定した後に記録画面の今日の番号になる番号として読む。番号の変更の保存 (ChangePillNumber) は服用お休みを消し、
+        // 表示番号の設定は残すため、服用お休みを消したピルシートグループで同じ番号のピルを探す。周期で同じ番号が何度も出る時は、今日に一番近い日のピルにする
+        final pillNumbersAfterChange = pillSheetGroup
+            .copyWith(
+              pillSheets: pillSheetGroup.pillSheets
+                  .map(
+                    (pillSheet) => switch (pillSheet) {
+                      PillSheetV1() => pillSheet.copyWith(restDurations: []),
+                      PillSheetV2() => pillSheet.copyWith(restDurations: []),
+                    },
+                  )
+                  .toList(),
+            )
+            .pillNumbersForCyclicSequential;
+        final pillMark = pillNumbersAfterChange
             .where((pillMark) => pillMark.number == pillNumber)
             .sortedBy<num>((pillMark) => daysBetween(today(), pillMark.date).abs())
             .firstOrNull;
@@ -77,7 +90,7 @@ AIGuideProposal aiGuideProposal({
         }
         return AIGuideProposalChangeTodayPillNumber(
           pillSheetPageIndex: pillMark.pillSheet.groupIndex,
-          pillNumberInPillSheet: pillSheetGroup.pillNumbersForCyclicSequential
+          pillNumberInPillSheet: pillNumbersAfterChange
                   .takeWhile((element) => element != pillMark)
                   .where((element) => element.pillSheet.groupIndex == pillMark.pillSheet.groupIndex)
                   .length +
