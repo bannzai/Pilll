@@ -14,7 +14,11 @@ abstract class Environment {
   static Flavor? flavor;
   // Avoid too, too much CPU usage.
   // Ref: https://github.com/flutter/flutter/issues/13203#issuecomment-430134157
-  static bool get disableWidgetAnimation => const bool.fromEnvironment('DISABLE_WIDGET_ANIMATION') && isDevelopment;
+  //
+  // App Store スクリーンショットのカタログアプリ（SCREENSHOT_CATALOG）でも止める。繰り返しのアニメーションが動いていると、
+  // 撮影の瞬間によって絵が変わる（今日のピルの波紋の中心の点が、ピルマークの残りの回数の数字に重なって写る）ため。
+  static bool get disableWidgetAnimation =>
+      (const bool.fromEnvironment('DISABLE_WIDGET_ANIMATION') || const bool.fromEnvironment('SCREENSHOT_CATALOG')) && isDevelopment;
 
   static const siwaServiceIdentifier = String.fromEnvironment(
     'SIWA_SERVICE_IDENTIFIIER',
