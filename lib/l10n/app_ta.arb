@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "இணையர்",
   "partnerLineNotificationLinked": "இணைக்கப்பட்டுள்ளது",
   "partnerLineNotificationNotLinked": "இணைக்கப்படவில்லை",
-  "partnerLineNotificationInvite": "உங்கள் துணையை அழையுங்கள்"
+  "partnerLineNotificationInvite": "உங்கள் துணையை அழையுங்கள்",
+  "partnerLineNotificationInviteDescription": "அழைப்பு இணைப்பை உங்கள் துணைக்கு அனுப்புங்கள். துணை இணைப்பைத் திறந்து, செய்தியை மாற்றாமல் LINE வழியாக அனுப்பியதும் நீங்கள் இருவரும் இணைக்கப்படுவீர்கள். இணைப்பு 30 நிமிடங்களுக்குப் பிறகு காலாவதியாகும்."
 }

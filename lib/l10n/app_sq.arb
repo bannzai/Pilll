@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partneri",
   "partnerLineNotificationLinked": "E lidhur",
   "partnerLineNotificationNotLinked": "Nuk është lidhur",
-  "partnerLineNotificationInvite": "Ftoni partnerin"
+  "partnerLineNotificationInvite": "Ftoni partnerin",
+  "partnerLineNotificationInviteDescription": "Dërgojini partnerit lidhjen e ftesës. Kur partneri ta hapë lidhjen dhe ta dërgojë mesazhin pa ndryshime përmes LINE, do të lidheni. Lidhja skadon pas 30 minutash."
 }

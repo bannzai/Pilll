@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Bikotekidea",
   "partnerLineNotificationLinked": "Lotuta",
   "partnerLineNotificationNotLinked": "Lotu gabe",
-  "partnerLineNotificationInvite": "Gonbidatu bikotekidea"
+  "partnerLineNotificationInvite": "Gonbidatu bikotekidea",
+  "partnerLineNotificationInviteDescription": "Bidali gonbidapen-esteka zure bikotekideari. Esteka ireki eta mezua dagoen bezala LINE bidez bidaltzen duenean, lotuta geratuko zarete. Esteka 30 minuturen buruan iraungiko da."
 }

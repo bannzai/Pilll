@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "જીવનસાથી",
   "partnerLineNotificationLinked": "જોડાયેલ છે",
   "partnerLineNotificationNotLinked": "જોડાયેલ નથી",
-  "partnerLineNotificationInvite": "તમારા સાથીને આમંત્રિત કરો"
+  "partnerLineNotificationInvite": "તમારા સાથીને આમંત્રિત કરો",
+  "partnerLineNotificationInviteDescription": "આમંત્રણની લિંક તમારા સાથીને મોકલો. તેઓ લિંક ખોલીને સંદેશમાં કોઈ ફેરફાર કર્યા વિના LINE પર મોકલશે, ત્યારે તમે જોડાઈ જશો. લિંક 30 મિનિટ પછી અમાન્ય થઈ જશે."
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Povezano",
   "partnerLineNotificationNotLinked": "Ni povezano",
-  "partnerLineNotificationInvite": "Povabite partnerja"
+  "partnerLineNotificationInvite": "Povabite partnerja",
+  "partnerLineNotificationInviteDescription": "Pošljite povezavo s povabilom partnerju. Ko partner odpre povezavo in pošlje sporočilo brez sprememb prek LINE, bosta povezana. Povezava poteče čez 30 minut."
 }

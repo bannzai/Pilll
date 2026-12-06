@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Ansluten",
   "partnerLineNotificationNotLinked": "Inte kopplat",
-  "partnerLineNotificationInvite": "Bjud in din partner"
+  "partnerLineNotificationInvite": "Bjud in din partner",
+  "partnerLineNotificationInviteDescription": "Skicka inbjudningslänken till din partner. När din partner öppnar länken och skickar meddelandet utan ändringar via LINE kopplas ni samman. Länken upphör att gälla efter 30 minuter."
 }

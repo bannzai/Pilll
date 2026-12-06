@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "בן או בת זוג",
   "partnerLineNotificationLinked": "מקושר",
   "partnerLineNotificationNotLinked": "לא מקושר",
-  "partnerLineNotificationInvite": "להזמין את בן או בת הזוג"
+  "partnerLineNotificationInvite": "להזמין את בן או בת הזוג",
+  "partnerLineNotificationInviteDescription": "יש לשלוח את קישור ההזמנה לבן או בת הזוג. לאחר פתיחת הקישור ושליחת ההודעה כפי שהיא דרך LINE, החשבונות יקושרו. תוקף הקישור יפוג לאחר 30 דקות."
 }

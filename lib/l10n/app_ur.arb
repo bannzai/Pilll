@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "شریکِ حیات",
   "partnerLineNotificationLinked": "منسلک ہے",
   "partnerLineNotificationNotLinked": "منسلک نہیں",
-  "partnerLineNotificationInvite": "اپنے ساتھی کو دعوت دیں"
+  "partnerLineNotificationInvite": "اپنے ساتھی کو دعوت دیں",
+  "partnerLineNotificationInviteDescription": "دعوت کا لنک اپنے ساتھی کو بھیجیں۔ ساتھی لنک کھول کر پیغام میں کوئی تبدیلی کیے بغیر LINE پر بھیج دیں تو آپ دونوں منسلک ہو جائیں گے۔ لنک 30 منٹ بعد غیر مؤثر ہو جائے گا۔"
 }

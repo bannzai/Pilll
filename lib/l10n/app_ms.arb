@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Pasangan",
   "partnerLineNotificationLinked": "Disambungkan",
   "partnerLineNotificationNotLinked": "Belum dipautkan",
-  "partnerLineNotificationInvite": "Jemput pasangan anda"
+  "partnerLineNotificationInvite": "Jemput pasangan anda",
+  "partnerLineNotificationInviteDescription": "Sila hantar pautan jemputan kepada pasangan anda. Apabila pasangan anda membuka pautan dan menghantar mesej itu tanpa perubahan melalui LINE, anda berdua akan dihubungkan. Pautan tamat tempoh selepas 30 minit."
 }

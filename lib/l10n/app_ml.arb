@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "പങ്കാളി",
   "partnerLineNotificationLinked": "ബന്ധിപ്പിച്ചിരിക്കുന്നു",
   "partnerLineNotificationNotLinked": "ബന്ധിപ്പിച്ചിട്ടില്ല",
-  "partnerLineNotificationInvite": "പങ്കാളിയെ ക്ഷണിക്കൂ"
+  "partnerLineNotificationInvite": "പങ്കാളിയെ ക്ഷണിക്കൂ",
+  "partnerLineNotificationInviteDescription": "ക്ഷണ ലിങ്ക് നിങ്ങളുടെ പങ്കാളിക്ക് അയയ്ക്കൂ. പങ്കാളി ലിങ്ക് തുറന്ന് സന്ദേശം മാറ്റമില്ലാതെ LINE വഴി അയയ്ക്കുമ്പോൾ നിങ്ങൾ തമ്മിൽ ബന്ധിപ്പിക്കപ്പെടും. 30 മിനിറ്റിന് ശേഷം ലിങ്കിന്റെ കാലാവധി തീരും."
 }

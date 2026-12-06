@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "ຄູ່ຮັກ",
   "partnerLineNotificationLinked": "ເຊື່ອມຕໍ່ແລ້ວ",
   "partnerLineNotificationNotLinked": "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່",
-  "partnerLineNotificationInvite": "ເຊີນຄູ່ຂອງທ່ານ"
+  "partnerLineNotificationInvite": "ເຊີນຄູ່ຂອງທ່ານ",
+  "partnerLineNotificationInviteDescription": "ກະລຸນາສົ່ງລິ້ງເຊີນໃຫ້ຄູ່ຂອງທ່ານ. ເມື່ອຄູ່ຂອງທ່ານເປີດລິ້ງ ແລະສົ່ງຂໍ້ຄວາມເດີມຜ່ານ LINE, ທັງສອງຈະເຊື່ອມຕໍ່ກັນ. ລິ້ງຈະໝົດອາຍຸພາຍໃນ 30 ນາທີ."
 }

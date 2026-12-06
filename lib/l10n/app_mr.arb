@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "जोडीदार",
   "partnerLineNotificationLinked": "जोडलेले आहे",
   "partnerLineNotificationNotLinked": "जोडलेले नाही",
-  "partnerLineNotificationInvite": "तुमच्या जोडीदाराला आमंत्रित करा"
+  "partnerLineNotificationInvite": "तुमच्या जोडीदाराला आमंत्रित करा",
+  "partnerLineNotificationInviteDescription": "आमंत्रणाची लिंक तुमच्या जोडीदाराला पाठवा. जोडीदाराने लिंक उघडून संदेश कोणताही बदल न करता LINE वर पाठवल्यावर तुम्ही दोघे जोडले जाल. लिंक 30 मिनिटांनंतर निष्क्रिय होईल."
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Parella",
   "partnerLineNotificationLinked": "Vinculat",
   "partnerLineNotificationNotLinked": "Sense vincular",
-  "partnerLineNotificationInvite": "Convida la teva parella"
+  "partnerLineNotificationInvite": "Convida la teva parella",
+  "partnerLineNotificationInviteDescription": "Envia l'enllaç d'invitació a la teva parella. Quan obri l'enllaç i enviï el missatge tal com està per LINE, quedareu vinculats. L'enllaç caduca al cap de 30 minuts."
 }

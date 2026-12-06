@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "जीवनसाथी",
   "partnerLineNotificationLinked": "जोडिएको छ",
   "partnerLineNotificationNotLinked": "लिङ्क गरिएको छैन",
-  "partnerLineNotificationInvite": "आफ्नो साथीलाई निम्तो दिनुहोस्"
+  "partnerLineNotificationInvite": "आफ्नो साथीलाई निम्तो दिनुहोस्",
+  "partnerLineNotificationInviteDescription": "निमन्त्रणाको लिङ्क आफ्नो साथीलाई पठाउनुहोस्। साथीले लिङ्क खोलेर सन्देश जस्ताको तस्तै LINE मार्फत पठाएपछि तपाईंहरू जोडिनुहुनेछ। लिङ्क 30 मिनेटपछि निष्क्रिय हुन्छ।"
 }

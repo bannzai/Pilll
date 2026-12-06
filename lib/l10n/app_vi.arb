@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Người yêu hoặc bạn đời",
   "partnerLineNotificationLinked": "Đã kết nối",
   "partnerLineNotificationNotLinked": "Chưa liên kết",
-  "partnerLineNotificationInvite": "Mời người yêu của bạn"
+  "partnerLineNotificationInvite": "Mời người yêu của bạn",
+  "partnerLineNotificationInviteDescription": "Hãy gửi liên kết mời cho bạn đời của bạn. Khi người ấy mở liên kết và gửi nguyên tin nhắn qua LINE, hai người sẽ được kết nối. Liên kết hết hạn sau 30 phút."
 }

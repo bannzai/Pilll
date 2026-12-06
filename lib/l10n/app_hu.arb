@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Összekapcsolva",
   "partnerLineNotificationNotLinked": "Nincs összekapcsolva",
-  "partnerLineNotificationInvite": "Hívd meg a párodat"
+  "partnerLineNotificationInvite": "Hívd meg a párodat",
+  "partnerLineNotificationInviteDescription": "Küldd el a meghívólinket a partnerednek. Ha megnyitja a linket, és a megjelenő üzenetet változtatás nélkül elküldi a LINE-on, létrejön a kapcsolat. A link 30 perc múlva lejár."
 }

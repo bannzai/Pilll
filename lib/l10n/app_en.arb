@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Connected",
   "partnerLineNotificationNotLinked": "Not linked",
-  "partnerLineNotificationInvite": "Invite your partner"
+  "partnerLineNotificationInvite": "Invite your partner",
+  "partnerLineNotificationInviteDescription": "Send the invitation link to your partner. When they open it and send the message as is through LINE, you'll be connected. The link expires in 30 minutes."
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Σύντροφος",
   "partnerLineNotificationLinked": "Συνδεδεμένο",
   "partnerLineNotificationNotLinked": "Δεν έχει συνδεθεί",
-  "partnerLineNotificationInvite": "Προσκαλέστε τον σύντροφό σας"
+  "partnerLineNotificationInvite": "Προσκαλέστε τον σύντροφό σας",
+  "partnerLineNotificationInviteDescription": "Στείλτε τον σύνδεσμο πρόσκλησης στο άτομο με το οποίο είστε μαζί. Όταν ανοίξει τον σύνδεσμο και στείλει το μήνυμα χωρίς αλλαγές μέσω LINE, θα συνδεθείτε. Ο σύνδεσμος λήγει σε 30 λεπτά."
 }

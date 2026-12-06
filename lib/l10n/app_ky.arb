@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Өнөктөш",
   "partnerLineNotificationLinked": "Байланышкан",
   "partnerLineNotificationNotLinked": "Байланыштырылган эмес",
-  "partnerLineNotificationInvite": "Өнөктөшүңүздү чакырыңыз"
+  "partnerLineNotificationInvite": "Өнөктөшүңүздү чакырыңыз",
+  "partnerLineNotificationInviteDescription": "Чакыруу шилтемесин өнөктөшүңүзгө жөнөтүңүз. Өнөктөшүңүз шилтемени ачып, билдирүүнү өзгөртпөстөн LINE аркылуу жөнөткөндө, байланыш түзүлөт. Шилтеме 30 мүнөттөн кийин жараксыз болуп калат."
 }

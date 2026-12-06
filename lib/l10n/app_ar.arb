@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "الشريك",
   "partnerLineNotificationLinked": "تم الربط",
   "partnerLineNotificationNotLinked": "غير مرتبط",
-  "partnerLineNotificationInvite": "دعوة الشريك"
+  "partnerLineNotificationInvite": "دعوة الشريك",
+  "partnerLineNotificationInviteDescription": "أرسلي رابط الدعوة إلى شريككِ. عندما يفتح الشريك الرابط ويرسل الرسالة كما هي عبر LINE، يتم الربط. تنتهي صلاحية الرابط بعد 30 دقيقة."
 }

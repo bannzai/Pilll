@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "د ژوند ملګری",
   "partnerLineNotificationLinked": "نښلول شوی",
   "partnerLineNotificationNotLinked": "لا نه دی نښلول شوی",
-  "partnerLineNotificationInvite": "خپل ملګري ته بلنه ورکړئ"
+  "partnerLineNotificationInvite": "خپل ملګري ته بلنه ورکړئ",
+  "partnerLineNotificationInviteDescription": "د بلنې لینک خپل ملګري ته ولېږئ. کله چې ملګری مو لینک پرانیزي او پیغام بې له بدلونه د LINE له لارې ولېږي، اړیکه به جوړه شي. لینک له 30 دقیقو وروسته اعتبار له لاسه ورکوي."
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Maki",
   "partnerLineNotificationLinked": "Tengt",
   "partnerLineNotificationNotLinked": "Ekki tengt",
-  "partnerLineNotificationInvite": "Bjóddu maka þínum"
+  "partnerLineNotificationInvite": "Bjóddu maka þínum",
+  "partnerLineNotificationInviteDescription": "Sendu boðshlekkinn til makans. Þegar maki þinn opnar hlekkinn og sendir skilaboðin óbreytt í LINE tengist þið. Hlekkurinn rennur út eftir 30 mínútur."
 }

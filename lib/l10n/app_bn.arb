@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "সঙ্গী",
   "partnerLineNotificationLinked": "সংযুক্ত আছে",
   "partnerLineNotificationNotLinked": "সংযুক্ত নয়",
-  "partnerLineNotificationInvite": "সঙ্গীকে আমন্ত্রণ জানান"
+  "partnerLineNotificationInvite": "সঙ্গীকে আমন্ত্রণ জানান",
+  "partnerLineNotificationInviteDescription": "আপনার সঙ্গীকে আমন্ত্রণের লিংকটি পাঠান। সঙ্গী লিংকটি খুলে বার্তাটি অপরিবর্তিত অবস্থায় LINE-এ পাঠালে সংযোগ সম্পন্ন হবে। লিংকটির মেয়াদ ৩০ মিনিট পর শেষ হবে।"
 }

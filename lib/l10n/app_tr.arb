@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Bağlandı",
   "partnerLineNotificationNotLinked": "Bağlanmadı",
-  "partnerLineNotificationInvite": "Partnerinizi davet edin"
+  "partnerLineNotificationInvite": "Partnerinizi davet edin",
+  "partnerLineNotificationInviteDescription": "Davet bağlantısını partnerinize gönderin. Partneriniz bağlantıyı açıp mesajı değiştirmeden LINE üzerinden gönderdiğinde bağlantınız kurulacak. Bağlantı 30 dakika sonra geçersiz olur."
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Серіктес",
   "partnerLineNotificationLinked": "Байланыстырылған",
   "partnerLineNotificationNotLinked": "Байланыстырылмаған",
-  "partnerLineNotificationInvite": "Серігіңізді шақырыңыз"
+  "partnerLineNotificationInvite": "Серігіңізді шақырыңыз",
+  "partnerLineNotificationInviteDescription": "Шақыру сілтемесін серіктесіңізге жіберіңіз. Серіктесіңіз сілтемені ашып, хабарламаны өзгертпей LINE арқылы жібергенде, сіздер байланысасыздар. Сілтеменің мерзімі 30 минуттан кейін аяқталады."
 }

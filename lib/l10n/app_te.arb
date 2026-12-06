@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "జీవిత భాగస్వామి",
   "partnerLineNotificationLinked": "కనెక్ట్ అయింది",
   "partnerLineNotificationNotLinked": "అనుసంధానించబడలేదు",
-  "partnerLineNotificationInvite": "మీ భాగస్వామిని ఆహ్వానించండి"
+  "partnerLineNotificationInvite": "మీ భాగస్వామిని ఆహ్వానించండి",
+  "partnerLineNotificationInviteDescription": "ఆహ్వాన లింక్‌ను మీ భాగస్వామికి పంపండి. భాగస్వామి లింక్‌ను తెరిచి, సందేశాన్ని మార్చకుండా LINE ద్వారా పంపినప్పుడు మీరిద్దరూ కనెక్ట్ అవుతారు. లింక్ 30 నిమిషాల తర్వాత చెల్లదు."
 }

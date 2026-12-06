@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Mwenza",
   "partnerLineNotificationLinked": "Imeunganishwa",
   "partnerLineNotificationNotLinked": "Haijaunganishwa",
-  "partnerLineNotificationInvite": "Mwalike mwenzi wako"
+  "partnerLineNotificationInvite": "Mwalike mwenzi wako",
+  "partnerLineNotificationInviteDescription": "Tafadhali mtumie mwenzi wako kiungo cha mwaliko. Akifungua kiungo na kutuma ujumbe bila kuubadilisha kupitia LINE, mtaunganishwa. Kiungo kitaisha muda wake baada ya dakika 30."
 }

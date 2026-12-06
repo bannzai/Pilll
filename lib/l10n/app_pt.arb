@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Parceiro(a)",
   "partnerLineNotificationLinked": "Conexão ativa",
   "partnerLineNotificationNotLinked": "Não vinculado",
-  "partnerLineNotificationInvite": "Convide sua parceria"
+  "partnerLineNotificationInvite": "Convide sua parceria",
+  "partnerLineNotificationInviteDescription": "Envie o link de convite para seu parceiro ou sua parceira. Quando a pessoa abrir o link e enviar a mensagem sem alterações pelo LINE, vocês serão conectados. O link expira em 30 minutos."
 }

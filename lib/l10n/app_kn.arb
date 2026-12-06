@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "ಸಂಗಾತಿ",
   "partnerLineNotificationLinked": "ಸಂಪರ್ಕಿಸಲಾಗಿದೆ",
   "partnerLineNotificationNotLinked": "ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ",
-  "partnerLineNotificationInvite": "ನಿಮ್ಮ ಸಂಗಾತಿಯನ್ನು ಆಹ್ವಾನಿಸಿ"
+  "partnerLineNotificationInvite": "ನಿಮ್ಮ ಸಂಗಾತಿಯನ್ನು ಆಹ್ವಾನಿಸಿ",
+  "partnerLineNotificationInviteDescription": "ಆಮಂತ್ರಣದ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ಕಳುಹಿಸಿ. ಸಂಗಾತಿ ಲಿಂಕ್ ತೆರೆದು ಸಂದೇಶವನ್ನು ಬದಲಾಯಿಸದೆ LINE ಮೂಲಕ ಕಳುಹಿಸಿದಾಗ, ನಿಮ್ಮಿಬ್ಬರ ಖಾತೆಗಳು ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತವೆ. ಲಿಂಕ್ 30 ನಿಮಿಷಗಳ ನಂತರ ಅಮಾನ್ಯವಾಗುತ್ತದೆ."
 }

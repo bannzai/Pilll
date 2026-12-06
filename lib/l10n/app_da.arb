@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Forbundet",
   "partnerLineNotificationNotLinked": "Ikke tilknyttet",
-  "partnerLineNotificationInvite": "Inviter din partner"
+  "partnerLineNotificationInvite": "Inviter din partner",
+  "partnerLineNotificationInviteDescription": "Send invitationslinket til din partner. Når din partner åbner linket og sender beskeden uændret via LINE, bliver I forbundet. Linket udløber efter 30 minutter."
 }

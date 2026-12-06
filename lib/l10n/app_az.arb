@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partnyor",
   "partnerLineNotificationLinked": "Əlaqələndirilib",
   "partnerLineNotificationNotLinked": "Əlaqələndirilməyib",
-  "partnerLineNotificationInvite": "Partnyorunuzu dəvət edin"
+  "partnerLineNotificationInvite": "Partnyorunuzu dəvət edin",
+  "partnerLineNotificationInviteDescription": "Dəvət linkini tərəfdaşınıza göndərin. Tərəfdaşınız linki açıb mesajı dəyişmədən LINE vasitəsilə göndərdikdə hesablarınız əlaqələndiriləcək. Link 30 dəqiqədən sonra etibarsız olacaq."
 }

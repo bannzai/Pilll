@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "साथी",
   "partnerLineNotificationLinked": "जुड़ा हुआ",
   "partnerLineNotificationNotLinked": "लिंक नहीं किया गया",
-  "partnerLineNotificationInvite": "अपने साथी को आमंत्रित करें"
+  "partnerLineNotificationInvite": "अपने साथी को आमंत्रित करें",
+  "partnerLineNotificationInviteDescription": "आमंत्रण लिंक अपने साथी को भेजें। साथी लिंक खोलकर संदेश को बिना बदले LINE पर भेज दें, तो आप दोनों जुड़ जाएंगे। लिंक 30 मिनट बाद अमान्य हो जाएगा।"
 }

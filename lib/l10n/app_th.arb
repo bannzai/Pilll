@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "คู่รัก",
   "partnerLineNotificationLinked": "เชื่อมต่อแล้ว",
   "partnerLineNotificationNotLinked": "ยังไม่ได้เชื่อมต่อ",
-  "partnerLineNotificationInvite": "เชิญคู่ของคุณ"
+  "partnerLineNotificationInvite": "เชิญคู่ของคุณ",
+  "partnerLineNotificationInviteDescription": "ส่งลิงก์เชิญให้คู่ของคุณค่ะ เมื่อคู่ของคุณเปิดลิงก์แล้วส่งข้อความตามเดิมผ่าน LINE ระบบจะเชื่อมต่อให้ค่ะ ลิงก์จะหมดอายุใน 30 นาทีค่ะ"
 }

@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Партнер",
   "partnerLineNotificationLinked": "Підключено",
   "partnerLineNotificationNotLinked": "Не пов’язано",
-  "partnerLineNotificationInvite": "Запросити партнера"
+  "partnerLineNotificationInvite": "Запросити партнера",
+  "partnerLineNotificationInviteDescription": "Надішліть партнеру посилання із запрошенням. Коли партнер відкриє його й надішле повідомлення без змін через LINE, ви будете пов’язані. Термін дії посилання спливає через 30 хвилин."
 }

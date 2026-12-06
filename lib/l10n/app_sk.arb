@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Partner",
   "partnerLineNotificationLinked": "Prepojené",
   "partnerLineNotificationNotLinked": "Nie je prepojené",
-  "partnerLineNotificationInvite": "Pozvite partnera"
+  "partnerLineNotificationInvite": "Pozvite partnera",
+  "partnerLineNotificationInviteDescription": "Pošlite partnerovi pozývací odkaz. Keď partner otvorí odkaz a odošle správu bez zmien cez LINE, prepojíte sa. Platnosť odkazu vyprší o 30 minút."
 }

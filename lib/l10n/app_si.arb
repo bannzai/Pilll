@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "සහකරු හෝ සහකාරිය",
   "partnerLineNotificationLinked": "සම්බන්ධ කර ඇත",
   "partnerLineNotificationNotLinked": "සම්බන්ධ කර නැත",
-  "partnerLineNotificationInvite": "ඔබේ සහකරු හෝ සහකාරියට ආරාධනා කරන්න"
+  "partnerLineNotificationInvite": "ඔබේ සහකරු හෝ සහකාරියට ආරාධනා කරන්න",
+  "partnerLineNotificationInviteDescription": "ආරාධනා සබැඳිය ඔබේ සහකරුට හෝ සහකාරියට යවන්න. එම සබැඳිය විවෘත කර පණිවිඩය වෙනස් නොකර LINE හරහා යැවූ පසු ඔබ දෙදෙනා සම්බන්ධ වේ. සබැඳිය මිනිත්තු 30කට පසු අක්‍රිය වේ."
 }

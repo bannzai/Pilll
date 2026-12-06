@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "ଜୀବନସାଥୀ",
   "partnerLineNotificationLinked": "ସଂଯୁକ୍ତ ଅଛି",
   "partnerLineNotificationNotLinked": "ସଂଯୋଗ ହୋଇନାହିଁ",
-  "partnerLineNotificationInvite": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଆମନ୍ତ୍ରଣ କରନ୍ତୁ"
+  "partnerLineNotificationInvite": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଆମନ୍ତ୍ରଣ କରନ୍ତୁ",
+  "partnerLineNotificationInviteDescription": "ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍‌ଟି ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ପଠାନ୍ତୁ। ସାଥୀ ଲିଙ୍କ୍‌ଟି ଖୋଲି ବାର୍ତ୍ତାଟି ବଦଳାଇବା ବିନା LINE ରେ ପଠାଇଲେ ଆପଣମାନେ ସଂଯୁକ୍ତ ହେବେ। ଲିଙ୍କ୍‌ଟି 30 ମିନିଟ୍ ପରେ ଅବୈଧ ହେବ।"
 }

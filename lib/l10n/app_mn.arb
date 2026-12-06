@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Хань",
   "partnerLineNotificationLinked": "Холбогдсон",
   "partnerLineNotificationNotLinked": "Холбогдоогүй",
-  "partnerLineNotificationInvite": "Хамтрагчаа урина уу"
+  "partnerLineNotificationInvite": "Хамтрагчаа урина уу",
+  "partnerLineNotificationInviteDescription": "Урилгын холбоосыг хамтрагчдаа илгээнэ үү. Хамтрагч тань холбоосыг нээж, зурвасыг өөрчлөлгүйгээр LINE-ээр илгээсний дараа та хоёр холбогдоно. Холбоосын хугацаа 30 минутын дараа дуусна."
 }

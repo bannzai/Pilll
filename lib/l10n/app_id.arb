@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Pasangan",
   "partnerLineNotificationLinked": "Terhubung",
   "partnerLineNotificationNotLinked": "Belum terhubung",
-  "partnerLineNotificationInvite": "Undang pasangan Anda"
+  "partnerLineNotificationInvite": "Undang pasangan Anda",
+  "partnerLineNotificationInviteDescription": "Kirim tautan undangan kepada pasangan Anda. Saat pasangan membuka tautan lalu mengirim pesan tanpa mengubahnya melalui LINE, akun kalian akan terhubung. Tautan berlaku selama 30 menit."
 }

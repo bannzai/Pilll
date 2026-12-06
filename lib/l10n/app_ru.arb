@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Партнёр",
   "partnerLineNotificationLinked": "Подключено",
   "partnerLineNotificationNotLinked": "Не связано",
-  "partnerLineNotificationInvite": "Пригласить партнёра"
+  "partnerLineNotificationInvite": "Пригласить партнёра",
+  "partnerLineNotificationInviteDescription": "Отправьте партнёру ссылку с приглашением. Когда партнёр откроет её и отправит сообщение без изменений через LINE, вы будете подключены друг к другу. Ссылка действует 30 минут."
 }

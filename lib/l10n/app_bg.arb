@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Партньор",
   "partnerLineNotificationLinked": "Свързано",
   "partnerLineNotificationNotLinked": "Не е свързан",
-  "partnerLineNotificationInvite": "Поканете партньора си"
+  "partnerLineNotificationInvite": "Поканете партньора си",
+  "partnerLineNotificationInviteDescription": "Изпратете връзката за покана на партньора си. Когато партньорът отвори връзката и изпрати съобщението без промени чрез LINE, профилите ви ще се свържат. Връзката изтича след 30 минути."
 }

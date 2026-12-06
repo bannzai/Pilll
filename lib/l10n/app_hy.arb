@@ -607,5 +607,6 @@
   "partnerLineNotificationPartner": "Զուգընկեր",
   "partnerLineNotificationLinked": "Կապակցված է",
   "partnerLineNotificationNotLinked": "Կապակցված չէ",
-  "partnerLineNotificationInvite": "Հրավիրեք Ձեր զուգընկերոջը"
+  "partnerLineNotificationInvite": "Հրավիրեք Ձեր զուգընկերոջը",
+  "partnerLineNotificationInviteDescription": "Հրավերի հղումն ուղարկեք Ձեր զուգընկերոջը։ Երբ նա բացի հղումը և հաղորդագրությունն առանց փոփոխության ուղարկի LINE-ով, կապը կհաստատվի։ Հղումը կդադարի գործել 30 րոպե անց։"
 }
