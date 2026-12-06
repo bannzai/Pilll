@@ -185,7 +185,8 @@ void main() {
       );
 
       expect(find.byType(SettingTodayPillNumberPage), findsOneWidget);
-      expect(find.byType(AIGuidePage), findsNothing);
+      // 置き換えずに積むと、下に隠れた入力ページが画面外 (offstage) に残るため、画面外も含めて探す
+      expect(find.byType(AIGuidePage, skipOffstage: false), findsNothing);
     });
 
     testWidgets('服用お休みの開始を読み取った時は、服用お休みの確認ダイアログを開く',
