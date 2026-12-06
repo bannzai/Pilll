@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Als je je pil niet hebt ingenomen, laten we je partner dat die dag via LINE weten",
   "partnerLineNotificationDescription": "Als de pil van vandaag op het meldingstijdstip nog niet is geregistreerd, sturen we je partner één melding per dag via LINE.",
   "partnerLineNotificationTime": "Tijd om je partner te informeren",
-  "partnerLineNotificationTimeDescription": "We laten je partner weten als je vóór dit tijdstip niet hebt vastgelegd dat je de pil hebt ingenomen."
+  "partnerLineNotificationTimeDescription": "We laten je partner weten als je vóór dit tijdstip niet hebt vastgelegd dat je de pil hebt ingenomen.",
+  "partnerLineNotificationMessage": "Bericht dat je partner ontvangt"
 }

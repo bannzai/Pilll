@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "ביום שבו הגלולה לא ניטלת, נשלחת הודעה לבן או לבת הזוג דרך LINE",
   "partnerLineNotificationDescription": "אם נטילת הגלולה של היום לא תירשם עד שעת ההתראה, תישלח לשותף או לשותפה התראה אחת ביום ב־LINE.",
   "partnerLineNotificationTime": "שעת ההודעה לבן או בת הזוג",
-  "partnerLineNotificationTimeDescription": "אם נטילת הגלולה לא תירשם עד שעה זו, תישלח הודעה לבן או בת הזוג."
+  "partnerLineNotificationTimeDescription": "אם נטילת הגלולה לא תירשם עד שעה זו, תישלח הודעה לבן או בת הזוג.",
+  "partnerLineNotificationMessage": "ההודעה שתישלח לבן או לבת הזוג"
 }

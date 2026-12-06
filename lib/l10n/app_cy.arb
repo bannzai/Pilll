@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Ar ddiwrnod pan na fyddwch yn cymryd y bilsen, byddwn yn rhoi gwybod i'ch partner drwy LINE",
   "partnerLineNotificationDescription": "Os nad yw cymryd y bilsen heddiw wedi’i gofnodi erbyn amser yr hysbysiad, byddwn yn anfon un hysbysiad y dydd at eich partner ar LINE.",
   "partnerLineNotificationTime": "Amser hysbysu eich partner",
-  "partnerLineNotificationTimeDescription": "Byddwn yn rhoi gwybod i'ch partner os nad oes cofnod o gymryd y bilsen erbyn yr amser hwn."
+  "partnerLineNotificationTimeDescription": "Byddwn yn rhoi gwybod i'ch partner os nad oes cofnod o gymryd y bilsen erbyn yr amser hwn.",
+  "partnerLineNotificationMessage": "Neges y bydd eich partner yn ei chael"
 }

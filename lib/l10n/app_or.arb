@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "ଯେଉଁ ଦିନ ଆପଣ ବଟିକା ଖାଇବାକୁ ଭୁଲିଯାଆନ୍ତି, ସେହି ଦିନ ଆପଣଙ୍କ ସାଥୀଙ୍କୁ LINE ରେ ଜଣାଇ ଦିଆଯିବ",
   "partnerLineNotificationDescription": "ସୂଚନା ସମୟ ସୁଦ୍ଧା ଆଜିର ବଟିକା ଖାଇଥିବାର ରେକର୍ଡ ନଥିଲେ, ଆପଣଙ୍କ ସାଥୀଙ୍କୁ LINE ରେ ଦିନକୁ ଗୋଟିଏ ସୂଚନା ପଠାଯିବ।",
   "partnerLineNotificationTime": "ସାଥୀଙ୍କୁ ଜଣାଇବାର ସମୟ",
-  "partnerLineNotificationTimeDescription": "ଏହି ସମୟ ସୁଦ୍ଧା ଆପଣ ବଟିକା ନେଇଥିବାର ରେକର୍ଡ ନଥିଲେ, ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଜଣାଯିବ।"
+  "partnerLineNotificationTimeDescription": "ଏହି ସମୟ ସୁଦ୍ଧା ଆପଣ ବଟିକା ନେଇଥିବାର ରେକର୍ଡ ନଥିଲେ, ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଜଣାଯିବ।",
+  "partnerLineNotificationMessage": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ମିଳିବାକୁ ଥିବା ବାର୍ତ୍ତା"
 }

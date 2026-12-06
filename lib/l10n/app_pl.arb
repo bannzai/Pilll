@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Jeśli tabletka nie zostanie przyjęta, tego dnia powiadomimy twoją bliską osobę przez LINE",
   "partnerLineNotificationDescription": "Jeśli do godziny powiadomienia przyjęcie dzisiejszej tabletki nie zostanie zapisane, wyślemy Twojej bliskiej osobie jedno powiadomienie dziennie przez LINE.",
   "partnerLineNotificationTime": "Godzina powiadomienia partnera",
-  "partnerLineNotificationTimeDescription": "Jeśli do tej godziny przyjęcie tabletki nie zostanie zapisane, powiadomimy Twoją drugą połówkę."
+  "partnerLineNotificationTimeDescription": "Jeśli do tej godziny przyjęcie tabletki nie zostanie zapisane, powiadomimy Twoją drugą połówkę.",
+  "partnerLineNotificationMessage": "Wiadomość, którą otrzyma partner"
 }

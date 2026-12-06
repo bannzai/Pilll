@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Այն օրը, երբ չընդունեք հաբը, Ձեր զուգընկերոջը կտեղեկացնենք LINE-ով",
   "partnerLineNotificationDescription": "Եթե մինչև ծանուցման ժամը այսօրվա հաբի ընդունումը գրանցված չէ, Ձեր զուգընկերը LINE-ով օրական մեկ ծանուցում կստանա։",
   "partnerLineNotificationTime": "Զուգընկերոջը ծանուցելու ժամը",
-  "partnerLineNotificationTimeDescription": "Եթե մինչև այս ժամը դեղահաբի ընդունումը գրանցված չլինի, մենք կտեղեկացնենք Ձեր զուգընկերոջը։"
+  "partnerLineNotificationTimeDescription": "Եթե մինչև այս ժամը դեղահաբի ընդունումը գրանցված չլինի, մենք կտեղեկացնենք Ձեր զուգընկերոջը։",
+  "partnerLineNotificationMessage": "Հաղորդագրություն, որը կստանա Ձեր զուգընկերը"
 }

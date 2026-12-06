@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "В деня, в който не сте взели хапчето, ще уведомим партньора ви чрез LINE",
   "partnerLineNotificationDescription": "Ако до часа за известяване няма запис за днешния прием на хапчето, ще изпратим едно известие на ден до партньора ви в LINE.",
   "partnerLineNotificationTime": "Час за известяване на партньора",
-  "partnerLineNotificationTimeDescription": "Ако до този час няма запис за взето хапче, ще уведомим партньора ви."
+  "partnerLineNotificationTimeDescription": "Ако до този час няма запис за взето хапче, ще уведомим партньора ви.",
+  "partnerLineNotificationMessage": "Съобщението, което ще получи партньорът ви"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Pilula hartzen ez duzun egunean, bikotekideari LINE bidez jakinaraziko diogu",
   "partnerLineNotificationDescription": "Abisuaren ordurako gaurko pilula hartu duzula erregistratu ez baduzu, egunean jakinarazpen bat bidaliko diogu zure bikotekideari LINE bidez.",
   "partnerLineNotificationTime": "Bikotekideari jakinarazteko ordua",
-  "partnerLineNotificationTimeDescription": "Ordu honetarako pilula hartu duzula erregistratu ez baduzu, bikotekideari jakinaraziko diogu."
+  "partnerLineNotificationTimeDescription": "Ordu honetarako pilula hartu duzula erregistratu ez baduzu, bikotekideari jakinaraziko diogu.",
+  "partnerLineNotificationMessage": "Zure bikotekideak jasoko duen mezua"
 }

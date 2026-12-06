@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Pada hari Anda lupa minum pil, kami akan memberi tahu pasangan Anda melalui LINE",
   "partnerLineNotificationDescription": "Jika pil hari ini belum tercatat saat waktu pemberitahuan tiba, kami akan mengirim satu pemberitahuan per hari kepada pasangan Anda melalui LINE.",
   "partnerLineNotificationTime": "Waktu memberi tahu pasangan",
-  "partnerLineNotificationTimeDescription": "Pasangan Anda akan diberi tahu jika Anda belum mencatat minum pil pada waktu ini."
+  "partnerLineNotificationTimeDescription": "Pasangan Anda akan diberi tahu jika Anda belum mencatat minum pil pada waktu ini.",
+  "partnerLineNotificationMessage": "Pesan yang akan diterima pasangan Anda"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "ज्या दिवशी गोळी घ्यायची राहील, त्या दिवशी तुमच्या जोडीदाराला LINE वर कळवले जाईल",
   "partnerLineNotificationDescription": "सूचनेच्या वेळेपर्यंत आजची गोळी घेतल्याची नोंद नसेल, तर तुमच्या जोडीदाराला LINE वर दिवसातून एक सूचना पाठवली जाईल.",
   "partnerLineNotificationTime": "जोडीदाराला कळवण्याची वेळ",
-  "partnerLineNotificationTimeDescription": "या वेळेपर्यंत गोळी घेतल्याची नोंद नसेल, तर तुमच्या जोडीदाराला कळवले जाईल."
+  "partnerLineNotificationTimeDescription": "या वेळेपर्यंत गोळी घेतल्याची नोंद नसेल, तर तुमच्या जोडीदाराला कळवले जाईल.",
+  "partnerLineNotificationMessage": "तुमच्या जोडीदाराला मिळणारा संदेश"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Jos pilleri jää ottamatta, ilmoitamme siitä kumppanillesi LINEssa samana päivänä",
   "partnerLineNotificationDescription": "Jos tämän päivän pillerin ottamista ei ole kirjattu ilmoitusaikaan mennessä, lähetämme kumppanillesi yhden ilmoituksen päivässä LINEssa.",
   "partnerLineNotificationTime": "Kumppanille ilmoittamisen aika",
-  "partnerLineNotificationTimeDescription": "Ilmoitamme kumppanillesi, jos pillerin ottamista ei ole kirjattu tähän mennessä."
+  "partnerLineNotificationTimeDescription": "Ilmoitamme kumppanillesi, jos pillerin ottamista ei ole kirjattu tähän mennessä.",
+  "partnerLineNotificationMessage": "Viesti, jonka kumppanisi saa"
 }

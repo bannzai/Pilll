@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "మాత్ర తీసుకోవడం మరిచిపోయిన రోజున, మీ భాగస్వామికి LINE ద్వారా తెలియజేస్తాం",
   "partnerLineNotificationDescription": "నోటిఫికేషన్ సమయానికి ఈ రోజు మాత్ర తీసుకున్నట్లు నమోదు కాకపోతే, మీ భాగస్వామికి LINE ద్వారా రోజుకు ఒక నోటిఫికేషన్ పంపబడుతుంది.",
   "partnerLineNotificationTime": "భాగస్వామికి తెలియజేసే సమయం",
-  "partnerLineNotificationTimeDescription": "ఈ సమయానికి మాత్ర తీసుకున్నట్లు నమోదు లేకపోతే, మీ భాగస్వామికి తెలియజేస్తాం."
+  "partnerLineNotificationTimeDescription": "ఈ సమయానికి మాత్ర తీసుకున్నట్లు నమోదు లేకపోతే, మీ భాగస్వామికి తెలియజేస్తాం.",
+  "partnerLineNotificationMessage": "మీ భాగస్వామికి అందే సందేశం"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Wenn du deine Pille an einem Tag nicht nimmst, benachrichtigen wir deine Partnerperson über LINE",
   "partnerLineNotificationDescription": "Wenn die heutige Pilleneinnahme zur Benachrichtigungszeit noch nicht eingetragen ist, senden wir deinem Partner oder deiner Partnerin einmal täglich eine Nachricht über LINE.",
   "partnerLineNotificationTime": "Uhrzeit für die Benachrichtigung deines Partners",
-  "partnerLineNotificationTimeDescription": "Wenn bis zu dieser Uhrzeit keine Pilleneinnahme eingetragen ist, benachrichtigen wir deine Partnerperson."
+  "partnerLineNotificationTimeDescription": "Wenn bis zu dieser Uhrzeit keine Pilleneinnahme eingetragen ist, benachrichtigen wir deine Partnerperson.",
+  "partnerLineNotificationMessage": "Nachricht an deinen Partner"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "У дзень, калі вы забыліся прыняць пігулку, ваш партнёр атрымае паведамленне ў LINE",
   "partnerLineNotificationDescription": "Калі да часу апавяшчэння прыём сённяшняй пігулкі не запісаны, мы адправім вашаму партнёру адно апавяшчэнне ў LINE за дзень.",
   "partnerLineNotificationTime": "Час паведамлення партнёру",
-  "partnerLineNotificationTimeDescription": "Калі да гэтага часу прыём пігулкі не будзе запісаны, мы паведамім вашаму партнёру."
+  "partnerLineNotificationTimeDescription": "Калі да гэтага часу прыём пігулкі не будзе запісаны, мы паведамім вашаму партнёру.",
+  "partnerLineNotificationMessage": "Паведамленне, якое атрымае ваш партнёр"
 }

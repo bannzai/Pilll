@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "चक्की खान छुटेको दिन तपाईंको साथीलाई LINE मार्फत जानकारी दिइनेछ",
   "partnerLineNotificationDescription": "सूचना दिने समयसम्म आजको चक्की खाएको रेकर्ड नभएमा, तपाईंको पार्टनरलाई LINE मार्फत दिनमा एउटा सूचना पठाइनेछ।",
   "partnerLineNotificationTime": "साथीलाई जानकारी दिने समय",
-  "partnerLineNotificationTimeDescription": "यो समयसम्म चक्की खाएको रेकर्ड नभएमा तपाईंको पार्टनरलाई जानकारी दिइनेछ।"
+  "partnerLineNotificationTimeDescription": "यो समयसम्म चक्की खाएको रेकर्ड नभएमा तपाईंको पार्टनरलाई जानकारी दिइनेछ।",
+  "partnerLineNotificationMessage": "तपाईंको पार्टनरले पाउने सन्देश"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Ha egy nap kimarad a tabletta, LINE-on értesítjük a partneredet",
   "partnerLineNotificationDescription": "Ha az értesítés időpontjáig nincs rögzítve a mai tabletta bevétele, naponta egy értesítést küldünk a partnerednek a LINE-on.",
   "partnerLineNotificationTime": "A partnered értesítésének ideje",
-  "partnerLineNotificationTimeDescription": "Ha eddig az időpontig nincs rögzítve a tabletta szedése, értesítjük a partneredet."
+  "partnerLineNotificationTimeDescription": "Ha eddig az időpontig nincs rögzítve a tabletta szedése, értesítjük a partneredet.",
+  "partnerLineNotificationMessage": "Üzenet, amelyet a partnered kap"
 }

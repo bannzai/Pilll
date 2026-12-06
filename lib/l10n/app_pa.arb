@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "ਜਿਸ ਦਿਨ ਤੁਸੀਂ ਗੋਲੀ ਲੈਣੀ ਭੁੱਲ ਜਾਂਦੇ ਹੋ, ਉਸ ਦਿਨ ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ LINE ਰਾਹੀਂ ਸੂਚਨਾ ਦਿੱਤੀ ਜਾਵੇਗੀ",
   "partnerLineNotificationDescription": "ਸੂਚਨਾ ਦੇ ਸਮੇਂ ਤੱਕ ਅੱਜ ਦੀ ਗੋਲੀ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਨਾ ਹੋਵੇ, ਤਾਂ ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ LINE ਰਾਹੀਂ ਦਿਨ ਵਿੱਚ ਇੱਕ ਸੂਚਨਾ ਭੇਜੀ ਜਾਵੇਗੀ।",
   "partnerLineNotificationTime": "ਸਾਥੀ ਨੂੰ ਸੂਚਿਤ ਕਰਨ ਦਾ ਸਮਾਂ",
-  "partnerLineNotificationTimeDescription": "ਜੇ ਇਸ ਸਮੇਂ ਤੱਕ ਗੋਲੀ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਜਾਵੇਗਾ।"
+  "partnerLineNotificationTimeDescription": "ਜੇ ਇਸ ਸਮੇਂ ਤੱਕ ਗੋਲੀ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਨਹੀਂ ਹੁੰਦਾ, ਤਾਂ ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ ਸੂਚਿਤ ਕੀਤਾ ਜਾਵੇਗਾ।",
+  "partnerLineNotificationMessage": "ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ ਮਿਲਣ ਵਾਲਾ ਸੁਨੇਹਾ"
 }

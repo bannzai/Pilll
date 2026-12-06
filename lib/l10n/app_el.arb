@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Την ημέρα που δεν παίρνετε το χάπι σας, ειδοποιούμε τον σύντροφό σας μέσω LINE",
   "partnerLineNotificationDescription": "Αν η λήψη του σημερινού χαπιού δεν έχει καταγραφεί έως την ώρα ειδοποίησης, θα στέλνουμε μία ειδοποίηση την ημέρα στον σύντροφό σας μέσω LINE.",
   "partnerLineNotificationTime": "Ώρα ειδοποίησης του συντρόφου",
-  "partnerLineNotificationTimeDescription": "Αν δεν έχει καταγραφεί η λήψη του χαπιού έως αυτή την ώρα, θα ειδοποιήσουμε το άτομο που έχετε ορίσει ως σύντροφό σας."
+  "partnerLineNotificationTimeDescription": "Αν δεν έχει καταγραφεί η λήψη του χαπιού έως αυτή την ώρα, θα ειδοποιήσουμε το άτομο που έχετε ορίσει ως σύντροφό σας.",
+  "partnerLineNotificationMessage": "Μήνυμα που θα λάβει ο σύντροφός σας"
 }

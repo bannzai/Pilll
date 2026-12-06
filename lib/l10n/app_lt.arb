@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Tą dieną, kai pamiršite išgerti piliulę, pranešime jūsų partneriui per LINE",
   "partnerLineNotificationDescription": "Jei iki pranešimo laiko šiandienos piliulės vartojimas nebus pažymėtas, jūsų partneriui per LINE išsiųsime po vieną pranešimą per dieną.",
   "partnerLineNotificationTime": "Laikas pranešti partneriui",
-  "partnerLineNotificationTimeDescription": "Jei iki šio laiko nebus užregistruotas tabletės išgėrimas, pranešime jūsų partneriui."
+  "partnerLineNotificationTimeDescription": "Jei iki šio laiko nebus užregistruotas tabletės išgėrimas, pranešime jūsų partneriui.",
+  "partnerLineNotificationMessage": "Žinutė, kurią gaus jūsų partneris"
 }

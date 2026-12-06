@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Эмээ уухаа мартсан өдөр таны хамтрагчид LINE-ээр мэдэгдэнэ",
   "partnerLineNotificationDescription": "Мэдэгдэх цаг болоход өнөөдрийн эмийг уусан тухай бүртгэл байхгүй бол таны хамтрагчийн LINE руу өдөрт нэг мэдэгдэл илгээнэ.",
   "partnerLineNotificationTime": "Хамтрагчдаа мэдэгдэх цаг",
-  "partnerLineNotificationTimeDescription": "Энэ цаг хүртэл эм уусныг тэмдэглээгүй бол таны хамтрагчид мэдэгдэнэ."
+  "partnerLineNotificationTimeDescription": "Энэ цаг хүртэл эм уусныг тэмдэглээгүй бол таны хамтрагчид мэдэгдэнэ.",
+  "partnerLineNotificationMessage": "Таны хамтрагчид очих зурвас"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "जिस दिन गोली लेना छूट जाए, उस दिन आपके पार्टनर को LINE पर सूचना भेजी जाएगी",
   "partnerLineNotificationDescription": "सूचना के समय तक आज की गोली लेने का रिकॉर्ड दर्ज न होने पर, आपके पार्टनर को LINE पर दिन में एक सूचना भेजी जाएगी।",
   "partnerLineNotificationTime": "साथी को सूचित करने का समय",
-  "partnerLineNotificationTimeDescription": "इस समय तक गोली लेने का रिकॉर्ड न होने पर आपके साथी को सूचना दी जाएगी।"
+  "partnerLineNotificationTimeDescription": "इस समय तक गोली लेने का रिकॉर्ड न होने पर आपके साथी को सूचना दी जाएगी।",
+  "partnerLineNotificationMessage": "आपके पार्टनर को मिलने वाला संदेश"
 }

@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "V den, kdy si nevezmete pilulku, pošleme vašemu partnerovi oznámení přes LINE",
   "partnerLineNotificationDescription": "Pokud do času upozornění nebude zaznamenáno dnešní užití pilulky, pošleme vašemu partnerovi či partnerce jedno upozornění denně přes LINE.",
   "partnerLineNotificationTime": "Čas upozornění partnera",
-  "partnerLineNotificationTimeDescription": "Pokud do této doby nebude zaznamenáno užití pilulky, upozorníme vašeho partnera."
+  "partnerLineNotificationTimeDescription": "Pokud do této doby nebude zaznamenáno užití pilulky, upozorníme vašeho partnera.",
+  "partnerLineNotificationMessage": "Zpráva, kterou obdrží váš partner"
 }

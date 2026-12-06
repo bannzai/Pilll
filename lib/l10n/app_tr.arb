@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Hapınızı almayı unuttuğunuz gün partnerinize LINE üzerinden haber veririz",
   "partnerLineNotificationDescription": "Bildirim saatine kadar bugünkü hapın alındığı kaydedilmemişse partnerinize LINE üzerinden günde bir bildirim göndeririz.",
   "partnerLineNotificationTime": "Partnerinize bildirim saati",
-  "partnerLineNotificationTimeDescription": "Bu saate kadar hapı aldığınız kaydedilmemişse partnerinize haber vereceğiz."
+  "partnerLineNotificationTimeDescription": "Bu saate kadar hapı aldığınız kaydedilmemişse partnerinize haber vereceğiz.",
+  "partnerLineNotificationMessage": "Partnerinizin alacağı mesaj"
 }

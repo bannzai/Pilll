@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Le jour où vous ne prenez pas votre pilule, nous prévenons votre partenaire sur LINE",
   "partnerLineNotificationDescription": "Si la prise de la pilule d’aujourd’hui n’est pas enregistrée à l’heure de notification, nous enverrons une notification par jour à votre partenaire sur LINE.",
   "partnerLineNotificationTime": "Heure pour prévenir votre partenaire",
-  "partnerLineNotificationTimeDescription": "Nous préviendrons votre partenaire si aucune prise de pilule n’est enregistrée à cette heure."
+  "partnerLineNotificationTimeDescription": "Nous préviendrons votre partenaire si aucune prise de pilule n’est enregistrée à cette heure.",
+  "partnerLineNotificationMessage": "Message que recevra votre partenaire"
 }

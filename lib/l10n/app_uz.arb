@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Tabletkani ichish yodingizdan chiqqan kuni sherigingizga LINE orqali xabar beramiz",
   "partnerLineNotificationDescription": "Xabar berish vaqtigacha bugungi dorini qabul qilganingiz qayd etilmagan boʻlsa, hamkoringizga LINE orqali kuniga bitta bildirishnoma yuboriladi.",
   "partnerLineNotificationTime": "Sherigingizga xabar berish vaqti",
-  "partnerLineNotificationTimeDescription": "Agar shu vaqtgacha tabletkani ichganingiz qayd etilmagan bo‘lsa, sherigingizga xabar beramiz."
+  "partnerLineNotificationTimeDescription": "Agar shu vaqtgacha tabletkani ichganingiz qayd etilmagan bo‘lsa, sherigingizga xabar beramiz.",
+  "partnerLineNotificationMessage": "Juftingiz oladigan xabar"
 }

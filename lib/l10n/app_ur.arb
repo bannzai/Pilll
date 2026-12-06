@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "جس دن گولی لینا رہ جائے، اُس دن آپ کے ساتھی کو LINE پر اطلاع دی جائے گی",
   "partnerLineNotificationDescription": "اگر اطلاع کے وقت تک آج کی گولی لینے کا ریکارڈ درج نہ ہو، تو آپ کے ساتھی کو LINE پر دن میں ایک اطلاع بھیجی جائے گی۔",
   "partnerLineNotificationTime": "ساتھی کو اطلاع دینے کا وقت",
-  "partnerLineNotificationTimeDescription": "اس وقت تک گولی لینے کا ریکارڈ نہ ہونے پر آپ کے ساتھی کو اطلاع دی جائے گی۔"
+  "partnerLineNotificationTimeDescription": "اس وقت تک گولی لینے کا ریکارڈ نہ ہونے پر آپ کے ساتھی کو اطلاع دی جائے گی۔",
+  "partnerLineNotificationMessage": "آپ کے ساتھی کو ملنے والا پیغام"
 }

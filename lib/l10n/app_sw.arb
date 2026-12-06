@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Siku ambayo hukumeza kidonge, tutamjulisha mwenzi wako kupitia LINE",
   "partnerLineNotificationDescription": "Ikiwa kumeza kidonge cha leo hakujarekodiwa kufikia wakati wa arifa, tutamtumia mwenzi wako arifa moja kwa siku kupitia LINE.",
   "partnerLineNotificationTime": "Wakati wa kumjulisha mwenzi",
-  "partnerLineNotificationTimeDescription": "Tutamjulisha mwenza wako ikiwa kumeza kidonge hakutakuwa kumerekodiwa kufikia wakati huu."
+  "partnerLineNotificationTimeDescription": "Tutamjulisha mwenza wako ikiwa kumeza kidonge hakutakuwa kumerekodiwa kufikia wakati huu.",
+  "partnerLineNotificationMessage": "Ujumbe atakaopokea mwenzi wako"
 }

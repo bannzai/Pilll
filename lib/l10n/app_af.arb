@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Op dae wanneer jy jou pil nie geneem het nie, stuur ons ’n kennisgewing na jou maat se LINE",
   "partnerLineNotificationDescription": "As vandag se pil nog nie teen die kennisgewingstyd aangeteken is nie, stuur ons een kennisgewing per dag na jou maat se LINE.",
   "partnerLineNotificationTime": "Tyd om jou maat in kennis te stel",
-  "partnerLineNotificationTimeDescription": "Jou maat sal weet as jy teen hierdie tyd nog nie jou pil aangeteken het nie."
+  "partnerLineNotificationTimeDescription": "Jou maat sal weet as jy teen hierdie tyd nog nie jou pil aangeteken het nie.",
+  "partnerLineNotificationMessage": "Boodskap wat jou maat ontvang"
 }

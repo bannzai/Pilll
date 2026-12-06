@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "약 복용을 잊은 날에는 파트너에게 LINE으로 알려드려요",
   "partnerLineNotificationDescription": "알림 시각까지 오늘의 복용 기록이 없으면 파트너의 LINE으로 하루에 한 번 알려드려요.",
   "partnerLineNotificationTime": "파트너에게 알릴 시간",
-  "partnerLineNotificationTimeDescription": "이 시간까지 약 복용 기록이 없으면 파트너에게 알려드려요."
+  "partnerLineNotificationTimeDescription": "이 시간까지 약 복용 기록이 없으면 파트너에게 알려드려요.",
+  "partnerLineNotificationMessage": "파트너에게 전달될 메시지"
 }

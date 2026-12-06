@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "O día que non tomes a pílula, avisaremos a túa parella por LINE",
   "partnerLineNotificationDescription": "Se á hora do aviso aínda non rexistraches a toma da pílula de hoxe, enviarémoslle un aviso ao día á túa parella por LINE.",
   "partnerLineNotificationTime": "Hora de avisar a túa parella",
-  "partnerLineNotificationTimeDescription": "Avisaremos a túa parella se a esta hora non rexistraches a toma da pílula."
+  "partnerLineNotificationTimeDescription": "Avisaremos a túa parella se a esta hora non rexistraches a toma da pílula.",
+  "partnerLineNotificationMessage": "Mensaxe que recibirá a túa parella"
 }

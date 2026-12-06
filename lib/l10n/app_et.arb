@@ -600,5 +600,6 @@
   "partnerLineNotificationRowDescription": "Kui sul jääb pill võtmata, anname sellest samal päeval su partnerile LINE'is teada",
   "partnerLineNotificationDescription": "Kui tänase pilli võtmine pole teavituse ajaks kirjas, saadame su partnerile LINE’is ühe teavituse päevas.",
   "partnerLineNotificationTime": "Partneri teavitamise aeg",
-  "partnerLineNotificationTimeDescription": "Kui selleks ajaks pole pilli võtmist kirja pandud, anname su partnerile teada."
+  "partnerLineNotificationTimeDescription": "Kui selleks ajaks pole pilli võtmist kirja pandud, anname su partnerile teada.",
+  "partnerLineNotificationMessage": "Sõnum, mille su partner saab"
 }
