@@ -1,20 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/entity/remote_config_parameter.codegen.dart';
+import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/components/molecules/premium_badge.dart';
 import 'package:pilll/features/settings/components/rows/partner_line_notification.dart';
 
 void main() {
-  /// isTrial と isPremium の状態で PartnerLineNotificationRow を表示する Widget を返す
-  Widget subject({required bool isTrial, required bool isPremium}) {
-    return MaterialApp(
-      home: Material(
-        child: PartnerLineNotificationRow(
-          isTrial: isTrial,
-          isPremium: isPremium,
+  /// isTrial と isPremium の状態で PartnerLineNotificationRow を表示する Widget を返す。
+  /// Remote Config の partnerLineNotificationEnabled は partnerLineNotificationEnabled の値にする
+  Widget subject({
+    required bool isTrial,
+    required bool isPremium,
+    bool partnerLineNotificationEnabled = true,
+  }) {
+    return ProviderScope(
+      overrides: [
+        remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter(
+            partnerLineNotificationEnabled: partnerLineNotificationEnabled)),
+      ],
+      child: MaterialApp(
+        home: Material(
+          child: PartnerLineNotificationRow(
+            isTrial: isTrial,
+            isPremium: isPremium,
+          ),
         ),
       ),
     );
   }
+
+  group('#ListTile', () {
+    testWidgets('Remote Config で有効なら行を表示する', (tester) async {
+      await tester.pumpWidget(subject(isTrial: false, isPremium: true));
+
+      expect(find.byType(ListTile), findsOneWidget);
+    });
+
+    testWidgets('Remote Config で無効なら、プレミアムのユーザーにも行を表示しない', (tester) async {
+      await tester.pumpWidget(subject(
+          isTrial: false,
+          isPremium: true,
+          partnerLineNotificationEnabled: false));
+
+      expect(find.byType(ListTile), findsNothing);
+      expect(find.byType(Container), findsNothing);
+    });
+  });
 
   group('#PremiumBadge', () {
     testWidgets('プレミアムのユーザーにはプレミアムのバッジを表示しない', (tester) async {

@@ -252,7 +252,6 @@ class SettingPageBody extends StatelessWidget {
                             isTrial: user.isTrial,
                             isPremium: user.isPremium,
                           ),
-                          _separator(),
                         ],
                       );
                     case SettingSection.menstruation:

@@ -32,6 +32,7 @@ Future<void> setupRemoteConfig() async {
             RemoteConfigParameterDefaultValues.specialOfferingUserCreationDateTimeOffsetUntil,
         RemoteConfigKeys.specialOffering2UseAlternativeText: RemoteConfigParameterDefaultValues.specialOffering2UseAlternativeText,
         RemoteConfigKeys.lifetimeOfferEnabled: RemoteConfigParameterDefaultValues.lifetimeOfferEnabled,
+        RemoteConfigKeys.partnerLineNotificationEnabled: RemoteConfigParameterDefaultValues.partnerLineNotificationEnabled,
         RemoteConfigKeys.lifetimeOfferUserCreationDaysSince: RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysSince,
         RemoteConfigKeys.lifetimeOfferUserCreationDaysUntil: RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysUntil,
         RemoteConfigKeys.lifetimeOfferDurationHours: RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
