@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Connected",
   "partnerLineNotificationNotLinked": "Not linked",
   "partnerLineNotificationInvite": "Invite your partner",
-  "partnerLineNotificationInviteDescription": "Send the invitation link to your partner. When they open it and send the message as is through LINE, you'll be connected. The link expires in 30 minutes."
+  "partnerLineNotificationInviteDescription": "Send the invitation link to your partner. When they open it and send the message as is through LINE, you'll be connected. The link expires in 30 minutes.",
+  "partnerLineNotificationInviteShareText": "You’ve been invited through Pilll. Open the link below and send it as is via LINE.\n{url}"
 }

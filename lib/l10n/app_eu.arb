@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Lotuta",
   "partnerLineNotificationNotLinked": "Lotu gabe",
   "partnerLineNotificationInvite": "Gonbidatu bikotekidea",
-  "partnerLineNotificationInviteDescription": "Bidali gonbidapen-esteka zure bikotekideari. Esteka ireki eta mezua dagoen bezala LINE bidez bidaltzen duenean, lotuta geratuko zarete. Esteka 30 minuturen buruan iraungiko da."
+  "partnerLineNotificationInviteDescription": "Bidali gonbidapen-esteka zure bikotekideari. Esteka ireki eta mezua dagoen bezala LINE bidez bidaltzen duenean, lotuta geratuko zarete. Esteka 30 minuturen buruan iraungiko da.",
+  "partnerLineNotificationInviteShareText": "Pilll-en gonbidapena da hau. Ireki beheko esteka eta bidali bere horretan LINE bidez.\n{url}"
 }

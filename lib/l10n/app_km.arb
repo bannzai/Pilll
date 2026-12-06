@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "បានភ្ជាប់",
   "partnerLineNotificationNotLinked": "មិនទាន់បានភ្ជាប់",
   "partnerLineNotificationInvite": "អញ្ជើញដៃគូរបស់អ្នក",
-  "partnerLineNotificationInviteDescription": "សូមផ្ញើតំណអញ្ជើញទៅដៃគូរបស់អ្នក។ នៅពេលដៃគូបើកតំណ ហើយផ្ញើសារដដែលតាម LINE គណនីរបស់អ្នកទាំងពីរនឹងត្រូវបានភ្ជាប់។ តំណនឹងផុតកំណត់ក្រោយ 30 នាទី។"
+  "partnerLineNotificationInviteDescription": "សូមផ្ញើតំណអញ្ជើញទៅដៃគូរបស់អ្នក។ នៅពេលដៃគូបើកតំណ ហើយផ្ញើសារដដែលតាម LINE គណនីរបស់អ្នកទាំងពីរនឹងត្រូវបានភ្ជាប់។ តំណនឹងផុតកំណត់ក្រោយ 30 នាទី។",
+  "partnerLineNotificationInviteShareText": "នេះជាការអញ្ជើញពី Pilll។ សូមបើកតំណខាងក្រោម ហើយផ្ញើតំណនេះតាម LINE ដោយមិនកែប្រែ។\n{url}"
 }

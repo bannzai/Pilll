@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Nakakonekta",
   "partnerLineNotificationNotLinked": "Hindi pa naka-link",
   "partnerLineNotificationInvite": "Imbitahan ang inyong partner",
-  "partnerLineNotificationInviteDescription": "Ipadala ang link ng imbitasyon sa inyong partner. Kapag binuksan niya ang link at ipinadala ang mensahe nang walang pagbabago sa LINE, makokonekta kayo. Mawawalan ng bisa ang link pagkalipas ng 30 minuto."
+  "partnerLineNotificationInviteDescription": "Ipadala ang link ng imbitasyon sa inyong partner. Kapag binuksan niya ang link at ipinadala ang mensahe nang walang pagbabago sa LINE, makokonekta kayo. Mawawalan ng bisa ang link pagkalipas ng 30 minuto.",
+  "partnerLineNotificationInviteShareText": "Imbitasyon po ito mula sa Pilll. Pakibuksan ang link sa ibaba at ipadala ito nang walang pagbabago sa LINE.\n{url}"
 }

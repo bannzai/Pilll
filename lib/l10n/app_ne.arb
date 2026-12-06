@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "जोडिएको छ",
   "partnerLineNotificationNotLinked": "लिङ्क गरिएको छैन",
   "partnerLineNotificationInvite": "आफ्नो साथीलाई निम्तो दिनुहोस्",
-  "partnerLineNotificationInviteDescription": "निमन्त्रणाको लिङ्क आफ्नो साथीलाई पठाउनुहोस्। साथीले लिङ्क खोलेर सन्देश जस्ताको तस्तै LINE मार्फत पठाएपछि तपाईंहरू जोडिनुहुनेछ। लिङ्क 30 मिनेटपछि निष्क्रिय हुन्छ।"
+  "partnerLineNotificationInviteDescription": "निमन्त्रणाको लिङ्क आफ्नो साथीलाई पठाउनुहोस्। साथीले लिङ्क खोलेर सन्देश जस्ताको तस्तै LINE मार्फत पठाएपछि तपाईंहरू जोडिनुहुनेछ। लिङ्क 30 मिनेटपछि निष्क्रिय हुन्छ।",
+  "partnerLineNotificationInviteShareText": "यो Pilll बाट आएको निमन्त्रणा हो। कृपया तलको लिङ्क खोल्नुहोस् र त्यसलाई जस्ताको तस्तै LINE मार्फत पठाउनुहोस्।\n{url}"
 }

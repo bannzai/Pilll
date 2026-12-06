@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Terhubung",
   "partnerLineNotificationNotLinked": "Belum terhubung",
   "partnerLineNotificationInvite": "Undang pasangan Anda",
-  "partnerLineNotificationInviteDescription": "Kirim tautan undangan kepada pasangan Anda. Saat pasangan membuka tautan lalu mengirim pesan tanpa mengubahnya melalui LINE, akun kalian akan terhubung. Tautan berlaku selama 30 menit."
+  "partnerLineNotificationInviteDescription": "Kirim tautan undangan kepada pasangan Anda. Saat pasangan membuka tautan lalu mengirim pesan tanpa mengubahnya melalui LINE, akun kalian akan terhubung. Tautan berlaku selama 30 menit.",
+  "partnerLineNotificationInviteShareText": "Ini undangan dari Pilll. Silakan buka tautan di bawah dan kirimkan apa adanya melalui LINE.\n{url}"
 }

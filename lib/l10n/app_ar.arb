@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "تم الربط",
   "partnerLineNotificationNotLinked": "غير مرتبط",
   "partnerLineNotificationInvite": "دعوة الشريك",
-  "partnerLineNotificationInviteDescription": "أرسلي رابط الدعوة إلى شريككِ. عندما يفتح الشريك الرابط ويرسل الرسالة كما هي عبر LINE، يتم الربط. تنتهي صلاحية الرابط بعد 30 دقيقة."
+  "partnerLineNotificationInviteDescription": "أرسلي رابط الدعوة إلى شريككِ. عندما يفتح الشريك الرابط ويرسل الرسالة كما هي عبر LINE، يتم الربط. تنتهي صلاحية الرابط بعد 30 دقيقة.",
+  "partnerLineNotificationInviteShareText": "هذه دعوة من Pilll. يُرجى فتح الرابط أدناه وإرساله كما هو عبر LINE.\n{url}"
 }

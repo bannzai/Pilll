@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Verbunde",
   "partnerLineNotificationNotLinked": "Nöd verchnüpft",
   "partnerLineNotificationInvite": "Lad din Partner ii",
-  "partnerLineNotificationInviteDescription": "Schick de Iiladigslink a dini Partnerperson. Wenn si de Link ufmacht und d Nachricht unveränderet über LINE schickt, sind ihr verbunde. De Link lauft nach 30 Minute ab."
+  "partnerLineNotificationInviteDescription": "Schick de Iiladigslink a dini Partnerperson. Wenn si de Link ufmacht und d Nachricht unveränderet über LINE schickt, sind ihr verbunde. De Link lauft nach 30 Minute ab.",
+  "partnerLineNotificationInviteShareText": "Das isch e Iiladig vo Pilll. Mach de Link unde uf und schick en genau so über LINE.\n{url}"
 }

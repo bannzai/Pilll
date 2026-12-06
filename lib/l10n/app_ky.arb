@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Байланышкан",
   "partnerLineNotificationNotLinked": "Байланыштырылган эмес",
   "partnerLineNotificationInvite": "Өнөктөшүңүздү чакырыңыз",
-  "partnerLineNotificationInviteDescription": "Чакыруу шилтемесин өнөктөшүңүзгө жөнөтүңүз. Өнөктөшүңүз шилтемени ачып, билдирүүнү өзгөртпөстөн LINE аркылуу жөнөткөндө, байланыш түзүлөт. Шилтеме 30 мүнөттөн кийин жараксыз болуп калат."
+  "partnerLineNotificationInviteDescription": "Чакыруу шилтемесин өнөктөшүңүзгө жөнөтүңүз. Өнөктөшүңүз шилтемени ачып, билдирүүнү өзгөртпөстөн LINE аркылуу жөнөткөндө, байланыш түзүлөт. Шилтеме 30 мүнөттөн кийин жараксыз болуп калат.",
+  "partnerLineNotificationInviteShareText": "Бул — Pilll колдонмосунан чакыруу. Төмөнкү шилтемени ачып, аны өзгөртпөстөн LINE аркылуу жөнөтүңүз.\n{url}"
 }

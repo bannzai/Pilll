@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Підключено",
   "partnerLineNotificationNotLinked": "Не пов’язано",
   "partnerLineNotificationInvite": "Запросити партнера",
-  "partnerLineNotificationInviteDescription": "Надішліть партнеру посилання із запрошенням. Коли партнер відкриє його й надішле повідомлення без змін через LINE, ви будете пов’язані. Термін дії посилання спливає через 30 хвилин."
+  "partnerLineNotificationInviteDescription": "Надішліть партнеру посилання із запрошенням. Коли партнер відкриє його й надішле повідомлення без змін через LINE, ви будете пов’язані. Термін дії посилання спливає через 30 хвилин.",
+  "partnerLineNotificationInviteShareText": "Це запрошення від Pilll. Відкрийте посилання нижче та надішліть його без змін через LINE.\n{url}"
 }

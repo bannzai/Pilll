@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Conectat",
   "partnerLineNotificationNotLinked": "Neconectat",
   "partnerLineNotificationInvite": "Invită-ți partenerul",
-  "partnerLineNotificationInviteDescription": "Trimite linkul de invitație partenerului tău. Când deschide linkul și trimite mesajul neschimbat prin LINE, veți fi conectați. Linkul expiră după 30 de minute."
+  "partnerLineNotificationInviteDescription": "Trimite linkul de invitație partenerului tău. Când deschide linkul și trimite mesajul neschimbat prin LINE, veți fi conectați. Linkul expiră după 30 de minute.",
+  "partnerLineNotificationInviteShareText": "Aceasta este o invitație de la Pilll. Deschide linkul de mai jos și trimite-l nemodificat prin LINE.\n{url}"
 }

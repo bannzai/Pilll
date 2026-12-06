@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Tengt",
   "partnerLineNotificationNotLinked": "Ekki tengt",
   "partnerLineNotificationInvite": "Bjóddu maka þínum",
-  "partnerLineNotificationInviteDescription": "Sendu boðshlekkinn til makans. Þegar maki þinn opnar hlekkinn og sendir skilaboðin óbreytt í LINE tengist þið. Hlekkurinn rennur út eftir 30 mínútur."
+  "partnerLineNotificationInviteDescription": "Sendu boðshlekkinn til makans. Þegar maki þinn opnar hlekkinn og sendir skilaboðin óbreytt í LINE tengist þið. Hlekkurinn rennur út eftir 30 mínútur.",
+  "partnerLineNotificationInviteShareText": "Þetta er boð frá Pilll. Opnaðu tengilinn hér að neðan og sendu hann óbreyttan í LINE.\n{url}"
 }

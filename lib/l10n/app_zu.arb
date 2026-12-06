@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Kuxhunyiwe",
   "partnerLineNotificationNotLinked": "Akukaxhunyaniswa",
   "partnerLineNotificationInvite": "Sicela umeme umlingani wakho",
-  "partnerLineNotificationInviteDescription": "Sicela uthumele isixhumanisi sesimemo kumlingani wakho. Lapho umlingani wakho esivula bese ethumela umyalezo ungashintshiwe nge-LINE, nizoxhunywa. Isixhumanisi siphelelwa isikhathi ngemva kwemizuzu engu-30."
+  "partnerLineNotificationInviteDescription": "Sicela uthumele isixhumanisi sesimemo kumlingani wakho. Lapho umlingani wakho esivula bese ethumela umyalezo ungashintshiwe nge-LINE, nizoxhunywa. Isixhumanisi siphelelwa isikhathi ngemva kwemizuzu engu-30.",
+  "partnerLineNotificationInviteShareText": "Lesi isimemo esivela ku-Pilll. Sicela uvule isixhumanisi esingezansi bese usithumela ku-LINE singashintshiwe.\n{url}"
 }

@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Vinculado",
   "partnerLineNotificationNotLinked": "Sen vincular",
   "partnerLineNotificationInvite": "Convida a túa parella",
-  "partnerLineNotificationInviteDescription": "Envíalle a ligazón de convite á túa parella. Cando abra a ligazón e envíe a mensaxe tal como está por LINE, quedaredes vinculados. A ligazón caduca aos 30 minutos."
+  "partnerLineNotificationInviteDescription": "Envíalle a ligazón de convite á túa parella. Cando abra a ligazón e envíe a mensaxe tal como está por LINE, quedaredes vinculados. A ligazón caduca aos 30 minutos.",
+  "partnerLineNotificationInviteShareText": "Esta é unha invitación de Pilll. Abre a ligazón de abaixo e envíaa tal como está por LINE.\n{url}"
 }

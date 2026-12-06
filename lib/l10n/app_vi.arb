@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Đã kết nối",
   "partnerLineNotificationNotLinked": "Chưa liên kết",
   "partnerLineNotificationInvite": "Mời người yêu của bạn",
-  "partnerLineNotificationInviteDescription": "Hãy gửi liên kết mời cho bạn đời của bạn. Khi người ấy mở liên kết và gửi nguyên tin nhắn qua LINE, hai người sẽ được kết nối. Liên kết hết hạn sau 30 phút."
+  "partnerLineNotificationInviteDescription": "Hãy gửi liên kết mời cho bạn đời của bạn. Khi người ấy mở liên kết và gửi nguyên tin nhắn qua LINE, hai người sẽ được kết nối. Liên kết hết hạn sau 30 phút.",
+  "partnerLineNotificationInviteShareText": "Đây là lời mời từ Pilll. Vui lòng mở liên kết bên dưới và gửi nguyên như vậy qua LINE nhé.\n{url}"
 }

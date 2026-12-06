@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Forbundet",
   "partnerLineNotificationNotLinked": "Ikke tilknyttet",
   "partnerLineNotificationInvite": "Inviter din partner",
-  "partnerLineNotificationInviteDescription": "Send invitationslinket til din partner. Når din partner åbner linket og sender beskeden uændret via LINE, bliver I forbundet. Linket udløber efter 30 minutter."
+  "partnerLineNotificationInviteDescription": "Send invitationslinket til din partner. Når din partner åbner linket og sender beskeden uændret via LINE, bliver I forbundet. Linket udløber efter 30 minutter.",
+  "partnerLineNotificationInviteShareText": "Dette er en invitation fra Pilll. Åbn linket nedenfor, og send det, som det er, via LINE.\n{url}"
 }

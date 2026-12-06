@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "Bağlandı",
   "partnerLineNotificationNotLinked": "Bağlanmadı",
   "partnerLineNotificationInvite": "Partnerinizi davet edin",
-  "partnerLineNotificationInviteDescription": "Davet bağlantısını partnerinize gönderin. Partneriniz bağlantıyı açıp mesajı değiştirmeden LINE üzerinden gönderdiğinde bağlantınız kurulacak. Bağlantı 30 dakika sonra geçersiz olur."
+  "partnerLineNotificationInviteDescription": "Davet bağlantısını partnerinize gönderin. Partneriniz bağlantıyı açıp mesajı değiştirmeden LINE üzerinden gönderdiğinde bağlantınız kurulacak. Bağlantı 30 dakika sonra geçersiz olur.",
+  "partnerLineNotificationInviteShareText": "Bu, Pilll'den bir davet. Lütfen aşağıdaki bağlantıyı açın ve olduğu gibi LINE üzerinden gönderin.\n{url}"
 }

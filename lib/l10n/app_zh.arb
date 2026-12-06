@@ -608,5 +608,6 @@
   "partnerLineNotificationLinked": "已连接",
   "partnerLineNotificationNotLinked": "未关联",
   "partnerLineNotificationInvite": "邀请伴侣",
-  "partnerLineNotificationInviteDescription": "请将邀请链接发给伴侣。伴侣打开链接后，通过 LINE 原样发送消息即可完成关联。链接将在 30 分钟后失效。"
+  "partnerLineNotificationInviteDescription": "请将邀请链接发给伴侣。伴侣打开链接后，通过 LINE 原样发送消息即可完成关联。链接将在 30 分钟后失效。",
+  "partnerLineNotificationInviteShareText": "这是来自 Pilll 的邀请。请打开下方链接，并通过 LINE 原样发送。\n{url}"
 }
