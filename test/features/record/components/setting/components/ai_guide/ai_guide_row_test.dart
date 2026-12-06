@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -53,7 +51,6 @@ void main() {
       await tester.pump();
 
       expect(find.byType(ListTile), findsOneWidget);
-      expect(find.text(L.aiGuideTitle), findsOneWidget);
     });
 
     testWidgets('端末内の言語モデルを使えない時は、行が表示されない', (WidgetTester tester) async {

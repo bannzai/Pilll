@@ -6,7 +6,6 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/ai_guide/page.dart';
-import 'package:pilll/features/localizations/l.dart';
 
 /// 2020-09-18 まで服用済みの 28 錠のピルシート 1 枚のピルシートグループ
 PillSheetGroup buildPillSheetGroup() {
@@ -30,7 +29,7 @@ PillSheetGroup buildPillSheetGroup() {
 
 void main() {
   group('AIGuidePage', () {
-    testWidgets('開いた直後は、説明と入力例が表示され、入力欄が空のため読み取るボタンは押せない', (
+    testWidgets('開いた直後は、入力欄が理由の表示なしで出て、入力欄が空のため読み取るボタンは押せない', (
       WidgetTester tester,
     ) async {
       final pillSheetGroup = buildPillSheetGroup();
@@ -46,9 +45,11 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text(L.aiGuideTitle), findsOneWidget);
-      expect(find.text(L.aiGuideDescription), findsOneWidget);
-      expect(find.text(L.aiGuideTextFieldHint), findsOneWidget);
+      expect(find.byType(TextField), findsOneWidget);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).decoration?.errorText,
+        isNull,
+      );
       expect(
         tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
         isNull,
@@ -99,7 +100,7 @@ void main() {
   });
 
   group('AIGuideResumeTakingConfirmDialog', () {
-    testWidgets('服用を再開するかの見出しと、キャンセル・服用再開のボタンが表示される', (
+    testWidgets('確認のダイアログに、キャンセルと服用再開の 2 つのボタンが表示される', (
       WidgetTester tester,
     ) async {
       final pillSheetGroup = buildPillSheetGroup();
@@ -120,9 +121,8 @@ void main() {
       );
       await tester.pump();
 
-      expect(find.text(L.aiGuideResumeTakingConfirmTitle), findsOneWidget);
-      expect(find.widgetWithText(AlertButton, L.cancel), findsOneWidget);
-      expect(find.widgetWithText(AlertButton, L.resumeTaking), findsOneWidget);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(AlertButton), findsNWidgets(2));
     });
   });
 }

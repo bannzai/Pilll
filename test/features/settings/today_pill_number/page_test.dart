@@ -13,6 +13,7 @@ import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 
 import '../../../helper/mock.mocks.dart';
+import '../../../helper/supported_device.dart';
 
 /// 表示の確認だけで保存は行わないため、呼ばれない前提の差し替え
 class _FakeChangePillNumber extends Fake implements ChangePillNumber {}
@@ -89,9 +90,12 @@ void main() {
       testWidgets(
         'initialSelectedPill が null の時は、今日飲むピル (1 枚目の 19 番) が選択済みになる',
         (WidgetTester tester) async {
-          tester.view.physicalSize = const Size(1200, 2400);
-          tester.view.devicePixelRatio = 1.0;
+          // テスト用のフォントは実機のフォントより大きくピルシートの枠からはみ出すため、既存のピルシートのテストと同じ文字の倍率にする。
+          // 高さは、2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
+          tester.view.physicalSize = const Size(750, 4000);
           addTearDown(tester.view.reset);
+          addTearDown(tester.view.platformDispatcher.clearAllTestValues);
 
           await tester.pumpWidget(buildPage(initialSelectedPill: null));
           await tester.pump();
@@ -103,9 +107,12 @@ void main() {
       testWidgets(
         'initialSelectedPill が 1 枚目の 5 番の時は、今日飲むピルではなく 1 枚目の 5 番が選択済みになる',
         (WidgetTester tester) async {
-          tester.view.physicalSize = const Size(1200, 2400);
-          tester.view.devicePixelRatio = 1.0;
+          // テスト用のフォントは実機のフォントより大きくピルシートの枠からはみ出すため、既存のピルシートのテストと同じ文字の倍率にする。
+          // 高さは、2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
+          tester.view.physicalSize = const Size(750, 4000);
           addTearDown(tester.view.reset);
+          addTearDown(tester.view.platformDispatcher.clearAllTestValues);
 
           await tester.pumpWidget(
             buildPage(
@@ -124,9 +131,12 @@ void main() {
       testWidgets(
         'initialSelectedPill が 2 枚目の 3 番の時は、1 枚目の選択が無くなり 2 枚目の 3 番が選択済みになる',
         (WidgetTester tester) async {
-          tester.view.physicalSize = const Size(1200, 2400);
-          tester.view.devicePixelRatio = 1.0;
+          // テスト用のフォントは実機のフォントより大きくピルシートの枠からはみ出すため、既存のピルシートのテストと同じ文字の倍率にする。
+          // 高さは、2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          SupportedDeviceType.iPhone5SE2nd.binding(tester.view);
+          tester.view.physicalSize = const Size(750, 4000);
           addTearDown(tester.view.reset);
+          addTearDown(tester.view.platformDispatcher.clearAllTestValues);
 
           await tester.pumpWidget(
             buildPage(
