@@ -215,18 +215,33 @@ class Setting with _$Setting {
   /// パートナーへ知らせる時刻の初期値を取得する
   ///
   /// 最も遅いリマインダー時刻の1時間後を返します。
-  /// 1時間後が翌日になる場合は、同じ日のうちに知らせるため23:50を返します。
-  /// reminderTimesが空の場合は22:00を返します。
+  /// 1時間後が翌日になる場合は、同じ日のうちに知らせる時刻を返します。
+  /// reminderTimesが空の場合も、固定の時刻を返します。
   ReminderTime get defaultPartnerNotificationTime {
     if (reminderTimes.isEmpty) {
-      return const ReminderTime(hour: 22, minute: 0);
+      // 通知時刻を新しく足す時の初期値 (reminder_times/page.dart の 20:00) の1時間後に合わせる
+      return const ReminderTime(hour: 21, minute: 0);
     }
     final latestReminderTime =
         reminderTimes.reduce((value, element) => value.hour * 60 + value.minute >= element.hour * 60 + element.minute ? value : element);
     if (latestReminderTime.hour >= 23) {
+      // サーバーは10分おき (毎時 0, 10, ..., 50 分) に、その日のうちに知らせる時刻を過ぎたかを判定する。
+      // 23:50 はその日の最後の判定に間に合う、いちばん遅い時刻
       return const ReminderTime(hour: 23, minute: 50);
     }
     return ReminderTime(hour: latestReminderTime.hour + 1, minute: latestReminderTime.minute);
+  }
+
+  /// パートナーを招待する時に保存する設定を返す
+  ///
+  /// サーバーは知らせる時刻と文面の両方が保存されているユーザーにだけ送るため、
+  /// 未保存の知らせる時刻を defaultPartnerNotificationTime で埋め、文面を message にします。
+  /// message が空白だけの場合は defaultMessage にします。
+  Setting preparedForPartnerInvite({required String message, required String defaultMessage}) {
+    return copyWith(
+      partnerNotificationTime: partnerNotificationTime ?? defaultPartnerNotificationTime,
+      partnerNotificationMessage: message.trim().isEmpty ? defaultMessage : message,
+    );
   }
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
+import 'package:pilll/utils/environment.dart';
 import 'package:pilll/components/molecules/premium_badge.dart';
 import 'package:pilll/features/settings/components/rows/partner_line_notification.dart';
 
@@ -45,6 +46,28 @@ void main() {
 
       expect(find.byType(ListTile), findsNothing);
       expect(find.byType(Container), findsNothing);
+    });
+
+    testWidgets('Remote Config で無効でも、開発用ビルドでは行を表示する', (tester) async {
+      Environment.flavor = Flavor.DEVELOP;
+      addTearDown(() => Environment.flavor = null);
+      await tester.pumpWidget(subject(
+          isTrial: false,
+          isPremium: true,
+          partnerLineNotificationEnabled: false));
+
+      expect(find.byType(ListTile), findsOneWidget);
+    });
+
+    testWidgets('Remote Config で無効で、本番用ビルドなら行を表示しない', (tester) async {
+      Environment.flavor = Flavor.PRODUCTION;
+      addTearDown(() => Environment.flavor = null);
+      await tester.pumpWidget(subject(
+          isTrial: false,
+          isPremium: true,
+          partnerLineNotificationEnabled: false));
+
+      expect(find.byType(ListTile), findsNothing);
     });
   });
 

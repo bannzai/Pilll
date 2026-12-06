@@ -70,9 +70,70 @@ void main() {
           const ReminderTime(hour: 1, minute: 0));
     });
 
-    test('通知時刻が無ければ 22:00', () {
+    test('通知時刻が無ければ 21:00', () {
       expect(settingOf(reminderTimes: []).defaultPartnerNotificationTime,
-          const ReminderTime(hour: 22, minute: 0));
+          const ReminderTime(hour: 21, minute: 0));
+    });
+  });
+
+  group('#preparedForPartnerInvite', () {
+    final setting =
+        settingOf(reminderTimes: [const ReminderTime(hour: 21, minute: 30)]);
+
+    test('知らせる時刻が未保存なら、初期値 (最も遅い通知時刻の 1 時間後) を入れる', () {
+      expect(
+          setting
+              .preparedForPartnerInvite(
+                  message: 'のんでね', defaultMessage: '初期の文面')
+              .partnerNotificationTime,
+          const ReminderTime(hour: 22, minute: 30));
+    });
+
+    test('知らせる時刻が保存済みなら、その時刻を変えない', () {
+      expect(
+          setting
+              .copyWith(
+                  partnerNotificationTime:
+                      const ReminderTime(hour: 9, minute: 5))
+              .preparedForPartnerInvite(
+                  message: 'のんでね', defaultMessage: '初期の文面')
+              .partnerNotificationTime,
+          const ReminderTime(hour: 9, minute: 5));
+    });
+
+    test('文面は入力された文をそのまま入れる (前後の空白も変えない)', () {
+      expect(
+          setting
+              .preparedForPartnerInvite(
+                  message: ' のんでね ', defaultMessage: '初期の文面')
+              .partnerNotificationMessage,
+          ' のんでね ');
+    });
+
+    test('文面が空なら、初期の文面を入れる', () {
+      expect(
+          setting
+              .preparedForPartnerInvite(message: '', defaultMessage: '初期の文面')
+              .partnerNotificationMessage,
+          '初期の文面');
+    });
+
+    test('文面が空白と改行だけなら、初期の文面を入れる', () {
+      expect(
+          setting
+              .preparedForPartnerInvite(
+                  message: ' \n\t', defaultMessage: '初期の文面')
+              .partnerNotificationMessage,
+          '初期の文面');
+    });
+
+    test('ほかの設定 (通知時刻) は変えない', () {
+      expect(
+          setting
+              .preparedForPartnerInvite(
+                  message: 'のんでね', defaultMessage: '初期の文面')
+              .reminderTimes,
+          [const ReminderTime(hour: 21, minute: 30)]);
     });
   });
 }

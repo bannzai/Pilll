@@ -176,12 +176,10 @@ class PartnerLineNotificationPage extends HookConsumerWidget {
                                 analytics.logEvent(name: 'pressed_invite_partner_line');
                                 final buttonBox = buttonContext.findRenderObject() as RenderBox?;
                                 try {
-                                  // サーバーは時刻と文面の両方が保存されている利用者にだけ送るため、招待の前に画面に見えている値を保存する
                                   await setSetting(
-                                    setting.copyWith(
-                                      partnerNotificationTime: setting.partnerNotificationTime ?? setting.defaultPartnerNotificationTime,
-                                      partnerNotificationMessage:
-                                          message.value.trim().isEmpty ? L.partnerLineNotificationDefaultMessage : message.value,
+                                    setting.preparedForPartnerInvite(
+                                      message: message.value,
+                                      defaultMessage: L.partnerLineNotificationDefaultMessage,
                                     ),
                                   );
                                   await SharePlus.instance.share(
