@@ -1,7 +1,8 @@
 /// App Store スクリーンショットのキャッチコピー定義。
 ///
 /// タイトル・サブタイトルを言語（arb 言語コード）×ページ番号で引く。
-/// コピー案は競合調査（tmp/research/report.md 5-A）の 5 枚構成 + 機能訴求 2 枚に対応する。
+/// コピー案は競合調査（tmp/research/report.md 5-A）の 5 枚構成 + 機能訴求 2 枚 +
+/// 服用の仕方が違う利用者への対応 2 枚（8 1日2回服用 / 9 ヤーズフレックス）に対応する。
 /// ja / en と ASC 対象の全言語を定義し、未定義の言語は en にフォールバックする。
 /// 言語を追加するときは [_copies] に 1 言語分の Map を追記するだけで済む。
 class ScreenshotCopy {
@@ -24,15 +25,19 @@ class ScreenshotCopy {
   /// 指定言語・ページのコピーを返す。
   ///
   /// 対象言語に定義が無ければ en、en にも無ければ p1 のコピーへフォールバックする。
+  /// コピーを定義済みの言語コードの一覧。
+  static List<String> get definedLanguages => _copies.keys.toList();
+
+  /// [lang] に定義済みのページ番号の一覧。未定義の言語は空。
+  static List<int> definedPages({required String lang}) => _copies[lang]?.keys.toList() ?? [];
+
   static ScreenshotCopy of({required String lang, required int page}) {
     return _copies[lang]?[page] ?? _copies['en']?[page] ?? _copies['en']![1]!;
   }
 
   /// 言語コード→ページ番号→コピーの対応表。
   ///
-  /// 5-A の 5 枚構成 + 機能訴求 2 枚:
-  /// 1 社会的証明＋中核価値 / 2 ピルシート UI / 3 伏せた通知 /
-  /// 4 複数回リマインド / 5 生理管理。
+  /// ページ番号と内容の対応は screenshot_page.dart の screenshotPage のコメントが SSOT。
   static const Map<String, Map<int, ScreenshotCopy>> _copies = {
     'ja': {
       1: ScreenshotCopy(
@@ -69,6 +74,16 @@ class ScreenshotCopy {
         title: '服用履歴が残るから、\n見返して安心',
         subtitle: 'いつ飲んだかをさかのぼって確認。飲み忘れチェックも簡単。',
         titleAccentWord: '服用履歴',
+      ),
+      8: ScreenshotCopy(
+        title: '1日2回飲むピルも\nこれで管理できる',
+        subtitle: '服用回数を設定すると残りの回数がピルごとにわかる',
+        titleAccentWord: '1日2回',
+      ),
+      9: ScreenshotCopy(
+        title: 'ヤーズフレックスの\n連続服用にも対応',
+        subtitle: '休薬明けから何日目かをひと目で確認',
+        titleAccentWord: 'ヤーズフレックス',
       ),
     },
     'en': {
@@ -107,6 +122,16 @@ class ScreenshotCopy {
         subtitle: 'Look back anytime to check you haven\'t missed a dose.',
         titleAccentWord: 'peace of mind',
       ),
+      8: ScreenshotCopy(
+        title: 'Take your pill\ntwice a day? Covered',
+        subtitle: 'Set your daily doses and see what\'s left for today',
+        titleAccentWord: 'twice a day',
+      ),
+      9: ScreenshotCopy(
+        title: 'Made for Yaz Flex and\nextended-cycle pills',
+        subtitle: 'Always know which day you\'re on since your last break',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'ar': {
       1: ScreenshotCopy(
@@ -143,6 +168,16 @@ class ScreenshotCopy {
         title: 'كل حبة تناولتها\nمسجّلة لتطمئني',
         subtitle: 'راجعي سجلّك متى شئتِ للتأكد من عدم نسيان أي جرعة',
         titleAccentWord: 'لتطمئني',
+      ),
+      8: ScreenshotCopy(
+        title: 'حبوب تؤخذ مرتين يوميًا؟\nندعمها أيضًا',
+        subtitle: 'حددي عدد مرات التناول في اليوم وتابعي ما تبقّى لليوم.',
+        titleAccentWord: 'مرتين يوميًا',
+      ),
+      9: ScreenshotCopy(
+        title: 'يدعم Yaz Flex\nوالاستخدام المتواصل',
+        subtitle: 'اعرفي دائمًا في أي يوم أنتِ منذ آخر فترة توقف.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'ca': {
@@ -181,6 +216,16 @@ class ScreenshotCopy {
         subtitle: 'Repassa quan vulguis que no t\'has saltat cap píndola.',
         titleAccentWord: 'tranquil·litat',
       ),
+      8: ScreenshotCopy(
+        title: 'Prens la píndola\ndues vegades al dia?',
+        subtitle: 'Defineix quantes preses fas al dia i mira les que et queden avui.',
+        titleAccentWord: 'dues vegades al dia',
+      ),
+      9: ScreenshotCopy(
+        title: 'També per a Yaz Flex\ni la presa contínua',
+        subtitle: 'Sàpigues sempre quin dia portes des de l’última pausa.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'cs': {
       1: ScreenshotCopy(
@@ -217,6 +262,16 @@ class ScreenshotCopy {
         title: 'Každá tabletka\nzůstává v historii',
         subtitle: 'Kdykoli se podíváte zpět a ověříte, že žádná dávka nechybí.',
         titleAccentWord: 'v historii',
+      ),
+      8: ScreenshotCopy(
+        title: 'Pilulka dvakrát denně?\nPilll to zvládne',
+        subtitle: 'Nastavte počet užití za den a sledujte, kolik dnes zbývá.',
+        titleAccentWord: 'dvakrát denně',
+      ),
+      9: ScreenshotCopy(
+        title: 'Vhodné i pro Yaz Flex\na nepřetržité užívání',
+        subtitle: 'Vždy víte, kolikátý den od poslední pauzy užíváte.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'da': {
@@ -255,6 +310,16 @@ class ScreenshotCopy {
         subtitle: 'Se tilbage når som helst, og tjek at du ikke har misset en dosis.',
         titleAccentWord: 'historikken',
       ),
+      8: ScreenshotCopy(
+        title: 'P-piller to gange\nom dagen? Intet problem',
+        subtitle: 'Vælg antal doser pr. dag, og se hvor mange du mangler i dag.',
+        titleAccentWord: 'to gange',
+      ),
+      9: ScreenshotCopy(
+        title: 'Også til Yaz Flex\nog forlænget brug',
+        subtitle: 'Se altid, hvilken dag du er på siden din sidste pause.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'de': {
       1: ScreenshotCopy(
@@ -291,6 +356,16 @@ class ScreenshotCopy {
         title: 'Jede Einnahme im Verlauf,\nfür dein gutes Gefühl',
         subtitle: 'Schau jederzeit nach, ob du eine Dosis verpasst hast.',
         titleAccentWord: 'Verlauf',
+      ),
+      8: ScreenshotCopy(
+        title: 'Pille zweimal täglich?\nKein Problem',
+        subtitle: 'Lege fest, wie oft du täglich einnimmst, und sieh, was heute noch fehlt.',
+        titleAccentWord: 'zweimal täglich',
+      ),
+      9: ScreenshotCopy(
+        title: 'Auch für Yaz Flex und\nden Langzyklus',
+        subtitle: 'Sieh jederzeit, an welchem Tag seit der letzten Pause du bist.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'el': {
@@ -329,6 +404,16 @@ class ScreenshotCopy {
         subtitle: 'Δες όποτε θες αν έχεις παραλείψει κάποιο χάπι.',
         titleAccentWord: 'καταγράφεται',
       ),
+      8: ScreenshotCopy(
+        title: 'Χάπι δύο φορές\nτην ημέρα; Κανένα πρόβλημα',
+        subtitle: 'Ορίστε πόσες λήψεις κάνετε την ημέρα και δείτε πόσες απομένουν σήμερα.',
+        titleAccentWord: 'δύο φορές',
+      ),
+      9: ScreenshotCopy(
+        title: 'Και για Yaz Flex\nκαι συνεχή λήψη',
+        subtitle: 'Δείτε ανά πάσα στιγμή ποια ημέρα διανύετε από την τελευταία διακοπή.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'es': {
       1: ScreenshotCopy(
@@ -365,6 +450,16 @@ class ScreenshotCopy {
         title: 'Cada toma registrada,\npara tu tranquilidad',
         subtitle: 'Repasa cuando quieras que no se te escapó ninguna píldora.',
         titleAccentWord: 'tranquilidad',
+      ),
+      8: ScreenshotCopy(
+        title: '¿Píldora dos veces\nal día? También',
+        subtitle: 'Indica cuántas tomas haces al día y mira las que te quedan hoy.',
+        titleAccentWord: 'dos veces',
+      ),
+      9: ScreenshotCopy(
+        title: 'También para Yaz Flex\ny la toma continua',
+        subtitle: 'Sabe siempre en qué día vas desde tu último descanso.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'fi': {
@@ -403,6 +498,16 @@ class ScreenshotCopy {
         subtitle: 'Tarkista milloin vain, ettei yksikään annos jäänyt väliin.',
         titleAccentWord: 'historiaan',
       ),
+      8: ScreenshotCopy(
+        title: 'Pilleri kahdesti\npäivässä? Onnistuu',
+        subtitle: 'Aseta päivittäinen ottokertojen määrä ja näe, montako on tänään jäljellä.',
+        titleAccentWord: 'kahdesti',
+      ),
+      9: ScreenshotCopy(
+        title: 'Sopii myös Yaz Flexille\nja jatkuvaan käyttöön',
+        subtitle: 'Näet aina, monesko päivä edellisestä tauosta on menossa.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'he': {
       1: ScreenshotCopy(
@@ -439,6 +544,16 @@ class ScreenshotCopy {
         title: 'כל גלולה שנטלת\nנשמרת בהיסטוריה',
         subtitle: 'בדקו בכל רגע שלא פספסתן אף נטילה.',
         titleAccentWord: 'בהיסטוריה',
+      ),
+      8: ScreenshotCopy(
+        title: 'גלולה פעמיים ביום?\nגם זה נתמך',
+        subtitle: 'הגדירי כמה פעמים ביום את נוטלת וראי כמה נשארו להיום.',
+        titleAccentWord: 'פעמיים ביום',
+      ),
+      9: ScreenshotCopy(
+        title: 'מתאים גם ל-Yaz Flex\nולנטילה רציפה',
+        subtitle: 'תמיד תדעי באיזה יום את מאז ההפסקה האחרונה.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'hi': {
@@ -477,6 +592,16 @@ class ScreenshotCopy {
         subtitle: 'कभी भी देखें कि कोई खुराक छूटी तो नहीं।',
         titleAccentWord: 'रिकॉर्ड',
       ),
+      8: ScreenshotCopy(
+        title: 'दिन में दो बार गोली?\nवह भी संभव',
+        subtitle: 'दिन में कितनी बार लेनी है, सेट करें और आज की बची खुराक देखें।',
+        titleAccentWord: 'दिन में दो बार',
+      ),
+      9: ScreenshotCopy(
+        title: 'Yaz Flex और लगातार\nसेवन के लिए भी',
+        subtitle: 'पिछले ब्रेक के बाद आज कौन सा दिन है, हमेशा देखें।',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'hr': {
       1: ScreenshotCopy(
@@ -513,6 +638,16 @@ class ScreenshotCopy {
         title: 'Svaka uzeta tableta\nostaje u povijesti',
         subtitle: 'U svakom trenutku provjeri da nijedna doza nije preskočena.',
         titleAccentWord: 'u povijesti',
+      ),
+      8: ScreenshotCopy(
+        title: 'Pilula dvaput dnevno?\nBez problema',
+        subtitle: 'Odredite koliko puta dnevno uzimate pilulu i vidite koliko je danas preostalo.',
+        titleAccentWord: 'dvaput dnevno',
+      ),
+      9: ScreenshotCopy(
+        title: 'I za Yaz Flex te\nneprekidno uzimanje',
+        subtitle: 'Uvijek znate koji je dan od zadnje pauze.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'hu': {
@@ -551,6 +686,16 @@ class ScreenshotCopy {
         subtitle: 'Bármikor visszanézheted, hogy nem maradt-e ki adag.',
         titleAccentWord: 'előzményekben',
       ),
+      8: ScreenshotCopy(
+        title: 'Napi két tabletta?\nEzt is kezeli',
+        subtitle: 'Állítsd be, naponta hányszor szeded, és lásd, mennyi van hátra mára.',
+        titleAccentWord: 'Napi két',
+      ),
+      9: ScreenshotCopy(
+        title: 'Yaz Flexhez és folyamatos\nszedéshez is',
+        subtitle: 'Mindig látod, hányadik napnál tartasz az utolsó szünet óta.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'id': {
       1: ScreenshotCopy(
@@ -587,6 +732,16 @@ class ScreenshotCopy {
         title: 'Riwayat Minum Tersimpan,\nBikin Hati Tenang',
         subtitle: 'Cek kapan saja untuk memastikan tak ada dosis terlewat.',
         titleAccentWord: 'Riwayat',
+      ),
+      8: ScreenshotCopy(
+        title: 'Minum pil dua kali\nsehari? Bisa juga',
+        subtitle: 'Atur berapa kali minum per hari dan lihat sisa untuk hari ini.',
+        titleAccentWord: 'dua kali',
+      ),
+      9: ScreenshotCopy(
+        title: 'Juga untuk Yaz Flex\ndan pemakaian berkelanjutan',
+        subtitle: 'Selalu tahu hari ke berapa sejak jeda terakhir.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'it': {
@@ -625,6 +780,16 @@ class ScreenshotCopy {
         subtitle: 'Controlla quando vuoi di non aver saltato nessuna dose.',
         titleAccentWord: 'storico',
       ),
+      8: ScreenshotCopy(
+        title: 'Pillola due volte\nal giorno? Nessun problema',
+        subtitle: 'Imposta quante volte al giorno la prendi e vedi quante ne mancano oggi.',
+        titleAccentWord: 'due volte',
+      ),
+      9: ScreenshotCopy(
+        title: 'Anche per Yaz Flex\ne l’assunzione continua',
+        subtitle: 'Sai sempre a che giorno sei dall’ultima pausa.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'ko': {
       1: ScreenshotCopy(
@@ -661,6 +826,16 @@ class ScreenshotCopy {
         title: '복용 기록이 남아서\n돌아보면 안심',
         subtitle: '언제 먹었는지 확인하고 놓친 약이 없는지 체크해요.',
         titleAccentWord: '복용 기록',
+      ),
+      8: ScreenshotCopy(
+        title: '하루 두 번 복용하는\n약도 관리할 수 있어요',
+        subtitle: '하루 복용 횟수를 설정하고 오늘 남은 횟수를 확인하세요.',
+        titleAccentWord: '하루 두 번',
+      ),
+      9: ScreenshotCopy(
+        title: '야즈 플렉스 같은\n연속 복용에도 대응',
+        subtitle: '휴약 후 며칠째인지 한눈에 확인할 수 있어요.',
+        titleAccentWord: '야즈 플렉스',
       ),
     },
     'ms': {
@@ -699,6 +874,16 @@ class ScreenshotCopy {
         subtitle: 'Semak bila-bila masa untuk pastikan tiada dos tertinggal.',
         titleAccentWord: 'sejarah',
       ),
+      8: ScreenshotCopy(
+        title: 'Pil dua kali sehari?\nBoleh juga',
+        subtitle: 'Tetapkan bilangan pengambilan sehari dan lihat baki untuk hari ini.',
+        titleAccentWord: 'dua kali sehari',
+      ),
+      9: ScreenshotCopy(
+        title: 'Juga untuk Yaz Flex\ndan pengambilan berterusan',
+        subtitle: 'Sentiasa tahu hari ke berapa sejak rehat terakhir.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'nl': {
       1: ScreenshotCopy(
@@ -735,6 +920,16 @@ class ScreenshotCopy {
         title: 'Elke ingenomen pil\nblijft in je historie',
         subtitle: 'Kijk altijd terug of je geen dosis hebt gemist.',
         titleAccentWord: 'historie',
+      ),
+      8: ScreenshotCopy(
+        title: 'Twee keer per dag\nde pil? Kan ook',
+        subtitle: 'Stel in hoe vaak per dag je de pil neemt en zie wat er vandaag nog rest.',
+        titleAccentWord: 'Twee keer per dag',
+      ),
+      9: ScreenshotCopy(
+        title: 'Ook voor Yaz Flex\nen doorslikken',
+        subtitle: 'Zie altijd op welke dag je zit sinds je laatste pauze.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'no': {
@@ -773,6 +968,16 @@ class ScreenshotCopy {
         subtitle: 'Se tilbake når som helst og sjekk at ingen dose mangler.',
         titleAccentWord: 'historikken',
       ),
+      8: ScreenshotCopy(
+        title: 'P-pille to ganger\nom dagen? Ikke noe problem',
+        subtitle: 'Velg antall doser per dag, og se hvor mange som gjenstår i dag.',
+        titleAccentWord: 'to ganger',
+      ),
+      9: ScreenshotCopy(
+        title: 'Også for Yaz Flex\nog sammenhengende bruk',
+        subtitle: 'Se alltid hvilken dag du er på siden siste pause.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'pl': {
       1: ScreenshotCopy(
@@ -809,6 +1014,16 @@ class ScreenshotCopy {
         title: 'Każda tabletka zapisana\nw historii przyjęć',
         subtitle: 'W każdej chwili sprawdzisz, czy żadna dawka nie przepadła.',
         titleAccentWord: 'w historii',
+      ),
+      8: ScreenshotCopy(
+        title: 'Tabletka dwa razy\ndziennie? To też działa',
+        subtitle: 'Ustaw liczbę dawek dziennie i sprawdzaj, ile zostało na dziś.',
+        titleAccentWord: 'dwa razy',
+      ),
+      9: ScreenshotCopy(
+        title: 'Także dla Yaz Flex\ni przyjmowania ciągłego',
+        subtitle: 'Zawsze wiesz, który to dzień od ostatniej przerwy.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'pt': {
@@ -847,6 +1062,16 @@ class ScreenshotCopy {
         subtitle: 'Confira quando quiser se nenhuma dose ficou para trás.',
         titleAccentWord: 'histórico',
       ),
+      8: ScreenshotCopy(
+        title: 'Pílula duas vezes\npor dia? Também dá',
+        subtitle: 'Defina quantas vezes por dia você toma e veja quantas faltam hoje.',
+        titleAccentWord: 'duas vezes',
+      ),
+      9: ScreenshotCopy(
+        title: 'Também para Yaz Flex\ne uso contínuo',
+        subtitle: 'Saiba sempre em que dia você está desde a última pausa.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'ro': {
       1: ScreenshotCopy(
@@ -883,6 +1108,16 @@ class ScreenshotCopy {
         title: 'Fiecare pastilă luată\nrămâne în istoric',
         subtitle: 'Verifică oricând că nu ai sărit nicio doză.',
         titleAccentWord: 'în istoric',
+      ),
+      8: ScreenshotCopy(
+        title: 'Pilula de două ori\npe zi? Se poate',
+        subtitle: 'Setează de câte ori pe zi o iei și vezi câte au rămas azi.',
+        titleAccentWord: 'două ori',
+      ),
+      9: ScreenshotCopy(
+        title: 'Și pentru Yaz Flex\nși administrarea continuă',
+        subtitle: 'Știi mereu în ce zi ești de la ultima pauză.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'ru': {
@@ -921,6 +1156,16 @@ class ScreenshotCopy {
         subtitle: 'В любой момент проверьте, что ни одна доза не пропущена.',
         titleAccentWord: 'в истории',
       ),
+      8: ScreenshotCopy(
+        title: 'Таблетка два раза\nв день? Тоже можно',
+        subtitle: 'Укажите число приёмов в день и смотрите, сколько осталось на сегодня.',
+        titleAccentWord: 'два раза',
+      ),
+      9: ScreenshotCopy(
+        title: 'Подходит для Yaz Flex\nи непрерывного приёма',
+        subtitle: 'Всегда видно, какой сегодня день после последнего перерыва.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'sk': {
       1: ScreenshotCopy(
@@ -957,6 +1202,16 @@ class ScreenshotCopy {
         title: 'Každá tabletka\nostáva v histórii',
         subtitle: 'Kedykoľvek si overíte, že žiadna dávka nechýba.',
         titleAccentWord: 'v histórii',
+      ),
+      8: ScreenshotCopy(
+        title: 'Tabletka dvakrát denne?\nPilll to zvládne',
+        subtitle: 'Nastavte počet užití za deň a sledujte, koľko dnes zostáva.',
+        titleAccentWord: 'dvakrát denne',
+      ),
+      9: ScreenshotCopy(
+        title: 'Vhodné aj pre Yaz Flex\na nepretržité užívanie',
+        subtitle: 'Vždy viete, koľký deň od poslednej pauzy užívate.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'sv': {
@@ -995,6 +1250,16 @@ class ScreenshotCopy {
         subtitle: 'Titta tillbaka när du vill och se att ingen dos missats.',
         titleAccentWord: 'historiken',
       ),
+      8: ScreenshotCopy(
+        title: 'P-piller två gånger\nom dagen? Inga problem',
+        subtitle: 'Ställ in antal doser per dag och se hur många som återstår i dag.',
+        titleAccentWord: 'två gånger',
+      ),
+      9: ScreenshotCopy(
+        title: 'Även för Yaz Flex\noch kontinuerlig användning',
+        subtitle: 'Se alltid vilken dag du är på sedan senaste uppehållet.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'th': {
       1: ScreenshotCopy(
@@ -1031,6 +1296,16 @@ class ScreenshotCopy {
         title: 'ทุกเม็ดที่กิน\nถูกบันทึกไว้ให้อุ่นใจ',
         subtitle: 'ย้อนดูได้ทุกเมื่อ เช็กว่าไม่มีมื้อไหนตกหล่น',
         titleAccentWord: 'อุ่นใจ',
+      ),
+      8: ScreenshotCopy(
+        title: 'ยาที่ต้องทานวันละ 2 ครั้ง\nก็จัดการได้',
+        subtitle: 'ตั้งจำนวนครั้งที่ทานต่อวัน แล้วดูจำนวนที่เหลือของวันนี้',
+        titleAccentWord: 'วันละ 2 ครั้ง',
+      ),
+      9: ScreenshotCopy(
+        title: 'รองรับ Yaz Flex\nและการทานต่อเนื่อง',
+        subtitle: 'รู้ได้ทันทีว่าวันนี้เป็นวันที่เท่าไรหลังหยุดยาครั้งล่าสุด',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'tr': {
@@ -1069,6 +1344,16 @@ class ScreenshotCopy {
         subtitle: 'Dilediğin an dönüp bak, atlanan doz var mı kontrol et.',
         titleAccentWord: 'geçmişinde',
       ),
+      8: ScreenshotCopy(
+        title: 'Günde iki kez hap mı?\nO da olur',
+        subtitle: 'Günde kaç kez aldığınızı ayarlayın, bugün kalanı görün.',
+        titleAccentWord: 'Günde iki kez',
+      ),
+      9: ScreenshotCopy(
+        title: 'Yaz Flex ve kesintisiz\nkullanım için de uygun',
+        subtitle: 'Son aradan beri kaçıncı günde olduğunuzu her zaman görün.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'uk': {
       1: ScreenshotCopy(
@@ -1105,6 +1390,16 @@ class ScreenshotCopy {
         title: 'Кожна прийнята пігулка\nзалишається в історії',
         subtitle: 'Будь-коли перевірте, що жодну дозу не пропущено.',
         titleAccentWord: 'в історії',
+      ),
+      8: ScreenshotCopy(
+        title: 'Пігулка двічі на день?\nТеж можна',
+        subtitle: 'Вкажіть кількість прийомів на день і дивіться, скільки лишилося на сьогодні.',
+        titleAccentWord: 'двічі на день',
+      ),
+      9: ScreenshotCopy(
+        title: 'Підходить для Yaz Flex\nі безперервного прийому',
+        subtitle: 'Завжди видно, який сьогодні день після останньої перерви.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
     'vi': {
@@ -1143,6 +1438,16 @@ class ScreenshotCopy {
         subtitle: 'Xem lại bất cứ lúc nào để chắc chắn không sót liều.',
         titleAccentWord: 'lưu lại',
       ),
+      8: ScreenshotCopy(
+        title: 'Uống thuốc hai lần\nmỗi ngày? Vẫn được',
+        subtitle: 'Đặt số lần uống mỗi ngày và xem hôm nay còn lại bao nhiêu.',
+        titleAccentWord: 'hai lần',
+      ),
+      9: ScreenshotCopy(
+        title: 'Hỗ trợ cả Yaz Flex\nvà uống liên tục',
+        subtitle: 'Luôn biết bạn đang ở ngày thứ mấy kể từ lần nghỉ gần nhất.',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'zh': {
       1: ScreenshotCopy(
@@ -1180,6 +1485,16 @@ class ScreenshotCopy {
         subtitle: '随时回看服药记录，检查有没有漏服。',
         titleAccentWord: '安心',
       ),
+      8: ScreenshotCopy(
+        title: '每天服用两次的药，\n也能轻松管理',
+        subtitle: '设置每天的服用次数，随时查看今天还剩几次。',
+        titleAccentWord: '每天服用两次',
+      ),
+      9: ScreenshotCopy(
+        title: '支持 Yaz Flex\n等连续服用方式',
+        subtitle: '停药结束后的第几天，一目了然。',
+        titleAccentWord: 'Yaz Flex',
+      ),
     },
     'fr': {
       1: ScreenshotCopy(
@@ -1216,6 +1531,16 @@ class ScreenshotCopy {
         title: 'Chaque prise enregistrée,\npour votre tranquillité',
         subtitle: 'Vérifiez à tout moment qu’aucune prise ne manque.',
         titleAccentWord: 'tranquillité',
+      ),
+      8: ScreenshotCopy(
+        title: 'Pilule deux fois\npar jour ? C’est prévu',
+        subtitle: 'Indiquez le nombre de prises par jour et voyez celles qu’il reste aujourd’hui.',
+        titleAccentWord: 'deux fois',
+      ),
+      9: ScreenshotCopy(
+        title: 'Aussi pour Yaz Flex\net la prise en continu',
+        subtitle: 'Sachez toujours à quel jour vous en êtes depuis la dernière pause.',
+        titleAccentWord: 'Yaz Flex',
       ),
     },
   };

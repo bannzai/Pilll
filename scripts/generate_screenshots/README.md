@@ -34,8 +34,32 @@ apply_variant.sh NAME
 ```
 
 **ja の例外**: メイン商品ページの日本語は従来の App Store 掲載スクショ（横長4枚）を維持する方針のため、
-`apply_variant.sh main` の後に `fastlane/screenshots/ja/` の中身を `cpp/assets/ja-appstore-202607/` の
-4枚へ差し替えてからアップロードする。`fastlane/metadata/ja/` もライブ値のまま維持する（cpp/plan.md 参照）。
+`apply_variant.sh main` の後に `fastlane/screenshots/ja/` の中身を、`cpp/assets/ja-appstore-202607/` の
+4枚（`1.png`〜`4.png`）と、その続きの横長ページ（`5.png`〜。下の「ja の横長ページ」で生成する）へ差し替えてから
+アップロードする。`fastlane/metadata/ja/` もライブ値のまま維持する（cpp/plan.md 参照）。
+
+### ja の横長ページ（2688×1242）
+
+掲載中の 4 枚の後ろに、同じ寸法・同じ背景（単色のネイビーと円）で続けるページを生成する。並べるページは
+`lib/features/appstore_screenshot/screenshot_variant.dart` の `japaneseLandscapeExtraPages` が SSOT。
+この寸法（iPhone 6.5" の横向き）の Simulator は無いため、Simulator 実撮影ではなく widget test のハーネス
+（`test/appstore_screenshot/generate_screenshots_test.dart`）で描く。出力は
+`scripts/generate_screenshots/artifacts/ja-landscape/5.png`〜で、掲載中の 4 枚と同じディレクトリへそのまま置ける。
+
+GitHub Actions（`.github/workflows/appstore-screenshots-ja-landscape.yml`。Linux Runner）で生成して回収する:
+
+```sh
+gh workflow run appstore-screenshots-ja-landscape.yml --ref <ブランチ>
+gh run download <run ID> -n ja-landscape-screenshots -D scripts/generate_screenshots/artifacts/ja-landscape
+cp cpp/assets/ja-appstore-202607/*.png scripts/generate_screenshots/artifacts/ja-landscape/*.png fastlane/screenshots/ja/
+```
+
+手元で生成する時は、フォントを取得してからハーネスを実行する:
+
+```sh
+bash scripts/generate_screenshots/fetch_fonts.sh
+SCREENSHOT_DEVICE=iphone65-landscape SCREENSHOT_LANGS=ja flutter test test/appstore_screenshot/generate_screenshots_test.dart
+```
 
 **前提（この worktree に無い場合は用意が必要。すべて gitignore 済みのシークレット/設定）:**
 - `lib/secret/secret.dart`（`scripts/secret.sh` が secret.dart.sample と env から生成）
@@ -69,13 +93,13 @@ done
 
 通常商品ページは32言語の撮影元から地域別派生を含む37ロケールへ展開する。
 CPPはロシア語と地域別派生を除いた31代表ロケールを使用し、英語圏専用の
-`cpp-birthcontrol`だけは`en-US`のみを使用する。最終的な画像数は通常商品ページ259枚、
-CPP 5種875枚、合計1134枚。
+`cpp-birthcontrol`だけは`en-US`のみを使用する。最終的な画像数は通常商品ページ333枚、
+CPP 5種1125枚、合計1458枚。
 
 ## iPhone Duo（外側 1398×2034・内側 2853×2007）
 
 Apple の Screenshot specifications（ https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ）
-に載る iPhone Duo の寸法で、同じ 7 ページ × 32 言語を撮る。内側は仕様が縦（2007×2853）も受け付けるが、
+に載る iPhone Duo の寸法で、同じ 9 ページ × 32 言語を撮る。内側は仕様が縦（2007×2853）も受け付けるが、
 開いた姿勢の Simulator が回転なしで横長（2853×2007）を返すため横で作る。
 正式経路と同じカタログアプリを iPhone Duo Simulator に載せ、姿勢（閉じた = 外側、開いた = 内側）
 ごとに全言語を撮る。全画面プレビューは画面の縦横比から `ScreenshotDevice` を選ぶため、
@@ -127,11 +151,11 @@ dart run scripts/generate_screenshots/organize_duo_screenshots.dart
 （App Store > バージョン > iPhone Duo の枠へドラッグ）か、`APP_IPHONE_DUO` に対応した
 `asc`（rorkai/App-Store-Connect-CLI 5.12.0 以降。`asc --version` で確認）で行う:
 
-外側と内側は 1 つの枠（最大 10 枚）に入るため、`organize_duo_screenshots.dart` が出す 14 枚すべては登録できない。
+外側と内側は 1 つの枠（最大 10 枚）に入るため、`organize_duo_screenshots.dart` が出す 18 枚すべては登録できない。
 どの 10 枚を選ぶかは配信時に決め、選んだ 10 枚だけを集めたディレクトリを作ってから渡す
 （ロケールのディレクトリをそのまま渡すと、ファイル名順で外側と内側が交互に並び、上限を超えた分が失敗する）:
 
-外側を先に並べたい時は、コピー先で外側に 0〜6、内側に 7〜9 の番号を付け直す（展開後の名前は `<idx>` ごとに
+外側の先頭 7 ページを先に並べたい時は、コピー先で外側に 0〜6、内側に 7〜9 の番号を付け直す（展開後の名前は `<idx>` ごとに
 INNER と OUTER が交互に並ぶ。asc がファイル名順に上げるかは未確認で、順序を名前で固定しておく方が安全）:
 
 ```sh
@@ -178,12 +202,12 @@ deliver は画像のピクセル寸法でデバイス種別を判定するため
 
 | variant | ページ並び順 | 主役 | 備考 |
 | --- | --- | --- | --- |
-| `main` | 1,2,3,4,5,6,7 | 社会的証明 | 通常配信 |
-| `cpp-reminder` | 4,7,2,1,3,5,6 | 複数回リマインド | 飲み忘れ防止・王道。服用履歴(p7)を2枚目に |
-| `cpp-privacy` | 3,1,2,4,5,6,7 | 伏せた通知 | プライバシー独自性 |
-| `cpp-menstruation` | 5,6,2,1,4,3,7 | 生理管理 | クロスセル集客。カレンダー(p6)を2枚目に |
-| `cpp-beginner` | 2,4,1,3,5,6,7 | ピルシート | 初心者オンボーディング |
-| `cpp-birthcontrol` | 1,3,2,4,5,6,7 | 社会的証明 | 英語圏専用（`-l en` で生成） |
+| `main` | 1,2,3,4,5,8,9,6,7 | 社会的証明 | 通常配信。生理管理(p5)の次に 1日2回服用(p8)・ヤーズフレックス(p9) |
+| `cpp-reminder` | 4,7,2,1,3,5,6,8,9 | 複数回リマインド | 飲み忘れ防止・王道。服用履歴(p7)を2枚目に |
+| `cpp-privacy` | 3,1,2,4,5,6,7,8,9 | 伏せた通知 | プライバシー独自性 |
+| `cpp-menstruation` | 5,6,2,1,4,3,7,8,9 | 生理管理 | クロスセル集客。カレンダー(p6)を2枚目に |
+| `cpp-beginner` | 2,4,1,3,5,6,7,8,9 | ピルシート | 初心者オンボーディング |
+| `cpp-birthcontrol` | 1,3,2,4,5,6,7,8,9 | 社会的証明 | 英語圏専用（`-l en` で生成） |
 
 ## 使い方
 

@@ -26,7 +26,10 @@ import 'package:pilll/utils/environment.dart';
 /// - SCREENSHOT_VARIANT: バリアント名（未指定は main）。ページの並び順を決める
 /// - SCREENSHOT_DEVICE: 出力デバイス（未指定は iphone67。duo-outer / duo-inner で iPhone Duo の
 ///   外側・内側のレイアウトをプレビューする。Duo の正式な生成経路は Simulator 実撮影の
-///   capture_duo_screenshots.sh で、ここは organize_screenshots.dart の対象外の _preview-{device} へ出す）
+///   capture_duo_screenshots.sh で、ここは organize_screenshots.dart の対象外の _preview-{device} へ出す。
+///   iphone65-landscape は日本語のメイン商品ページ用の横長 2688×1242 で、この寸法の Simulator が無いため
+///   このハーネスが正式な生成経路。ページの並びは SCREENSHOT_VARIANT ではなく japaneseLandscapeExtraPages で決まり、
+///   掲載中の 4 枚の続きの番号（5.png〜）で artifacts/ja-landscape へ出す。SCREENSHOT_LANGS=ja で使う）
 ///
 /// バリアントごとにページの表示順が異なる（CPP 対応）。出力ファイル名の index は
 /// バリアントの並び順における位置（0 始まり）にする。
@@ -38,7 +41,7 @@ void main() {
 
   final device = _deviceFromEnv();
   final variant = (Platform.environment['SCREENSHOT_VARIANT'] ?? '').trim().isEmpty ? 'main' : Platform.environment['SCREENSHOT_VARIANT']!.trim();
-  final order = screenshotVariantOrder(variant: variant);
+  final order = device == ScreenshotDevice.iPhone65Landscape ? japaneseLandscapeExtraPages : screenshotVariantOrder(variant: variant);
   final langs = _langsFromEnv();
   final pageFilter = _pageFilterFromEnv();
 
@@ -122,8 +125,10 @@ ScreenshotDevice _deviceFromEnv() {
       return ScreenshotDevice.iPhoneDuoOuter;
     case 'duo-inner':
       return ScreenshotDevice.iPhoneDuoInner;
+    case 'iphone65-landscape':
+      return ScreenshotDevice.iPhone65Landscape;
     default:
-      fail('未知の SCREENSHOT_DEVICE です: ${Platform.environment['SCREENSHOT_DEVICE']}（iphone67 / duo-outer / duo-inner）');
+      fail('未知の SCREENSHOT_DEVICE です: ${Platform.environment['SCREENSHOT_DEVICE']}（iphone67 / duo-outer / duo-inner / iphone65-landscape）');
   }
 }
 
@@ -277,12 +282,18 @@ Future<void> _renderAndCapture(
 ///
 /// iPhone 6.7" 以外（iPhone Duo のプレビュー）は deliver が受け付けないため、
 /// organize_screenshots.dart / apply_variant.sh が拾わない _preview-{label} 配下へ出す。
+///
+/// 日本語のメイン商品ページ用の横長（iPhone 6.5"）は、掲載中の画像（1.png〜4.png）と同じディレクトリへ
+/// そのまま置けるよう、続きの番号で scripts/generate_screenshots/artifacts/ja-landscape/{番号}.png へ出す。
 String _outputPath({
   required String variant,
   required String lang,
   required int index,
   required ScreenshotDevice device,
 }) {
+  if (device == ScreenshotDevice.iPhone65Landscape) {
+    return 'scripts/generate_screenshots/artifacts/ja-landscape/${index + japaneseLandscapeLiveScreenshotCount + 1}.png';
+  }
   if (device != ScreenshotDevice.iPhone67) {
     return 'scripts/generate_screenshots/artifacts/_preview-${device.fastlaneLabel}/${fastlaneLocaleOf(lang: lang)}/${index}_${device.fastlaneLabel}_$index.png';
   }

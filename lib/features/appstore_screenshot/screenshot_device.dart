@@ -184,6 +184,37 @@ class ScreenshotDevice {
     frameBezel: 20,
   );
 
+  /// iPhone 6.5"（2688×1242、横）。日本語のメイン商品ページに掲載中の横長スクリーンショットと同じ寸法。
+  ///
+  /// 寸法の出典: 掲載中の画像（cpp/assets/ja-appstore-202607 の 4 枚）の実寸と、Apple
+  /// 「Screenshot specifications」の iPhone 6.5" の横向き
+  /// （ https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ）。
+  /// 掲載中の画像と並べて違和感が出ないよう、キャッチコピー帯を左（x 180〜1400、全高で上下中央）、
+  /// iPhone フレームを右（x 1500〜2260）に置く。フレーム下端は frameTop(80) + frameHeight(約1600) ≒ 1680 で、
+  /// 画像の下端(1242)から約 440px はみ出す（掲載中の画像と同じく端末の下側を切り、ヘッダーとピルシートを大きく見せる）。
+  ///
+  /// Simulator に載せて撮る寸法ではないため [all] には入れず、widget test のハーネス
+  /// （test/appstore_screenshot/generate_screenshots_test.dart）からだけ使う。
+  static const ScreenshotDevice iPhone65Landscape = ScreenshotDevice(
+    fastlaneLabel: 'APP_IPHONE_65',
+    outputWidth: 2688,
+    outputHeight: 1242,
+    logicalWidth: 430,
+    logicalHeight: 932,
+    safeAreaTop: 59,
+    textBandTop: 0,
+    textBandLeft: 180,
+    textBandWidth: 1220,
+    textBandHeight: 1242,
+    titleFontSize: 112,
+    subtitleFontSize: 52,
+    titleSubtitleGap: 36,
+    frameTop: 80,
+    frameLeft: 1500,
+    frameWidth: 760,
+    frameBezel: 20,
+  );
+
   /// 定義済みの全デバイス。[screenshotDeviceForScreen] の候補。
   static const List<ScreenshotDevice> all = [iPhone67, iPhoneDuoOuter, iPhoneDuoInner];
 }

@@ -165,17 +165,17 @@ capture_lang() {
     open) side="inner"; display="primary-1" ;;
     *) echo "unknown pose: $pose" >&2; exit 1 ;;
   esac
-  # 撮影は作業ディレクトリ（<lang>.tmp）に出し、7 ページ揃った時だけ本来の場所へ置き換える。
+  # 撮影は作業ディレクトリ（<lang>.tmp）に出し、全ページ揃った時だけ本来の場所へ置き換える。
   # 途中で失敗しても、以前に撮れていた画像を失わない（撮り直しの経路で特に効く）。
   final_dir="$CAPTURED_ROOT/$side/$lang"
   out_dir="$CAPTURED_ROOT/$side/$lang.tmp"
   mkdir -p "$out_dir"
   find "$out_dir" -maxdepth 1 -type f -name 'p*.png' -delete
   rm -f "$DOCUMENTS_DIR/screenshot_ready.txt" "$DOCUMENTS_DIR/screenshot_ack.txt" "$DOCUMENTS_DIR/screenshot_done.txt"
-  printf '%s\n1,2,3,4,5,6,7\n' "$lang" > "$DOCUMENTS_DIR/screenshot_autoplay.txt"
+  printf '%s\n1,2,3,4,5,6,7,8,9\n' "$lang" > "$DOCUMENTS_DIR/screenshot_autoplay.txt"
   xcrun simctl terminate "$DEVICE_UDID" "$APP_ID" 2>/dev/null || true
   xcrun simctl launch "$DEVICE_UDID" "$APP_ID" >/dev/null
-  for page in 1 2 3 4 5 6 7; do
+  for page in 1 2 3 4 5 6 7 8 9; do
     if ! wait_ready "$lang p$page"; then
       echo "timeout waiting for $lang p$page ($side)" >&2
       return 1
@@ -276,7 +276,7 @@ for pose in $(printf '%s' "$POSES" | tr ',' ' '); do
     open) side="inner"; want_w=2853; want_h=2007 ;;
   esac
   for lang in $(printf '%s' "$LANGS" | tr ',' ' '); do
-    for page in 1 2 3 4 5 6 7; do
+    for page in 1 2 3 4 5 6 7 8 9; do
       png="$CAPTURED_ROOT/$side/$lang/p$page.png"
       if [ ! -f "$png" ]; then
         echo "  NG (missing): $png" >&2

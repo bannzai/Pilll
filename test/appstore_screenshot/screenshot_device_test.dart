@@ -25,6 +25,48 @@ void main() {
       expect(ScreenshotDevice.iPhoneDuoInner.outputHeight, 2007);
     });
 
+    // 日本語のメイン商品ページに掲載中の横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ寸法
+    test('iPhone 6.5" 横の出力寸法は 2688×1242', () {
+      expect(ScreenshotDevice.iPhone65Landscape.outputWidth, 2688);
+      expect(ScreenshotDevice.iPhone65Landscape.outputHeight, 1242);
+    });
+
+    test('iPhone 6.5" 横は Simulator に載せて撮る寸法ではないため、画面の縦横比から選ぶ候補に入らない', () {
+      expect(
+        ScreenshotDevice.all.contains(ScreenshotDevice.iPhone65Landscape),
+        isFalse,
+      );
+    });
+
+    test('iPhone 6.5" 横はキャッチコピー帯が左、iPhone フレームが右で、どちらも出力画像の横幅に収まり重ならない', () {
+      const device = ScreenshotDevice.iPhone65Landscape;
+      expect(device.textBandLeft, greaterThanOrEqualTo(0));
+      expect(
+        device.textBandLeft + device.textBandWidth,
+        lessThanOrEqualTo(device.frameLeft),
+      );
+      expect(
+        device.frameLeft + device.frameWidth,
+        lessThanOrEqualTo(device.outputWidth),
+      );
+      expect(
+        device.textBandTop + device.textBandHeight,
+        lessThanOrEqualTo(device.outputHeight),
+      );
+    });
+
+    // 記録ページの Mock はヘッダー（ステータスバー 54 + 見出し 130）とピルシート（〜論理 600 付近）までが主役。
+    // 端末の下側は切ってよいが、論理高さ 932 のうち上から 650 までは画像の中に見えるようにする。
+    test('iPhone 6.5" 横は Mock 画面の上から論理 650 までが出力画像の中に見える', () {
+      const device = ScreenshotDevice.iPhone65Landscape;
+      expect(device.frameTop, greaterThanOrEqualTo(0));
+      expect(
+        (device.outputHeight - device.frameTop - device.frameBezel) /
+            device.screenScale,
+        greaterThanOrEqualTo(650),
+      );
+    });
+
     test('全デバイスで iPhone フレームが出力画像の横幅に収まる', () {
       for (final device in ScreenshotDevice.all) {
         expect(device.frameLeft + device.frameWidth, lessThanOrEqualTo(device.outputWidth), reason: device.fastlaneLabel);
@@ -101,7 +143,7 @@ void main() {
             theme: ThemeData(useMaterial3: false),
             home: AppStoreScreenshotFrameLayout(
               device: device,
-              background: ScreenshotBackground.of(page: 1),
+              background: ScreenshotGradientBackground(background: ScreenshotBackground.of(page: 1)),
               title: 'ピルの服用を\nかんたん管理',
               subtitle: '飲み忘れを防ぐリマインダー',
               titleAccentWord: 'かんたん',
@@ -119,5 +161,49 @@ void main() {
         expect(find.byType(Text), findsAtLeast(2));
       });
     }
+
+    testWidgets(
+      'iPhone 6.5" 横の 2688×1242 で、掲載中の横長スクリーンショットと同じ背景の上に帯とフレームが例外なく描画される',
+      (tester) async {
+        const device = ScreenshotDevice.iPhone65Landscape;
+        tester.view.physicalSize = Size(
+          device.outputWidth,
+          device.outputHeight,
+        );
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: ThemeData(useMaterial3: false),
+            home: const AppStoreScreenshotFrameLayout(
+              device: device,
+              background: ScreenshotLegacyLandscapeBackground(),
+              title: '1日2回飲むピルも\nこれで管理できる',
+              subtitle: '服用回数を設定すると残りの回数がピルごとにわかる',
+              titleAccentWord: '1日2回',
+              child: ColoredBox(color: Colors.white),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        final childRect = tester.getRect(find.byType(ColoredBox).last);
+        expect(childRect.left, greaterThanOrEqualTo(device.frameLeft));
+        expect(
+          childRect.right,
+          lessThanOrEqualTo(device.frameLeft + device.frameWidth),
+        );
+        expect(
+          tester.getSize(find.byType(ScreenshotLegacyLandscapeBackground)),
+          Size(device.outputWidth, device.outputHeight),
+        );
+        expect(find.byType(Text), findsAtLeast(2));
+      },
+    );
   });
 }

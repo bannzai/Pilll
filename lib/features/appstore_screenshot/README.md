@@ -22,7 +22,8 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 
 ## ページ構成（5-A）
 
-競合調査（`tmp/research/report.md` 5-A）の 5 枚構成 + 機能訴求 2 枚（カレンダー・服用履歴）に対応する。
+競合調査（`tmp/research/report.md` 5-A）の 5 枚構成 + 機能訴求 2 枚（カレンダー・服用履歴）+
+服用の仕方が違う利用者への対応 2 枚（1日2回服用・ヤーズフレックス）に対応する。
 
 | # | 役割 | Mock 画面 |
 | --- | --- | --- |
@@ -31,26 +32,33 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 | 3 | 伏せた通知 | ロック画面の伏せ通知 |
 | 4 | 複数回リマインド | 積み重なった通知バナー＋服用済み確認 |
 | 5 | 生理管理 | 週カレンダー＋生理予定日カード |
+| 6 | カレンダー | 生理予定日・次のシート開始日が見える月カレンダー |
+| 7 | 服用履歴 | 服用履歴の一覧 |
+| 8 | 1日2回服用 | 記録ページ（今日の 2 回のうち 1 回を服用済み。ピルマークに残りの回数） |
+| 9 | ヤーズフレックス | 記録ページ（休薬明けからの通し番号。ピルシート 5 枚の連続服用） |
 
 ## ファイル構成
 
 | ファイル | 役割 |
 | --- | --- |
-| `screenshot_device.dart` | 出力寸法・レイアウト座標のデバイス定義 SSOT（iPhone 6.7" 縦、iPhone Duo 外側 縦・内側 横）と、画面の縦横比からの選択 |
+| `screenshot_device.dart` | 出力寸法・レイアウト座標のデバイス定義 SSOT（iPhone 6.7" 縦、iPhone Duo 外側 縦・内側 横、日本語のメイン商品ページ用の iPhone 6.5" 横）と、画面の縦横比からの選択 |
 | `screenshot_catalog_app.dart` | Simulator 実撮影用のカタログアプリ（Maestro からの操作と、ファイル同期による無人操作） |
 | `screenshot_autoplay.dart` | ホスト側スクリプト（`capture_duo_screenshots.sh`）と Documents ディレクトリ経由で同期する無人操作の手順 |
 | `screenshot_locale.dart` | arb 言語コード → ASC（fastlane）ロケール名の対応表 SSOT |
-| `screenshot_variant.dart` | バリアント（CPP 別のページ並び順）の対応表 SSOT |
-| `screenshot_background.dart` | ページ番号 → 背景グラデーション（2色） |
+| `screenshot_variant.dart` | バリアント（CPP 別のページ並び順）の対応表 SSOT と、日本語のメイン商品ページの横長で続けるページの並び |
+| `screenshot_background.dart` | ページ番号 → 背景グラデーション（2色）と、掲載中の日本語の横長スクリーンショットと同じ背景（単色と円） |
 | `screenshot_text.dart` | 言語×ページ → キャッチコピー（未定義言語はenフォールバック） |
 | `device_frame_overlay.dart` | コード描画の iPhone フレーム |
 | `frame_layout.dart` | 1 枚のレイヤ構造を組む共通コンテナ |
 | `mock_screens/mock_components.dart` | Mock 共通部品（アプリアイコン・通知バナー・描画ヘルパー） |
+| `mock_screens/mock_record_page_body.dart` | 渡されたピルシートグループで記録ページを再現する本体（#8・#9 が使う） |
 | `mock_screens/mock_social_proof_screen.dart` | #1 社会的証明 |
 | `mock_screens/mock_record_screen.dart` | #2 ピルシート画面 |
 | `mock_screens/mock_lock_screen.dart` | #3 伏せた通知（ロック画面） |
 | `mock_screens/mock_multiple_reminder_screen.dart` | #4 複数回リマインド |
 | `mock_screens/mock_menstruation_screen.dart` | #5 生理管理 |
+| `mock_screens/mock_twice_daily_screen.dart` | #8 1日2回服用 |
+| `mock_screens/mock_yaz_flex_screen.dart` | #9 ヤーズフレックス（連続服用） |
 | `screenshot_page.dart` | ページ番号 → 1 枚分の Widget を合成 |
 
 ## 設計上の要点

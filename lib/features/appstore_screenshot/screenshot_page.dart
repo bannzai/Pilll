@@ -7,21 +7,23 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_menstruatio
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_multiple_reminder_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_record_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_social_proof_screen.dart';
+import 'package:pilll/features/appstore_screenshot/mock_screens/mock_twice_daily_screen.dart';
+import 'package:pilll/features/appstore_screenshot/mock_screens/mock_yaz_flex_screen.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_background.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_text.dart';
 
 /// スクリーンショットのページ数。カタログアプリ・撮影フロー・変換スクリプトが参照する SSOT。
-const int allScreenshotPageCount = 7;
+const int allScreenshotPageCount = 9;
 
 /// スクリーンショット 1 ページ分（背景・コピー・Mock 画面）を合成した Widget を返す。
 ///
 /// 言語コード（arb）とページ番号から、そのページの背景・キャッチコピー・
 /// Mock 画面を組み合わせて [AppStoreScreenshotFrameLayout] を構築する。
 ///
-/// ページ構成は競合調査（tmp/research/report.md 5-A）の 5 枚 + 機能訴求 2 枚:
+/// ページ構成は競合調査（tmp/research/report.md 5-A）の 5 枚 + 機能訴求 2 枚 + 服用の仕方が違う利用者への対応 2 枚:
 /// 1 社会的証明 / 2 ピルシート UI / 3 伏せた通知 / 4 複数回リマインド / 5 生理管理 /
-/// 6 カレンダー（生理予定日・次シート開始）/ 7 服用履歴。
+/// 6 カレンダー（生理予定日・次シート開始）/ 7 服用履歴 / 8 1日2回服用 / 9 ヤーズフレックス（連続服用）。
 Widget screenshotPage({
   required String lang,
   required int page,
@@ -30,7 +32,9 @@ Widget screenshotPage({
   final copy = ScreenshotCopy.of(lang: lang, page: page);
   return AppStoreScreenshotFrameLayout(
     device: device,
-    background: ScreenshotBackground.of(page: page),
+    background: device == ScreenshotDevice.iPhone65Landscape
+        ? const ScreenshotLegacyLandscapeBackground()
+        : ScreenshotGradientBackground(background: ScreenshotBackground.of(page: page)),
     title: copy.title,
     subtitle: copy.subtitle,
     titleAccentWord: copy.titleAccentWord,
@@ -55,6 +59,10 @@ Widget _mockScreen({required String lang, required int page}) {
       return MockCalendarScreen(lang: lang);
     case 7:
       return MockMedicationHistoryScreen(lang: lang);
+    case 8:
+      return MockTwiceDailyScreen(lang: lang);
+    case 9:
+      return MockYazFlexScreen(lang: lang);
     default:
       return MockRecordScreen(lang: lang);
   }
