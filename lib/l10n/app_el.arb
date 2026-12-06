@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Δεν έχει συνδεθεί",
   "partnerLineNotificationInvite": "Προσκαλέστε τον σύντροφό σας",
   "partnerLineNotificationInviteDescription": "Στείλτε τον σύνδεσμο πρόσκλησης στο άτομο με το οποίο είστε μαζί. Όταν ανοίξει τον σύνδεσμο και στείλει το μήνυμα χωρίς αλλαγές μέσω LINE, θα συνδεθείτε. Ο σύνδεσμος λήγει σε 30 λεπτά.",
-  "partnerLineNotificationInviteShareText": "Αυτή είναι μια πρόσκληση από το Pilll. Ανοίξτε τον παρακάτω σύνδεσμο και στείλτε τον όπως είναι μέσω LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "Αυτή είναι μια πρόσκληση από το Pilll. Ανοίξτε τον παρακάτω σύνδεσμο και στείλτε τον όπως είναι μέσω LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Ανανέωση κατάστασης σύνδεσης"
 }

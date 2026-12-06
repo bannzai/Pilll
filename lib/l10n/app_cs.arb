@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Nepropojeno",
   "partnerLineNotificationInvite": "Pozvat partnera",
   "partnerLineNotificationInviteDescription": "Pošlete partnerovi odkaz s pozvánkou. Až odkaz otevře a odešle zprávu beze změn přes LINE, dojde k propojení. Platnost odkazu vyprší za 30 minut.",
-  "partnerLineNotificationInviteShareText": "Toto je pozvánka od Pilll. Otevřete prosím odkaz níže a odešlete ho beze změn přes LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "Toto je pozvánka od Pilll. Otevřete prosím odkaz níže a odešlete ho beze změn přes LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Aktualizovat stav propojení"
 }

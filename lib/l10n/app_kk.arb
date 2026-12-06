@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Байланыстырылмаған",
   "partnerLineNotificationInvite": "Серігіңізді шақырыңыз",
   "partnerLineNotificationInviteDescription": "Шақыру сілтемесін серіктесіңізге жіберіңіз. Серіктесіңіз сілтемені ашып, хабарламаны өзгертпей LINE арқылы жібергенде, сіздер байланысасыздар. Сілтеменің мерзімі 30 минуттан кейін аяқталады.",
-  "partnerLineNotificationInviteShareText": "Бұл — Pilll қолданбасынан шақыру. Төмендегі сілтемені ашып, оны өзгертпей LINE арқылы жіберіңіз.\n{url}"
+  "partnerLineNotificationInviteShareText": "Бұл — Pilll қолданбасынан шақыру. Төмендегі сілтемені ашып, оны өзгертпей LINE арқылы жіберіңіз.\n{url}",
+  "partnerLineNotificationRefresh": "Байланыс күйін жаңартыңыз"
 }

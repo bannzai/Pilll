@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "সংযুক্ত নয়",
   "partnerLineNotificationInvite": "সঙ্গীকে আমন্ত্রণ জানান",
   "partnerLineNotificationInviteDescription": "আপনার সঙ্গীকে আমন্ত্রণের লিংকটি পাঠান। সঙ্গী লিংকটি খুলে বার্তাটি অপরিবর্তিত অবস্থায় LINE-এ পাঠালে সংযোগ সম্পন্ন হবে। লিংকটির মেয়াদ ৩০ মিনিট পর শেষ হবে।",
-  "partnerLineNotificationInviteShareText": "এটি Pilll থেকে আমন্ত্রণ। অনুগ্রহ করে নিচের লিংকটি খুলুন এবং LINE-এ যেমন আছে তেমনই পাঠান।\n{url}"
+  "partnerLineNotificationInviteShareText": "এটি Pilll থেকে আমন্ত্রণ। অনুগ্রহ করে নিচের লিংকটি খুলুন এবং LINE-এ যেমন আছে তেমনই পাঠান।\n{url}",
+  "partnerLineNotificationRefresh": "সংযোগের অবস্থা হালনাগাদ করুন"
 }

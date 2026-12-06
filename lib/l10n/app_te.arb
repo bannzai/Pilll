@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "అనుసంధానించబడలేదు",
   "partnerLineNotificationInvite": "మీ భాగస్వామిని ఆహ్వానించండి",
   "partnerLineNotificationInviteDescription": "ఆహ్వాన లింక్‌ను మీ భాగస్వామికి పంపండి. భాగస్వామి లింక్‌ను తెరిచి, సందేశాన్ని మార్చకుండా LINE ద్వారా పంపినప్పుడు మీరిద్దరూ కనెక్ట్ అవుతారు. లింక్ 30 నిమిషాల తర్వాత చెల్లదు.",
-  "partnerLineNotificationInviteShareText": "ఇది Pilll నుంచి వచ్చిన ఆహ్వానం. దయచేసి కింద ఉన్న లింక్‌ను తెరిచి, మార్చకుండా LINE ద్వారా పంపండి.\n{url}"
+  "partnerLineNotificationInviteShareText": "ఇది Pilll నుంచి వచ్చిన ఆహ్వానం. దయచేసి కింద ఉన్న లింక్‌ను తెరిచి, మార్చకుండా LINE ద్వారా పంపండి.\n{url}",
+  "partnerLineNotificationRefresh": "అనుసంధాన స్థితిని నవీకరించండి"
 }

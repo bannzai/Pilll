@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Pole seotud",
   "partnerLineNotificationInvite": "Kutsu oma partner",
   "partnerLineNotificationInviteDescription": "Saada kutselink oma partnerile. Kui partner avab lingi ja saadab sõnumi muutmata kujul LINE'i kaudu, ühendatakse teid. Link aegub 30 minuti pärast.",
-  "partnerLineNotificationInviteShareText": "See on kutse Pilllilt. Ava allolev link ja saada see muutmata kujul LINE'i kaudu.\n{url}"
+  "partnerLineNotificationInviteShareText": "See on kutse Pilllilt. Ava allolev link ja saada see muutmata kujul LINE'i kaudu.\n{url}",
+  "partnerLineNotificationRefresh": "Värskenda ühenduse olekut"
 }

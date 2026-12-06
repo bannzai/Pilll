@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "منسلک نہیں",
   "partnerLineNotificationInvite": "اپنے ساتھی کو دعوت دیں",
   "partnerLineNotificationInviteDescription": "دعوت کا لنک اپنے ساتھی کو بھیجیں۔ ساتھی لنک کھول کر پیغام میں کوئی تبدیلی کیے بغیر LINE پر بھیج دیں تو آپ دونوں منسلک ہو جائیں گے۔ لنک 30 منٹ بعد غیر مؤثر ہو جائے گا۔",
-  "partnerLineNotificationInviteShareText": "یہ Pilll کی طرف سے دعوت ہے۔ براہِ کرم نیچے دیا گیا لنک کھولیں اور اسے بغیر کسی تبدیلی کے LINE پر بھیجیں۔\n{url}"
+  "partnerLineNotificationInviteShareText": "یہ Pilll کی طرف سے دعوت ہے۔ براہِ کرم نیچے دیا گیا لنک کھولیں اور اسے بغیر کسی تبدیلی کے LINE پر بھیجیں۔\n{url}",
+  "partnerLineNotificationRefresh": "رابطے کی حالت تازہ کریں"
 }

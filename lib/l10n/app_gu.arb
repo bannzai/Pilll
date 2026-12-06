@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "જોડાયેલ નથી",
   "partnerLineNotificationInvite": "તમારા સાથીને આમંત્રિત કરો",
   "partnerLineNotificationInviteDescription": "આમંત્રણની લિંક તમારા સાથીને મોકલો. તેઓ લિંક ખોલીને સંદેશમાં કોઈ ફેરફાર કર્યા વિના LINE પર મોકલશે, ત્યારે તમે જોડાઈ જશો. લિંક 30 મિનિટ પછી અમાન્ય થઈ જશે.",
-  "partnerLineNotificationInviteShareText": "આ Pilll તરફથી આમંત્રણ છે. કૃપા કરીને નીચેની લિંક ખોલો અને તેને જેમ છે તેમ LINE પર મોકલો.\n{url}"
+  "partnerLineNotificationInviteShareText": "આ Pilll તરફથી આમંત્રણ છે. કૃપા કરીને નીચેની લિંક ખોલો અને તેને જેમ છે તેમ LINE પર મોકલો.\n{url}",
+  "partnerLineNotificationRefresh": "જોડાણની સ્થિતિ તાજી કરો"
 }

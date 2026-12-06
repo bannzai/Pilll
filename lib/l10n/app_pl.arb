@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Niepołączone",
   "partnerLineNotificationInvite": "Zaproś partnera",
   "partnerLineNotificationInviteDescription": "Wyślij link z zaproszeniem swojej drugiej połówce. Gdy otworzy link i wyśle wiadomość bez zmian przez LINE, konta zostaną połączone. Link wygaśnie po 30 minutach.",
-  "partnerLineNotificationInviteShareText": "To zaproszenie od Pilll. Otwórz poniższy link i wyślij go bez zmian przez LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "To zaproszenie od Pilll. Otwórz poniższy link i wyślij go bez zmian przez LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Odśwież stan połączenia"
 }

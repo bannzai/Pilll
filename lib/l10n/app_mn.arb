@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Холбогдоогүй",
   "partnerLineNotificationInvite": "Хамтрагчаа урина уу",
   "partnerLineNotificationInviteDescription": "Урилгын холбоосыг хамтрагчдаа илгээнэ үү. Хамтрагч тань холбоосыг нээж, зурвасыг өөрчлөлгүйгээр LINE-ээр илгээсний дараа та хоёр холбогдоно. Холбоосын хугацаа 30 минутын дараа дуусна.",
-  "partnerLineNotificationInviteShareText": "Энэ бол Pilll-ээс ирсэн урилга юм. Доорх холбоосыг нээгээд өөрчлөлгүйгээр LINE-ээр илгээнэ үү.\n{url}"
+  "partnerLineNotificationInviteShareText": "Энэ бол Pilll-ээс ирсэн урилга юм. Доорх холбоосыг нээгээд өөрчлөлгүйгээр LINE-ээр илгээнэ үү.\n{url}",
+  "partnerLineNotificationRefresh": "Холболтын төлөвийг шинэчилнэ үү"
 }

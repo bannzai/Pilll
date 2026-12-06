@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "ସଂଯୋଗ ହୋଇନାହିଁ",
   "partnerLineNotificationInvite": "ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଆମନ୍ତ୍ରଣ କରନ୍ତୁ",
   "partnerLineNotificationInviteDescription": "ନିମନ୍ତ୍ରଣ ଲିଙ୍କ୍‌ଟି ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ପଠାନ୍ତୁ। ସାଥୀ ଲିଙ୍କ୍‌ଟି ଖୋଲି ବାର୍ତ୍ତାଟି ବଦଳାଇବା ବିନା LINE ରେ ପଠାଇଲେ ଆପଣମାନେ ସଂଯୁକ୍ତ ହେବେ। ଲିଙ୍କ୍‌ଟି 30 ମିନିଟ୍ ପରେ ଅବୈଧ ହେବ।",
-  "partnerLineNotificationInviteShareText": "ଏହା Pilll ପକ୍ଷରୁ ଏକ ନିମନ୍ତ୍ରଣ। ଦୟାକରି ତଳେ ଥିବା ଲିଙ୍କ୍‌ଟି ଖୋଲନ୍ତୁ ଏବଂ ଏହାକୁ ଯେମିତି ଅଛି ସେମିତି LINE ରେ ପଠାନ୍ତୁ।\n{url}"
+  "partnerLineNotificationInviteShareText": "ଏହା Pilll ପକ୍ଷରୁ ଏକ ନିମନ୍ତ୍ରଣ। ଦୟାକରି ତଳେ ଥିବା ଲିଙ୍କ୍‌ଟି ଖୋଲନ୍ତୁ ଏବଂ ଏହାକୁ ଯେମିତି ଅଛି ସେମିତି LINE ରେ ପଠାନ୍ତୁ।\n{url}",
+  "partnerLineNotificationRefresh": "ସଂଯୋଗ ସ୍ଥିତି ଅଦ୍ୟତନ କରନ୍ତୁ"
 }

@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Nie gekoppel nie",
   "partnerLineNotificationInvite": "Nooi jou maat uit",
   "partnerLineNotificationInviteDescription": "Stuur asseblief die uitnodigingskakel aan jou maat. Wanneer jou maat die skakel oopmaak en die boodskap onveranderd via LINE stuur, word julle verbind. Die skakel verval ná 30 minute.",
-  "partnerLineNotificationInviteShareText": "Jy is deur Pilll genooi. Maak asseblief die skakel hieronder oop en stuur die boodskap net so via LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "Jy is deur Pilll genooi. Maak asseblief die skakel hieronder oop en stuur die boodskap net so via LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Verfris die koppelstatus"
 }

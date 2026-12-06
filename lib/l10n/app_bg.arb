@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Не е свързан",
   "partnerLineNotificationInvite": "Поканете партньора си",
   "partnerLineNotificationInviteDescription": "Изпратете връзката за покана на партньора си. Когато партньорът отвори връзката и изпрати съобщението без промени чрез LINE, профилите ви ще се свържат. Връзката изтича след 30 минути.",
-  "partnerLineNotificationInviteShareText": "Това е покана от Pilll. Моля, отворете връзката по-долу и я изпратете без промени чрез LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "Това е покана от Pilll. Моля, отворете връзката по-долу и я изпратете без промени чрез LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Обновяване на състоянието на връзката"
 }

@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Ei yhdistetty",
   "partnerLineNotificationInvite": "Kutsu kumppanisi",
   "partnerLineNotificationInviteDescription": "Lähetä kutsulinkki kumppanillesi. Kun kumppanisi avaa linkin ja lähettää viestin sellaisenaan LINEssä, teidät yhdistetään. Linkki vanhenee 30 minuutin kuluttua.",
-  "partnerLineNotificationInviteShareText": "Tämä on kutsu Pillliltä. Avaa alla oleva linkki ja lähetä se sellaisenaan LINEssa.\n{url}"
+  "partnerLineNotificationInviteShareText": "Tämä on kutsu Pillliltä. Avaa alla oleva linkki ja lähetä se sellaisenaan LINEssa.\n{url}",
+  "partnerLineNotificationRefresh": "Päivitä yhteyden tila"
 }

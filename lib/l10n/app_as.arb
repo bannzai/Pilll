@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "সংযোগ কৰা হোৱা নাই",
   "partnerLineNotificationInvite": "সংগীক আমন্ত্ৰণ জনাওক",
   "partnerLineNotificationInviteDescription": "অনুগ্ৰহ কৰি আমন্ত্ৰণৰ লিংকটো আপোনাৰ সংগীলৈ পঠিয়াওক। সংগীয়ে লিংকটো খুলি বাৰ্তাটো সলনি নকৰাকৈ LINE-ত পঠিয়ালে সংযোগ সম্পূৰ্ণ হ’ব। লিংকটোৰ ম্যাদ 30 মিনিটৰ পাছত শেষ হ’ব।",
-  "partnerLineNotificationInviteShareText": "Pilll-ৰ পৰা আমন্ত্ৰণ আহিছে। অনুগ্ৰহ কৰি তলৰ লিংকটো খুলি LINE-ত যিদৰে আছে সেইদৰে পঠিয়াওক।\n{url}"
+  "partnerLineNotificationInviteShareText": "Pilll-ৰ পৰা আমন্ত্ৰণ আহিছে। অনুগ্ৰহ কৰি তলৰ লিংকটো খুলি LINE-ত যিদৰে আছে সেইদৰে পঠিয়াওক।\n{url}",
+  "partnerLineNotificationRefresh": "সংযোগৰ স্থিতি সতেজ কৰক"
 }

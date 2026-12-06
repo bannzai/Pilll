@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່",
   "partnerLineNotificationInvite": "ເຊີນຄູ່ຂອງທ່ານ",
   "partnerLineNotificationInviteDescription": "ກະລຸນາສົ່ງລິ້ງເຊີນໃຫ້ຄູ່ຂອງທ່ານ. ເມື່ອຄູ່ຂອງທ່ານເປີດລິ້ງ ແລະສົ່ງຂໍ້ຄວາມເດີມຜ່ານ LINE, ທັງສອງຈະເຊື່ອມຕໍ່ກັນ. ລິ້ງຈະໝົດອາຍຸພາຍໃນ 30 ນາທີ.",
-  "partnerLineNotificationInviteShareText": "ນີ້ແມ່ນຄຳເຊີນຈາກ Pilll. ກະລຸນາເປີດລິ້ງຂ້າງລຸ່ມ ແລ້ວສົ່ງຕໍ່ໃນ LINE ຕາມນັ້ນເລີຍ.\n{url}"
+  "partnerLineNotificationInviteShareText": "ນີ້ແມ່ນຄຳເຊີນຈາກ Pilll. ກະລຸນາເປີດລິ້ງຂ້າງລຸ່ມ ແລ້ວສົ່ງຕໍ່ໃນ LINE ຕາມນັ້ນເລີຍ.\n{url}",
+  "partnerLineNotificationRefresh": "ອັບເດດສະຖານະການເຊື່ອມຕໍ່"
 }

@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Ikke tilknyttet",
   "partnerLineNotificationInvite": "Inviter partneren din",
   "partnerLineNotificationInviteDescription": "Send invitasjonslenken til partneren din. Når partneren åpner lenken og sender meldingen uendret via LINE, blir dere koblet sammen. Lenken utløper etter 30 minutter.",
-  "partnerLineNotificationInviteShareText": "Dette er en invitasjon fra Pilll. Åpne lenken nedenfor, og send den videre uendret i LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "Dette er en invitasjon fra Pilll. Åpne lenken nedenfor, og send den videre uendret i LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Oppdater tilkoblingsstatus"
 }

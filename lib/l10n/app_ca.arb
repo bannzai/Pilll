@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Sense vincular",
   "partnerLineNotificationInvite": "Convida la teva parella",
   "partnerLineNotificationInviteDescription": "Envia l'enllaç d'invitació a la teva parella. Quan obri l'enllaç i enviï el missatge tal com està per LINE, quedareu vinculats. L'enllaç caduca al cap de 30 minuts.",
-  "partnerLineNotificationInviteShareText": "És una invitació de Pilll. Obre l'enllaç de sota i envia'l tal com és per LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "És una invitació de Pilll. Obre l'enllaç de sota i envia'l tal com és per LINE.\n{url}",
+  "partnerLineNotificationRefresh": "Actualitza l’estat de la vinculació"
 }

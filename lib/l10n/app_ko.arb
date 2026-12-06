@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "연결되지 않음",
   "partnerLineNotificationInvite": "파트너 초대하기",
   "partnerLineNotificationInviteDescription": "초대 링크를 파트너에게 보내 주세요. 파트너가 링크를 열고 메시지를 수정하지 않은 채 LINE으로 보내면 연결돼요. 링크는 30분 후 만료돼요.",
-  "partnerLineNotificationInviteShareText": "Pilll에서 보낸 초대예요. 아래 링크를 열고 LINE에서 그대로 보내 주세요.\n{url}"
+  "partnerLineNotificationInviteShareText": "Pilll에서 보낸 초대예요. 아래 링크를 열고 LINE에서 그대로 보내 주세요.\n{url}",
+  "partnerLineNotificationRefresh": "연결 상태 새로고침"
 }

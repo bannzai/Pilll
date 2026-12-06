@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "සම්බන්ධ කර නැත",
   "partnerLineNotificationInvite": "ඔබේ සහකරු හෝ සහකාරියට ආරාධනා කරන්න",
   "partnerLineNotificationInviteDescription": "ආරාධනා සබැඳිය ඔබේ සහකරුට හෝ සහකාරියට යවන්න. එම සබැඳිය විවෘත කර පණිවිඩය වෙනස් නොකර LINE හරහා යැවූ පසු ඔබ දෙදෙනා සම්බන්ධ වේ. සබැඳිය මිනිත්තු 30කට පසු අක්‍රිය වේ.",
-  "partnerLineNotificationInviteShareText": "මෙය Pilll වෙතින් ලැබුණු ආරාධනයකි. කරුණාකර පහත සබැඳිය විවෘත කර, එය වෙනස් නොකර LINE හරහා යවන්න.\n{url}"
+  "partnerLineNotificationInviteShareText": "මෙය Pilll වෙතින් ලැබුණු ආරාධනයකි. කරුණාකර පහත සබැඳිය විවෘත කර, එය වෙනස් නොකර LINE හරහා යවන්න.\n{url}",
+  "partnerLineNotificationRefresh": "සම්බන්ධතාවයේ තත්ත්වය යාවත්කාලීන කරන්න"
 }

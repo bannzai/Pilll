@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Bogʻlanmagan",
   "partnerLineNotificationInvite": "Juftingizni taklif qiling",
   "partnerLineNotificationInviteDescription": "Taklif havolasini sherigingizga yuboring. Sherigingiz havolani ochib, xabarni oʻzgartirmasdan LINE orqali yuborgach, sizlar bogʻlanasiz. Havola 30 daqiqadan keyin oʻz kuchini yoʻqotadi.",
-  "partnerLineNotificationInviteShareText": "Bu Pilllʼdan taklif. Iltimos, quyidagi havolani oching va uni oʻzgartirmasdan LINE orqali yuboring.\n{url}"
+  "partnerLineNotificationInviteShareText": "Bu Pilllʼdan taklif. Iltimos, quyidagi havolani oching va uni oʻzgartirmasdan LINE orqali yuboring.\n{url}",
+  "partnerLineNotificationRefresh": "Bogʻlanish holatini yangilang"
 }

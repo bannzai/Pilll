@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "לא מקושר",
   "partnerLineNotificationInvite": "להזמין את בן או בת הזוג",
   "partnerLineNotificationInviteDescription": "יש לשלוח את קישור ההזמנה לבן או בת הזוג. לאחר פתיחת הקישור ושליחת ההודעה כפי שהיא דרך LINE, החשבונות יקושרו. תוקף הקישור יפוג לאחר 30 דקות.",
-  "partnerLineNotificationInviteShareText": "זו הזמנה מ־Pilll. יש לפתוח את הקישור שלמטה ולשלוח אותו כפי שהוא דרך LINE.\n{url}"
+  "partnerLineNotificationInviteShareText": "זו הזמנה מ־Pilll. יש לפתוח את הקישור שלמטה ולשלוח אותו כפי שהוא דרך LINE.\n{url}",
+  "partnerLineNotificationRefresh": "רענון מצב החיבור"
 }

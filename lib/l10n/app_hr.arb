@@ -609,5 +609,6 @@
   "partnerLineNotificationNotLinked": "Nije povezano",
   "partnerLineNotificationInvite": "Pozovite partnera",
   "partnerLineNotificationInviteDescription": "Pošaljite poveznicu za poziv partneru. Kada partner otvori poveznicu i pošalje poruku bez izmjena putem LINE-a, bit ćete povezani. Poveznica istječe za 30 minuta.",
-  "partnerLineNotificationInviteShareText": "Ovo je pozivnica iz aplikacije Pilll. Otvorite poveznicu u nastavku i pošaljite je bez izmjena putem LINE-a.\n{url}"
+  "partnerLineNotificationInviteShareText": "Ovo je pozivnica iz aplikacije Pilll. Otvorite poveznicu u nastavku i pošaljite je bez izmjena putem LINE-a.\n{url}",
+  "partnerLineNotificationRefresh": "Ažurirajte status povezivanja"
 }
