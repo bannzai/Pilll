@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "နောက်တစ်ဆင့်မှာ ယခင် ဆေးနားရက်ကို ထည့်သွင်းပါမယ်",
   "maintenanceDefaultMessage": "အက်ပ်ကို ယခု ပြုပြင်ထိန်းသိမ်းနေပါတယ်\nခဏစောင့်ပြီးမှ\nထပ်မံကြိုးစားကြည့်ပါ",
   "partnerLineNotificationTitle": "LINE မှတစ်ဆင့် လက်တွဲဖော်ကို အသိပေးရန်",
-  "partnerLineNotificationRowDescription": "ဆေးလုံးသောက်ရန် မေ့သွားသည့်နေ့တွင် သင့်လက်တွဲဖော်ကို LINE မှတစ်ဆင့် အသိပေးပါမယ်"
+  "partnerLineNotificationRowDescription": "ဆေးလုံးသောက်ရန် မေ့သွားသည့်နေ့တွင် သင့်လက်တွဲဖော်ကို LINE မှတစ်ဆင့် အသိပေးပါမယ်",
+  "partnerLineNotificationDescription": "အကြောင်းကြားချိန်ရောက်သည်အထိ ဒီနေ့ဆေးပြားသောက်ထားကြောင်း မှတ်တမ်းမရှိသေးပါက လက်တွဲဖော်၏ LINE သို့ တစ်နေ့လျှင် အကြောင်းကြားချက်တစ်ခု ပို့ပေးပါမယ်။"
 }

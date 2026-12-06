@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Na další obrazovce zadáte předchozí pauzu v užívání pilulek",
   "maintenanceDefaultMessage": "Aplikace právě prochází údržbou\nPočkejte prosím chvíli\na zkuste to znovu",
   "partnerLineNotificationTitle": "Upozornit partnera přes LINE",
-  "partnerLineNotificationRowDescription": "V den, kdy si nevezmete pilulku, pošleme vašemu partnerovi oznámení přes LINE"
+  "partnerLineNotificationRowDescription": "V den, kdy si nevezmete pilulku, pošleme vašemu partnerovi oznámení přes LINE",
+  "partnerLineNotificationDescription": "Pokud do času upozornění nebude zaznamenáno dnešní užití pilulky, pošleme vašemu partnerovi či partnerce jedno upozornění denně přes LINE."
 }

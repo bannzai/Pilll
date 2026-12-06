@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "در مرحلهٔ بعد، وقفهٔ قبلی مصرف قرص را وارد می‌کنید",
   "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید",
   "partnerLineNotificationTitle": "اطلاع به شریک زندگی از طریق LINE",
-  "partnerLineNotificationRowDescription": "روزی که مصرف قرص را فراموش کنید، از طریق LINE به شریک زندگی‌تان اطلاع می‌دهیم"
+  "partnerLineNotificationRowDescription": "روزی که مصرف قرص را فراموش کنید، از طریق LINE به شریک زندگی‌تان اطلاع می‌دهیم",
+  "partnerLineNotificationDescription": "اگر مصرف قرص امروز تا زمان اعلان ثبت نشده باشد، روزی یک اعلان از طریق LINE برای شریک زندگی‌تان ارسال می‌شود."
 }

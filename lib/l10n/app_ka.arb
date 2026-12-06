@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "შემდეგ ეტაპზე შეიყვანთ აბების მიღების წინა შესვენების პერიოდს",
   "maintenanceDefaultMessage": "აპლიკაციაში ამჟამად ტექნიკური სამუშაოები მიმდინარეობს\nგთხოვთ, ცოტა ხანს დაელოდოთ\nდა შემდეგ ხელახლა სცადოთ",
   "partnerLineNotificationTitle": "პარტნიორის შეტყობინება LINE-ით",
-  "partnerLineNotificationRowDescription": "იმ დღეს, როცა აბის მიღება გამოგრჩებათ, თქვენს პარტნიორს LINE-ით შევატყობინებთ"
+  "partnerLineNotificationRowDescription": "იმ დღეს, როცა აბის მიღება გამოგრჩებათ, თქვენს პარტნიორს LINE-ით შევატყობინებთ",
+  "partnerLineNotificationDescription": "თუ შეტყობინების დროისთვის დღევანდელი აბის მიღება დაფიქსირებული არ არის, თქვენს პარტნიორს LINE-ში დღეში ერთი შეტყობინება გაეგზავნება."
 }

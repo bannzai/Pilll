@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Հաջորդ քայլում կմուտքագրեք հաբերի ընդունման նախորդ դադարը",
   "maintenanceDefaultMessage": "Հավելվածում այժմ սպասարկման աշխատանքներ են ընթանում\nԽնդրում ենք մի փոքր սպասել\nև կրկին փորձել",
   "partnerLineNotificationTitle": "Տեղեկացնել Ձեր զուգընկերոջը LINE-ի միջոցով",
-  "partnerLineNotificationRowDescription": "Այն օրը, երբ չընդունեք հաբը, Ձեր զուգընկերոջը կտեղեկացնենք LINE-ով"
+  "partnerLineNotificationRowDescription": "Այն օրը, երբ չընդունեք հաբը, Ձեր զուգընկերոջը կտեղեկացնենք LINE-ով",
+  "partnerLineNotificationDescription": "Եթե մինչև ծանուցման ժամը այսօրվա հաբի ընդունումը գրանցված չէ, Ձեր զուգընկերը LINE-ով օրական մեկ ծանուցում կստանա։"
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Okulandelayo, sicela ufake isikhathi sekhefu sangaphambilini sokungawaphuzi amaphilisi",
   "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi",
   "partnerLineNotificationTitle": "Yazisa umlingani wakho nge-LINE",
-  "partnerLineNotificationRowDescription": "Ngosuku ongaphuzanga ngalo iphilisi, sizokwazisa umlingani wakho nge-LINE"
+  "partnerLineNotificationRowDescription": "Ngosuku ongaphuzanga ngalo iphilisi, sizokwazisa umlingani wakho nge-LINE",
+  "partnerLineNotificationDescription": "Uma ukuphuza iphilisi lanamuhla kungakabhalwa phansi ngesikhathi sesaziso, sizothumela isaziso esisodwa ngosuku kumlingani wakho nge-LINE."
 }

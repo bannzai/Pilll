@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Keyingi qadamda oldingi tanaffusni kiritasiz",
   "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring",
   "partnerLineNotificationTitle": "Sherigingizga LINE orqali xabar bering",
-  "partnerLineNotificationRowDescription": "Tabletkani ichish yodingizdan chiqqan kuni sherigingizga LINE orqali xabar beramiz"
+  "partnerLineNotificationRowDescription": "Tabletkani ichish yodingizdan chiqqan kuni sherigingizga LINE orqali xabar beramiz",
+  "partnerLineNotificationDescription": "Xabar berish vaqtigacha bugungi dorini qabul qilganingiz qayd etilmagan boʻlsa, hamkoringizga LINE orqali kuniga bitta bildirishnoma yuboriladi."
 }

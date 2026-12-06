@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
   "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
   "partnerLineNotificationTitle": "Teavita partnerit LINE’i kaudu",
-  "partnerLineNotificationRowDescription": "Kui sul jääb pill võtmata, anname sellest samal päeval su partnerile LINE'is teada"
+  "partnerLineNotificationRowDescription": "Kui sul jääb pill võtmata, anname sellest samal päeval su partnerile LINE'is teada",
+  "partnerLineNotificationDescription": "Kui tänase pilli võtmine pole teavituse ajaks kirjas, saadame su partnerile LINE’is ühe teavituse päevas."
 }

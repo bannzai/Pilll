@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "بعد ذلك، أدخلي فترة راحة تناول الحبوب السابقة",
   "maintenanceDefaultMessage": "التطبيق قيد الصيانة حاليًا\nيرجى الانتظار قليلًا\nثم المحاولة مرة أخرى",
   "partnerLineNotificationTitle": "إبلاغ الشريك عبر LINE",
-  "partnerLineNotificationRowDescription": "في اليوم الذي لا تتناولين فيه الحبة، نرسل إشعارا إلى شريككِ عبر LINE"
+  "partnerLineNotificationRowDescription": "في اليوم الذي لا تتناولين فيه الحبة، نرسل إشعارا إلى شريككِ عبر LINE",
+  "partnerLineNotificationDescription": "إذا لم يُسجَّل تناول حبة اليوم بحلول وقت الإشعار، فسنرسل إشعارًا واحدًا يوميًا إلى شريككِ عبر LINE."
 }

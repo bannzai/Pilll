@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Sonraki adımda önceki ara dönemi gireceksiniz",
   "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin",
   "partnerLineNotificationTitle": "Partnerinize LINE üzerinden haber verin",
-  "partnerLineNotificationRowDescription": "Hapınızı almayı unuttuğunuz gün partnerinize LINE üzerinden haber veririz"
+  "partnerLineNotificationRowDescription": "Hapınızı almayı unuttuğunuz gün partnerinize LINE üzerinden haber veririz",
+  "partnerLineNotificationDescription": "Bildirim saatine kadar bugünkü hapın alındığı kaydedilmemişse partnerinize LINE üzerinden günde bir bildirim göndeririz."
 }

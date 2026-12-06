@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Андан кийин таблетка ичүүдөгү мурунку тыныгуу мөөнөтүн киргизиңиз",
   "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз",
   "partnerLineNotificationTitle": "Өнөктөшүңүзгө LINE аркылуу кабарлаңыз",
-  "partnerLineNotificationRowDescription": "Таблетканы ичүүнү унуткан күнү өнөктөшүңүзгө LINE аркылуу кабарлайбыз"
+  "partnerLineNotificationRowDescription": "Таблетканы ичүүнү унуткан күнү өнөктөшүңүзгө LINE аркылуу кабарлайбыз",
+  "partnerLineNotificationDescription": "Билдирүү убактысына чейин бүгүнкү таблетканы ичкениңиз катталбаса, өнөктөшүңүзгө LINE аркылуу күнүнө бир билдирүү жөнөтүлөт."
 }

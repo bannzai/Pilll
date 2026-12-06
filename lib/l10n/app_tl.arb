@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Susunod, pakilagay po ang nakaraang pahinga sa pag-inom ng pildoras",
   "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit",
   "partnerLineNotificationTitle": "Abisuhan ang kapareha ninyo sa LINE",
-  "partnerLineNotificationRowDescription": "Sa araw na hindi ninyo nainom ang pildoras, aabisuhan namin ang inyong kapareha sa LINE"
+  "partnerLineNotificationRowDescription": "Sa araw na hindi ninyo nainom ang pildoras, aabisuhan namin ang inyong kapareha sa LINE",
+  "partnerLineNotificationDescription": "Kung hindi pa po nakatala ang pag-inom ninyo ng pildoras ngayong araw sa oras ng abiso, magpapadala kami ng isang abiso bawat araw sa LINE ng kapareha ninyo."
 }

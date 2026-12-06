@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Hurrengo urratsean aurreko atsedenaldia sartuko duzu",
   "maintenanceDefaultMessage": "Aplikazioa mantentze-lanetan dago\nItxaron pixka bat\neta saiatu berriro",
   "partnerLineNotificationTitle": "Bikotekideari LINE bidez jakinarazi",
-  "partnerLineNotificationRowDescription": "Pilula hartzen ez duzun egunean, bikotekideari LINE bidez jakinaraziko diogu"
+  "partnerLineNotificationRowDescription": "Pilula hartzen ez duzun egunean, bikotekideari LINE bidez jakinaraziko diogu",
+  "partnerLineNotificationDescription": "Abisuaren ordurako gaurko pilula hartu duzula erregistratu ez baduzu, egunean jakinarazpen bat bidaliko diogu zure bikotekideari LINE bidez."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Növbəti addımda əvvəlki fasilə müddətini daxil edin",
   "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin",
   "partnerLineNotificationTitle": "Partnyorunuza LINE vasitəsilə bildirin",
-  "partnerLineNotificationRowDescription": "Həbi qəbul etməyi unutduğunuz gün tərəfdaşınıza LINE vasitəsilə bildiriş göndəriləcək"
+  "partnerLineNotificationRowDescription": "Həbi qəbul etməyi unutduğunuz gün tərəfdaşınıza LINE vasitəsilə bildiriş göndəriləcək",
+  "partnerLineNotificationDescription": "Bildiriş vaxtına qədər bugünkü həbi qəbul etdiyiniz qeyd olunmayıbsa, partnyorunuzun LINE hesabına gündə bir bildiriş göndəriləcək."
 }

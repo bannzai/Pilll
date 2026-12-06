@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Seuraavaksi voit lisätä edellisen taukojakson",
   "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen",
   "partnerLineNotificationTitle": "Ilmoita kumppanillesi LINEssä",
-  "partnerLineNotificationRowDescription": "Jos pilleri jää ottamatta, ilmoitamme siitä kumppanillesi LINEssa samana päivänä"
+  "partnerLineNotificationRowDescription": "Jos pilleri jää ottamatta, ilmoitamme siitä kumppanillesi LINEssa samana päivänä",
+  "partnerLineNotificationDescription": "Jos tämän päivän pillerin ottamista ei ole kirjattu ilmoitusaikaan mennessä, lähetämme kumppanillesi yhden ilmoituksen päivässä LINEssa."
 }

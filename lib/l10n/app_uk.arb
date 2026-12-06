@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Далі вкажіть попередню перерву в прийомі пігулок",
   "maintenanceDefaultMessage": "Зараз у застосунку тривають технічні роботи\nБудь ласка, трохи зачекайте\nі спробуйте ще раз",
   "partnerLineNotificationTitle": "Повідомити партнера через LINE",
-  "partnerLineNotificationRowDescription": "У день, коли ви не приймете пігулку, ми повідомимо вашого партнера через LINE"
+  "partnerLineNotificationRowDescription": "У день, коли ви не приймете пігулку, ми повідомимо вашого партнера через LINE",
+  "partnerLineNotificationDescription": "Якщо до часу сповіщення прийом сьогоднішньої пігулки не буде записано, ми надсилатимемо вашому партнеру одне сповіщення на день через LINE."
 }

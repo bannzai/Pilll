@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "ಮುಂದೆ ನೀವು ಹಿಂದಿನ ವಿರಾಮವನ್ನು ನಮೂದಿಸುತ್ತೀರಿ",
   "maintenanceDefaultMessage": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಈಗ ನಿರ್ವಹಣಾ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ\nದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾದು\nಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "partnerLineNotificationTitle": "LINE ಮೂಲಕ ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಿಳಿಸಿ",
-  "partnerLineNotificationRowDescription": "ನೀವು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಮರೆತ ದಿನ, ನಿಮ್ಮ ಸಂಗಾತಿಗೆ LINE ಮೂಲಕ ತಿಳಿಸುತ್ತೇವೆ"
+  "partnerLineNotificationRowDescription": "ನೀವು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಮರೆತ ದಿನ, ನಿಮ್ಮ ಸಂಗಾತಿಗೆ LINE ಮೂಲಕ ತಿಳಿಸುತ್ತೇವೆ",
+  "partnerLineNotificationDescription": "ಸೂಚನೆಯ ಸಮಯದೊಳಗೆ ಇಂದಿನ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡಿರುವುದು ದಾಖಲಾಗದಿದ್ದರೆ, ನಿಮ್ಮ ಸಂಗಾತಿಗೆ LINE ಮೂಲಕ ದಿನಕ್ಕೆ ಒಂದು ಸೂಚನೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ."
 }

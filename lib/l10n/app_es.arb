@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "A continuación, indica tu descanso anterior de la píldora",
   "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo",
   "partnerLineNotificationTitle": "Avisar a tu pareja por LINE",
-  "partnerLineNotificationRowDescription": "El día que no tomes la píldora, avisaremos a tu pareja por LINE"
+  "partnerLineNotificationRowDescription": "El día que no tomes la píldora, avisaremos a tu pareja por LINE",
+  "partnerLineNotificationDescription": "Si no has registrado la toma de la píldora de hoy a la hora del aviso, enviaremos una notificación al día a tu pareja por LINE."
 }

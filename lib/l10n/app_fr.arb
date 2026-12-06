@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "À l’étape suivante, vous indiquerez votre pause précédente",
   "maintenanceDefaultMessage": "L’application est en cours de maintenance\nVeuillez patienter un moment\npuis réessayer",
   "partnerLineNotificationTitle": "Prévenir votre partenaire via LINE",
-  "partnerLineNotificationRowDescription": "Le jour où vous ne prenez pas votre pilule, nous prévenons votre partenaire sur LINE"
+  "partnerLineNotificationRowDescription": "Le jour où vous ne prenez pas votre pilule, nous prévenons votre partenaire sur LINE",
+  "partnerLineNotificationDescription": "Si la prise de la pilule d’aujourd’hui n’est pas enregistrée à l’heure de notification, nous enverrons une notification par jour à votre partenaire sur LINE."
 }

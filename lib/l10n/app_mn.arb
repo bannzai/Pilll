@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Дараагийн алхамд өмнөх завсарлагаа оруулна",
   "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу",
   "partnerLineNotificationTitle": "Хамтрагчдаа LINE-ээр мэдэгдэнэ үү",
-  "partnerLineNotificationRowDescription": "Эмээ уухаа мартсан өдөр таны хамтрагчид LINE-ээр мэдэгдэнэ"
+  "partnerLineNotificationRowDescription": "Эмээ уухаа мартсан өдөр таны хамтрагчид LINE-ээр мэдэгдэнэ",
+  "partnerLineNotificationDescription": "Мэдэгдэх цаг болоход өнөөдрийн эмийг уусан тухай бүртгэл байхгүй бол таны хамтрагчийн LINE руу өдөрт нэг мэдэгдэл илгээнэ."
 }

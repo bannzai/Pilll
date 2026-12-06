@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "ቀጥሎ የቀድሞውን ክኒን እረፍት ያስገቡ",
   "maintenanceDefaultMessage": "መተግበሪያው አሁን በጥገና ላይ ነው\nእባክዎ ትንሽ ቆይተው\nእንደገና ይሞክሩ",
   "partnerLineNotificationTitle": "ለአጋርዎ በLINE ማሳወቅ",
-  "partnerLineNotificationRowDescription": "ክኒን በማይወስዱበት ቀን ለአጋርዎ በLINE ማሳወቂያ እንልካለን"
+  "partnerLineNotificationRowDescription": "ክኒን በማይወስዱበት ቀን ለአጋርዎ በLINE ማሳወቂያ እንልካለን",
+  "partnerLineNotificationDescription": "የዛሬው ክኒን መወሰዱ እስከ ማሳወቂያው ሰዓት ካልተመዘገበ፣ ለአጋርዎ በLINE በቀን አንድ ጊዜ ማሳወቂያ ይላካል።"
 }

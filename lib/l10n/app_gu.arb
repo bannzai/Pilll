@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "હવે પછી તમે ગોળી લેવાનો અગાઉનો વિરામ દાખલ કરશો",
   "maintenanceDefaultMessage": "ઍપમાં હાલમાં જાળવણી ચાલી રહી છે\nકૃપા કરીને થોડી વાર રાહ જોઈને\nફરી પ્રયાસ કરો",
   "partnerLineNotificationTitle": "LINE દ્વારા તમારા સાથીને જાણ કરો",
-  "partnerLineNotificationRowDescription": "તમે ગોળી લેવાનું ભૂલી જાઓ તે દિવસે અમે તમારા સાથીને LINE પર જાણ કરીશું"
+  "partnerLineNotificationRowDescription": "તમે ગોળી લેવાનું ભૂલી જાઓ તે દિવસે અમે તમારા સાથીને LINE પર જાણ કરીશું",
+  "partnerLineNotificationDescription": "સૂચનાના સમય સુધીમાં આજની ગોળી લીધી હોવાની નોંધ ન થઈ હોય, તો તમારા પાર્ટનરને LINE પર દિવસમાં એક સૂચના મોકલવામાં આવશે."
 }

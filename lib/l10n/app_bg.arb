@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Следващата стъпка е въвеждане на предишната пауза в приема на хапчета",
   "maintenanceDefaultMessage": "В момента приложението е в поддръжка\nМоля, изчакайте известно време\nи опитайте отново",
   "partnerLineNotificationTitle": "Уведомяване на партньора чрез LINE",
-  "partnerLineNotificationRowDescription": "В деня, в който не сте взели хапчето, ще уведомим партньора ви чрез LINE"
+  "partnerLineNotificationRowDescription": "В деня, в който не сте взели хапчето, ще уведомим партньора ви чрез LINE",
+  "partnerLineNotificationDescription": "Ако до часа за известяване няма запис за днешния прием на хапчето, ще изпратим едно известие на ден до партньора ви в LINE."
 }

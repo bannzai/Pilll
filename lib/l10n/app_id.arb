@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Selanjutnya, masukkan jeda minum pil sebelumnya",
   "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi",
   "partnerLineNotificationTitle": "Beri tahu pasangan Anda melalui LINE",
-  "partnerLineNotificationRowDescription": "Pada hari Anda lupa minum pil, kami akan memberi tahu pasangan Anda melalui LINE"
+  "partnerLineNotificationRowDescription": "Pada hari Anda lupa minum pil, kami akan memberi tahu pasangan Anda melalui LINE",
+  "partnerLineNotificationDescription": "Jika pil hari ini belum tercatat saat waktu pemberitahuan tiba, kami akan mengirim satu pemberitahuan per hari kepada pasangan Anda melalui LINE."
 }

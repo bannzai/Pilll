@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Kisha, tafadhali weka kipindi cha awali cha mapumziko ya kumeza vidonge",
   "maintenanceDefaultMessage": "Programu inafanyiwa matengenezo kwa sasa\nTafadhali subiri kwa muda\nkisha ujaribu tena",
   "partnerLineNotificationTitle": "Mjulishe mwenzi kupitia LINE",
-  "partnerLineNotificationRowDescription": "Siku ambayo hukumeza kidonge, tutamjulisha mwenzi wako kupitia LINE"
+  "partnerLineNotificationRowDescription": "Siku ambayo hukumeza kidonge, tutamjulisha mwenzi wako kupitia LINE",
+  "partnerLineNotificationDescription": "Ikiwa kumeza kidonge cha leo hakujarekodiwa kufikia wakati wa arifa, tutamtumia mwenzi wako arifa moja kwa siku kupitia LINE."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Next, enter your previous pill break",
   "maintenanceDefaultMessage": "The app is under maintenance\nPlease wait a while\nand try again",
   "partnerLineNotificationTitle": "Notify your partner via LINE",
-  "partnerLineNotificationRowDescription": "If you don’t take your pill, we’ll notify your partner on LINE that day"
+  "partnerLineNotificationRowDescription": "If you don’t take your pill, we’ll notify your partner on LINE that day",
+  "partnerLineNotificationDescription": "If today’s pill hasn’t been recorded by the notification time, we’ll send your partner one notification a day on LINE."
 }

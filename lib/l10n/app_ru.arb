@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Далее вы укажете предыдущий перерыв в приёме таблеток",
   "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова",
   "partnerLineNotificationTitle": "Уведомить партнёра через LINE",
-  "partnerLineNotificationRowDescription": "В день, когда вы не примете таблетку, мы сообщим об этом вашему партнёру через LINE"
+  "partnerLineNotificationRowDescription": "В день, когда вы не примете таблетку, мы сообщим об этом вашему партнёру через LINE",
+  "partnerLineNotificationDescription": "Если к моменту уведомления приём сегодняшней таблетки не будет отмечен, мы отправим вашему партнёру одно уведомление в день через LINE."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Nato boste vnesli prejšnji premor pri jemanju tablet",
   "maintenanceDefaultMessage": "Aplikacija je trenutno v vzdrževanju\nPočakajte nekaj časa\nin poskusite znova",
   "partnerLineNotificationTitle": "Obvestite partnerja prek LINE",
-  "partnerLineNotificationRowDescription": "Na dan, ko tableta ostane nevzeta, bomo vašega partnerja obvestili prek LINE"
+  "partnerLineNotificationRowDescription": "Na dan, ko tableta ostane nevzeta, bomo vašega partnerja obvestili prek LINE",
+  "partnerLineNotificationDescription": "Če do časa obvestila današnje jemanje tabletke ni zabeleženo, bomo vašemu partnerju ali partnerki prek LINE poslali eno obvestilo na dan."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "ପରବର୍ତ୍ତୀ ସୋପାନରେ ବଟିକା ଖାଇବାର ପୂର୍ବ ବିରତି ଅବଧି ଲେଖନ୍ତୁ",
   "maintenanceDefaultMessage": "ଆପ୍‌ରେ ବର୍ତ୍ତମାନ ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି\nଦୟାକରି କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ\nଓ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
   "partnerLineNotificationTitle": "LINE ମାଧ୍ୟମରେ ଆପଣଙ୍କ ସାଥୀଙ୍କୁ ଜଣାନ୍ତୁ",
-  "partnerLineNotificationRowDescription": "ଯେଉଁ ଦିନ ଆପଣ ବଟିକା ଖାଇବାକୁ ଭୁଲିଯାଆନ୍ତି, ସେହି ଦିନ ଆପଣଙ୍କ ସାଥୀଙ୍କୁ LINE ରେ ଜଣାଇ ଦିଆଯିବ"
+  "partnerLineNotificationRowDescription": "ଯେଉଁ ଦିନ ଆପଣ ବଟିକା ଖାଇବାକୁ ଭୁଲିଯାଆନ୍ତି, ସେହି ଦିନ ଆପଣଙ୍କ ସାଥୀଙ୍କୁ LINE ରେ ଜଣାଇ ଦିଆଯିବ",
+  "partnerLineNotificationDescription": "ସୂଚନା ସମୟ ସୁଦ୍ଧା ଆଜିର ବଟିକା ଖାଇଥିବାର ରେକର୍ଡ ନଥିଲେ, ଆପଣଙ୍କ ସାଥୀଙ୍କୁ LINE ରେ ଦିନକୁ ଗୋଟିଏ ସୂଚନା ପଠାଯିବ।"
 }

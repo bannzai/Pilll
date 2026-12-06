@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "അടുത്തതായി, ഗുളിക കഴിക്കുന്നതിലെ കഴിഞ്ഞ ഇടവേള രേഖപ്പെടുത്തൂ",
   "maintenanceDefaultMessage": "ആപ്പിൽ ഇപ്പോൾ അറ്റകുറ്റപ്പണി നടക്കുകയാണ്\nദയവായി കുറച്ച് സമയം കാത്തിരുന്ന്\nവീണ്ടും ശ്രമിക്കൂ",
   "partnerLineNotificationTitle": "LINE വഴി പങ്കാളിയെ അറിയിക്കുക",
-  "partnerLineNotificationRowDescription": "ഗുളിക കഴിക്കാൻ മറന്ന ദിവസം നിങ്ങളുടെ പങ്കാളിയെ LINE വഴി അറിയിക്കും"
+  "partnerLineNotificationRowDescription": "ഗുളിക കഴിക്കാൻ മറന്ന ദിവസം നിങ്ങളുടെ പങ്കാളിയെ LINE വഴി അറിയിക്കും",
+  "partnerLineNotificationDescription": "അറിയിപ്പ് നൽകേണ്ട സമയത്തിനുള്ളിൽ ഇന്നത്തെ ഗുളിക കഴിച്ചതായി രേഖപ്പെടുത്തിയിട്ടില്ലെങ്കിൽ, നിങ്ങളുടെ പങ്കാളിക്ക് LINE വഴി ദിവസത്തിൽ ഒരു അറിയിപ്പ് അയയ്ക്കും."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "পৰৱৰ্তী ধাপত আগৰ বিৰতিৰ তথ্য দিয়ক",
   "maintenanceDefaultMessage": "এতিয়া এপটোৰ ৰক্ষণাবেক্ষণ চলি আছে\nঅনুগ্ৰহ কৰি কিছু সময় অপেক্ষা কৰি\nপুনৰ চেষ্টা কৰক",
   "partnerLineNotificationTitle": "LINEৰ জৰিয়তে সংগীক জনোৱা",
-  "partnerLineNotificationRowDescription": "আপুনি বড়ি খাবলৈ পাহৰা দিনা আপোনাৰ সংগীৰ LINE-লৈ জাননী পঠিওৱা হ’ব"
+  "partnerLineNotificationRowDescription": "আপুনি বড়ি খাবলৈ পাহৰা দিনা আপোনাৰ সংগীৰ LINE-লৈ জাননী পঠিওৱা হ’ব",
+  "partnerLineNotificationDescription": "জাননী দিয়াৰ সময়লৈকে আজিৰ পিল খোৱাৰ তথ্য ৰেকৰ্ড নোহোৱা থাকিলে, আপোনাৰ সংগীৰ LINE-লৈ দিনটোত এবাৰ জাননী পঠোৱা হ’ব।"
 }

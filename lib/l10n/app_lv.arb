@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
   "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
   "partnerLineNotificationTitle": "Paziņojiet partnerim, izmantojot LINE",
-  "partnerLineNotificationRowDescription": "Dienā, kad aizmirsīsiet iedzert tableti, informēsim jūsu partneri lietotnē LINE"
+  "partnerLineNotificationRowDescription": "Dienā, kad aizmirsīsiet iedzert tableti, informēsim jūsu partneri lietotnē LINE",
+  "partnerLineNotificationDescription": "Ja līdz paziņojuma laikam šodienas tabletes lietošana nav atzīmēta, jūsu partnerim LINE nosūtīsim vienu paziņojumu dienā."
 }

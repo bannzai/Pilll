@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Ezután add meg a legutóbbi szünet időtartamát",
   "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra",
   "partnerLineNotificationTitle": "Értesítsd a párodat a LINE-on",
-  "partnerLineNotificationRowDescription": "Ha egy nap kimarad a tabletta, LINE-on értesítjük a partneredet"
+  "partnerLineNotificationRowDescription": "Ha egy nap kimarad a tabletta, LINE-on értesítjük a partneredet",
+  "partnerLineNotificationDescription": "Ha az értesítés időpontjáig nincs rögzítve a mai tabletta bevétele, naponta egy értesítést küldünk a partnerednek a LINE-on."
 }

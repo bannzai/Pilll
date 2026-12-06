@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Apoi, introdu pauza anterioară de la administrarea pilulei",
   "maintenanceDefaultMessage": "Aplicația este în mentenanță\nAșteaptă puțin\nși încearcă din nou",
   "partnerLineNotificationTitle": "Anunță-ți partenerul prin LINE",
-  "partnerLineNotificationRowDescription": "În ziua în care nu iei pilula, îți vom anunța partenerul prin LINE"
+  "partnerLineNotificationRowDescription": "În ziua în care nu iei pilula, îți vom anunța partenerul prin LINE",
+  "partnerLineNotificationDescription": "Dacă pilula de azi nu este înregistrată până la ora notificării, vom trimite partenerului sau partenerei tale o notificare pe zi prin LINE."
 }

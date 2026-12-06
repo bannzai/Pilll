@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
   "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
   "partnerLineNotificationTitle": "Dim Partner über LINE Bscheid gäh",
-  "partnerLineNotificationRowDescription": "Wänn du dini Pille nöd gnoh häsch, gänd mir dim Partner am gliiche Tag über LINE Bscheid"
+  "partnerLineNotificationRowDescription": "Wänn du dini Pille nöd gnoh häsch, gänd mir dim Partner am gliiche Tag über LINE Bscheid",
+  "partnerLineNotificationDescription": "Wenn d Iinahm vo de hütige Pille bis zur Erinnerigsziit nöd iitreit isch, schicked mir dim Partner oder dinere Partnerin einisch am Tag e Nachricht über LINE."
 }

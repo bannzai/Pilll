@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Därefter kan du ange ditt senaste uppehåll med p-piller",
   "maintenanceDefaultMessage": "Appen underhålls just nu\nVänta en stund\noch försök igen",
   "partnerLineNotificationTitle": "Meddela din partner via LINE",
-  "partnerLineNotificationRowDescription": "Om du glömmer ditt p-piller meddelar vi din partner via LINE samma dag"
+  "partnerLineNotificationRowDescription": "Om du glömmer ditt p-piller meddelar vi din partner via LINE samma dag",
+  "partnerLineNotificationDescription": "Om dagens piller inte har registrerats när det är dags för aviseringen skickar vi en avisering per dag till din partner via LINE."
 }

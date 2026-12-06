@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Deretter kan du legge inn forrige pillepause",
   "maintenanceDefaultMessage": "Appen er under vedlikehold\nVent litt\nog prøv igjen",
   "partnerLineNotificationTitle": "Gi partneren din beskjed via LINE",
-  "partnerLineNotificationRowDescription": "Hvis du glemmer p-pillen, varsler vi partneren din på LINE samme dag"
+  "partnerLineNotificationRowDescription": "Hvis du glemmer p-pillen, varsler vi partneren din på LINE samme dag",
+  "partnerLineNotificationDescription": "Hvis dagens p-pille ikke er registrert innen varslingstidspunktet, sender vi partneren din ett varsel om dagen på LINE."
 }

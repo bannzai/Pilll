@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "Als Nächstes gibst du deine letzte Einnahmepause ein",
   "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut",
   "partnerLineNotificationTitle": "Partner über LINE benachrichtigen",
-  "partnerLineNotificationRowDescription": "Wenn du deine Pille an einem Tag nicht nimmst, benachrichtigen wir deine Partnerperson über LINE"
+  "partnerLineNotificationRowDescription": "Wenn du deine Pille an einem Tag nicht nimmst, benachrichtigen wir deine Partnerperson über LINE",
+  "partnerLineNotificationDescription": "Wenn die heutige Pilleneinnahme zur Benachrichtigungszeit noch nicht eingetragen ist, senden wir deinem Partner oder deiner Partnerin einmal täglich eine Nachricht über LINE."
 }

@@ -597,5 +597,6 @@
   "yazFlexNextInputIsRestDuration": "அடுத்து, முந்தைய இடைவேளையை உள்ளிடுவீர்கள்",
   "maintenanceDefaultMessage": "செயலியில் தற்போது பராமரிப்புப் பணிகள் நடைபெறுகின்றன\nசிறிது நேரம் காத்திருந்து\nமீண்டும் முயற்சி செய்யுங்கள்",
   "partnerLineNotificationTitle": "LINE மூலம் உங்கள் துணைக்குத் தெரிவியுங்கள்",
-  "partnerLineNotificationRowDescription": "மாத்திரை எடுத்துக்கொள்ள மறந்த நாளில், உங்கள் துணைக்கு LINE மூலம் தெரிவிப்போம்"
+  "partnerLineNotificationRowDescription": "மாத்திரை எடுத்துக்கொள்ள மறந்த நாளில், உங்கள் துணைக்கு LINE மூலம் தெரிவிப்போம்",
+  "partnerLineNotificationDescription": "அறிவிப்பு நேரத்திற்குள் இன்று மாத்திரை எடுத்தது பதிவாகவில்லை என்றால், உங்கள் துணைக்கு LINE மூலம் தினமும் ஒரு அறிவிப்பு அனுப்பப்படும்."
 }
