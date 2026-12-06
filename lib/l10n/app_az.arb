@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Zəhmət olmasa, həb blisterinə başlamazdan əvvəlki fasilə bitəndən neçə gün keçdiyinə əsasən cavab verin",
   "yazFlexNextInputIsRestDuration": "Növbəti addımda əvvəlki fasilə müddətini daxil edin",
   "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin",
-  "partnerLineNotificationTitle": "Partnyorunuza LINE vasitəsilə bildirin"
+  "partnerLineNotificationTitle": "Partnyorunuza LINE vasitəsilə bildirin",
+  "partnerLineNotificationRowDescription": "Həbi qəbul etməyi unutduğunuz gün tərəfdaşınıza LINE vasitəsilə bildiriş göndəriləcək"
 }

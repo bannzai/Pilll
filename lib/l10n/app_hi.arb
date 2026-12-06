@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "पत्ता शुरू करने से पहले वाले विराम के खत्म होने के बाद बीते दिनों के आधार पर कृपया जवाब दें",
   "yazFlexNextInputIsRestDuration": "अगले चरण में पिछला विराम दर्ज किया जाएगा",
   "maintenanceDefaultMessage": "ऐप में अभी रखरखाव का काम चल रहा है\nकृपया थोड़ी देर प्रतीक्षा करें\nऔर फिर से कोशिश करें",
-  "partnerLineNotificationTitle": "LINE पर अपने साथी को सूचित करें"
+  "partnerLineNotificationTitle": "LINE पर अपने साथी को सूचित करें",
+  "partnerLineNotificationRowDescription": "जिस दिन गोली लेना छूट जाए, उस दिन आपके पार्टनर को LINE पर सूचना भेजी जाएगी"
 }

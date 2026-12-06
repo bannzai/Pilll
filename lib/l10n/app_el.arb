@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Απαντήστε με βάση πόσες ημέρες έχουν περάσει από τότε που τελείωσε το διάλειμμα πριν ξεκινήσετε την καρτέλα",
   "yazFlexNextInputIsRestDuration": "Στη συνέχεια, θα καταχωρίσετε το προηγούμενο διάλειμμα από τα χάπια",
   "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά",
-  "partnerLineNotificationTitle": "Ειδοποίηση συντρόφου μέσω LINE"
+  "partnerLineNotificationTitle": "Ειδοποίηση συντρόφου μέσω LINE",
+  "partnerLineNotificationRowDescription": "Την ημέρα που δεν παίρνετε το χάπι σας, ειδοποιούμε τον σύντροφό σας μέσω LINE"
 }

@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Atebwch yn ôl nifer y diwrnodau ers i'r seibiant cyn dechrau'r stribed pils ddod i ben",
   "yazFlexNextInputIsRestDuration": "Nesaf, byddwch yn nodi eich seibiant blaenorol",
   "maintenanceDefaultMessage": "Mae'r ap wrthi'n cael ei gynnal a'i gadw\nArhoswch ychydig, os gwelwch yn dda\nac yna rhowch gynnig arall arni",
-  "partnerLineNotificationTitle": "Rhoi gwybod i'ch partner drwy LINE"
+  "partnerLineNotificationTitle": "Rhoi gwybod i'ch partner drwy LINE",
+  "partnerLineNotificationRowDescription": "Ar ddiwrnod pan na fyddwch yn cymryd y bilsen, byddwn yn rhoi gwybod i'ch partner drwy LINE"
 }

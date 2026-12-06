@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Respon segons els dies que han passat des que va acabar el descans anterior a l’inici del blíster",
   "yazFlexNextInputIsRestDuration": "A continuació, introduiràs el descans anterior",
   "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
-  "partnerLineNotificationTitle": "Avisar la teva parella per LINE"
+  "partnerLineNotificationTitle": "Avisar la teva parella per LINE",
+  "partnerLineNotificationRowDescription": "El dia que no prenguis la píndola, avisarem la teva parella per LINE"
 }

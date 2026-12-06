@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Odpovedzte podľa počtu dní od konca prestávky pred začiatkom blistra",
   "yazFlexNextInputIsRestDuration": "Ďalej zadajte predchádzajúcu prestávku v užívaní tabletiek",
   "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova",
-  "partnerLineNotificationTitle": "Upozornite partnera cez LINE"
+  "partnerLineNotificationTitle": "Upozornite partnera cez LINE",
+  "partnerLineNotificationRowDescription": "V deň, keď si nevezmete tabletku, upozorníme vášho partnera cez LINE"
 }

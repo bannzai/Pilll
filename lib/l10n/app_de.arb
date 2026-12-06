@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Bitte antworte anhand der Tage seit dem Ende der Einnahmepause vor Beginn des Blisters",
   "yazFlexNextInputIsRestDuration": "Als Nächstes gibst du deine letzte Einnahmepause ein",
   "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut",
-  "partnerLineNotificationTitle": "Partner über LINE benachrichtigen"
+  "partnerLineNotificationTitle": "Partner über LINE benachrichtigen",
+  "partnerLineNotificationRowDescription": "Wenn du deine Pille an einem Tag nicht nimmst, benachrichtigen wir deine Partnerperson über LINE"
 }

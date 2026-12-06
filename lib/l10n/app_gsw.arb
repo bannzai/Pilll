@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Antwort bitte nach de Aazahl Täg, wo sit em Ändi vo de Pillepause vor em Aafang vom Blister verbiigange sind",
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
   "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
-  "partnerLineNotificationTitle": "Dim Partner über LINE Bscheid gäh"
+  "partnerLineNotificationTitle": "Dim Partner über LINE Bscheid gäh",
+  "partnerLineNotificationRowDescription": "Wänn du dini Pille nöd gnoh häsch, gänd mir dim Partner am gliiche Tag über LINE Bscheid"
 }

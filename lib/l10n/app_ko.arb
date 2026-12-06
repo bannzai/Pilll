@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "시트를 시작하기 전 휴약이 끝난 후 며칠이 지났는지에 따라 답해 주세요",
   "yazFlexNextInputIsRestDuration": "다음으로 지난 휴약 기간을 입력해요",
   "maintenanceDefaultMessage": "지금 앱을 점검하고 있어요\n잠시 후에\n다시 시도해 주세요",
-  "partnerLineNotificationTitle": "LINE으로 파트너에게 알리기"
+  "partnerLineNotificationTitle": "LINE으로 파트너에게 알리기",
+  "partnerLineNotificationRowDescription": "약 복용을 잊은 날에는 파트너에게 LINE으로 알려드려요"
 }

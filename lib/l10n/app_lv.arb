@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Lūdzu, atbildiet, ņemot vērā, cik dienu pagājušas kopš tā pārtraukuma beigām, kas bija pirms plāksnītes sākšanas",
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
   "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
-  "partnerLineNotificationTitle": "Paziņojiet partnerim, izmantojot LINE"
+  "partnerLineNotificationTitle": "Paziņojiet partnerim, izmantojot LINE",
+  "partnerLineNotificationRowDescription": "Dienā, kad aizmirsīsiet iedzert tableti, informēsim jūsu partneri lietotnē LINE"
 }

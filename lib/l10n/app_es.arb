@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Responde según los días que han pasado desde que terminó el descanso previo al inicio del blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, indica tu descanso anterior de la píldora",
   "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo",
-  "partnerLineNotificationTitle": "Avisar a tu pareja por LINE"
+  "partnerLineNotificationTitle": "Avisar a tu pareja por LINE",
+  "partnerLineNotificationRowDescription": "El día que no tomes la píldora, avisaremos a tu pareja por LINE"
 }

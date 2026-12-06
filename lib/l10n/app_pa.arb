@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲਾ ਵਿਰਾਮ ਖ਼ਤਮ ਹੋਏ ਕਿੰਨੇ ਦਿਨ ਹੋਏ ਹਨ, ਉਸ ਦੇ ਆਧਾਰ ’ਤੇ ਕਿਰਪਾ ਕਰਕੇ ਜਵਾਬ ਦਿਓ",
   "yazFlexNextInputIsRestDuration": "ਅਗਲੇ ਪੰਨੇ ’ਤੇ ਗੋਲੀ ਲੈਣ ਦਾ ਪਿਛਲਾ ਵਿਰਾਮ ਦਰਜ ਕੀਤਾ ਜਾਵੇਗਾ",
   "maintenanceDefaultMessage": "ਐਪ ਵਿੱਚ ਇਸ ਵੇਲੇ ਰੱਖ-ਰਖਾਅ ਦਾ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ\nਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮਾਂ ਉਡੀਕ ਕਰੋ\nਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-  "partnerLineNotificationTitle": "LINE ਰਾਹੀਂ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਦੱਸੋ"
+  "partnerLineNotificationTitle": "LINE ਰਾਹੀਂ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਦੱਸੋ",
+  "partnerLineNotificationRowDescription": "ਜਿਸ ਦਿਨ ਤੁਸੀਂ ਗੋਲੀ ਲੈਣੀ ਭੁੱਲ ਜਾਂਦੇ ਹੋ, ਉਸ ਦਿਨ ਤੁਹਾਡੇ ਸਾਥੀ ਨੂੰ LINE ਰਾਹੀਂ ਸੂਚਨਾ ਦਿੱਤੀ ਜਾਵੇਗੀ"
 }

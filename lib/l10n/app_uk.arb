@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Будь ласка, дайте відповідь з огляду на кількість днів від завершення перерви перед початком блістера",
   "yazFlexNextInputIsRestDuration": "Далі вкажіть попередню перерву в прийомі пігулок",
   "maintenanceDefaultMessage": "Зараз у застосунку тривають технічні роботи\nБудь ласка, трохи зачекайте\nі спробуйте ще раз",
-  "partnerLineNotificationTitle": "Повідомити партнера через LINE"
+  "partnerLineNotificationTitle": "Повідомити партнера через LINE",
+  "partnerLineNotificationRowDescription": "У день, коли ви не приймете пігулку, ми повідомимо вашого партнера через LINE"
 }

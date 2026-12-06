@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Пожалуйста, ответьте с учётом количества дней с конца перерыва перед началом блистера",
   "yazFlexNextInputIsRestDuration": "Далее вы укажете предыдущий перерыв в приёме таблеток",
   "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова",
-  "partnerLineNotificationTitle": "Уведомить партнёра через LINE"
+  "partnerLineNotificationTitle": "Уведомить партнёра через LINE",
+  "partnerLineNotificationRowDescription": "В день, когда вы не примете таблетку, мы сообщим об этом вашему партнёру через LINE"
 }

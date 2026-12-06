@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "សូមឆ្លើយដោយផ្អែកលើចំនួនថ្ងៃដែលបានកន្លងផុតចាប់ពីពេលបញ្ចប់ការផ្អាកលេបថ្នាំ មុនពេលចាប់ផ្តើមបន្ទះថ្នាំ",
   "yazFlexNextInputIsRestDuration": "បន្ទាប់ សូមបញ្ចូលរយៈពេលផ្អាកលេបថ្នាំលើកមុន",
   "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត",
-  "partnerLineNotificationTitle": "ជូនដំណឹងដល់ដៃគូតាម LINE"
+  "partnerLineNotificationTitle": "ជូនដំណឹងដល់ដៃគូតាម LINE",
+  "partnerLineNotificationRowDescription": "នៅថ្ងៃដែលអ្នកភ្លេចលេបថ្នាំគ្រាប់ យើងនឹងជូនដំណឹងដល់ដៃគូរបស់អ្នកតាម LINE"
 }

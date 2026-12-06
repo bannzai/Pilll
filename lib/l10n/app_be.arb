@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Калі ласка, адкажыце з улікам колькасці дзён пасля таго, як скончыўся перапын перад пачаткам блістара",
   "yazFlexNextInputIsRestDuration": "Далей вы ўвядзіце звесткі пра папярэдні перапын",
   "maintenanceDefaultMessage": "Зараз у праграме праводзіцца абслугоўванне\nКалі ласка, пачакайце крыху\nі паспрабуйце яшчэ раз",
-  "partnerLineNotificationTitle": "Паведаміць партнёру праз LINE"
+  "partnerLineNotificationTitle": "Паведаміць партнёру праз LINE",
+  "partnerLineNotificationRowDescription": "У дзень, калі вы забыліся прыняць пігулку, ваш партнёр атрымае паведамленне ў LINE"
 }

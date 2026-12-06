@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Iltimos, tabletka blisterni boshlashdan oldingi tanaffus tugaganidan beri necha kun oʻtganiga qarab javob bering",
   "yazFlexNextInputIsRestDuration": "Keyingi qadamda oldingi tanaffusni kiritasiz",
   "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring",
-  "partnerLineNotificationTitle": "Sherigingizga LINE orqali xabar bering"
+  "partnerLineNotificationTitle": "Sherigingizga LINE orqali xabar bering",
+  "partnerLineNotificationRowDescription": "Tabletkani ichish yodingizdan chiqqan kuni sherigingizga LINE orqali xabar beramiz"
 }

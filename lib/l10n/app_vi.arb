@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Vui lòng trả lời dựa trên số ngày đã qua kể từ khi kết thúc đợt nghỉ thuốc trước khi bắt đầu vỉ thuốc",
   "yazFlexNextInputIsRestDuration": "Tiếp theo, vui lòng nhập đợt nghỉ thuốc trước đó",
   "maintenanceDefaultMessage": "Ứng dụng đang được bảo trì\nVui lòng đợi một lát\nrồi thử lại",
-  "partnerLineNotificationTitle": "Thông báo cho bạn đời qua LINE"
+  "partnerLineNotificationTitle": "Thông báo cho bạn đời qua LINE",
+  "partnerLineNotificationRowDescription": "Vào ngày bạn quên uống thuốc, chúng tôi sẽ báo cho người đồng hành của bạn qua LINE"
 }

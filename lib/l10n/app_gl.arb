@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Responde segundo os días transcorridos desde que rematou o descanso anterior ao inicio do blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, introducirás o descanso anterior",
   "maintenanceDefaultMessage": "A aplicación está en mantemento\nAgarda un pouco\ne volve tentalo",
-  "partnerLineNotificationTitle": "Avisar a túa parella por LINE"
+  "partnerLineNotificationTitle": "Avisar a túa parella por LINE",
+  "partnerLineNotificationRowDescription": "O día que non tomes a pílula, avisaremos a túa parella por LINE"
 }

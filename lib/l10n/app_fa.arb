@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "لطفاً بر اساس تعداد روزهایی که از پایان وقفه پیش از شروع ورق قرص گذشته است پاسخ دهید",
   "yazFlexNextInputIsRestDuration": "در مرحلهٔ بعد، وقفهٔ قبلی مصرف قرص را وارد می‌کنید",
   "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید",
-  "partnerLineNotificationTitle": "اطلاع به شریک زندگی از طریق LINE"
+  "partnerLineNotificationTitle": "اطلاع به شریک زندگی از طریق LINE",
+  "partnerLineNotificationRowDescription": "روزی که مصرف قرص را فراموش کنید، از طریق LINE به شریک زندگی‌تان اطلاع می‌دهیم"
 }

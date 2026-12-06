@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Sila jawab berdasarkan bilangan hari sejak tamatnya rehat sebelum pek pil dimulakan",
   "yazFlexNextInputIsRestDuration": "Seterusnya, sila masukkan tempoh rehat pengambilan pil yang lalu",
   "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
-  "partnerLineNotificationTitle": "Maklumkan pasangan anda melalui LINE"
+  "partnerLineNotificationTitle": "Maklumkan pasangan anda melalui LINE",
+  "partnerLineNotificationRowDescription": "Pada hari anda terlupa mengambil pil, pasangan anda akan dimaklumkan melalui LINE"
 }

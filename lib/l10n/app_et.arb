@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Vasta selle järgi, mitu päeva on möödunud enne pillilehe alustamist olnud pillipausi lõpust",
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
   "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
-  "partnerLineNotificationTitle": "Teavita partnerit LINE’i kaudu"
+  "partnerLineNotificationTitle": "Teavita partnerit LINE’i kaudu",
+  "partnerLineNotificationRowDescription": "Kui sul jääb pill võtmata, anname sellest samal päeval su partnerile LINE'is teada"
 }

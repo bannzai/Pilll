@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Ве молиме, одговорете според бројот на денови од крајот на пауза пред почетокот на блистерот",
   "yazFlexNextInputIsRestDuration": "Следно, внесете ја претходната пауза во земањето таблета",
   "maintenanceDefaultMessage": "Апликацијата моментално е на одржување\nПочекајте малку\nпа обидете се повторно",
-  "partnerLineNotificationTitle": "Известување на партнерот преку LINE"
+  "partnerLineNotificationTitle": "Известување на партнерот преку LINE",
+  "partnerLineNotificationRowDescription": "На денот кога ќе заборавите да ја земете таблета, ќе го известиме Вашиот партнер преку LINE"
 }

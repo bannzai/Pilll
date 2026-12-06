@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "ກະລຸນາຕອບຕາມຈຳນວນມື້ທີ່ຜ່ານມານັບແຕ່ຊ່ວງພັກຢາກ່ອນເລີ່ມແຜງຢາສິ້ນສຸດລົງ",
   "yazFlexNextInputIsRestDuration": "ຕໍ່ໄປ ກະລຸນາປ້ອນໄລຍະພັກຢາຄັ້ງກ່ອນ",
   "maintenanceDefaultMessage": "ແອັບກຳລັງຢູ່ໃນລະຫວ່າງການບຳລຸງຮັກສາ\nກະລຸນາລໍຖ້າຈັກໜ້ອຍ\nແລ້ວລອງໃໝ່",
-  "partnerLineNotificationTitle": "ແຈ້ງໃຫ້ຄູ່ຮັກຮູ້ຜ່ານ LINE"
+  "partnerLineNotificationTitle": "ແຈ້ງໃຫ້ຄູ່ຮັກຮູ້ຜ່ານ LINE",
+  "partnerLineNotificationRowDescription": "ໃນມື້ທີ່ລືມກິນຢາເມັດ ພວກເຮົາຈະແຈ້ງໃຫ້ຄູ່ຂອງທ່ານຊາບຜ່ານ LINE ເດີ"
 }

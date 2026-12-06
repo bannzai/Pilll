@@ -596,5 +596,6 @@
   "yazFlexBeginPillNumberPageNote": "Svara utifrån hur många dagar som gått sedan uppehållet före kartans start tog slut",
   "yazFlexNextInputIsRestDuration": "Därefter kan du ange ditt senaste uppehåll med p-piller",
   "maintenanceDefaultMessage": "Appen underhålls just nu\nVänta en stund\noch försök igen",
-  "partnerLineNotificationTitle": "Meddela din partner via LINE"
+  "partnerLineNotificationTitle": "Meddela din partner via LINE",
+  "partnerLineNotificationRowDescription": "Om du glömmer ditt p-piller meddelar vi din partner via LINE samma dag"
 }
