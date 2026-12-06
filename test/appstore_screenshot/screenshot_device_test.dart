@@ -183,7 +183,7 @@ void main() {
               device: device,
               background: ScreenshotLegacyLandscapeBackground(),
               title: '1日2回飲むピルも\nこれで管理できる',
-              subtitle: '服用回数を設定すると残りの回数がピルごとにわかる',
+              subtitle: '残りの回数がピルごとにわかる',
               titleAccentWord: '1日2回',
               child: ColoredBox(color: Colors.white),
             ),
