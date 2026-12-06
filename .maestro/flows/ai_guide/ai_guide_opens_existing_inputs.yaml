@@ -1,0 +1,129 @@
+appId: com.mizuki.Ohashi.Pilll.dev
+---
+# 「文章で入力する」ページ (lib/features/ai_guide/page.dart) が、読み取った操作ごとに既存の入力画面を
+# 読み取った値で開くことを確認するフロー。
+# CI の Simulator では端末内の言語モデルを使えず記録画面の行 (AIGuideRow) が出ないため、設定タブ > 開発者オプションの
+# 「文章で入力する (AIガイド)」(lib/features/settings/components/rows/ai_guide_for_debug_row.dart) から、
+# モデルの答えを固定の値に差し替えて開く。入力欄の文章はモデルに渡らないため、ボタンを押せるようにするための文字を入れている。
+# 通らない範囲: 文章から答えを作る部分 (ios/Runner/AIGuide.swift) と MethodChannel の呼び出し。
+#
+# ページを戻る矢印 (AppBar leading の IconButton) は tooltip が無く text/id で指定できないため、
+# lifetime_offer フローと同じく座標 (point: "8%,8%") でタップし、戻った先の文言の表示で座標のずれを検知する。
+# takeScreenshot の保存先は maestro-e2e workflow が artifact に上げるディレクトリ (.github/scripts/maestro-e2e-run.sh の ARTIFACT_DIR)。
+
+- launchApp:
+    clearState: true
+    clearKeychain: true
+    permissions:
+      notifications: allow
+- waitForAnimationToEnd
+- runFlow: ../feature_appeal/subflows/initial_setup.yaml
+- waitForAnimationToEnd
+
+- tapOn:
+    point: "88%,95%"
+- waitForAnimationToEnd
+
+# --- 今日飲むピル番号の変更 (15番): 番号の変更ページが開く ---
+- scrollUntilVisible:
+    element:
+      text: "文章で入力する \\(AIガイド\\).*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- assertVisible: "モデルの答えを選択"
+- tapOn: "今日飲むピル番号の変更 \\(15番\\)"
+- waitForAnimationToEnd
+- assertVisible: "やりたいことを文章で書くと[\\s\\S]*"
+- assertVisible: "読み取る"
+- takeScreenshot: "maestro-artifacts/ai_guide_1_page"
+- inputText: "15"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "ピル番号の変更"
+    timeout: 10000
+- assertVisible: "今日.*[\\s\\S]*飲む・飲んだピルの番号をタップ"
+- takeScreenshot: "maestro-artifacts/ai_guide_2_today_pill_number_15"
+- tapOn:
+    point: "8%,8%"
+- waitForAnimationToEnd
+- assertVisible: "読み取る"
+- tapOn:
+    point: "8%,8%"
+- waitForAnimationToEnd
+- assertVisible: "文章で入力する \\(AIガイド\\).*"
+
+# --- 今日飲むピル番号の変更 (存在しない99番): ページに留まり、入力欄の下に理由が出る ---
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- tapOn: "今日飲むピル番号の変更 \\(存在しない99番\\)"
+- waitForAnimationToEnd
+- inputText: "99"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "その番号のピルはピルシートにありません"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/ai_guide_3_pill_number_not_found"
+- tapOn:
+    point: "8%,8%"
+- waitForAnimationToEnd
+- assertVisible: "文章で入力する \\(AIガイド\\).*"
+
+# --- 服用の再開 (服用お休み中ではない): ページに留まり、入力欄の下に理由が出る ---
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- tapOn: "服用の再開"
+- waitForAnimationToEnd
+- inputText: "1"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "服用お休み中ではありません"
+    timeout: 10000
+- tapOn:
+    point: "8%,8%"
+- waitForAnimationToEnd
+- assertVisible: "文章で入力する \\(AIガイド\\).*"
+
+# --- 服用お休みの開始 (5日間): 確認のダイアログが服用再開予定日つきで開き、確定すると服用お休みが始まる ---
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- tapOn: "服用お休みの開始 \\(5日間\\)"
+- waitForAnimationToEnd
+- inputText: "5"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "服用再開予定日 \\(任意\\)"
+    timeout: 10000
+# 服用再開予定日が選択済み (「未設定」ではない)
+- assertNotVisible: "未設定"
+- takeScreenshot: "maestro-artifacts/ai_guide_4_begin_rest_duration_5_days"
+- tapOn: "服用をお休みする"
+- extendedWaitUntil:
+    visible: "服用お休みを開始しました"
+    timeout: 20000
+- waitForAnimationToEnd
+
+# --- 服用の再開 (服用お休み中): 確認のダイアログが開き、確定すると服用お休みが終わる ---
+- tapOn:
+    point: "88%,95%"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      text: "文章で入力する \\(AIガイド\\).*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- tapOn: "服用の再開"
+- waitForAnimationToEnd
+- inputText: "1"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "服用を再開しますか？"
+    timeout: 10000
+- takeScreenshot: "maestro-artifacts/ai_guide_5_resume_taking_confirm"
+- tapOn: "服用再開"
+- extendedWaitUntil:
+    visible: "服用のお休み期間が終了しました"
+    timeout: 20000
