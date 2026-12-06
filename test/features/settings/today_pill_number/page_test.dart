@@ -12,15 +12,9 @@ import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 
+import '../../../helper/fake.dart';
 import '../../../helper/ignore_render_flex_overflow.dart';
 import '../../../helper/mock.mocks.dart';
-
-/// 表示の確認だけで保存は行わないため、呼ばれない前提の差し替え
-class _FakeChangePillNumber extends Fake implements ChangePillNumber {}
-
-/// 表示の確認だけで通知の登録は行わないため、呼ばれない前提の差し替え
-class _FakeRegisterReminderLocalNotification extends Fake
-    implements RegisterReminderLocalNotification {}
 
 /// 2020-09-01 に始まる 28 錠のピルシート 2 枚で、[initialSelectedPill] を渡して開いた [SettingTodayPillNumberPage]
 Widget buildPage({
@@ -55,9 +49,9 @@ Widget buildPage({
   );
   return ProviderScope(
     overrides: [
-      changePillNumberProvider.overrideWith((ref) => _FakeChangePillNumber()),
+      changePillNumberProvider.overrideWith((ref) => FakeChangePillNumber()),
       registerReminderLocalNotificationProvider.overrideWith(
-        (ref) => _FakeRegisterReminderLocalNotification(),
+        (ref) => FakeRegisterReminderLocalNotification(),
       ),
     ],
     child: MaterialApp(

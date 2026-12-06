@@ -11,6 +11,8 @@ import 'package:pilll/features/record/components/pill_sheet/components/record_pa
 import 'package:pilll/features/record/components/setting/components/rest_duration/invalid_already_taken_pill_dialog.dart';
 import 'package:pilll/features/settings/today_pill_number/page.dart';
 import 'package:pilll/native/ai_guide.dart';
+import 'package:pilll/provider/change_pill_number.dart';
+import 'package:pilll/utils/local_notification.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:mockito/mockito.dart';
@@ -77,7 +79,10 @@ Future<void> submitAIGuidePage(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        requestAIGuideAnswerProvider.overrideWithValue(requestAIGuideAnswer)
+        requestAIGuideAnswerProvider.overrideWithValue(requestAIGuideAnswer),
+        changePillNumberProvider.overrideWith((ref) => FakeChangePillNumber()),
+        registerReminderLocalNotificationProvider
+            .overrideWith((ref) => FakeRegisterReminderLocalNotification()),
       ],
       child: MaterialApp(
         home: AIGuidePage(
