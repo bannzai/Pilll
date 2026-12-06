@@ -32,14 +32,17 @@ class AIGuideRow extends ConsumerWidget {
     return ListTile(
       leading: const Icon(Icons.auto_awesome_outlined),
       title: Text(L.aiGuideTitle),
-      onTap: () {
+      onTap: () async {
         analytics.logEvent(name: 'ai_guide_row_pressed');
-        Navigator.of(context).push(
+        await Navigator.of(context).push(
           AIGuidePageRoute.route(
             pillSheetGroup: pillSheetGroup,
             activePillSheet: activePillSheet,
           ),
         );
+        // 文章で入力するページから戻ったら、この行がある設定のシートも閉じる。シートは開いた時点のピルシートの値を持ち続けるため、
+        // 番号を変えた後にシートの服用お休みの行から保存すると、変更前の値で上書きしてしまう (同じ一覧の TodayPillNumber の行と同じ閉じ方)
+        if (context.mounted) Navigator.of(context).pop();
       },
     );
   }

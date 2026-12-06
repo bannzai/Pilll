@@ -64,7 +64,7 @@ PillSheetGroup buildPillSheetGroupWith(
   );
 }
 
-/// [pillSheetGroup] で [AIGuidePage] を開き、入力欄に文章を入れて読み取るボタンを押した後の画面にする。
+/// 最初の画面から [pillSheetGroup] で [AIGuidePage] を積んで開き、入力欄に文章を入れて読み取るボタンを押した後の画面にする。
 /// 端末内の言語モデルの代わりに、[requestAIGuideAnswer] が返す答え (または投げるエラー) を使う。
 /// 開いた先の画面のピルシートの枠の 1px のはみ出しは無視する
 Future<void> submitAIGuidePage(
@@ -85,12 +85,24 @@ Future<void> submitAIGuidePage(
             .overrideWith((ref) => FakeRegisterReminderLocalNotification()),
       ],
       child: MaterialApp(
-        home: AIGuidePage(
-            pillSheetGroup: pillSheetGroup,
-            activePillSheet: pillSheetGroup.pillSheets[0]),
+        // 入力ページが自分を閉じる経路を確かめるため、入力ページの下に最初の画面を置く
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => Navigator.of(context).push(
+                AIGuidePageRoute.route(
+                    pillSheetGroup: pillSheetGroup,
+                    activePillSheet: pillSheetGroup.pillSheets[0]),
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
       ),
     ),
   );
+  await tester.tap(find.byType(TextButton));
+  await tester.pumpAndSettle();
   await tester.enterText(find.byType(TextField), '文章');
   await tester.pump();
   await runIgnoringRenderFlexOverflow(() async {
@@ -179,7 +191,7 @@ void main() {
   });
 
   group('AIGuidePage の読み取った後の画面', () {
-    testWidgets('今日飲むピル番号の変更を読み取った時は、このページを置き換えて番号の変更ページを開く',
+    testWidgets('今日飲むピル番号の変更を読み取った時は番号の変更ページを開き、それを閉じると入力ページも閉じる',
         (WidgetTester tester) async {
       await submitAIGuidePage(
         tester,
@@ -190,8 +202,16 @@ void main() {
       );
 
       expect(find.byType(SettingTodayPillNumberPage), findsOneWidget);
-      // 置き換えずに積むと、下に隠れた入力ページが画面外 (offstage) に残るため、画面外も含めて探す
+
+      await runIgnoringRenderFlexOverflow(() async {
+        tester.state<NavigatorState>(find.byType(Navigator)).pop();
+        await tester.pumpAndSettle();
+      });
+
+      expect(find.byType(SettingTodayPillNumberPage), findsNothing);
+      // 下に隠れたページは画面外 (offstage) に残るため、画面外も含めて探す
       expect(find.byType(AIGuidePage, skipOffstage: false), findsNothing);
+      expect(find.byType(TextButton), findsOneWidget);
     });
 
     testWidgets('服用お休みの開始を読み取った時は、服用お休みの確認ダイアログを開く',

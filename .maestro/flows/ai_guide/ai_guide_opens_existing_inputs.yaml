@@ -64,7 +64,7 @@ appId: com.mizuki.Ohashi.Pilll.dev
     timeout: 10000
 - assertVisible: "今日.*[\\s\\S]*飲む・飲んだピルの番号をタップ"
 - takeScreenshot: "maestro-artifacts/ai_guide/2_today_pill_number_15"
-# 番号の変更ページは文章で入力するページを置き換えて開くため、戻ると開く前の設定タブに戻る
+# 番号の変更ページを閉じると文章で入力するページも閉じるため、戻ると開く前の設定タブに戻る
 - tapOn:
     point: "8%,8%"
 - waitForAnimationToEnd

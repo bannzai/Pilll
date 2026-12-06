@@ -119,8 +119,8 @@ class AIGuidePage extends HookConsumerWidget {
                               :final pillSheetPageIndex,
                               :final pillNumberInPillSheet,
                             ):
-                            // このページを置き換えて開く。番号を変えた後にこのページへ戻ると、開いた時点のピルシートの値のまま次の読み取りを検証・保存してしまうため
-                            Navigator.of(context).pushReplacement(
+                            // 番号の変更ページを閉じたら、このページも閉じる。番号を変えた後にこのページへ戻ると、開いた時点のピルシートの値のまま次の読み取りを検証・保存してしまうため
+                            await Navigator.of(context).push(
                               SettingTodayPillNumberPageRoute.route(
                                 pillSheetGroup: pillSheetGroup,
                                 activePillSheet: activePillSheet,
@@ -130,6 +130,7 @@ class AIGuidePage extends HookConsumerWidget {
                                 ),
                               ),
                             );
+                            if (context.mounted) Navigator.of(context).pop();
                           case AIGuideProposalBeginRestDuration(:final endDate):
                             showBeginManualRestDurationDialog(
                               context,
