@@ -107,8 +107,16 @@ Future<void> submitAIGuidePage(
   await tester.pump();
   await runIgnoringRenderFlexOverflow(() async {
     await tester.tap(find.byType(PrimaryButton));
-    await tester.pumpAndSettle();
+    await pumpPastTransition(tester);
   });
+}
+
+/// 画面の遷移とダイアログの表示のアニメーションが終わるまで進める。
+/// pumpAndSettle を使わないのは、番号の変更ページのピルの印 (PillMark) が止まらないアニメーションを持ち、落ち着かないため。
+/// 1 秒は、MaterialPageRoute の遷移 (300ms) とダイアログの表示 (150ms) が終わるのに足りる長さ
+Future<void> pumpPastTransition(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {
@@ -205,7 +213,9 @@ void main() {
 
       await runIgnoringRenderFlexOverflow(() async {
         tester.state<NavigatorState>(find.byType(Navigator)).pop();
-        await tester.pumpAndSettle();
+        await pumpPastTransition(tester);
+        // 番号の変更ページが閉じた後に、入力ページが自分を閉じる遷移を進める
+        await pumpPastTransition(tester);
       });
 
       expect(find.byType(SettingTodayPillNumberPage), findsNothing);
