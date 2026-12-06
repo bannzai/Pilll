@@ -1,5 +1,5 @@
 #!/bin/sh
-# 指定した Simulator 上で、言語ごとに端末言語を切り替えながら Maestro で 5 ページを撮影する。
+# 指定した Simulator 上で、言語ごとに端末言語を切り替えながら Maestro で全ページを撮影する。
 # capture_screenshots.sh（ローカル）と .github/workflows/appstore-screenshots.yml（GitHub Actions）が
 # 共通で使う撮影本体。SCREENSHOT_CATALOG=true でビルドしたアプリが install 済みの
 # 起動中 Simulator を前提とする（build / install は呼び出し側の責務）。
@@ -44,11 +44,11 @@ ios_language_id() {
   esac
 }
 
-# 言語ごとに端末言語を切り替え、Maestro フローを実行して 5 ページ撮影。
+# 言語ごとに端末言語を切り替え、Maestro フローを実行して全ページを撮影。
 # カンマ区切りの LANGS を空白区切りへ変換して 1 言語ずつ確実に分割する。
 # 遅い環境(GitHub Actions Runner)では描画待ちでフローが落ちることがあるため、
 # 言語単位でアプリを再起動してリトライする。成否の最終判定は後段の寸法検証が行う
-# (フローが最終ページ撮影後に落ちても 5 枚揃っていれば成功として扱えるようにするため)。
+# (フローが最終ページ撮影後に落ちても 全ページ分が揃っていれば成功として扱えるようにするため)。
 MAX_ATTEMPTS=3
 flaky_langs=""
 for lang in $(printf '%s' "$LANGS" | tr ',' ' '); do
@@ -92,7 +92,7 @@ echo "verify dimensions:"
 bad=0
 verified=0
 for lang in $(printf '%s' "$LANGS" | tr ',' ' '); do
-  for page in 1 2 3 4 5 6 7; do
+  for page in 1 2 3 4 5 6 7 8 9; do
     png="$SCREENSHOT_ARTIFACT_DIR/simulator/$lang/p$page.png"
     if [ ! -f "$png" ]; then
       echo "  NG (missing): $png" >&2

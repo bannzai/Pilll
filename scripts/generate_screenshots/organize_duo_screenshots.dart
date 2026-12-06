@@ -9,7 +9,7 @@ import 'package:pilll/features/appstore_screenshot/screenshot_variant.dart';
 /// 入力: scripts/generate_screenshots/artifacts/iphone-duo/_captured/{outer|inner}/{arbコード}/p{N}.png
 /// 出力: scripts/generate_screenshots/artifacts/iphone-duo/{ASCロケール}/{idx}_APP_IPHONE_DUO_{OUTER|INNER}_p{N}.png
 ///
-/// 並び順は通常配信（main バリアント）のページ順で、idx はその位置（0 始まり）。
+/// 並び順は iPhoneDuoPages（iPhone Duo で撮る 1〜7 ページ）の順で、idx はその位置（0 始まり）。
 /// iPhone Duo の枠は外側・内側を合わせて 1 つ（最大 10 枚）のため、CPP バリアントは展開しない。
 /// 出力先は deliver が読む fastlane/screenshots/ ではなく、organize_screenshots.dart が消す
 /// _variant-* とも別にして、既存の iPhone / iPad の配信に混ざらないようにする。
@@ -22,7 +22,7 @@ void main() {
     exit(1);
   }
 
-  final order = screenshotVariants['main']!;
+  const order = iPhoneDuoPages;
   var copied = 0;
   var missing = 0;
   for (final storeLocale in allStoreScreenshotLocales) {

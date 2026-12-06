@@ -6,7 +6,7 @@ import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 /// App Store スクリーンショット 1 枚のレイアウトを組む共通コンテナ。
 ///
 /// レイヤ構造は次の通り:
-/// 1. 背景 LinearGradient（2色）
+/// 1. 背景（ページごとのグラデーション、または掲載中の横長スクリーンショットと同じ単色と円）
 /// 2. キャッチコピー帯にタイトル（太字・白・一部単語のみアクセント色）とサブタイトル
 /// 3. コード描画の iPhone フレーム
 /// 4. フレーム内に論理サイズの [child] を実寸へ拡大して配置
@@ -28,8 +28,8 @@ class AppStoreScreenshotFrameLayout extends StatelessWidget {
   /// 出力寸法・レイアウト比率を持つデバイス定義。
   final ScreenshotDevice device;
 
-  /// 背景グラデーション。
-  final ScreenshotBackground background;
+  /// 全面に敷く背景。[ScreenshotGradientBackground] か [ScreenshotLegacyLandscapeBackground] を渡す。
+  final Widget background;
 
   /// タイトル文言。
   final String title;
@@ -59,11 +59,7 @@ class AppStoreScreenshotFrameLayout extends StatelessWidget {
       height: device.outputHeight,
       child: Stack(
         children: [
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(gradient: background.gradient),
-            ),
-          ),
+          Positioned.fill(child: background),
           // キャッチコピー帯。帯の中で上下中央に寄せる。
           // 文字方向はコピー自身のスクリプトに従う（UI ロケールの RTL を継承しない）。
           // これにより、RTL ロケールで英語へフォールバックした場合も句読点が乱れない。
