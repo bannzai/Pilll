@@ -64,13 +64,11 @@ appId: com.mizuki.Ohashi.Pilll.dev
     timeout: 10000
 - assertVisible: "今日.*[\\s\\S]*飲む・飲んだピルの番号をタップ"
 - takeScreenshot: "maestro-artifacts/ai_guide/2_today_pill_number_15"
+# 番号の変更ページは文章で入力するページを置き換えて開くため、戻ると開く前の設定タブに戻る
 - tapOn:
     point: "8%,8%"
 - waitForAnimationToEnd
-- assertVisible: "読み取る"
-- tapOn:
-    point: "8%,8%"
-- waitForAnimationToEnd
+- assertNotVisible: "読み取る"
 - assertVisible: "文章で入力する \\(AIガイド\\).*"
 
 # --- 今日飲むピル番号の変更 (存在しない99番): ページに留まり、入力欄の下に理由が出る ---

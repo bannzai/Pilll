@@ -29,12 +29,12 @@ class AIGuideForDebugRow extends StatelessWidget {
       subtitle: const Text('モデルの答えを固定の値に差し替えて確認'),
       trailing: const Icon(Icons.chevron_right),
       onTap: () async {
-        final answer = await showDialog<Map<String, dynamic>>(
+        final selectedAnswer = await showDialog<Map<String, dynamic>>(
           context: context,
           builder: (context) => SimpleDialog(
             title: const Text('モデルの答えを選択'),
             children: [
-              for (final (title, answer) in <(String, Map<String, dynamic>)>[
+              for (final (title, choiceAnswer) in <(String, Map<String, dynamic>)>[
                 (
                   '今日飲むピル番号の変更 (15番)',
                   {
@@ -73,13 +73,13 @@ class AIGuideForDebugRow extends StatelessWidget {
                 ('対応していない操作', {'operation': 'unsupported'}),
               ])
                 SimpleDialogOption(
-                  onPressed: () => Navigator.of(context).pop(answer),
+                  onPressed: () => Navigator.of(context).pop(choiceAnswer),
                   child: Text(title),
                 ),
             ],
           ),
         );
-        if (answer == null || !context.mounted) {
+        if (selectedAnswer == null || !context.mounted) {
           return;
         }
         Navigator.of(context).push(
@@ -87,7 +87,7 @@ class AIGuideForDebugRow extends StatelessWidget {
             builder: (_) => ProviderScope(
               overrides: [
                 requestAIGuideAnswerProvider.overrideWithValue(
-                  ({required String text}) async => answer,
+                  ({required String text}) async => selectedAnswer,
                 ),
               ],
               child: AIGuidePage(

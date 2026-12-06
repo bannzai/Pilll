@@ -12,6 +12,7 @@ import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 
+import '../../../helper/ignore_render_flex_overflow.dart';
 import '../../../helper/mock.mocks.dart';
 
 /// 表示の確認だけで保存は行わないため、呼ばれない前提の差し替え
@@ -75,24 +76,13 @@ List<int?> selectedPillNumbers(WidgetTester tester) => tester
     .map((view) => view.selectedPillNumberIntoPillSheet)
     .toList();
 
-/// [page] を描画して 1 フレーム進める。その間に出る「RenderFlex がはみ出した」のエラーだけを無視する。
-/// テストの描画では、このページのピルシートの枠 (PillSheetViewLayout) の中身が 1px はみ出す
-/// (CI の実行記録 https://github.com/bannzai/Pilll/actions/runs/47611471328 。文字の倍率を既存のピルシートのテストに合わせても同じだった)。
-/// ここで確かめるのは選択済みのピルで、枠の寸法ではないため、はみ出しではテストを落とさない
+/// [page] を描画して 1 フレーム進める。ピルシートの枠の 1px のはみ出しは無視する ([runIgnoringRenderFlexOverflow])
 Future<void> pumpPageIgnoringPillSheetOverflow(
-    WidgetTester tester, Widget page) async {
-  final originalOnError = FlutterError.onError;
-  FlutterError.onError = (details) {
-    if (details.exceptionAsString().contains('A RenderFlex overflowed')) {
-      return;
-    }
-    originalOnError?.call(details);
-  };
-  await tester.pumpWidget(page);
-  await tester.pump();
-  // testWidgets は本体の終わりに FlutterError.onError が元のままかを検査するため、tearDown ではなくここで戻す
-  FlutterError.onError = originalOnError;
-}
+        WidgetTester tester, Widget page) =>
+    runIgnoringRenderFlexOverflow(() async {
+      await tester.pumpWidget(page);
+      await tester.pump();
+    });
 
 void main() {
   setUp(() {

@@ -6,6 +6,18 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/ai_guide/page.dart';
+import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/features/record/components/pill_sheet/components/record_page_rest_duration_dialog.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/invalid_already_taken_pill_dialog.dart';
+import 'package:pilll/features/settings/today_pill_number/page.dart';
+import 'package:pilll/native/ai_guide.dart';
+import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/utils/datetime/day.dart';
+import 'package:mockito/mockito.dart';
+
+import '../../helper/fake.dart';
+import '../../helper/ignore_render_flex_overflow.dart';
+import '../../helper/mock.mocks.dart';
 
 /// 2020-09-18 まで服用済みの 28 錠のピルシート 1 枚のピルシートグループ
 PillSheetGroup buildPillSheetGroup() {
@@ -27,7 +39,69 @@ PillSheetGroup buildPillSheetGroup() {
   );
 }
 
+/// 2020-09-01 に始まる 28 錠のピルシート 1 枚で、[lastTakenDate] まで服用済み、[restDurations] の服用お休みを持つピルシートグループ
+PillSheetGroup buildPillSheetGroupWith(
+    {required DateTime lastTakenDate,
+    required List<RestDuration> restDurations}) {
+  return PillSheetGroup(
+    id: 'group_id',
+    pillSheetIDs: ['pill_sheet_id'],
+    pillSheets: [
+      PillSheet.v1(
+        id: 'pill_sheet_id',
+        groupIndex: 0,
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: DateTime.parse('2020-09-01'),
+        lastTakenDate: lastTakenDate,
+        createdAt: DateTime.parse('2020-09-01'),
+        restDurations: restDurations,
+      ),
+    ],
+    createdAt: DateTime.parse('2020-09-01'),
+    pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+  );
+}
+
+/// [pillSheetGroup] で [AIGuidePage] を開き、入力欄に文章を入れて読み取るボタンを押した後の画面にする。
+/// 端末内の言語モデルの代わりに、[requestAIGuideAnswer] が返す答え (または投げるエラー) を使う。
+/// 開いた先の画面のピルシートの枠の 1px のはみ出しは無視する
+Future<void> submitAIGuidePage(
+  WidgetTester tester, {
+  required PillSheetGroup pillSheetGroup,
+  required Future<Map<String, dynamic>> Function({required String text})
+      requestAIGuideAnswer,
+}) async {
+  tester.view.physicalSize = const Size(1200, 2400);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        requestAIGuideAnswerProvider.overrideWithValue(requestAIGuideAnswer)
+      ],
+      child: MaterialApp(
+        home: AIGuidePage(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.pillSheets[0]),
+      ),
+    ),
+  );
+  await tester.enterText(find.byType(TextField), '文章');
+  await tester.pump();
+  await runIgnoringRenderFlexOverflow(() async {
+    await tester.tap(find.byType(PrimaryButton));
+    await tester.pumpAndSettle();
+  });
+}
+
 void main() {
+  setUp(() {
+    analytics = FakeAnalytics();
+    final mockTodayRepository = MockTodayService();
+    todayRepository = mockTodayRepository;
+    when(mockTodayRepository.now()).thenReturn(DateTime.parse('2020-09-19'));
+  });
+
   group('AIGuidePage', () {
     testWidgets('開いた直後は、入力欄が理由の表示なしで出て、入力欄が空のため読み取るボタンは押せない', (
       WidgetTester tester,
@@ -96,6 +170,111 @@ void main() {
         tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
         isNull,
       );
+    });
+  });
+
+  group('AIGuidePage の読み取った後の画面', () {
+    testWidgets('今日飲むピル番号の変更を読み取った時は、このページを置き換えて番号の変更ページを開く',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
+        requestAIGuideAnswer: ({required String text}) async =>
+            {'operation': 'changeTodayPillNumber', 'pillNumberInPillSheet': 15},
+      );
+
+      expect(find.byType(SettingTodayPillNumberPage), findsOneWidget);
+      expect(find.byType(AIGuidePage), findsNothing);
+    });
+
+    testWidgets('服用お休みの開始を読み取った時は、服用お休みの確認ダイアログを開く',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
+        requestAIGuideAnswer: ({required String text}) async => {
+          'operation': 'beginRestDuration',
+          'endKind': 'dayCount',
+          'dayCount': 5
+        },
+      );
+
+      expect(find.byType(RecordPageRestDurationDialog), findsOneWidget);
+      expect(
+          tester
+              .widget<RecordPageRestDurationDialog>(
+                  find.byType(RecordPageRestDurationDialog))
+              .initialEndDate,
+          DateTime.parse('2020-09-24'));
+    });
+
+    testWidgets('服用お休みの開始を読み取っても、今日のピルを飲み終えている時は服用お休みを始められない説明のダイアログを開く',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+            lastTakenDate: DateTime.parse('2020-09-19'), restDurations: []),
+        requestAIGuideAnswer: ({required String text}) async =>
+            {'operation': 'beginRestDuration', 'endKind': 'notSpecified'},
+      );
+
+      expect(find.byType(InvalidAlreadyTakenPillDialog), findsOneWidget);
+      expect(find.byType(RecordPageRestDurationDialog), findsNothing);
+    });
+
+    testWidgets('服用お休み中に服用の再開を読み取った時は、服用再開の確認ダイアログを開く',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+          lastTakenDate: DateTime.parse('2020-09-17'),
+          restDurations: [
+            RestDuration(
+                id: 'rest_duration_id',
+                beginDate: DateTime.parse('2020-09-18'),
+                createdDate: DateTime.parse('2020-09-18'))
+          ],
+        ),
+        requestAIGuideAnswer: ({required String text}) async =>
+            {'operation': 'endRestDuration'},
+      );
+
+      expect(find.byType(AIGuideResumeTakingConfirmDialog), findsOneWidget);
+    });
+
+    testWidgets('当てはめられない答えの時は、ページに留まり入力欄の下に理由を出す',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
+        requestAIGuideAnswer: ({required String text}) async =>
+            {'operation': 'unsupported'},
+      );
+
+      expect(find.byType(AIGuidePage), findsOneWidget);
+      expect(
+          tester
+              .widget<TextField>(find.byType(TextField))
+              .decoration
+              ?.errorText,
+          isNotNull);
+    });
+
+    testWidgets('モデルの呼び出しが失敗した時は、エラーのアラートを出してページに留まる',
+        (WidgetTester tester) async {
+      await submitAIGuidePage(
+        tester,
+        pillSheetGroup: buildPillSheetGroupWith(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
+        requestAIGuideAnswer: ({required String text}) async =>
+            throw Exception('model is not ready'),
+      );
+
+      expect(find.byType(ErrorAlert), findsOneWidget);
+      expect(find.byType(AIGuidePage), findsOneWidget);
     });
   });
 

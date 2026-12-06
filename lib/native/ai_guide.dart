@@ -4,8 +4,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/native/channel.dart';
 
-/// 文章から操作を読み取る端末内の言語モデル (ios/Runner/AIGuide.swift) を、今この端末で使えるか
-final isAIGuideAvailableProvider = FutureProvider(
+/// 文章から操作を読み取る端末内の言語モデル (ios/Runner/AIGuide.swift) を、今この端末で使えるか。
+/// モデルの準備の完了や Apple Intelligence の有効・無効の切り替えで変わるため、読む画面が閉じたら捨て、次に開いた時に読み直す
+final isAIGuideAvailableProvider = FutureProvider.autoDispose(
   (ref) => isAIGuideAvailable(),
 );
 

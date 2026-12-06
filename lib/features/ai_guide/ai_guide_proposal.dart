@@ -71,13 +71,13 @@ AIGuideProposal aiGuideProposal({
           : pillSheetGroup.pillSheetAppearanceMode.isSequential
               ? pillSheetTypes.indexed
                   .where(
-                    (pillSheetType) =>
+                    (indexedPillSheetType) =>
                         pillNumber <=
                         summarizedPillCountWithPillSheetTypesToIndex(
                               pillSheetTypes: pillSheetTypes,
-                              toIndex: pillSheetType.$1,
+                              toIndex: indexedPillSheetType.$1,
                             ) +
-                            pillSheetType.$2.totalCount,
+                            indexedPillSheetType.$2.totalCount,
                   )
                   .firstOrNull
                   ?.$1

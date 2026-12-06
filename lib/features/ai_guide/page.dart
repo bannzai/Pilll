@@ -119,7 +119,8 @@ class AIGuidePage extends HookConsumerWidget {
                               :final pillSheetPageIndex,
                               :final pillNumberInPillSheet,
                             ):
-                            Navigator.of(context).push(
+                            // このページを置き換えて開く。番号を変えた後にこのページへ戻ると、開いた時点のピルシートの値のまま次の読み取りを検証・保存してしまうため
+                            Navigator.of(context).pushReplacement(
                               SettingTodayPillNumberPageRoute.route(
                                 pillSheetGroup: pillSheetGroup,
                                 activePillSheet: activePillSheet,
