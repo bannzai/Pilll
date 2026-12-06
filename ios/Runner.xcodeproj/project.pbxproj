@@ -19,6 +19,7 @@
 		2057C1CE2E7E8FA000FDE215 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2057C1CD2E7E8FA000FDE215 /* AppIntent.swift */; };
 		2057C1CF2E7E902100FDE215 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2057C1CD2E7E8FA000FDE215 /* AppIntent.swift */; };
 		2166A0022F00000000000001 /* RecordPillIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2166A0012F00000000000001 /* RecordPillIntent.swift */; };
+		2209A0022F00000000000001 /* AIGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2209A0012F00000000000001 /* AIGuide.swift */; };
 		2166A0042F00000000000001 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2166A0032F00000000000001 /* AppShortcuts.strings */; };
 		2166A0062F00000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2166A0052F00000000000001 /* Localizable.xcstrings */; };
 		207DA16628B1148700CD6C34 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2006A7C428B0BB670066E4DD /* WidgetKit.framework */; };
@@ -103,6 +104,7 @@
 		2057C1C62E7E891C00FDE215 /* WidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetBundle.swift; sourceTree = "<group>"; };
 		2057C1CD2E7E8FA000FDE215 /* AppIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntent.swift; sourceTree = "<group>"; };
 		2166A0012F00000000000001 /* RecordPillIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordPillIntent.swift; sourceTree = "<group>"; };
+		2209A0012F00000000000001 /* AIGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIGuide.swift; sourceTree = "<group>"; };
 		2166A0072F00000000000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		2166A0082F00000000000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		2166A0052F00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -272,6 +274,7 @@
 				20547DFA2E7A766700E9E046 /* AlarmKitManager.swift */,
 				2057C1CD2E7E8FA000FDE215 /* AppIntent.swift */,
 				2166A0012F00000000000001 /* RecordPillIntent.swift */,
+				2209A0012F00000000000001 /* AIGuide.swift */,
 				2166A0032F00000000000001 /* AppShortcuts.strings */,
 				2166A0052F00000000000001 /* Localizable.xcstrings */,
 				2002EF772CB3E1860076D2FB /* ShareToSNS.swift */,
@@ -514,6 +517,7 @@
 				208DC3A12BF1AF4300E7F7AF /* AppTrackingTransparency.swift in Sources */,
 				2057C1CE2E7E8FA000FDE215 /* AppIntent.swift in Sources */,
 				2166A0022F00000000000001 /* RecordPillIntent.swift in Sources */,
+				2209A0022F00000000000001 /* AIGuide.swift in Sources */,
 				2002EF782CB3E1860076D2FB /* ShareToSNS.swift in Sources */,
 				1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */,
 				2006A7E328B0CE210066E4DD /* Const.swift in Sources */,
