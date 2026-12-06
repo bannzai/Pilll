@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Davet bağlantısını partnerinize gönderin. Partneriniz bağlantıyı açıp mesajı değiştirmeden LINE üzerinden gönderdiğinde bağlantınız kurulacak. Bağlantı 30 dakika sonra geçersiz olur.",
   "partnerLineNotificationInviteShareText": "Bu, Pilll'den bir davet. Lütfen aşağıdaki bağlantıyı açın ve olduğu gibi LINE üzerinden gönderin.\n{url}",
   "partnerLineNotificationRefresh": "Bağlantı durumunu yenileyin",
-  "partnerLineNotificationUnlink": "Bağlantıyı kaldırın"
+  "partnerLineNotificationUnlink": "Bağlantıyı kaldırın",
+  "partnerLineNotificationUnlinkConfirmTitle": "Partnerinizle bağlantıyı kaldırmak istiyor musunuz?"
 }

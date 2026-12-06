@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "សូមផ្ញើតំណអញ្ជើញទៅដៃគូរបស់អ្នក។ នៅពេលដៃគូបើកតំណ ហើយផ្ញើសារដដែលតាម LINE គណនីរបស់អ្នកទាំងពីរនឹងត្រូវបានភ្ជាប់។ តំណនឹងផុតកំណត់ក្រោយ 30 នាទី។",
   "partnerLineNotificationInviteShareText": "នេះជាការអញ្ជើញពី Pilll។ សូមបើកតំណខាងក្រោម ហើយផ្ញើតំណនេះតាម LINE ដោយមិនកែប្រែ។\n{url}",
   "partnerLineNotificationRefresh": "ធ្វើបច្ចុប្បន្នភាពស្ថានភាពភ្ជាប់",
-  "partnerLineNotificationUnlink": "ផ្តាច់ការភ្ជាប់"
+  "partnerLineNotificationUnlink": "ផ្តាច់ការភ្ជាប់",
+  "partnerLineNotificationUnlinkConfirmTitle": "តើអ្នកចង់ផ្តាច់ការភ្ជាប់ជាមួយដៃគូរបស់អ្នកទេ?"
 }

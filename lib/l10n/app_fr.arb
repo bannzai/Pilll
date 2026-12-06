@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Envoyez le lien d’invitation à votre partenaire. Dès que cette personne ouvre le lien et envoie le message tel quel sur LINE, vous êtes connectés. Le lien expire au bout de 30 minutes.",
   "partnerLineNotificationInviteShareText": "Voici une invitation de Pilll. Ouvrez le lien ci-dessous, puis envoyez-le tel quel sur LINE.\n{url}",
   "partnerLineNotificationRefresh": "Actualiser l’état de la connexion",
-  "partnerLineNotificationUnlink": "Dissocier"
+  "partnerLineNotificationUnlink": "Dissocier",
+  "partnerLineNotificationUnlinkConfirmTitle": "Voulez-vous mettre fin à la connexion avec votre partenaire ?"
 }

@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Saada kutselink oma partnerile. Kui partner avab lingi ja saadab sõnumi muutmata kujul LINE'i kaudu, ühendatakse teid. Link aegub 30 minuti pärast.",
   "partnerLineNotificationInviteShareText": "See on kutse Pilllilt. Ava allolev link ja saada see muutmata kujul LINE'i kaudu.\n{url}",
   "partnerLineNotificationRefresh": "Värskenda ühenduse olekut",
-  "partnerLineNotificationUnlink": "Eemalda ühendus"
+  "partnerLineNotificationUnlink": "Eemalda ühendus",
+  "partnerLineNotificationUnlinkConfirmTitle": "Kas soovid katkestada ühenduse oma partneriga?"
 }

@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Trimite linkul de invitație partenerului tău. Când deschide linkul și trimite mesajul neschimbat prin LINE, veți fi conectați. Linkul expiră după 30 de minute.",
   "partnerLineNotificationInviteShareText": "Aceasta este o invitație de la Pilll. Deschide linkul de mai jos și trimite-l nemodificat prin LINE.\n{url}",
   "partnerLineNotificationRefresh": "Actualizează starea conexiunii",
-  "partnerLineNotificationUnlink": "Deconectează"
+  "partnerLineNotificationUnlink": "Deconectează",
+  "partnerLineNotificationUnlinkConfirmTitle": "Vrei să întrerupi conectarea cu partenerul?"
 }

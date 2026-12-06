@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Invia il link di invito al tuo partner. Quando apre il link e invia il messaggio così com'è tramite LINE, sarete collegati. Il link scade dopo 30 minuti.",
   "partnerLineNotificationInviteShareText": "Questo è un invito da Pilll. Apri il link qui sotto e invialo così com'è su LINE.\n{url}",
   "partnerLineNotificationRefresh": "Aggiorna lo stato del collegamento",
-  "partnerLineNotificationUnlink": "Scollega"
+  "partnerLineNotificationUnlink": "Scollega",
+  "partnerLineNotificationUnlinkConfirmTitle": "Vuoi interrompere il collegamento con il tuo partner?"
 }

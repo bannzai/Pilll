@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Send invitationslinket til din partner. Når din partner åbner linket og sender beskeden uændret via LINE, bliver I forbundet. Linket udløber efter 30 minutter.",
   "partnerLineNotificationInviteShareText": "Dette er en invitation fra Pilll. Åbn linket nedenfor, og send det, som det er, via LINE.\n{url}",
   "partnerLineNotificationRefresh": "Opdater forbindelsesstatus",
-  "partnerLineNotificationUnlink": "Fjern forbindelsen"
+  "partnerLineNotificationUnlink": "Fjern forbindelsen",
+  "partnerLineNotificationUnlinkConfirmTitle": "Vil du afbryde forbindelsen til din partner?"
 }

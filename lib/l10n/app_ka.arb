@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "გაუგზავნეთ პარტნიორს მოწვევის ბმული. როცა პარტნიორი გახსნის ბმულს და შეტყობინებას უცვლელად გაგზავნის LINE-ით, ანგარიშები დაუკავშირდება ერთმანეთს. ბმული 30 წუთში გაუქმდება.",
   "partnerLineNotificationInviteShareText": "ეს არის მოწვევა Pilll-ისგან. გთხოვთ, გახსნათ ქვემოთ მოცემული ბმული და უცვლელად გაგზავნოთ LINE-ით.\n{url}",
   "partnerLineNotificationRefresh": "კავშირის სტატუსის განახლება",
-  "partnerLineNotificationUnlink": "კავშირის გაუქმება"
+  "partnerLineNotificationUnlink": "კავშირის გაუქმება",
+  "partnerLineNotificationUnlinkConfirmTitle": "გსურთ პარტნიორთან კავშირის გაწყვეტა?"
 }

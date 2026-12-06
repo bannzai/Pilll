@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Nosūtiet uzaicinājuma saiti savam partnerim. Kad partneris atvērs saiti un nosūtīs ziņojumu bez izmaiņām, izmantojot LINE, jūsu konti tiks savienoti. Saite būs derīga 30 minūtes.",
   "partnerLineNotificationInviteShareText": "Šis ir uzaicinājums no Pilll. Lūdzu, atveriet tālāk norādīto saiti un nosūtiet to bez izmaiņām, izmantojot LINE.\n{url}",
   "partnerLineNotificationRefresh": "Atjauniniet savienojuma statusu",
-  "partnerLineNotificationUnlink": "Atvienot"
+  "partnerLineNotificationUnlink": "Atvienot",
+  "partnerLineNotificationUnlinkConfirmTitle": "Vai vēlaties pārtraukt saikni ar partneri?"
 }

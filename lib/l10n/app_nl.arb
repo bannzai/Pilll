@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Stuur de uitnodigingslink naar je partner. Zodra je partner de link opent en het bericht ongewijzigd via LINE verstuurt, worden jullie gekoppeld. De link verloopt na 30 minuten.",
   "partnerLineNotificationInviteShareText": "Dit is een uitnodiging van Pilll. Open de link hieronder en stuur die ongewijzigd via LINE.\n{url}",
   "partnerLineNotificationRefresh": "Verbindingsstatus vernieuwen",
-  "partnerLineNotificationUnlink": "Ontkoppelen"
+  "partnerLineNotificationUnlink": "Ontkoppelen",
+  "partnerLineNotificationUnlinkConfirmTitle": "Wil je de koppeling met je partner verbreken?"
 }

@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "لینک دعوت را برای شریک زندگی‌تان بفرستید. وقتی لینک را باز کند و پیام را بدون تغییر در LINE بفرستد، ارتباط برقرار می‌شود. اعتبار لینک پس از ۳۰ دقیقه تمام می‌شود.",
   "partnerLineNotificationInviteShareText": "این دعوت‌نامه‌ای از Pilll است. لطفاً پیوند زیر را باز کنید و همان‌طور که هست از طریق LINE بفرستید.\n{url}",
   "partnerLineNotificationRefresh": "به‌روزرسانی وضعیت اتصال",
-  "partnerLineNotificationUnlink": "لغو پیوند"
+  "partnerLineNotificationUnlink": "لغو پیوند",
+  "partnerLineNotificationUnlinkConfirmTitle": "می‌خواهید ارتباط با شریک زندگی‌تان را قطع کنید؟"
 }

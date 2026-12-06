@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Hãy gửi liên kết mời cho bạn đời của bạn. Khi người ấy mở liên kết và gửi nguyên tin nhắn qua LINE, hai người sẽ được kết nối. Liên kết hết hạn sau 30 phút.",
   "partnerLineNotificationInviteShareText": "Đây là lời mời từ Pilll. Vui lòng mở liên kết bên dưới và gửi nguyên như vậy qua LINE nhé.\n{url}",
   "partnerLineNotificationRefresh": "Cập nhật trạng thái liên kết",
-  "partnerLineNotificationUnlink": "Hủy liên kết"
+  "partnerLineNotificationUnlink": "Hủy liên kết",
+  "partnerLineNotificationUnlinkConfirmTitle": "Bạn có muốn ngắt kết nối với người đồng hành không?"
 }

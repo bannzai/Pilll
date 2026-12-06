@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "ಆಮಂತ್ರಣದ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ಕಳುಹಿಸಿ. ಸಂಗಾತಿ ಲಿಂಕ್ ತೆರೆದು ಸಂದೇಶವನ್ನು ಬದಲಾಯಿಸದೆ LINE ಮೂಲಕ ಕಳುಹಿಸಿದಾಗ, ನಿಮ್ಮಿಬ್ಬರ ಖಾತೆಗಳು ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತವೆ. ಲಿಂಕ್ 30 ನಿಮಿಷಗಳ ನಂತರ ಅಮಾನ್ಯವಾಗುತ್ತದೆ.",
   "partnerLineNotificationInviteShareText": "ಇದು Pilll ನಿಂದ ಬಂದ ಆಹ್ವಾನ. ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಲಿಂಕ್ ತೆರೆಯಿರಿ ಮತ್ತು ಅದನ್ನು ಬದಲಾಯಿಸದೆ LINE ಮೂಲಕ ಕಳುಹಿಸಿ.\n{url}",
   "partnerLineNotificationRefresh": "ಸಂಪರ್ಕದ ಸ್ಥಿತಿಯನ್ನು ನವೀಕರಿಸಿ",
-  "partnerLineNotificationUnlink": "ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ"
+  "partnerLineNotificationUnlink": "ಸಂಪರ್ಕ ಕಡಿತಗೊಳಿಸಿ",
+  "partnerLineNotificationUnlinkConfirmTitle": "ನಿಮ್ಮ ಸಂಗಾತಿಯೊಂದಿಗಿನ ಸಂಪರ್ಕವನ್ನು ಕಡಿತಗೊಳಿಸಲು ಬಯಸುವಿರಾ?"
 }

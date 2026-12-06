@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Nusiųskite kvietimo nuorodą partneriui. Kai partneris atidarys nuorodą ir išsiųs nepakeistą žinutę per LINE, būsite susieti. Nuoroda nustos galioti po 30 minučių.",
   "partnerLineNotificationInviteShareText": "Tai kvietimas iš Pilll. Atidarykite toliau pateiktą nuorodą ir išsiųskite ją nepakeistą per LINE.\n{url}",
   "partnerLineNotificationRefresh": "Atnaujinkite susiejimo būseną",
-  "partnerLineNotificationUnlink": "Atsieti"
+  "partnerLineNotificationUnlink": "Atsieti",
+  "partnerLineNotificationUnlinkConfirmTitle": "Ar norite nutraukti ryšį su partneriu?"
 }

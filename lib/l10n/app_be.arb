@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Дашліце партнёру спасылку з запрашэннем. Калі партнёр адкрые спасылку і адправіць паведамленне без змен праз LINE, вы будзеце звязаны. Спасылка стане несапраўднай праз 30 хвілін.",
   "partnerLineNotificationInviteShareText": "Гэта запрашэнне ад Pilll. Калі ласка, адкрыйце спасылку ніжэй і адпраўце яе праз LINE без змен.\n{url}",
   "partnerLineNotificationRefresh": "Абнавіць стан злучэння",
-  "partnerLineNotificationUnlink": "Адключыць сувязь"
+  "partnerLineNotificationUnlink": "Адключыць сувязь",
+  "partnerLineNotificationUnlinkConfirmTitle": "Хочаце спыніць сувязь з партнёрам?"
 }

@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Урилгын холбоосыг хамтрагчдаа илгээнэ үү. Хамтрагч тань холбоосыг нээж, зурвасыг өөрчлөлгүйгээр LINE-ээр илгээсний дараа та хоёр холбогдоно. Холбоосын хугацаа 30 минутын дараа дуусна.",
   "partnerLineNotificationInviteShareText": "Энэ бол Pilll-ээс ирсэн урилга юм. Доорх холбоосыг нээгээд өөрчлөлгүйгээр LINE-ээр илгээнэ үү.\n{url}",
   "partnerLineNotificationRefresh": "Холболтын төлөвийг шинэчилнэ үү",
-  "partnerLineNotificationUnlink": "Холболтыг салгах"
+  "partnerLineNotificationUnlink": "Холболтыг салгах",
+  "partnerLineNotificationUnlinkConfirmTitle": "Хамтрагчтайгаа холбогдсон холбоосыг салгах уу?"
 }

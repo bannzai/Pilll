@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Dəvət linkini tərəfdaşınıza göndərin. Tərəfdaşınız linki açıb mesajı dəyişmədən LINE vasitəsilə göndərdikdə hesablarınız əlaqələndiriləcək. Link 30 dəqiqədən sonra etibarsız olacaq.",
   "partnerLineNotificationInviteShareText": "Bu, Pilll-dən dəvətdir. Zəhmət olmasa, aşağıdakı keçidi açın və olduğu kimi LINE vasitəsilə göndərin.\n{url}",
   "partnerLineNotificationRefresh": "Bağlantı vəziyyətini yeniləyin",
-  "partnerLineNotificationUnlink": "Əlaqəni kəsin"
+  "partnerLineNotificationUnlink": "Əlaqəni kəsin",
+  "partnerLineNotificationUnlinkConfirmTitle": "Partnyorunuzla əlaqəni kəsmək istəyirsiniz?"
 }

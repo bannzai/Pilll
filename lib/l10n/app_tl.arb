@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Ipadala ang link ng imbitasyon sa inyong kapareha. Kapag binuksan niya ang link at ipinadala ang mensahe nang walang pagbabago sa LINE, magkakaugnay kayo. Mawawalan ng bisa ang link pagkalipas ng 30 minuto.",
   "partnerLineNotificationInviteShareText": "Imbitasyon po ito mula sa Pilll. Pakibuksan ang link sa ibaba at ipadala ito nang walang pagbabago sa LINE.\n{url}",
   "partnerLineNotificationRefresh": "Paki-refresh ang katayuan ng pagkakaugnay",
-  "partnerLineNotificationUnlink": "Alisin ang pagkakaugnay"
+  "partnerLineNotificationUnlink": "Alisin ang pagkakaugnay",
+  "partnerLineNotificationUnlinkConfirmTitle": "Gusto po ba ninyong alisin ang ugnayan sa inyong kapareha?"
 }

@@ -611,5 +611,6 @@
   "partnerLineNotificationInviteDescription": "Отправьте партнёру ссылку с приглашением. Когда партнёр откроет её и отправит сообщение без изменений через LINE, вы будете подключены друг к другу. Ссылка действует 30 минут.",
   "partnerLineNotificationInviteShareText": "Это приглашение от Pilll. Откройте ссылку ниже и отправьте её без изменений через LINE.\n{url}",
   "partnerLineNotificationRefresh": "Обновить состояние подключения",
-  "partnerLineNotificationUnlink": "Отвязать"
+  "partnerLineNotificationUnlink": "Отвязать",
+  "partnerLineNotificationUnlinkConfirmTitle": "Хотите отключить связь с партнёром?"
 }
