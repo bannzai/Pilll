@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "LINE દ્વારા તમારા સાથીને જાણ કરો",
   "partnerLineNotificationRowDescription": "તમે ગોળી લેવાનું ભૂલી જાઓ તે દિવસે અમે તમારા સાથીને LINE પર જાણ કરીશું",
   "partnerLineNotificationDescription": "સૂચનાના સમય સુધીમાં આજની ગોળી લીધી હોવાની નોંધ ન થઈ હોય, તો તમારા પાર્ટનરને LINE પર દિવસમાં એક સૂચના મોકલવામાં આવશે.",
-  "partnerLineNotificationTime": "સાથીને જાણ કરવાનો સમય"
+  "partnerLineNotificationTime": "સાથીને જાણ કરવાનો સમય",
+  "partnerLineNotificationTimeDescription": "આ સમય સુધી ગોળી લીધી હોવાની નોંધ ન હોય તો તમારા સાથીને જાણ કરવામાં આવશે."
 }

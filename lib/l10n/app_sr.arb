@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Обавестите партнера путем LINE",
   "partnerLineNotificationRowDescription": "На дан када не узмете пилулу, обавестићемо Вашег партнера преко LINE-а",
   "partnerLineNotificationDescription": "Ако до времена за обавештење није забележено узимање данашње пилуле, Вашем партнеру ћемо послати једно обавештење дневно преко LINE-а.",
-  "partnerLineNotificationTime": "Време за обавештавање партнера"
+  "partnerLineNotificationTime": "Време за обавештавање партнера",
+  "partnerLineNotificationTimeDescription": "Ако до овог времена узимање пилуле није забележено, обавестићемо Вашег партнера."
 }

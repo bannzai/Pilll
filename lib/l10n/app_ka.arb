@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "პარტნიორის შეტყობინება LINE-ით",
   "partnerLineNotificationRowDescription": "იმ დღეს, როცა აბის მიღება გამოგრჩებათ, თქვენს პარტნიორს LINE-ით შევატყობინებთ",
   "partnerLineNotificationDescription": "თუ შეტყობინების დროისთვის დღევანდელი აბის მიღება დაფიქსირებული არ არის, თქვენს პარტნიორს LINE-ში დღეში ერთი შეტყობინება გაეგზავნება.",
-  "partnerLineNotificationTime": "პარტნიორისთვის შეტყობინების დრო"
+  "partnerLineNotificationTime": "პარტნიორისთვის შეტყობინების დრო",
+  "partnerLineNotificationTimeDescription": "თუ ამ დროისთვის აბის მიღება არ იქნება ჩაწერილი, თქვენს პარტნიორს შევატყობინებთ."
 }

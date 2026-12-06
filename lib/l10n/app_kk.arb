@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Серігіңізге LINE арқылы хабарлаңыз",
   "partnerLineNotificationRowDescription": "Таблетканы қабылдауды ұмытып кеткен күні серігіңізге LINE арқылы хабарлаймыз",
   "partnerLineNotificationDescription": "Хабарлау уақытына дейін бүгінгі таблетканы қабылдау тіркелмесе, серіктесіңізге LINE арқылы күніне бір хабарлама жіберіледі.",
-  "partnerLineNotificationTime": "Серіктеске хабарлау уақыты"
+  "partnerLineNotificationTime": "Серіктеске хабарлау уақыты",
+  "partnerLineNotificationTimeDescription": "Осы уақытқа дейін таблетка қабылдау тіркелмесе, серігіңізге хабарлаймыз."
 }

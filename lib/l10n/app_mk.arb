@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Известување на партнерот преку LINE",
   "partnerLineNotificationRowDescription": "На денот кога ќе заборавите да ја земете таблета, ќе го известиме Вашиот партнер преку LINE",
   "partnerLineNotificationDescription": "Ако до времето за известување не е забележано земањето на денешната таблета, на Вашиот партнер ќе му испратиме едно известување дневно преку LINE.",
-  "partnerLineNotificationTime": "Време за известување на партнерот"
+  "partnerLineNotificationTime": "Време за известување на партнерот",
+  "partnerLineNotificationTimeDescription": "Ако до ова време нема запис за земена таблета, ќе го известиме Вашиот партнер."
 }

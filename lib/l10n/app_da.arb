@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Giv din partner besked via LINE",
   "partnerLineNotificationRowDescription": "Hvis du glemmer din p-pille, giver vi din partner besked via LINE samme dag",
   "partnerLineNotificationDescription": "Hvis dagens p-pille ikke er registreret ved beskedtidspunktet, sender vi én besked om dagen til din partner på LINE.",
-  "partnerLineNotificationTime": "Tidspunkt for besked til partner"
+  "partnerLineNotificationTime": "Tidspunkt for besked til partner",
+  "partnerLineNotificationTimeDescription": "Vi giver din partner besked, hvis du ikke har registreret din p-pille inden dette tidspunkt."
 }

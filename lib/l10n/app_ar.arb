@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "إبلاغ الشريك عبر LINE",
   "partnerLineNotificationRowDescription": "في اليوم الذي لا تتناولين فيه الحبة، نرسل إشعارا إلى شريككِ عبر LINE",
   "partnerLineNotificationDescription": "إذا لم يُسجَّل تناول حبة اليوم بحلول وقت الإشعار، فسنرسل إشعارًا واحدًا يوميًا إلى شريككِ عبر LINE.",
-  "partnerLineNotificationTime": "وقت إشعار الشريك"
+  "partnerLineNotificationTime": "وقت إشعار الشريك",
+  "partnerLineNotificationTimeDescription": "سنُبلغ شريككِ إذا لم يُسجَّل تناول الحبة بحلول هذا الوقت"
 }

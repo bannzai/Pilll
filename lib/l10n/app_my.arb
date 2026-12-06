@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "LINE မှတစ်ဆင့် လက်တွဲဖော်ကို အသိပေးရန်",
   "partnerLineNotificationRowDescription": "ဆေးလုံးသောက်ရန် မေ့သွားသည့်နေ့တွင် သင့်လက်တွဲဖော်ကို LINE မှတစ်ဆင့် အသိပေးပါမယ်",
   "partnerLineNotificationDescription": "အကြောင်းကြားချိန်ရောက်သည်အထိ ဒီနေ့ဆေးပြားသောက်ထားကြောင်း မှတ်တမ်းမရှိသေးပါက လက်တွဲဖော်၏ LINE သို့ တစ်နေ့လျှင် အကြောင်းကြားချက်တစ်ခု ပို့ပေးပါမယ်။",
-  "partnerLineNotificationTime": "လက်တွဲဖော်ကို အသိပေးမည့်အချိန်"
+  "partnerLineNotificationTime": "လက်တွဲဖော်ကို အသိပေးမည့်အချိန်",
+  "partnerLineNotificationTimeDescription": "ဒီအချိန်အထိ ဆေးပြားသောက်ထားကြောင်း မှတ်တမ်းမရှိသေးပါက သင့်လက်တွဲဖော်ကို အသိပေးပါမယ်။"
 }

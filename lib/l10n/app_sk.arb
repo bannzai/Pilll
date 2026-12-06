@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Upozornite partnera cez LINE",
   "partnerLineNotificationRowDescription": "V deň, keď si nevezmete tabletku, upozorníme vášho partnera cez LINE",
   "partnerLineNotificationDescription": "Ak do času upozornenia nebude zaznamenané užitie dnešnej tabletky, vášmu partnerovi pošleme jedno upozornenie denne cez LINE.",
-  "partnerLineNotificationTime": "Čas upozornenia partnera"
+  "partnerLineNotificationTime": "Čas upozornenia partnera",
+  "partnerLineNotificationTimeDescription": "Ak do tohto času nebude zaznamenané užitie tabletky, upozorníme vášho partnera."
 }

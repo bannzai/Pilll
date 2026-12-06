@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "แจ้งคู่ของคุณผ่าน LINE",
   "partnerLineNotificationRowDescription": "ในวันที่ลืมทานยา เราจะแจ้งให้คู่ของคุณทราบทาง LINE ค่ะ",
   "partnerLineNotificationDescription": "หากถึงเวลาแจ้งเตือนแล้วแต่ยังไม่มีบันทึกการทานยาเม็ดของวันนี้ ระบบจะส่งการแจ้งเตือนไปยัง LINE ของคู่ของคุณวันละหนึ่งครั้งค่ะ",
-  "partnerLineNotificationTime": "เวลาแจ้งคู่รัก"
+  "partnerLineNotificationTime": "เวลาแจ้งคู่รัก",
+  "partnerLineNotificationTimeDescription": "หากถึงเวลานี้แล้วยังไม่มีบันทึกการทานยา เราจะแจ้งให้คู่ของคุณทราบค่ะ"
 }

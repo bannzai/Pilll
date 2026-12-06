@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Njoftoni partnerin përmes LINE",
   "partnerLineNotificationRowDescription": "Ditën kur nuk e merrni pilulën, do ta njoftojmë partnerin tuaj përmes LINE",
   "partnerLineNotificationDescription": "Nëse marrja e pilulës së sotme nuk është regjistruar deri në orën e njoftimit, do t’i dërgojmë partnerit ose partneres suaj një njoftim në ditë në LINE.",
-  "partnerLineNotificationTime": "Ora për të njoftuar partnerin"
+  "partnerLineNotificationTime": "Ora për të njoftuar partnerin",
+  "partnerLineNotificationTimeDescription": "Nëse deri në këtë orë nuk është regjistruar marrja e pilulës, do të njoftojmë partnerin tuaj."
 }

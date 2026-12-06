@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Meddela din partner via LINE",
   "partnerLineNotificationRowDescription": "Om du glömmer ditt p-piller meddelar vi din partner via LINE samma dag",
   "partnerLineNotificationDescription": "Om dagens piller inte har registrerats när det är dags för aviseringen skickar vi en avisering per dag till din partner via LINE.",
-  "partnerLineNotificationTime": "Tid för att meddela din partner"
+  "partnerLineNotificationTime": "Tid för att meddela din partner",
+  "partnerLineNotificationTimeDescription": "Vi meddelar din partner om du inte har registrerat att du tagit pillret vid den här tiden."
 }

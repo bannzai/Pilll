@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Paziņojiet partnerim, izmantojot LINE",
   "partnerLineNotificationRowDescription": "Dienā, kad aizmirsīsiet iedzert tableti, informēsim jūsu partneri lietotnē LINE",
   "partnerLineNotificationDescription": "Ja līdz paziņojuma laikam šodienas tabletes lietošana nav atzīmēta, jūsu partnerim LINE nosūtīsim vienu paziņojumu dienā.",
-  "partnerLineNotificationTime": "Laiks paziņot partnerim"
+  "partnerLineNotificationTime": "Laiks paziņot partnerim",
+  "partnerLineNotificationTimeDescription": "Ja līdz šim laikam nebūs reģistrēta tabletes lietošana, paziņosim jūsu partnerim."
 }

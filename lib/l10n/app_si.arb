@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "LINE හරහා සහකරුට දැනුම් දෙන්න",
   "partnerLineNotificationRowDescription": "පෙත්ත ගැනීමට අමතක වූ දිනයේ, ඔබේ සහකරුට LINE හරහා දැනුම් දෙන්නෙමු",
   "partnerLineNotificationDescription": "දැනුම් දෙන වේලාව වන විට අද පෙත්ත ගත් බව සටහන් වී නොමැති නම්, ඔබේ සහකරුට හෝ සහකාරියට LINE ඔස්සේ දිනකට එක් දැනුම්දීමක් යවනු ලැබේ.",
-  "partnerLineNotificationTime": "සහකරුට දැනුම් දෙන වේලාව"
+  "partnerLineNotificationTime": "සහකරුට දැනුම් දෙන වේලාව",
+  "partnerLineNotificationTimeDescription": "මෙම වේලාව වන විට පෙත්ත ගත් බව සටහන් වී නොමැති නම්, ඔබේ සහකරුට හෝ සහකාරියට දැනුම් දෙන්නෙමු."
 }

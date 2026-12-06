@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Повідомити партнера через LINE",
   "partnerLineNotificationRowDescription": "У день, коли ви не приймете пігулку, ми повідомимо вашого партнера через LINE",
   "partnerLineNotificationDescription": "Якщо до часу сповіщення прийом сьогоднішньої пігулки не буде записано, ми надсилатимемо вашому партнеру одне сповіщення на день через LINE.",
-  "partnerLineNotificationTime": "Час сповіщення партнера"
+  "partnerLineNotificationTime": "Час сповіщення партнера",
+  "partnerLineNotificationTimeDescription": "Якщо до цього часу прийом пігулки не буде записано, ми повідомимо вашого партнера."
 }

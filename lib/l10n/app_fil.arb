@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Abisuhan ang kapareha ninyo sa LINE",
   "partnerLineNotificationRowDescription": "Sa araw na hindi ninyo nainom ang pildoras, aabisuhan namin ang partner ninyo sa LINE",
   "partnerLineNotificationDescription": "Kung hindi pa po nakatala ang pag-inom ninyo ng pill ngayong araw sa oras ng abiso, magpapadala kami ng isang abiso bawat araw sa LINE ng partner ninyo.",
-  "partnerLineNotificationTime": "Oras ng pag-abiso sa inyong kapareha"
+  "partnerLineNotificationTime": "Oras ng pag-abiso sa inyong kapareha",
+  "partnerLineNotificationTimeDescription": "Aabisuhan ang inyong partner kung wala pang tala ng pag-inom ng pildoras sa oras na ito."
 }

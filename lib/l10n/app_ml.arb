@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "LINE വഴി പങ്കാളിയെ അറിയിക്കുക",
   "partnerLineNotificationRowDescription": "ഗുളിക കഴിക്കാൻ മറന്ന ദിവസം നിങ്ങളുടെ പങ്കാളിയെ LINE വഴി അറിയിക്കും",
   "partnerLineNotificationDescription": "അറിയിപ്പ് നൽകേണ്ട സമയത്തിനുള്ളിൽ ഇന്നത്തെ ഗുളിക കഴിച്ചതായി രേഖപ്പെടുത്തിയിട്ടില്ലെങ്കിൽ, നിങ്ങളുടെ പങ്കാളിക്ക് LINE വഴി ദിവസത്തിൽ ഒരു അറിയിപ്പ് അയയ്ക്കും.",
-  "partnerLineNotificationTime": "പങ്കാളിയെ അറിയിക്കേണ്ട സമയം"
+  "partnerLineNotificationTime": "പങ്കാളിയെ അറിയിക്കേണ്ട സമയം",
+  "partnerLineNotificationTimeDescription": "ഈ സമയത്തിനകം ഗുളിക കഴിച്ചതായി രേഖപ്പെടുത്തിയിട്ടില്ലെങ്കിൽ പങ്കാളിയെ അറിയിക്കും."
 }

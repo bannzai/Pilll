@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "ለአጋርዎ በLINE ማሳወቅ",
   "partnerLineNotificationRowDescription": "ክኒን በማይወስዱበት ቀን ለአጋርዎ በLINE ማሳወቂያ እንልካለን",
   "partnerLineNotificationDescription": "የዛሬው ክኒን መወሰዱ እስከ ማሳወቂያው ሰዓት ካልተመዘገበ፣ ለአጋርዎ በLINE በቀን አንድ ጊዜ ማሳወቂያ ይላካል።",
-  "partnerLineNotificationTime": "ለአጋርዎ ማሳወቂያ ሰዓት"
+  "partnerLineNotificationTime": "ለአጋርዎ ማሳወቂያ ሰዓት",
+  "partnerLineNotificationTimeDescription": "በዚህ ሰዓት ክኒን መውሰድ ካልተመዘገበ፣ ለአጋርዎ እናሳውቃለን።"
 }

@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "اطلاع به شریک زندگی از طریق LINE",
   "partnerLineNotificationRowDescription": "روزی که مصرف قرص را فراموش کنید، از طریق LINE به شریک زندگی‌تان اطلاع می‌دهیم",
   "partnerLineNotificationDescription": "اگر مصرف قرص امروز تا زمان اعلان ثبت نشده باشد، روزی یک اعلان از طریق LINE برای شریک زندگی‌تان ارسال می‌شود.",
-  "partnerLineNotificationTime": "زمان اطلاع به شریک زندگی"
+  "partnerLineNotificationTime": "زمان اطلاع به شریک زندگی",
+  "partnerLineNotificationTimeDescription": "اگر تا این ساعت مصرف قرص ثبت نشده باشد، به شریک زندگی شما اطلاع می‌دهیم."
 }

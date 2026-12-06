@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Láta maka þinn vita í gegnum LINE",
   "partnerLineNotificationRowDescription": "Ef þú gleymir að taka pilluna látum við maka þinn vita í LINE þann dag",
   "partnerLineNotificationDescription": "Ef inntaka pillunnar í dag hefur ekki verið skráð þegar tilkynningartíminn rennur upp, sendum við maka þínum eina tilkynningu á dag í LINE.",
-  "partnerLineNotificationTime": "Tími til að láta maka vita"
+  "partnerLineNotificationTime": "Tími til að láta maka vita",
+  "partnerLineNotificationTimeDescription": "Við látum maka þinn vita ef ekki hefur verið skráð að pillan hafi verið tekin fyrir þennan tíma."
 }

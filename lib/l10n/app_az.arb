@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "Partnyorunuza LINE vasitəsilə bildirin",
   "partnerLineNotificationRowDescription": "Həbi qəbul etməyi unutduğunuz gün tərəfdaşınıza LINE vasitəsilə bildiriş göndəriləcək",
   "partnerLineNotificationDescription": "Bildiriş vaxtına qədər bugünkü həbi qəbul etdiyiniz qeyd olunmayıbsa, partnyorunuzun LINE hesabına gündə bir bildiriş göndəriləcək.",
-  "partnerLineNotificationTime": "Partnyora bildiriş vaxtı"
+  "partnerLineNotificationTime": "Partnyora bildiriş vaxtı",
+  "partnerLineNotificationTimeDescription": "Bu vaxta qədər həb qəbulunuz qeyd olunmayıbsa, tərəfdaşınıza xəbər verəcəyik."
 }

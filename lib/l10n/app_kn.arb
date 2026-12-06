@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "LINE ಮೂಲಕ ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಿಳಿಸಿ",
   "partnerLineNotificationRowDescription": "ನೀವು ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಮರೆತ ದಿನ, ನಿಮ್ಮ ಸಂಗಾತಿಗೆ LINE ಮೂಲಕ ತಿಳಿಸುತ್ತೇವೆ",
   "partnerLineNotificationDescription": "ಸೂಚನೆಯ ಸಮಯದೊಳಗೆ ಇಂದಿನ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡಿರುವುದು ದಾಖಲಾಗದಿದ್ದರೆ, ನಿಮ್ಮ ಸಂಗಾತಿಗೆ LINE ಮೂಲಕ ದಿನಕ್ಕೆ ಒಂದು ಸೂಚನೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
-  "partnerLineNotificationTime": "ಸಂಗಾತಿಗೆ ತಿಳಿಸುವ ಸಮಯ"
+  "partnerLineNotificationTime": "ಸಂಗಾತಿಗೆ ತಿಳಿಸುವ ಸಮಯ",
+  "partnerLineNotificationTimeDescription": "ಈ ಸಮಯದೊಳಗೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡ ದಾಖಲೆ ಇಲ್ಲದಿದ್ದರೆ ನಿಮ್ಮ ಸಂಗಾತಿಗೆ ತಿಳಿಸಲಾಗುತ್ತದೆ."
 }

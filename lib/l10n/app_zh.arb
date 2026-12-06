@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "通过LINE通知伴侣",
   "partnerLineNotificationRowDescription": "忘记服药的当天，我们会通过 LINE 通知你的伴侣",
   "partnerLineNotificationDescription": "如果到了通知时间还没有记录今天的服药情况，我们会每天通过 LINE 向你的伴侣发送一条通知。",
-  "partnerLineNotificationTime": "通知伴侣的时间"
+  "partnerLineNotificationTime": "通知伴侣的时间",
+  "partnerLineNotificationTimeDescription": "如果到这个时间还没有服药记录，我们会通知你的伴侣。"
 }

@@ -599,5 +599,6 @@
   "partnerLineNotificationTitle": "ແຈ້ງໃຫ້ຄູ່ຮັກຮູ້ຜ່ານ LINE",
   "partnerLineNotificationRowDescription": "ໃນມື້ທີ່ລືມກິນຢາເມັດ ພວກເຮົາຈະແຈ້ງໃຫ້ຄູ່ຂອງທ່ານຊາບຜ່ານ LINE ເດີ",
   "partnerLineNotificationDescription": "ຖ້າຍັງບໍ່ໄດ້ບັນທຶກການກິນຢາເມັດຂອງມື້ນີ້ເມື່ອເຖິງເວລາແຈ້ງເຕືອນ ຈະສົ່ງການແຈ້ງເຕືອນຫາຄູ່ຂອງທ່ານຜ່ານ LINE ມື້ລະເທື່ອ.",
-  "partnerLineNotificationTime": "ເວລາແຈ້ງໃຫ້ຄູ່ຮັກຮູ້"
+  "partnerLineNotificationTime": "ເວລາແຈ້ງໃຫ້ຄູ່ຮັກຮູ້",
+  "partnerLineNotificationTimeDescription": "ຈະແຈ້ງໃຫ້ຄູ່ຂອງທ່ານຊາບ ຖ້າຮອດເວລານີ້ແລ້ວຍັງບໍ່ມີບັນທຶກການກິນຢາເມັດ."
 }
