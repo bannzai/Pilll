@@ -120,7 +120,7 @@ class MockRecordScreen extends StatelessWidget {
               color: AppColors.white,
               child: Column(
                 children: [
-                  _statusBar(),
+                  const MockStatusBar(),
                   _header(),
                 ],
               ),
@@ -173,61 +173,6 @@ class MockRecordScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-
-  /// iOS のステータスバー相当。時刻はアップル慣例の 9:41 を使う。
-  Widget _statusBar() {
-    return SizedBox(
-      height: 54,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(32, 18, 32, 0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text('9:41', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: TextColor.main)),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                _signal(),
-                const SizedBox(width: 6),
-                _battery(),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  /// 電波強度バー（4 本）。
-  Widget _signal() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: List.generate(4, (i) {
-        return Container(
-          width: 3,
-          height: 5.0 + i * 2.5,
-          margin: const EdgeInsets.only(left: 1.5),
-          decoration: BoxDecoration(color: TextColor.main, borderRadius: BorderRadius.circular(1)),
-        );
-      }),
-    );
-  }
-
-  /// バッテリー表示。
-  Widget _battery() {
-    return Row(
-      children: [
-        Container(
-          width: 24,
-          height: 12,
-          padding: const EdgeInsets.all(2),
-          decoration: BoxDecoration(border: Border.all(color: TextColor.main, width: 1), borderRadius: BorderRadius.circular(3)),
-          child: Align(alignment: Alignment.centerLeft, child: Container(width: 15, color: TextColor.main)),
-        ),
-        Container(width: 2, height: 5, margin: const EdgeInsets.only(left: 1), decoration: const BoxDecoration(color: TextColor.main)),
-      ],
     );
   }
 
