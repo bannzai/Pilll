@@ -11,6 +11,8 @@ appId: com.mizuki.Ohashi.Pilll.dev
 # lifetime_offer フローと同じく座標 (point: "8%,8%") でタップし、戻った先の文言の表示で座標のずれを検知する。
 # takeScreenshot の保存先は maestro-e2e workflow が artifact に上げるディレクトリ (.github/scripts/maestro-e2e-run.sh の ARTIFACT_DIR)。
 # スクロールの待ち時間 (60000・waitToSettleTimeoutMs: 500) は、同じ設定画面をスクロールする add_pill_sheet_group フローと同じ値。
+# 入力の前に入力欄をタップし、入力の後に入れた文字が出ていることを確かめる。maestro-e2e run 47704961842 で、入力欄が自動で
+# フォーカスされる前に inputText が走り、文字が入らないまま「読み取る」を押していた (失敗時の画面で入力欄が 0/100 のまま)
 
 - launchApp:
     clearState: true
@@ -57,7 +59,9 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - assertVisible: "やりたいことを文章で書くと[\\s\\S]*"
 - assertVisible: "読み取る"
 - takeScreenshot: "maestro-artifacts/ai_guide/1_page"
+- tapOn: "例: 今日は15番にして"
 - inputText: "15"
+- assertVisible: "15"
 - tapOn: "読み取る"
 - extendedWaitUntil:
     visible: "ピル番号の変更"
@@ -76,7 +80,9 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - tapOn: "今日飲むピル番号の変更 \\(存在しない99番\\)"
 - waitForAnimationToEnd
+- tapOn: "例: 今日は15番にして"
 - inputText: "99"
+- assertVisible: "99"
 - tapOn: "読み取る"
 - extendedWaitUntil:
     visible: "その番号のピルはピルシートにありません"
@@ -92,7 +98,9 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - tapOn: "服用の再開"
 - waitForAnimationToEnd
+- tapOn: "例: 今日は15番にして"
 - inputText: "1"
+- assertVisible: "1"
 - tapOn: "読み取る"
 - extendedWaitUntil:
     visible: "服用お休み中ではありません"
@@ -107,7 +115,9 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - tapOn: "服用お休みの開始 \\(5日間\\)"
 - waitForAnimationToEnd
+- tapOn: "例: 今日は15番にして"
 - inputText: "5"
+- assertVisible: "5"
 - tapOn: "読み取る"
 # 行の見出しと日付は 1 つの要素の文字として読まれるため (maestro-e2e run 47616451225 では、ダイアログが出ているのに見出しだけの指定が一致しなかった)、後ろの日付まで含めて指定する。
 # 服用再開予定日が選択済みであること (「未設定」ではなく月/日が出ている) もここで確かめる
@@ -135,7 +145,9 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 - tapOn: "服用の再開"
 - waitForAnimationToEnd
+- tapOn: "例: 今日は15番にして"
 - inputText: "1"
+- assertVisible: "1"
 - tapOn: "読み取る"
 - extendedWaitUntil:
     visible: "服用を再開しますか？"
