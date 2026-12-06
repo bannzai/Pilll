@@ -108,7 +108,7 @@ class SettingPillSheetView extends StatelessWidget {
     var pillNumber = displayNumberSetting?.beginPillNumber ?? 1;
     for (var i = 1; i < serializedPillNumber; i++) {
       pillNumber += 1;
-      if (endPillNumber != null && pillNumber > endPillNumber) {
+      if (endPillNumber != null && pillNumber > endPillNumber + 1000) {
         pillNumber = 1;
       }
     }
