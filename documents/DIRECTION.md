@@ -32,6 +32,7 @@ launched_at: 2018-07-29   # 公開日 (YYYY-MM-DD)。App Store の初回公開�
 - [x] プレミアム (RevenueCat。ピルシート自動追加・クイックレコード等) と課金導線 (FeatureAppeal / lifetime offer / special offering)
 - [x] 問い合わせ・ストアレビュー依頼・リリースノート
 - [x] 1 日 2 回服用する薬の記録 (ジエノゲスト等。ピルシート追加時に服用回数を設定し、1 回ごとに記録する。202608.04.x で配布。`lib/features/release_note/release_note.dart`)
+- [x] 文章での入力 (やりたい操作を文章で書くと、端末内の言語モデルが読み取って既存の入力画面を開く。今日飲むピル番号の変更・服用お休みの開始・服用の再開。iOS 26 以降の Apple Intelligence 対応端末で日本語の表示の時だけ。bannzai/Pilll#2209、`lib/features/ai_guide/README.md`)
 - [ ] 連続服用モード (ヤーズフレックス等。シート番号とサイクル日数を分け、上限日数・休薬を扱う。方針 bannzai/PilllBackend#498、MVP1 仕様 bannzai/PilllBackend#499)
 - [ ] オンボーディングの改善 (課金導線の A/B テスト結果の反映。bannzai/PilllBackend#418)
 - [ ] AdMob メディエーション設定の見直し (bannzai/PilllBackend#419)
@@ -55,6 +56,7 @@ launched_at: 2018-07-29   # 公開日 (YYYY-MM-DD)。App Store の初回公開�
 | 2026-11-04 | 月日の書式の決定 (PR bannzai/Pilll#2050、bannzai/Pilll#2024) に根拠の記録が無いという夜間レビューの指摘 (bannzai/Pilll#2104) | ja の月日・曜日付き月日の表示は変えない。`DateTimeFormatter.monthAndDay` は ja 以外も月名にせず、各言語の数字の並び (es「29/10」・de「29.10.」) にする。ピルシートの日付表示モードの狭いセル (`PillSheetGroup.displayPillSheetDate`) と同じ関数を使うためで、record 画面の上部・服用お休みを始めるダイアログ (`record_page_rest_duration_dialog.dart`)・服用お休みの期間を手で変える画面 (`change_manual_rest_duration.dart`)・生理の記録ボタン・生理の一覧・リマインド通知のタイトルも同じ書式になる。record 画面の上部は「29/10 (jue)」とし、bannzai/Pilll#1990 の候補「29 de oct. (jue)」は採らない。#1990 は、数字だけの月日は地域によって月と日の順が曖昧になると指摘し、本文の「決定」で候補を採ると決めていたが、#2050 は狭いセルと同じ関数を使う作りを保って採らなかった。日本式の月日と各言語の曜日が混ざる表示は #2050 で解消したが、数字だけの月日の曖昧さの指摘は残る。record 画面の上部だけに専用の書式を足すのは同じ指摘が続く時に検討する。`monthAndWeekday` (生理予定日カード) は ja 以外を intl の `DateFormat.ABBR_MONTH_WEEKDAY_DAY` にする。es などは月名の省略形 (「sáb, 16 ene」) になり、ko (「1월 16일 (토)」)・zh (「1月16日周六」) はこの書式でも数字の月になる (値は `test/utils/formatter/date_time_formatter_test.dart` の `#monthAndWeekday` で固定)。bannzai/Pilll#1978 の候補「sáb, 16 de enero」の全形は採らない。同じ行のレイアウトを直した bannzai/Pilll#2019 の後でも行を長くしないため | agent |
 | 2026-11-11 | 判定日 2026-11-11 の判定 | 継続。判定基準の 5 指標 (App Store JP 平均評価・直近 14 日の ★1〜2 レビュー数・直近 14 日の FATAL クラッシュ issue 数・MRR・D7 リテンション) がすべて継続のしきい値を満たし、打ち切り条件には当たらない。MRR と D7 リテンションは継続のしきい値を下回っていないため転換の条件を判定しない。転換の条件で記録すると決めた直近 14 日の新規顧客の合計と初期設定の完了率は今回が初回の記録で、次の判定日からの比較に使う。指標の値は `documents/loop/metrics-2026-11-11.json` | agent |
 | 2026-11-25 | 判定日 2026-11-25 の判定 | 継続。判定基準の 5 指標 (App Store JP 平均評価・直近 14 日の ★1〜2 レビュー数・直近 14 日の FATAL クラッシュ issue 数・MRR・D7 リテンション) がすべて継続のしきい値を満たし、打ち切り条件には当たらない。MRR と D7 リテンションは前回の判定日より少し下がったが継続のしきい値を下回っていないため、転換の条件を判定しない。直近 14 日の新規顧客の合計は前回の判定日より下がった。前回の期間に 2026-10-17 から一時的に増えた日が入っていたためで、日ごとの値は 2026-10 前半と同じ水準に戻っている (dashboard の `data/pilll/new_customers.jsonl`)。初期設定の完了率はほぼ変わらない。指標の値は `documents/loop/metrics-2026-11-25.json` | agent |
+| 2026-12-06 | 文章での入力の実装 (bannzai/Pilll#2209。owner が調査結果のコメントを読んで実装を指示) | 最初の版は、調査結果のコメントで推奨した範囲 (今日飲むピル番号の変更と服用お休みを、文章の入力欄と確認の画面で。端末内のモデルで試作) で作る。モデルは Private Cloud Compute ではなく端末内のモデルを使う。Private Cloud Compute は Apple に申請して付けてもらう entitlement が無いと最初の送信で fatal error になるため。読み取った値は保存せず、既存の入力画面・確認ダイアログの初期値にして利用者が確定する。プレミアム限定にはせず全員に出す (開発者に API の費用がかからず、限定にする変更は後からできるため)。指示文と実測が日本語だけのため、日本語の表示の時だけ入口を出す | agent |
 
 ## agent に任せること
 
