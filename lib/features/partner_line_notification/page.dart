@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -118,7 +119,8 @@ class PartnerLineNotificationPage extends HookConsumerWidget {
                       child: Column(
                         children: [
                           Text(
-                            error.toString(),
+                            // FirebaseFunctionsException の toString はスタックトレースを含むため、サーバーが返した文だけを表示する
+                            error is FirebaseFunctionsException ? error.message ?? error.code : error.toString(),
                             style: const TextStyle(
                               fontFamily: FontFamily.japanese,
                               fontSize: 14,

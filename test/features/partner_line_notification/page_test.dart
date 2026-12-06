@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -125,6 +126,23 @@ void main() {
       expect(find.textContaining('連携を読み込めませんでした'), findsOneWidget);
       expect(find.byType(PrimaryButton), findsNothing);
       expect(find.byType(RedTextButton), findsNothing);
+    });
+  });
+
+  group('#Text FirebaseFunctionsException', () {
+    testWidgets('サーバーの関数がエラーを返したら、サーバーの文だけを表示し、スタックトレースを表示しない', (tester) async {
+      await tester.pumpWidget(subject(
+        partnerLineLinkedDateTime: () async => throw FirebaseFunctionsException(
+          code: 'internal',
+          message: 'パートナーとの連携を読み込めませんでした',
+          stackTrace: StackTrace.fromString('#0 stackTraceLine'),
+        ),
+        partnerNotificationMessage: null,
+      ));
+      await tester.pumpAndSettle();
+
+      expect(find.text('パートナーとの連携を読み込めませんでした'), findsOneWidget);
+      expect(find.textContaining('stackTraceLine'), findsNothing);
     });
   });
 
