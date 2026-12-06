@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Հրավիրեք Ձեր զուգընկերոջը",
   "partnerLineNotificationInviteDescription": "Հրավերի հղումն ուղարկեք Ձեր զուգընկերոջը։ Երբ նա բացի հղումը և հաղորդագրությունն առանց փոփոխության ուղարկի LINE-ով, կապը կհաստատվի։ Հղումը կդադարի գործել 30 րոպե անց։",
   "partnerLineNotificationInviteShareText": "Սա հրավեր է Pilll-ից։ Խնդրում ենք բացել ստորև նշված հղումը և այն առանց փոփոխության ուղարկել LINE-ով։\n{url}",
-  "partnerLineNotificationRefresh": "Թարմացնել կապի կարգավիճակը"
+  "partnerLineNotificationRefresh": "Թարմացնել կապի կարգավիճակը",
+  "partnerLineNotificationUnlink": "Անջատել կապը"
 }

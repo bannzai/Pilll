@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Partner einladen",
   "partnerLineNotificationInviteDescription": "Schick den Einladungslink an deine Partnerperson. Sobald sie den Link öffnet und die Nachricht unverändert über LINE sendet, werdet ihr verbunden. Der Link ist 30 Minuten gültig.",
   "partnerLineNotificationInviteShareText": "Du hast eine Einladung von Pilll erhalten. Öffne den Link unten und sende ihn unverändert über LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Verbindungsstatus aktualisieren"
+  "partnerLineNotificationRefresh": "Verbindungsstatus aktualisieren",
+  "partnerLineNotificationUnlink": "Verknüpfung aufheben"
 }

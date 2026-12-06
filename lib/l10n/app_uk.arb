@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Запросити партнера",
   "partnerLineNotificationInviteDescription": "Надішліть партнеру посилання із запрошенням. Коли партнер відкриє його й надішле повідомлення без змін через LINE, ви будете пов’язані. Термін дії посилання спливає через 30 хвилин.",
   "partnerLineNotificationInviteShareText": "Це запрошення від Pilll. Відкрийте посилання нижче та надішліть його без змін через LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Оновити стан підключення"
+  "partnerLineNotificationRefresh": "Оновити стан підключення",
+  "partnerLineNotificationUnlink": "Скасувати зв’язок"
 }

@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਸੱਦਾ ਦਿਓ",
   "partnerLineNotificationInviteDescription": "ਸੱਦੇ ਵਾਲਾ ਲਿੰਕ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਭੇਜੋ। ਸਾਥੀ ਲਿੰਕ ਖੋਲ੍ਹ ਕੇ ਸੁਨੇਹਾ ਬਿਨਾਂ ਬਦਲੇ LINE ਰਾਹੀਂ ਭੇਜੇ, ਤਾਂ ਤੁਸੀਂ ਦੋਵੇਂ ਜੁੜ ਜਾਓਗੇ। ਲਿੰਕ 30 ਮਿੰਟਾਂ ਬਾਅਦ ਅਵੈਧ ਹੋ ਜਾਵੇਗਾ।",
   "partnerLineNotificationInviteShareText": "ਇਹ Pilll ਵੱਲੋਂ ਸੱਦਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਦਿੱਤਾ ਲਿੰਕ ਖੋਲ੍ਹੋ ਅਤੇ ਇਸਨੂੰ ਬਿਨਾਂ ਬਦਲੇ LINE ਰਾਹੀਂ ਭੇਜੋ।\n{url}",
-  "partnerLineNotificationRefresh": "ਕਨੈਕਸ਼ਨ ਦੀ ਸਥਿਤੀ ਤਾਜ਼ਾ ਕਰੋ"
+  "partnerLineNotificationRefresh": "ਕਨੈਕਸ਼ਨ ਦੀ ਸਥਿਤੀ ਤਾਜ਼ਾ ਕਰੋ",
+  "partnerLineNotificationUnlink": "ਲਿੰਕ ਹਟਾਓ"
 }

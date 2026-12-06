@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "പങ്കാളിയെ ക്ഷണിക്കൂ",
   "partnerLineNotificationInviteDescription": "ക്ഷണ ലിങ്ക് നിങ്ങളുടെ പങ്കാളിക്ക് അയയ്ക്കൂ. പങ്കാളി ലിങ്ക് തുറന്ന് സന്ദേശം മാറ്റമില്ലാതെ LINE വഴി അയയ്ക്കുമ്പോൾ നിങ്ങൾ തമ്മിൽ ബന്ധിപ്പിക്കപ്പെടും. 30 മിനിറ്റിന് ശേഷം ലിങ്കിന്റെ കാലാവധി തീരും.",
   "partnerLineNotificationInviteShareText": "ഇത് Pilll-ൽ നിന്നുള്ള ക്ഷണമാണ്. താഴെയുള്ള ലിങ്ക് തുറന്ന് മാറ്റങ്ങളൊന്നും വരുത്താതെ LINE വഴി അയയ്ക്കൂ.\n{url}",
-  "partnerLineNotificationRefresh": "ബന്ധിപ്പിച്ച നില പുതുക്കൂ"
+  "partnerLineNotificationRefresh": "ബന്ധിപ്പിച്ച നില പുതുക്കൂ",
+  "partnerLineNotificationUnlink": "ബന്ധം വിച്ഛേദിക്കുക"
 }

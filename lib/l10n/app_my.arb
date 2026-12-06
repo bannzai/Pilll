@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "လက်တွဲဖော်ကို ဖိတ်ခေါ်ပါ",
   "partnerLineNotificationInviteDescription": "ဖိတ်ကြားချက်လင့်ခ်ကို သင့်အဖော်ထံ ပို့ပေးပါ။ အဖော်က လင့်ခ်ကိုဖွင့်ပြီး မက်ဆေ့ချ်ကို မပြောင်းလဲဘဲ LINE မှတစ်ဆင့် ပို့လိုက်ပါက ချိတ်ဆက်မှု ပြီးမြောက်ပါမယ်။ လင့်ခ်က မိနစ် 30 အကြာမှာ သက်တမ်းကုန်ပါမယ်။",
   "partnerLineNotificationInviteShareText": "ဒါက Pilll ကနေ ပို့တဲ့ ဖိတ်ကြားချက်ပါ။ ကျေးဇူးပြုပြီး အောက်က လင့်ခ်ကို ဖွင့်ပြီး ပြင်ဆင်မှုမလုပ်ဘဲ LINE ကနေ ပို့ပေးပါ။\n{url}",
-  "partnerLineNotificationRefresh": "ချိတ်ဆက်မှုအခြေအနေကို ပြန်လည်စစ်ဆေးပါ"
+  "partnerLineNotificationRefresh": "ချိတ်ဆက်မှုအခြေအနေကို ပြန်လည်စစ်ဆေးပါ",
+  "partnerLineNotificationUnlink": "ချိတ်ဆက်မှုဖြုတ်ရန်"
 }

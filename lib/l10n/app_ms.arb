@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Jemput pasangan anda",
   "partnerLineNotificationInviteDescription": "Sila hantar pautan jemputan kepada pasangan anda. Apabila pasangan anda membuka pautan dan menghantar mesej itu tanpa perubahan melalui LINE, anda berdua akan dihubungkan. Pautan tamat tempoh selepas 30 minit.",
   "partnerLineNotificationInviteShareText": "Ini jemputan daripada Pilll. Sila buka pautan di bawah dan hantarkannya tanpa perubahan melalui LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Kemas kini status sambungan"
+  "partnerLineNotificationRefresh": "Kemas kini status sambungan",
+  "partnerLineNotificationUnlink": "Nyahpaut"
 }

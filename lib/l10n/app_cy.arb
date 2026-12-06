@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Gwahodd eich partner",
   "partnerLineNotificationInviteDescription": "Anfonwch y ddolen wahodd at eich partner. Pan fydd eich partner yn agor y ddolen ac yn anfon y neges fel y mae drwy LINE, byddwch wedi'ch cysylltu. Bydd y ddolen yn dod i ben ar ôl 30 munud.",
   "partnerLineNotificationInviteShareText": "Dyma wahoddiad gan Pilll. Agorwch y ddolen isod a'i hanfon fel y mae drwy LINE, os gwelwch yn dda.\n{url}",
-  "partnerLineNotificationRefresh": "Adnewyddu statws y cysylltiad"
+  "partnerLineNotificationRefresh": "Adnewyddu statws y cysylltiad",
+  "partnerLineNotificationUnlink": "Datgysylltwch"
 }

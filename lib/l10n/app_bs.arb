@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Pozovite partnera",
   "partnerLineNotificationInviteDescription": "Pošaljite pozivni link svom partneru. Kada partner otvori link i pošalje poruku bez izmjena putem LINE-a, bit ćete povezani. Link ističe za 30 minuta.",
   "partnerLineNotificationInviteShareText": "Ovo je pozivnica iz aplikacije Pilll. Molimo Vas, otvorite poveznicu ispod i pošaljite je bez izmjena putem LINE-a.\n{url}",
-  "partnerLineNotificationRefresh": "Osvježite status povezivanja"
+  "partnerLineNotificationRefresh": "Osvježite status povezivanja",
+  "partnerLineNotificationUnlink": "Prekinite povezivanje"
 }

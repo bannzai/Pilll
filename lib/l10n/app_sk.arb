@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Pozvite partnera",
   "partnerLineNotificationInviteDescription": "Pošlite partnerovi pozývací odkaz. Keď partner otvorí odkaz a odošle správu bez zmien cez LINE, prepojíte sa. Platnosť odkazu vyprší o 30 minút.",
   "partnerLineNotificationInviteShareText": "Toto je pozvánka od Pilll. Otvorte odkaz nižšie a pošlite ho bez zmien cez LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Aktualizujte stav prepojenia"
+  "partnerLineNotificationRefresh": "Aktualizujte stav prepojenia",
+  "partnerLineNotificationUnlink": "Zrušiť prepojenie"
 }

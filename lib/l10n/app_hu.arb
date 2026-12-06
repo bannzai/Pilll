@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Hívd meg a párodat",
   "partnerLineNotificationInviteDescription": "Küldd el a meghívólinket a partnerednek. Ha megnyitja a linket, és a megjelenő üzenetet változtatás nélkül elküldi a LINE-on, létrejön a kapcsolat. A link 30 perc múlva lejár.",
   "partnerLineNotificationInviteShareText": "Ez egy meghívó a Pilll-től. Nyisd meg az alábbi linket, és küldd el változtatás nélkül a LINE-on.\n{url}",
-  "partnerLineNotificationRefresh": "Kapcsolat állapotának frissítése"
+  "partnerLineNotificationRefresh": "Kapcsolat állapotának frissítése",
+  "partnerLineNotificationUnlink": "Kapcsolat megszüntetése"
 }

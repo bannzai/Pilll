@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "เชิญคู่ของคุณ",
   "partnerLineNotificationInviteDescription": "ส่งลิงก์เชิญให้คู่ของคุณค่ะ เมื่อคู่ของคุณเปิดลิงก์แล้วส่งข้อความตามเดิมผ่าน LINE ระบบจะเชื่อมต่อให้ค่ะ ลิงก์จะหมดอายุใน 30 นาทีค่ะ",
   "partnerLineNotificationInviteShareText": "นี่คือคำเชิญจาก Pilll ค่ะ กรุณาเปิดลิงก์ด้านล่าง แล้วส่งต่อทาง LINE ตามที่แสดงไว้ได้เลยค่ะ\n{url}",
-  "partnerLineNotificationRefresh": "อัปเดตสถานะการเชื่อมต่อ"
+  "partnerLineNotificationRefresh": "อัปเดตสถานะการเชื่อมต่อ",
+  "partnerLineNotificationUnlink": "ยกเลิกการเชื่อมต่อ"
 }

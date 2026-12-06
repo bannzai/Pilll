@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "अपने साथी को आमंत्रित करें",
   "partnerLineNotificationInviteDescription": "आमंत्रण लिंक अपने साथी को भेजें। साथी लिंक खोलकर संदेश को बिना बदले LINE पर भेज दें, तो आप दोनों जुड़ जाएंगे। लिंक 30 मिनट बाद अमान्य हो जाएगा।",
   "partnerLineNotificationInviteShareText": "यह Pilll की ओर से आमंत्रण है। कृपया नीचे दिया गया लिंक खोलें और इसे बिना बदले LINE पर भेजें।\n{url}",
-  "partnerLineNotificationRefresh": "जुड़ाव की स्थिति रीफ़्रेश करें"
+  "partnerLineNotificationRefresh": "जुड़ाव की स्थिति रीफ़्रेश करें",
+  "partnerLineNotificationUnlink": "लिंक हटाएँ"
 }

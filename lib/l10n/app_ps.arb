@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "خپل ملګري ته بلنه ورکړئ",
   "partnerLineNotificationInviteDescription": "د بلنې لینک خپل ملګري ته ولېږئ. کله چې ملګری مو لینک پرانیزي او پیغام بې له بدلونه د LINE له لارې ولېږي، اړیکه به جوړه شي. لینک له 30 دقیقو وروسته اعتبار له لاسه ورکوي.",
   "partnerLineNotificationInviteShareText": "دا د Pilll له خوا بلنه ده. مهرباني وکړئ لاندې تړونی پرانیزئ او هماغسې یې د LINE له لارې ولېږئ.\n{url}",
-  "partnerLineNotificationRefresh": "د نښلون حالت تازه کړئ"
+  "partnerLineNotificationRefresh": "د نښلون حالت تازه کړئ",
+  "partnerLineNotificationUnlink": "اړیکه پرې کړئ"
 }

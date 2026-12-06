@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "አጋርዎን ይጋብዙ",
   "partnerLineNotificationInviteDescription": "የግብዣ አገናኙን ለአጋርዎ ይላኩ። አጋርዎ አገናኙን ከፍቶ መልዕክቱን ሳይቀይር በLINE ሲልክ፣ ግንኙነቱ ይመሠረታል። አገናኙ ከ30 ደቂቃ በኋላ ይሰረዛል።",
   "partnerLineNotificationInviteShareText": "ከPilll የተላከ ግብዣ ነው። እባክዎ ከታች ያለውን አገናኝ ይክፈቱና በLINE እንዳለ ይላኩ።\n{url}",
-  "partnerLineNotificationRefresh": "የግንኙነቱን ሁኔታ አድስ"
+  "partnerLineNotificationRefresh": "የግንኙነቱን ሁኔታ አድስ",
+  "partnerLineNotificationUnlink": "ግንኙነቱን ያቋርጡ"
 }

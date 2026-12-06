@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Convide sua parceria",
   "partnerLineNotificationInviteDescription": "Envie o link de convite para seu parceiro ou sua parceira. Quando a pessoa abrir o link e enviar a mensagem sem alterações pelo LINE, vocês serão conectados. O link expira em 30 minutos.",
   "partnerLineNotificationInviteShareText": "Este é um convite do Pilll. Abra o link abaixo e envie como está pelo LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Atualizar o status da conexão"
+  "partnerLineNotificationRefresh": "Atualizar o status da conexão",
+  "partnerLineNotificationUnlink": "Desvincular"
 }

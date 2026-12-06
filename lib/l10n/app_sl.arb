@@ -610,5 +610,6 @@
   "partnerLineNotificationInvite": "Povabite partnerja",
   "partnerLineNotificationInviteDescription": "Pošljite povezavo s povabilom partnerju. Ko partner odpre povezavo in pošlje sporočilo brez sprememb prek LINE, bosta povezana. Povezava poteče čez 30 minut.",
   "partnerLineNotificationInviteShareText": "To je povabilo iz aplikacije Pilll. Odprite spodnjo povezavo in jo nespremenjeno pošljite prek LINE.\n{url}",
-  "partnerLineNotificationRefresh": "Osvežite stanje povezave"
+  "partnerLineNotificationRefresh": "Osvežite stanje povezave",
+  "partnerLineNotificationUnlink": "Prekinite povezavo"
 }
