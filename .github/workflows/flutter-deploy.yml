@@ -283,7 +283,7 @@ jobs:
           done
 
       # bot token + chat.postMessage (slack-notification-setup の標準経路)。通知の失敗は配布の成否に影響させない
-      - name: Slack に配布の失敗を通知
+      - name: Slack に配布結果を通知
         if: always()
         continue-on-error: true
         env:
@@ -423,7 +423,7 @@ jobs:
         run: |
           rm -f "$ANDROID_KEYSTORE_PATH" "$RUNNER_TEMP/play-service-account.json" android/secret.properties || true
 
-      - name: Slack に配布の失敗を通知
+      - name: Slack に配布結果を通知
         if: always()
         continue-on-error: true
         env:
