@@ -44,8 +44,9 @@ void main() {
   }
 
   /// [pillSheetGroup] の 1 枚目を服用中のピルシートとして、ピル番号の変更のページを描画し終えるまで進める。保存の処理は Firestore に書かない mock に差し替える。
-  /// ページはピルシートを決まった高さ (PillSheetViewLayout.calcHeight) に置き、テストの文字 (Ahem) が端末の文字より大きいため、ピルシートの中で 1px はみ出したと報告される。
-  /// このテストが確かめるのは番号の文字で、はみ出しは端末の文字では起きない (snapshot の画像で確かめた) ため、描画の間だけ「A RenderFlex overflowed」の報告を除き、ほかの報告はそのまま失敗にする
+  /// ページのピルシートは決まった高さ (PillSheetViewLayout.calcHeight) で、中の番号とピルの並びがその高さからはみ出したと報告される。
+  /// はみ出しは表示番号の設定が無い時も同じで、この変更の前からある (snapshot の NotoSansJP の描画で 9px。はみ出した分はピルシートの下の余白 24px の中に描かれる)。
+  /// このテストが確かめるのは番号の文字のため、描画の間だけ「A RenderFlex overflowed」の報告を除き、ほかの報告はそのまま失敗にする
   Future<void> pumpPage(WidgetTester tester,
       {required PillSheetGroup pillSheetGroup}) async {
     final originalOnError = FlutterError.onError;
