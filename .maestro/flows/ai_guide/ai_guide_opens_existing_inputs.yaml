@@ -35,8 +35,10 @@ appId: com.mizuki.Ohashi.Pilll.dev
     timeout: 10000
 - waitForAnimationToEnd
 - tapOn: "追加"
+# 追加の後は記録画面の「飲んだ」が出るのを待つ。「追加」が消えるのを待つ形は maestro-e2e run 47717584235 で、
+# ピルシートが追加されて記録画面に戻っていたのに (失敗時の画面で確認) 時間切れになった
 - extendedWaitUntil:
-    notVisible: "追加"
+    visible: "飲んだ"
     timeout: 20000
 - waitForAnimationToEnd
 
