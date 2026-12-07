@@ -3,9 +3,11 @@ import 'dart:math';
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/provider/tick.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/error_log.dart';
+import 'package:pilll/utils/local_notification.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 class FakeUser extends Mock implements User {
@@ -108,3 +110,10 @@ class FakeTick extends Tick {
   @override
   DateTime build() => fakeDateTime;
 }
+
+/// 今日飲むピル番号の変更ページの表示だけを確かめるテストで使う差し替え。保存は行わないため、呼ばれない前提
+class FakeChangePillNumber extends Fake implements ChangePillNumber {}
+
+/// 今日飲むピル番号の変更ページの表示だけを確かめるテストで使う差し替え。通知の登録は行わないため、呼ばれない前提
+class FakeRegisterReminderLocalNotification extends Fake
+    implements RegisterReminderLocalNotification {}
