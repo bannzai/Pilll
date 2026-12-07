@@ -26,7 +26,7 @@ void main() {
 
   /// 2020-09-01 から始まる 28 錠のピルシート (グループの中の [groupIndex] 枚目)
   PillSheet pillSheet({required int groupIndex}) {
-    const sheetType = PillSheetType.pillsheet_28_0;
+    const pillSheetType = PillSheetType.pillsheet_28_0;
     return PillSheet.v1(
       id: firestoreIDGenerator(),
       groupIndex: groupIndex,
@@ -35,10 +35,10 @@ void main() {
       lastTakenDate: null,
       createdAt: now(),
       typeInfo: PillSheetTypeInfo(
-        dosingPeriod: sheetType.dosingPeriod,
-        name: sheetType.fullName,
-        totalCount: sheetType.totalCount,
-        pillSheetTypeReferencePath: sheetType.rawPath,
+        dosingPeriod: pillSheetType.dosingPeriod,
+        name: pillSheetType.fullName,
+        totalCount: pillSheetType.totalCount,
+        pillSheetTypeReferencePath: pillSheetType.rawPath,
       ),
     );
   }

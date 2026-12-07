@@ -100,17 +100,11 @@ class SettingPillSheetView extends StatelessWidget {
   }
 
   /// ピルシートグループの先頭から数えて [serializedPillNumber] 番目 (1 始まり) のピルの、連番の表示の番号を返す。
-  /// 記録画面の番号 (PillSheetGroup.pillNumbersForCyclicSequential) と同じく、表示番号の設定の始まりから数え、終わりの番号を超えたら 1 に戻す。
   /// 服用お休みでは 1 に戻さない。番号の変更を保存すると服用お休みが消える (ChangePillNumber が restDurations を空にする) ため、保存した後の記録画面の番号と揃う
   int _sequentialPillNumber({required int serializedPillNumber}) {
-    final endPillNumber = displayNumberSetting?.endPillNumber;
-    // 始まりの番号が無い時の 1 は、記録画面の番号を出す PillSheetGroup._pillNumbersForCyclicSequential の既定と揃えるため
-    var pillNumber = displayNumberSetting?.beginPillNumber ?? 1;
+    var pillNumber = firstCyclicSequentialPillNumber(displayNumberSetting: displayNumberSetting);
     for (var i = 1; i < serializedPillNumber; i++) {
-      pillNumber += 1;
-      if (endPillNumber != null && pillNumber > endPillNumber) {
-        pillNumber = 1;
-      }
+      pillNumber = nextCyclicSequentialPillNumber(previousPillNumber: pillNumber, displayNumberSetting: displayNumberSetting);
     }
     return pillNumber;
   }

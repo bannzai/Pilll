@@ -525,8 +525,6 @@ extension PillSheetGroupPillNumberDomain on PillSheetGroup {
   /// 開始番号、終了番号、服用お休み期間を考慮した番号付けを行う
   List<PillSheetGroupPillNumberDomainPillMarkValue> _pillNumbersForCyclicSequential({DateTime? estimatedEventCausingDate}) {
     List<PillSheetGroupPillNumberDomainPillMarkValue> pillMarks = [];
-    final beginPillNumber = displayNumberSetting?.beginPillNumber ?? 1;
-    final endPillNumber = displayNumberSetting?.endPillNumber;
     for (final pillSheet in pillSheets) {
       for (final date in pillSheet.buildDates(
         estimatedEventCausingDate: estimatedEventCausingDate,
@@ -537,11 +535,11 @@ extension PillSheetGroupPillNumberDomain on PillSheetGroup {
             PillSheetGroupPillNumberDomainPillMarkValue(
               pillSheet: pillSheet,
               date: date,
-              number: beginPillNumber,
+              number: firstCyclicSequentialPillNumber(displayNumberSetting: displayNumberSetting),
             ),
           );
         } else {
-          var number = pillMarks.last.number + 1;
+          var number = nextCyclicSequentialPillNumber(previousPillNumber: pillMarks.last.number, displayNumberSetting: displayNumberSetting);
           for (final restDuration in restDurations) {
             final endDate = restDuration.endDate;
             if (endDate != null) {
@@ -555,11 +553,6 @@ extension PillSheetGroupPillNumberDomain on PillSheetGroup {
             }
           }
 
-          if (endPillNumber != null && number > endPillNumber) {
-            // 終了番号が設定されていて、それを超えたら1番から始まる
-            // 終了番号が設定されてない場合にピルシートのピルの数をendPillNumberの代わりとして使用してはいけない。開始番号が10で、19番目のピルシートは29と表記すべきだから
-            number = 1;
-          }
           pillMarks.add(
             PillSheetGroupPillNumberDomainPillMarkValue(
               pillSheet: pillSheet,
@@ -852,6 +845,24 @@ class PillSheetGroupDisplayNumberSetting with _$PillSheetGroupDisplayNumberSetti
     Map<String, dynamic> json,
   ) =>
       _$PillSheetGroupDisplayNumberSettingFromJson(json);
+}
+
+/// 連番の表示 (sequential / cyclicSequential) で、ピルシートグループの最初のピルに付く番号を返す。
+/// 記録画面 (PillSheetGroup.pillNumbersForCyclicSequential) とピル番号の変更のページが同じ番号を出すため、両方からこの関数で求める
+int firstCyclicSequentialPillNumber({required PillSheetGroupDisplayNumberSetting? displayNumberSetting}) {
+  // 始まりの番号が無い時の 1 は、PillSheetGroupDisplayNumberSetting.beginPillNumber の「nullの場合は1から開始される」の取り決めのため
+  return displayNumberSetting?.beginPillNumber ?? 1;
+}
+
+/// 連番の表示で、番号が [previousPillNumber] のピルの次のピルに付く番号を返す。終わりの番号を超えたら 1 に戻す。
+/// 服用お休みの終わりで 1 に戻すことは含まない (服用お休みを数えるのは記録画面の PillSheetGroup.pillNumbersForCyclicSequential だけ)
+int nextCyclicSequentialPillNumber({required int previousPillNumber, required PillSheetGroupDisplayNumberSetting? displayNumberSetting}) {
+  final endPillNumber = displayNumberSetting?.endPillNumber;
+  // 終了番号が設定されてない場合にピルシートのピルの数をendPillNumberの代わりとして使用してはいけない。開始番号が10で、19番目のピルシートは29と表記すべきだから
+  if (endPillNumber != null && previousPillNumber + 1 > endPillNumber) {
+    return 1;
+  }
+  return previousPillNumber + 1;
 }
 
 /// ピルシートの表示モードを定義するenum
