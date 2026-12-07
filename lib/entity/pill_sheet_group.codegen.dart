@@ -851,7 +851,7 @@ class PillSheetGroupDisplayNumberSetting with _$PillSheetGroupDisplayNumberSetti
 /// 記録画面 (PillSheetGroup.pillNumbersForCyclicSequential) とピル番号の変更のページが同じ番号を出すため、両方からこの関数で求める
 int firstCyclicSequentialPillNumber({required PillSheetGroupDisplayNumberSetting? displayNumberSetting}) {
   // 始まりの番号が無い時の 1 は、PillSheetGroupDisplayNumberSetting.beginPillNumber の「nullの場合は1から開始される」の取り決めのため
-  return displayNumberSetting?.beginPillNumber ?? 1;
+  return displayNumberSetting?.endPillNumber != null ? 1 : displayNumberSetting?.beginPillNumber ?? 1;
 }
 
 /// 連番の表示で、番号が [previousPillNumber] のピルの次のピルに付く番号を返す。終わりの番号を超えたら 1 に戻す。
