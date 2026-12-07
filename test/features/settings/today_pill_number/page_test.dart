@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pilll/components/organisms/pill_mark/pill_mark_with_number_layout.dart';
+import 'package:pilll/components/organisms/pill_sheet/setting_pill_sheet_view.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -156,6 +158,16 @@ void main() {
         );
         expect(find.text("28"), findsWidgets);
         expect(find.text("29"), findsNothing);
+        // 1 枚目のピルシートの番号は、ピルの並び順に 10〜28、その後 1〜9 になる (最初のピルが 10、20 番目のピルが 1)
+        expect(
+          tester
+              .widgetList<PillMarkWithNumberLayout>(
+                find.descendant(of: find.byType(SettingPillSheetView).first, matching: find.byType(PillMarkWithNumberLayout)),
+              )
+              .map((layout) => (layout.pillNumber as Text).data)
+              .toList(),
+          [for (var pillNumber = 10; pillNumber <= 28; pillNumber++) "$pillNumber", for (var pillNumber = 1; pillNumber <= 9; pillNumber++) "$pillNumber"],
+        );
       });
     });
 

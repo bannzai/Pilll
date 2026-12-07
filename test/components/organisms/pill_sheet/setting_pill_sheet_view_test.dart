@@ -1,3 +1,4 @@
+import 'package:pilll/components/organisms/pill_mark/pill_mark_with_number_layout.dart';
 import 'package:pilll/components/organisms/pill_mark/pill_marks.dart';
 import 'package:pilll/components/organisms/pill_sheet/setting_pill_sheet_view.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -231,6 +232,11 @@ void main() {
         expect(find.text("1"), findsOneWidget);
         expect(find.text("9"), findsOneWidget);
         expect(find.text("29"), findsNothing);
+        // 番号はピルの並び順に、始まりの番号 10 から終わりの番号 28 まで、その後 1〜9 になる
+        expect(
+          tester.widgetList<PillMarkWithNumberLayout>(find.byType(PillMarkWithNumberLayout)).map((layout) => (layout.pillNumber as Text).data).toList(),
+          [for (var pillNumber = 10; pillNumber <= 28; pillNumber++) "$pillNumber", for (var pillNumber = 1; pillNumber <= 9; pillNumber++) "$pillNumber"],
+        );
       });
       testWidgets("2 枚目は 1 枚目の最後の 9 の続きの 10 から始まる", (
         WidgetTester tester,
@@ -249,6 +255,11 @@ void main() {
         expect(find.text("9"), findsOneWidget);
         expect(find.text("29"), findsNothing);
         expect(find.text("56"), findsNothing);
+        // 番号はピルの並び順に、始まりの番号 10 から終わりの番号 28 まで、その後 1〜9 になる
+        expect(
+          tester.widgetList<PillMarkWithNumberLayout>(find.byType(PillMarkWithNumberLayout)).map((layout) => (layout.pillNumber as Text).data).toList(),
+          [for (var pillNumber = 10; pillNumber <= 28; pillNumber++) "$pillNumber", for (var pillNumber = 1; pillNumber <= 9; pillNumber++) "$pillNumber"],
+        );
       });
     });
 
