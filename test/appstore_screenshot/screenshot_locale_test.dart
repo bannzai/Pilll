@@ -30,8 +30,8 @@ void main() {
     final cppCount =
         (allCppScreenshotLocales.length * 4 + 1) * screenshotsPerLocale;
 
-    expect(mainCount, 259);
-    expect(cppCount, 875);
-    expect(mainCount + cppCount, 1134);
+    expect(mainCount, 333);
+    expect(cppCount, 1125);
+    expect(mainCount + cppCount, 1458);
   });
 }

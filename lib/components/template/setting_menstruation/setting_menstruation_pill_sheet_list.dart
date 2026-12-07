@@ -57,6 +57,9 @@ class SettingMenstruationPillSheetList extends HookConsumerWidget {
                             pageIndex: pageIndex,
                             appearanceMode: appearanceMode,
                             pillSheetTypes: pillSheetTypes,
+                            // 生理の設定で選ぶ番号は、ピルシートグループの先頭から数えた錠数 (Setting.pillNumberForFromMenstruation) で、記録画面の表示番号ではない。
+                            // 表示番号の設定で数え直すと、選んだピルに出る番号と保存される値が食い違うため使わない
+                            displayNumberSetting: null,
                             selectedPillNumberIntoPillSheet: selectedPillNumber(
                               pageIndex,
                             ),
