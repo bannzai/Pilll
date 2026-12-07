@@ -128,9 +128,12 @@ appId: com.mizuki.Ohashi.Pilll.dev
     timeout: 10000
 - takeScreenshot: "maestro-artifacts/ai_guide/4_begin_rest_duration_5_days"
 - tapOn: "服用をお休みする"
+# 確定すると保存して先頭の画面 (設定タブ) まで戻る。2 秒で消える「服用お休みを開始しました」の表示は待たない
+# (maestro-e2e run 47722893671 で、設定タブに戻っていたのに表示を捉えられず失敗した)。服用お休みが始まったことは、
+# 次の場面で服用再開の確認ダイアログが開く (服用お休み中でないと開かない) ことで確かめる
 - extendedWaitUntil:
-    visible: "服用お休みを開始しました"
-    timeout: 20000
+    visible: "文章で入力する \\(AIガイド\\).*"
+    timeout: 30000
 - waitForAnimationToEnd
 
 # --- 服用の再開 (服用お休み中): 確認のダイアログが開き、確定すると服用お休みが終わる ---
@@ -157,5 +160,19 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - takeScreenshot: "maestro-artifacts/ai_guide/5_resume_taking_confirm"
 - tapOn: "服用再開"
 - extendedWaitUntil:
-    visible: "服用のお休み期間が終了しました"
-    timeout: 20000
+    visible: "文章で入力する \\(AIガイド\\).*"
+    timeout: 30000
+- waitForAnimationToEnd
+
+# --- 服用お休みが終わったことを確かめる: もう一度「服用の再開」を読み取ると、服用お休み中ではないと出る ---
+- tapOn: "文章で入力する \\(AIガイド\\).*"
+- waitForAnimationToEnd
+- tapOn: "服用の再開"
+- waitForAnimationToEnd
+- tapOn: "例: 今日は15番にして"
+- inputText: "1"
+- assertVisible: "1"
+- tapOn: "読み取る"
+- extendedWaitUntil:
+    visible: "服用お休み中ではありません"
+    timeout: 10000
