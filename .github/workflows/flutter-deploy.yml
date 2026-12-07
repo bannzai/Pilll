@@ -283,7 +283,7 @@ jobs:
           done
 
       # bot token + chat.postMessage (slack-notification-setup の標準経路)。通知の失敗は配布の成否に影響させない
-      - name: Slack に配布結果を通知
+      - name: Slack に配布の失敗を通知
         if: always()
         continue-on-error: true
         env:
@@ -297,10 +297,10 @@ jobs:
             exit 0
           fi
           if [ "$JOB_STATUS" = "success" ]; then
-            TEXT="✅ flutter-deploy iOS ${FLAVOR} 成功: build ${BUILD_NUMBER} (${GITHUB_REF_NAME}) を App Store Connect にアップロードしました: $RUN_URL"
-          else
-            TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+            echo "配布が成功したため Slack 通知をスキップしました"
+            exit 0
           fi
+          TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
@@ -423,7 +423,7 @@ jobs:
         run: |
           rm -f "$ANDROID_KEYSTORE_PATH" "$RUNNER_TEMP/play-service-account.json" android/secret.properties || true
 
-      - name: Slack に配布結果を通知
+      - name: Slack に配布の失敗を通知
         if: always()
         continue-on-error: true
         env:
@@ -437,10 +437,10 @@ jobs:
             exit 0
           fi
           if [ "$JOB_STATUS" = "success" ]; then
-            TEXT="✅ flutter-deploy Android ${FLAVOR} 成功: versionCode ${BUILD_NUMBER} (${GITHUB_REF_NAME}) を Google Play 内部テストにアップロードしました: $RUN_URL"
-          else
-            TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+            echo "配布が成功したため Slack 通知をスキップしました"
+            exit 0
           fi
+          TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
