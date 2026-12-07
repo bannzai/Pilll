@@ -83,6 +83,7 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
                       pillSheetAppearanceMode: pillSheetGroup.pillSheetAppearanceMode,
                       // 文章で入力するページから開いた時は、選択済みのピルのピルシートを最初に見せる。それ以外は今までどおり 1 枚目から見せる
                       initialPageIndex: initialSelectedPill?.pillSheetPageIndex ?? 0,
+                      displayNumberSetting: pillSheetGroup.displayNumberSetting,
                       selectedTodayPillNumberIntoPillSheet: (pageIndex) {
                         if (pillSheetPageIndexState.value != pageIndex) {
                           return null;

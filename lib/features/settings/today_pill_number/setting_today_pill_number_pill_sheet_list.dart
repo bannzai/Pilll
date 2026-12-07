@@ -17,6 +17,9 @@ class SettingTodayPillNumberPillSheetList extends HookConsumerWidget {
   /// 最初に表示するピルシートの index。選択済みのピルがあるピルシートを最初に見せるために渡す
   final int initialPageIndex;
 
+  /// 連番の表示の番号を記録画面と揃えるための、ピルシートグループの表示番号の設定
+  final PillSheetGroupDisplayNumberSetting? displayNumberSetting;
+
   const SettingTodayPillNumberPillSheetList({
     super.key,
     required this.pillSheetTypes,
@@ -24,6 +27,7 @@ class SettingTodayPillNumberPillSheetList extends HookConsumerWidget {
     required this.markSelected,
     required this.pillSheetAppearanceMode,
     required this.initialPageIndex,
+    required this.displayNumberSetting,
   });
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -61,6 +65,7 @@ class SettingTodayPillNumberPillSheetList extends HookConsumerWidget {
                             pageIndex: pageIndex,
                             appearanceMode: pillSheetAppearanceMode,
                             pillSheetTypes: pillSheetTypes,
+                            displayNumberSetting: displayNumberSetting,
                             selectedPillNumberIntoPillSheet: selectedTodayPillNumberIntoPillSheet(pageIndex),
                             markSelected: (pageIndex, number) {
                               analytics.logEvent(

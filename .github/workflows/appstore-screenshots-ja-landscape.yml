@@ -1,0 +1,101 @@
+# 日本語のメイン商品ページ用の横長スクリーンショット（2688×1242）を生成する。
+# 掲載中の横長 4 枚（cpp/assets/ja-appstore-202607）の後ろに続けるページを、widget test のハーネス
+# （test/appstore_screenshot/generate_screenshots_test.dart の SCREENSHOT_DEVICE=iphone65-landscape）で描く。
+# この寸法の Simulator が無いため macOS Runner は使わず、Linux Runner で実行する。
+# 生成物の回収方法は scripts/generate_screenshots/README.md の「ja の例外」を参照。
+name: appstore-screenshots-ja-landscape
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  # workflow_dispatch は workflow ファイルが default ブランチに載るまで登録されないため、
+  # main へ merge されるまでの起動経路として、作業ブランチへの関連ファイルの push でも起動する。
+  push:
+    branches:
+      - issue-2207
+    paths:
+      - .github/workflows/appstore-screenshots-ja-landscape.yml
+      - lib/features/appstore_screenshot/**
+      - test/appstore_screenshot/generate_screenshots_test.dart
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          flutter-version-file: .github/flutter-version.yaml
+      - run: make secret
+      - run: flutter pub get
+      - name: Fetch fonts
+        env:
+          # google/fonts のファイル一覧を引く GitHub API のレート制限を緩めるために渡す
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash scripts/generate_screenshots/fetch_fonts.sh
+      - name: Generate screenshots
+        env:
+          SCREENSHOT_DEVICE: iphone65-landscape
+        run: flutter test test/appstore_screenshot/generate_screenshots_test.dart
+      # Flutter の toByteData(format: png) は alpha チャンネル付きの PNG を書き出す。App Store Connect は alpha 付きの
+      # スクリーンショットを受け付けない（capture_duo_screenshots.sh の simctl の PNG と同じ扱い）ため除去する。
+      - name: Remove alpha channel
+        run: |
+          # ubuntu-latest の runner に ImageMagick が入っていない (convert: command not found で失敗した) ため入れる
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick
+          for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do
+            convert "$png" -alpha remove -alpha off "$png"
+          done
+      - name: Verify dimensions and alpha
+        run: |
+          count=0
+          for png in scripts/generate_screenshots/artifacts/ja-landscape/*.png; do
+            size="$(file "$png" | grep -oE '[0-9]+ x [0-9]+' | head -n 1)"
+            echo "$png: $size"
+            if [ "$size" != "2688 x 1242" ]; then
+              echo "寸法が 2688 x 1242 ではありません: $png ($size)" >&2
+              exit 1
+            fi
+            channels="$(identify -format '%[channels]' "$png")"
+            case "$channels" in
+              *a*)
+                echo "alpha チャンネルが残っています: $png ($channels)" >&2
+                exit 1
+                ;;
+            esac
+            count=$((count + 1))
+          done
+          # 生成する枚数は lib/features/appstore_screenshot/screenshot_variant.dart の japaneseLandscapeExtraPages の要素数
+          expected="$(grep -E '^const List<int> japaneseLandscapeExtraPages' lib/features/appstore_screenshot/screenshot_variant.dart | grep -oE '[0-9]+' | wc -l | tr -d ' ')"
+          if [ "$count" != "$expected" ]; then
+            echo "生成された枚数が $count 枚です（期待: $expected 枚）" >&2
+            exit 1
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ja-landscape-screenshots
+          path: scripts/generate_screenshots/artifacts/ja-landscape
+          if-no-files-found: error
+      # ストアへ上げる縦長（iPhone 6.7"）は macOS Runner の Simulator 実撮影（appstore-screenshots.yml）が正式経路。
+      # ここでは同じページ・同じ並びを同じ Mock で描き、ページを足した時に縦長の描画が壊れていないかだけを
+      # macOS Runner を使わずに確かめる。ja と en に絞るのは、レイアウトの確認には 2 言語で足りるため
+      # （ja は全角、en は欧文の折り返し）。
+      - name: Render portrait previews
+        env:
+          SCREENSHOT_LANGS: ja,en
+        run: flutter test test/appstore_screenshot/generate_screenshots_test.dart
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: portrait-previews
+          path: scripts/generate_screenshots/artifacts/_variant-main
+          if-no-files-found: error
