@@ -37,8 +37,7 @@ class FakeUser extends Mock implements User {
   @override
   DateTime? get trialDeadlineDate => fakeTrialDeadlineDate;
   @override
-  DateTime? get discountEntitlementDeadlineDate =>
-      fakeDiscountEntitlementDeadlineDate;
+  DateTime? get discountEntitlementDeadlineDate => fakeDiscountEntitlementDeadlineDate;
 
   @override
   bool get premiumOrTrial => isPremium || isTrial;
@@ -49,10 +48,7 @@ class FakeAnalytics extends Fake implements Analytics {
   void logEvent({required String name, Map<String, dynamic>? parameters}) {}
 
   @override
-  void logScreenView({
-    required String screenName,
-    String screenClass = 'Flutter',
-  }) {}
+  void logScreenView({required String screenName, String screenClass = 'Flutter'}) {}
 
   @override
   Future<void> setUserProperties(String name, value) async {}
@@ -85,8 +81,7 @@ class FakeFirebaseAuthUser extends Fake implements firebase_auth.User {
   final DateTime? fakeCreationTime;
 
   @override
-  firebase_auth.UserMetadata get metadata =>
-      FakeUserMetadata(fakeCreationTime: fakeCreationTime);
+  firebase_auth.UserMetadata get metadata => FakeUserMetadata(fakeCreationTime: fakeCreationTime);
 }
 
 /// creationTimeのみを返すUserMetadataのFake
@@ -112,10 +107,13 @@ class FakeTick extends Tick {
 
 /// InAppReview の Fake。端末のストアのレビュー依頼を出さずに、requestReview が呼ばれた回数を数える
 class FakeInAppReview extends Fake implements InAppReview {
-  FakeInAppReview({required this.fakeIsAvailable});
+  FakeInAppReview({required this.fakeIsAvailable, required this.fakeRequestReviewError});
 
   /// isAvailable が返す値。端末でストアのレビュー依頼を出せるかどうか
   final bool fakeIsAvailable;
+
+  /// requestReview が投げる例外。null の時は投げずに終わる
+  final Exception? fakeRequestReviewError;
 
   /// requestReview が呼ばれた回数
   int requestReviewCallCount = 0;
@@ -126,5 +124,9 @@ class FakeInAppReview extends Fake implements InAppReview {
   @override
   Future<void> requestReview() async {
     requestReviewCallCount += 1;
+    final error = fakeRequestReviewError;
+    if (error != null) {
+      throw error;
+    }
   }
 }
