@@ -37,7 +37,8 @@ class FakeUser extends Mock implements User {
   @override
   DateTime? get trialDeadlineDate => fakeTrialDeadlineDate;
   @override
-  DateTime? get discountEntitlementDeadlineDate => fakeDiscountEntitlementDeadlineDate;
+  DateTime? get discountEntitlementDeadlineDate =>
+      fakeDiscountEntitlementDeadlineDate;
 
   @override
   bool get premiumOrTrial => isPremium || isTrial;
@@ -48,7 +49,10 @@ class FakeAnalytics extends Fake implements Analytics {
   void logEvent({required String name, Map<String, dynamic>? parameters}) {}
 
   @override
-  void logScreenView({required String screenName, String screenClass = 'Flutter'}) {}
+  void logScreenView({
+    required String screenName,
+    String screenClass = 'Flutter',
+  }) {}
 
   @override
   Future<void> setUserProperties(String name, value) async {}
@@ -81,7 +85,8 @@ class FakeFirebaseAuthUser extends Fake implements firebase_auth.User {
   final DateTime? fakeCreationTime;
 
   @override
-  firebase_auth.UserMetadata get metadata => FakeUserMetadata(fakeCreationTime: fakeCreationTime);
+  firebase_auth.UserMetadata get metadata =>
+      FakeUserMetadata(fakeCreationTime: fakeCreationTime);
 }
 
 /// creationTimeのみを返すUserMetadataのFake
