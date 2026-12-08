@@ -5,6 +5,10 @@ extension BoolKey on String {
   static const isAlreadyDoneDemography = 'isAlreadyDoneDemography';
   static const isAlreadyAnsweredPreStoreReviewModal = 'isAlreadyAnsweredPreStoreReviewModal';
   static const isPreStoreReviewGoodAnswer = 'isPreStoreReviewGoodAnswer';
+
+  /// この端末でストアのレビュー依頼 (InAppReview.requestReview) を呼んだことがあるかどうか。
+  /// true の時はレビュー依頼を二度と出さない。
+  static const isAlreadyRequestedInAppReview = 'isAlreadyRequestedInAppReview';
   static const migration20240819 = 'migration20240819';
   static const specialOfferingIsClosed = 'specialOfferingIsClosed';
   static const specialOfferingIsClosed2 = 'specialOfferingIsClosed2';
