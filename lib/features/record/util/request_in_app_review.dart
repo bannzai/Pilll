@@ -5,6 +5,8 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// 服用の記録のたびに呼ばれ、端末のロケール・InAppReview・SharedPreferences で [requestInAppReviewAtMostOnce] を呼ぶ。
+/// 呼び出し元は完了を待たない。
 void requestInAppReview() async {
   await requestInAppReviewAtMostOnce(
     localeName: Platform.localeName,
@@ -35,8 +37,6 @@ Future<void> requestInAppReviewAtMostOnce({
     return;
   }
 
-  // 依頼済みかの確認は isAvailable の await の後に置く。前に置くと、服用の記録が続けて行われた時に
-  // 2 つの呼び出しが両方とも確認を通ってから await で待ち、requestReview が 2 回呼ばれる。
   // SharedPreferences.setBool は await の前にメモリ上の値を書き換えるため、この確認と setBool の間に別の呼び出しは割り込めない。
   // 値が無いのは、この端末でまだ一度もレビュー依頼を出していない時なので false として扱う
   if (sharedPreferences.getBool(BoolKey.isAlreadyRequestedInAppReview) ?? false) {
