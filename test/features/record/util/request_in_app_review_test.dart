@@ -22,6 +22,19 @@ void main() {
         expect(sharedPreferences.getBool(BoolKey.isAlreadyRequestedInAppReview), true);
       });
 
+      test("前の呼び出しが isAvailable を待っている間に次の呼び出しが来た時も、requestReview が呼ばれるのは 1 回だけ", () async {
+        SharedPreferences.setMockInitialValues({});
+        final sharedPreferences = await SharedPreferences.getInstance();
+        final inAppReview = FakeInAppReview(fakeIsAvailable: true, fakeRequestReviewError: null);
+
+        await Future.wait([
+          requestInAppReviewAtMostOnce(localeName: 'en_US', inAppReview: inAppReview, sharedPreferences: sharedPreferences),
+          requestInAppReviewAtMostOnce(localeName: 'en_US', inAppReview: inAppReview, sharedPreferences: sharedPreferences),
+        ]);
+
+        expect(inAppReview.requestReviewCallCount, 1);
+      });
+
       test("以前の起動で既に依頼済みの時は requestReview を呼ばない", () async {
         SharedPreferences.setMockInitialValues({BoolKey.isAlreadyRequestedInAppReview: true});
         final inAppReview = FakeInAppReview(fakeIsAvailable: true, fakeRequestReviewError: null);
