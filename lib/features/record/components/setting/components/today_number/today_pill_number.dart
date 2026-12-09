@@ -25,6 +25,7 @@ class TodayPillNumber extends HookConsumerWidget {
           SettingTodayPillNumberPageRoute.route(
             pillSheetGroup: pillSheetGroup,
             activePillSheet: activePillSheet,
+            initialSelectedPill: null,
           ),
         );
         if (context.mounted) Navigator.of(context).pop();

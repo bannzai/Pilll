@@ -45,6 +45,7 @@ class TodayPllNumberRow extends HookConsumerWidget {
       SettingTodayPillNumberPageRoute.route(
         pillSheetGroup: pillSheetGroup,
         activePillSheet: activePillSheet,
+        initialSelectedPill: null,
       ),
     );
   }
