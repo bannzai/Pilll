@@ -14,7 +14,7 @@ final isAIGuideAvailableProvider = FutureProvider.autoDispose(
 final requestAIGuideAnswerProvider = Provider((ref) => requestAIGuideAnswer);
 
 /// 文章から操作を読み取る端末内の言語モデルを、今この端末で使えるかを返す。
-/// iOS 以外・iOS 26 未満・Apple Intelligence に対応しない端末・Apple Intelligence が無効の時は false
+/// iOS 以外・Simulator・iOS 26 未満・Apple Intelligence に対応しない端末・Apple Intelligence が無効・モデルの準備中の時は false
 Future<bool> isAIGuideAvailable() async {
   if (!Platform.isIOS) {
     return false;
