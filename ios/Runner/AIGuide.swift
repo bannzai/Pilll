@@ -8,9 +8,11 @@ import FoundationModels
 /// Private Cloud Compute のモデルは、entitlement (com.apple.developer.private-cloud-compute) が無いと最初の送信で fatal error になるため使っていない
 /// https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models
 enum AIGuide {
-  /// 端末内の言語モデルを今この端末で使えるか。iOS 26 未満・Apple Intelligence に対応しない端末・Apple Intelligence が無効・モデルの準備中は false
+  /// 端末内の言語モデルを今この端末で使えるか。Simulator・iOS 26 未満・Apple Intelligence に対応しない端末・Apple Intelligence が無効・モデルの準備中は false
   static func isAvailable() -> Bool {
-    #if canImport(FoundationModels)
+    // Simulator は availability を信用せず false にする。GitHub Actions の macOS Runner の Simulator (iOS 26.4) では availability が available を返したのに、
+    // 「今日は15番にして」の生成が GenerationError (NSError の code -1。公開されている case の code は 0 から 7) で失敗した (qa-20261211-0300 の QA)
+    #if !targetEnvironment(simulator) && canImport(FoundationModels)
     if #available(iOS 26.0, *) {
       if case .available = SystemLanguageModel.default.availability {
         return true

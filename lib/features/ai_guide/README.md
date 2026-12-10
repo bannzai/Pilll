@@ -12,7 +12,7 @@
 
 記録画面の設定の一覧 (`lib/features/record/components/setting/sheet.dart`) に行 (`AIGuideRow`) を出す。次のどちらかに当たる時は行を出さない。
 
-- 端末内の言語モデルを使えない (`isAIGuideAvailableProvider` が true でない)。iOS 以外、iOS 26 未満、Apple Intelligence に対応しない端末、Apple Intelligence が無効、モデルの準備中が当たる
+- 端末内の言語モデルを使えない (`isAIGuideAvailableProvider` が true でない)。iOS 以外、Simulator、iOS 26 未満、Apple Intelligence に対応しない端末、Apple Intelligence が無効、モデルの準備中が当たる。Simulator を外す理由は `ios/Runner/AIGuide.swift` の `isAvailable` のコメント
 - 表示言語が日本語でない。モデルへの指示文と例文が日本語で、読み取りを試したのも日本語の文だけのため
 
 ## 構成
