@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Kojeg dana Vašeg ciklusa uzimanja pilula počinje blister?",
   "yazFlexBeginPillNumberPageNote": "Molimo, odgovorite prema broju dana od završetka pauze prije početka blistera",
   "yazFlexNextInputIsRestDuration": "Zatim možete unijeti prethodnu pauzu u uzimanju pilula",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo",
+  "aiGuideTitle": "Unesite tekstom",
+  "aiGuideDescription": "Napišite šta želite uraditi. Pročitat ćemo tekst i pripremiti ekran za unos. Prije spremanja možete provjeriti podatke.\n\nRadnje koje možemo prepoznati\n・Promjena broj pilule za danas\n・Početak prekida uzimanja pilula\n・Nastavak uzimanja pilula",
+  "aiGuideTextFieldHint": "Npr. postavite pilulu br. 15 za danas",
+  "aiGuideSubmit": "Analizirajte tekst",
+  "aiGuideUnsupportedRequest": "Nismo razumjeli napisano. Molimo Vas, napišite želite li promijeniti broj pilule za danas, započeti prekid uzimanja ili ponovo početi uzimati pilulu.",
+  "aiGuidePillNumberNotFound": "Pilula s tim brojem nije u blisteru",
+  "aiGuideAlreadyPausingTaking": "prekid je već u toku",
+  "aiGuideNotPausingTaking": "Trenutno niste u periodu prekida uzimanja pilula",
+  "aiGuideResumeDateOutOfRange": "Taj datum ne možete odabrati kao planirani datum ponovnog uzimanja pilule",
+  "aiGuideResumeTakingConfirmTitle": "Želite li ponovo početi uzimati pilulu?"
 }

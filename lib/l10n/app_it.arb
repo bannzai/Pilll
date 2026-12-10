@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "In quale giorno del tuo ciclo di assunzione della pillola inizia il blister?",
   "yazFlexBeginPillNumberPageNote": "Rispondi in base ai giorni trascorsi dalla fine della pausa prima di iniziare il blister",
   "yazFlexNextInputIsRestDuration": "Nel prossimo passaggio inserirai la pausa precedente",
-  "maintenanceDefaultMessage": "L'app è in manutenzione\nAttendi un po'\ne riprova"
+  "maintenanceDefaultMessage": "L'app è in manutenzione\nAttendi un po'\ne riprova",
+  "aiGuideTitle": "Inserisci scrivendo",
+  "aiGuideDescription": "Scrivi cosa vuoi fare. Leggeremo il testo e prepareremo la schermata di inserimento. Potrai controllare i dettagli prima di salvare.\n\nAzioni che possiamo riconoscere\n・Cambiare il numero della pillola di oggi\n・Iniziare una sospensione dell’assunzione\n・Riprendere l’assunzione",
+  "aiGuideTextFieldHint": "Es.: imposta la pillola 15 per oggi",
+  "aiGuideSubmit": "Analizza il testo",
+  "aiGuideUnsupportedRequest": "Non abbiamo capito il testo. Scrivi se vuoi cambiare il numero della pillola di oggi, iniziare una sospensione o riprendere l’assunzione.",
+  "aiGuidePillNumberNotFound": "La pillola con quel numero non è nel blister",
+  "aiGuideAlreadyPausingTaking": "La sospensione è già in corso",
+  "aiGuideNotPausingTaking": "Al momento non sei in un periodo di sospensione della pillola",
+  "aiGuideResumeDateOutOfRange": "Non puoi scegliere questa data per ricominciare a prendere la pillola",
+  "aiGuideResumeTakingConfirmTitle": "Vuoi ricominciare a prendere la pillola?"
 }
