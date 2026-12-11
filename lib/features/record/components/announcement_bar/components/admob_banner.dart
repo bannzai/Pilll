@@ -81,6 +81,7 @@ class AdMobBannerState extends State<AdMobBanner> {
         },
         // Called when an ad request failed.
         onAdFailedToLoad: (ad, err) {
+          _bannerAd = null;
           ad.dispose();
         },
         // Called when an ad opens an overlay that covers the screen.
