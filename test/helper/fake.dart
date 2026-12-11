@@ -151,8 +151,7 @@ class FakeRegisterReminderLocalNotification extends Fake
 
 /// InAppReview の Fake。端末のストアのレビュー依頼を出さずに、requestReview が呼ばれた回数を数える
 class FakeInAppReview extends Fake implements InAppReview {
-  FakeInAppReview(
-      {required this.fakeIsAvailable, required this.fakeRequestReviewError});
+  FakeInAppReview({required this.fakeIsAvailable, required this.fakeRequestReviewError});
 
   /// isAvailable が返す値。端末でストアのレビュー依頼を出せるかどうか
   final bool fakeIsAvailable;
