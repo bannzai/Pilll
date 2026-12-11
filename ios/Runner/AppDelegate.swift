@@ -166,6 +166,32 @@ private var implicitEngineInitialized = false
           } else {
             completionHandler(["result": "failure", "message": "不明なエラーが発生しました"])
           }
+        case "isAIGuideAvailable":
+          completionHandler([
+            "result": "success",
+            "isAIGuideAvailable": AIGuide.isAvailable()
+          ])
+        case "requestAIGuideAnswer":
+          #if canImport(FoundationModels)
+          if #available(iOS 26.0, *), let arguments = call.arguments as? [String: Any], let text = arguments["text"] as? String {
+            Task {
+              do {
+                let answer = try await AIGuide.answer(text: text, today: Date(), calendar: Calendar.current)
+                await MainActor.run {
+                  completionHandler(["result": "success", "answer": answer])
+                }
+              } catch {
+                await MainActor.run {
+                  completionHandler(["result": "failure", "message": error.localizedDescription])
+                }
+              }
+            }
+          } else {
+            completionHandler(["result": "failure", "message": "AIGuide is not available on this OS version"])
+          }
+          #else
+          completionHandler(["result": "failure", "message": "AIGuide is not available on this SDK"])
+          #endif
         case "isAlarmKitAvailable":
           completionHandler([
             "result": "success",
