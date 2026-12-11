@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Op welke dag van je pilcyclus begint de strip?",
   "yazFlexBeginPillNumberPageNote": "Beantwoord de vraag op basis van het aantal dagen sinds de stopweek vóór de start van de strip eindigde",
   "yazFlexNextInputIsRestDuration": "Hierna kun je je vorige stopweek invullen",
-  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw"
+  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw",
+  "aiGuideTitle": "Voer in met tekst",
+  "aiGuideDescription": "Schrijf wat je wilt doen. We lezen je tekst en zetten het invoerscherm klaar. Je kunt de gegevens controleren voordat je ze opslaat.\n\nActies die we herkennen\n・Het pilnummer voor vandaag wijzigen\n・Een innamepauze starten\n・De pil weer innemen",
+  "aiGuideTextFieldHint": "Bijv. stel voor vandaag pil 15 in",
+  "aiGuideSubmit": "Tekst analyseren",
+  "aiGuideUnsupportedRequest": "We begrepen je tekst niet. Schrijf of je het pilnummer van vandaag wilt wijzigen, een innamepauze wilt starten of weer wilt beginnen met de pil.",
+  "aiGuidePillNumberNotFound": "De pil met dat nummer zit niet in de pillenstrip",
+  "aiGuideAlreadyPausingTaking": "Je innamepauze is al bezig",
+  "aiGuideNotPausingTaking": "Je zit op dit moment niet in een innamepauze",
+  "aiGuideResumeDateOutOfRange": "Je kunt deze datum niet kiezen om weer met de pil te beginnen",
+  "aiGuideResumeTakingConfirmTitle": "Wil je de pil weer gaan slikken?"
 }

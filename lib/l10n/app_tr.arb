@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Hap kullanma döngünüzün kaçıncı gününde blister başlıyor?",
   "yazFlexBeginPillNumberPageNote": "Lütfen blistere başlamadan önceki ara dönem bittikten sonra kaç gün geçtiğine göre yanıtlayın",
   "yazFlexNextInputIsRestDuration": "Sonraki adımda önceki ara dönemi gireceksiniz",
-  "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin"
+  "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin",
+  "aiGuideTitle": "Yazarak girin",
+  "aiGuideDescription": "Ne yapmak istediğinizi yazın. Metni okuyup giriş ekranını hazırlayacağız. Kaydetmeden önce bilgileri kontrol edebilirsiniz.\n\nAnlayabildiğimiz işlemler\n・Bugünkü hap numarasını değiştirme\n・Hap almaya ara verme\n・Hap almaya yeniden başlama",
+  "aiGuideTextFieldHint": "Örn: Bugün için 15 numaralı hapı seçin",
+  "aiGuideSubmit": "Metni analiz edin",
+  "aiGuideUnsupportedRequest": "Yazdığınızı anlayamadık. Lütfen bugünkü hap numarasını değiştirmek, hap almaya ara vermeye başlamak veya hap almaya yeniden başlamak istediğinizi yazın.",
+  "aiGuidePillNumberNotFound": "Bu numaralı hap blisterde yok",
+  "aiGuideAlreadyPausingTaking": "ara verme süreci zaten devam ediyor",
+  "aiGuideNotPausingTaking": "Şu anda hap kullanımına ara vermiş durumda değilsiniz",
+  "aiGuideResumeDateOutOfRange": "Bu tarihi hapı yeniden almaya başlayacağınız gün olarak seçemezsiniz",
+  "aiGuideResumeTakingConfirmTitle": "Hapı tekrar almaya başlamak ister misiniz?"
 }
