@@ -10,7 +10,7 @@ class MaintenanceButton {
   /// ボタンに出す文
   final String label;
 
-  /// ボタンを押した時に開く URL (http・https だけ)
+  /// ボタンを押した時に開く URL。受け付ける scheme は [tryParse] が決める
   final Uri url;
 
   /// JSON から読んだ値のうち、ボタンとして使えるものだけを返す。形が違う・開けない URL の時は null (ボタンを出さない)
