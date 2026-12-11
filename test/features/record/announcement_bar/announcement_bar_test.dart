@@ -2927,11 +2927,17 @@ void main() {
     // 利用 390〜400 日目は飲み忘れの特別オファー (SpecialOfferingAnnouncementBar2) の対象期間 (RemoteConfigParameter の既定値)
     const daysInSpecialOffering2Period = 395;
     const daysBeforeSpecialOffering2Period = 300;
+    // 利用日数で出る特別オファーを閉じた状態。利用日数を変えたテストで、AdMob より先にそれらの告知が当たらないようにする
+    const specialOfferingsClosed = {
+      BoolKey.specialOfferingIsClosed: true,
+      BoolKey.specialOfferingIsClosed2: true,
+    };
 
     /// AnnouncementBar を表示し、google_mobile_ads のプラットフォームチャネルで呼ばれたメソッド名を返す。
     /// AdMob より先に判定する値 ([appIsReleased]・[pilllAds]・[pillSheetModifiedHistories]) を引数で差し替える。
     /// [firebaseUserCreationDaysAgo] は利用開始から今日までの日数で、null なら利用開始日を取得できていない状態にする。
-    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings] を AdMob の前に待つ
+    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings] と、
+    /// 利用 3 年以上の無料ユーザーでは [hasPurchasedAnyProduct] を AdMob の前に待つ
     Future<List<String>> pumpAnnouncementBar(
       WidgetTester tester, {
       required User user,
@@ -2947,6 +2953,8 @@ void main() {
       Future<bool>? isLifetimePurchased,
       // null なら RevenueCat の Offering が 1 つも無い状態 (買い切りオファーのパッケージが無く、オファーを出さない) にする
       Future<Offerings>? purchaseOfferings,
+      // null なら RevenueCat での購入履歴が無い状態 (無料ユーザーの通常の状態) にする
+      Future<bool>? hasPurchasedAnyProduct,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2024, 1, 1);
@@ -3002,6 +3010,8 @@ void main() {
                 (ref) => isLifetimePurchased ?? Future.value(false)),
             purchaseOfferingsProvider.overrideWith((ref) =>
                 purchaseOfferings ?? Future.value(const Offerings({}))),
+            hasPurchasedAnyProductProvider.overrideWith(
+                (ref) => hasPurchasedAnyProduct ?? Future.value(false)),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             remoteConfigParameterProvider.overrideWithValue(
                 RemoteConfigParameter(
@@ -3047,6 +3057,23 @@ void main() {
         );
         expect(
             find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('プレミアムのユーザーには、取得を待たずにプレミアム向けの告知を出す', (tester) async {
+        useProductionFlavor();
+        await pumpAnnouncementBar(
+          tester,
+          user: const User(isPremium: true),
+          appIsReleased: Completer<bool>().future,
+          pilllAds: Stream.value(null),
+          pillSheetModifiedHistories: Stream.value([]),
+          isLifetimePurchased: Future.value(true),
+        );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeSubscriptionWarningAnnouncementBar),
+          findsOneWidget,
+        );
       });
 
       testWidgets('トライアル中でない無料ユーザーにも、取得が終わるまで AdMob を出さない', (tester) async {
@@ -3252,6 +3279,46 @@ void main() {
             appIsReleased: Future.value(true),
             pilllAds: Stream.value(null),
             pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('利用 3 年以上の無料ユーザーで、RevenueCat の購入履歴を読み込んでいる間は AdMob を出さない',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince,
+            initialSharedPreferencesValues: specialOfferingsClosed,
+            lifetimeOfferEnabled: true,
+            hasPurchasedAnyProduct: Completer<bool>().future,
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets(
+          '利用 3 年以上の無料ユーザーで、RevenueCat の購入履歴を読み込んだ後、オファーの対象でなければ AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince,
+            initialSharedPreferencesValues: specialOfferingsClosed,
             lifetimeOfferEnabled: true,
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
