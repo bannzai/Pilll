@@ -45,7 +45,7 @@ class MaintenanceState {
   /// メンテナンス中の画面に出すボタン。null ならボタンを出さない
   final MaintenanceButton? button;
 
-  /// 何が切り替えたか ("owner"・"cost"・"usage")
+  /// 何が切り替えたか。取りうる値は [tryParse] が受け付ける値
   final String source;
 
   /// 最後に切り替わった時刻 (ISO 8601)
