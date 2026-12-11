@@ -3327,6 +3327,26 @@ void main() {
             findsOneWidget);
       });
 
+      testWidgets('利用 3 年未満の無料ユーザーには、RevenueCat の購入履歴の読み込みを待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince - 1,
+            initialSharedPreferencesValues: specialOfferingsClosed,
+            lifetimeOfferEnabled: true,
+            hasPurchasedAnyProduct: Completer<bool>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
       testWidgets('買い切りオファーが無効なら、読み込みを待たずに AdMob を出す', (tester) async {
         expect(
           await pumpAnnouncementBar(
