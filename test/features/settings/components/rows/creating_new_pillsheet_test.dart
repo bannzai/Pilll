@@ -17,6 +17,8 @@ void main() {
       durationMenstruation: 0,
       isOnReminder: true,
       timezoneDatabaseName: 'Asia/Tokyo',
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
     );
 
     /// ピルシートグループの自動追加の行を返す。isPremium はユーザーがプレミアムか

@@ -54,6 +54,72 @@ void main() {
     });
   });
 
+  group('#issuePartnerLineLinkCode', () {
+    test('応答の url を返す', () async {
+      final firebaseFunctions = MockFirebaseFunctions();
+      final httpsCallable = MockHttpsCallable();
+      final httpsCallableResult = MockHttpsCallableResult();
+      when(firebaseFunctions.httpsCallable('issuePartnerLineLinkCode'))
+          .thenReturn(httpsCallable);
+      when(httpsCallable.call(any))
+          .thenAnswer((_) async => httpsCallableResult);
+      when(httpsCallableResult.data).thenReturn(<dynamic, dynamic>{
+        'url': 'https://line.me/R/oaMessage/%40pilll/?code',
+        'expiresDateTime': '2026-12-10T12:30:00.000Z',
+      });
+
+      expect(await firebaseFunctions.issuePartnerLineLinkCode(),
+          'https://line.me/R/oaMessage/%40pilll/?code');
+    });
+  });
+
+  group('#fetchPartnerLineLink', () {
+    /// fetchPartnerLineLink の関数が data を返す FirebaseFunctions を返す
+    MockFirebaseFunctions firebaseFunctionsReturning(
+        Map<dynamic, dynamic> data) {
+      final firebaseFunctions = MockFirebaseFunctions();
+      final httpsCallable = MockHttpsCallable();
+      final httpsCallableResult = MockHttpsCallableResult();
+      when(firebaseFunctions.httpsCallable('fetchPartnerLineLink'))
+          .thenReturn(httpsCallable);
+      when(httpsCallable.call(any))
+          .thenAnswer((_) async => httpsCallableResult);
+      when(httpsCallableResult.data).thenReturn(data);
+      return firebaseFunctions;
+    }
+
+    test('連携していれば、連携した日時を UTC の DateTime で返す', () async {
+      expect(
+          await firebaseFunctionsReturning(<dynamic, dynamic>{
+            'linkedDateTime': '2026-12-05T01:00:00.000Z',
+          }).fetchPartnerLineLink(),
+          DateTime.utc(2026, 12, 5, 1));
+    });
+
+    test('連携していなければ null を返す', () async {
+      expect(
+          await firebaseFunctionsReturning(<dynamic, dynamic>{
+            'linkedDateTime': null,
+          }).fetchPartnerLineLink(),
+          isNull);
+    });
+  });
+
+  group('#unlinkPartnerLine', () {
+    test('unlinkPartnerLine の関数を 1 回呼ぶ', () async {
+      final firebaseFunctions = MockFirebaseFunctions();
+      final httpsCallable = MockHttpsCallable();
+      when(firebaseFunctions.httpsCallable('unlinkPartnerLine'))
+          .thenReturn(httpsCallable);
+      when(httpsCallable.call(any))
+          .thenAnswer((_) async => MockHttpsCallableResult());
+
+      await firebaseFunctions.unlinkPartnerLine();
+
+      verify(httpsCallable.call(any)).called(1);
+    });
+  });
+
   group('#mapToJSON', () {
     test('フラットなMapを変換できる', () {
       final input = <dynamic, dynamic>{

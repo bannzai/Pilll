@@ -163,6 +163,19 @@ class Setting with _$Setting {
     /// timezone パッケージで使用されるタイムゾーン識別子です。
     /// nullの場合は端末のローカルタイムゾーンが使用されます。
     required String? timezoneDatabaseName,
+
+    /// パートナーの LINE へ飲み忘れを知らせる時刻
+    ///
+    /// ユーザーのタイムゾーンでこの時刻になっても今日の服用が記録されていない時に、
+    /// サーバーがパートナーの LINE へ partnerNotificationMessage を送ります。
+    /// nullの場合は、パートナーへの通知をまだ設定していません。
+    required ReminderTime? partnerNotificationTime,
+
+    /// パートナーの LINE へ送る文面
+    ///
+    /// ユーザーが自分で書いた文面です。
+    /// nullの場合は、パートナーへの通知をまだ設定していません。
+    required String? partnerNotificationMessage,
   }) = _Setting;
 
   factory Setting.fromJson(Map<String, dynamic> json) => _$SettingFromJson(json);
@@ -197,6 +210,38 @@ class Setting with _$Setting {
       }
       return element;
     });
+  }
+
+  /// パートナーへ知らせる時刻の初期値を取得する
+  ///
+  /// 最も遅いリマインダー時刻の1時間後を返します。
+  /// 1時間後がその日の最後の判定の時刻より後になる場合は、同じ日のうちに知らせる時刻を返します。
+  /// reminderTimesが空の場合も、固定の時刻を返します。
+  ReminderTime get defaultPartnerNotificationTime {
+    if (reminderTimes.isEmpty) {
+      // 通知時刻を新しく足す時の初期値 (reminder_times/page.dart の 20:00) の1時間後に合わせる
+      return const ReminderTime(hour: 21, minute: 0);
+    }
+    final latestReminderTime =
+        reminderTimes.reduce((value, element) => value.hour * 60 + value.minute >= element.hour * 60 + element.minute ? value : element);
+    // サーバーは10分おき (毎時 0, 10, ..., 50 分) に、その日のうちに知らせる時刻を過ぎたかを判定する。
+    // 23:50 はその日の最後の判定の時刻で、1時間後がそれより後 (最も遅い通知時刻が 22:51 以降) になる時は 23:50 にする
+    if (latestReminderTime.hour * 60 + latestReminderTime.minute + 60 > 23 * 60 + 50) {
+      return const ReminderTime(hour: 23, minute: 50);
+    }
+    return ReminderTime(hour: latestReminderTime.hour + 1, minute: latestReminderTime.minute);
+  }
+
+  /// パートナーを招待する時に保存する設定を返す
+  ///
+  /// サーバーは知らせる時刻と文面の両方が保存されているユーザーにだけ送るため、
+  /// 未保存の知らせる時刻を defaultPartnerNotificationTime で埋め、文面を message にします。
+  /// message が空白だけの場合は defaultMessage にします。
+  Setting preparedForPartnerInvite({required String message, required String defaultMessage}) {
+    return copyWith(
+      partnerNotificationTime: partnerNotificationTime ?? defaultPartnerNotificationTime,
+      partnerNotificationMessage: message.trim().isEmpty ? defaultMessage : message,
+    );
   }
 }
 

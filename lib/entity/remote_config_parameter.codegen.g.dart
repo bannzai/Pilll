@@ -27,6 +27,8 @@ _$RemoteConfigParameterImpl _$$RemoteConfigParameterImplFromJson(Map<String, dyn
       specialOffering2UseAlternativeText:
           json['specialOffering2UseAlternativeText'] as bool? ?? RemoteConfigParameterDefaultValues.specialOffering2UseAlternativeText,
       lifetimeOfferEnabled: json['lifetimeOfferEnabled'] as bool? ?? RemoteConfigParameterDefaultValues.lifetimeOfferEnabled,
+      partnerLineNotificationEnabled:
+          json['partnerLineNotificationEnabled'] as bool? ?? RemoteConfigParameterDefaultValues.partnerLineNotificationEnabled,
       lifetimeOfferUserCreationDaysSince:
           (json['lifetimeOfferUserCreationDaysSince'] as num?)?.toInt() ?? RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysSince,
       lifetimeOfferUserCreationDaysUntil:
@@ -51,6 +53,7 @@ Map<String, dynamic> _$$RemoteConfigParameterImplToJson(_$RemoteConfigParameterI
       'specialOfferingUserCreationDateTimeOffsetUntil': instance.specialOfferingUserCreationDateTimeOffsetUntil,
       'specialOffering2UseAlternativeText': instance.specialOffering2UseAlternativeText,
       'lifetimeOfferEnabled': instance.lifetimeOfferEnabled,
+      'partnerLineNotificationEnabled': instance.partnerLineNotificationEnabled,
       'lifetimeOfferUserCreationDaysSince': instance.lifetimeOfferUserCreationDaysSince,
       'lifetimeOfferUserCreationDaysUntil': instance.lifetimeOfferUserCreationDaysUntil,
       'lifetimeOfferDurationHours': instance.lifetimeOfferDurationHours,

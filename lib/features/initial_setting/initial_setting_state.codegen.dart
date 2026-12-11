@@ -155,6 +155,8 @@ class InitialSettingState with _$InitialSettingState {
       reminderTimes: reminderTimes,
       isOnReminder: isOnReminder,
       timezoneDatabaseName: await FlutterTimezone.getLocalTimezone(),
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
       // BEGIN: Release function for trial user
       isAutomaticallyCreatePillSheet: true,
       // END: Release function for trial user

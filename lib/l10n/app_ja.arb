@@ -2970,5 +2970,82 @@
   "aiGuideResumeTakingConfirmTitle": "服用を再開しますか？",
   "@aiGuideResumeTakingConfirmTitle": {
     "description": "文章で入力するページで服用の再開を読み取った時に出す確認のダイアログの見出しです。服用お休み (ピルを飲まない期間) を今日で終えてよいかを尋ねます。"
+  },
+  "partnerLineNotificationTitle": "LINEでパートナーに知らせる",
+  "@partnerLineNotificationTitle": {
+    "description": "設定画面の項目名と、その先の画面のタイトルです。ピルを飲み忘れた日に、利用者のパートナー（恋人・配偶者など）のLINEへお知らせを送る機能の名前です。LINEはメッセージアプリの名前で、翻訳しません。"
+  },
+  "partnerLineNotificationRowDescription": "飲み忘れた日にパートナーのLINEへお知らせします",
+  "@partnerLineNotificationRowDescription": {
+    "description": "設定画面の項目「LINEでパートナーに知らせる」の下に出る説明文です。"
+  },
+  "partnerLineNotificationDescription": "知らせる時刻になっても今日の服用が記録されていない時に、パートナーのLINEへ1日1通お知らせします。",
+  "@partnerLineNotificationDescription": {
+    "description": "パートナーへのLINE通知の設定画面の先頭に出る説明文です。"
+  },
+  "partnerLineNotificationTime": "パートナーに知らせる時刻",
+  "@partnerLineNotificationTime": {
+    "description": "パートナーのLINEへ飲み忘れを知らせる時刻を選ぶ項目の名前です。"
+  },
+  "partnerLineNotificationTimeDescription": "この時刻に服用の記録が無い時に知らせます",
+  "@partnerLineNotificationTimeDescription": {
+    "description": "項目「パートナーに知らせる時刻」の下に出る説明文です。"
+  },
+  "partnerLineNotificationMessage": "パートナーに届く文面",
+  "@partnerLineNotificationMessage": {
+    "description": "パートナーのLINEへ送るメッセージの文面を編集する入力欄の見出しです。"
+  },
+  "partnerLineNotificationMessageDescription": "パートナーのLINEにこの文面が届きます",
+  "@partnerLineNotificationMessageDescription": {
+    "description": "パートナーへ送る文面の入力欄の下に出る説明文です。"
+  },
+  "partnerLineNotificationDefaultMessage": "今日のお薬がまだ記録されていません\nひとこと声をかけてあげてください",
+  "@partnerLineNotificationDefaultMessage": {
+    "description": "利用者のパートナーのLINEへ届くメッセージの初期の文面です。読むのは利用者のパートナーです。ロック画面にも表示されるため、ピル（経口避妊薬）と分かる語を使わず「お薬」のように一般的な語にします。改行を保ちます。"
+  },
+  "partnerLineNotificationPartner": "パートナー",
+  "@partnerLineNotificationPartner": {
+    "description": "パートナーのLINEと連携しているかどうかを表示する行の見出しです。パートナーは利用者の恋人・配偶者などを指します。"
+  },
+  "partnerLineNotificationLinked": "連携中",
+  "@partnerLineNotificationLinked": {
+    "description": "パートナーのLINEと連携している状態を表す短い表示です。"
+  },
+  "partnerLineNotificationNotLinked": "未連携",
+  "@partnerLineNotificationNotLinked": {
+    "description": "パートナーのLINEとまだ連携していない状態を表す短い表示です。"
+  },
+  "partnerLineNotificationInvite": "パートナーを招待する",
+  "@partnerLineNotificationInvite": {
+    "description": "押すと招待のリンクを共有する画面が開くボタンの文言です。"
+  },
+  "partnerLineNotificationInviteDescription": "招待のリンクをパートナーに送ってください。パートナーがリンクを開いてLINEでそのまま送信すると連携されます。リンクは30分で無効になります。",
+  "@partnerLineNotificationInviteDescription": {
+    "description": "ボタン「パートナーを招待する」の上に出る手順の説明文です。"
+  },
+  "partnerLineNotificationInviteShareText": "Pilllからの招待です。下のリンクを開いて、LINEでそのまま送信してください。\n{url}",
+  "@partnerLineNotificationInviteShareText": {
+    "description": "利用者がパートナーへ送る招待のメッセージです。読むのは利用者のパートナーです。Pilllはアプリの名前で翻訳しません。{url} は招待のリンクに置き換わります。改行を保ちます。",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerLineNotificationRefresh": "連携の状態を更新する",
+  "@partnerLineNotificationRefresh": {
+    "description": "押すとパートナーのLINEとの連携の状態を読み込み直すボタンの文言です。"
+  },
+  "partnerLineNotificationUnlink": "連携をやめる",
+  "@partnerLineNotificationUnlink": {
+    "description": "押すとパートナーのLINEとの連携を解除するボタンの文言です。確認ダイアログの実行ボタンにも使います。"
+  },
+  "partnerLineNotificationUnlinkConfirmTitle": "パートナーとの連携をやめますか？",
+  "@partnerLineNotificationUnlinkConfirmTitle": {
+    "description": "パートナーのLINEとの連携を解除する前に出る確認ダイアログのタイトルです。"
+  },
+  "partnerLineNotificationUnlinkConfirmMessage": "パートナーのLINEへのお知らせが届かなくなります",
+  "@partnerLineNotificationUnlinkConfirmMessage": {
+    "description": "パートナーのLINEとの連携を解除する前に出る確認ダイアログの本文です。"
   }
 }

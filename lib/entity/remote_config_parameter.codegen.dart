@@ -44,6 +44,9 @@ abstract class RemoteConfigKeys {
   /// 買い切りオファーを有効にするかのフラグキー
   static const lifetimeOfferEnabled = 'lifetimeOfferEnabled';
 
+  /// パートナーへのLINE通知の設定を表示するかのフラグキー
+  static const partnerLineNotificationEnabled = 'partnerLineNotificationEnabled';
+
   /// 買い切りオファー表示開始の利用日数（排他境界）キー
   static const lifetimeOfferUserCreationDaysSince = 'lifetimeOfferUserCreationDaysSince';
 
@@ -105,6 +108,10 @@ abstract class RemoteConfigParameterDefaultValues {
 
   /// 買い切りオファーを無効にする（デフォルト）
   static const lifetimeOfferEnabled = false;
+
+  /// パートナーへのLINE通知の設定を表示しない（デフォルト）
+  /// サーバーの関数とLINE公式アカウントの準備が済んでから Remote Config で有効にするため
+  static const partnerLineNotificationEnabled = false;
 
   /// 買い切りオファー表示開始の利用日数（排他境界。この日数を超えたら表示対象）
   static const lifetimeOfferUserCreationDaysSince = 335;
@@ -197,6 +204,10 @@ class RemoteConfigParameter with _$RemoteConfigParameter {
     /// 買い切りオファーを有効にするかどうか
     /// trueの場合、利用日数が対象範囲のユーザーに買い切りオファーのバー・起動時モーダルを表示する
     @Default(RemoteConfigParameterDefaultValues.lifetimeOfferEnabled) bool lifetimeOfferEnabled,
+
+    /// パートナーへのLINE通知の設定を表示するかどうか
+    /// trueの場合、設定画面に「LINEでパートナーに知らせる」の行を表示する
+    @Default(RemoteConfigParameterDefaultValues.partnerLineNotificationEnabled) bool partnerLineNotificationEnabled,
 
     /// 買い切りオファー表示開始の利用日数（排他境界）
     /// 利用日数がこの値を超えた（>）ユーザーが表示対象となる
