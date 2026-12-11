@@ -27,6 +27,8 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/pilll_ads.codegen.dart';
+import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
+import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/provider/locale.dart';
 import 'package:pilll/provider/tick.dart';
 import 'package:pilll/provider/user.dart';
@@ -44,6 +46,7 @@ import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helper/fake.dart';
+import '../../../helper/google_mobile_ads.dart';
 import '../../../helper/mock.mocks.dart';
 
 /// 全 FeatureAppeal をすべて閉じた状態の SharedPreferences 初期値。
@@ -2916,6 +2919,279 @@ void main() {
             (widget) => widget is LifetimeOfferAnnouncementBar),
         findsNothing,
       );
+    });
+  });
+
+  group('#AdMob を出すまでに、AdMob より先に判定する値の読み込みを待つ', () {
+    // 利用 390〜400 日目は飲み忘れの特別オファー (SpecialOfferingAnnouncementBar2) の対象期間 (RemoteConfigParameter の既定値)
+    const daysInSpecialOffering2Period = 395;
+    const daysBeforeSpecialOffering2Period = 300;
+
+    /// AnnouncementBar を表示し、google_mobile_ads のプラットフォームチャネルで呼ばれたメソッド名を返す。
+    /// AdMob より先に判定する値 ([appIsReleased]・[pilllAds]・[pillSheetModifiedHistories]) を引数で差し替える。
+    /// [firebaseUserCreationDaysAgo] は利用開始から今日までの日数で、null なら利用開始日を取得できていない状態にする
+    Future<List<String>> pumpAnnouncementBar(
+      WidgetTester tester, {
+      required User user,
+      required Future<bool> appIsReleased,
+      required Stream<PilllAds?> pilllAds,
+      required Stream<List<PillSheetModifiedHistory>>
+          pillSheetModifiedHistories,
+      int? firebaseUserCreationDaysAgo,
+      Map<String, Object> initialSharedPreferencesValues = const {},
+    }) async {
+      final mockTodayRepository = MockTodayService();
+      final mockToday = DateTime(2024, 1, 1);
+      when(mockTodayRepository.now()).thenReturn(mockToday);
+      todayRepository = mockTodayRepository;
+
+      SharedPreferences.setMockInitialValues({
+        ...allFeatureAppealDismissedPrefs(),
+        ...initialSharedPreferencesValues,
+      });
+      final sharedPreferences = await SharedPreferences.getInstance();
+      final calledMethods =
+          mockGoogleMobileAdsChannel(tester, adSizeHeight: Future.value(null));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            appIsReleasedProvider.overrideWith((ref) => appIsReleased),
+            pilllAdsProvider.overrideWith((ref) => pilllAds),
+            pillSheetModifiedHistoriesWithRangeProvider(
+              begin: mockToday.subtract(const Duration(days: 30)),
+              end: mockToday,
+            ).overrideWith((ref) => pillSheetModifiedHistories),
+            firebaseUserStateProvider.overrideWith(
+              (ref) => Stream.value(
+                firebaseUserCreationDaysAgo == null
+                    ? null
+                    : FakeFirebaseAuthUser(
+                        fakeCreationTime: mockToday.subtract(
+                            Duration(days: firebaseUserCreationDaysAgo))),
+              ),
+            ),
+            latestPillSheetGroupProvider.overrideWith(
+              (ref) => Stream.value(
+                PillSheetGroup(
+                  pillSheetIDs: ['1'],
+                  pillSheets: [
+                    PillSheet.create(
+                      PillSheetType.pillsheet_21,
+                      lastTakenDate: mockToday,
+                      beginDate: mockToday.subtract(const Duration(days: 5)),
+                      pillTakenCount: 1,
+                    ),
+                  ],
+                  createdAt: mockToday,
+                  pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+                ),
+              ),
+            ),
+            userProvider.overrideWith((ref) => Stream.value(user)),
+            isLinkedProvider.overrideWithValue(true),
+            isJaLocaleProvider.overrideWithValue(true),
+            isLifetimePurchasedProvider
+                .overrideWith((ref) => Future.value(false)),
+            sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
+            remoteConfigParameterProvider
+                .overrideWithValue(RemoteConfigParameter()),
+          ],
+          child: const MaterialApp(home: Material(child: AnnouncementBar())),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+
+      debugDefaultTargetPlatformOverride = null;
+      return calledMethods;
+    }
+
+    /// 本番の flavor にする。ストアの公開状況で AdMob を出し分ける分岐は本番の flavor だけで動くため
+    void useProductionFlavor() {
+      final flavor = Environment.flavor;
+      Environment.flavor = Flavor.PRODUCTION;
+      addTearDown(() => Environment.flavor = flavor);
+    }
+
+    const freeUser = User(isPremium: false);
+    final trialUser = User(
+      isPremium: false,
+      beginTrialDate: DateTime(2023, 12, 20),
+      trialDeadlineDate: DateTime(2024, 1, 20),
+    );
+
+    group('本番の flavor で、ストアの公開状況 (appIsReleasedProvider) を取得している間', () {
+      testWidgets('トライアル中のユーザーには AdMob を出さず、広告もリクエストしない', (tester) async {
+        useProductionFlavor();
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: trialUser,
+            appIsReleased: Completer<bool>().future,
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('トライアル中でない無料ユーザーにも、取得が終わるまで AdMob を出さない', (tester) async {
+        useProductionFlavor();
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Completer<bool>().future,
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+    });
+
+    group('本番の flavor で、ストアの公開状況を取得した後', () {
+      testWidgets('ストアに未公開の版なら、トライアル中のユーザーにも AdMob を出す', (tester) async {
+        useProductionFlavor();
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: trialUser,
+            appIsReleased: Future.value(false),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('ストアに公開済みの版なら、トライアル中のユーザーには AdMob を出さない', (tester) async {
+        useProductionFlavor();
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: trialUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('ストアに公開済みの版なら、トライアル中でない無料ユーザーに AdMob を出す', (tester) async {
+        useProductionFlavor();
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+    });
+
+    group('Pilll の自社広告 (pilllAdsProvider)', () {
+      testWidgets('読み込んでいる間は AdMob を出さず、広告もリクエストしない', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: StreamController<PilllAds?>().stream,
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('読み込みに失敗したら、AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.error(Exception('pilll_ads の取得に失敗')),
+            pillSheetModifiedHistories: Stream.value([]),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+    });
+
+    group('服用履歴 (pillSheetModifiedHistoriesWithRangeProvider) を読み込んでいる間', () {
+      testWidgets('飲み忘れの特別オファーの対象期間で、オファーを閉じていなければ AdMob を出さない',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories:
+                StreamController<List<PillSheetModifiedHistory>>().stream,
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('飲み忘れの特別オファーの対象期間でも、オファーを閉じていれば履歴を待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories:
+                StreamController<List<PillSheetModifiedHistory>>().stream,
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            initialSharedPreferencesValues: {
+              BoolKey.specialOfferingIsClosed2: true
+            },
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('飲み忘れの特別オファーの対象期間の前なら、履歴を待たずに AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories:
+                StreamController<List<PillSheetModifiedHistory>>().stream,
+            firebaseUserCreationDaysAgo: daysBeforeSpecialOffering2Period,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
     });
   });
 }
