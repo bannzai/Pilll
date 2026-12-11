@@ -75,6 +75,6 @@ App Analytics で CPP ごとの impressions / downloads / CVR を計測（初回
   - beginner: 未開封のシートで 1 錠目だけコーラル (服用スタート)
   - birthcontrol: en-US 専用軸のため reminder と同じ画像
 - 承認済み CPP のローカライズには、画像が APPROVED になるまで配置できない (ASC API の 409、2026-10-07 実測)。5 CPP すべてに新しいバージョン (v2、PREPARE_FOR_SUBMISSION) を作り、31 locale (birthcontrol は 2 locale) × header / search results を配置した。v2 には v1 のローカライズ・promotionalText・スクリーンショットが複製されている
-- **searchKeywords は新バージョンに複製されない** (2026-10-07 実測)。v2 の審査が通った後に、locale ごとに `cpp_set_keywords.sh <v2 の LOCALIZATION_ID> <config.json の keywords...>` で割り当て直す (LOCALIZATION_ID は `cpp_create_version.sh <CPP_ID>` の `LOCALIZATION=` 行で取れる。`cpp_apply_config.sh` は `screenshot_dir` のスクリーンショットも upsert しようとするため、複製済みのスクショがある v2 には使わない)
+- **searchKeywords は新バージョンに複製されない** (2026-10-07 実測)。v2 の審査が通った後に、locale ごとに `cpp_set_keywords.sh <v2 の LOCALIZATION_ID> <config.json の keywords...>` で割り当て直す (LOCALIZATION_ID は GET だけを行う `cpp_get.sh <CPP_ID> --json | jq -r '.liveVersionId, (.liveLocalizations[] | "\(.locale)\t\(.id)")'` で取る。`liveVersionId` が v2 の VERSION_ID であることを確かめてから使う。承認後に `cpp_create_version.sh` を実行すると、最新が承認済みのため v3 を POST で作り、その ID を返す (CPP Version は削除できない)。`cpp_apply_config.sh` は `screenshot_dir` のスクリーンショットも upsert しようとするため、複製済みのスクショがある v2 には使わない)
 - 既定の製品ページ (公開中バージョン 202609.14.152816) への配置は、reminder の画像を `cpp_submit.sh --image` で単体提出して承認された後に行う (配置先が承認済みのため)
 - 提出は v2 の CPP バージョンごと (`cpp_submit.sh <CPP_ID>`)。提出前にユーザーが画像と設計を確認する
