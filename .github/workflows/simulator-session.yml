@@ -8,7 +8,10 @@ permissions:
   contents: read
 
 on:
-  workflow_dispatch: # fork PR に Secrets を渡さないため workflow_dispatch のみ
+  # main の push ではビルドの job だけが動き、セッションのビルドが復元する中間成果物を保存する (保存は main の run でだけ行われる)
+  push:
+    branches: [main]
+  workflow_dispatch: # fork PR に Secrets を渡さないため pull_request では起動しない
     inputs:
       session:
         description: "セッション名。tailnet ホスト名 simtunnel-<session> になる（小文字英数字とハイフンのみ）"
@@ -39,6 +42,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: ビルドキャッシュを復元
+        id: build-cache
+        uses: bannzai/simtunnel/actions/build-cache-restore@e2bcf5492bde278d0def4c5fe317802b74e7ba1d # main 2026-12-09
+        with:
+          path: |
+            build/ios
+            ios/Pods
+            .dart_tool
+            ~/Library/Developer/Xcode/DerivedData
+          key-prefix: pilll-flutter-dev-debug
       - name: Prepare firebase config
         run: make secret
         env:
@@ -56,6 +69,16 @@ jobs:
           flutter-version-file: .github/flutter-version.yaml
       - run: flutter pub get
       - run: flutter build ios --simulator --debug --target lib/main.dev.dart --dart-define-from-file=environment/dev.json
+      - name: ビルドキャッシュを保存
+        uses: bannzai/simtunnel/actions/build-cache-save@e2bcf5492bde278d0def4c5fe317802b74e7ba1d # main 2026-12-09
+        with:
+          path: |
+            build/ios
+            ios/Pods
+            .dart_tool
+            ~/Library/Developer/Xcode/DerivedData
+          key: ${{ steps.build-cache.outputs.key }}
+          cache-hit: ${{ steps.build-cache.outputs.cache-hit }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: simulator-app
@@ -63,6 +86,7 @@ jobs:
 
   session:
     needs: build
+    if: github.event_name == 'workflow_dispatch'
     # id-token: write が必要なのは reusable workflow を呼ぶこの job だけのため、job 単位で最小権限にする
     permissions:
       id-token: write # Tailscale の OIDC (workload identity federation) 認証に必要

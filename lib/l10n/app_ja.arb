@@ -2931,6 +2931,46 @@
   "@maintenanceDefaultMessage": {
     "description": "運営者がアプリをメンテナンス中に切り替えた時に、通常の画面の代わりに全画面で出す文です。運営者が個別の文を設定しなかった時だけ出します。アプリが一時的に使えないことと、時間をおいて再度開いてほしいことを伝えます。改行は画面上の行の区切りです。"
   },
+  "aiGuideTitle": "文章で入力する",
+  "@aiGuideTitle": {
+    "description": "記録画面の設定の一覧に出す行の名前で、開いた先のページのタイトルにも使います。やりたい操作を文章で書くと、アプリが内容を読み取って入力画面を用意する機能です。"
+  },
+  "aiGuideDescription": "やりたいことを文章で書くと、内容を読み取って入力画面を用意します。保存する前に内容を確認できます。\n\n読み取れる操作\n・今日飲むピル番号の変更\n・服用お休みの開始\n・服用の再開",
+  "@aiGuideDescription": {
+    "description": "文章で入力するページの上部に出す説明文です。書いた文章からアプリが操作を読み取ること、保存の前に利用者が確認できること、読み取れる3つの操作を伝えます。改行は画面上の行の区切りです。服用お休みはピルを飲まない期間のことです。"
+  },
+  "aiGuideTextFieldHint": "例: 今日は15番にして",
+  "@aiGuideTextFieldHint": {
+    "description": "文章で入力するページの入力欄に、未入力の時だけ薄く出す入力例です。15番はピルシートの中のピルの番号です。"
+  },
+  "aiGuideSubmit": "読み取る",
+  "@aiGuideSubmit": {
+    "description": "文章で入力するページのボタンです。押すと入力欄の文章から操作を読み取り、確認のための入力画面を開きます。"
+  },
+  "aiGuideUnsupportedRequest": "読み取れませんでした。今日飲むピル番号の変更・服用お休みの開始・服用の再開のどれかを書いてください",
+  "@aiGuideUnsupportedRequest": {
+    "description": "文章で入力するページで、書かれた文章から対応している操作を読み取れなかった時に入力欄の下に出す文です。"
+  },
+  "aiGuidePillNumberNotFound": "その番号のピルはピルシートにありません",
+  "@aiGuidePillNumberNotFound": {
+    "description": "文章で入力するページで、書かれたピルの番号や何枚目のピルシートかが、今のピルシートに存在しない時に入力欄の下に出す文です。"
+  },
+  "aiGuideAlreadyPausingTaking": "すでに服用お休み中です",
+  "@aiGuideAlreadyPausingTaking": {
+    "description": "文章で入力するページで、服用お休みの開始を頼まれたが、すでに服用お休み (ピルを飲まない期間) の途中である時に入力欄の下に出す文です。"
+  },
+  "aiGuideNotPausingTaking": "服用お休み中ではありません",
+  "@aiGuideNotPausingTaking": {
+    "description": "文章で入力するページで、服用の再開を頼まれたが、服用お休み (ピルを飲まない期間) の途中ではない時に入力欄の下に出す文です。"
+  },
+  "aiGuideResumeDateOutOfRange": "その日付は服用再開予定日に選べません",
+  "@aiGuideResumeDateOutOfRange": {
+    "description": "文章で入力するページで、書かれた服用お休みの終わりの日付が、服用お休みの開始日以前か1年より先で選べない時に入力欄の下に出す文です。"
+  },
+  "aiGuideResumeTakingConfirmTitle": "服用を再開しますか？",
+  "@aiGuideResumeTakingConfirmTitle": {
+    "description": "文章で入力するページで服用の再開を読み取った時に出す確認のダイアログの見出しです。服用お休み (ピルを飲まない期間) を今日で終えてよいかを尋ねます。"
+  },
   "partnerLineNotificationTitle": "LINEでパートナーに知らせる",
   "@partnerLineNotificationTitle": {
     "description": "設定画面の項目名と、その先の画面のタイトルです。ピルを飲み忘れた日に、利用者のパートナー（恋人・配偶者など）のLINEへお知らせを送る機能の名前です。LINEはメッセージアプリの名前で、翻訳しません。"
