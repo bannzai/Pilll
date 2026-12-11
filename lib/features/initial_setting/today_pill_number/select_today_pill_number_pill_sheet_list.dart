@@ -54,6 +54,8 @@ class SelectTodayPillNumberPillSheetList extends HookConsumerWidget {
                             pageIndex: index,
                             appearanceMode: PillSheetAppearanceMode.number,
                             pillSheetTypes: state.pillSheetTypes,
+                            // 初期設定では番号の表示で出すため、表示番号の設定は使わない
+                            displayNumberSetting: null,
                             selectedPillNumberIntoPillSheet: state.selectedTodayPillNumberIntoPillSheet(
                               pageIndex: index,
                             ),

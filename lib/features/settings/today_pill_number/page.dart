@@ -75,6 +75,7 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
                     child: SettingTodayPillNumberPillSheetList(
                       pillSheetTypes: pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList(),
                       pillSheetAppearanceMode: pillSheetGroup.pillSheetAppearanceMode,
+                      displayNumberSetting: pillSheetGroup.displayNumberSetting,
                       selectedTodayPillNumberIntoPillSheet: (pageIndex) {
                         if (pillSheetPageIndexState.value != pageIndex) {
                           return null;

@@ -21022,4 +21022,46 @@ void main() {
       });
     }
   });
+
+  group("#firstCyclicSequentialPillNumber", () {
+    test("表示番号の設定が無い時は 1", () {
+      expect(firstCyclicSequentialPillNumber(displayNumberSetting: null), 1);
+    });
+    test("始まりの番号が無い設定の時は 1", () {
+      expect(
+        firstCyclicSequentialPillNumber(displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 7)),
+        1,
+      );
+    });
+    test("始まりの番号が 10 の時は 10", () {
+      expect(
+        firstCyclicSequentialPillNumber(displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
+        10,
+      );
+    });
+  });
+
+  group("#nextCyclicSequentialPillNumber", () {
+    test("表示番号の設定が無い時は 28 の次が 29 になり、1 に戻らない", () {
+      expect(nextCyclicSequentialPillNumber(previousPillNumber: 28, displayNumberSetting: null), 29);
+    });
+    test("終わりの番号が無い設定の時は 1 に戻らない", () {
+      expect(
+        nextCyclicSequentialPillNumber(previousPillNumber: 37, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
+        38,
+      );
+    });
+    test("終わりの番号 28 の 1 つ前の 27 の次は 28", () {
+      expect(
+        nextCyclicSequentialPillNumber(previousPillNumber: 27, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
+        28,
+      );
+    });
+    test("終わりの番号 28 の次は 1 に戻る", () {
+      expect(
+        nextCyclicSequentialPillNumber(previousPillNumber: 28, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
+        1,
+      );
+    });
+  });
 }

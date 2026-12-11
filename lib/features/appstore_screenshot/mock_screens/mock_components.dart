@@ -45,6 +45,76 @@ class _FixedTodayService extends TodayService {
   DateTime now() => fixedDate;
 }
 
+/// 白地の画面の上端に置く iOS のステータスバー相当（時刻・電波・バッテリー）。高さ 54。
+/// 時刻はアップル慣例の 9:41 を使う。
+class MockStatusBar extends StatelessWidget {
+  const MockStatusBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 54,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(32, 18, 32, 0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              '9:41',
+              style: TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w700,
+                color: TextColor.main,
+              ),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // 電波強度バー（4 本）。
+                for (var i = 0; i < 4; i++)
+                  Container(
+                    width: 3,
+                    height: 5.0 + i * 2.5,
+                    margin: const EdgeInsets.only(left: 1.5),
+                    decoration: BoxDecoration(
+                      color: TextColor.main,
+                      borderRadius: BorderRadius.circular(1),
+                    ),
+                  ),
+                const SizedBox(width: 6),
+                // バッテリーの本体と端子。端子は本体の上下中央に付くため、下揃えの電波強度バーとは別の Row で中央に揃える。
+                Row(
+                  children: [
+                    Container(
+                      width: 24,
+                      height: 12,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: TextColor.main, width: 1),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(width: 15, color: TextColor.main),
+                      ),
+                    ),
+                    Container(
+                      width: 2,
+                      height: 5,
+                      margin: const EdgeInsets.only(left: 1),
+                      decoration: const BoxDecoration(color: TextColor.main),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// 通知バナーに表示する実際の Pilll アプリアイコン。
 class PilllAppIcon extends StatelessWidget {
   const PilllAppIcon({super.key, required this.size});

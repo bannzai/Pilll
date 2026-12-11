@@ -161,7 +161,7 @@ jobs:
       - run: flutter pub get
 
       # 一時キーチェーンの作成・登録は action が行う
-      - uses: apple-actions/import-codesign-certs@77ba2a2a8f5cfc8c405ebf3159f767c323e238f9 # v7.1.0
+      - uses: apple-actions/import-codesign-certs@288b8ec97b82c66b6f2a6baaf7acc8dfbcbe331c # v7.2.0
         with:
           p12-file-base64: ${{ secrets.IOS_P12_CERTIFICATE_BASE64 }}
           p12-password: ${{ secrets.IOS_P12_PASSWORD }}
@@ -297,10 +297,10 @@ jobs:
             exit 0
           fi
           if [ "$JOB_STATUS" = "success" ]; then
-            TEXT="✅ flutter-deploy iOS ${FLAVOR} 成功: build ${BUILD_NUMBER} (${GITHUB_REF_NAME}) を App Store Connect にアップロードしました: $RUN_URL"
-          else
-            TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+            echo "配布が成功したため Slack 通知をスキップしました"
+            exit 0
           fi
+          TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
@@ -355,10 +355,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: "zulu"
           java-version: '17'
+          problem-matcher: true
 
       - name: Check secrets
         run: |
@@ -436,10 +437,10 @@ jobs:
             exit 0
           fi
           if [ "$JOB_STATUS" = "success" ]; then
-            TEXT="✅ flutter-deploy Android ${FLAVOR} 成功: versionCode ${BUILD_NUMBER} (${GITHUB_REF_NAME}) を Google Play 内部テストにアップロードしました: $RUN_URL"
-          else
-            TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+            echo "配布が成功したため Slack 通知をスキップしました"
+            exit 0
           fi
+          TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
