@@ -252,6 +252,10 @@ class AnnouncementBar extends HookConsumerWidget {
         if (isInSpecialOffering2Period && _isWaitingFirstValue(historiesAsync)) {
           return null;
         }
+        if (remoteConfigParameter.lifetimeOfferEnabled &&
+            (_isWaitingFirstValue(lifetimePurchaseStatus) || _isWaitingFirstValue(ref.watch(purchaseOfferingsProvider)))) {
+          return null;
+        }
         return const AdMob();
       }
     } else {
