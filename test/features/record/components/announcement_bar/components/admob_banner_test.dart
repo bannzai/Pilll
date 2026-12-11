@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -32,8 +31,6 @@ void main() {
     });
 
     testWidgets('バナー広告の読み込みが終わったら、広告を表示する', (tester) async {
-      // AdWidget は Android では PlatformViewLink を使いテストで作れないため、UiKitView を使う iOS にする
-      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       final bannerAdIDs = <int>[];
       mockGoogleMobileAdsChannel(
         tester,
@@ -54,8 +51,10 @@ void main() {
 
       await tester.pumpWidget(const SizedBox());
       await tester.pump();
-      debugDefaultTargetPlatformOverride = null;
-    });
+    },
+        // AdWidget は Android では PlatformViewLink を使いテストで作れないため、UiKitView を使う iOS にする。
+        // variant にすると、テストが途中で落ちても上書きした対象のプラットフォームを戻してから次のテストへ進む
+        variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets('バナー広告の読み込みが終わる前に画面から外れたら、リクエストした広告を破棄する', (tester) async {
       final calledMethods = mockGoogleMobileAdsChannel(
