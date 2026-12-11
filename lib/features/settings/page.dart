@@ -13,6 +13,7 @@ import 'package:pilll/features/settings/components/rows/debug_app_language_row.d
 import 'package:pilll/features/settings/components/rows/feature_appeal_announcement_bar_list_row.dart';
 import 'package:pilll/features/settings/components/rows/feature_appeal_help_page_list_row.dart';
 import 'package:pilll/features/settings/components/rows/first_weekday.dart';
+import 'package:pilll/features/settings/components/rows/ai_guide_for_debug_row.dart';
 import 'package:pilll/features/settings/components/rows/lifetime_offer_paywall_row.dart';
 import 'package:pilll/provider/customer_info.dart';
 import 'package:pilll/provider/user.dart';
@@ -491,6 +492,13 @@ Android: https://onl.sc/c9xnQUk''';
                           _separator(),
                           const LifetimeOfferPaywallRow(),
                           _separator(),
+                          if (activePillSheet != null && pillSheetGroup != null && !pillSheetGroup.isDeactived) ...[
+                            AIGuideForDebugRow(
+                              pillSheetGroup: pillSheetGroup,
+                              activePillSheet: activePillSheet,
+                            ),
+                            _separator(),
+                          ],
                           const CreateEndedBeforePillSheetGroupForDebugRow(),
                           _separator(),
                         ],
