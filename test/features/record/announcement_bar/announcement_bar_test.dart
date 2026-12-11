@@ -3327,7 +3327,7 @@ void main() {
             findsOneWidget);
       });
 
-      testWidgets('利用 3 年未満の無料ユーザーには、RevenueCat の購入履歴の読み込みを待たずに AdMob を出す',
+      testWidgets('利用開始日を取得できていない無料ユーザーには、RevenueCat の購入履歴の読み込みを待たずに AdMob を出す',
           (tester) async {
         expect(
           await pumpAnnouncementBar(
@@ -3336,8 +3336,6 @@ void main() {
             appIsReleased: Future.value(true),
             pilllAds: Stream.value(null),
             pillSheetModifiedHistories: Stream.value([]),
-            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince - 1,
-            initialSharedPreferencesValues: specialOfferingsClosed,
             lifetimeOfferEnabled: true,
             hasPurchasedAnyProduct: Completer<bool>().future,
           ),
