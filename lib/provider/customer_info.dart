@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:collection/collection.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
 import 'package:pilll/utils/datetime/day.dart';
@@ -19,11 +20,13 @@ const promotionalPremiumProductIdentifierPrefix = 'rc_promo_$premiumEntitlements
 /// Purchases.configure の後に読む。UserSetup が configure を待ってからこの Provider を読み込み、読み込みが終わるまで画面を出さない
 final customerInfoProvider = AsyncNotifierProvider<CustomerInfoNotifier, CustomerInfo>(CustomerInfoNotifier.new);
 
-/// 開発者オプションの「トライアル解除」を押したか。押した後は CustomerInfoNotifier が [debugEndedTrialCustomerInfo] を返す。
+/// 開発者オプションの「トライアル解除」を押した Firebase のユーザーの ID。押していなければ null。
+/// このユーザーでログインしている間は CustomerInfoNotifier が [debugEndedTrialCustomerInfo] を返す。
+/// ユーザーの ID で持つのは、押した後にアカウントを替えた時に、新しいアカウントへ偽の CustomerInfo を持ち越さないため (持ち越すとトライアルを開始済みと判定され、初期設定でトライアルが付与されない)。
 /// RevenueCat と Firestore には書かないため、アプリを起動し直すと元の課金状態に戻る
-final debugEndTrialProvider = StateProvider<bool>((ref) => false);
+final debugEndTrialUserIDProvider = StateProvider<String?>((ref) => null);
 
-/// トライアルが昨日で終わった無料ユーザーの CustomerInfo。開発者オプションの「トライアル解除」の後に、無料ユーザー向けの表示を確かめるために返す。
+/// トライアルが昨日で終わった無料ユーザーの CustomerInfo。開発者オプションの「トライアル解除」を押したユーザーでログインしている間に、無料ユーザー向けの表示を確かめるために返す。
 /// 課金も有効な entitlement も持たず、Promotional Entitlement の期限だけを過去に持つ。
 /// 期限を持たせるのは、users ドキュメントの期限 (既存ユーザー向けの読み取り) よりこちらを優先させてトライアル中と判定させないためと、割引価格で購入できる期限をこの期限から数えるため
 CustomerInfo debugEndedTrialCustomerInfo() => CustomerInfo(
@@ -46,8 +49,10 @@ CustomerInfo debugEndedTrialCustomerInfo() => CustomerInfo(
 class CustomerInfoNotifier extends AsyncNotifier<CustomerInfo> {
   @override
   FutureOr<CustomerInfo> build() {
-    // SDK の更新の通知を受けると実際の課金状態に戻るため、通知を登録する前に返す
-    if (ref.watch(debugEndTrialProvider)) {
+    // SDK の更新の通知を受けると実際の課金状態に戻るため、通知を登録する前に返す。
+    // 押していない時 (本番を含む) は Firebase のユーザーを購読せず、取得し直すきっかけを増やさない
+    final debugEndTrialUserID = ref.watch(debugEndTrialUserIDProvider);
+    if (debugEndTrialUserID != null && ref.watch(firebaseUserStateProvider).valueOrNull?.uid == debugEndTrialUserID) {
       return debugEndedTrialCustomerInfo();
     }
     void customerInfoUpdateListener(CustomerInfo customerInfo) => state = AsyncData(customerInfo);

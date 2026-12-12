@@ -1,8 +1,10 @@
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:riverpod/riverpod.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/customer_info.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
 import 'package:pilll/utils/datetime/day.dart';
@@ -472,19 +474,57 @@ void main() {
   });
 
   group('#customerInfoProvider', () {
+    const purchasesChannel = MethodChannel('purchases_flutter');
+
     test(
-        '開発者オプションの「トライアル解除」を押した後は、RevenueCat を呼ばずにトライアルが終わった無料ユーザーの CustomerInfo を返す',
+        '開発者オプションの「トライアル解除」を押したユーザーでログインしている間は、RevenueCat を呼ばずにトライアルが終わった無料ユーザーの CustomerInfo を返す',
         () async {
       final container = ProviderContainer(
-        overrides: [debugEndTrialProvider.overrideWith((ref) => true)],
+        overrides: [
+          debugEndTrialUserIDProvider.overrideWith((ref) => 'ended_trial_user'),
+          firebaseUserStateProvider.overrideWith((ref) =>
+              Stream.value(_FakeFirebaseUser(uid: 'ended_trial_user'))),
+        ],
       );
       addTearDown(container.dispose);
+      container.listen(firebaseUserStateProvider, (_, __) {});
+      await container.read(firebaseUserStateProvider.future);
 
       final customerInfo = await container.read(customerInfoProvider.future);
       expect(customerInfo.isPremium, isFalse);
       expect(customerInfo.isTrial(user: const User()), isFalse);
       expect(customerInfo.promotionalPremiumExpirationDate,
           now().subtract(const Duration(days: 1)));
+    });
+
+    test(
+        '「トライアル解除」を押した後に別のアカウントでログインしたら、そのアカウントの RevenueCat の CustomerInfo を返す',
+        () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(purchasesChannel, (call) async {
+        return switch (call.method) {
+          'getCustomerInfo' => _customerInfoJson(appUserID: 'next_user'),
+          _ => null,
+        };
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding
+          .instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(purchasesChannel, null));
+      final container = ProviderContainer(
+        overrides: [
+          debugEndTrialUserIDProvider.overrideWith((ref) => 'ended_trial_user'),
+          firebaseUserStateProvider.overrideWith(
+              (ref) => Stream.value(_FakeFirebaseUser(uid: 'next_user'))),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(firebaseUserStateProvider, (_, __) {});
+      await container.read(firebaseUserStateProvider.future);
+
+      final customerInfo = await container.read(customerInfoProvider.future);
+      expect(customerInfo.originalAppUserId, 'next_user');
+      expect(customerInfo.promotionalPremiumExpirationDate, isNull);
     });
   });
 
@@ -572,4 +612,13 @@ void main() {
       expect(calls.map((call) => call.method), isNot(contains('logIn')));
     });
   });
+}
+
+/// uid だけを持つ Firebase のユーザー。customerInfoProvider が「トライアル解除」を押したユーザーかを uid で見分けるテストに使う
+class _FakeFirebaseUser extends Fake implements firebase_auth.User {
+  _FakeFirebaseUser({required this.uid});
+
+  /// Firebase のユーザーの ID
+  @override
+  final String uid;
 }
