@@ -2955,6 +2955,8 @@ void main() {
       Future<Offerings>? purchaseOfferings,
       // null なら RevenueCat での購入履歴が無い状態 (無料ユーザーの通常の状態) にする
       Future<bool>? hasPurchasedAnyProduct,
+      // 自社広告は日本語のロケールで出すため、既定は自社広告の待ちが効く日本語にする
+      bool isJaLocale = true,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2024, 1, 1);
@@ -3005,7 +3007,7 @@ void main() {
             ),
             userProvider.overrideWith((ref) => Stream.value(user)),
             isLinkedProvider.overrideWithValue(true),
-            isJaLocaleProvider.overrideWithValue(true),
+            isJaLocaleProvider.overrideWithValue(isJaLocale),
             isLifetimePurchasedProvider.overrideWith(
                 (ref) => isLifetimePurchased ?? Future.value(false)),
             purchaseOfferingsProvider.overrideWith((ref) =>
@@ -3152,6 +3154,23 @@ void main() {
             appIsReleased: Future.value(true),
             pilllAds: StreamController<PilllAds?>().stream,
             pillSheetModifiedHistories: Stream.value([]),
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('日本語以外のロケールでも、デバッグビルドでは読み込んでいる間は AdMob を出さない',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: StreamController<PilllAds?>().stream,
+            pillSheetModifiedHistories: Stream.value([]),
+            isJaLocale: false,
           ),
           isEmpty,
         );
@@ -3320,6 +3339,26 @@ void main() {
             firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince,
             initialSharedPreferencesValues: specialOfferingsClosed,
             lifetimeOfferEnabled: true,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('利用 3 年の 1 日前の無料ユーザーには、RevenueCat の購入履歴の読み込みを待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince - 1,
+            initialSharedPreferencesValues: specialOfferingsClosed,
+            lifetimeOfferEnabled: true,
+            hasPurchasedAnyProduct: Completer<bool>().future,
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
         );
