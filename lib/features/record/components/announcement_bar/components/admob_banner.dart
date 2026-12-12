@@ -17,7 +17,11 @@ class AdMobBanner extends StatefulWidget {
 }
 
 class AdMobBannerState extends State<AdMobBanner> {
+  /// リクエストした広告。読み込みの完了前に画面を離れた時も dispose できるよう、リクエストした時点で持つ
   BannerAd? _bannerAd;
+
+  /// [_bannerAd] の読み込みが完了したかどうか
+  bool _bannerAdIsLoaded = false;
 
   /// 読み込みを開始したかどうか。didChangeDependencies は複数回呼ばれるため、広告の二重読み込みを防ぐ
   bool _adLoadStarted = false;
@@ -37,12 +41,12 @@ class AdMobBannerState extends State<AdMobBanner> {
   @override
   Widget build(BuildContext context) {
     final bannerAd = _bannerAd;
-    if (bannerAd != null) {
+    if (_bannerAdIsLoaded && bannerAd != null) {
       return SafeArea(
         child: SizedBox(
           width: bannerAd.size.width.toDouble(),
           height: bannerAd.size.height.toDouble(),
-          child: AdWidget(ad: _bannerAd!),
+          child: AdWidget(ad: bannerAd),
         ),
       );
     } else {
@@ -59,8 +63,12 @@ class AdMobBannerState extends State<AdMobBanner> {
     if (size == null) {
       return;
     }
+    // サイズの取得中に画面を離れた時は、広告を表示する場所が無いためリクエストしない
+    if (!mounted) {
+      return;
+    }
 
-    await BannerAd(
+    _bannerAd = BannerAd(
       adUnitId: _adUnitId,
       request: const AdRequest(),
       size: size,
@@ -68,11 +76,12 @@ class AdMobBannerState extends State<AdMobBanner> {
         // Called when an ad is successfully received.
         onAdLoaded: (ad) {
           setState(() {
-            _bannerAd = ad as BannerAd;
+            _bannerAdIsLoaded = true;
           });
         },
         // Called when an ad request failed.
         onAdFailedToLoad: (ad, err) {
+          _bannerAd = null;
           ad.dispose();
         },
         // Called when an ad opens an overlay that covers the screen.
@@ -82,7 +91,7 @@ class AdMobBannerState extends State<AdMobBanner> {
         // Called when an impression occurs on the ad.
         onAdImpression: (Ad ad) {},
       ),
-    ).load();
+    )..load();
   }
 
   @override
