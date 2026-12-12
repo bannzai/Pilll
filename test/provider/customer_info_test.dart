@@ -498,6 +498,44 @@ void main() {
     });
 
     test(
+        'RevenueCat の CustomerInfo を読んだ後に「トライアル解除」を押すと、トライアルが終わった無料ユーザーの CustomerInfo に切り替わる',
+        () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(purchasesChannel, (call) async {
+        return switch (call.method) {
+          'getCustomerInfo' => _customerInfoJson(appUserID: 'current_user'),
+          _ => null,
+        };
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding
+          .instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(purchasesChannel, null));
+      final container = ProviderContainer(
+        overrides: [
+          firebaseUserStateProvider.overrideWith(
+              (ref) => Stream.value(_FakeFirebaseUser(uid: 'current_user'))),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(firebaseUserStateProvider, (_, __) {});
+      await container.read(firebaseUserStateProvider.future);
+      container.listen(customerInfoProvider, (_, __) {});
+      expect(
+        (await container.read(customerInfoProvider.future)).originalAppUserId,
+        'current_user',
+      );
+
+      container.read(debugEndTrialUserIDProvider.notifier).state =
+          'current_user';
+
+      final customerInfo = await container.read(customerInfoProvider.future);
+      expect(customerInfo.originalAppUserId, '');
+      expect(customerInfo.promotionalPremiumExpirationDate,
+          now().subtract(const Duration(days: 1)));
+    });
+
+    test(
         '「トライアル解除」を押した後に別のアカウントでログインしたら、そのアカウントの RevenueCat の CustomerInfo を返す',
         () async {
       TestWidgetsFlutterBinding.ensureInitialized();
