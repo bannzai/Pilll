@@ -297,10 +297,10 @@ jobs:
             exit 0
           fi
           if [ "$JOB_STATUS" = "success" ]; then
-            echo "配布が成功したため Slack 通知をスキップしました"
-            exit 0
+            TEXT="✅ flutter-deploy iOS ${FLAVOR} 成功: build ${BUILD_NUMBER} (${GITHUB_REF_NAME}) を App Store Connect にアップロードしました: $RUN_URL"
+          else
+            TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           fi
-          TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
@@ -432,10 +432,6 @@ jobs:
           FLAVOR: ${{ matrix.flavor }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          if [ -z "$SLACK_BOT_TOKEN" ]; then
-            echo "SLACK_BOT_TOKEN が未設定のため Slack 通知をスキップしました" >&2
-            exit 0
-          fi
           if [ "$JOB_STATUS" = "success" ]; then
             echo "配布が成功したため Slack 通知をスキップしました"
             exit 0
@@ -446,5 +442,4 @@ jobs:
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
                 -H 'Content-Type: application/json; charset=utf-8' \
                 --data @- https://slack.com/api/chat.postMessage \
-            | jq -e '.ok' > /dev/null \
             || { echo "Slack 通知の送信に失敗しました" >&2; exit 1; }
