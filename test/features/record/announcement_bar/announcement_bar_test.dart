@@ -3422,7 +3422,10 @@ void main() {
             pilllAds: Stream.value(null),
             pillSheetModifiedHistories: Stream.value([]),
             lifetimeOfferEnabled: true,
-            isLifetimePurchased: Future.error(Exception('買い切りの購入状況の取得に失敗')),
+            // pumpAnnouncementBar は provider が購読する前に await するため、受け手の無い失敗としてテストが落ちないよう ignore で受け手を付けておく。
+            // ignore は後から付いた受け手 (FutureProvider) にも失敗を届ける
+            isLifetimePurchased:
+                Future<bool>.error(Exception('買い切りの購入状況の取得に失敗'))..ignore(),
             purchaseOfferings: Completer<Offerings>().future,
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
