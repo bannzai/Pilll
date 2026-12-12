@@ -72,8 +72,10 @@ class AnnouncementBar extends HookConsumerWidget {
       ),
     );
     final isJaLocale = ref.watch(isJaLocaleProvider);
-    final pilllAds = ref.watch(pilllAdsProvider).asData?.value;
-    final appIsReleased = ref.watch(appIsReleasedProvider).asData?.value == true;
+    final pilllAdsAsync = ref.watch(pilllAdsProvider);
+    final pilllAds = pilllAdsAsync.asData?.value;
+    final appIsReleasedAsync = ref.watch(appIsReleasedProvider);
+    final appIsReleased = appIsReleasedAsync.asData?.value == true;
     final specialOfferingIsClosed = useState(
       sharedPreferences.getBool(BoolKey.specialOfferingIsClosed) ?? false,
     );
@@ -127,11 +129,10 @@ class AnnouncementBar extends HookConsumerWidget {
     // }
     final userBeginDate = firebaseAuthUser?.metadata.creationTime;
 
+    final pilllAdsIsAvailableInLocale = kDebugMode || isJaLocale;
     final isAdsDisabled = () {
-      if (!kDebugMode) {
-        if (!isJaLocale) {
-          return true;
-        }
+      if (!pilllAdsIsAvailableInLocale) {
+        return true;
       }
       if (pilllAds == null) {
         return true;
@@ -144,8 +145,15 @@ class AnnouncementBar extends HookConsumerWidget {
     }
 
     // NOTE: アプリがリリースされていない場合 & ユーザーがプレミアムでない場合は広告を表示する
-    if (!appIsReleased && !user.isPremium && Environment.flavor == Flavor.PRODUCTION) {
-      return const AdMob();
+    if (!user.isPremium && Environment.flavor == Flavor.PRODUCTION) {
+      // ストアの公開状況の取得中 (最大 8 秒) に AdMob を出すと、公開済みの版では取得後にほかの告知へ差し替わり、
+      // リクエストした広告が表示されないまま破棄される。トライアル中のユーザーにも広告が出てしまうため、取得が終わるまで何も出さない
+      if (_isWaitingFirstValue(appIsReleasedAsync)) {
+        return null;
+      }
+      if (!appIsReleased) {
+        return const AdMob();
+      }
     }
 
     if (!user.isPremium) {
@@ -224,11 +232,11 @@ class AnnouncementBar extends HookConsumerWidget {
           );
         }
 
-        if (userBeginDate != null &&
+        final isInSpecialOffering2Period = userBeginDate != null &&
             daysBetween(userBeginDate, today()) >= remoteConfigParameter.specialOfferingUserCreationDateTimeOffsetSince &&
             daysBetween(userBeginDate, today()) <= remoteConfigParameter.specialOfferingUserCreationDateTimeOffsetUntil &&
-            !specialOfferingIsClosed2.value &&
-            missedDays >= 1) {
+            !specialOfferingIsClosed2.value;
+        if (isInSpecialOffering2Period && missedDays >= 1) {
           return SpecialOfferingAnnouncementBar2(
             specialOfferingIsClosed2: specialOfferingIsClosed2,
             missedDays: missedDays,
@@ -236,6 +244,29 @@ class AnnouncementBar extends HookConsumerWidget {
           );
         }
 
+        // AdMob より先に判定する告知の材料を読み込んでいる間に AdMob を出すと、読み込み後にその告知へ差し替わり、
+        // リクエストした広告が表示されないまま破棄されるため、読み込みが終わるまで何も出さない
+        if (pilllAdsIsAvailableInLocale && _isWaitingFirstValue(pilllAdsAsync)) {
+          return null;
+        }
+        if (isInSpecialOffering2Period && _isWaitingFirstValue(historiesAsync)) {
+          return null;
+        }
+        // 買い切りを買っている時と購入状況を取得できなかった時は、買い切りオファーを出さない (shouldShowLifetimeOfferProvider) ため待たない
+        if (remoteConfigParameter.lifetimeOfferEnabled &&
+            !lifetimePurchaseStatus.hasError &&
+            lifetimePurchaseStatus.valueOrNull != true &&
+            (_isWaitingFirstValue(lifetimePurchaseStatus) ||
+                _isWaitingFirstValue(ref.watch(purchaseOfferingsProvider)) ||
+                // 月額 300 円オファーの判定 (isMonthly300OfferProvider) は、利用日数が分かっていて null の時だけ購入履歴の読み込みを待っている。
+                // それ以外で購入履歴を読むと、オファーの対象外のユーザーにも RevenueCat への問い合わせが増える。
+                // 割引の Offering にオファーのパッケージが無ければ、購入履歴によらずオファーを出さないため待たない
+                (isMonthly300Offer == null &&
+                    ref.watch(lifetimeOfferUsageDaysProvider) != null &&
+                    (ref.watch(lifetimeDiscountPackageProvider) != null || ref.watch(monthlyDiscountPackageProvider) != null) &&
+                    _isWaitingFirstValue(ref.watch(hasPurchasedAnyProductProvider))))) {
+          return null;
+        }
         return const AdMob();
       }
     } else {
@@ -288,3 +319,6 @@ class AnnouncementBar extends HookConsumerWidget {
     return null;
   }
 }
+
+/// 最初の値もエラーもまだ届いていない (読み込み中で、前の値も無い) かどうか
+bool _isWaitingFirstValue(AsyncValue<Object?> value) => !value.hasValue && !value.hasError;
