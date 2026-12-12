@@ -300,8 +300,8 @@ jobs:
             echo "配布が成功したため Slack 通知をスキップしました"
             exit 0
           fi
-          TEXT="❌ flutter-deploy ios ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
-          jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
+          TEXT="❌ flutter-deploy iOS ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+          jq -n --arg channel "general" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
                 -H 'Content-Type: application/json; charset=utf-8' \
@@ -434,6 +434,10 @@ jobs:
         run: |
           if [ -z "$SLACK_BOT_TOKEN" ]; then
             echo "SLACK_BOT_TOKEN が未設定のため Slack 通知をスキップしました" >&2
+            exit 0
+          fi
+          if [ "$JOB_STATUS" = "success" ]; then
+            echo "配布が成功したため Slack 通知をスキップしました"
             exit 0
           fi
           TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
