@@ -39,7 +39,8 @@ trap 'rm -rf "$work_dir"' EXIT
 mkdir -p "$work_dir/bin"
 cat > "$work_dir/bin/curl" << 'FAKE_CURL'
 #!/usr/bin/env bash
-cat >> "$FAKE_CURL_LOG"
+# 本文 (jq -n が複数行に整形した JSON) を 1 行にまとめ、1 回の呼び出しを 1 行として記録する
+tr -d '\n' >> "$FAKE_CURL_LOG"
 echo >> "$FAKE_CURL_LOG"
 printf '%s\n' "$FAKE_SLACK_RESPONSE"
 FAKE_CURL
@@ -70,7 +71,7 @@ run_step() {
 
 # 直前の run_step で偽の curl が呼ばれた回数を標準出力に出す
 curl_calls() {
-  grep -c . "$work_dir/curl.log" || true
+  wc -l < "$work_dir/curl.log" | tr -d ' '
 }
 
 # 1 つの job の通知の step を、配布の結果・トークン・Slack の応答の組み合わせごとに実行して確かめる。
