@@ -13,6 +13,7 @@ import 'package:pilll/features/record/components/button/record_page_button.dart'
 import 'package:pilll/features/record/components/header/today_taken_pill_number.dart';
 import 'package:pilll/features/record/components/pill_sheet/record_page_pill_sheet_list.dart';
 import 'package:pilll/features/record/components/setting/button.dart';
+import 'package:pilll/provider/customer_info.dart';
 import 'package:pilll/provider/database.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
@@ -61,8 +62,8 @@ class MockRecordPageBody extends StatelessWidget {
       timezoneDatabaseName: null,
       isOnReminder: true,
     );
-    // マーケティング訴求のため、生理予定日ハイライト等が出るプレミアム状態で表示する。
-    const user = User(isPremium: true);
+    // マーケティング訴求のため、生理予定日ハイライト等が出るプレミアム状態で表示する。課金状態は customerInfoProvider の固定で作る。
+    const user = User();
 
     // RecordPagePillSheet / RecordPageButton 等は databaseProvider 経由で FirebaseAuth に触れる provider を
     // watch するため差し替える。Firestore へのアクセスはタップ時だけで、撮影ではタップしない。
@@ -71,6 +72,7 @@ class MockRecordPageBody extends StatelessWidget {
         databaseProvider.overrideWith(
           (ref) => DatabaseConnection('catalog-user'),
         ),
+        customerInfoProvider.overrideWith(() => FixedCustomerInfoNotifier(customerInfo: mockPremiumCustomerInfo)),
       ],
       child: Container(
         color: AppColors.background,
@@ -152,7 +154,7 @@ class MockRecordPageBody extends StatelessWidget {
             RecordPageButton(
               pillSheetGroup: pillSheetGroup,
               currentPillSheet: activePillSheet,
-              userIsPremiumOtTrial: user.premiumOrTrial,
+              userIsPremiumOtTrial: true,
               user: user,
               setting: setting,
             ),
