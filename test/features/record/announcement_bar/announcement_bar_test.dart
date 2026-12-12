@@ -2955,6 +2955,8 @@ void main() {
       Future<Offerings>? purchaseOfferings,
       // null なら RevenueCat での購入履歴が無い状態 (無料ユーザーの通常の状態) にする
       Future<bool>? hasPurchasedAnyProduct,
+      // null なら割引の Offering に月額のパッケージが無い状態 (purchaseOfferings の既定の、Offering が 1 つも無い状態と同じ) にする
+      Package? monthlyDiscountPackage,
       // 自社広告は日本語のロケールで出すため、既定は自社広告の待ちが効く日本語にする
       bool isJaLocale = true,
     }) async {
@@ -3014,6 +3016,8 @@ void main() {
                 purchaseOfferings ?? Future.value(const Offerings({}))),
             hasPurchasedAnyProductProvider.overrideWith(
                 (ref) => hasPurchasedAnyProduct ?? Future.value(false)),
+            monthlyDiscountPackageProvider
+                .overrideWith((ref) => monthlyDiscountPackage),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             remoteConfigParameterProvider.overrideWithValue(
                 RemoteConfigParameter(
@@ -3319,6 +3323,7 @@ void main() {
             initialSharedPreferencesValues: specialOfferingsClosed,
             lifetimeOfferEnabled: true,
             hasPurchasedAnyProduct: Completer<bool>().future,
+            monthlyDiscountPackage: FakeRevenueCatPackage(),
           ),
           isEmpty,
         );
@@ -3359,6 +3364,7 @@ void main() {
             initialSharedPreferencesValues: specialOfferingsClosed,
             lifetimeOfferEnabled: true,
             hasPurchasedAnyProduct: Completer<bool>().future,
+            monthlyDiscountPackage: FakeRevenueCatPackage(),
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
         );
@@ -3377,6 +3383,65 @@ void main() {
             pillSheetModifiedHistories: Stream.value([]),
             lifetimeOfferEnabled: true,
             hasPurchasedAnyProduct: Completer<bool>().future,
+            monthlyDiscountPackage: FakeRevenueCatPackage(),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets(
+          '利用 3 年以上の無料ユーザーでも、割引の Offering にオファーのパッケージが無ければ、RevenueCat の購入履歴の読み込みを待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            firebaseUserCreationDaysAgo: monthly300OfferUsageDaysSince,
+            initialSharedPreferencesValues: specialOfferingsClosed,
+            lifetimeOfferEnabled: true,
+            hasPurchasedAnyProduct: Completer<bool>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('買い切りの購入状況を取得できなかったら、Offering の読み込みを待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            isLifetimePurchased: Future.error(Exception('買い切りの購入状況の取得に失敗')),
+            purchaseOfferings: Completer<Offerings>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
+      testWidgets('買い切りを買っていれば、Offering の読み込みを待たずに AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            isLifetimePurchased: Future.value(true),
+            purchaseOfferings: Completer<Offerings>().future,
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
         );
