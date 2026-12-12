@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
+import 'package:riverpod/riverpod.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/provider/customer_info.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
@@ -436,6 +437,54 @@ void main() {
           freeCustomerInfo.hasDiscountEntitlement(
               user: user, discountEntitlementOffsetDay: 2),
           isFalse);
+    });
+  });
+
+  group('#debugEndedTrialCustomerInfo', () {
+    test('課金もトライアルも無い無料ユーザーになる', () {
+      expect(debugEndedTrialCustomerInfo().isPremium, isFalse);
+      expect(
+          debugEndedTrialCustomerInfo().isTrial(user: const User()), isFalse);
+    });
+
+    test('users ドキュメントのトライアルの期限が未来の既存ユーザーでも、トライアル中にならない', () {
+      expect(
+        debugEndedTrialCustomerInfo().isTrial(
+          user: User(trialDeadlineDate: now().addDays(10)),
+        ),
+        isFalse,
+      );
+    });
+
+    test('トライアルの期限は昨日で、割引価格で購入できる期間の中になる', () {
+      expect(
+        debugEndedTrialCustomerInfo().trialDeadlineDate(user: const User()),
+        now().subtract(const Duration(days: 1)),
+      );
+      expect(
+        debugEndedTrialCustomerInfo().hasDiscountEntitlement(
+          user: const User(),
+          discountEntitlementOffsetDay: 2,
+        ),
+        isTrue,
+      );
+    });
+  });
+
+  group('#customerInfoProvider', () {
+    test(
+        '開発者オプションの「トライアル解除」を押した後は、RevenueCat を呼ばずにトライアルが終わった無料ユーザーの CustomerInfo を返す',
+        () async {
+      final container = ProviderContainer(
+        overrides: [debugEndTrialProvider.overrideWith((ref) => true)],
+      );
+      addTearDown(container.dispose);
+
+      final customerInfo = await container.read(customerInfoProvider.future);
+      expect(customerInfo.isPremium, isFalse);
+      expect(customerInfo.isTrial(user: const User()), isFalse);
+      expect(customerInfo.promotionalPremiumExpirationDate,
+          now().subtract(const Duration(days: 1)));
     });
   });
 

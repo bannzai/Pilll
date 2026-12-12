@@ -19,11 +19,37 @@ const promotionalPremiumProductIdentifierPrefix = 'rc_promo_$premiumEntitlements
 /// Purchases.configure の後に読む。UserSetup が configure を待ってからこの Provider を読み込み、読み込みが終わるまで画面を出さない
 final customerInfoProvider = AsyncNotifierProvider<CustomerInfoNotifier, CustomerInfo>(CustomerInfoNotifier.new);
 
+/// 開発者オプションの「トライアル解除」を押したか。押した後は CustomerInfoNotifier が [debugEndedTrialCustomerInfo] を返す。
+/// RevenueCat と Firestore には書かないため、アプリを起動し直すと元の課金状態に戻る
+final debugEndTrialProvider = StateProvider<bool>((ref) => false);
+
+/// トライアルが昨日で終わった無料ユーザーの CustomerInfo。開発者オプションの「トライアル解除」の後に、無料ユーザー向けの表示を確かめるために返す。
+/// 課金も有効な entitlement も持たず、Promotional Entitlement の期限だけを過去に持つ。
+/// 期限を持たせるのは、users ドキュメントの期限 (既存ユーザー向けの読み取り) よりこちらを優先させてトライアル中と判定させないためと、割引価格で購入できる期限をこの期限から数えるため
+CustomerInfo debugEndedTrialCustomerInfo() => CustomerInfo(
+      const EntitlementInfos({}, {}),
+      const {},
+      const [],
+      const [],
+      const [],
+      '',
+      '',
+      {
+        // 昨日にするのは、削除前の「トライアル解除」と同じく、トライアルが終わった直後 (割引価格で購入できる期間の中) の状態を作るため
+        '${promotionalPremiumProductIdentifierPrefix}_custom': now().subtract(const Duration(days: 1)).toUtc().toIso8601String(),
+      },
+      '',
+    );
+
 /// RevenueCat SDK から CustomerInfo を取得し、SDK が通知する更新を反映する。
 /// StreamProvider ではなく AsyncNotifier にしているのは、開発者オプション・スクリーンショット・テストで [FixedCustomerInfoNotifier] に差し替えた時に、最初のフレームから値を持たせる (requireValue で読める) ため
 class CustomerInfoNotifier extends AsyncNotifier<CustomerInfo> {
   @override
   FutureOr<CustomerInfo> build() {
+    // SDK の更新の通知を受けると実際の課金状態に戻るため、通知を登録する前に返す
+    if (ref.watch(debugEndTrialProvider)) {
+      return debugEndedTrialCustomerInfo();
+    }
     void customerInfoUpdateListener(CustomerInfo customerInfo) => state = AsyncData(customerInfo);
     Purchases.addCustomerInfoUpdateListener(customerInfoUpdateListener);
     ref.onDispose(() => Purchases.removeCustomerInfoUpdateListener(customerInfoUpdateListener));
