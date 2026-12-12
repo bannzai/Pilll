@@ -1,0 +1,38 @@
+name: github-scripts-test
+
+# .github/scripts/test/ のシェルのテスト (workflow の step のシェルを含む) を実行する。
+# 対象は .github/ 配下のファイルだけなので、PR の push ではその配下が変わった時だけ動かす。
+on:
+  pull_request:
+    paths:
+      - '.github/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # テストは yq・jq を偽の curl と組み合わせて数秒で終わる。止まった時に runner を長く占有しないための上限
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: 使うコマンドの版を記録する
+        run: |
+          yq --version
+          jq --version
+          bash --version | head -1
+      - name: .github/scripts/test のテストを実行する
+        run: |
+          status=0
+          for test_script in .github/scripts/test/test-*.sh; do
+            echo "::group::$test_script"
+            bash "$test_script" || status=1
+            echo "::endgroup::"
+          done
+          exit "$status"
