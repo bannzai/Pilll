@@ -283,7 +283,7 @@ jobs:
           done
 
       # bot token + chat.postMessage (slack-notification-setup の標準経路)。通知の失敗は配布の成否に影響させない
-      - name: Slack に配布結果を通知
+      - name: Slack に通知
         if: always()
         continue-on-error: true
         env:
@@ -440,7 +440,7 @@ jobs:
             echo "配布が成功したため Slack 通知をスキップしました"
             exit 0
           fi
-          TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL"
+          TEXT="❌ flutter-deploy Android ${FLAVOR} 失敗 (${JOB_STATUS}): $RUN_URL ${{ github.sha }}"
           jq -n --arg channel "$SLACK_NOTIFY_CHANNEL" --arg text "$TEXT" '{channel: $channel, text: $text}' \
             | curl -sf --connect-timeout 5 --max-time 30 \
                 -X POST -H "Authorization: Bearer $SLACK_BOT_TOKEN" \
