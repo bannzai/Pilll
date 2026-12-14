@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Η παύση είναι ήδη σε εξέλιξη",
   "aiGuideNotPausingTaking": "Αυτή τη στιγμή δεν βρίσκεστε σε παύση λήψης χαπιών",
   "aiGuideResumeDateOutOfRange": "Δεν μπορείτε να επιλέξετε αυτή την ημερομηνία για την προγραμματισμένη επανέναρξη λήψης του χαπιού",
-  "aiGuideResumeTakingConfirmTitle": "Θέλετε να αρχίσετε ξανά να παίρνετε το χάπι;"
+  "aiGuideResumeTakingConfirmTitle": "Θέλετε να αρχίσετε ξανά να παίρνετε το χάπι;",
+  "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
+  "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και οι ημέρες παύσης θα καταγραφούν ως ημέρες λήψης.",
+  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"
 }

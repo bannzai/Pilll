@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "прекид узимања је већ у току",
   "aiGuideNotPausingTaking": "Тренутно нисте у периоду прекида узимања пилула",
   "aiGuideResumeDateOutOfRange": "Овај датум не можете да изаберете за планирани наставак узимања пилуле",
-  "aiGuideResumeTakingConfirmTitle": "Да ли желите поново да почнете да узимате пилулу?"
+  "aiGuideResumeTakingConfirmTitle": "Да ли желите поново да почнете да узимате пилулу?",
+  "changePillNumberRemovesPauseDialogTitle": "Записи о прекиду узимања биће избрисани",
+  "changePillNumberRemovesPauseDialogBody": "Ако промените број пилуле, сви забележени прекиди биће избрисани, а дани прекида биће забележени као узети.",
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
 }

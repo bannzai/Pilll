@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "மாத்திரை உட்கொள்வதை இடைநிறுத்தும் காலம் ஏற்கனவே நடந்து கொண்டிருக்கிறது",
   "aiGuideNotPausingTaking": "இப்போது மாத்திரை உட்கொள்வதை இடைநிறுத்தவில்லை",
   "aiGuideResumeDateOutOfRange": "மாத்திரையை மீண்டும் எடுத்துக்கொள்ளத் தொடங்கும் நாளாக இந்தத் தேதியைத் தேர்ந்தெடுக்க முடியாது",
-  "aiGuideResumeTakingConfirmTitle": "மீண்டும் மாத்திரை எடுத்துக்கொள்ளத் தொடங்க விரும்புகிறீர்களா?"
+  "aiGuideResumeTakingConfirmTitle": "மீண்டும் மாத்திரை எடுத்துக்கொள்ளத் தொடங்க விரும்புகிறீர்களா?",
+  "changePillNumberRemovesPauseDialogTitle": "இடைநிறுத்தப் பதிவுகள் நீக்கப்படும்",
+  "changePillNumberRemovesPauseDialogBody": "மாத்திரை எண்ணை மாற்றினால், பதிவுசெய்த அனைத்து இடைநிறுத்தங்களும் நீக்கப்படும், இடைநிறுத்திய நாட்கள் உட்கொண்டதாகப் பதிவாகும்.",
+  "changePillNumberRemovesPauseDialogConfirm": "நீக்கி மாற்றுங்கள்"
 }

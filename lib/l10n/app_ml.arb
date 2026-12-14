@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "താൽക്കാലികമായി നിർത്തൽ ഇതിനകം തുടരുകയാണ്",
   "aiGuideNotPausingTaking": "ഇപ്പോൾ ഗുളിക കഴിക്കുന്നത് താൽക്കാലികമായി നിർത്തിയിട്ടില്ല",
   "aiGuideResumeDateOutOfRange": "ഗുളിക വീണ്ടും കഴിക്കാൻ തുടങ്ങുന്ന തീയതിയായി ഈ തീയതി തിരഞ്ഞെടുക്കാനാവില്ല",
-  "aiGuideResumeTakingConfirmTitle": "വീണ്ടും ഗുളിക കഴിക്കാൻ തുടങ്ങണോ?"
+  "aiGuideResumeTakingConfirmTitle": "വീണ്ടും ഗുളിക കഴിക്കാൻ തുടങ്ങണോ?",
+  "changePillNumberRemovesPauseDialogTitle": "താൽക്കാലികമായി നിർത്തിയതിന്റെ രേഖകൾ ഇല്ലാതാകും",
+  "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, നിർത്തിയ ദിവസങ്ങൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
+  "changePillNumberRemovesPauseDialogConfirm": "ഇല്ലാതാക്കി മാറ്റുക"
 }

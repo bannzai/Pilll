@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "La pausa ja està en curs",
   "aiGuideNotPausingTaking": "Ara no estàs en una pausa de la presa de la píndola",
   "aiGuideResumeDateOutOfRange": "No pots triar aquesta data per tornar a prendre la píndola",
-  "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?"
+  "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?",
+  "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
+  "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i els dies de pausa es registraran com a presos.",
+  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
 }

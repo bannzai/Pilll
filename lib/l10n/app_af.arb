@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Jou innameonderbreking is reeds aan die gang",
   "aiGuideNotPausingTaking": "Jy is nie tans in ’n innameonderbreking nie",
   "aiGuideResumeDateOutOfRange": "Jy kan nie daardie datum kies om weer jou pil te begin neem nie",
-  "aiGuideResumeTakingConfirmTitle": "Wil jy weer jou pil begin neem?"
+  "aiGuideResumeTakingConfirmTitle": "Wil jy weer jou pil begin neem?",
+  "changePillNumberRemovesPauseDialogTitle": "Jou innameonderbrekings sal uitgevee word",
+  "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die dae waarop jy onderbreek het, word as ingeneem aangeteken.",
+  "changePillNumberRemovesPauseDialogConfirm": "Vee uit en verander"
 }

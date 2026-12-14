@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ગોળી લેવાનું થોડા સમય માટે બંધ કરવાની પ્રક્રિયા પહેલેથી ચાલુ છે",
   "aiGuideNotPausingTaking": "તમે હાલમાં ગોળી લેવાનું થોડા સમય માટે બંધ રાખ્યું નથી",
   "aiGuideResumeDateOutOfRange": "ગોળી ફરી લેવાનું શરૂ કરવા માટે તમે આ તારીખ પસંદ કરી શકતા નથી",
-  "aiGuideResumeTakingConfirmTitle": "શું તમે ફરીથી ગોળી લેવાનું શરૂ કરવા માંગો છો?"
+  "aiGuideResumeTakingConfirmTitle": "શું તમે ફરીથી ગોળી લેવાનું શરૂ કરવા માંગો છો?",
+  "changePillNumberRemovesPauseDialogTitle": "ગોળી લેવાનું થોડા સમય માટે બંધના રેકોર્ડ કાઢી નાખવામાં આવશે",
+  "changePillNumberRemovesPauseDialogBody": "જો તમે ગોળી નંબર બદલશો, તો નોંધાયેલા તમામ વિરામ કાઢી નાખવામાં આવશે અને વિરામના દિવસો લીધેલા તરીકે નોંધાશે.",
+  "changePillNumberRemovesPauseDialogConfirm": "કાઢી નાખો અને બદલો"
 }

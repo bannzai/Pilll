@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Həb qəbuluna fasilə artıq davam edir",
   "aiGuideNotPausingTaking": "Hazırda Həb qəbuluna fasilə dövründə deyilsiniz",
   "aiGuideResumeDateOutOfRange": "Həb qəbulunu yenidən başlayacağınız tarix kimi həmin tarixi seçə bilməzsiniz",
-  "aiGuideResumeTakingConfirmTitle": "Həb qəbuluna yenidən başlamaq istəyirsiniz?"
+  "aiGuideResumeTakingConfirmTitle": "Həb qəbuluna yenidən başlamaq istəyirsiniz?",
+  "changePillNumberRemovesPauseDialogTitle": "Həb qəbuluna fasilə qeydləri silinəcək",
+  "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və fasilə verdiyiniz günlər qəbul edilmiş kimi qeyd olunacaq.",
+  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin"
 }

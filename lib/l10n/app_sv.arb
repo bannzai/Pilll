@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Din paus pågår redan",
   "aiGuideNotPausingTaking": "Du har ingen pågående paus i tablettintaget",
   "aiGuideResumeDateOutOfRange": "Du kan inte välja det datumet för att börja ta p-piller igen",
-  "aiGuideResumeTakingConfirmTitle": "Vill du börja ta p-pillret igen?"
+  "aiGuideResumeTakingConfirmTitle": "Vill du börja ta p-pillret igen?",
+  "changePillNumberRemovesPauseDialogTitle": "Dina pauser raderas",
+  "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och pausdagarna registreras som tagna.",
+  "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra"
 }

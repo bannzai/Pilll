@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਹੀ ਹੈ",
   "aiGuideNotPausingTaking": "ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ 'ਤੇ ਨਹੀਂ ਹੋ",
   "aiGuideResumeDateOutOfRange": "ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਤਾਰੀਖ ਵਜੋਂ ਇਹ ਤਾਰੀਖ ਨਹੀਂ ਚੁਣੀ ਜਾ ਸਕਦੀ",
-  "aiGuideResumeTakingConfirmTitle": "ਕੀ ਤੁਸੀਂ ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
+  "aiGuideResumeTakingConfirmTitle": "ਕੀ ਤੁਸੀਂ ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+  "changePillNumberRemovesPauseDialogTitle": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦੇ ਰਿਕਾਰਡ ਮਿਟ ਜਾਣਗੇ",
+  "changePillNumberRemovesPauseDialogBody": "ਗੋਲੀ ਨੰਬਰ ਬਦਲਣ 'ਤੇ, ਦਰਜ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਛੁੱਟੀਆਂ ਮਿਟ ਜਾਣਗੀਆਂ ਅਤੇ ਛੁੱਟੀ ਵਾਲੇ ਦਿਨ ਲਈ ਗਈ ਵਜੋਂ ਦਰਜ ਹੋਣਗੇ।",
+  "changePillNumberRemovesPauseDialogConfirm": "ਮਿਟਾਓ ਅਤੇ ਬਦਲੋ"
 }

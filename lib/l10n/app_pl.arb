@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "wstrzyma nie przyjmowania tabletek już trwa",
   "aiGuideNotPausingTaking": "Przyjmowanie tabletek nie jest teraz wstrzymane",
   "aiGuideResumeDateOutOfRange": "Nie można wybrać tej daty jako planowanego dnia wznowienia przyjmowania pigułki",
-  "aiGuideResumeTakingConfirmTitle": "Chcesz znów zacząć brać tabletkę?"
+  "aiGuideResumeTakingConfirmTitle": "Chcesz znów zacząć brać tabletkę?",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisy wstrzymania przyjmowania zostaną usunięte",
+  "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a dni przerwy zostaną zapisane jako przyjęte.",
+  "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień"
 }

@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "întreruperea este deja în curs",
   "aiGuideNotPausingTaking": "Acum nu ești într-o perioadă de întrerupere a administrării pilulei",
   "aiGuideResumeDateOutOfRange": "Nu poți alege această dată pentru a relua administrarea pilulei",
-  "aiGuideResumeTakingConfirmTitle": "Vrei să reiei administrarea pilulei?"
+  "aiGuideResumeTakingConfirmTitle": "Vrei să reiei administrarea pilulei?",
+  "changePillNumberRemovesPauseDialogTitle": "Înregistrările întreruperii administrării vor fi șterse",
+  "changePillNumberRemovesPauseDialogBody": "Dacă schimbi numărul pilulei, toate întreruperile înregistrate vor fi șterse, iar zilele de întrerupere vor fi înregistrate ca luate.",
+  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă"
 }

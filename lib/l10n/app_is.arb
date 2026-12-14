@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Pilluhlé er þegar hafið",
   "aiGuideNotPausingTaking": "Þú ert ekki í pilluhléi núna",
   "aiGuideResumeDateOutOfRange": "Þú getur ekki valið þennan dag til að byrja aftur að taka pilluna",
-  "aiGuideResumeTakingConfirmTitle": "Viltu byrja að taka pilluna aftur?"
+  "aiGuideResumeTakingConfirmTitle": "Viltu byrja að taka pilluna aftur?",
+  "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
+  "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og hlédagarnir skráðir sem teknir.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta"
 }

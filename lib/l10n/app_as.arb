@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "বড়ি খোৱা সাময়িকভাৱে বন্ধ ইতিমধ্যে চলি আছে",
   "aiGuideNotPausingTaking": "আপুনি এতিয়া বড়ি খোৱা সাময়িকভাৱে বন্ধ অৱস্থাত নাই",
   "aiGuideResumeDateOutOfRange": "পুনৰ বড়ি খাবলৈ আৰম্ভ কৰাৰ তাৰিখ হিচাপে সেই তাৰিখটো বাছিব নোৱাৰি",
-  "aiGuideResumeTakingConfirmTitle": "আপুনি পুনৰ পিল খাবলৈ আৰম্ভ কৰিব বিচাৰেনে?"
+  "aiGuideResumeTakingConfirmTitle": "আপুনি পুনৰ পিল খাবলৈ আৰম্ভ কৰিব বিচাৰেনে?",
+  "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বন্ধ ৰখা দিনবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
+  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক"
 }

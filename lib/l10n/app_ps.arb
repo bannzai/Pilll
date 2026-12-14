@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "لنډمهاله درول لا دمخه روان دي",
   "aiGuideNotPausingTaking": "اوس د ګولیو اخیستل په لنډمهاله درول کې نه دي",
   "aiGuideResumeDateOutOfRange": "دا نېټه د ګولۍ د بیا پیلولو لپاره نشئ ټاکلی",
-  "aiGuideResumeTakingConfirmTitle": "ایا غواړئ چې د ګولۍ اخیستل بیا پیل کړئ؟"
+  "aiGuideResumeTakingConfirmTitle": "ایا غواړئ چې د ګولۍ اخیستل بیا پیل کړئ؟",
+  "changePillNumberRemovesPauseDialogTitle": "د لنډمهاله درولو ثبتونه به ړنګ شي",
+  "changePillNumberRemovesPauseDialogBody": "که د ګولۍ شمېر بدل کړئ، ټول ثبت شوي درولونه به ړنګ شي او د درولو ورځې به د خوړل شویو په توګه ثبت شي.",
+  "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ"
 }

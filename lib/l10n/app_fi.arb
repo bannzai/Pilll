@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Taukotila on jo käytössä",
   "aiGuideNotPausingTaking": "Et ole tällä hetkellä taukotilassa",
   "aiGuideResumeDateOutOfRange": "Et voi valita tätä päivää pillerin käytön jatkamispäiväksi",
-  "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?"
+  "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?",
+  "changePillNumberRemovesPauseDialogTitle": "Taukotilan merkinnät poistetaan",
+  "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja taukopäivät merkitään otetuiksi.",
+  "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda"
 }

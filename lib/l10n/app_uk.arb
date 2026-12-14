@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "призупинення прийому вже триває",
   "aiGuideNotPausingTaking": "Зараз немає призупинення прийому пігулок",
   "aiGuideResumeDateOutOfRange": "Цю дату не можна вибрати як запланований день відновлення прийому пігулки",
-  "aiGuideResumeTakingConfirmTitle": "Хочете знову почати прийом пігулки?"
+  "aiGuideResumeTakingConfirmTitle": "Хочете знову почати прийом пігулки?",
+  "changePillNumberRemovesPauseDialogTitle": "Записи про призупинення прийому буде видалено",
+  "changePillNumberRemovesPauseDialogBody": "Якщо змінити номер пігулки, усі зареєстровані призупинення буде видалено, а дні призупинення буде позначено як дні прийому.",
+  "changePillNumberRemovesPauseDialogConfirm": "Видалити й змінити"
 }

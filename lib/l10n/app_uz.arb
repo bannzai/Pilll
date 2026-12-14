@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "pauza allaqachon davom etmoqda",
   "aiGuideNotPausingTaking": "Hozir siz tabletkalarni qabul qilishda pauza holatida emassiz",
   "aiGuideResumeDateOutOfRange": "Bu sanani tabletkani qayta qabul qilishni boshlash kuni sifatida tanlay olmaysiz",
-  "aiGuideResumeTakingConfirmTitle": "Tabletkani yana qabul qilishni boshlamoqchimisiz?"
+  "aiGuideResumeTakingConfirmTitle": "Tabletkani yana qabul qilishni boshlamoqchimisiz?",
+  "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
+  "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va pauza kunlari ichilgan deb yoziladi.",
+  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish"
 }

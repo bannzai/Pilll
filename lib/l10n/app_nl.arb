@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Je innamepauze is al bezig",
   "aiGuideNotPausingTaking": "Je zit op dit moment niet in een innamepauze",
   "aiGuideResumeDateOutOfRange": "Je kunt deze datum niet kiezen om weer met de pil te beginnen",
-  "aiGuideResumeTakingConfirmTitle": "Wil je de pil weer gaan slikken?"
+  "aiGuideResumeTakingConfirmTitle": "Wil je de pil weer gaan slikken?",
+  "changePillNumberRemovesPauseDialogTitle": "Je innamepauzes worden verwijderd",
+  "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pauzedagen geregistreerd als ingenomen.",
+  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen"
 }

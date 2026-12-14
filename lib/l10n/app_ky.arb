@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "убактылуу токтотуу мурунтан эле жүрүп жатат",
   "aiGuideNotPausingTaking": "Учурда таблетка ичүү убактылуу токтотуу абалында эмес",
   "aiGuideResumeDateOutOfRange": "Бул күндү таблетканы кайра иче баштай турган күн катары тандай албайсыз",
-  "aiGuideResumeTakingConfirmTitle": "Таблетканы кайра иче баштагыңыз келеби?"
+  "aiGuideResumeTakingConfirmTitle": "Таблетканы кайра иче баштагыңыз келеби?",
+  "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
+  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми токтоткон күндөр ичилген деп жазылат.",
+  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
 }

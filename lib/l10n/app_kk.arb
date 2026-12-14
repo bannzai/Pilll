@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "кідіріс әлдеқашан басталған",
   "aiGuideNotPausingTaking": "Қазір таблетка қабылдауда кідіріс жоқ",
   "aiGuideResumeDateOutOfRange": "Бұл күнді таблетканы қайта қабылдауды бастайтын күн ретінде таңдай алмайсыз",
-  "aiGuideResumeTakingConfirmTitle": "Таблетканы қайта қабылдауды бастағыңыз келе ме?"
+  "aiGuideResumeTakingConfirmTitle": "Таблетканы қайта қабылдауды бастағыңыз келе ме?",
+  "changePillNumberRemovesPauseDialogTitle": "Кідіріс жазбалары жойылады",
+  "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал кідіріс күндері қабылданған деп жазылады.",
+  "changePillNumberRemovesPauseDialogConfirm": "Жойып, өзгерту"
 }

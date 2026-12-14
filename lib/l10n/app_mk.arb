@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "прекин веќе е во тек",
   "aiGuideNotPausingTaking": "Во моментов не сте во период на прекин на земањето",
   "aiGuideResumeDateOutOfRange": "Овој датум не може да се избере за планирано продолжување со земање на таблета",
-  "aiGuideResumeTakingConfirmTitle": "Дали сакате повторно да започнете со земање таблета?"
+  "aiGuideResumeTakingConfirmTitle": "Дали сакате повторно да започнете со земање таблета?",
+  "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
+  "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а деновите на прекин ќе бидат запишани како земени.",
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
 }

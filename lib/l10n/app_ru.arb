@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "приостановка приёма уже действует",
   "aiGuideNotPausingTaking": "Сейчас приостановки приёма таблеток нет",
   "aiGuideResumeDateOutOfRange": "Эту дату нельзя выбрать для запланированного возобновления приёма таблетки",
-  "aiGuideResumeTakingConfirmTitle": "Хотите снова начать принимать таблетку?"
+  "aiGuideResumeTakingConfirmTitle": "Хотите снова начать принимать таблетку?",
+  "changePillNumberRemovesPauseDialogTitle": "Записи о приостановке приёма будут удалены",
+  "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а дни приостановки будут отмечены как дни приёма.",
+  "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить"
 }

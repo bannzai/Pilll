@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ການຢຸດກິນຢາຊົ່ວຄາວກຳລັງດຳເນີນຢູ່ແລ້ວ",
   "aiGuideNotPausingTaking": "ຕອນນີ້ບໍ່ໄດ້ຢູ່ໃນຊ່ວງຢຸດກິນຢາຊົ່ວຄາວ",
   "aiGuideResumeDateOutOfRange": "ບໍ່ສາມາດເລືອກວັນທີນີ້ເປັນມື້ທີ່ຈະເລີ່ມກິນຢາເມັດອີກຄັ້ງໄດ້",
-  "aiGuideResumeTakingConfirmTitle": "ຕ້ອງການເລີ່ມກິນຢາເມັດອີກຄັ້ງບໍ?"
+  "aiGuideResumeTakingConfirmTitle": "ຕ້ອງການເລີ່ມກິນຢາເມັດອີກຄັ້ງບໍ?",
+  "changePillNumberRemovesPauseDialogTitle": "ບັນທຶກການຢຸດກິນຢາຊົ່ວຄາວຈະຖືກລຶບ",
+  "changePillNumberRemovesPauseDialogBody": "ຖ້າປ່ຽນເລກເມັດຢາ, ການຢຸດທີ່ລົງທະບຽນໄວ້ທັງໝົດຈະຖືກລຶບ ແລະ ມື້ທີ່ຢຸດຈະຖືກບັນທຶກວ່າໄດ້ກິນແລ້ວ.",
+  "changePillNumberRemovesPauseDialogConfirm": "ລຶບ ແລະ ປ່ຽນ"
 }

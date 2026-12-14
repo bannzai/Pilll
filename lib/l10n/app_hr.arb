@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "prekid je već u tijeku",
   "aiGuideNotPausingTaking": "Trenutačno niste u razdoblju prekida uzimanja pilula",
   "aiGuideResumeDateOutOfRange": "Taj datum ne možete odabrati za planirani nastavak uzimanja pilule",
-  "aiGuideResumeTakingConfirmTitle": "Želite li ponovno početi uzimati pilulu?"
+  "aiGuideResumeTakingConfirmTitle": "Želite li ponovno početi uzimati pilulu?",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu uzimanja bit će izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi zabilježeni prekidi bit će izbrisani, a dani prekida bit će zabilježeni kao uzeti.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

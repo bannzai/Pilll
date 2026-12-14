@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Nagsimula na po ang paghinto sa pag-inom",
   "aiGuideNotPausingTaking": "Wala po kayo ngayon sa panahon ng paghinto sa pag-inom ng pildoras",
   "aiGuideResumeDateOutOfRange": "Hindi ninyo mapipili ang petsang iyon para muling simulan ang pag-inom ng pildoras",
-  "aiGuideResumeTakingConfirmTitle": "Gusto po ba ninyong ipagpatuloy ang pag-inom ng pildoras?"
+  "aiGuideResumeTakingConfirmTitle": "Gusto po ba ninyong ipagpatuloy ang pag-inom ng pildoras?",
+  "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga tala ng paghinto sa pag-inom",
+  "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng pildoras, mabubura ang lahat ng nakatalang paghinto, at itatala bilang nainom ang mga araw ng paghinto.",
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
 }

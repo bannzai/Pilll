@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ለጊዜው ማቆም አስቀድሞ ተጀምሯል",
   "aiGuideNotPausingTaking": "አሁን ለጊዜው ማቆም ላይ አይደሉም",
   "aiGuideResumeDateOutOfRange": "ያን ቀን ክኒን መውሰድን ለመቀጠል እንደታቀደ ቀን መምረጥ አይችሉም",
-  "aiGuideResumeTakingConfirmTitle": "ክኒን መውሰድ እንደገና መጀመር ይፈልጋሉ?"
+  "aiGuideResumeTakingConfirmTitle": "ክኒን መውሰድ እንደገና መጀመር ይፈልጋሉ?",
+  "changePillNumberRemovesPauseDialogTitle": "የማቆሚያ መዝገቦችዎ ይሰረዛሉ",
+  "changePillNumberRemovesPauseDialogBody": "የክኒን ቁጥሩን ከቀየሩ፣ የተመዘገቡ ሁሉም የማቆሚያ ጊዜያት ይሰረዛሉ፣ ያቆሙባቸው ቀናትም እንደተወሰዱ ይመዘገባሉ።",
+  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ"
 }

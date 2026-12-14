@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "A interrupção já está em andamento",
   "aiGuideNotPausingTaking": "Você não está em uma interrupção do uso da pílula no momento",
   "aiGuideResumeDateOutOfRange": "Você não pode escolher essa data para voltar a tomar a pílula",
-  "aiGuideResumeTakingConfirmTitle": "Quer voltar a tomar a pílula?"
+  "aiGuideResumeTakingConfirmTitle": "Quer voltar a tomar a pílula?",
+  "changePillNumberRemovesPauseDialogTitle": "Os registros de interrupção serão excluídos",
+  "changePillNumberRemovesPauseDialogBody": "Se você alterar o número da pílula, todas as interrupções registradas serão excluídas e os dias de interrupção serão registrados como tomados.",
+  "changePillNumberRemovesPauseDialogConfirm": "Excluir e alterar"
 }

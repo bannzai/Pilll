@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "सेवन विराम पहिले नै चलिरहेको छ",
   "aiGuideNotPausingTaking": "अहिले तपाईं सेवन विराममा हुनुहुन्न",
   "aiGuideResumeDateOutOfRange": "चक्की फेरि लिन सुरु गर्ने मितिका रूपमा यो मिति छान्न सकिँदैन",
-  "aiGuideResumeTakingConfirmTitle": "के तपाईं फेरि चक्की लिन सुरु गर्न चाहनुहुन्छ?"
+  "aiGuideResumeTakingConfirmTitle": "के तपाईं फेरि चक्की लिन सुरु गर्न चाहनुहुन्छ?",
+  "changePillNumberRemovesPauseDialogTitle": "सेवन विरामका रेकर्डहरू मेटिनेछन्",
+  "changePillNumberRemovesPauseDialogBody": "चक्की नम्बर परिवर्तन गर्नुभयो भने, दर्ता गरिएका सबै विरामहरू मेटिनेछन् र विरामका दिनहरू सेवन गरिएको भनी रेकर्ड हुनेछन्।",
+  "changePillNumberRemovesPauseDialogConfirm": "मेटाएर परिवर्तन गर्नुहोस्"
 }

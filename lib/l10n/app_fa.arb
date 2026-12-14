@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "توقف موقت مصرف از قبل آغاز شده است",
   "aiGuideNotPausingTaking": "در حال حاضر در دوره توقف موقت مصرف نیستید",
   "aiGuideResumeDateOutOfRange": "نمی‌توانید این تاریخ را برای شروع دوباره مصرف قرص انتخاب کنید",
-  "aiGuideResumeTakingConfirmTitle": "می‌خواهید مصرف قرص را دوباره شروع کنید؟"
+  "aiGuideResumeTakingConfirmTitle": "می‌خواهید مصرف قرص را دوباره شروع کنید؟",
+  "changePillNumberRemovesPauseDialogTitle": "سوابق توقف موقت مصرف حذف می‌شود",
+  "changePillNumberRemovesPauseDialogBody": "اگر شماره قرص را تغییر دهید، همه توقف‌های ثبت‌شده حذف می‌شوند و روزهای توقف به‌عنوان روزهای مصرف ثبت می‌شوند.",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف و تغییر"
 }

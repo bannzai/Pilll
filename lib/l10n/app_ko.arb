@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "이미 일시 중지 중이에요",
   "aiGuideNotPausingTaking": "현재 복용 일시 중지 중이 아니에요",
   "aiGuideResumeDateOutOfRange": "이 날짜는 복용을 다시 시작할 예정일로 선택할 수 없어요",
-  "aiGuideResumeTakingConfirmTitle": "다시 복용할까요?"
+  "aiGuideResumeTakingConfirmTitle": "다시 복용할까요?",
+  "changePillNumberRemovesPauseDialogTitle": "일시 중지 기록이 삭제됩니다",
+  "changePillNumberRemovesPauseDialogBody": "알약 번호를 변경하면 등록된 모든 일시 중지 기록이 삭제되고, 일시 중지한 날은 복용한 것으로 기록됩니다.",
+  "changePillNumberRemovesPauseDialogConfirm": "삭제하고 변경"
 }

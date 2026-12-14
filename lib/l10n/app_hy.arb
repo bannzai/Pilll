@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ընդունման դադարն արդեն ընթացքի մեջ է",
   "aiGuideNotPausingTaking": "Դուք այժմ ընդունման դադար չեք վերցրել",
   "aiGuideResumeDateOutOfRange": "Դուք չեք կարող ընտրել այդ ամսաթիվը որպես հաբի ընդունումը վերսկսելու նախատեսված օր",
-  "aiGuideResumeTakingConfirmTitle": "Ցանկանո՞ւմ եք կրկին սկսել հաբի ընդունումը։"
+  "aiGuideResumeTakingConfirmTitle": "Ցանկանո՞ւմ եք կրկին սկսել հաբի ընդունումը։",
+  "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
+  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ դադարի օրերը կգրանցվեն որպես ընդունված։",
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
 }

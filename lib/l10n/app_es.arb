@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Tu pausa ya está en curso",
   "aiGuideNotPausingTaking": "Ahora no estás en una pausa de la toma de la píldora",
   "aiGuideResumeDateOutOfRange": "No puedes elegir esa fecha para volver a tomar la píldora",
-  "aiGuideResumeTakingConfirmTitle": "¿Quieres volver a tomar la píldora?"
+  "aiGuideResumeTakingConfirmTitle": "¿Quieres volver a tomar la píldora?",
+  "changePillNumberRemovesPauseDialogTitle": "Se eliminarán tus pausas registradas",
+  "changePillNumberRemovesPauseDialogBody": "Si cambias el número de píldora, se eliminarán todas las pausas registradas y los días de pausa se registrarán como tomados.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar y cambiar"
 }

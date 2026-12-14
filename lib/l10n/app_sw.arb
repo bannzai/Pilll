@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "kusitisha kumeza kidonge tayari kunaendelea",
   "aiGuideNotPausingTaking": "Kwa sasa huna kipindi cha kusitisha kumeza vidonge",
   "aiGuideResumeDateOutOfRange": "Huwezi kuchagua tarehe hiyo ya kuanza tena kumeza kidonge",
-  "aiGuideResumeTakingConfirmTitle": "Ungependa kuanza kumeza kidonge tena?"
+  "aiGuideResumeTakingConfirmTitle": "Ungependa kuanza kumeza kidonge tena?",
+  "changePillNumberRemovesPauseDialogTitle": "Rekodi za kusitisha kumeza vidonge zitafutwa",
+  "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na siku ulizositisha zitarekodiwa kuwa umemeza.",
+  "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe"
 }

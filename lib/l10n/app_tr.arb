@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ara verme süreci zaten devam ediyor",
   "aiGuideNotPausingTaking": "Şu anda hap kullanımına ara vermiş durumda değilsiniz",
   "aiGuideResumeDateOutOfRange": "Bu tarihi hapı yeniden almaya başlayacağınız gün olarak seçemezsiniz",
-  "aiGuideResumeTakingConfirmTitle": "Hapı tekrar almaya başlamak ister misiniz?"
+  "aiGuideResumeTakingConfirmTitle": "Hapı tekrar almaya başlamak ister misiniz?",
+  "changePillNumberRemovesPauseDialogTitle": "Ara verme kayıtlarınız silinecek",
+  "changePillNumberRemovesPauseDialogBody": "Hap numarasını değiştirirseniz kayıtlı tüm aralar silinir ve ara verdiğiniz günler alınmış olarak kaydedilir.",
+  "changePillNumberRemovesPauseDialogConfirm": "Sil ve değiştir"
 }

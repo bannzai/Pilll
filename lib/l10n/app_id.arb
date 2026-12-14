@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "jeda minum sudah berlangsung",
   "aiGuideNotPausingTaking": "Anda sedang tidak dalam jeda minum pil",
   "aiGuideResumeDateOutOfRange": "Tanggal tersebut tidak dapat dipilih untuk mulai minum pil lagi",
-  "aiGuideResumeTakingConfirmTitle": "Ingin mulai minum pil lagi?"
+  "aiGuideResumeTakingConfirmTitle": "Ingin mulai minum pil lagi?",
+  "changePillNumberRemovesPauseDialogTitle": "Catatan jeda minum akan dihapus",
+  "changePillNumberRemovesPauseDialogBody": "Jika Anda mengubah nomor pil, semua jeda yang terdaftar akan dihapus, dan hari-hari jeda akan dicatat sebagai sudah diminum.",
+  "changePillNumberRemovesPauseDialogConfirm": "Hapus dan ubah"
 }

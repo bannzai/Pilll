@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "ការផ្អាកការលេបថ្នាំកំពុងបន្តរួចហើយ",
   "aiGuideNotPausingTaking": "ឥឡូវនេះ អ្នកមិនស្ថិតក្នុងអំឡុងពេលផ្អាកការលេបថ្នាំទេ",
   "aiGuideResumeDateOutOfRange": "មិនអាចជ្រើសរើសកាលបរិច្ឆេទនេះសម្រាប់ចាប់ផ្តើមលេបថ្នាំគ្រាប់វិញបានទេ",
-  "aiGuideResumeTakingConfirmTitle": "តើអ្នកចង់ចាប់ផ្តើមលេបថ្នាំគ្រាប់ម្តងទៀតទេ?"
+  "aiGuideResumeTakingConfirmTitle": "តើអ្នកចង់ចាប់ផ្តើមលេបថ្នាំគ្រាប់ម្តងទៀតទេ?",
+  "changePillNumberRemovesPauseDialogTitle": "កំណត់ត្រាផ្អាកការលេបថ្នាំនឹងត្រូវលុប",
+  "changePillNumberRemovesPauseDialogBody": "ប្រសិនបើអ្នកប្តូរលេខគ្រាប់ថ្នាំ ការផ្អាកដែលបានចុះឈ្មោះទាំងអស់នឹងត្រូវលុប ហើយថ្ងៃដែលបានផ្អាកនឹងត្រូវកត់ត្រាថាបានលេប។",
+  "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ"
 }

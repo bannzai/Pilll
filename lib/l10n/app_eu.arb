@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Etenaldi bat martxan dago jada",
   "aiGuideNotPausingTaking": "Une honetan ez zaude pilulak hartzeko etenaldi batean",
   "aiGuideResumeDateOutOfRange": "Ezin duzu data hori aukeratu pilula berriro hartzen hasteko",
-  "aiGuideResumeTakingConfirmTitle": "Pilula berriro hartzen hasi nahi duzu?"
+  "aiGuideResumeTakingConfirmTitle": "Pilula berriro hartzen hasi nahi duzu?",
+  "changePillNumberRemovesPauseDialogTitle": "Etenaldien erregistroak ezabatuko dira",
+  "changePillNumberRemovesPauseDialogBody": "Pilula-zenbakia aldatzen baduzu, erregistratutako etenaldi guztiak ezabatuko dira, eta etenaldiko egunak hartutako gisa erregistratuko dira.",
+  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu"
 }

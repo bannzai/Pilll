@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Bạn đang tạm ngừng uống thuốc rồi",
   "aiGuideNotPausingTaking": "Hiện bạn không trong thời gian tạm ngừng uống thuốc",
   "aiGuideResumeDateOutOfRange": "Bạn không thể chọn ngày này để bắt đầu uống thuốc lại",
-  "aiGuideResumeTakingConfirmTitle": "Bạn muốn uống thuốc trở lại không?"
+  "aiGuideResumeTakingConfirmTitle": "Bạn muốn uống thuốc trở lại không?",
+  "changePillNumberRemovesPauseDialogTitle": "Bản ghi tạm ngừng uống thuốc sẽ bị xóa",
+  "changePillNumberRemovesPauseDialogBody": "Nếu đổi số thứ tự viên thuốc, tất cả các lần tạm ngừng đã đăng ký sẽ bị xóa và những ngày tạm ngừng sẽ được ghi là đã uống.",
+  "changePillNumberRemovesPauseDialogConfirm": "Xóa và đổi"
 }

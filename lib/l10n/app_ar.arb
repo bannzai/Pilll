@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "إيقاف تناول الحبوب جارٍ بالفعل",
   "aiGuideNotPausingTaking": "أنتِ لستِ الآن في فترة إيقاف تناول الحبوب",
   "aiGuideResumeDateOutOfRange": "لا يمكنكِ اختيار هذا التاريخ موعدًا لاستئناف تناول الحبوب",
-  "aiGuideResumeTakingConfirmTitle": "هل ترغبين في استئناف تناول الحبوب؟"
+  "aiGuideResumeTakingConfirmTitle": "هل ترغبين في استئناف تناول الحبوب؟",
+  "changePillNumberRemovesPauseDialogTitle": "سيتم حذف سجلات إيقاف تناول الحبوب",
+  "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الأيام التي أوقفت فيها التناول على أنها أيام تم فيها تناول الحبة.",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير"
 }

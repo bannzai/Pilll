@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "түр завсарлага аль хэдийн эхэлсэн",
   "aiGuideNotPausingTaking": "Одоогоор эм уух түр завсарлага аваагүй байна",
   "aiGuideResumeDateOutOfRange": "Энэ өдрийг эмээ дахин ууж эхлэхээр төлөвлөсөн өдөр болгон сонгох боломжгүй",
-  "aiGuideResumeTakingConfirmTitle": "Эмээ дахин ууж эхлэх үү?"
+  "aiGuideResumeTakingConfirmTitle": "Эмээ дахин ууж эхлэх үү?",
+  "changePillNumberRemovesPauseDialogTitle": "Түр завсарлагын бүртгэл устгагдана",
+  "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, завсарласан өдрүүд уусан гэж бүртгэгдэнэ.",
+  "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх"
 }

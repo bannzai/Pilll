@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Nagsimula na po ang inyong pause",
   "aiGuideNotPausingTaking": "Wala po kayo sa pause sa pag-inom ng pill sa ngayon",
   "aiGuideResumeDateOutOfRange": "Hindi ninyo mapipili ang petsang iyon para muling simulan ang pag-inom ng pill",
-  "aiGuideResumeTakingConfirmTitle": "Gusto po ba ninyong ipagpatuloy ang pag-inom ng pildoras?"
+  "aiGuideResumeTakingConfirmTitle": "Gusto po ba ninyong ipagpatuloy ang pag-inom ng pildoras?",
+  "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga record ng pause",
+  "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng tableta, mabubura ang lahat ng naka-register na pause, at itatala bilang nainom ang mga araw na naka-pause ka.",
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
 }

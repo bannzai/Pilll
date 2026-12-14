@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Dini Iinahmepause lauft scho",
   "aiGuideNotPausingTaking": "Du bisch grad nöd i de Iinahmepause",
   "aiGuideResumeDateOutOfRange": "Das Datum chasch nöd uswähle, zum wider mit de Pille aafange",
-  "aiGuideResumeTakingConfirmTitle": "Wotsch d Pille wieder iinäh?"
+  "aiGuideResumeTakingConfirmTitle": "Wotsch d Pille wieder iinäh?",
+  "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pausetääg als iignoh erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere"
 }

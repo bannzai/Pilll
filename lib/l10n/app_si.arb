@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "පෙති ගැනීමේ විරාමය දැනටමත් ක්‍රියාත්මකයි",
   "aiGuideNotPausingTaking": "දැනට පෙති ගැනීමේ විරාමයක නොසිටී",
   "aiGuideResumeDateOutOfRange": "පෙත්ත නැවත ගැනීම ආරම්භ කරන දිනය ලෙස මෙම දිනය තෝරාගත නොහැක",
-  "aiGuideResumeTakingConfirmTitle": "නැවත පෙති ගැනීම ආරම්භ කිරීමට අවශ්‍යද?"
+  "aiGuideResumeTakingConfirmTitle": "නැවත පෙති ගැනීම ආරම්භ කිරීමට අවශ්‍යද?",
+  "changePillNumberRemovesPauseDialogTitle": "පෙති ගැනීමේ විරාම වාර්තා මැකී යනු ඇත",
+  "changePillNumberRemovesPauseDialogBody": "පෙති අංකය වෙනස් කළහොත්, ලියාපදිංචි කළ සියලුම විරාම මැකී යන අතර විරාම දින ගත් දින ලෙස වාර්තා වේ.",
+  "changePillNumberRemovesPauseDialogConfirm": "මකා වෙනස් කරන්න"
 }

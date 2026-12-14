@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Your pause is already in progress",
   "aiGuideNotPausingTaking": "Pill taking isn't paused right now",
   "aiGuideResumeDateOutOfRange": "You can't choose that date to resume taking your pill",
-  "aiGuideResumeTakingConfirmTitle": "Resume taking your pill?"
+  "aiGuideResumeTakingConfirmTitle": "Resume taking your pill?",
+  "changePillNumberRemovesPauseDialogTitle": "Your pill pauses will be deleted",
+  "changePillNumberRemovesPauseDialogBody": "If you change the pill number, all registered pill pauses will be deleted, and the days you paused will be recorded as taken.",
+  "changePillNumberRemovesPauseDialogConfirm": "Delete and change"
 }

@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "সেবন স্থগিত ইতিমধ্যেই চলছে",
   "aiGuideNotPausingTaking": "আপনি এখন সেবন স্থগিত অবস্থায় নেই",
   "aiGuideResumeDateOutOfRange": "পিল খাওয়া আবার শুরু করার নির্ধারিত তারিখ হিসেবে ওই তারিখটি বেছে নিতে পারবেন না",
-  "aiGuideResumeTakingConfirmTitle": "আপনি কি আবার পিল খাওয়া শুরু করতে চান?"
+  "aiGuideResumeTakingConfirmTitle": "আপনি কি আবার পিল খাওয়া শুরু করতে চান?",
+  "changePillNumberRemovesPauseDialogTitle": "সেবন স্থগিতের রেকর্ড মুছে যাবে",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বর পরিবর্তন করলে, নিবন্ধিত সব স্থগিতের রেকর্ড মুছে যাবে এবং স্থগিত রাখা দিনগুলো সেবন করা হয়েছে বলে রেকর্ড হবে।",
+  "changePillNumberRemovesPauseDialogConfirm": "মুছে পরিবর্তন করুন"
 }

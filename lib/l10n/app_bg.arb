@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "спиране на приема вече е в ход",
   "aiGuideNotPausingTaking": "В момента не сте в период на спиране на приема",
   "aiGuideResumeDateOutOfRange": "Не можете да изберете тази дата за планирано подновяване на приема на хапчето",
-  "aiGuideResumeTakingConfirmTitle": "Искате ли отново да започнете да приемате хапчето?"
+  "aiGuideResumeTakingConfirmTitle": "Искате ли отново да започнете да приемате хапчето?",
+  "changePillNumberRemovesPauseDialogTitle": "Записите за спиране на приема ще бъдат изтрити",
+  "changePillNumberRemovesPauseDialogBody": "Ако промените номера на хапчето, всички регистрирани периоди на спиране ще бъдат изтрити, а дните на спиране ще бъдат отбелязани като приети.",
+  "changePillNumberRemovesPauseDialogConfirm": "Изтриване и промяна"
 }

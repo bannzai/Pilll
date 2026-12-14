@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Votre pause de prise est déjà en cours",
   "aiGuideNotPausingTaking": "Vous n’êtes pas en pause de prise actuellement",
   "aiGuideResumeDateOutOfRange": "Vous ne pouvez pas choisir cette date pour reprendre la prise de la pilule",
-  "aiGuideResumeTakingConfirmTitle": "Souhaitez-vous reprendre la prise de la pilule ?"
+  "aiGuideResumeTakingConfirmTitle": "Souhaitez-vous reprendre la prise de la pilule ?",
+  "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
+  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les jours de pause seront enregistrés comme pris.",
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
 }

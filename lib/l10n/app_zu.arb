@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "Ukumisa okwesikhashana sekuqalile",
   "aiGuideNotPausingTaking": "Okwamanje awukho esikhathini sokumisa okwesikhashana ukuphuza amaphilisi",
   "aiGuideResumeDateOutOfRange": "Awukwazi ukukhetha lolu suku lokuqala kabusha ukuphuza iphilisi",
-  "aiGuideResumeTakingConfirmTitle": "Ungathanda ukuphinde uqale ukuphuza iphilisi?"
+  "aiGuideResumeTakingConfirmTitle": "Ungathanda ukuphinde uqale ukuphuza iphilisi?",
+  "changePillNumberRemovesPauseDialogTitle": "Amarekhodi okumisa okwesikhashana azosuswa",
+  "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi izinsuku owama ngazo zizorekhodwa njengezithathiwe.",
+  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha"
 }

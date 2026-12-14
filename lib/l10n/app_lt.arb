@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "pristabd jau vyksta",
   "aiGuideNotPausingTaking": "Šiuo metu tablečių vartojimas nėra pristabdytas",
   "aiGuideResumeDateOutOfRange": "Šios datos negalima pasirinkti kaip planuojamos tablečių vartojimo atnaujinimo dienos",
-  "aiGuideResumeTakingConfirmTitle": "Ar norite vėl pradėti vartoti piliulę?"
+  "aiGuideResumeTakingConfirmTitle": "Ar norite vėl pradėti vartoti piliulę?",
+  "changePillNumberRemovesPauseDialogTitle": "Vartojimo pristabdymo įrašai bus ištrinti",
+  "changePillNumberRemovesPauseDialogBody": "Jei pakeisite tabletės numerį, visi užregistruoti pristabdymai bus ištrinti, o pristabdymo dienos bus pažymėtos kaip išgertos.",
+  "changePillNumberRemovesPauseDialogConfirm": "Ištrinti ir keisti"
 }

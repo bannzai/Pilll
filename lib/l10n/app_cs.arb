@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "pozastavení užívání již probíhá",
   "aiGuideNotPausingTaking": "Nyní nejste v období pozastavení užívání",
   "aiGuideResumeDateOutOfRange": "Toto datum nelze vybrat jako plánovaný den obnovení užívání pilulky",
-  "aiGuideResumeTakingConfirmTitle": "Chcete znovu začít užívat pilulku?"
+  "aiGuideResumeTakingConfirmTitle": "Chcete znovu začít užívat pilulku?",
+  "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívání budou smazány",
+  "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a dny pozastavení budou zaznamenány jako užité.",
+  "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit"
 }

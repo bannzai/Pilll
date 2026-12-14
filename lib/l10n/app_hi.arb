@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "गोली लेने में विराम पहले से चल रहा है",
   "aiGuideNotPausingTaking": "अभी गोली लेने में विराम नहीं है",
   "aiGuideResumeDateOutOfRange": "गोली फिर से लेना शुरू करने के लिए यह तारीख नहीं चुनी जा सकती",
-  "aiGuideResumeTakingConfirmTitle": "क्या आप फिर से गोली लेना शुरू करना चाहती हैं?"
+  "aiGuideResumeTakingConfirmTitle": "क्या आप फिर से गोली लेना शुरू करना चाहती हैं?",
+  "changePillNumberRemovesPauseDialogTitle": "गोली लेने में विराम के रिकॉर्ड हट जाएंगे",
+  "changePillNumberRemovesPauseDialogBody": "गोली नंबर बदलने पर, दर्ज किए गए सभी विराम हट जाएंगे और विराम वाले दिन ली गई के रूप में दर्ज होंगे।",
+  "changePillNumberRemovesPauseDialogConfirm": "हटाएं और बदलें"
 }

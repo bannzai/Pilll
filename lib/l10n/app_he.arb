@@ -605,5 +605,8 @@
   "aiGuideAlreadyPausingTaking": "השהיית נטילה כבר פעילה",
   "aiGuideNotPausingTaking": "אין כרגע השהיית נטילה",
   "aiGuideResumeDateOutOfRange": "אי אפשר לבחור בתאריך הזה לחידוש נטילת הגלולה",
-  "aiGuideResumeTakingConfirmTitle": "לחדש את נטילת הגלולה?"
+  "aiGuideResumeTakingConfirmTitle": "לחדש את נטילת הגלולה?",
+  "changePillNumberRemovesPauseDialogTitle": "רישומי השהיית הנטילה יימחקו",
+  "changePillNumberRemovesPauseDialogBody": "אם תשני את מספר הגלולה, כל ההשהיות הרשומות יימחקו, והימים שבהם השהית יירשמו כימים שבהם נטלת.",
+  "changePillNumberRemovesPauseDialogConfirm": "מחיקה ושינוי"
 }
