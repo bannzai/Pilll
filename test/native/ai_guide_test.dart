@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/features/error/alert_error.dart';
@@ -59,6 +60,27 @@ void main() {
         ),
       );
     });
+
+    test('MethodChannel の応答が null の時は、メソッド名を持つ AlertError を投げる', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(methodChannel, (call) async => null);
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(methodChannel, null),
+      );
+
+      await expectLater(
+        requestAIGuideAnswer(text: '今日は15番にして'),
+        throwsA(
+          isA<AlertError>().having(
+            (error) => error.displayedMessage,
+            'displayedMessage',
+            'requestAIGuideAnswer returned null',
+          ),
+        ),
+      );
+    });
   });
 
   group('#isAIGuideAvailable', () {
@@ -77,6 +99,55 @@ void main() {
 
       expect(await isAIGuideAvailable(), false);
       expect(methodCalls, isEmpty);
+    });
+
+    group('iOS', () {
+      /// iOS の端末として [isAIGuideAvailable] を呼び、ネイティブが [response] を返した時の結果と、呼ばれたメソッドを返す
+      Future<(bool, List<MethodCall>)> isAIGuideAvailableOnIOS({
+        required Map<String, dynamic>? response,
+      }) async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        final methodCalls = <MethodCall>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(methodChannel, (call) async {
+          methodCalls.add(call);
+          return response;
+        });
+        addTearDown(
+          () => TestDefaultBinaryMessengerBinding
+              .instance.defaultBinaryMessenger
+              .setMockMethodCallHandler(methodChannel, null),
+        );
+        return (await isAIGuideAvailable(), methodCalls);
+      }
+
+      test('ネイティブが isAIGuideAvailable: true を返した時は true を返す', () async {
+        final (isAvailable, methodCalls) = await isAIGuideAvailableOnIOS(
+          response: {'isAIGuideAvailable': true},
+        );
+
+        expect(isAvailable, true);
+        expect(methodCalls.single.method, 'isAIGuideAvailable');
+      });
+
+      test('ネイティブが isAIGuideAvailable: false を返した時は false を返す', () async {
+        final (isAvailable, _) = await isAIGuideAvailableOnIOS(
+          response: {'isAIGuideAvailable': false},
+        );
+
+        expect(isAvailable, false);
+      });
+
+      test('MethodChannel の応答が null の時は false を返す', () async {
+        final (isAvailable, methodCalls) = await isAIGuideAvailableOnIOS(
+          response: null,
+        );
+
+        expect(isAvailable, false);
+        expect(methodCalls.single.method, 'isAIGuideAvailable');
+      });
     });
   });
 }

@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/native/channel.dart';
@@ -16,7 +15,8 @@ final requestAIGuideAnswerProvider = Provider((ref) => requestAIGuideAnswer);
 /// 文章から操作を読み取る端末内の言語モデルを、今この端末で使えるかを返す。
 /// iOS 以外・Simulator・iOS 26 未満・Apple Intelligence に対応しない端末・Apple Intelligence が無効・モデルの準備中の時は false
 Future<bool> isAIGuideAvailable() async {
-  if (!Platform.isIOS) {
+  // dart:io の Platform.isIOS ではなく defaultTargetPlatform で見る。端末では同じ値になり、テストで debugDefaultTargetPlatformOverride により iOS の経路を通せるため
+  if (defaultTargetPlatform != TargetPlatform.iOS) {
     return false;
   }
   return (await methodChannel.invokeMethod<Map<dynamic, dynamic>>(
