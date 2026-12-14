@@ -50,13 +50,18 @@ Future<void> endManualRestDuration(
   required PillSheet activePillSheet,
   required PillSheetGroup pillSheetGroup,
 }) async {
+  // ref は呼び出し元の Widget のもので、保存を待つ間にその Widget が破棄されると、以後の ref.read が StateError を投げてリマインドを登録しなおせない。
+  // 破棄されてもリマインドを登録しなおすため、保存を待つ前に読む
+  final registerReminderLocalNotification = ref.read(
+    registerReminderLocalNotificationProvider,
+  );
   try {
     await ref.read(endRestDurationProvider)(
       restDuration: restDuration,
       activePillSheet: activePillSheet,
       pillSheetGroup: pillSheetGroup,
     );
-    await ref.read(registerReminderLocalNotificationProvider)();
+    await registerReminderLocalNotification();
     if (!context.mounted) {
       return;
     }

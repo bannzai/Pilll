@@ -119,6 +119,18 @@ class FakeChangePillNumber extends Fake implements ChangePillNumber {}
 class FakeRegisterReminderLocalNotification extends Fake
     implements RegisterReminderLocalNotification {}
 
+/// 呼ばれた回数を記録する [RegisterReminderLocalNotification]
+class RecordingRegisterReminderLocalNotification extends Fake
+    implements RegisterReminderLocalNotification {
+  /// 呼ばれた回数
+  int callCount = 0;
+
+  @override
+  Future<void> call() async {
+    callCount++;
+  }
+}
+
 /// InAppReview の Fake。端末のストアのレビュー依頼を出さずに、requestReview が呼ばれた回数を数える
 class FakeInAppReview extends Fake implements InAppReview {
   FakeInAppReview({required this.fakeIsAvailable, required this.fakeRequestReviewError});
