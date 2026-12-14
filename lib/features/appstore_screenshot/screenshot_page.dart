@@ -42,19 +42,19 @@ Widget screenshotPage({
     title: copy.title,
     subtitle: copy.subtitle,
     titleAccentWord: copy.titleAccentWord,
-    child: _mockScreen(lang: lang, page: page),
+    child: _mockScreen(lang: lang, page: page, device: device),
   );
 }
 
-/// ページ番号に対応する Mock 画面を返す。
-Widget _mockScreen({required String lang, required int page}) {
+/// ページ番号に対応する Mock 画面を返す。[device] は、写る範囲に合わせて配置を変える Mock（伏せた通知）に渡す。
+Widget _mockScreen({required String lang, required int page, required ScreenshotDevice device}) {
   switch (page) {
     case 1:
       return MockSocialProofScreen(lang: lang);
     case 2:
       return MockRecordScreen(lang: lang);
     case 3:
-      return MockLockScreen(lang: lang);
+      return MockLockScreen(lang: lang, device: device);
     case 4:
       return MockMultipleReminderScreen(lang: lang);
     case 5:
