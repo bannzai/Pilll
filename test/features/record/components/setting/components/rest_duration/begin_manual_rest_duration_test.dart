@@ -51,18 +51,6 @@ class RecordingCancelReminderLocalNotification extends Fake
   }
 }
 
-/// 呼ばれた回数を記録する [RegisterReminderLocalNotification]
-class RecordingRegisterReminderLocalNotification extends Fake
-    implements RegisterReminderLocalNotification {
-  /// 呼ばれた回数
-  int callCount = 0;
-
-  @override
-  Future<void> call() async {
-    callCount++;
-  }
-}
-
 /// 2020-09-01 に始まる 28 錠のピルシート 1 枚で、[lastTakenDate] まで服用済みのピルシートグループ
 PillSheetGroup buildPillSheetGroup({required DateTime lastTakenDate}) {
   return PillSheetGroup(

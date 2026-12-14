@@ -42,18 +42,6 @@ class RecordingEndRestDuration extends Fake implements EndRestDuration {
   }
 }
 
-/// 呼ばれた回数を記録する [RegisterReminderLocalNotification]
-class RecordingRegisterReminderLocalNotification extends Fake
-    implements RegisterReminderLocalNotification {
-  /// 呼ばれた回数
-  int callCount = 0;
-
-  @override
-  Future<void> call() async {
-    callCount++;
-  }
-}
-
 /// 2020-09-01 に始まる 28 錠のピルシート 1 枚で、2020-09-17 まで服用し、2020-09-18 から服用お休みが続いているピルシートグループ
 PillSheetGroup buildPillSheetGroupInRestDuration() {
   return PillSheetGroup(
