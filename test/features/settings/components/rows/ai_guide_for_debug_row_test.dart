@@ -104,6 +104,10 @@ void main() {
 
       // 端末内の言語モデルの代わりに、選んだ「15番への変更」の答えで番号の変更ページが開く
       expect(find.byType(SettingTodayPillNumberPage), findsOneWidget);
+      expect(
+        tester.widget<SettingTodayPillNumberPage>(find.byType(SettingTodayPillNumberPage)).initialSelectedPill,
+        (pillSheetPageIndex: 0, pillNumberInPillSheet: 15),
+      );
     });
 
     testWidgets('答えを選ばずにダイアログを閉じると、入力ページを開かない', (WidgetTester tester) async {
