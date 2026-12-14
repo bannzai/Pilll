@@ -6,9 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
-import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
-import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/record/components/pill_sheet/components/record_page_rest_duration_dialog.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/begin_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/invalid_already_taken_pill_dialog.dart';
@@ -18,6 +16,7 @@ import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 
 import '../../../../../../helper/fake.dart';
+import '../../../../../../helper/pill_sheet_group.dart';
 import '../../../../../../helper/ignore_render_flex_overflow.dart';
 import '../../../../../../helper/mock.mocks.dart';
 
@@ -49,26 +48,6 @@ class RecordingCancelReminderLocalNotification extends Fake
   Future<void> call() async {
     callCount++;
   }
-}
-
-/// 2020-09-01 に始まる 28 錠のピルシート 1 枚で、[lastTakenDate] まで服用済みのピルシートグループ
-PillSheetGroup buildPillSheetGroup({required DateTime lastTakenDate}) {
-  return PillSheetGroup(
-    id: 'group_id',
-    pillSheetIDs: ['pill_sheet_id'],
-    pillSheets: [
-      PillSheet.v1(
-        id: 'pill_sheet_id',
-        groupIndex: 0,
-        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-        beginDate: DateTime.parse('2020-09-01'),
-        lastTakenDate: lastTakenDate,
-        createdAt: DateTime.parse('2020-09-01'),
-      ),
-    ],
-    createdAt: DateTime.parse('2020-09-01'),
-    pillSheetAppearanceMode: PillSheetAppearanceMode.number,
-  );
 }
 
 /// 最初の画面の上に呼び出し元の画面を積み、そこから [showBeginManualRestDurationDialog] を呼んだ後の画面にする。
@@ -164,9 +143,8 @@ void main() {
           RecordingRegisterReminderLocalNotification();
       await showDialogFromCaller(
         tester,
-        pillSheetGroup: buildPillSheetGroup(
-          lastTakenDate: DateTime.parse('2020-09-18'),
-        ),
+        pillSheetGroup: buildSinglePillSheetGroup(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
         initialEndDate: null,
         beginRestDuration: beginRestDuration,
         cancelReminderLocalNotification: cancelReminderLocalNotification,
@@ -200,9 +178,8 @@ void main() {
           RecordingRegisterReminderLocalNotification();
       await showDialogFromCaller(
         tester,
-        pillSheetGroup: buildPillSheetGroup(
-          lastTakenDate: DateTime.parse('2020-09-18'),
-        ),
+        pillSheetGroup: buildSinglePillSheetGroup(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
         initialEndDate: DateTime.parse('2020-09-24'),
         beginRestDuration: beginRestDuration,
         cancelReminderLocalNotification: cancelReminderLocalNotification,
@@ -228,9 +205,8 @@ void main() {
       final beginRestDuration = RecordingBeginRestDuration();
       await showDialogFromCaller(
         tester,
-        pillSheetGroup: buildPillSheetGroup(
-          lastTakenDate: DateTime.parse('2020-09-19'),
-        ),
+        pillSheetGroup: buildSinglePillSheetGroup(
+            lastTakenDate: DateTime.parse('2020-09-19'), restDurations: []),
         initialEndDate: null,
         beginRestDuration: beginRestDuration,
         cancelReminderLocalNotification:
@@ -253,9 +229,8 @@ void main() {
           RecordingCancelReminderLocalNotification();
       final callerRoute = await showDialogFromCaller(
         tester,
-        pillSheetGroup: buildPillSheetGroup(
-          lastTakenDate: DateTime.parse('2020-09-18'),
-        ),
+        pillSheetGroup: buildSinglePillSheetGroup(
+            lastTakenDate: DateTime.parse('2020-09-18'), restDurations: []),
         initialEndDate: null,
         beginRestDuration: beginRestDuration,
         cancelReminderLocalNotification: cancelReminderLocalNotification,

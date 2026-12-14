@@ -6,7 +6,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
-import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/end_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -14,6 +13,7 @@ import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 
 import '../../../../../../helper/fake.dart';
+import '../../../../../../helper/pill_sheet_group.dart';
 import '../../../../../../helper/mock.mocks.dart';
 
 /// 呼ばれた回数を記録する [EndRestDuration]。[completer] がある時はそれが終わるまで、[error] がある時はそれを投げて保存を終える
@@ -42,33 +42,6 @@ class RecordingEndRestDuration extends Fake implements EndRestDuration {
   }
 }
 
-/// 2020-09-01 に始まる 28 錠のピルシート 1 枚で、2020-09-17 まで服用し、2020-09-18 から服用お休みが続いているピルシートグループ
-PillSheetGroup buildPillSheetGroupInRestDuration() {
-  return PillSheetGroup(
-    id: 'group_id',
-    pillSheetIDs: ['pill_sheet_id'],
-    pillSheets: [
-      PillSheet.v1(
-        id: 'pill_sheet_id',
-        groupIndex: 0,
-        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-        beginDate: DateTime.parse('2020-09-01'),
-        lastTakenDate: DateTime.parse('2020-09-17'),
-        createdAt: DateTime.parse('2020-09-01'),
-        restDurations: [
-          RestDuration(
-            id: 'rest_duration_id',
-            beginDate: DateTime.parse('2020-09-18'),
-            createdDate: DateTime.parse('2020-09-18'),
-          ),
-        ],
-      ),
-    ],
-    createdAt: DateTime.parse('2020-09-01'),
-    pillSheetAppearanceMode: PillSheetAppearanceMode.number,
-  );
-}
-
 /// 最初の画面の上に呼び出し元の画面を積み、そこから [endManualRestDuration] を呼ぶボタンを押した直後の画面にする。
 /// 呼び出し元の画面の route を返す (保存の途中で呼び出し元を破棄するテストが使う)
 Future<Route<void>> callFromCaller(
@@ -77,7 +50,16 @@ Future<Route<void>> callFromCaller(
   required RecordingRegisterReminderLocalNotification
       registerReminderLocalNotification,
 }) async {
-  final pillSheetGroup = buildPillSheetGroupInRestDuration();
+  final pillSheetGroup = buildSinglePillSheetGroup(
+    lastTakenDate: DateTime.parse('2020-09-17'),
+    restDurations: [
+      RestDuration(
+        id: 'rest_duration_id',
+        beginDate: DateTime.parse('2020-09-18'),
+        createdDate: DateTime.parse('2020-09-18'),
+      ),
+    ],
+  );
   final callerRoute = MaterialPageRoute<void>(
     builder: (_) => Scaffold(
       body: Consumer(
