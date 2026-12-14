@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Sa anong araw po ng siklo ng pag-inom ninyo ng pildoras nagsisimula ang pakete?",
   "yazFlexBeginPillNumberPageNote": "Pakisagot ayon sa bilang ng mga araw mula nang matapos ang pahinga bago ninyo sinimulan ang pakete ng pildoras",
   "yazFlexNextInputIsRestDuration": "Susunod, ilalagay po ninyo ang nakaraang pahinga",
-  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit"
+  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit",
+  "aiGuideTitle": "Maglagay sa pamamagitan ng pagsulat",
+  "aiGuideDescription": "Isulat kung ano ang gusto ninyong gawin. Babasahin namin ang teksto at ihahanda ang screen para sa paglalagay ng detalye. Maaari ninyong suriin ang mga detalye bago i-save.\n\nMga pagkilos na nauunawaan namin\n・Palitan ang numero ng tableta para ngayong araw\n・Simulan ang pause sa pag-inom\n・Ipagpatuloy ang pag-inom",
+  "aiGuideTextFieldHint": "Hal.: Itakda ang pill #15 para sa araw na ito",
+  "aiGuideSubmit": "Suriin ang teksto",
+  "aiGuideUnsupportedRequest": "Hindi namin naunawaan ang isinulat ninyo. Pakisulat kung gusto ninyong baguhin ang numero ng tableta para sa araw na ito, simulan ang pause sa pag-inom, o ipagpatuloy ang pag-inom.",
+  "aiGuidePillNumberNotFound": "Wala sa pakete ng pildoras ang pildoras na may numerong iyon",
+  "aiGuideAlreadyPausingTaking": "Nagsimula na po ang inyong pause",
+  "aiGuideNotPausingTaking": "Wala po kayo sa pause sa pag-inom ng pill sa ngayon",
+  "aiGuideResumeDateOutOfRange": "Hindi ninyo mapipili ang petsang iyon para muling simulan ang pag-inom ng pill",
+  "aiGuideResumeTakingConfirmTitle": "Gusto po ba ninyong ipagpatuloy ang pag-inom ng pildoras?"
 }

@@ -8,7 +8,7 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/utils/local_notification.dart';
 
-class EndManualRestDuration extends HookConsumerWidget {
+class EndManualRestDuration extends ConsumerWidget {
   final RestDuration restDuration;
   final PillSheet activePillSheet;
   final PillSheetGroup pillSheetGroup;
@@ -24,39 +24,50 @@ class EndManualRestDuration extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final endRestDuration = ref.watch(endRestDurationProvider);
-    final registerReminderLocalNotification = ref.watch(
-      registerReminderLocalNotificationProvider,
-    );
-
-    void didEndRestDuration(PillSheetGroup endedRestDurationPillSheetGroup) {
-      Navigator.of(context).popUntil((route) => route.isFirst);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 2),
-          content: Text(L.pauseTakingPeriodEnded),
-        ),
-      );
-    }
-
     return ListTile(
       leading: const Icon(Icons.play_arrow),
       title: Text(L.resumeTaking),
       onTap: () async {
         analytics.logEvent(name: 'end_manual_rest_duration_pressed');
-
-        try {
-          final endedRestDurationPillSheetGroup = await endRestDuration(
-            restDuration: restDuration,
-            activePillSheet: activePillSheet,
-            pillSheetGroup: pillSheetGroup,
-          );
-          await registerReminderLocalNotification();
-          didEndRestDuration(endedRestDurationPillSheetGroup);
-        } catch (e) {
-          debugPrint('endRestDuration error: $e');
-        }
+        await endManualRestDuration(
+          context,
+          ref,
+          restDuration: restDuration,
+          activePillSheet: activePillSheet,
+          pillSheetGroup: pillSheetGroup,
+        );
       },
     );
+  }
+}
+
+/// 続いている服用お休み [restDuration] を今日で終えて保存し、リマインドを登録しなおして記録画面まで戻る。
+/// 保存に失敗した時は何も表示せず、画面も戻さない
+Future<void> endManualRestDuration(
+  BuildContext context,
+  WidgetRef ref, {
+  required RestDuration restDuration,
+  required PillSheet activePillSheet,
+  required PillSheetGroup pillSheetGroup,
+}) async {
+  try {
+    await ref.read(endRestDurationProvider)(
+      restDuration: restDuration,
+      activePillSheet: activePillSheet,
+      pillSheetGroup: pillSheetGroup,
+    );
+    await ref.read(registerReminderLocalNotificationProvider)();
+    if (!context.mounted) {
+      return;
+    }
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 2),
+        content: Text(L.pauseTakingPeriodEnded),
+      ),
+    );
+  } catch (e) {
+    debugPrint('endRestDuration error: $e');
   }
 }

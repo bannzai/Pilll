@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "V ktorý deň cyklu užívania tabletiek sa začína blist?",
   "yazFlexBeginPillNumberPageNote": "Odpovedzte podľa počtu dní od konca prestávky pred začiatkom blistra",
   "yazFlexNextInputIsRestDuration": "Ďalej zadajte predchádzajúcu prestávku v užívaní tabletiek",
-  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova"
+  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova",
+  "aiGuideTitle": "Zadajte textom",
+  "aiGuideDescription": "Napíšte, čo chcete urobiť. Text si prečítame a pripravíme obrazovku na zadanie údajov. Pred uložením si ich môžete skontrolovať.\n\nČinnosti, ktoré dokážeme rozpoznať\n・Zmena číslo tabletky na dnes\n・Začiatok pozastavenia užívania\n・Obnovenie užívania",
+  "aiGuideTextFieldHint": "Napríklad: nastavte na dnes tabletku č. 15",
+  "aiGuideSubmit": "Analyzujte text",
+  "aiGuideUnsupportedRequest": "Textu sa nepodarilo porozumieť. Napíšte, prosím, či chcete zmeniť číslo tabletky na dnes, začať pozastavenie užívania alebo užívanie obnoviť.",
+  "aiGuidePillNumberNotFound": "Tabletka s týmto číslom nie je v blistri",
+  "aiGuideAlreadyPausingTaking": "pozastavenie užívania už prebieha",
+  "aiGuideNotPausingTaking": "Užívanie tabletiek momentálne nie je pozastavené",
+  "aiGuideResumeDateOutOfRange": "Tento dátum nemožno vybrať ako plánovaný deň obnovenia užívania tabletky",
+  "aiGuideResumeTakingConfirmTitle": "Chcete znova začať užívať tabletku?"
 }

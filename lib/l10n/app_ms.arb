@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Pada hari ke berapa dalam kitaran pengambilan pil anda pek ini bermula?",
   "yazFlexBeginPillNumberPageNote": "Sila jawab berdasarkan bilangan hari sejak tamatnya rehat sebelum pek pil dimulakan",
   "yazFlexNextInputIsRestDuration": "Seterusnya, sila masukkan tempoh rehat pengambilan pil yang lalu",
-  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
+  "aiGuideTitle": "Masukkan dengan menulis",
+  "aiGuideDescription": "Tulis perkara yang anda ingin lakukan. Kami akan membaca teks itu dan menyediakan skrin untuk mengisi maklumat. Anda boleh menyemak butiran sebelum menyimpan.\n\nTindakan yang boleh kami fahami\n・Tukar nombor pil untuk hari ini\n・Mulakan jeda pengambilan pil\n・Sambung semula pengambilan pil",
+  "aiGuideTextFieldHint": "Contoh: Tetapkan pil nombor 15 untuk hari ini",
+  "aiGuideSubmit": "Analisis teks",
+  "aiGuideUnsupportedRequest": "Kami tidak dapat memahami tulisan itu. Sila tulis sama ada anda mahu menukar nombor pil hari ini, memulakan jeda pengambilan pil atau menyambung semula pengambilan pil.",
+  "aiGuidePillNumberNotFound": "Pil bernombor itu tiada dalam pek pil",
+  "aiGuideAlreadyPausingTaking": "jeda pengambilan pil sudah berlangsung",
+  "aiGuideNotPausingTaking": "Anda tidak berada dalam jeda pengambilan pil buat masa ini",
+  "aiGuideResumeDateOutOfRange": "Tarikh ini tidak boleh dipilih untuk mula mengambil pil semula",
+  "aiGuideResumeTakingConfirmTitle": "Ingin mula mengambil pil semula?"
 }

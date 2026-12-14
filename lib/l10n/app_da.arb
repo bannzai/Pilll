@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Hvilken dag i din p-pillecyklus begynder pillekortet?",
   "yazFlexBeginPillNumberPageNote": "Svar ud fra, hvor mange dage der er gået siden pillepausen, der lå før du begyndte på pakken",
   "yazFlexNextInputIsRestDuration": "Dernæst kan du indtaste din seneste pillepause",
-  "maintenanceDefaultMessage": "Appen er ved at blive vedligeholdt\nVent lidt\nog prøv igen"
+  "maintenanceDefaultMessage": "Appen er ved at blive vedligeholdt\nVent lidt\nog prøv igen",
+  "aiGuideTitle": "Indtast med tekst",
+  "aiGuideDescription": "Skriv, hvad du gerne vil gøre. Vi læser teksten og gør indtastningsskærmen klar. Du kan gennemgå oplysningerne, før du gemmer.\n\nHandlinger, vi kan forstå\n・Skift pillenummer for i dag\n・Start en indtagelsespause\n・Genoptag indtagelsen",
+  "aiGuideTextFieldHint": "Fx: Sæt i dag til p-pille nr. 15",
+  "aiGuideSubmit": "Analysér teksten",
+  "aiGuideUnsupportedRequest": "Vi kunne ikke forstå teksten. Skriv, om du vil ændre dagens pillenummer, starte en indtagelsespause eller begynde at tage pillen igen.",
+  "aiGuidePillNumberNotFound": "P-pillen med det nummer er ikke på pillekortet",
+  "aiGuideAlreadyPausingTaking": "Din indtagelsespause er allerede i gang",
+  "aiGuideNotPausingTaking": "Du er ikke i en indtagelsespause lige nu",
+  "aiGuideResumeDateOutOfRange": "Du kan ikke vælge den dato til at begynde at tage p-pillen igen",
+  "aiGuideResumeTakingConfirmTitle": "Vil du begynde at tage p-piller igen?"
 }

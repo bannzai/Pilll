@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "A tablettaszedési ciklusod hányadik napján kezdődik a levél?",
   "yazFlexBeginPillNumberPageNote": "A válaszhoz vedd alapul, hány nap telt el a levél megkezdése előtti szünet vége óta",
   "yazFlexNextInputIsRestDuration": "Ezután add meg a legutóbbi szünet időtartamát",
-  "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra"
+  "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra",
+  "aiGuideTitle": "Bevitel szöveggel",
+  "aiGuideDescription": "Írd le, mit szeretnél tenni. Elolvassuk a szöveget, és előkészítjük az adatbeviteli képernyőt. Mentés előtt ellenőrizheted a részleteket.\n\nFelismerhető műveletek\n・A mai tablettaszám módosítása\n・A tabletta szedésének szüneteltetése\n・A tabletta szedésének folytatása",
+  "aiGuideTextFieldHint": "Pl. állítsd be mára a 15. tablettát",
+  "aiGuideSubmit": "Szöveg elemzése",
+  "aiGuideUnsupportedRequest": "Nem értettük a szöveget. Írd le, hogy a mai tablettaszám módosítása, a szedés szüneteltetése vagy a szedés folytatása a célod.",
+  "aiGuidePillNumberNotFound": "Az ilyen számú tabletta nincs a tablettacsomagban",
+  "aiGuideAlreadyPausingTaking": "A szüneteltet állapot már aktív",
+  "aiGuideNotPausingTaking": "A tablettaszedés jelenleg nincs szüneteltetve",
+  "aiGuideResumeDateOutOfRange": "Ezt a dátumot nem választhatod a tabletta szedésének folytatásához",
+  "aiGuideResumeTakingConfirmTitle": "Újra szeretnéd szedni a tablettát?"
 }

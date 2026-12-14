@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "În ce zi a ciclului de administrare a pilulei începe blisterul?",
   "yazFlexBeginPillNumberPageNote": "Răspunde în funcție de câte zile au trecut de la sfârșitul pauzei dinaintea începerii blisterului",
   "yazFlexNextInputIsRestDuration": "Apoi, introdu pauza anterioară de la administrarea pilulei",
-  "maintenanceDefaultMessage": "Aplicația este în mentenanță\nAșteaptă puțin\nși încearcă din nou"
+  "maintenanceDefaultMessage": "Aplicația este în mentenanță\nAșteaptă puțin\nși încearcă din nou",
+  "aiGuideTitle": "Introdu prin text",
+  "aiGuideDescription": "Scrie ce vrei să faci. Vom citi textul și vom pregăti ecranul de introducere a datelor. Poți verifica detaliile înainte de salvare.\n\nAcțiuni pe care le putem recunoaște\n・Schimbarea numărul pilulei de astăzi\n・Începerea întreruperii administrării\n・Reluarea administrării",
+  "aiGuideTextFieldHint": "Ex.: setează pilula nr. 15 pentru azi",
+  "aiGuideSubmit": "Analizează textul",
+  "aiGuideUnsupportedRequest": "Nu am înțeles textul. Scrie dacă vrei să schimbi numărul pilulei de azi, să începi o întrerupere a administrării sau să reiei administrarea.",
+  "aiGuidePillNumberNotFound": "Pilula cu acel număr nu se află în blister",
+  "aiGuideAlreadyPausingTaking": "întreruperea este deja în curs",
+  "aiGuideNotPausingTaking": "Acum nu ești într-o perioadă de întrerupere a administrării pilulei",
+  "aiGuideResumeDateOutOfRange": "Nu poți alege această dată pentru a relua administrarea pilulei",
+  "aiGuideResumeTakingConfirmTitle": "Vrei să reiei administrarea pilulei?"
 }

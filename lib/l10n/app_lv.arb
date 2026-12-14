@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Kurā jūsu tablešu lietošanas cikla dienā sākas plāksnīte?",
   "yazFlexBeginPillNumberPageNote": "Lūdzu, atbildiet, ņemot vērā, cik dienu pagājušas kopš tā pārtraukuma beigām, kas bija pirms plāksnītes sākšanas",
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
-  "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz"
+  "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
+  "aiGuideTitle": "Ievadiet rakstot",
+  "aiGuideDescription": "Uzrakstiet, ko vēlaties darīt. Izlasīsim tekstu un sagatavosim datu ievades ekrānu. Pirms saglabāšanas varēsiet visu pārbaudīt.\n\nDarbības, ko varam atpazīt\n・Šodienas tabletes numura maiņa\n・Lietošanas pauzes sākšana\n・Tablešu lietošanas atsākšana",
+  "aiGuideTextFieldHint": "Piemēram, iestatiet šodienai 15. tableti",
+  "aiGuideSubmit": "Analizējiet tekstu",
+  "aiGuideUnsupportedRequest": "Neizdevās saprast rakstīto. Lūdzu, uzrakstiet, vai vēlaties mainīt šodienas tabletes numur, sākt lietošanas pauz vai atsākt tabletes lietošanu.",
+  "aiGuidePillNumberNotFound": "Tabletes ar šo numuru nav tablešu blisterī",
+  "aiGuideAlreadyPausingTaking": "lietošanas pauze jau turpinās",
+  "aiGuideNotPausingTaking": "Pašlaik nav lietošanas pauzes",
+  "aiGuideResumeDateOutOfRange": "Šo datumu nevar izvēlēties kā plānoto tablešu lietošanas atsākšanas dienu",
+  "aiGuideResumeTakingConfirmTitle": "Vai vēlaties atsākt lietot tableti?"
 }

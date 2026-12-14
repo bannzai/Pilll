@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Em que dia do seu ciclo de uso da pílula começa a cartela?",
   "yazFlexBeginPillNumberPageNote": "Responda com base nos dias que se passaram desde o fim da pausa antes de iniciar a cartela",
   "yazFlexNextInputIsRestDuration": "Em seguida, informe a pausa anterior no uso da pílula",
-  "maintenanceDefaultMessage": "O aplicativo está em manutenção\nAguarde um pouco\ne tente novamente"
+  "maintenanceDefaultMessage": "O aplicativo está em manutenção\nAguarde um pouco\ne tente novamente",
+  "aiGuideTitle": "Digite com suas palavras",
+  "aiGuideDescription": "Escreva o que você quer fazer. Vamos ler o texto e preparar a tela de preenchimento. Você pode conferir os detalhes antes de salvar.\n\nAções que podemos reconhecer\n・Alterar o número da pílula de hoje\n・Iniciar uma interrupção do uso da pílula\n・Retomar o uso da pílula",
+  "aiGuideTextFieldHint": "Ex.: defina a pílula 15 para hoje",
+  "aiGuideSubmit": "Analisar texto",
+  "aiGuideUnsupportedRequest": "Não conseguimos entender o texto. Escreva se você quer mudar o número da pílula de hoje, iniciar uma interrupção ou voltar a tomar a pílula.",
+  "aiGuidePillNumberNotFound": "A pílula com esse número não está na cartela",
+  "aiGuideAlreadyPausingTaking": "A interrupção já está em andamento",
+  "aiGuideNotPausingTaking": "Você não está em uma interrupção do uso da pílula no momento",
+  "aiGuideResumeDateOutOfRange": "Você não pode escolher essa data para voltar a tomar a pílula",
+  "aiGuideResumeTakingConfirmTitle": "Quer voltar a tomar a pílula?"
 }

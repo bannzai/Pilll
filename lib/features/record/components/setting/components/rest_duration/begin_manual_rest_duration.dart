@@ -10,7 +10,7 @@ import 'package:pilll/features/record/components/setting/components/rest_duratio
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/local_notification.dart';
 
-class BeginManualRestDuration extends HookConsumerWidget {
+class BeginManualRestDuration extends ConsumerWidget {
   final PillSheetAppearanceMode appearanceMode;
   final PillSheet activePillSheet;
   final PillSheetGroup pillSheetGroup;
@@ -24,24 +24,6 @@ class BeginManualRestDuration extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final beginRestDuration = ref.watch(beginRestDurationProvider);
-    final cancelReminderLocalNotification = ref.watch(
-      cancelReminderLocalNotificationProvider,
-    );
-    final registerReminderLocalNotification = ref.watch(
-      registerReminderLocalNotificationProvider,
-    );
-
-    void didBeginRestDuration() {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 2),
-          content: Text(L.startedPauseTaking),
-        ),
-      );
-      Navigator.of(context).popUntil((route) => route.isFirst);
-    }
-
     // identifier: 翻訳の画面比較の撮影フロー (.maestro/flows/translation_screenshot/capture.yaml) が言語に依存せずタップするため
     return Semantics(
       identifier: 'begin_manual_rest_duration_row',
@@ -54,38 +36,70 @@ class BeginManualRestDuration extends HookConsumerWidget {
             name: 'begin_manual_rest_duration_pressed',
             parameters: {'pill_sheet_id': activePillSheet.id},
           );
-
-          final todayPillAllTaken = switch (activePillSheet) {
-            PillSheetV1 v1 => v1.todayPillIsAlreadyTaken,
-            PillSheetV2 v2 => v2.todayPillAllTaken,
-          };
-          if (todayPillAllTaken) {
-            showInvalidAlreadyTakenPillDialog(context);
-          } else {
-            showRecordPageRestDurationDialog(
-              context,
-              appearanceMode: appearanceMode,
-              pillSheetGroup: pillSheetGroup,
-              onDone: (endDate) async {
-                analytics.logEvent(
-                  name: 'done_rest_duration',
-                  parameters: {'has_end_date': endDate != null},
-                );
-                // NOTE: batch.commit でリモートのDBに書き込む時間がかかるので事前にバッジを0にする
-                AppBadgePlus.updateBadge(0);
-                await beginRestDuration(pillSheetGroup: pillSheetGroup, endDate: endDate);
-                if (endDate == null) {
-                  await cancelReminderLocalNotification();
-                } else {
-                  // 服用再開予定日以降のリマインドを登録する。予定日が来ても登録しなおす契機(手動の服用再開)が無いため。登録の前に既存の通知は全てキャンセルされる
-                  await registerReminderLocalNotification();
-                }
-                didBeginRestDuration();
-              },
-            );
-          }
+          showBeginManualRestDurationDialog(
+            context,
+            ref,
+            appearanceMode: appearanceMode,
+            activePillSheet: activePillSheet,
+            pillSheetGroup: pillSheetGroup,
+            initialEndDate: null,
+          );
         },
       ),
     );
   }
+}
+
+/// 服用お休みを始める確認のダイアログを出し、利用者が確定したら服用お休みを保存して記録画面まで戻る。
+/// 今日のピルを飲み終えている時は服用お休みを始められないため、代わりにその説明のダイアログを出す。
+/// [initialEndDate] は確認のダイアログで選択済みにする服用再開予定日。選択なしで出す時は null
+void showBeginManualRestDurationDialog(
+  BuildContext context,
+  WidgetRef ref, {
+  required PillSheetAppearanceMode appearanceMode,
+  required PillSheet activePillSheet,
+  required PillSheetGroup pillSheetGroup,
+  required DateTime? initialEndDate,
+}) {
+  if (switch (activePillSheet) {
+    PillSheetV1 v1 => v1.todayPillIsAlreadyTaken,
+    PillSheetV2 v2 => v2.todayPillAllTaken,
+  }) {
+    showInvalidAlreadyTakenPillDialog(context);
+    return;
+  }
+  showRecordPageRestDurationDialog(
+    context,
+    appearanceMode: appearanceMode,
+    pillSheetGroup: pillSheetGroup,
+    initialEndDate: initialEndDate,
+    onDone: (endDate) async {
+      analytics.logEvent(
+        name: 'done_rest_duration',
+        parameters: {'has_end_date': endDate != null},
+      );
+      // NOTE: batch.commit でリモートのDBに書き込む時間がかかるので事前にバッジを0にする
+      AppBadgePlus.updateBadge(0);
+      await ref.read(beginRestDurationProvider)(
+        pillSheetGroup: pillSheetGroup,
+        endDate: endDate,
+      );
+      if (endDate == null) {
+        await ref.read(cancelReminderLocalNotificationProvider)();
+      } else {
+        // 服用再開予定日以降のリマインドを登録する。予定日が来ても登録しなおす契機(手動の服用再開)が無いため。登録の前に既存の通知は全てキャンセルされる
+        await ref.read(registerReminderLocalNotificationProvider)();
+      }
+      if (!context.mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 2),
+          content: Text(L.startedPauseTaking),
+        ),
+      );
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    },
+  );
 }

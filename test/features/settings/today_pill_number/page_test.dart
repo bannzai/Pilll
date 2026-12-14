@@ -13,10 +13,75 @@ import 'package:pilll/features/settings/today_pill_number/page.dart';
 import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/environment.dart';
+import 'package:pilll/utils/local_notification.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../helper/fake.dart';
+import '../../../helper/ignore_render_flex_overflow.dart';
 import '../../../helper/mock.mocks.dart';
 import '../../../helper/supported_device.dart';
+
+/// 2020-09-01 に始まる 28 錠のピルシート 2 枚で、[initialSelectedPill] を渡して開いた [SettingTodayPillNumberPage]
+Widget buildPage({
+  required ({
+    int pillSheetPageIndex,
+    int pillNumberInPillSheet
+  })? initialSelectedPill,
+}) {
+  final pillSheetGroup = PillSheetGroup(
+    id: 'group_id',
+    pillSheetIDs: ['pill_sheet_id_1', 'pill_sheet_id_2'],
+    pillSheets: [
+      PillSheet.v1(
+        id: 'pill_sheet_id_1',
+        groupIndex: 0,
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: DateTime.parse('2020-09-01'),
+        lastTakenDate: DateTime.parse('2020-09-18'),
+        createdAt: DateTime.parse('2020-09-01'),
+      ),
+      PillSheet.v1(
+        id: 'pill_sheet_id_2',
+        groupIndex: 1,
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: DateTime.parse('2020-09-29'),
+        lastTakenDate: null,
+        createdAt: DateTime.parse('2020-09-01'),
+      ),
+    ],
+    createdAt: DateTime.parse('2020-09-01'),
+    pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+  );
+  return ProviderScope(
+    overrides: [
+      changePillNumberProvider.overrideWith((ref) => FakeChangePillNumber()),
+      registerReminderLocalNotificationProvider.overrideWith(
+        (ref) => FakeRegisterReminderLocalNotification(),
+      ),
+    ],
+    child: MaterialApp(
+      home: SettingTodayPillNumberPage(
+        pillSheetGroup: pillSheetGroup,
+        activePillSheet: pillSheetGroup.pillSheets[0],
+        initialSelectedPill: initialSelectedPill,
+      ),
+    ),
+  );
+}
+
+/// 画面に出ているピルシートごとの、選択済みのピル番号 (選択が無いピルシートは null)。ピルシートの並び順
+List<int?> selectedPillNumbers(WidgetTester tester) => tester
+    .widgetList<SettingPillSheetView>(find.byType(SettingPillSheetView))
+    .map((view) => view.selectedPillNumberIntoPillSheet)
+    .toList();
+
+/// [page] を描画して 1 フレーム進める。ピルシートの枠の 1px のはみ出しは無視する ([runIgnoringRenderFlexOverflow])
+Future<void> pumpPageIgnoringPillSheetOverflow(
+        WidgetTester tester, Widget page) =>
+    runIgnoringRenderFlexOverflow(() async {
+      await tester.pumpWidget(page);
+      await tester.pump();
+    });
 
 void main() {
   setUp(() {
@@ -24,6 +89,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     initializeDateFormatting('ja_JP');
     Environment.isTest = true;
+    final mockTodayRepository = MockTodayService();
+    todayRepository = mockTodayRepository;
+    when(mockTodayRepository.now()).thenReturn(DateTime.parse('2020-09-19'));
   });
 
   /// 2020-09-01 から始まる 28 錠のピルシート (グループの中の [groupIndex] 枚目)
@@ -75,6 +143,7 @@ void main() {
             home: SettingTodayPillNumberPage(
               pillSheetGroup: pillSheetGroup,
               activePillSheet: pillSheetGroup.pillSheets.first,
+              initialSelectedPill: null,
             ),
           ),
         ),
@@ -86,6 +155,106 @@ void main() {
   }
 
   group("#SettingTodayPillNumberPage", () {
+    group('選択済みのピル', () {
+      testWidgets(
+        'initialSelectedPill が null の時は、今日飲むピル (1 枚目の 19 番) が選択済みになる',
+        (WidgetTester tester) async {
+          // 2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          tester.view.physicalSize = const Size(1200, 2400);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+
+          await pumpPageIgnoringPillSheetOverflow(
+              tester, buildPage(initialSelectedPill: null));
+
+          expect(selectedPillNumbers(tester), [19, null]);
+        },
+      );
+
+      testWidgets(
+        'initialSelectedPill が 1 枚目の 5 番の時は、今日飲むピルではなく 1 枚目の 5 番が選択済みになる',
+        (WidgetTester tester) async {
+          // 2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          tester.view.physicalSize = const Size(1200, 2400);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+
+          await pumpPageIgnoringPillSheetOverflow(
+              tester,
+              buildPage(
+                initialSelectedPill: (
+                  pillSheetPageIndex: 0,
+                  pillNumberInPillSheet: 5,
+                ),
+              ));
+
+          expect(selectedPillNumbers(tester), [5, null]);
+        },
+      );
+
+      testWidgets(
+        'initialSelectedPill が 2 枚目の 3 番の時は、1 枚目の選択が無くなり 2 枚目の 3 番が選択済みになる',
+        (WidgetTester tester) async {
+          // 2 枚のピルシートが一覧の遅延構築で省かれずに両方とも構築される大きさにする
+          tester.view.physicalSize = const Size(1200, 2400);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+
+          await pumpPageIgnoringPillSheetOverflow(
+              tester,
+              buildPage(
+                initialSelectedPill: (
+                  pillSheetPageIndex: 1,
+                  pillNumberInPillSheet: 3,
+                ),
+              ));
+
+          expect(selectedPillNumbers(tester), [null, 3]);
+        },
+      );
+    });
+
+    group('最初に表示するピルシート', () {
+      testWidgets('initialSelectedPill が null の時は、今までどおり 1 枚目を最初に表示する',
+          (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1200, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await pumpPageIgnoringPillSheetOverflow(
+            tester, buildPage(initialSelectedPill: null));
+
+        expect(
+            tester
+                .widget<PageView>(find.byType(PageView))
+                .controller
+                ?.initialPage,
+            0);
+      });
+
+      testWidgets('initialSelectedPill が 2 枚目の 3 番の時は、選択済みのピルがある 2 枚目を最初に表示する',
+          (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(1200, 2400);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+
+        await pumpPageIgnoringPillSheetOverflow(
+          tester,
+          buildPage(initialSelectedPill: (
+            pillSheetPageIndex: 1,
+            pillNumberInPillSheet: 3
+          )),
+        );
+
+        expect(
+            tester
+                .widget<PageView>(find.byType(PageView))
+                .controller
+                ?.initialPage,
+            1);
+      });
+    });
+
     group("連番の表示 (sequential) で表示番号の設定がある", () {
       testWidgets("始まりの番号が 10 の時、1 枚目の最初のピルは記録画面と同じ「10」と表示される", (
         WidgetTester tester,

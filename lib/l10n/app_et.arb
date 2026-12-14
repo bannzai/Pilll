@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Millisel sinu pillivõtmise tsükli päeval algab pillileht?",
   "yazFlexBeginPillNumberPageNote": "Vasta selle järgi, mitu päeva on möödunud enne pillilehe alustamist olnud pillipausi lõpust",
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
-  "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti"
+  "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
+  "aiGuideTitle": "Sisesta tekstina",
+  "aiGuideDescription": "Kirjuta, mida soovid teha. Loeme teksti ja valmistame sisestuskuva ette. Enne salvestamist saad kõik üle vaadata.\n\nToimingud, millest aru saame\n・Muuda tänast pillinumbrit\n・Alusta võtmise pausi\n・Jätka pillide võtmist",
+  "aiGuideTextFieldHint": "Näiteks: määra tänaseks pill nr 15",
+  "aiGuideSubmit": "Analüüsi teksti",
+  "aiGuideUnsupportedRequest": "Me ei saanud tekstist aru. Kirjuta, kas soovid muuta tänast pillinumbrit, alustada võtmise pausi või jätkata pillide võtmist.",
+  "aiGuidePillNumberNotFound": "Selle numbriga pilli ei ole pillilehel",
+  "aiGuideAlreadyPausingTaking": "võtmise paus on juba käimas",
+  "aiGuideNotPausingTaking": "Sa ei ole praegu võtmise pausi ajal",
+  "aiGuideResumeDateOutOfRange": "Seda kuupäeva ei saa valida pillide võtmise jätkamise kuupäevaks",
+  "aiGuideResumeTakingConfirmTitle": "Kas soovid taas pilli võtma hakata?"
 }
