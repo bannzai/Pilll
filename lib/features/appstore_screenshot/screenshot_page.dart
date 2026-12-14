@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pilll/features/appstore_screenshot/frame_layout.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_calendar_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_lock_screen.dart';
+import 'package:pilll/features/appstore_screenshot/mock_screens/mock_lock_screen_widget_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_medication_history_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_menstruation_screen.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_multiple_reminder_screen.dart';
@@ -12,8 +13,10 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_yaz_flex_sc
 import 'package:pilll/features/appstore_screenshot/screenshot_background.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_text.dart';
+import 'package:pilll/features/appstore_screenshot/screenshot_variant.dart';
 
-/// スクリーンショットのページ数。カタログアプリ・撮影フロー・変換スクリプトが参照する SSOT。
+/// 縦長のスクリーンショット（[screenshotVariants] の各バリアント）に並べるページ数。カタログアプリ・撮影フロー・変換スクリプトが参照する SSOT。
+/// 日本語の横長だけに並べるロック画面のウィジェットのページ（[lockScreenWidgetPage]）は含まない。
 const int allScreenshotPageCount = 9;
 
 /// スクリーンショット 1 ページ分（背景・コピー・Mock 画面）を合成した Widget を返す。
@@ -24,6 +27,7 @@ const int allScreenshotPageCount = 9;
 /// ページ構成は競合調査（tmp/research/report.md 5-A）の 5 枚 + 機能訴求 2 枚 + 服用の仕方が違う利用者への対応 2 枚:
 /// 1 社会的証明 / 2 ピルシート UI / 3 伏せた通知 / 4 複数回リマインド / 5 生理管理 /
 /// 6 カレンダー（生理予定日・次シート開始）/ 7 服用履歴 / 8 1日2回服用 / 9 ヤーズフレックス（連続服用）。
+/// 日本語の横長だけに 10 ロック画面のウィジェットを並べる（[lockScreenWidgetPage]）。
 Widget screenshotPage({
   required String lang,
   required int page,
@@ -63,6 +67,8 @@ Widget _mockScreen({required String lang, required int page}) {
       return const MockTwiceDailyScreen();
     case 9:
       return const MockYazFlexScreen();
+    case lockScreenWidgetPage:
+      return const MockLockScreenWidgetScreen();
     default:
       return MockRecordScreen(lang: lang);
   }
