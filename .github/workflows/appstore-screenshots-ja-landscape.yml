@@ -1,5 +1,5 @@
 # 日本語のメイン商品ページ用の横長スクリーンショット（2688×1242）を生成する。
-# 掲載中の横長 4 枚（cpp/assets/ja-appstore-202607）の後ろに続けるページを、widget test のハーネス
+# 1 枚目からの全ページを、widget test のハーネス
 # （test/appstore_screenshot/generate_screenshots_test.dart の SCREENSHOT_DEVICE=iphone65-landscape）で描く。
 # この寸法の Simulator が無いため macOS Runner は使わず、Linux Runner で実行する。
 # 生成物の回収方法は scripts/generate_screenshots/README.md の「ja の例外」を参照。
@@ -75,8 +75,8 @@ jobs:
             esac
             count=$((count + 1))
           done
-          # 生成する枚数は lib/features/appstore_screenshot/screenshot_variant.dart の japaneseLandscapeExtraPages の要素数
-          expected="$(grep -E '^const List<int> japaneseLandscapeExtraPages' lib/features/appstore_screenshot/screenshot_variant.dart | grep -oE '[0-9]+' | wc -l | tr -d ' ')"
+          # 生成する枚数は lib/features/appstore_screenshot/screenshot_variant.dart の japaneseLandscapePages の要素数
+          expected="$(grep -E '^const List<int> japaneseLandscapePages' lib/features/appstore_screenshot/screenshot_variant.dart | sed -E 's/.*\[(.*)\].*/\1/' | tr ',' '\n' | grep -c '[^[:space:]]')"
           if [ "$count" != "$expected" ]; then
             echo "生成された枚数が $count 枚です（期待: $expected 枚）" >&2
             exit 1

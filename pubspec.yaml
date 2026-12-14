@@ -113,6 +113,9 @@ flutter:
   generate: true
   assets:
     - images/
+    # App Store スクリーンショットのロック画面のウィジェットの Mock（lib/features/appstore_screenshot/mock_screens/mock_lock_screen_widget_screen.dart）が、
+    # iOS のウィジェットと同じアイコンを描くために読む
+    - ios/Widget/Assets.xcassets/pilll-widget-icon.imageset/pilll-widget-icon.svg
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

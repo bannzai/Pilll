@@ -63,16 +63,15 @@ class MockRecordScreen extends StatelessWidget {
       createdAt: mockRecordPageFixedToday,
       groupIndex: 2,
     );
-    final pillSheetGroup = PillSheetGroup(
-      pillSheets: [pillSheet, nextPillSheet, secondNextPillSheet],
-      createdAt: mockRecordPageFixedToday,
-      pillSheetIDs: [pillSheetID, nextPillSheetID, secondNextPillSheetID],
-      // 実機（tmp/real_app/11_home.png）はピルマークの上に日付（7/3, 7/4…）を表示するモード。
-      pillSheetAppearanceMode: PillSheetAppearanceMode.date,
-    );
     return MockRecordPageBody(
       today: mockRecordPageFixedToday,
-      pillSheetGroup: pillSheetGroup,
+      pillSheetGroup: PillSheetGroup(
+        pillSheets: [pillSheet, nextPillSheet, secondNextPillSheet],
+        createdAt: mockRecordPageFixedToday,
+        pillSheetIDs: [pillSheetID, nextPillSheetID, secondNextPillSheetID],
+        // 実機（tmp/real_app/11_home.png）はピルマークの上に日付（7/3, 7/4…）を表示するモード。
+        pillSheetAppearanceMode: PillSheetAppearanceMode.date,
+      ),
       activePillSheet: pillSheet,
       showsMenstruationAnnouncementBar: true,
     );
