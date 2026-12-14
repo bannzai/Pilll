@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Et voi valita tätä päivää pillerin käytön jatkamispäiväksi",
   "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?",
   "changePillNumberRemovesPauseDialogTitle": "Taukotilan merkinnät poistetaan",
-  "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja taukopäivät merkitään otetuiksi.",
+  "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja valittua numeroa edeltävät pillerit merkitään otetuiksi.",
   "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda"
 }

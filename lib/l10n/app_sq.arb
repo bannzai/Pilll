@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Nuk mund ta zgjidhni këtë datë për të rifilluar marrjen e pilulës",
   "aiGuideResumeTakingConfirmTitle": "Dëshironi të filloni sërish të merrni pilulën?",
   "changePillNumberRemovesPauseDialogTitle": "Regjistrimet e pauzës do të fshihen",
-  "changePillNumberRemovesPauseDialogBody": "Nëse ndryshoni numrin e pilulës, të gjitha pauzat e regjistruara do të fshihen dhe ditët e pauzës do të regjistrohen si të marra.",
+  "changePillNumberRemovesPauseDialogBody": "Nëse ndryshoni numrin e pilulës, të gjitha pauzat e regjistruara do të fshihen dhe pilulat para numrit të zgjedhur do të shënohen si të marra.",
   "changePillNumberRemovesPauseDialogConfirm": "Fshi dhe ndrysho"
 }

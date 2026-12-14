@@ -8,7 +8,7 @@ import 'package:pilll/utils/analytics.dart';
 
 /// 今日飲むピル番号を変更すると、登録済みの服用お休みがすべて消えることを知らせる確認ダイアログ
 ///
-/// ピル番号の変更 ([ChangePillNumber]) は全シートの服用お休みを消し、お休みしていた日を服用済みとして記録する。
+/// ピル番号の変更 ([ChangePillNumber]) は全シートの服用お休みを消し、選んだ番号より前のピルを服用済みにする。
 /// 休薬明けの番号を合わせるつもりで変更し、お休みの記録が警告なく消える問い合わせへの対策として、変更の前に出す。
 /// 「消して変更する」で閉じた時に true、「キャンセル」で閉じた時に false を pop する
 class ChangePillNumberRemovesRestDurationsDialog extends StatelessWidget {
@@ -17,6 +17,8 @@ class ChangePillNumberRemovesRestDurationsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
+      // 小さい画面や大きな文字サイズで本文が収まらない時に、切れずにスクロールで読めるようにする
+      scrollable: true,
       contentPadding: const EdgeInsets.only(left: 24, right: 24, top: 4, bottom: 24),
       actionsPadding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
       titlePadding: const EdgeInsets.only(top: 32),

@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "गोळी पुन्हा घ्यायला सुरुवात करण्यासाठी ही तारीख निवडता येणार नाही",
   "aiGuideResumeTakingConfirmTitle": "तुम्हाला गोळी पुन्हा घ्यायला सुरुवात करायची आहे का?",
   "changePillNumberRemovesPauseDialogTitle": "सेवन विरामाच्या नोंदी हटवल्या जातील",
-  "changePillNumberRemovesPauseDialogBody": "गोळी क्रमांक बदलल्यास, नोंदवलेले सर्व विराम हटवले जातील आणि विरामाचे दिवस घेतलेले म्हणून नोंदवले जातील.",
+  "changePillNumberRemovesPauseDialogBody": "गोळी क्रमांक बदलल्यास, नोंदवलेले सर्व विराम हटवले जातील आणि निवडलेल्या क्रमांकाच्या आधीच्या गोळ्या घेतलेल्या म्हणून नोंदवल्या जातील.",
   "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला"
 }

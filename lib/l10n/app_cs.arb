@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Toto datum nelze vybrat jako plánovaný den obnovení užívání pilulky",
   "aiGuideResumeTakingConfirmTitle": "Chcete znovu začít užívat pilulku?",
   "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívání budou smazány",
-  "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a dny pozastavení budou zaznamenány jako užité.",
+  "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a tablety před zvoleným číslem budou označeny jako užité.",
   "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit"
 }

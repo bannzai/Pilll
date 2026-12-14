@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Tega datuma ni mogoče izbrati za načrtovani ponovni začetek jemanja tabletke",
   "aiGuideResumeTakingConfirmTitle": "Želite znova začeti jemati tabletke?",
   "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekinitvi jemanja bodo izbrisani",
-  "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, dnevi prekinitve pa bodo zabeleženi kot dnevi jemanja.",
+  "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, tablete pred izbrano številko pa bodo označene kot vzete.",
   "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni"
 }

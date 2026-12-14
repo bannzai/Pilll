@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Энэ өдрийг эмээ дахин ууж эхлэхээр төлөвлөсөн өдөр болгон сонгох боломжгүй",
   "aiGuideResumeTakingConfirmTitle": "Эмээ дахин ууж эхлэх үү?",
   "changePillNumberRemovesPauseDialogTitle": "Түр завсарлагын бүртгэл устгагдана",
-  "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, завсарласан өдрүүд уусан гэж бүртгэгдэнэ.",
+  "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, сонгосон дугаараас өмнөх эмүүд уусан гэж тэмдэглэгдэнэ.",
   "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх"
 }

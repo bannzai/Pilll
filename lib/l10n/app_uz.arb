@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Bu sanani tabletkani qayta qabul qilishni boshlash kuni sifatida tanlay olmaysiz",
   "aiGuideResumeTakingConfirmTitle": "Tabletkani yana qabul qilishni boshlamoqchimisiz?",
   "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
-  "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va pauza kunlari ichilgan deb yoziladi.",
+  "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va tanlangan raqamdan oldingi tabletkalar ichilgan deb belgilanadi.",
   "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish"
 }

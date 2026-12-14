@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "ამ თარიღს აბის მიღების განახლების დაგეგმილ დღედ ვერ აირჩევთ",
   "aiGuideResumeTakingConfirmTitle": "გსურთ აბის მიღების განახლება?",
   "changePillNumberRemovesPauseDialogTitle": "მიღების პაუზის ჩანაწერები წაიშლება",
-  "changePillNumberRemovesPauseDialogBody": "თუ აბის ნომერს შეცვლით, ყველა რეგისტრირებული პაუზა წაიშლება, ხოლო პაუზის დღეები მიღებულად ჩაიწერება.",
+  "changePillNumberRemovesPauseDialogBody": "თუ აბის ნომერს შეცვლით, ყველა რეგისტრირებული პაუზა წაიშლება, ხოლო არჩეულ ნომრამდე არსებული აბები მიღებულად მოინიშნება.",
   "changePillNumberRemovesPauseDialogConfirm": "წაშლა და შეცვლა"
 }

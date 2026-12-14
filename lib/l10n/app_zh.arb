@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "无法将该日期选为恢复服药的预计日期",
   "aiGuideResumeTakingConfirmTitle": "要重新开始服药吗？",
   "changePillNumberRemovesPauseDialogTitle": "暂停服药的记录将被删除",
-  "changePillNumberRemovesPauseDialogBody": "更改药片编号后，已登记的所有暂停服药记录都会被删除，暂停的日子将记录为已服药。",
+  "changePillNumberRemovesPauseDialogBody": "更改药片编号后，已登记的所有暂停服药记录都会被删除，所选编号之前的药片将记录为已服药。",
   "changePillNumberRemovesPauseDialogConfirm": "删除并更改"
 }

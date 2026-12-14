@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Tarikh ini tidak boleh dipilih untuk mula mengambil pil semula",
   "aiGuideResumeTakingConfirmTitle": "Ingin mula mengambil pil semula?",
   "changePillNumberRemovesPauseDialogTitle": "Rekod jeda pengambilan pil akan dipadam",
-  "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan hari jeda akan direkodkan sebagai sudah diambil.",
+  "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan pil sebelum nombor yang dipilih akan ditandakan sebagai sudah diambil.",
   "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar"
 }

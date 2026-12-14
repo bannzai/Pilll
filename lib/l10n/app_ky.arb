@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Бул күндү таблетканы кайра иче баштай турган күн катары тандай албайсыз",
   "aiGuideResumeTakingConfirmTitle": "Таблетканы кайра иче баштагыңыз келеби?",
   "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
-  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми токтоткон күндөр ичилген деп жазылат.",
+  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми тандалган номерге чейинки таблеткалар ичилген деп белгиленет.",
   "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
 }

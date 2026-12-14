@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Jy kan nie daardie datum kies om weer jou pil te begin neem nie",
   "aiGuideResumeTakingConfirmTitle": "Wil jy weer jou pil begin neem?",
   "changePillNumberRemovesPauseDialogTitle": "Jou innameonderbrekings sal uitgevee word",
-  "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die dae waarop jy onderbreek het, word as ingeneem aangeteken.",
+  "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die pille voor die gekose nommer word as ingeneem gemerk.",
   "changePillNumberRemovesPauseDialogConfirm": "Vee uit en verander"
 }

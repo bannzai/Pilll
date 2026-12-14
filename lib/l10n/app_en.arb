@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "You can't choose that date to resume taking your pill",
   "aiGuideResumeTakingConfirmTitle": "Resume taking your pill?",
   "changePillNumberRemovesPauseDialogTitle": "Your pill pauses will be deleted",
-  "changePillNumberRemovesPauseDialogBody": "If you change the pill number, all registered pill pauses will be deleted, and the days you paused will be recorded as taken.",
+  "changePillNumberRemovesPauseDialogBody": "If you change the pill number, all registered pill pauses will be deleted, and the pills before the number you choose will be marked as taken.",
   "changePillNumberRemovesPauseDialogConfirm": "Delete and change"
 }

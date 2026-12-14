@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Бұл күнді таблетканы қайта қабылдауды бастайтын күн ретінде таңдай алмайсыз",
   "aiGuideResumeTakingConfirmTitle": "Таблетканы қайта қабылдауды бастағыңыз келе ме?",
   "changePillNumberRemovesPauseDialogTitle": "Кідіріс жазбалары жойылады",
-  "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал кідіріс күндері қабылданған деп жазылады.",
+  "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал таңдалған нөмірге дейінгі таблеткалар қабылданған деп белгіленеді.",
   "changePillNumberRemovesPauseDialogConfirm": "Жойып, өзгерту"
 }

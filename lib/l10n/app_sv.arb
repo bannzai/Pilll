@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Du kan inte välja det datumet för att börja ta p-piller igen",
   "aiGuideResumeTakingConfirmTitle": "Vill du börja ta p-pillret igen?",
   "changePillNumberRemovesPauseDialogTitle": "Dina pauser raderas",
-  "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och pausdagarna registreras som tagna.",
+  "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och tabletterna före det valda numret markeras som tagna.",
   "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra"
 }

@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Non podes escoller esa data para volver tomar a pílula",
   "aiGuideResumeTakingConfirmTitle": "Queres volver tomar a pílula?",
   "changePillNumberRemovesPauseDialogTitle": "Eliminaranse os rexistros de pausa na toma",
-  "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e os días de pausa rexistraranse como tomados.",
+  "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
   "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar"
 }

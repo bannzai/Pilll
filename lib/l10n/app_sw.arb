@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Huwezi kuchagua tarehe hiyo ya kuanza tena kumeza kidonge",
   "aiGuideResumeTakingConfirmTitle": "Ungependa kuanza kumeza kidonge tena?",
   "changePillNumberRemovesPauseDialogTitle": "Rekodi za kusitisha kumeza vidonge zitafutwa",
-  "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na siku ulizositisha zitarekodiwa kuwa umemeza.",
+  "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na vidonge vilivyo kabla ya nambari uliyochagua vitawekwa alama kuwa vimemezwa.",
   "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe"
 }

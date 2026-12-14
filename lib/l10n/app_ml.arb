@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "ഗുളിക വീണ്ടും കഴിക്കാൻ തുടങ്ങുന്ന തീയതിയായി ഈ തീയതി തിരഞ്ഞെടുക്കാനാവില്ല",
   "aiGuideResumeTakingConfirmTitle": "വീണ്ടും ഗുളിക കഴിക്കാൻ തുടങ്ങണോ?",
   "changePillNumberRemovesPauseDialogTitle": "താൽക്കാലികമായി നിർത്തിയതിന്റെ രേഖകൾ ഇല്ലാതാകും",
-  "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, നിർത്തിയ ദിവസങ്ങൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
+  "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, തിരഞ്ഞെടുത്ത നമ്പറിന് മുമ്പുള്ള ഗുളികകൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
   "changePillNumberRemovesPauseDialogConfirm": "ഇല്ലാതാക്കി മാറ്റുക"
 }

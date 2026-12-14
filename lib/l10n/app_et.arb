@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Seda kuupäeva ei saa valida pillide võtmise jätkamise kuupäevaks",
   "aiGuideResumeTakingConfirmTitle": "Kas soovid taas pilli võtma hakata?",
   "changePillNumberRemovesPauseDialogTitle": "Võtmise pausid kustutatakse",
-  "changePillNumberRemovesPauseDialogBody": "Kui muudad pillinumbrit, kustutatakse kõik registreeritud pausid ja pausipäevad märgitakse võetuks.",
+  "changePillNumberRemovesPauseDialogBody": "Kui muudad pillinumbrit, kustutatakse kõik registreeritud pausid ja valitud numbrist eelnevad pillid märgitakse võetuks.",
   "changePillNumberRemovesPauseDialogConfirm": "Kustuta ja muuda"
 }

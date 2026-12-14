@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Δεν μπορείτε να επιλέξετε αυτή την ημερομηνία για την προγραμματισμένη επανέναρξη λήψης του χαπιού",
   "aiGuideResumeTakingConfirmTitle": "Θέλετε να αρχίσετε ξανά να παίρνετε το χάπι;",
   "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
-  "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και οι ημέρες παύσης θα καταγραφούν ως ημέρες λήψης.",
+  "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και τα χάπια πριν από τον επιλεγμένο αριθμό θα σημειωθούν ως ληφθέντα.",
   "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"
 }

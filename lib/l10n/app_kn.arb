@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "ಮಾತ್ರೆಗಳನ್ನು ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಲು ಆರಂಭಿಸುವ ದಿನವಾಗಿ ಈ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ",
   "aiGuideResumeTakingConfirmTitle": "ನೀವು ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಪ್ರಾರಂಭಿಸಲು ಬಯಸುವಿರಾ?",
   "changePillNumberRemovesPauseDialogTitle": "ಮಾತ್ರೆ ವಿರಾಮದ ದಾಖಲೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ",
-  "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ವಿರಾಮದ ದಿನಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ದಾಖಲಿಸಲಾಗುತ್ತದೆ.",
+  "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆಯ ಹಿಂದಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
   "changePillNumberRemovesPauseDialogConfirm": "ಅಳಿಸಿ ಬದಲಾಯಿಸಿ"
 }

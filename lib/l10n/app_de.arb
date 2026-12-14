@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Dieses Datum kannst du nicht für die geplante Wiederaufnahme der Pilleneinnahme auswählen",
   "aiGuideResumeTakingConfirmTitle": "Möchtest du die Pille wieder einnehmen?",
   "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
-  "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pausentage als eingenommen erfasst.",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
   "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern"
 }

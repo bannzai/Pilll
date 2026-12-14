@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Ezt a dátumot nem választhatod a tabletta szedésének folytatásához",
   "aiGuideResumeTakingConfirmTitle": "Újra szeretnéd szedni a tablettát?",
   "changePillNumberRemovesPauseDialogTitle": "A szüneteltetések törlődnek",
-  "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a szünet napjai pedig bevettként lesznek rögzítve.",
+  "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a kiválasztott szám előtti tabletták pedig bevettként lesznek jelölve.",
   "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás"
 }

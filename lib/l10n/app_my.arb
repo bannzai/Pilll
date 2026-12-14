@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "ဒီရက်စွဲကို ဆေးပြားပြန်သောက်မည့်ရက်အဖြစ် ရွေးလို့မရပါ",
   "aiGuideResumeTakingConfirmTitle": "ဆေးပြားကို ပြန်သောက်ချင်ပါသလား?",
   "changePillNumberRemovesPauseDialogTitle": "ခေတ္တရပ်နားခြင်း မှတ်တမ်းများ ဖျက်ပစ်ပါမည်",
-  "changePillNumberRemovesPauseDialogBody": "ဆေးပြားနံပါတ်ကို ပြောင်းလျှင် မှတ်ပုံတင်ထားသော ရပ်နားမှုအားလုံး ဖျက်ပစ်မည်ဖြစ်ပြီး ရပ်နားခဲ့သောရက်များကို သောက်ပြီးဟု မှတ်တမ်းတင်ပါမည်။",
+  "changePillNumberRemovesPauseDialogBody": "ဆေးပြားနံပါတ်ကို ပြောင်းလျှင် မှတ်ပုံတင်ထားသော ရပ်နားမှုအားလုံး ဖျက်ပစ်မည်ဖြစ်ပြီး ရွေးထားသောနံပါတ်မတိုင်မီ ဆေးပြားများကို သောက်ပြီးဟု မှတ်တမ်းတင်ပါမည်။",
   "changePillNumberRemovesPauseDialogConfirm": "ဖျက်ပြီး ပြောင်းရန်"
 }

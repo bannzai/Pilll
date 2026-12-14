@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Du kan ikke velge denne datoen for å begynne med p-pillen igjen",
   "aiGuideResumeTakingConfirmTitle": "Vil du begynne å ta p-pillen igjen?",
   "changePillNumberRemovesPauseDialogTitle": "Inntakspausene dine blir slettet",
-  "changePillNumberRemovesPauseDialogBody": "Hvis du endrer pillenummeret, blir alle registrerte pauser slettet, og pausedagene registreres som tatt.",
+  "changePillNumberRemovesPauseDialogBody": "Hvis du endrer pillenummeret, blir alle registrerte pauser slettet, og pillene før det valgte nummeret markeres som tatt.",
   "changePillNumberRemovesPauseDialogConfirm": "Slett og endre"
 }

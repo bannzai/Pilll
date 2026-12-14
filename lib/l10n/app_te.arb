@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "మాత్రలు మళ్లీ తీసుకోవడం ప్రారంభించే తేదీగా ఈ తేదీని ఎంచుకోలేరు",
   "aiGuideResumeTakingConfirmTitle": "మీరు మళ్లీ మాత్ర తీసుకోవడం ప్రారంభించాలనుకుంటున్నారా?",
   "changePillNumberRemovesPauseDialogTitle": "తాత్కాలిక విరామ రికార్డులు తొలగించబడతాయి",
-  "changePillNumberRemovesPauseDialogBody": "మాత్ర సంఖ్య మార్చితే, నమోదు చేసిన అన్ని విరామాలు తొలగించబడతాయి మరియు విరామ రోజులు వేసుకున్నట్లుగా నమోదు అవుతాయి.",
+  "changePillNumberRemovesPauseDialogBody": "మాత్ర సంఖ్య మార్చితే, నమోదు చేసిన అన్ని విరామాలు తొలగించబడతాయి మరియు ఎంచుకున్న సంఖ్యకు ముందున్న మాత్రలు వేసుకున్నట్లుగా గుర్తించబడతాయి.",
   "changePillNumberRemovesPauseDialogConfirm": "తొలగించి మార్చండి"
 }

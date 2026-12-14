@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Həb qəbulunu yenidən başlayacağınız tarix kimi həmin tarixi seçə bilməzsiniz",
   "aiGuideResumeTakingConfirmTitle": "Həb qəbuluna yenidən başlamaq istəyirsiniz?",
   "changePillNumberRemovesPauseDialogTitle": "Həb qəbuluna fasilə qeydləri silinəcək",
-  "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və fasilə verdiyiniz günlər qəbul edilmiş kimi qeyd olunacaq.",
+  "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və seçdiyiniz nömrədən əvvəlki həblər qəbul edilmiş kimi qeyd olunacaq.",
   "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin"
 }

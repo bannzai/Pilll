@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Vous ne pouvez pas choisir cette date pour reprendre la prise de la pilule",
   "aiGuideResumeTakingConfirmTitle": "Souhaitez-vous reprendre la prise de la pilule ?",
   "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
-  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les jours de pause seront enregistrés comme pris.",
+  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
   "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
 }

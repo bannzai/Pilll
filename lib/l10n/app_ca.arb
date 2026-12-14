@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "No pots triar aquesta data per tornar a prendre la píndola",
   "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?",
   "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
-  "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i els dies de pausa es registraran com a presos.",
+  "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
   "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
 }

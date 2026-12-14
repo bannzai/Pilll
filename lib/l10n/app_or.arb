@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "ବଟିକା ପୁଣି ନେବା ଆରମ୍ଭ କରିବାର ତାରିଖ ଭାବେ ଏହି ତାରିଖ ବାଛିପାରିବେ ନାହିଁ",
   "aiGuideResumeTakingConfirmTitle": "ଆପଣ ପୁଣି ଥରେ ବଟିକା ନେବା ଆରମ୍ଭ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?",
   "changePillNumberRemovesPauseDialogTitle": "ସେବନ ବିରତିର ରେକର୍ଡ ଡିଲିଟ୍ ହେବ",
-  "changePillNumberRemovesPauseDialogBody": "ବଟିକା ନମ୍ବର ବଦଳାଇଲେ, ପଞ୍ଜୀକୃତ ସମସ୍ତ ବିରତି ଡିଲିଟ୍ ହେବ ଏବଂ ବିରତିର ଦିନଗୁଡ଼ିକ ସେବନ କରାଯାଇଛି ବୋଲି ରେକର୍ଡ ହେବ।",
+  "changePillNumberRemovesPauseDialogBody": "ବଟିକା ନମ୍ବର ବଦଳାଇଲେ, ପଞ୍ଜୀକୃତ ସମସ୍ତ ବିରତି ଡିଲିଟ୍ ହେବ ଏବଂ ବଛାଯାଇଥିବା ନମ୍ବର ପୂର୍ବରୁ ଥିବା ବଟିକାଗୁଡ଼ିକ ସେବନ କରାଯାଇଛି ବୋଲି ରେକର୍ଡ ହେବ।",
   "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ"
 }

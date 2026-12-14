@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Դուք չեք կարող ընտրել այդ ամսաթիվը որպես հաբի ընդունումը վերսկսելու նախատեսված օր",
   "aiGuideResumeTakingConfirmTitle": "Ցանկանո՞ւմ եք կրկին սկսել հաբի ընդունումը։",
   "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
-  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ դադարի օրերը կգրանցվեն որպես ընդունված։",
+  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
   "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
 }

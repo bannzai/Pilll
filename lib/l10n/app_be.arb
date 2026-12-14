@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Гэтую дату нельга выбраць як запланаваную дату аднаўлення прыёму пігулак",
   "aiGuideResumeTakingConfirmTitle": "Хочаце зноў пачаць прымаць пігулкі?",
   "changePillNumberRemovesPauseDialogTitle": "Запісы пра прыпынак будуць выдалены",
-  "changePillNumberRemovesPauseDialogBody": "Калі змяніць нумар пігулкі, усе зарэгістраваныя прыпынкі будуць выдалены, а дні прыпынку будуць адзначаны як дні прыёму.",
+  "changePillNumberRemovesPauseDialogBody": "Калі змяніць нумар пігулкі, усе зарэгістраваныя прыпынкі будуць выдалены, а пігулкі перад выбраным нумарам будуць адзначаны як прынятыя.",
   "changePillNumberRemovesPauseDialogConfirm": "Выдаліць і змяніць"
 }

@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Эту дату нельзя выбрать для запланированного возобновления приёма таблетки",
   "aiGuideResumeTakingConfirmTitle": "Хотите снова начать принимать таблетку?",
   "changePillNumberRemovesPauseDialogTitle": "Записи о приостановке приёма будут удалены",
-  "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а дни приостановки будут отмечены как дни приёма.",
+  "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а таблетки до выбранного номера будут отмечены как принятые.",
   "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить"
 }

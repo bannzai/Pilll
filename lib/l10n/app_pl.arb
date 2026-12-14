@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Nie można wybrać tej daty jako planowanego dnia wznowienia przyjmowania pigułki",
   "aiGuideResumeTakingConfirmTitle": "Chcesz znów zacząć brać tabletkę?",
   "changePillNumberRemovesPauseDialogTitle": "Zapisy wstrzymania przyjmowania zostaną usunięte",
-  "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a dni przerwy zostaną zapisane jako przyjęte.",
+  "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a tabletki przed wybranym numerem zostaną oznaczone jako przyjęte.",
   "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień"
 }

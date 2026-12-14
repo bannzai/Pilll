@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Taj datum ne možete odabrati kao planirani datum ponovnog uzimanja pilule",
   "aiGuideResumeTakingConfirmTitle": "Želite li ponovo početi uzimati pilulu?",
   "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
-  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a dani prekida bit će zabilježeni kao dani uzimanja.",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
   "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

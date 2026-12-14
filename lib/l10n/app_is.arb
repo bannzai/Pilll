@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Þú getur ekki valið þennan dag til að byrja aftur að taka pilluna",
   "aiGuideResumeTakingConfirmTitle": "Viltu byrja að taka pilluna aftur?",
   "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
-  "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og hlédagarnir skráðir sem teknir.",
+  "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og pillurnar á undan valda númerinu merktar sem teknar.",
   "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta"
 }

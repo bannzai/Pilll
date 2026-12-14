@@ -607,6 +607,6 @@
   "aiGuideResumeDateOutOfRange": "Non puoi scegliere questa data per ricominciare a prendere la pillola",
   "aiGuideResumeTakingConfirmTitle": "Vuoi ricominciare a prendere la pillola?",
   "changePillNumberRemovesPauseDialogTitle": "Le sospensioni registrate verranno eliminate",
-  "changePillNumberRemovesPauseDialogBody": "Se modifichi il numero della pillola, tutte le sospensioni registrate verranno eliminate e i giorni di sospensione verranno registrati come assunti.",
+  "changePillNumberRemovesPauseDialogBody": "Se modifichi il numero della pillola, tutte le sospensioni registrate verranno eliminate e le pillole prima del numero scelto verranno segnate come assunte.",
   "changePillNumberRemovesPauseDialogConfirm": "Elimina e modifica"
 }
