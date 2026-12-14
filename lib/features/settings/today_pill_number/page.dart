@@ -6,6 +6,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/features/settings/today_pill_number/change_pill_number_removes_rest_durations_dialog.dart';
 import 'package:pilll/features/settings/today_pill_number/setting_today_pill_number_pill_sheet_list.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -108,6 +109,15 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
                       width: 180,
                       child: PrimaryButton(
                         onPressed: () async {
+                          // ピル番号の変更は登録済みの服用お休みをすべて消すため、お休みがある時だけ変更前に確認する
+                          if (pillSheetGroup.restDurations.isNotEmpty &&
+                              await showDialog<bool>(
+                                    context: context,
+                                    builder: (_) => const ChangePillNumberRemovesRestDurationsDialog(),
+                                  ) !=
+                                  true) {
+                            return;
+                          }
                           await changePillNumber(
                             pillSheetGroup: pillSheetGroup,
                             activePillSheet: activePillSheet,
