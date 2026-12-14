@@ -21,30 +21,6 @@ enum AIGuide {
     #endif
     return false
   }
-
-  /// [today] から 3 週間分の日付を、曜日と「今日」「明日」「来週」の呼び方を添えて 1 行ずつ並べる。
-  /// 「来週の月曜」のような相対的な日付をモデルに計算させず、一覧から選ばせるため。
-  /// 週は日曜始まりで数える。月曜始まりも試したが、2026-12-06 (日曜) を今日にした「来週の月曜から再開」で、
-  /// 一覧のどの月曜でもない 12-09 を選んだ (日曜始まりでは 12-14 を選んだ)
-  static func dateList(today: Date, calendar: Calendar) -> String {
-    let formatter = DateFormatter()
-    // 年は西暦で書く。端末の暦法が和暦・仏暦だと calendar の年が元号の年・仏暦の年になり、モデルが返す日付を Dart 側の DateTime.tryParse が西暦として誤って読むため
-    formatter.calendar = Calendar(identifier: .gregorian)
-    formatter.timeZone = calendar.timeZone
-    formatter.locale = Locale(identifier: "ja_JP")
-    formatter.dateFormat = "yyyy-MM-dd (E)"
-    // weekday は日曜が 1。日曜を 0 にした、今日の週の中の位置
-    let todayOffsetFromSunday = calendar.component(.weekday, from: today) - 1
-    return (0...21).compactMap { offset -> String? in
-      guard let date = calendar.date(byAdding: .day, value: offset, to: today) else {
-        return nil
-      }
-      // 呼び方の無い日 (3 日後以降・3 週間後以降) は、日付と曜日だけの行にするため空文字にする
-      return formatter.string(from: date)
-        + ([0: " 今日", 1: " 明日", 2: " 明後日"][offset] ?? "")
-        + ([0: " 今週", 1: " 来週", 2: " 再来週"][(todayOffsetFromSunday + offset) / 7] ?? "")
-    }.joined(separator: "\n")
-  }
 }
 
 #if canImport(FoundationModels)
@@ -121,6 +97,30 @@ extension AIGuide {
   例: 「今日は15番にして」→ pillSheetNumber: null, pillNumberInPillSheet: 15
   例: 「今日飲むのは2枚目の3番です」→ pillSheetNumber: 2, pillNumberInPillSheet: 3
   """
+
+  /// [today] から 3 週間分の日付を、曜日と「今日」「明日」「来週」の呼び方を添えて 1 行ずつ並べる。
+  /// 「来週の月曜」のような相対的な日付をモデルに計算させず、一覧から選ばせるため。
+  /// 週は日曜始まりで数える。月曜始まりも試したが、2026-12-06 (日曜) を今日にした「来週の月曜から再開」で、
+  /// 一覧のどの月曜でもない 12-09 を選んだ (日曜始まりでは 12-14 を選んだ)
+  static func dateList(today: Date, calendar: Calendar) -> String {
+    let formatter = DateFormatter()
+    // 年は西暦で書く。端末の暦法が和暦・仏暦だと calendar の年が元号の年・仏暦の年になり、モデルが返す日付を Dart 側の DateTime.tryParse が西暦として誤って読むため
+    formatter.calendar = Calendar(identifier: .gregorian)
+    formatter.timeZone = calendar.timeZone
+    formatter.locale = Locale(identifier: "ja_JP")
+    formatter.dateFormat = "yyyy-MM-dd (E)"
+    // weekday は日曜が 1。日曜を 0 にした、今日の週の中の位置
+    let todayOffsetFromSunday = calendar.component(.weekday, from: today) - 1
+    return (0...21).compactMap { offset -> String? in
+      guard let date = calendar.date(byAdding: .day, value: offset, to: today) else {
+        return nil
+      }
+      // 呼び方の無い日 (3 日後以降・3 週間後以降) は、日付と曜日だけの行にするため空文字にする
+      return formatter.string(from: date)
+        + ([0: " 今日", 1: " 明日", 2: " 明後日"][offset] ?? "")
+        + ([0: " 今週", 1: " 来週", 2: " 再来週"][(todayOffsetFromSunday + offset) / 7] ?? "")
+    }.joined(separator: "\n")
+  }
 
   /// 文から服用お休みの終わりの書き方を取り出させる指示文を返す。[today] からの日付の一覧を含む
   private static func beginRestDurationInstructions(today: Date, calendar: Calendar) -> String {

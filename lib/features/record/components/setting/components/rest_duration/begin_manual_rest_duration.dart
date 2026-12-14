@@ -78,14 +78,6 @@ void showBeginManualRestDurationDialog(
         name: 'done_rest_duration',
         parameters: {'has_end_date': endDate != null},
       );
-      // ref は呼び出し元の Widget のもので、保存を待つ間にその Widget が破棄されると、以後の ref.read が StateError を投げてリマインドを更新できない。
-      // 破棄されてもリマインドを更新するため、保存を待つ前に読む
-      final cancelReminderLocalNotification = ref.read(
-        cancelReminderLocalNotificationProvider,
-      );
-      final registerReminderLocalNotification = ref.read(
-        registerReminderLocalNotificationProvider,
-      );
       // NOTE: batch.commit でリモートのDBに書き込む時間がかかるので事前にバッジを0にする
       AppBadgePlus.updateBadge(0);
       await ref.read(beginRestDurationProvider)(
@@ -93,10 +85,10 @@ void showBeginManualRestDurationDialog(
         endDate: endDate,
       );
       if (endDate == null) {
-        await cancelReminderLocalNotification();
+        await ref.read(cancelReminderLocalNotificationProvider)();
       } else {
         // 服用再開予定日以降のリマインドを登録する。予定日が来ても登録しなおす契機(手動の服用再開)が無いため。登録の前に既存の通知は全てキャンセルされる
-        await registerReminderLocalNotification();
+        await ref.read(registerReminderLocalNotificationProvider)();
       }
       if (!context.mounted) {
         return;
