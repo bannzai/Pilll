@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
-import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/features/ai_guide/page.dart';
 import 'package:pilll/features/settings/components/rows/ai_guide_for_debug_row.dart';
 import 'package:pilll/features/settings/today_pill_number/page.dart';
