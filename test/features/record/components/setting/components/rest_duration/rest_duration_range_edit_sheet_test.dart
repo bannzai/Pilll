@@ -305,6 +305,37 @@ void main() {
                 date: DateTime.parse("2026-12-14"), isEditingResumeDate: false),
             isFalse);
       });
+      group("後に次の服用お休みがあり、お休み開始日の上限が服用再開日の上限より後になる時", () {
+        // 次の服用お休みが 12/15 から始まり服用再開日の上限は 12/15、お休み開始日の上限は 12/21
+        bool isSelectableWithNextRestDuration({required DateTime date}) =>
+            restDurationRangeEditSheetIsSelectable(
+              date: date,
+              isEditingResumeDate: false,
+              beginDate: DateTime.parse("2026-12-07"),
+              firstDate: DateTime.parse("2026-12-01"),
+              beginDateLimit: DateTime.parse("2026-12-21"),
+              lastDate: DateTime.parse("2026-12-15"),
+            );
+
+        test("服用再開日の上限の日は、0日のお休みにできるため選べる", () {
+          expect(
+              isSelectableWithNextRestDuration(
+                  date: DateTime.parse("2026-12-15")),
+              isTrue);
+        });
+        test("服用再開日の上限の翌日は、選べる服用再開日が無くなるため選べない", () {
+          expect(
+              isSelectableWithNextRestDuration(
+                  date: DateTime.parse("2026-12-16")),
+              isFalse);
+        });
+        test("お休み開始日の上限の日でも、服用再開日の上限より後なら選べない", () {
+          expect(
+              isSelectableWithNextRestDuration(
+                  date: DateTime.parse("2026-12-21")),
+              isFalse);
+        });
+      });
       test("服用再開日より後の日も、上限までなら選べる (選んだ後に保存できない理由を出す)", () {
         expect(
             isSelectable(

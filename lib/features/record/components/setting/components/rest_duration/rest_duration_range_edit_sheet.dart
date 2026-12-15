@@ -550,6 +550,8 @@ RestDurationRangeEditSheetDayState restDurationRangeEditSheetDayState({
 /// カレンダーで [date] を選べるかどうかを返す。編集している日付欄で選べる範囲が変わる。
 /// お休み開始日は [firstDate] から [beginDateLimit] まで。[beginDateLimit] より後に始めると、
 /// 最後の服用日との間に服用記録も服用お休みも無い日ができるため。
+/// お休み開始日は [lastDate] より後にもできない。後に次の服用お休みがあると [beginDateLimit] が [lastDate] より後になり、
+/// その間の日を開始日にすると、選べる服用再開日が無くなるため。
 /// 服用再開日は [beginDate] から [lastDate] まで。お休み開始日より前は期間が成り立たず、
 /// お休み開始日と同じ日 (0日のお休み) は期間を取り除きたい時の案内 (ChangeManualRestDuration のドキュメントコメント) に使うため選べる
 bool restDurationRangeEditSheetIsSelectable({
@@ -563,7 +565,7 @@ bool restDurationRangeEditSheetIsSelectable({
   if (isEditingResumeDate) {
     return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastDate.date());
   }
-  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date());
+  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date()) && !date.date().isAfter(lastDate.date());
 }
 
 /// 選んだお休み開始日と服用再開日を保存できない理由を返す。保存できる時は null。
