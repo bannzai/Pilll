@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Please count the days since the pill break you had before starting this pack ended",
   "yazFlexNextInputIsRestDuration": "Next, enter your previous pill break",
   "maintenanceDefaultMessage": "The app is under maintenance\nPlease wait a while\nand try again",
-  "restDurationRangeEditSheetResumeDateLabel": "Restart day (not part of the pause)",
-  "restDurationRangeEditSheetResumeDateHint": "Choose the day you restart your pills (that day is not part of the pause)",
+  "restDurationRangeEditSheetResumeDateLabel": "Restart day",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Please choose a restart day on or after the pause start date",
   "restDurationRangeEditSheetRestDayLabel": "Pause day",
-  "restDurationRangeEditSheetResumeDayMark": "Restart",
-  "restDurationRangeEditSheetSummary": "Pause: {days} days ({beginDate}–{lastPauseDate}) · restart on {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pause: 0 days · restart on {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Pause: {days} days ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pause: 0 days"
 }

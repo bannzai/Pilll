@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/components/molecules/diagonal_striped_line.dart';
+import 'package:pilll/utils/datetime/date_range.dart';
+import 'package:pilll/components/organisms/calendar/week/utility.dart';
+import 'package:pilll/entity/weekday.dart';
+import 'package:pilll/provider/first_weekday.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mockito/mockito.dart';
@@ -227,6 +233,247 @@ void main() {
     });
   });
 
+  group("#restDurationRangeEditSheetIsSelectable", () {
+    // お休み開始日 12/7、選べる最初の日 12/1、お休み開始日の上限 12/13、服用再開日の上限 12/14
+    bool isSelectable(
+            {required DateTime date, required bool isEditingResumeDate}) =>
+        restDurationRangeEditSheetIsSelectable(
+          date: date,
+          isEditingResumeDate: isEditingResumeDate,
+          beginDate: DateTime.parse("2026-12-07"),
+          firstDate: DateTime.parse("2026-12-01"),
+          beginDateLimit: DateTime.parse("2026-12-13"),
+          lastDate: DateTime.parse("2026-12-14"),
+        );
+
+    group("服用再開日を選んでいる時", () {
+      test("お休み開始日の前日は選べない", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-06"), isEditingResumeDate: true),
+            isFalse);
+      });
+      test("お休み開始日と同じ日 (0日のお休み) は選べる", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-07"), isEditingResumeDate: true),
+            isTrue);
+      });
+      test("服用再開日の上限の日は選べる", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-14"), isEditingResumeDate: true),
+            isTrue);
+      });
+      test("服用再開日の上限の翌日は選べない", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-15"), isEditingResumeDate: true),
+            isFalse);
+      });
+      test("時刻が含まれていても日付で判定する", () {
+        expect(
+            isSelectable(
+                date: DateTime(2026, 12, 14, 23, 59),
+                isEditingResumeDate: true),
+            isTrue);
+      });
+    });
+
+    group("お休み開始日を選んでいる時", () {
+      test("選べる最初の日の前日は選べない", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-11-30"), isEditingResumeDate: false),
+            isFalse);
+      });
+      test("選べる最初の日は選べる", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-01"), isEditingResumeDate: false),
+            isTrue);
+      });
+      test("お休み開始日の上限の日は選べる", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-13"), isEditingResumeDate: false),
+            isTrue);
+      });
+      test("お休み開始日の上限の翌日は選べない", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-14"), isEditingResumeDate: false),
+            isFalse);
+      });
+      test("服用再開日より後の日も、上限までなら選べる (選んだ後に保存できない理由を出す)", () {
+        expect(
+            isSelectable(
+                date: DateTime.parse("2026-12-12"), isEditingResumeDate: false),
+            isTrue);
+      });
+    });
+  });
+
+  group("#restDurationRangeEditSheetRestBandColumns", () {
+    // 2026年12月は火曜日に始まる。日曜始まりの1行目は 11/29〜12/5、2行目は 12/6〜12/12
+    DateRange sundayFirstLine(int line) =>
+        WeekCalendarDateRangeCalculator(DateTime(2026, 12),
+                firstWeekday: Weekday.Sunday)
+            .dateRangeOfLine(line);
+
+    test("週の途中で始まり週の途中で終わるお休みは、休む日の列だけに帯を引く", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(2),
+          beginDate: DateTime.parse("2026-12-07"),
+          resumeDate: DateTime.parse("2026-12-11"),
+        ),
+        (startColumn: 1, columnCount: 4),
+      );
+    });
+
+    test("服用再開日がある列には帯を引かない (服用再開日が週の最初の日なら、その週には帯が無い)", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(2),
+          beginDate: DateTime.parse("2026-12-01"),
+          resumeDate: DateTime.parse("2026-12-06"),
+        ),
+        isNull,
+      );
+    });
+
+    test("週をまたぐお休みは、前の週は週の最後の日まで、次の週は週の最初の日から帯を引く", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(1),
+          beginDate: DateTime.parse("2026-12-04"),
+          resumeDate: DateTime.parse("2026-12-08"),
+        ),
+        (startColumn: 5, columnCount: 2),
+      );
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(2),
+          beginDate: DateTime.parse("2026-12-04"),
+          resumeDate: DateTime.parse("2026-12-08"),
+        ),
+        (startColumn: 0, columnCount: 2),
+      );
+    });
+
+    test("前の月から続くお休みは、前の月の日のマス (空けてあるマス) には帯を引かず、月の1日から引く", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(1),
+          beginDate: DateTime.parse("2026-11-29"),
+          resumeDate: DateTime.parse("2026-12-03"),
+        ),
+        (startColumn: 2, columnCount: 2),
+      );
+    });
+
+    test("前の月だけで終わるお休みは、次の月の1行目に帯を引かない", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(1),
+          beginDate: DateTime.parse("2026-11-29"),
+          resumeDate: DateTime.parse("2026-12-01"),
+        ),
+        isNull,
+      );
+    });
+
+    test("次の月へ続くお休みは、表示している月の末日までに帯を引く", () {
+      final lastLine = WeekCalendarDateRangeCalculator(DateTime(2026, 12),
+          firstWeekday: Weekday.Sunday);
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: lastLine.dateRangeOfLine(lastLine.weeklineCount()),
+          beginDate: DateTime.parse("2026-12-30"),
+          resumeDate: DateTime.parse("2027-01-03"),
+        ),
+        (startColumn: 3, columnCount: 2),
+      );
+    });
+
+    test("年をまたいで続くお休みは、1月の1行目では1/1から帯を引く", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2027, 1),
+          weekDateRange: WeekCalendarDateRangeCalculator(DateTime(2027, 1),
+                  firstWeekday: Weekday.Sunday)
+              .dateRangeOfLine(1),
+          beginDate: DateTime.parse("2026-12-30"),
+          resumeDate: DateTime.parse("2027-01-03"),
+        ),
+        // 2027年1月1日は金曜日
+        (startColumn: 5, columnCount: 2),
+      );
+    });
+
+    test("うるう年の 2/29 まで休み 3/1 に服用再開すると、2月の最後の行は 2/29 まで帯を引く", () {
+      final calculator = WeekCalendarDateRangeCalculator(DateTime(2028, 2),
+          firstWeekday: Weekday.Sunday);
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2028, 2),
+          weekDateRange: calculator.dateRangeOfLine(calculator.weeklineCount()),
+          beginDate: DateTime.parse("2028-02-28"),
+          resumeDate: DateTime.parse("2028-03-01"),
+        ),
+        // 2028年2月27日は日曜日なので、最後の行は 2/27〜2/29
+        (startColumn: 1, columnCount: 2),
+      );
+    });
+
+    test("週の初めが月曜日の時は、月曜日を0列目として数える", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          // 月曜始まりの2行目は 12/7〜12/13
+          weekDateRange: WeekCalendarDateRangeCalculator(DateTime(2026, 12),
+                  firstWeekday: Weekday.Monday)
+              .dateRangeOfLine(2),
+          beginDate: DateTime.parse("2026-12-07"),
+          resumeDate: DateTime.parse("2026-12-11"),
+        ),
+        (startColumn: 0, columnCount: 4),
+      );
+    });
+
+    test("0日のお休みには帯を引かない", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(2),
+          beginDate: DateTime.parse("2026-12-07"),
+          resumeDate: DateTime.parse("2026-12-07"),
+        ),
+        isNull,
+      );
+    });
+
+    test("時刻が含まれていても日付で数える", () {
+      expect(
+        restDurationRangeEditSheetRestBandColumns(
+          month: DateTime(2026, 12),
+          weekDateRange: sundayFirstLine(2),
+          beginDate: DateTime(2026, 12, 7, 23, 59),
+          resumeDate: DateTime(2026, 12, 11, 0, 1),
+        ),
+        (startColumn: 1, columnCount: 4),
+      );
+    });
+  });
+
   group("#restDurationRangeEditSheetSummary", () {
     test("休む最後の日は服用再開日の前日になる", () {
       expect(
@@ -234,7 +481,7 @@ void main() {
           beginDate: DateTime.parse("2026-12-07"),
           resumeDate: DateTime.parse("2026-12-11"),
         ),
-        L.restDurationRangeEditSheetSummary("4", "12/7", "12/10", "12/11"),
+        L.restDurationRangeEditSheetSummary("4", "12/7", "12/10"),
       );
     });
 
@@ -244,7 +491,7 @@ void main() {
           beginDate: DateTime.parse("2026-12-07"),
           resumeDate: DateTime.parse("2026-12-08"),
         ),
-        L.restDurationRangeEditSheetSummary("1", "12/7", "12/7", "12/8"),
+        L.restDurationRangeEditSheetSummary("1", "12/7", "12/7"),
       );
     });
 
@@ -254,7 +501,7 @@ void main() {
           beginDate: DateTime.parse("2026-12-07"),
           resumeDate: DateTime.parse("2026-12-07"),
         ),
-        L.restDurationRangeEditSheetSummaryZeroDays("12/7"),
+        L.restDurationRangeEditSheetSummaryZeroDays,
       );
     });
 
@@ -264,7 +511,7 @@ void main() {
           beginDate: DateTime.parse("2026-11-28"),
           resumeDate: DateTime.parse("2026-12-01"),
         ),
-        L.restDurationRangeEditSheetSummary("3", "11/28", "11/30", "12/1"),
+        L.restDurationRangeEditSheetSummary("3", "11/28", "11/30"),
       );
     });
 
@@ -274,7 +521,7 @@ void main() {
           beginDate: DateTime.parse("2026-12-30"),
           resumeDate: DateTime.parse("2027-01-01"),
         ),
-        L.restDurationRangeEditSheetSummary("2", "12/30", "12/31", "1/1"),
+        L.restDurationRangeEditSheetSummary("2", "12/30", "12/31"),
       );
     });
 
@@ -284,7 +531,7 @@ void main() {
           beginDate: DateTime.parse("2028-02-27"),
           resumeDate: DateTime.parse("2028-03-01"),
         ),
-        L.restDurationRangeEditSheetSummary("3", "2/27", "2/29", "3/1"),
+        L.restDurationRangeEditSheetSummary("3", "2/27", "2/29"),
       );
     });
 
@@ -294,7 +541,7 @@ void main() {
           beginDate: DateTime.parse("2027-02-27"),
           resumeDate: DateTime.parse("2027-03-01"),
         ),
-        L.restDurationRangeEditSheetSummary("2", "2/27", "2/28", "3/1"),
+        L.restDurationRangeEditSheetSummary("2", "2/27", "2/28"),
       );
     });
   });
@@ -356,11 +603,14 @@ void main() {
           beginDate: DateTime.parse("2026-12-07"),
           endDate: DateTime.parse("2026-12-11"));
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: RestDurationRangeEditSheet(
-                restDuration: fixture.restDuration,
-                pillSheetGroup: fixture.pillSheetGroup),
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                  restDuration: fixture.restDuration,
+                  pillSheetGroup: fixture.pillSheetGroup),
+            ),
           ),
         ),
       );
@@ -375,17 +625,81 @@ void main() {
           beginDate: DateTime.parse("2026-12-12"),
           endDate: DateTime.parse("2026-12-11"));
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: RestDurationRangeEditSheet(
-                restDuration: fixture.restDuration,
-                pillSheetGroup: fixture.pillSheetGroup),
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                  restDuration: fixture.restDuration,
+                  pillSheetGroup: fixture.pillSheetGroup),
+            ),
           ),
         ),
       );
 
       expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
           isNull);
+    });
+
+    testWidgets("週の初めが月曜日の設定でも、レイアウトが溢れずに表示される", (tester) async {
+      final fixture = finishedRestDurationFixture(
+          beginDate: DateTime.parse("2026-12-07"),
+          endDate: DateTime.parse("2026-12-11"));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Monday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                  restDuration: fixture.restDuration,
+                  pillSheetGroup: fixture.pillSheetGroup),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byType(RestDurationRangeEditSheetCalendar), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets("右から左へ書く言語 (ar) でも、休む日の帯は休む日のマスにだけ重なり、服用再開日のマスには重ならない",
+        (tester) async {
+      final fixture = finishedRestDurationFixture(
+          beginDate: DateTime.parse("2026-12-07"),
+          endDate: DateTime.parse("2026-12-11"));
+      final originalL = L;
+      addTearDown(() => L = originalL);
+      L = lookupAppLocalizations(const Locale('ar'));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            locale: const Locale('ar'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                  restDuration: fixture.restDuration,
+                  pillSheetGroup: fixture.pillSheetGroup),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final bandRect = tester.getRect(find.byWidgetPredicate((widget) =>
+          widget is CustomPaint && widget.painter is DiagonalStripedLine));
+      for (final restDay in ['7', '10']) {
+        expect(
+            bandRect.left < tester.getCenter(find.text(restDay)).dx &&
+                tester.getCenter(find.text(restDay)).dx < bandRect.right,
+            isTrue,
+            reason: '12/$restDay');
+      }
+      expect(
+          bandRect.left < tester.getCenter(find.text('11')).dx &&
+              tester.getCenter(find.text('11')).dx < bandRect.right,
+          isFalse);
     });
 
     for (final languageCode in ['ja', 'de', 'ta']) {
@@ -401,14 +715,17 @@ void main() {
         addTearDown(tester.view.reset);
 
         await tester.pumpWidget(
-          MaterialApp(
-            locale: Locale(languageCode),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: Scaffold(
-              body: RestDurationRangeEditSheet(
-                  restDuration: fixture.restDuration,
-                  pillSheetGroup: fixture.pillSheetGroup),
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+            child: MaterialApp(
+              locale: Locale(languageCode),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(
+                body: RestDurationRangeEditSheet(
+                    restDuration: fixture.restDuration,
+                    pillSheetGroup: fixture.pillSheetGroup),
+              ),
             ),
           ),
         );

@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "শ্বীটখন আৰম্ভ কৰাৰ আগৰ বিৰতি শেষ হোৱাৰ পৰা কিমান দিন পাৰ হৈছে, তাৰ ভিত্তিত অনুগ্ৰহ কৰি উত্তৰ দিয়ক",
   "yazFlexNextInputIsRestDuration": "পৰৱৰ্তী ধাপত আগৰ বিৰতিৰ তথ্য দিয়ক",
   "maintenanceDefaultMessage": "এতিয়া এপটোৰ ৰক্ষণাবেক্ষণ চলি আছে\nঅনুগ্ৰহ কৰি কিছু সময় অপেক্ষা কৰি\nপুনৰ চেষ্টা কৰক",
-  "restDurationRangeEditSheetResumeDateLabel": "পুনৰ খোৱাৰ দিন (বড়ি খোৱা সাময়িকভাৱে বন্ধৰ অন্তৰ্ভুক্ত নহয়)",
-  "restDurationRangeEditSheetResumeDateHint": "পুনৰ বড়ি খোৱা আৰম্ভ কৰা দিনটো বাছনি কৰক (সেই দিনটো বড়ি খোৱা সাময়িকভাৱে বন্ধৰ অন্তৰ্ভুক্ত নহয়)",
+  "restDurationRangeEditSheetResumeDateLabel": "পুনৰ খোৱাৰ দিন",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ দিন বা তাৰ পিছৰ এটা দিন পুনৰ খোৱাৰ দিন হিচাপে বাছনি কৰক",
   "restDurationRangeEditSheetRestDayLabel": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ দিন",
-  "restDurationRangeEditSheetResumeDayMark": "পুনৰ আৰম্ভ",
-  "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন ({beginDate}–{lastPauseDate}) · {resumeDate}ৰ পৰা পুনৰ খোৱা",
-  "restDurationRangeEditSheetSummaryZeroDays": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: 0 দিন · {resumeDate}ৰ পৰা পুনৰ খোৱা"
+  "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: 0 দিন"
 }

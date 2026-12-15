@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Svar ut fra hvor mange dager det er siden pillepausen før du startet på brettet, tok slutt",
   "yazFlexNextInputIsRestDuration": "Deretter kan du legge inn forrige pillepause",
   "maintenanceDefaultMessage": "Appen er under vedlikehold\nVent litt\nog prøv igjen",
-  "restDurationRangeEditSheetResumeDateLabel": "Dag for å starte igjen (ikke en del av inntakspausen)",
-  "restDurationRangeEditSheetResumeDateHint": "Velg dagen du starter med pillene igjen (den dagen er ikke en del av inntakspausen)",
+  "restDurationRangeEditSheetResumeDateLabel": "Dag for å starte igjen",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Velg en dag for å starte igjen på eller etter startdatoen for inntakspausen",
   "restDurationRangeEditSheetRestDayLabel": "Dag i inntakspausen",
-  "restDurationRangeEditSheetResumeDayMark": "Start igjen",
-  "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager ({beginDate}–{lastPauseDate}) · starter igjen {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Inntakspause: 0 dager · starter igjen {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Inntakspause: 0 dager"
 }

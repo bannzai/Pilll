@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Lūdzu, atbildiet, ņemot vērā, cik dienu pagājušas kopš tā pārtraukuma beigām, kas bija pirms plāksnītes sākšanas",
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
   "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
-  "restDurationRangeEditSheetResumeDateLabel": "Lietošanas atsākšanas diena (neietilpst lietošanas pauzē)",
-  "restDurationRangeEditSheetResumeDateHint": "Izvēlieties dienu, kad atsākat lietošanu (šī diena neietilpst lietošanas pauzē)",
+  "restDurationRangeEditSheetResumeDateLabel": "Lietošanas atsākšanas diena",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Lūdzu, izvēlieties atsākšanas dienu lietošanas pauzes sākuma datumā vai vēlāk",
   "restDurationRangeEditSheetRestDayLabel": "Lietošanas pauzes diena",
-  "restDurationRangeEditSheetResumeDayMark": "Atsākt",
-  "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas ({beginDate}–{lastPauseDate}) · atsākšana {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Lietošanas pauze: 0 dienas · atsākšana {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Lietošanas pauze: 0 dienas"
 }

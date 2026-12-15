@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Antwort bitte nach de Aazahl Täg, wo sit em Ändi vo de Pillepause vor em Aafang vom Blister verbiigange sind",
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
   "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
-  "restDurationRangeEditSheetResumeDateLabel": "Widerbeginn (ghört nöd zur Iinahmepause)",
-  "restDurationRangeEditSheetResumeDateHint": "Wähl de Tag, wo du wider afangsch iinäh (dä Tag ghört nöd zur Iinahmepause)",
+  "restDurationRangeEditSheetResumeDateLabel": "Widerbeginn",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wähl bitte für de Widerbeginn s Startdatum vo de Iinahmepause oder es spöters Datum",
   "restDurationRangeEditSheetRestDayLabel": "Tag vo de Iinahmepause",
-  "restDurationRangeEditSheetResumeDayMark": "Widerbeginn",
-  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg ({beginDate}–{lastPauseDate}) · Widerbeginn am {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Iinahmepause: 0 Täg · Widerbeginn am {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Iinahmepause: 0 Täg"
 }

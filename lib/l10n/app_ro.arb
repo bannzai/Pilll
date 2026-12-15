@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Răspunde în funcție de câte zile au trecut de la sfârșitul pauzei dinaintea începerii blisterului",
   "yazFlexNextInputIsRestDuration": "Apoi, introdu pauza anterioară de la administrarea pilulei",
   "maintenanceDefaultMessage": "Aplicația este în mentenanță\nAșteaptă puțin\nși încearcă din nou",
-  "restDurationRangeEditSheetResumeDateLabel": "Ziua reluării (nu face parte din întrerupere)",
-  "restDurationRangeEditSheetResumeDateHint": "Alege ziua în care reiei pilula (acea zi nu face parte din întrerupere)",
+  "restDurationRangeEditSheetResumeDateLabel": "Ziua reluării",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Alege o zi a reluării egală sau ulterioară datei de început a întreruperii",
   "restDurationRangeEditSheetRestDayLabel": "Zi de întrerupere",
-  "restDurationRangeEditSheetResumeDayMark": "Reluare",
-  "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile ({beginDate}–{lastPauseDate}) · reluare pe {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Întrerupere: 0 zile · reluare pe {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Întrerupere: 0 zile"
 }

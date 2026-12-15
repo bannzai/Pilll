@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "गोळ्यांची पट्टी सुरू करण्यापूर्वीचा विराम संपल्यापासून किती दिवस झाले आहेत, यानुसार कृपया उत्तर द्या",
   "yazFlexNextInputIsRestDuration": "पुढील पानावर मागील विरामाची माहिती भरायची आहे",
   "maintenanceDefaultMessage": "ॲपची सध्या देखभाल सुरू आहे\nकृपया थोडा वेळ थांबा\nआणि पुन्हा प्रयत्न करा",
-  "restDurationRangeEditSheetResumeDateLabel": "गोळी पुन्हा घेण्याचा दिवस (सेवन विरामात समाविष्ट नाही)",
-  "restDurationRangeEditSheetResumeDateHint": "ज्या दिवशी तुम्ही पुन्हा गोळी घेणे सुरू करता तो दिवस निवडा (तो दिवस सेवन विरामात समाविष्ट नाही)",
+  "restDurationRangeEditSheetResumeDateLabel": "गोळी पुन्हा घेण्याचा दिवस",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "कृपया सेवन विराम सुरू होण्याची तारीख किंवा त्यानंतरचा दिवस पुन्हा घेण्याचा दिवस म्हणून निवडा",
   "restDurationRangeEditSheetRestDayLabel": "सेवन विरामाचा दिवस",
-  "restDurationRangeEditSheetResumeDayMark": "पुन्हा",
-  "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस ({beginDate}–{lastPauseDate}) · {resumeDate} पासून पुन्हा",
-  "restDurationRangeEditSheetSummaryZeroDays": "सेवन विराम: 0 दिवस · {resumeDate} पासून पुन्हा"
+  "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "सेवन विराम: 0 दिवस"
 }

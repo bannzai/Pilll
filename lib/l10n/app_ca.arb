@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Respon segons els dies que han passat des que va acabar el descans anterior a l’inici del blíster",
   "yazFlexNextInputIsRestDuration": "A continuació, introduiràs el descans anterior",
   "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
-  "restDurationRangeEditSheetResumeDateLabel": "Dia de represa (no forma part de la pausa)",
-  "restDurationRangeEditSheetResumeDateHint": "Tria el dia que reprens la píndola (aquest dia no forma part de la pausa)",
+  "restDurationRangeEditSheetResumeDateLabel": "Dia de represa",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Tria un dia de represa igual o posterior a la data d’inici de la pausa",
   "restDurationRangeEditSheetRestDayLabel": "Dia de pausa",
-  "restDurationRangeEditSheetResumeDayMark": "Represa",
-  "restDurationRangeEditSheetSummary": "Pausa: {days} dies ({beginDate}–{lastPauseDate}) · represa el {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pausa: 0 dies · represa el {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Pausa: {days} dies ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pausa: 0 dies"
 }

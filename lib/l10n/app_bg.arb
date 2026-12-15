@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Моля, отговорете според броя дни, изминали от края на паузата преди началото на блистера",
   "yazFlexNextInputIsRestDuration": "Следващата стъпка е въвеждане на предишната пауза в приема на хапчета",
   "maintenanceDefaultMessage": "В момента приложението е в поддръжка\nМоля, изчакайте известно време\nи опитайте отново",
-  "restDurationRangeEditSheetResumeDateLabel": "Ден за подновяване (не е част от спирането на приема)",
-  "restDurationRangeEditSheetResumeDateHint": "Изберете деня, в който подновявате приема (този ден не е част от спирането на приема)",
+  "restDurationRangeEditSheetResumeDateLabel": "Ден за подновяване",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Моля, изберете ден за подновяване на или след началната дата на спирането на приема",
   "restDurationRangeEditSheetRestDayLabel": "Ден на спиране на приема",
-  "restDurationRangeEditSheetResumeDayMark": "Подновяване",
-  "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни ({beginDate}–{lastPauseDate}) · подновяване на {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Спиране на приема: 0 дни · подновяване на {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Спиране на приема: 0 дни"
 }

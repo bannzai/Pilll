@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Lütfen blistere başlamadan önceki ara dönem bittikten sonra kaç gün geçtiğine göre yanıtlayın",
   "yazFlexNextInputIsRestDuration": "Sonraki adımda önceki ara dönemi gireceksiniz",
   "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin",
-  "restDurationRangeEditSheetResumeDateLabel": "Yeniden başlama günü (ara vermeye dahil değil)",
-  "restDurationRangeEditSheetResumeDateHint": "Yeniden almaya başladığınız günü seçin (o gün ara vermeye dahil değildir)",
+  "restDurationRangeEditSheetResumeDateLabel": "Yeniden başlama günü",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Lütfen yeniden başlama günü olarak ara verme başlangıç tarihini veya sonraki bir günü seçin",
   "restDurationRangeEditSheetRestDayLabel": "Ara verme günü",
-  "restDurationRangeEditSheetResumeDayMark": "Yeniden",
-  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün ({beginDate}–{lastPauseDate}) · {resumeDate} yeniden başlama",
-  "restDurationRangeEditSheetSummaryZeroDays": "Ara verme: 0 gün · {resumeDate} yeniden başlama"
+  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Ara verme: 0 gün"
 }

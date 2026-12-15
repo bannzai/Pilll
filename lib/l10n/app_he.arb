@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "יש לענות לפי מספר הימים שחלפו מאז שהסתיים ההפסק שלפני תחילת חפיסת הגלולות",
   "yazFlexNextInputIsRestDuration": "בהמשך יש להזין את תקופת ההפסק הקודמת בנטילת הגלולות",
   "maintenanceDefaultMessage": "האפליקציה נמצאת כעת בתחזוקה\nאפשר להמתין מעט\nולנסות שוב",
-  "restDurationRangeEditSheetResumeDateLabel": "יום חידוש הנטילה (לא חלק מהשהיית הנטילה)",
-  "restDurationRangeEditSheetResumeDateHint": "יש לבחור את היום שבו מחדשים את הנטילה (היום הזה אינו חלק מהשהיית הנטילה)",
+  "restDurationRangeEditSheetResumeDateLabel": "יום חידוש הנטילה",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "יש לבחור יום חידוש בתאריך תחילת השהיית הנטילה או אחריו",
   "restDurationRangeEditSheetRestDayLabel": "יום של השהיית נטילה",
-  "restDurationRangeEditSheetResumeDayMark": "חידוש",
-  "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים ({beginDate}–{lastPauseDate}) · חידוש ב־{resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "השהיית נטילה: 0 ימים · חידוש ב־{resumeDate}"
+  "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "השהיית נטילה: 0 ימים"
 }

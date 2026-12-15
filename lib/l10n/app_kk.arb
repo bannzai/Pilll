@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Блистерді бастар алдындағы үзіліс аяқталғаннан бері қанша күн өткеніне қарай жауап беріңіз",
   "yazFlexNextInputIsRestDuration": "Келесі қадамда таблетка қабылдаудағы алдыңғы үзіліс мерзімін енгізіңіз",
   "maintenanceDefaultMessage": "Қосымшада қазір техникалық қызмет көрсету жүріп жатыр\nБіраз күтіп\nқайта байқап көріңіз",
-  "restDurationRangeEditSheetResumeDateLabel": "Қайта қабылдау күні (кідіріске кірмейді)",
-  "restDurationRangeEditSheetResumeDateHint": "Қайта қабылдай бастайтын күнді таңдаңыз (ол күн кідіріске кірмейді)",
+  "restDurationRangeEditSheetResumeDateLabel": "Қайта қабылдау күні",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Қайта қабылдау күні ретінде кідіріс басталатын күнді не одан кейінгі күнді таңдаңыз",
   "restDurationRangeEditSheetRestDayLabel": "Кідіріс күні",
-  "restDurationRangeEditSheetResumeDayMark": "Қайта",
-  "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн ({beginDate}–{lastPauseDate}) · қайта қабылдау {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Кідіріс: 0 күн · қайта қабылдау {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Кідіріс: 0 күн"
 }

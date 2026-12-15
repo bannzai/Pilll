@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Խնդրում ենք պատասխանել՝ հաշվի առնելով, թե քանի օր է անցել հաբերի թերթիկը սկսելուց առաջ եղած դադարն ավարտվելուց հետո",
   "yazFlexNextInputIsRestDuration": "Հաջորդ քայլում կմուտքագրեք հաբերի ընդունման նախորդ դադարը",
   "maintenanceDefaultMessage": "Հավելվածում այժմ սպասարկման աշխատանքներ են ընթանում\nԽնդրում ենք մի փոքր սպասել\nև կրկին փորձել",
-  "restDurationRangeEditSheetResumeDateLabel": "Ընդունման վերսկսման օր (ընդունման դադարի մեջ չի մտնում)",
-  "restDurationRangeEditSheetResumeDateHint": "Ընտրեք այն օրը, երբ վերսկսում եք ընդունումը (այդ օրը ընդունման դադարի մեջ չի մտնում)",
+  "restDurationRangeEditSheetResumeDateLabel": "Ընդունման վերսկսման օր",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Խնդրում ենք վերսկսման օրն ընտրել ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
   "restDurationRangeEditSheetRestDayLabel": "Ընդունման դադարի օր",
-  "restDurationRangeEditSheetResumeDayMark": "Վերսկսում",
-  "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր ({beginDate}–{lastPauseDate}) · վերսկսում՝ {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Ընդունման դադար՝ 0 օր · վերսկսում՝ {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Ընդունման դադար՝ 0 օր"
 }

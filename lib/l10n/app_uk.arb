@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Будь ласка, дайте відповідь з огляду на кількість днів від завершення перерви перед початком блістера",
   "yazFlexNextInputIsRestDuration": "Далі вкажіть попередню перерву в прийомі пігулок",
   "maintenanceDefaultMessage": "Зараз у застосунку тривають технічні роботи\nБудь ласка, трохи зачекайте\nі спробуйте ще раз",
-  "restDurationRangeEditSheetResumeDateLabel": "День відновлення прийому (не входить у призупинення)",
-  "restDurationRangeEditSheetResumeDateHint": "Виберіть день, коли відновлюєте прийом (цей день не входить у призупинення)",
+  "restDurationRangeEditSheetResumeDateLabel": "День відновлення прийому",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Будь ласка, виберіть день відновлення в дату початку призупинення або пізніше",
   "restDurationRangeEditSheetRestDayLabel": "День призупинення",
-  "restDurationRangeEditSheetResumeDayMark": "Віднов.",
-  "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. ({beginDate}–{lastPauseDate}) · відновлення {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Призупинення: 0 дн. · відновлення {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Призупинення: 0 дн."
 }

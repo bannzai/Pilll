@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "لطفاً بر اساس تعداد روزهایی که از پایان وقفه پیش از شروع ورق قرص گذشته است پاسخ دهید",
   "yazFlexNextInputIsRestDuration": "در مرحلهٔ بعد، وقفهٔ قبلی مصرف قرص را وارد می‌کنید",
   "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید",
-  "restDurationRangeEditSheetResumeDateLabel": "روز شروع دوباره (جزو توقف موقت مصرف نیست)",
-  "restDurationRangeEditSheetResumeDateHint": "روزی را که دوباره مصرف را شروع می‌کنید انتخاب کنید (آن روز جزو توقف موقت مصرف نیست)",
+  "restDurationRangeEditSheetResumeDateLabel": "روز شروع دوباره",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "لطفاً روز شروع دوباره را در تاریخ شروع توقف موقت مصرف یا پس از آن انتخاب کنید",
   "restDurationRangeEditSheetRestDayLabel": "روز توقف موقت مصرف",
-  "restDurationRangeEditSheetResumeDayMark": "شروع دوباره",
-  "restDurationRangeEditSheetSummary": "توقف موقت مصرف: {days} روز ({beginDate}–{lastPauseDate}) · شروع دوباره در {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "توقف موقت مصرف: 0 روز · شروع دوباره در {resumeDate}"
+  "restDurationRangeEditSheetSummary": "توقف موقت مصرف: {days} روز ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "توقف موقت مصرف: 0 روز"
 }

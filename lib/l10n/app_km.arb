@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "សូមឆ្លើយដោយផ្អែកលើចំនួនថ្ងៃដែលបានកន្លងផុតចាប់ពីពេលបញ្ចប់ការផ្អាកលេបថ្នាំ មុនពេលចាប់ផ្តើមបន្ទះថ្នាំ",
   "yazFlexNextInputIsRestDuration": "បន្ទាប់ សូមបញ្ចូលរយៈពេលផ្អាកលេបថ្នាំលើកមុន",
   "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត",
-  "restDurationRangeEditSheetResumeDateLabel": "ថ្ងៃចាប់ផ្តើមលេបវិញ (មិនរាប់បញ្ចូលក្នុងការផ្អាកការលេបថ្នាំ)",
-  "restDurationRangeEditSheetResumeDateHint": "សូមជ្រើសរើសថ្ងៃដែលអ្នកចាប់ផ្តើមលេបវិញ (ថ្ងៃនោះមិនរាប់បញ្ចូលក្នុងការផ្អាកការលេបថ្នាំទេ)",
+  "restDurationRangeEditSheetResumeDateLabel": "ថ្ងៃចាប់ផ្តើមលេបវិញ",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "សូមជ្រើសរើសថ្ងៃចាប់ផ្តើមលេបវិញ នៅថ្ងៃចាប់ផ្តើមផ្អាកការលេបថ្នាំ ឬក្រោយនោះ",
   "restDurationRangeEditSheetRestDayLabel": "ថ្ងៃផ្អាកការលេបថ្នាំ",
-  "restDurationRangeEditSheetResumeDayMark": "លេបវិញ",
-  "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ ({beginDate}–{lastPauseDate}) · លេបវិញនៅ {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "ផ្អាកការលេបថ្នាំ៖ 0 ថ្ងៃ · លេបវិញនៅ {resumeDate}"
+  "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "ផ្អាកការលេបថ្នាំ៖ 0 ថ្ងៃ"
 }

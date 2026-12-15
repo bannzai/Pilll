@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "ગોળીની સ્ટ્રિપ શરૂ કરતાં પહેલાંનો વિરામ પૂરો થયો ત્યારથી કેટલા દિવસ થયા છે, તેના આધારે કૃપા કરીને જવાબ આપો",
   "yazFlexNextInputIsRestDuration": "હવે પછી તમે ગોળી લેવાનો અગાઉનો વિરામ દાખલ કરશો",
   "maintenanceDefaultMessage": "ઍપમાં હાલમાં જાળવણી ચાલી રહી છે\nકૃપા કરીને થોડી વાર રાહ જોઈને\nફરી પ્રયાસ કરો",
-  "restDurationRangeEditSheetResumeDateLabel": "ફરી ગોળી લેવાનો દિવસ (થોડા સમય માટે બંધમાં ગણાતો નથી)",
-  "restDurationRangeEditSheetResumeDateHint": "જે દિવસે તમે ફરી ગોળી લેવાનું શરૂ કરો તે દિવસ પસંદ કરો (તે દિવસ ગોળી લેવાનું થોડા સમય માટે બંધમાં ગણાતો નથી)",
+  "restDurationRangeEditSheetResumeDateLabel": "ફરી ગોળી લેવાનો દિવસ",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "કૃપા કરીને ગોળી લેવાનું થોડા સમય માટે બંધ કરવાની શરૂઆતની તારીખ કે તે પછીનો દિવસ ફરી ગોળી લેવાના દિવસ તરીકે પસંદ કરો",
   "restDurationRangeEditSheetRestDayLabel": "ગોળી લેવાનું બંધ હોય તે દિવસ",
-  "restDurationRangeEditSheetResumeDayMark": "ફરી શરૂ",
-  "restDurationRangeEditSheetSummary": "ગોળી લેવાનું થોડા સમય માટે બંધ: {days} દિવસ ({beginDate}–{lastPauseDate}) · {resumeDate}થી ફરી શરૂ",
-  "restDurationRangeEditSheetSummaryZeroDays": "ગોળી લેવાનું થોડા સમય માટે બંધ: 0 દિવસ · {resumeDate}થી ફરી શરૂ"
+  "restDurationRangeEditSheetSummary": "ગોળી લેવાનું થોડા સમય માટે બંધ: {days} દિવસ ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "ગોળી લેવાનું થોડા સમય માટે બંધ: 0 દિવસ"
 }

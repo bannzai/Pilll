@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Пожалуйста, ответьте с учётом количества дней с конца перерыва перед началом блистера",
   "yazFlexNextInputIsRestDuration": "Далее вы укажете предыдущий перерыв в приёме таблеток",
   "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова",
-  "restDurationRangeEditSheetResumeDateLabel": "День возобновления (не входит в приостановку)",
-  "restDurationRangeEditSheetResumeDateHint": "Выберите день, когда возобновляете приём (этот день не входит в приостановку)",
+  "restDurationRangeEditSheetResumeDateLabel": "День возобновления",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Пожалуйста, выберите день возобновления в дату начала приостановки или позже",
   "restDurationRangeEditSheetRestDayLabel": "День приостановки",
-  "restDurationRangeEditSheetResumeDayMark": "Возобн.",
-  "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. ({beginDate}–{lastPauseDate}) · возобновление {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Приостановка: 0 дн. · возобновление {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Приостановка: 0 дн."
 }

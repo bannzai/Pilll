@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Ве молиме, одговорете според бројот на денови од крајот на пауза пред почетокот на блистерот",
   "yazFlexNextInputIsRestDuration": "Следно, внесете ја претходната пауза во земањето таблета",
   "maintenanceDefaultMessage": "Апликацијата моментално е на одржување\nПочекајте малку\nпа обидете се повторно",
-  "restDurationRangeEditSheetResumeDateLabel": "Ден на повторно земање (не е дел од прекинот)",
-  "restDurationRangeEditSheetResumeDateHint": "Изберете го денот кога повторно почнувате да земате таблети (тој ден не е дел од прекинот)",
+  "restDurationRangeEditSheetResumeDateLabel": "Ден на повторно земање",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Ве молиме, изберете ден на повторно земање на датумот на почеток на прекинот или подоцна",
   "restDurationRangeEditSheetRestDayLabel": "Ден на прекин",
-  "restDurationRangeEditSheetResumeDayMark": "Повторно",
-  "restDurationRangeEditSheetSummary": "Прекин: {days} дена ({beginDate}–{lastPauseDate}) · повторно од {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Прекин: 0 дена · повторно од {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Прекин: {days} дена ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Прекин: 0 дена"
 }

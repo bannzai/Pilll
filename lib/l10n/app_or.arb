@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "ବଟିକା ପତା ଆରମ୍ଭ କରିବା ପୂର୍ବର ବିରତି ଶେଷ ହେବା ପରଠାରୁ କେତେ ଦିନ ବିତିଛି, ତାହା ଆଧାରରେ ଦୟାକରି ଉତ୍ତର ଦିଅନ୍ତୁ",
   "yazFlexNextInputIsRestDuration": "ପରବର୍ତ୍ତୀ ସୋପାନରେ ବଟିକା ଖାଇବାର ପୂର୍ବ ବିରତି ଅବଧି ଲେଖନ୍ତୁ",
   "maintenanceDefaultMessage": "ଆପ୍‌ରେ ବର୍ତ୍ତମାନ ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି\nଦୟାକରି କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ\nଓ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
-  "restDurationRangeEditSheetResumeDateLabel": "ପୁଣି ବଟିକା ନେବାର ଦିନ (ସେବନ ବିରତିରେ ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ)",
-  "restDurationRangeEditSheetResumeDateHint": "ଯେଉଁ ଦିନ ପୁଣି ବଟିକା ନେବା ଆରମ୍ଭ କରିବେ ସେହି ଦିନ ବାଛନ୍ତୁ (ସେହି ଦିନ ସେବନ ବିରତିରେ ଅନ୍ତର୍ଭୁକ୍ତ ନୁହେଁ)",
+  "restDurationRangeEditSheetResumeDateLabel": "ପୁଣି ବଟିକା ନେବାର ଦିନ",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ଦୟାକରି ସେବନ ବିରତି ଆରମ୍ଭ ତାରିଖ କିମ୍ବା ତା’ପରର ଦିନକୁ ପୁଣି ନେବାର ଦିନ ଭାବେ ବାଛନ୍ତୁ",
   "restDurationRangeEditSheetRestDayLabel": "ସେବନ ବିରତିର ଦିନ",
-  "restDurationRangeEditSheetResumeDayMark": "ପୁଣି",
-  "restDurationRangeEditSheetSummary": "ସେବନ ବିରତି: {days} ଦିନ ({beginDate}–{lastPauseDate}) · {resumeDate}ରୁ ପୁଣି",
-  "restDurationRangeEditSheetSummaryZeroDays": "ସେବନ ବିରତି: 0 ଦିନ · {resumeDate}ରୁ ପୁଣି"
+  "restDurationRangeEditSheetSummary": "ସେବନ ବିରତି: {days} ଦିନ ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "ସେବନ ବିରତି: 0 ଦିନ"
 }

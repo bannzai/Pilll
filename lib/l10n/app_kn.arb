@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಆರಂಭಿಸುವ ಮೊದಲು ಇದ್ದ ವಿರಾಮ ಮುಗಿದು ಎಷ್ಟು ದಿನಗಳಾಗಿವೆ ಎಂಬುದರ ಆಧಾರದಲ್ಲಿ ದಯವಿಟ್ಟು ಉತ್ತರಿಸಿ",
   "yazFlexNextInputIsRestDuration": "ಮುಂದೆ ನೀವು ಹಿಂದಿನ ವಿರಾಮವನ್ನು ನಮೂದಿಸುತ್ತೀರಿ",
   "maintenanceDefaultMessage": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಈಗ ನಿರ್ವಹಣಾ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ\nದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾದು\nಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-  "restDurationRangeEditSheetResumeDateLabel": "ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳುವ ದಿನ (ಮಾತ್ರೆ ವಿರಾಮದಲ್ಲಿ ಸೇರಿಲ್ಲ)",
-  "restDurationRangeEditSheetResumeDateHint": "ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಆರಂಭಿಸುವ ದಿನವನ್ನು ಆಯ್ಕೆಮಾಡಿ (ಆ ದಿನ ಮಾತ್ರೆ ವಿರಾಮದಲ್ಲಿ ಸೇರಿಲ್ಲ)",
+  "restDurationRangeEditSheetResumeDateLabel": "ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳುವ ದಿನ",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ದಯವಿಟ್ಟು ಮಾತ್ರೆ ವಿರಾಮ ಆರಂಭದ ದಿನಾಂಕ ಅಥವಾ ಅದರ ನಂತರದ ದಿನವನ್ನು ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳುವ ದಿನವಾಗಿ ಆಯ್ಕೆಮಾಡಿ",
   "restDurationRangeEditSheetRestDayLabel": "ಮಾತ್ರೆ ವಿರಾಮದ ದಿನ",
-  "restDurationRangeEditSheetResumeDayMark": "ಮತ್ತೆ",
-  "restDurationRangeEditSheetSummary": "ಮಾತ್ರೆ ವಿರಾಮ: {days} ದಿನಗಳು ({beginDate}–{lastPauseDate}) · {resumeDate} ರಿಂದ ಮತ್ತೆ",
-  "restDurationRangeEditSheetSummaryZeroDays": "ಮಾತ್ರೆ ವಿರಾಮ: 0 ದಿನಗಳು · {resumeDate} ರಿಂದ ಮತ್ತೆ"
+  "restDurationRangeEditSheetSummary": "ಮಾತ್ರೆ ವಿರಾಮ: {days} ದಿನಗಳು ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "ಮಾತ್ರೆ ವಿರಾಮ: 0 ದಿನಗಳು"
 }

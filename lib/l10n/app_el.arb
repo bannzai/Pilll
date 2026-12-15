@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Απαντήστε με βάση πόσες ημέρες έχουν περάσει από τότε που τελείωσε το διάλειμμα πριν ξεκινήσετε την καρτέλα",
   "yazFlexNextInputIsRestDuration": "Στη συνέχεια, θα καταχωρίσετε το προηγούμενο διάλειμμα από τα χάπια",
   "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά",
-  "restDurationRangeEditSheetResumeDateLabel": "Ημέρα επανέναρξης (δεν ανήκει στην παύση)",
-  "restDurationRangeEditSheetResumeDateHint": "Επιλέξτε την ημέρα που ξαναρχίζετε τη λήψη (αυτή η ημέρα δεν ανήκει στην παύση)",
+  "restDurationRangeEditSheetResumeDateLabel": "Ημέρα επανέναρξης",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Επιλέξτε ημέρα επανέναρξης ίδια ή μεταγενέστερη της ημερομηνίας έναρξης της παύσης",
   "restDurationRangeEditSheetRestDayLabel": "Ημέρα παύσης",
-  "restDurationRangeEditSheetResumeDayMark": "Επανέναρξη",
-  "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες ({beginDate}–{lastPauseDate}) · επανέναρξη στις {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Παύση: 0 ημέρες · επανέναρξη στις {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Παύση: 0 ημέρες"
 }

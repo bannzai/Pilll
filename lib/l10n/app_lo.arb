@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "ກະລຸນາຕອບຕາມຈຳນວນມື້ທີ່ຜ່ານມານັບແຕ່ຊ່ວງພັກຢາກ່ອນເລີ່ມແຜງຢາສິ້ນສຸດລົງ",
   "yazFlexNextInputIsRestDuration": "ຕໍ່ໄປ ກະລຸນາປ້ອນໄລຍະພັກຢາຄັ້ງກ່ອນ",
   "maintenanceDefaultMessage": "ແອັບກຳລັງຢູ່ໃນລະຫວ່າງການບຳລຸງຮັກສາ\nກະລຸນາລໍຖ້າຈັກໜ້ອຍ\nແລ້ວລອງໃໝ່",
-  "restDurationRangeEditSheetResumeDateLabel": "ວັນເລີ່ມກິນຢາຄືນ (ບໍ່ນັບໃນການຢຸດກິນຢາຊົ່ວຄາວ)",
-  "restDurationRangeEditSheetResumeDateHint": "ກະລຸນາເລືອກວັນທີ່ເລີ່ມກິນຢາຄືນ (ວັນນັ້ນບໍ່ນັບໃນການຢຸດກິນຢາຊົ່ວຄາວ)",
+  "restDurationRangeEditSheetResumeDateLabel": "ວັນເລີ່ມກິນຢາຄືນ",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ກະລຸນາເລືອກວັນເລີ່ມກິນຢາຄືນ ໃນວັນເລີ່ມຢຸດກິນຢາຊົ່ວຄາວ ຫຼືຫຼັງຈາກນັ້ນ",
   "restDurationRangeEditSheetRestDayLabel": "ວັນຢຸດກິນຢາຊົ່ວຄາວ",
-  "restDurationRangeEditSheetResumeDayMark": "ກິນຄືນ",
-  "restDurationRangeEditSheetSummary": "ຢຸດກິນຢາຊົ່ວຄາວ: {days} ວັນ ({beginDate}–{lastPauseDate}) · ກິນຄືນ {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "ຢຸດກິນຢາຊົ່ວຄາວ: 0 ວັນ · ກິນຄືນ {resumeDate}"
+  "restDurationRangeEditSheetSummary": "ຢຸດກິນຢາຊົ່ວຄາວ: {days} ວັນ ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "ຢຸດກິນຢາຊົ່ວຄາວ: 0 ວັນ"
 }

@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Beantwoord de vraag op basis van het aantal dagen sinds de stopweek vóór de start van de strip eindigde",
   "yazFlexNextInputIsRestDuration": "Hierna kun je je vorige stopweek invullen",
   "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw",
-  "restDurationRangeEditSheetResumeDateLabel": "Herstartdag (hoort niet bij de innamepauze)",
-  "restDurationRangeEditSheetResumeDateHint": "Kies de dag waarop je weer begint met innemen (die dag hoort niet bij de innamepauze)",
+  "restDurationRangeEditSheetResumeDateLabel": "Herstartdag",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Kies een herstartdag op of na de startdatum van de innamepauze",
   "restDurationRangeEditSheetRestDayLabel": "Dag van de innamepauze",
-  "restDurationRangeEditSheetResumeDayMark": "Herstart",
-  "restDurationRangeEditSheetSummary": "Innamepauze: {days} dagen ({beginDate}–{lastPauseDate}) · herstart op {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Innamepauze: 0 dagen · herstart op {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Innamepauze: {days} dagen ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Innamepauze: 0 dagen"
 }

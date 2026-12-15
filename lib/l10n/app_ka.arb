@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "გთხოვთ, უპასუხოთ იმის მიხედვით, რამდენი დღე გავიდა ფირფიტის დაწყებამდე არსებული შესვენების დასრულებიდან",
   "yazFlexNextInputIsRestDuration": "შემდეგ ეტაპზე შეიყვანთ აბების მიღების წინა შესვენების პერიოდს",
   "maintenanceDefaultMessage": "აპლიკაციაში ამჟამად ტექნიკური სამუშაოები მიმდინარეობს\nგთხოვთ, ცოტა ხანს დაელოდოთ\nდა შემდეგ ხელახლა სცადოთ",
-  "restDurationRangeEditSheetResumeDateLabel": "მიღების განახლების დღე (მიღების პაუზაში არ შედის)",
-  "restDurationRangeEditSheetResumeDateHint": "აირჩიეთ დღე, როდესაც განაახლებთ მიღებას (ეს დღე მიღების პაუზაში არ შედის)",
+  "restDurationRangeEditSheetResumeDateLabel": "მიღების განახლების დღე",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "გთხოვთ, განახლების დღედ აირჩიოთ მიღების პაუზის დაწყების თარიღი ან უფრო გვიანდელი დღე",
   "restDurationRangeEditSheetRestDayLabel": "მიღების პაუზის დღე",
-  "restDurationRangeEditSheetResumeDayMark": "განახლება",
-  "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე ({beginDate}–{lastPauseDate}) · განახლება {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "მიღების პაუზა: 0 დღე · განახლება {resumeDate}"
+  "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "მიღების პაუზა: 0 დღე"
 }

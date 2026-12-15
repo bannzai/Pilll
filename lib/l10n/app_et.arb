@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Vasta selle järgi, mitu päeva on möödunud enne pillilehe alustamist olnud pillipausi lõpust",
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
   "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
-  "restDurationRangeEditSheetResumeDateLabel": "Uuesti alustamise päev (ei kuulu võtmise pausi)",
-  "restDurationRangeEditSheetResumeDateHint": "Vali päev, mil alustad uuesti võtmist (see päev ei kuulu võtmise pausi)",
+  "restDurationRangeEditSheetResumeDateLabel": "Uuesti alustamise päev",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vali uuesti alustamise päevaks võtmise pausi alguskuupäev või hilisem päev",
   "restDurationRangeEditSheetRestDayLabel": "Võtmise pausi päev",
-  "restDurationRangeEditSheetResumeDayMark": "Uuesti",
-  "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva ({beginDate}–{lastPauseDate}) · uuesti alates {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Võtmise paus: 0 päeva · uuesti alates {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Võtmise paus: 0 päeva"
 }

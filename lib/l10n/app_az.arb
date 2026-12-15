@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Zəhmət olmasa, həb blisterinə başlamazdan əvvəlki fasilə bitəndən neçə gün keçdiyinə əsasən cavab verin",
   "yazFlexNextInputIsRestDuration": "Növbəti addımda əvvəlki fasilə müddətini daxil edin",
   "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin",
-  "restDurationRangeEditSheetResumeDateLabel": "Yenidən qəbul günü (həb qəbuluna fasiləyə daxil deyil)",
-  "restDurationRangeEditSheetResumeDateHint": "Həbləri yenidən qəbul etməyə başladığınız günü seçin (həmin gün həb qəbuluna fasiləyə daxil deyil)",
+  "restDurationRangeEditSheetResumeDateLabel": "Yenidən qəbul günü",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Yenidən qəbul gününü həb qəbuluna fasilənin başlanğıc tarixində və ya ondan sonra seçin",
   "restDurationRangeEditSheetRestDayLabel": "Həb qəbuluna fasilə günü",
-  "restDurationRangeEditSheetResumeDayMark": "Yenidən",
-  "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün ({beginDate}–{lastPauseDate}) · {resumeDate} yenidən qəbul",
-  "restDurationRangeEditSheetSummaryZeroDays": "Həb qəbuluna fasilə: 0 gün · {resumeDate} yenidən qəbul"
+  "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Həb qəbuluna fasilə: 0 gün"
 }

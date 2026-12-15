@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Atebwch yn ôl nifer y diwrnodau ers i'r seibiant cyn dechrau'r stribed pils ddod i ben",
   "yazFlexNextInputIsRestDuration": "Nesaf, byddwch yn nodi eich seibiant blaenorol",
   "maintenanceDefaultMessage": "Mae'r ap wrthi'n cael ei gynnal a'i gadw\nArhoswch ychydig, os gwelwch yn dda\nac yna rhowch gynnig arall arni",
-  "restDurationRangeEditSheetResumeDateLabel": "Diwrnod ailddechrau (nid yw'n rhan o'r oedi)",
-  "restDurationRangeEditSheetResumeDateHint": "Dewiswch y diwrnod rydych chi'n ailddechrau cymryd (nid yw'r diwrnod hwnnw'n rhan o'r oedi)",
+  "restDurationRangeEditSheetResumeDateLabel": "Diwrnod ailddechrau",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Dewiswch ddiwrnod ailddechrau ar ddyddiad dechrau'r oedi neu wedi hynny",
   "restDurationRangeEditSheetRestDayLabel": "Diwrnod oedi",
-  "restDurationRangeEditSheetResumeDayMark": "Ailddechrau",
-  "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod ({beginDate}–{lastPauseDate}) · ailddechrau ar {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Oedi: 0 diwrnod · ailddechrau ar {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Oedi: 0 diwrnod"
 }

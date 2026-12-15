@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "Odpovedzte podľa počtu dní od konca prestávky pred začiatkom blistra",
   "yazFlexNextInputIsRestDuration": "Ďalej zadajte predchádzajúcu prestávku v užívaní tabletiek",
   "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova",
-  "restDurationRangeEditSheetResumeDateLabel": "Deň obnovenia užívania (nie je súčasťou pozastavenia)",
-  "restDurationRangeEditSheetResumeDateHint": "Vyberte deň, keď obnovíte užívanie (tento deň nie je súčasťou pozastavenia)",
+  "restDurationRangeEditSheetResumeDateLabel": "Deň obnovenia užívania",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vyberte, prosím, deň obnovenia v deň začiatku pozastavenia alebo neskôr",
   "restDurationRangeEditSheetRestDayLabel": "Deň pozastavenia",
-  "restDurationRangeEditSheetResumeDayMark": "Obnovenie",
-  "restDurationRangeEditSheetSummary": "Pozastavenie: {days} dní ({beginDate}–{lastPauseDate}) · obnovenie {resumeDate}",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pozastavenie: 0 dní · obnovenie {resumeDate}"
+  "restDurationRangeEditSheetSummary": "Pozastavenie: {days} dní ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pozastavenie: 0 dní"
 }

@@ -596,11 +596,9 @@
   "yazFlexBeginPillNumberPageNote": "পিলের পাতা শুরু করার আগের বিরতি শেষ হওয়ার পর কত দিন কেটেছে, তার ভিত্তিতে উত্তর দিন",
   "yazFlexNextInputIsRestDuration": "এরপর আগের বিরতির তথ্য লিখবেন",
   "maintenanceDefaultMessage": "অ্যাপটি এখন রক্ষণাবেক্ষণের জন্য বন্ধ আছে\nঅনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে\nআবার চেষ্টা করুন",
-  "restDurationRangeEditSheetResumeDateLabel": "আবার পিল খাওয়ার দিন (সেবন স্থগিতের অংশ নয়)",
-  "restDurationRangeEditSheetResumeDateHint": "যে দিন আবার পিল খাওয়া শুরু করবেন সেটি বেছে নিন (সেই দিনটি সেবন স্থগিতের অংশ নয়)",
+  "restDurationRangeEditSheetResumeDateLabel": "আবার পিল খাওয়ার দিন",
   "restDurationRangeEditSheetResumeDateBeforeBeginDate": "সেবন স্থগিত শুরুর তারিখ বা তার পরের কোনো দিন আবার পিল খাওয়ার দিন হিসেবে বেছে নিন",
   "restDurationRangeEditSheetRestDayLabel": "সেবন স্থগিতের দিন",
-  "restDurationRangeEditSheetResumeDayMark": "আবার শুরু",
-  "restDurationRangeEditSheetSummary": "সেবন স্থগিত: {days} দিন ({beginDate}–{lastPauseDate}) · {resumeDate} থেকে আবার শুরু",
-  "restDurationRangeEditSheetSummaryZeroDays": "সেবন স্থগিত: 0 দিন · {resumeDate} থেকে আবার শুরু"
+  "restDurationRangeEditSheetSummary": "সেবন স্থগিত: {days} দিন ({beginDate}–{lastPauseDate})",
+  "restDurationRangeEditSheetSummaryZeroDays": "সেবন স্থগিত: 0 দিন"
 }
