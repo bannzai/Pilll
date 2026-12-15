@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "На які дзень вашага цыкла прыёму пігулак пачынаецца блістар?",
   "yazFlexBeginPillNumberPageNote": "Калі ласка, адкажыце з улікам колькасці дзён пасля таго, як скончыўся перапын перад пачаткам блістара",
   "yazFlexNextInputIsRestDuration": "Далей вы ўвядзіце звесткі пра папярэдні перапын",
-  "maintenanceDefaultMessage": "Зараз у праграме праводзіцца абслугоўванне\nКалі ласка, пачакайце крыху\nі паспрабуйце яшчэ раз"
+  "maintenanceDefaultMessage": "Зараз у праграме праводзіцца абслугоўванне\nКалі ласка, пачакайце крыху\nі паспрабуйце яшчэ раз",
+  "restDurationRangeEditSheetResumeDateLabel": "Дзень аднаўлення прыёму (не ўваходзіць у прыпын)",
+  "restDurationRangeEditSheetResumeDateHint": "Выберыце дзень, калі аднаўляеце прыём (гэты дзень не ўваходзіць у прыпын)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Калі ласка, выберыце дзень аднаўлення ў дзень пачатку прыпыну або пазней",
+  "restDurationRangeEditSheetRestDayLabel": "Дзень прыпыну",
+  "restDurationRangeEditSheetResumeDayMark": "Аднаўл.",
+  "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён ({beginDate}–{lastPauseDate}) · аднаўленне {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Прыпын: 0 дзён · аднаўленне {resumeDate}"
 }

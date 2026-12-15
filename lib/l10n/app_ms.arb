@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Pada hari ke berapa dalam kitaran pengambilan pil anda pek ini bermula?",
   "yazFlexBeginPillNumberPageNote": "Sila jawab berdasarkan bilangan hari sejak tamatnya rehat sebelum pek pil dimulakan",
   "yazFlexNextInputIsRestDuration": "Seterusnya, sila masukkan tempoh rehat pengambilan pil yang lalu",
-  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
+  "restDurationRangeEditSheetResumeDateLabel": "Hari mula semula (bukan sebahagian jeda pengambilan pil)",
+  "restDurationRangeEditSheetResumeDateHint": "Pilih hari anda mula mengambil pil semula (hari itu bukan sebahagian jeda pengambilan pil)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Sila pilih hari mula semula pada atau selepas tarikh mula jeda pengambilan pil",
+  "restDurationRangeEditSheetRestDayLabel": "Hari jeda pengambilan pil",
+  "restDurationRangeEditSheetResumeDayMark": "Mula semula",
+  "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari ({beginDate}–{lastPauseDate}) · mula semula {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Jeda pengambilan pil: 0 hari · mula semula {resumeDate}"
 }

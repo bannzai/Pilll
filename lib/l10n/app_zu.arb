@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Iphakethe lamaphilisi liqala ngosuku lwesingaki emjikelezweni wokuwaphuza?",
   "yazFlexBeginPillNumberPageNote": "Sicela uphendule ngokwenani lezinsuku ezidlule kusukela kuphele ikhefu langaphambi kokuqala iphakethe lamaphilisi",
   "yazFlexNextInputIsRestDuration": "Okulandelayo, sicela ufake isikhathi sekhefu sangaphambilini sokungawaphuzi amaphilisi",
-  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi"
+  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi",
+  "restDurationRangeEditSheetResumeDateLabel": "Usuku lokuqala futhi (aluyona ingxenye yokumisa okwesikhashana)",
+  "restDurationRangeEditSheetResumeDateHint": "Khetha usuku oqala ngalo futhi ukuphuza iphilisi (lolo suku aluyona ingxenye yokumisa okwesikhashana)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Sicela ukhethe usuku lokuqala futhi olungusuku lokuqala ukumisa okwesikhashana noma ngemuva kwalo",
+  "restDurationRangeEditSheetRestDayLabel": "Usuku lokumisa okwesikhashana",
+  "restDurationRangeEditSheetResumeDayMark": "Qala futhi",
+  "restDurationRangeEditSheetSummary": "Ukumisa okwesikhashana: izinsuku ezingu-{days} ({beginDate}–{lastPauseDate}) · qala futhi ngo-{resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Ukumisa okwesikhashana: izinsuku ezingu-0 · qala futhi ngo-{resumeDate}"
 }

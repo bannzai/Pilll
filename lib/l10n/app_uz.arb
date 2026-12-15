@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Tabletkalar varagʻining boshi davr boʻyicha nechanchi qabulga toʻgʻri keladi?",
   "yazFlexBeginPillNumberPageNote": "Iltimos, tabletka blisterni boshlashdan oldingi tanaffus tugaganidan beri necha kun oʻtganiga qarab javob bering",
   "yazFlexNextInputIsRestDuration": "Keyingi qadamda oldingi tanaffusni kiritasiz",
-  "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring"
+  "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring",
+  "restDurationRangeEditSheetResumeDateLabel": "Qayta ichish kuni (pauzaga kirmaydi)",
+  "restDurationRangeEditSheetResumeDateHint": "Qayta icha boshlaydigan kuningizni tanlang (o‘sha kun pauzaga kirmaydi)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Iltimos, qayta ichish kunini pauza boshlanish sanasida yoki undan keyin tanlang",
+  "restDurationRangeEditSheetRestDayLabel": "Pauza kuni",
+  "restDurationRangeEditSheetResumeDayMark": "Qayta",
+  "restDurationRangeEditSheetSummary": "Pauza: {days} kun ({beginDate}–{lastPauseDate}) · {resumeDate} dan qayta ichish",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pauza: 0 kun · {resumeDate} dan qayta ichish"
 }

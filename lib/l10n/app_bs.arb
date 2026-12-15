@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Kojeg dana Vašeg ciklusa uzimanja pilula počinje blister?",
   "yazFlexBeginPillNumberPageNote": "Molimo, odgovorite prema broju dana od završetka pauze prije početka blistera",
   "yazFlexNextInputIsRestDuration": "Zatim možete unijeti prethodnu pauzu u uzimanju pilula",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo",
+  "restDurationRangeEditSheetResumeDateLabel": "Dan nastavka (nije dio prekida)",
+  "restDurationRangeEditSheetResumeDateHint": "Odaberite dan kada nastavljate uzimanje (taj dan nije dio prekida)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Molimo, odaberite dan nastavka na datum početka prekida ili kasnije",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekida",
+  "restDurationRangeEditSheetResumeDayMark": "Nastavak",
+  "restDurationRangeEditSheetSummary": "Prekid: {days} dana ({beginDate}–{lastPauseDate}) · nastavak {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Prekid: 0 dana · nastavak {resumeDate}"
 }

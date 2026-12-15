@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "An welchem Tag deines Pillenzyklus beginnt der Blister?",
   "yazFlexBeginPillNumberPageNote": "Bitte antworte anhand der Tage seit dem Ende der Einnahmepause vor Beginn des Blisters",
   "yazFlexNextInputIsRestDuration": "Als Nächstes gibst du deine letzte Einnahmepause ein",
-  "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut"
+  "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut",
+  "restDurationRangeEditSheetResumeDateLabel": "Wiederbeginn (gehört nicht zur Pillenpause)",
+  "restDurationRangeEditSheetResumeDateHint": "Wähle den Tag, an dem du wieder mit der Einnahme beginnst (dieser Tag gehört nicht zur Pillenpause)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wähle für den Wiederbeginn bitte das Startdatum der Pillenpause oder ein späteres Datum",
+  "restDurationRangeEditSheetRestDayLabel": "Tag der Pillenpause",
+  "restDurationRangeEditSheetResumeDayMark": "Wiederbeginn",
+  "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage ({beginDate}–{lastPauseDate}) · Wiederbeginn am {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pillenpause: 0 Tage · Wiederbeginn am {resumeDate}"
 }

@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Kurią jūsų tablečių vartojimo ciklo dieną prasideda lizdinė plokštelė?",
   "yazFlexBeginPillNumberPageNote": "Atsakykite pagal tai, kiek dienų praėjo nuo pertraukos, buvusios prieš pradedant lizdinę plokštelę, pabaigos",
   "yazFlexNextInputIsRestDuration": "Toliau įvesite ankstesnę tablečių vartojimo pertrauką",
-  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą"
+  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą",
+  "restDurationRangeEditSheetResumeDateLabel": "Vartojimo atnaujinimo diena (neįeina į pristabdymą)",
+  "restDurationRangeEditSheetResumeDateHint": "Pasirinkite dieną, kai atnaujinate vartojimą (ta diena neįeina į pristabdymą)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Pasirinkite atnaujinimo dieną, sutampančią su pristabdymo pradžios data arba vėlesnę",
+  "restDurationRangeEditSheetRestDayLabel": "Pristabdymo diena",
+  "restDurationRangeEditSheetResumeDayMark": "Atnaujinti",
+  "restDurationRangeEditSheetSummary": "Pristabdymas: {days} d. ({beginDate}–{lastPauseDate}) · atnaujinama {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pristabdymas: 0 d. · atnaujinama {resumeDate}"
 }

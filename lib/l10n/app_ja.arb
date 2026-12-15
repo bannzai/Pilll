@@ -2930,5 +2930,52 @@
   "maintenanceDefaultMessage": "ただいまメンテナンス中です\nしばらく時間をおいてから\nもう一度お試しください",
   "@maintenanceDefaultMessage": {
     "description": "運営者がアプリをメンテナンス中に切り替えた時に、通常の画面の代わりに全画面で出す文です。運営者が個別の文を設定しなかった時だけ出します。アプリが一時的に使えないことと、時間をおいて再度開いてほしいことを伝えます。改行は画面上の行の区切りです。"
+  },
+  "restDurationRangeEditSheetResumeDateLabel": "服用再開日（お休みに含まない）",
+  "@restDurationRangeEditSheetResumeDateLabel": {
+    "description": "服用お休み期間を編集するシートの、服用再開日の欄の見出しです。服用お休み (ユーザーが任意のタイミングで服用を中断し、その間ピル番号が進まない機能) を終えて服用を再開する日で、その日はお休みの日数に含まれないことを括弧で伝えます。欄は画面の半分の幅で、2行まで折り返します。"
+  },
+  "restDurationRangeEditSheetResumeDateHint": "服用を再開する日を選んでください（その日はお休みに含みません）",
+  "@restDurationRangeEditSheetResumeDateHint": {
+    "description": "服用お休み期間を編集するシートで、服用再開日の欄を編集している時にカレンダーの下に出す説明です。カレンダーで選ぶ日が服用を再開する日で、その日はお休みの日数に含まれないことを伝えます。"
+  },
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "服用再開日は服用お休み開始日以降の日付を選択してください",
+  "@restDurationRangeEditSheetResumeDateBeforeBeginDate": {
+    "description": "服用お休み期間を編集するシートで、服用再開日にお休み開始日より前の日を選んだ時に出すエラーです。お休み開始日と同じ日は選べます (0日のお休み)。"
+  },
+  "restDurationRangeEditSheetRestDayLabel": "服用お休みの日",
+  "@restDurationRangeEditSheetRestDayLabel": {
+    "description": "服用お休み期間を編集するシートのカレンダーで、お休みする日のマスを読み上げる時に日付の後ろに付ける語です。画面には出しません。"
+  },
+  "restDurationRangeEditSheetResumeDayMark": "再開",
+  "@restDurationRangeEditSheetResumeDayMark": {
+    "description": "服用お休み期間を編集するシートのカレンダーで、服用再開日のマスの数字の下に小さく出す印です。1マスの幅に収めるため、英字なら7文字程度までの短い語にします。"
+  },
+  "restDurationRangeEditSheetSummary": "服用お休み {days}日間（{beginDate}〜{lastPauseDate}）・{resumeDate} から服用再開",
+  "@restDurationRangeEditSheetSummary": {
+    "description": "服用お休み期間を編集するシートで、選んだ期間を1文でまとめて出す文です。{days}はお休みする日数 (服用再開日を含まない)、{beginDate}はお休み開始日、{lastPauseDate}は最後にお休みする日 (服用再開日の前日)、{resumeDate}は服用再開日で、日付は例: 12/7 の形で入ります。例: 服用お休み 4日間（12/7〜12/10）・12/11 から服用再開",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "beginDate": {
+        "type": "String"
+      },
+      "lastPauseDate": {
+        "type": "String"
+      },
+      "resumeDate": {
+        "type": "String"
+      }
+    }
+  },
+  "restDurationRangeEditSheetSummaryZeroDays": "服用お休み 0日間・{resumeDate} から服用再開",
+  "@restDurationRangeEditSheetSummaryZeroDays": {
+    "description": "服用お休み期間を編集するシートで、お休み開始日と服用再開日が同じ日 (お休みが0日) の時に出す文です。{resumeDate}は服用再開日 (例: 12/7) です。",
+    "placeholders": {
+      "resumeDate": {
+        "type": "String"
+      }
+    }
   }
 }

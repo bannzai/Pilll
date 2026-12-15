@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "복용 주기의 몇 번째 날에 피임약 시트가 시작되나요?",
   "yazFlexBeginPillNumberPageNote": "시트를 시작하기 전 휴약이 끝난 후 며칠이 지났는지에 따라 답해 주세요",
   "yazFlexNextInputIsRestDuration": "다음으로 지난 휴약 기간을 입력해요",
-  "maintenanceDefaultMessage": "지금 앱을 점검하고 있어요\n잠시 후에\n다시 시도해 주세요"
+  "maintenanceDefaultMessage": "지금 앱을 점검하고 있어요\n잠시 후에\n다시 시도해 주세요",
+  "restDurationRangeEditSheetResumeDateLabel": "복용 재개일 (일시 중지에 포함되지 않음)",
+  "restDurationRangeEditSheetResumeDateHint": "복용을 다시 시작하는 날을 선택해 주세요 (그날은 일시 중지에 포함되지 않아요)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "복용 재개일은 일시 중지 시작일 또는 그 이후 날짜로 선택해 주세요",
+  "restDurationRangeEditSheetRestDayLabel": "일시 중지한 날",
+  "restDurationRangeEditSheetResumeDayMark": "재개",
+  "restDurationRangeEditSheetSummary": "일시 중지 {days}일 ({beginDate}~{lastPauseDate}) · {resumeDate}부터 복용 재개",
+  "restDurationRangeEditSheetSummaryZeroDays": "일시 중지 0일 · {resumeDate}부터 복용 재개"
 }

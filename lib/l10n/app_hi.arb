@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "आपके गोली लेने के चक्र के किस दिन से यह पिल स्ट्रिप शुरू होती है?",
   "yazFlexBeginPillNumberPageNote": "पत्ता शुरू करने से पहले वाले विराम के खत्म होने के बाद बीते दिनों के आधार पर कृपया जवाब दें",
   "yazFlexNextInputIsRestDuration": "अगले चरण में पिछला विराम दर्ज किया जाएगा",
-  "maintenanceDefaultMessage": "ऐप में अभी रखरखाव का काम चल रहा है\nकृपया थोड़ी देर प्रतीक्षा करें\nऔर फिर से कोशिश करें"
+  "maintenanceDefaultMessage": "ऐप में अभी रखरखाव का काम चल रहा है\nकृपया थोड़ी देर प्रतीक्षा करें\nऔर फिर से कोशिश करें",
+  "restDurationRangeEditSheetResumeDateLabel": "फिर से गोली लेने का दिन (विराम में शामिल नहीं)",
+  "restDurationRangeEditSheetResumeDateHint": "वह दिन चुनें जब आप फिर से गोली लेना शुरू करेंगी (वह दिन गोली लेने में विराम में शामिल नहीं है)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "कृपया फिर से गोली लेने का दिन, गोली लेने में विराम शुरू होने की तारीख या उसके बाद का चुनें",
+  "restDurationRangeEditSheetRestDayLabel": "गोली लेने में विराम का दिन",
+  "restDurationRangeEditSheetResumeDayMark": "फिर शुरू",
+  "restDurationRangeEditSheetSummary": "गोली लेने में विराम: {days} दिन ({beginDate}–{lastPauseDate}) · {resumeDate} से फिर शुरू",
+  "restDurationRangeEditSheetSummaryZeroDays": "गोली लेने में विराम: 0 दिन · {resumeDate} से फिर शुरू"
 }

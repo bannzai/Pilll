@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "A tablettaszedési ciklusod hányadik napján kezdődik a levél?",
   "yazFlexBeginPillNumberPageNote": "A válaszhoz vedd alapul, hány nap telt el a levél megkezdése előtti szünet vége óta",
   "yazFlexNextInputIsRestDuration": "Ezután add meg a legutóbbi szünet időtartamát",
-  "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra"
+  "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra",
+  "restDurationRangeEditSheetResumeDateLabel": "Folytatás napja (nem része a szüneteltetésnek)",
+  "restDurationRangeEditSheetResumeDateHint": "Válaszd ki a napot, amikor folytatod a szedést (az a nap nem része a szüneteltetésnek)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "A folytatás napjának a szüneteltetés kezdőnapját vagy egy későbbi napot válassz",
+  "restDurationRangeEditSheetRestDayLabel": "Szüneteltetési nap",
+  "restDurationRangeEditSheetResumeDayMark": "Folytatás",
+  "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap ({beginDate}–{lastPauseDate}) · folytatás: {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Szüneteltetés: 0 nap · folytatás: {resumeDate}"
 }

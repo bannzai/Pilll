@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "In quale giorno del tuo ciclo di assunzione della pillola inizia il blister?",
   "yazFlexBeginPillNumberPageNote": "Rispondi in base ai giorni trascorsi dalla fine della pausa prima di iniziare il blister",
   "yazFlexNextInputIsRestDuration": "Nel prossimo passaggio inserirai la pausa precedente",
-  "maintenanceDefaultMessage": "L'app è in manutenzione\nAttendi un po'\ne riprova"
+  "maintenanceDefaultMessage": "L'app è in manutenzione\nAttendi un po'\ne riprova",
+  "restDurationRangeEditSheetResumeDateLabel": "Giorno di ripresa (non fa parte della sospensione)",
+  "restDurationRangeEditSheetResumeDateHint": "Scegli il giorno in cui riprendi la pillola (quel giorno non fa parte della sospensione)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Scegli un giorno di ripresa uguale o successivo alla data di inizio della sospensione",
+  "restDurationRangeEditSheetRestDayLabel": "Giorno di sospensione",
+  "restDurationRangeEditSheetResumeDayMark": "Ripresa",
+  "restDurationRangeEditSheetSummary": "Sospensione: {days} giorni ({beginDate}–{lastPauseDate}) · ripresa il {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Sospensione: 0 giorni · ripresa il {resumeDate}"
 }

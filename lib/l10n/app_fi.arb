@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Monesko ottokerta jaksossa liuskan ensimmäinen pilleri on?",
   "yazFlexBeginPillNumberPageNote": "Vastaa sen mukaan, montako päivää on kulunut ennen liuskan aloittamista pidetyn taukojakson päättymisestä",
   "yazFlexNextInputIsRestDuration": "Seuraavaksi voit lisätä edellisen taukojakson",
-  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen"
+  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen",
+  "restDurationRangeEditSheetResumeDateLabel": "Jatkamispäivä (ei kuulu taukotilaan)",
+  "restDurationRangeEditSheetResumeDateHint": "Valitse päivä, jona jatkat pillereiden ottamista (se päivä ei kuulu taukotilaan)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Valitse jatkamispäiväksi taukotilan alkamispäivä tai sitä myöhäisempi päivä",
+  "restDurationRangeEditSheetRestDayLabel": "Taukotilan päivä",
+  "restDurationRangeEditSheetResumeDayMark": "Jatko",
+  "restDurationRangeEditSheetSummary": "Taukotila: {days} päivää ({beginDate}–{lastPauseDate}) · jatko {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Taukotila: 0 päivää · jatko {resumeDate}"
 }

@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Ког дана циклуса узимања пилула почиње блистер?",
   "yazFlexBeginPillNumberPageNote": "Молимо Вас, одговорите према броју дана од краја паузе пре почетка блистера",
   "yazFlexNextInputIsRestDuration": "Следеће ћете унети претходну паузу у узимању пилула",
-  "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново"
+  "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново",
+  "restDurationRangeEditSheetResumeDateLabel": "Дан наставка (није део прекида)",
+  "restDurationRangeEditSheetResumeDateHint": "Изаберите дан када настављате узимање (тај дан није део прекида)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Молимо Вас, изаберите дан наставка на датум почетка прекида или касније",
+  "restDurationRangeEditSheetRestDayLabel": "Дан прекида",
+  "restDurationRangeEditSheetResumeDayMark": "Наставак",
+  "restDurationRangeEditSheetSummary": "Прекид: {days} дана ({beginDate}–{lastPauseDate}) · наставак {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Прекид: 0 дана · наставак {resumeDate}"
 }

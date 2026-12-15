@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "แผงยาเริ่มตรงกับวันที่เท่าไรของรอบการทานยาคะ",
   "yazFlexBeginPillNumberPageNote": "กรุณาตอบตามจำนวนวันที่ผ่านไปนับจากช่วงหยุดยาก่อนเริ่มแผงยาสิ้นสุดลงค่ะ",
   "yazFlexNextInputIsRestDuration": "ถัดไปจะให้กรอกช่วงหยุดยาครั้งก่อนค่ะ",
-  "maintenanceDefaultMessage": "ขณะนี้แอปกำลังปิดปรับปรุงค่ะ\nกรุณารอสักครู่\nแล้วลองอีกครั้งนะคะ"
+  "maintenanceDefaultMessage": "ขณะนี้แอปกำลังปิดปรับปรุงค่ะ\nกรุณารอสักครู่\nแล้วลองอีกครั้งนะคะ",
+  "restDurationRangeEditSheetResumeDateLabel": "วันเริ่มทานยาอีกครั้ง (ไม่นับรวมในการหยุดกินยาชั่วคราว)",
+  "restDurationRangeEditSheetResumeDateHint": "กรุณาเลือกวันที่เริ่มทานยาอีกครั้ง (วันนั้นไม่นับรวมในการหยุดกินยาชั่วคราว)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "กรุณาเลือกวันเริ่มทานยาอีกครั้งเป็นวันที่เริ่มหยุดกินยาชั่วคราวหรือหลังจากนั้นค่ะ",
+  "restDurationRangeEditSheetRestDayLabel": "วันหยุดกินยาชั่วคราว",
+  "restDurationRangeEditSheetResumeDayMark": "ทานต่อ",
+  "restDurationRangeEditSheetSummary": "หยุดกินยาชั่วคราว {days} วัน ({beginDate}–{lastPauseDate}) · ทานต่อ {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "หยุดกินยาชั่วคราว 0 วัน · ทานต่อ {resumeDate}"
 }

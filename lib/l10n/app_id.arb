@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Lembar pil dimulai pada hari ke berapa dalam siklus minum pil Anda?",
   "yazFlexBeginPillNumberPageNote": "Jawab berdasarkan jumlah hari sejak berakhirnya jeda sebelum lembar pil dimulai",
   "yazFlexNextInputIsRestDuration": "Selanjutnya, masukkan jeda minum pil sebelumnya",
-  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi",
+  "restDurationRangeEditSheetResumeDateLabel": "Hari mulai lagi (tidak termasuk jeda minum)",
+  "restDurationRangeEditSheetResumeDateHint": "Pilih hari kamu mulai minum pil lagi (hari itu tidak termasuk jeda minum)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Pilih hari mulai lagi pada atau setelah tanggal mulai jeda minum",
+  "restDurationRangeEditSheetRestDayLabel": "Hari jeda minum",
+  "restDurationRangeEditSheetResumeDayMark": "Mulai lagi",
+  "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari ({beginDate}–{lastPauseDate}) · mulai lagi {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Jeda minum: 0 hari · mulai lagi {resumeDate}"
 }

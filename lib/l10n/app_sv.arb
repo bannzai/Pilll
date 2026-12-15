@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Vilken dag i din p-pillercykel börjar kartan?",
   "yazFlexBeginPillNumberPageNote": "Svara utifrån hur många dagar som gått sedan uppehållet före kartans start tog slut",
   "yazFlexNextInputIsRestDuration": "Därefter kan du ange ditt senaste uppehåll med p-piller",
-  "maintenanceDefaultMessage": "Appen underhålls just nu\nVänta en stund\noch försök igen"
+  "maintenanceDefaultMessage": "Appen underhålls just nu\nVänta en stund\noch försök igen",
+  "restDurationRangeEditSheetResumeDateLabel": "Dag att börja igen (ingår inte i pausen)",
+  "restDurationRangeEditSheetResumeDateHint": "Välj dagen då du börjar ta pillren igen (den dagen ingår inte i pausen)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Välj en dag att börja igen på eller efter pausens startdatum",
+  "restDurationRangeEditSheetRestDayLabel": "Pausdag",
+  "restDurationRangeEditSheetResumeDayMark": "Börja igen",
+  "restDurationRangeEditSheetSummary": "Paus: {days} dagar ({beginDate}–{lastPauseDate}) · börja igen {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Paus: 0 dagar · börja igen {resumeDate}"
 }

@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "W którym dniu cyklu przyjmowania tabletek zaczyna się blister?",
   "yazFlexBeginPillNumberPageNote": "Odpowiedz na podstawie liczby dni od końca przerwy przed rozpoczęciem blistra",
   "yazFlexNextInputIsRestDuration": "Następnie wpisz poprzednią przerwę w przyjmowaniu tabletek",
-  "maintenanceDefaultMessage": "Trwa konserwacja aplikacji\nPoczekaj chwilę\ni spróbuj ponownie"
+  "maintenanceDefaultMessage": "Trwa konserwacja aplikacji\nPoczekaj chwilę\ni spróbuj ponownie",
+  "restDurationRangeEditSheetResumeDateLabel": "Dzień wznowienia (nie wlicza się do wstrzymania)",
+  "restDurationRangeEditSheetResumeDateHint": "Wybierz dzień, w którym wznawiasz branie tabletek (ten dzień nie wlicza się do wstrzymania)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wybierz dzień wznowienia w dniu rozpoczęcia wstrzymania lub później",
+  "restDurationRangeEditSheetRestDayLabel": "Dzień wstrzymania",
+  "restDurationRangeEditSheetResumeDayMark": "Wznowienie",
+  "restDurationRangeEditSheetSummary": "Wstrzymanie: {days} dni ({beginDate}–{lastPauseDate}) · wznowienie {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Wstrzymanie: 0 dni · wznowienie {resumeDate}"
 }

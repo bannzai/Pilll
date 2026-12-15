@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Na kateri dan cikla jemanja tablet se začne omot?",
   "yazFlexBeginPillNumberPageNote": "Odgovorite glede na število dni od konca premora pred začetkom jemanja tablet iz omota",
   "yazFlexNextInputIsRestDuration": "Nato boste vnesli prejšnji premor pri jemanju tablet",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno v vzdrževanju\nPočakajte nekaj časa\nin poskusite znova"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno v vzdrževanju\nPočakajte nekaj časa\nin poskusite znova",
+  "restDurationRangeEditSheetResumeDateLabel": "Dan ponovnega začetka (ni del prekinitve)",
+  "restDurationRangeEditSheetResumeDateHint": "Izberite dan, ko znova začnete jemati tablete (ta dan ni del prekinitve)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Za dan ponovnega začetka izberite datum začetka prekinitve ali poznejši dan",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekinitve",
+  "restDurationRangeEditSheetResumeDayMark": "Znova",
+  "restDurationRangeEditSheetSummary": "Prekinitev: {days} dni ({beginDate}–{lastPauseDate}) · znova od {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Prekinitev: 0 dni · znova od {resumeDate}"
 }

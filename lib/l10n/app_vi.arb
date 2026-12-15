@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Vỉ thuốc bắt đầu vào ngày thứ mấy trong chu kỳ uống thuốc của bạn?",
   "yazFlexBeginPillNumberPageNote": "Vui lòng trả lời dựa trên số ngày đã qua kể từ khi kết thúc đợt nghỉ thuốc trước khi bắt đầu vỉ thuốc",
   "yazFlexNextInputIsRestDuration": "Tiếp theo, vui lòng nhập đợt nghỉ thuốc trước đó",
-  "maintenanceDefaultMessage": "Ứng dụng đang được bảo trì\nVui lòng đợi một lát\nrồi thử lại"
+  "maintenanceDefaultMessage": "Ứng dụng đang được bảo trì\nVui lòng đợi một lát\nrồi thử lại",
+  "restDurationRangeEditSheetResumeDateLabel": "Ngày uống lại (không tính vào tạm ngừng uống thuốc)",
+  "restDurationRangeEditSheetResumeDateHint": "Chọn ngày bạn uống lại (ngày đó không tính vào tạm ngừng uống thuốc)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vui lòng chọn ngày uống lại trùng hoặc sau ngày bắt đầu tạm ngừng uống thuốc",
+  "restDurationRangeEditSheetRestDayLabel": "Ngày tạm ngừng uống thuốc",
+  "restDurationRangeEditSheetResumeDayMark": "Uống lại",
+  "restDurationRangeEditSheetSummary": "Tạm ngừng uống thuốc: {days} ngày ({beginDate}–{lastPauseDate}) · uống lại từ {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Tạm ngừng uống thuốc: 0 ngày · uống lại từ {resumeDate}"
 }

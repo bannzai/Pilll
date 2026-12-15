@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Hvilken dag i din p-pillecyklus begynder pillekortet?",
   "yazFlexBeginPillNumberPageNote": "Svar ud fra, hvor mange dage der er gået siden pillepausen, der lå før du begyndte på pakken",
   "yazFlexNextInputIsRestDuration": "Dernæst kan du indtaste din seneste pillepause",
-  "maintenanceDefaultMessage": "Appen er ved at blive vedligeholdt\nVent lidt\nog prøv igen"
+  "maintenanceDefaultMessage": "Appen er ved at blive vedligeholdt\nVent lidt\nog prøv igen",
+  "restDurationRangeEditSheetResumeDateLabel": "Genoptagelsesdag (ikke en del af indtagelsespausen)",
+  "restDurationRangeEditSheetResumeDateHint": "Vælg den dag, du genoptager indtagelsen (den dag er ikke en del af indtagelsespausen)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vælg en genoptagelsesdag på eller efter startdatoen for indtagelsespausen",
+  "restDurationRangeEditSheetRestDayLabel": "Dag i indtagelsespausen",
+  "restDurationRangeEditSheetResumeDayMark": "Genoptag",
+  "restDurationRangeEditSheetSummary": "Indtagelsespause: {days} dage ({beginDate}–{lastPauseDate}) · genoptages {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Indtagelsespause: 0 dage · genoptages {resumeDate}"
 }

@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "د ګولیو پاڼه د ګولیو د اخیستلو د دورې په څویمه ورځ پیلېږي؟",
   "yazFlexBeginPillNumberPageNote": "مهرباني وکړئ د ګولیو د پاڼې له پیل مخکې د وقف له پای ته رسېدو راهیسې د تېرو ورځو د شمېر پر بنسټ ځواب ورکړئ",
   "yazFlexNextInputIsRestDuration": "په راتلونکې پاڼه کې به پخوانی وقف ولیکئ",
-  "maintenanceDefaultMessage": "اپلېکېشن اوس د ساتنې په حال کې دی\nمهرباني وکړئ لږ صبر وکړئ\nاو بیا هڅه وکړئ"
+  "maintenanceDefaultMessage": "اپلېکېشن اوس د ساتنې په حال کې دی\nمهرباني وکړئ لږ صبر وکړئ\nاو بیا هڅه وکړئ",
+  "restDurationRangeEditSheetResumeDateLabel": "د بیا اخیستلو ورځ (په لنډمهاله درول کې نه شمېرل کېږي)",
+  "restDurationRangeEditSheetResumeDateHint": "هغه ورځ وټاکئ چې ګولۍ بیا اخلئ (هغه ورځ په لنډمهاله درول کې نه شمېرل کېږي)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "مهرباني وکړئ د بیا اخیستلو ورځ د لنډمهاله درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
+  "restDurationRangeEditSheetRestDayLabel": "د لنډمهاله درول ورځ",
+  "restDurationRangeEditSheetResumeDayMark": "بیا",
+  "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې ({beginDate}–{lastPauseDate}) · له {resumeDate} څخه بیا",
+  "restDurationRangeEditSheetSummaryZeroDays": "لنډمهاله درول: 0 ورځې · له {resumeDate} څخه بیا"
 }

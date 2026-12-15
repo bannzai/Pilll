@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "En que día do teu ciclo de toma da pílula comeza o blíster?",
   "yazFlexBeginPillNumberPageNote": "Responde segundo os días transcorridos desde que rematou o descanso anterior ao inicio do blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, introducirás o descanso anterior",
-  "maintenanceDefaultMessage": "A aplicación está en mantemento\nAgarda un pouco\ne volve tentalo"
+  "maintenanceDefaultMessage": "A aplicación está en mantemento\nAgarda un pouco\ne volve tentalo",
+  "restDurationRangeEditSheetResumeDateLabel": "Día para retomar (non forma parte da pausa na toma)",
+  "restDurationRangeEditSheetResumeDateHint": "Escolle o día no que retomas a toma (ese día non forma parte da pausa na toma)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Escolle un día para retomar igual ou posterior á data de inicio da pausa na toma",
+  "restDurationRangeEditSheetRestDayLabel": "Día de pausa na toma",
+  "restDurationRangeEditSheetResumeDayMark": "Retomar",
+  "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días ({beginDate}–{lastPauseDate}) · retomar o {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Pausa na toma: 0 días · retomar o {resumeDate}"
 }

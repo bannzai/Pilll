@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Em que dia do seu ciclo de uso da pílula começa a cartela?",
   "yazFlexBeginPillNumberPageNote": "Responda com base nos dias que se passaram desde o fim da pausa antes de iniciar a cartela",
   "yazFlexNextInputIsRestDuration": "Em seguida, informe a pausa anterior no uso da pílula",
-  "maintenanceDefaultMessage": "O aplicativo está em manutenção\nAguarde um pouco\ne tente novamente"
+  "maintenanceDefaultMessage": "O aplicativo está em manutenção\nAguarde um pouco\ne tente novamente",
+  "restDurationRangeEditSheetResumeDateLabel": "Dia de retomada (não faz parte da interrupção)",
+  "restDurationRangeEditSheetResumeDateHint": "Escolha o dia em que você retoma a pílula (esse dia não faz parte da interrupção)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Escolha um dia de retomada igual ou posterior à data de início da interrupção",
+  "restDurationRangeEditSheetRestDayLabel": "Dia de interrupção",
+  "restDurationRangeEditSheetResumeDayMark": "Retomada",
+  "restDurationRangeEditSheetSummary": "Interrupção: {days} dias ({beginDate}–{lastPauseDate}) · retomada em {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Interrupção: 0 dias · retomada em {resumeDate}"
 }

@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "گولیاں لینے کے چکر کے کس دن سے گولیوں کی پٹی شروع ہوتی ہے؟",
   "yazFlexBeginPillNumberPageNote": "براہِ کرم گولیوں کی پٹی شروع کرنے سے پہلے کا وقفہ ختم ہونے کے بعد گزرے دنوں کی تعداد کے مطابق جواب دیں",
   "yazFlexNextInputIsRestDuration": "اس کے بعد گولیاں لینے کے پچھلے وقفے کی مدت درج کریں",
-  "maintenanceDefaultMessage": "ایپ کی دیکھ بھال جاری ہے\nبراہِ کرم کچھ دیر انتظار کریں\nاور دوبارہ کوشش کریں"
+  "maintenanceDefaultMessage": "ایپ کی دیکھ بھال جاری ہے\nبراہِ کرم کچھ دیر انتظار کریں\nاور دوبارہ کوشش کریں",
+  "restDurationRangeEditSheetResumeDateLabel": "دوبارہ گولی لینے کا دن (توقف میں شامل نہیں)",
+  "restDurationRangeEditSheetResumeDateHint": "وہ دن منتخب کریں جب آپ دوبارہ گولی لینا شروع کریں (وہ دن توقف میں شامل نہیں)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "براہِ کرم دوبارہ لینے کا دن توقف شروع ہونے کی تاریخ یا اس کے بعد کا منتخب کریں",
+  "restDurationRangeEditSheetRestDayLabel": "توقف کا دن",
+  "restDurationRangeEditSheetResumeDayMark": "دوبارہ",
+  "restDurationRangeEditSheetSummary": "توقف: {days} دن ({beginDate}–{lastPauseDate}) · {resumeDate} سے دوبارہ",
+  "restDurationRangeEditSheetSummaryZeroDays": "توقف: 0 دن · {resumeDate} سے دوبارہ"
 }

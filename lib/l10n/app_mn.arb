@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Эм уух мөчлөгийн хэд дэх өдөр блистер эхэлж байна вэ?",
   "yazFlexBeginPillNumberPageNote": "Эмийн блистерийг эхлүүлэхийн өмнөх завсарлага дууссанаас хойш хэдэн өдөр өнгөрснийг үндэслэн хариулна уу",
   "yazFlexNextInputIsRestDuration": "Дараагийн алхамд өмнөх завсарлагаа оруулна",
-  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу"
+  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу",
+  "restDurationRangeEditSheetResumeDateLabel": "Дахин уух өдөр (түр завсарлагад орохгүй)",
+  "restDurationRangeEditSheetResumeDateHint": "Эмээ дахин ууж эхлэх өдрөө сонгоно уу (тэр өдөр түр завсарлагад орохгүй)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Дахин уух өдрөөр түр завсарлагын эхлэх өдөр эсвэл түүнээс хойших өдрийг сонгоно уу",
+  "restDurationRangeEditSheetRestDayLabel": "Түр завсарлагын өдөр",
+  "restDurationRangeEditSheetResumeDayMark": "Дахин",
+  "restDurationRangeEditSheetSummary": "Түр завсарлага: {days} өдөр ({beginDate}–{lastPauseDate}) · {resumeDate}-нд дахин уух",
+  "restDurationRangeEditSheetSummaryZeroDays": "Түр завсарлага: 0 өдөр · {resumeDate}-нд дахин уух"
 }

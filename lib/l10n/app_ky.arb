@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Таблетка ичүү циклиңиздин канчанчы күнүндө блистер башталат?",
   "yazFlexBeginPillNumberPageNote": "Блистерди баштоонун алдындагы тыныгуу аяктагандан бери канча күн өткөнүнө жараша жооп бериңиз",
   "yazFlexNextInputIsRestDuration": "Андан кийин таблетка ичүүдөгү мурунку тыныгуу мөөнөтүн киргизиңиз",
-  "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз"
+  "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз",
+  "restDurationRangeEditSheetResumeDateLabel": "Кайра ичүү күнү (убактылуу токтотууга кирбейт)",
+  "restDurationRangeEditSheetResumeDateHint": "Кайра ича баштаган күндү тандаңыз (ал күн убактылуу токтотууга кирбейт)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Кайра ичүү күнү катары убактылуу токтотуу башталган күндү же андан кийинки күндү тандаңыз",
+  "restDurationRangeEditSheetRestDayLabel": "Убактылуу токтотуу күнү",
+  "restDurationRangeEditSheetResumeDayMark": "Кайра",
+  "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн ({beginDate}–{lastPauseDate}) · кайра ичүү {resumeDate}",
+  "restDurationRangeEditSheetSummaryZeroDays": "Убактылуу токтотуу: 0 күн · кайра ичүү {resumeDate}"
 }

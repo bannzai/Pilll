@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "这板药从服药周期的第几天开始？",
   "yazFlexBeginPillNumberPageNote": "请根据开始服用这板药之前的停药期结束后经过的天数回答",
   "yazFlexNextInputIsRestDuration": "接下来，请填写上一次停药的时间",
-  "maintenanceDefaultMessage": "应用正在维护中\n请稍等片刻\n再试一次"
+  "maintenanceDefaultMessage": "应用正在维护中\n请稍等片刻\n再试一次",
+  "restDurationRangeEditSheetResumeDateLabel": "恢复服药日期（不含在暂停服药内）",
+  "restDurationRangeEditSheetResumeDateHint": "请选择恢复服药的日期（该日不含在暂停服药内）",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "请选择暂停服药开始日期当天或之后的日期作为恢复服药日期",
+  "restDurationRangeEditSheetRestDayLabel": "暂停服药日",
+  "restDurationRangeEditSheetResumeDayMark": "恢复",
+  "restDurationRangeEditSheetSummary": "暂停服药 {days} 天（{beginDate}～{lastPauseDate}）· {resumeDate} 起恢复服药",
+  "restDurationRangeEditSheetSummaryZeroDays": "暂停服药 0 天 · {resumeDate} 起恢复服药"
 }

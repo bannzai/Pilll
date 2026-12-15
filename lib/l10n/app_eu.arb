@@ -595,5 +595,12 @@
   "yazFlexBeginPillNumberPageTitle": "Pilula-orriaren lehen pilula zikloko zenbatgarren hartzea da?",
   "yazFlexBeginPillNumberPageNote": "Erantzun, mesedez, pilula-orria hasi aurreko atsedenaldia amaitu zenetik igarotako egunen arabera",
   "yazFlexNextInputIsRestDuration": "Hurrengo urratsean aurreko atsedenaldia sartuko duzu",
-  "maintenanceDefaultMessage": "Aplikazioa mantentze-lanetan dago\nItxaron pixka bat\neta saiatu berriro"
+  "maintenanceDefaultMessage": "Aplikazioa mantentze-lanetan dago\nItxaron pixka bat\neta saiatu berriro",
+  "restDurationRangeEditSheetResumeDateLabel": "Berriz hartzeko eguna (ez dago etenaldian sartuta)",
+  "restDurationRangeEditSheetResumeDateHint": "Aukeratu berriz hartzen hasten zaren eguna (egun hori ez dago etenaldian sartuta)",
+  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat berriz hartzeko egun gisa",
+  "restDurationRangeEditSheetRestDayLabel": "Etenaldiko eguna",
+  "restDurationRangeEditSheetResumeDayMark": "Berriz",
+  "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun ({beginDate}–{lastPauseDate}) · berriz {resumeDate}(e)tik",
+  "restDurationRangeEditSheetSummaryZeroDays": "Etenaldia: 0 egun · berriz {resumeDate}(e)tik"
 }
