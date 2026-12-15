@@ -3962,6 +3962,8 @@ void main() {
             durationMenstruation: 0,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
         },
@@ -3999,6 +4001,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-24"), DateTime.parse("2020-09-26")),
@@ -4037,6 +4041,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
       });
@@ -4073,6 +4079,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-10"), DateTime.parse("2020-09-12")),
@@ -4146,6 +4154,8 @@ void main() {
             durationMenstruation: 0,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
         },
@@ -4212,6 +4222,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-24"), DateTime.parse("2020-09-26")),
@@ -4294,6 +4306,8 @@ void main() {
             durationMenstruation: 3,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
             DateRange(
@@ -4388,6 +4402,8 @@ void main() {
             durationMenstruation: 3,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
             DateRange(
@@ -4467,6 +4483,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
       });
@@ -4532,6 +4550,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-29"), DateTime.parse("2020-10-01")),
@@ -4600,6 +4620,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-10"), DateTime.parse("2020-09-12")),
@@ -4648,6 +4670,8 @@ void main() {
             durationMenstruation: 3,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           // pillNumberForFromMenstruation (21) < totalCount (21) は false → elseブランチ
           // summarizedPillCount = 21, numberOfMenstruationSettingInPillSheetGroup = 21 ~/ 21 = 1
@@ -4698,6 +4722,8 @@ void main() {
             durationMenstruation: 3,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           // pillNumberForFromMenstruation (22) < totalCount (21) は false → elseブランチ
           // summarizedPillCount = 21, numberOfMenstruationSettingInPillSheetGroup = 21 ~/ 22 = 0
@@ -4738,6 +4764,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 20番目 = 2020-09-20 から3日間
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
@@ -4777,6 +4805,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 1番目 = 2020-09-01 から3日間
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
@@ -4816,6 +4846,8 @@ void main() {
           durationMenstruation: 1, // 最小値
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 20番目 = 2020-09-20 の1日だけ
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
@@ -4857,6 +4889,8 @@ void main() {
           durationMenstruation: 3, // != 0
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
       });
@@ -4893,6 +4927,8 @@ void main() {
           durationMenstruation: 0, // 0
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), []);
       });
@@ -4946,6 +4982,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-20"), DateTime.parse("2020-09-22")),
@@ -5002,6 +5040,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 21錠シート: pillNumberForFromMenstruation (21) < totalCount (21) は false → elseブランチ
         //   summarizedPillCount = 49, numberOfMenstruationSettingInPillSheetGroup = 49 ~/ 21 = 2
@@ -5062,6 +5102,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 24錠シート: pillNumberForFromMenstruation (22) < totalCount (24) は true なので適用
         // 28錠シート: pillNumberForFromMenstruation (22) < totalCount (28) は true なので適用
@@ -5106,6 +5148,8 @@ void main() {
           durationMenstruation: 7,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // menstruationDateRanges はシートの終了を考慮しない単純な日数加算
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
@@ -5182,6 +5226,8 @@ void main() {
             durationMenstruation: 4,
             isOnReminder: false,
             timezoneDatabaseName: "Asia/Tokyo",
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           // summarizedPillCount = 84
           // numberOfMenstruationSettingInPillSheetGroup = 84 ~/ 46 = 1
@@ -5245,6 +5291,8 @@ void main() {
           durationMenstruation: 4,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
           DateRange(DateTime.parse("2020-09-22"), DateTime.parse("2020-09-25")),
@@ -5310,6 +5358,8 @@ void main() {
           durationMenstruation: 4,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 1枚目: 22番目 = 9/1 + 21日 + 3日(restDuration) = 9/25から4日間
         // 2枚目: 22番目 = 10/2 + 21日 = 10/23から4日間
@@ -5367,6 +5417,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 20番目 = 9/1 + 19日 + 2日(1回目restDuration) + 3日(2回目restDuration) = 9/25から3日間
         expect(pillSheetGroup.menstruationDateRanges(setting: setting), [
@@ -5437,6 +5489,8 @@ void main() {
           durationMenstruation: 3,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // 1枚目: 22番目 = 9/1 + 21日 + 2日(restDuration) = 9/24から3日間
         // 2枚目: 22番目 = 10/1 + 21日 + 3日(restDuration) = 10/25から3日間
@@ -5494,6 +5548,8 @@ void main() {
           durationMenstruation: 5,
           isOnReminder: false,
           timezoneDatabaseName: "Asia/Tokyo",
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         // pillNumberForFromMenstruation (28) < totalCount (28) は false → elseブランチ
         // summarizedPillCount = 56, numberOfMenstruationSettingInPillSheetGroup = 56 ~/ 28 = 2

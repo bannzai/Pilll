@@ -66,6 +66,8 @@ void main() {
         durationMenstruation: 3,
         isOnReminder: true,
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
         reminderTimes: [
           ReminderTime(hour: 21, minute: 20),
           ReminderTime(hour: 22, minute: 0),
@@ -157,6 +159,8 @@ void main() {
         durationMenstruation: 3,
         isOnReminder: true,
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
         reminderTimes: [
           ReminderTime(hour: 21, minute: 20),
           ReminderTime(hour: 22, minute: 0),

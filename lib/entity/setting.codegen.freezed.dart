@@ -271,6 +271,19 @@ mixin _$Setting {
   /// nullの場合は端末のローカルタイムゾーンが使用されます。
   String? get timezoneDatabaseName => throw _privateConstructorUsedError;
 
+  /// パートナーの LINE へ飲み忘れを知らせる時刻
+  ///
+  /// ユーザーのタイムゾーンでこの時刻になっても今日の服用が記録されていない時に、
+  /// サーバーがパートナーの LINE へ partnerNotificationMessage を送ります。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  ReminderTime? get partnerNotificationTime => throw _privateConstructorUsedError;
+
+  /// パートナーの LINE へ送る文面
+  ///
+  /// ユーザーが自分で書いた文面です。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  String? get partnerNotificationMessage => throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $SettingCopyWith<Setting> get copyWith => throw _privateConstructorUsedError;
@@ -292,9 +305,12 @@ abstract class $SettingCopyWith<$Res> {
       bool useCriticalAlert,
       double criticalAlertVolume,
       bool useAlarmKit,
-      String? timezoneDatabaseName});
+      String? timezoneDatabaseName,
+      ReminderTime? partnerNotificationTime,
+      String? partnerNotificationMessage});
 
   $ReminderNotificationCustomizationCopyWith<$Res> get reminderNotificationCustomization;
+  $ReminderTimeCopyWith<$Res>? get partnerNotificationTime;
 }
 
 /// @nodoc
@@ -321,6 +337,8 @@ class _$SettingCopyWithImpl<$Res, $Val extends Setting> implements $SettingCopyW
     Object? criticalAlertVolume = null,
     Object? useAlarmKit = null,
     Object? timezoneDatabaseName = freezed,
+    Object? partnerNotificationTime = freezed,
+    Object? partnerNotificationMessage = freezed,
   }) {
     return _then(_value.copyWith(
       pillSheetTypes: null == pillSheetTypes
@@ -371,6 +389,14 @@ class _$SettingCopyWithImpl<$Res, $Val extends Setting> implements $SettingCopyW
           ? _value.timezoneDatabaseName
           : timezoneDatabaseName // ignore: cast_nullable_to_non_nullable
               as String?,
+      partnerNotificationTime: freezed == partnerNotificationTime
+          ? _value.partnerNotificationTime
+          : partnerNotificationTime // ignore: cast_nullable_to_non_nullable
+              as ReminderTime?,
+      partnerNotificationMessage: freezed == partnerNotificationMessage
+          ? _value.partnerNotificationMessage
+          : partnerNotificationMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -379,6 +405,18 @@ class _$SettingCopyWithImpl<$Res, $Val extends Setting> implements $SettingCopyW
   $ReminderNotificationCustomizationCopyWith<$Res> get reminderNotificationCustomization {
     return $ReminderNotificationCustomizationCopyWith<$Res>(_value.reminderNotificationCustomization, (value) {
       return _then(_value.copyWith(reminderNotificationCustomization: value) as $Val);
+    });
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $ReminderTimeCopyWith<$Res>? get partnerNotificationTime {
+    if (_value.partnerNotificationTime == null) {
+      return null;
+    }
+
+    return $ReminderTimeCopyWith<$Res>(_value.partnerNotificationTime!, (value) {
+      return _then(_value.copyWith(partnerNotificationTime: value) as $Val);
     });
   }
 }
@@ -400,10 +438,14 @@ abstract class _$$SettingImplCopyWith<$Res> implements $SettingCopyWith<$Res> {
       bool useCriticalAlert,
       double criticalAlertVolume,
       bool useAlarmKit,
-      String? timezoneDatabaseName});
+      String? timezoneDatabaseName,
+      ReminderTime? partnerNotificationTime,
+      String? partnerNotificationMessage});
 
   @override
   $ReminderNotificationCustomizationCopyWith<$Res> get reminderNotificationCustomization;
+  @override
+  $ReminderTimeCopyWith<$Res>? get partnerNotificationTime;
 }
 
 /// @nodoc
@@ -425,6 +467,8 @@ class __$$SettingImplCopyWithImpl<$Res> extends _$SettingCopyWithImpl<$Res, _$Se
     Object? criticalAlertVolume = null,
     Object? useAlarmKit = null,
     Object? timezoneDatabaseName = freezed,
+    Object? partnerNotificationTime = freezed,
+    Object? partnerNotificationMessage = freezed,
   }) {
     return _then(_$SettingImpl(
       pillSheetTypes: null == pillSheetTypes
@@ -475,6 +519,14 @@ class __$$SettingImplCopyWithImpl<$Res> extends _$SettingCopyWithImpl<$Res, _$Se
           ? _value.timezoneDatabaseName
           : timezoneDatabaseName // ignore: cast_nullable_to_non_nullable
               as String?,
+      partnerNotificationTime: freezed == partnerNotificationTime
+          ? _value.partnerNotificationTime
+          : partnerNotificationTime // ignore: cast_nullable_to_non_nullable
+              as ReminderTime?,
+      partnerNotificationMessage: freezed == partnerNotificationMessage
+          ? _value.partnerNotificationMessage
+          : partnerNotificationMessage // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -495,7 +547,9 @@ class _$SettingImpl extends _Setting with DiagnosticableTreeMixin {
       this.useCriticalAlert = false,
       this.criticalAlertVolume = 0.5,
       this.useAlarmKit = false,
-      required this.timezoneDatabaseName})
+      required this.timezoneDatabaseName,
+      required this.partnerNotificationTime,
+      required this.partnerNotificationMessage})
       : _pillSheetTypes = pillSheetTypes,
         _reminderTimes = reminderTimes,
         super._();
@@ -617,9 +671,24 @@ class _$SettingImpl extends _Setting with DiagnosticableTreeMixin {
   @override
   final String? timezoneDatabaseName;
 
+  /// パートナーの LINE へ飲み忘れを知らせる時刻
+  ///
+  /// ユーザーのタイムゾーンでこの時刻になっても今日の服用が記録されていない時に、
+  /// サーバーがパートナーの LINE へ partnerNotificationMessage を送ります。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  @override
+  final ReminderTime? partnerNotificationTime;
+
+  /// パートナーの LINE へ送る文面
+  ///
+  /// ユーザーが自分で書いた文面です。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  @override
+  final String? partnerNotificationMessage;
+
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'Setting(pillSheetTypes: $pillSheetTypes, pillNumberForFromMenstruation: $pillNumberForFromMenstruation, durationMenstruation: $durationMenstruation, reminderTimes: $reminderTimes, isOnReminder: $isOnReminder, isOnNotifyInNotTakenDuration: $isOnNotifyInNotTakenDuration, isAutomaticallyCreatePillSheet: $isAutomaticallyCreatePillSheet, reminderNotificationCustomization: $reminderNotificationCustomization, useCriticalAlert: $useCriticalAlert, criticalAlertVolume: $criticalAlertVolume, useAlarmKit: $useAlarmKit, timezoneDatabaseName: $timezoneDatabaseName)';
+    return 'Setting(pillSheetTypes: $pillSheetTypes, pillNumberForFromMenstruation: $pillNumberForFromMenstruation, durationMenstruation: $durationMenstruation, reminderTimes: $reminderTimes, isOnReminder: $isOnReminder, isOnNotifyInNotTakenDuration: $isOnNotifyInNotTakenDuration, isAutomaticallyCreatePillSheet: $isAutomaticallyCreatePillSheet, reminderNotificationCustomization: $reminderNotificationCustomization, useCriticalAlert: $useCriticalAlert, criticalAlertVolume: $criticalAlertVolume, useAlarmKit: $useAlarmKit, timezoneDatabaseName: $timezoneDatabaseName, partnerNotificationTime: $partnerNotificationTime, partnerNotificationMessage: $partnerNotificationMessage)';
   }
 
   @override
@@ -638,7 +707,9 @@ class _$SettingImpl extends _Setting with DiagnosticableTreeMixin {
       ..add(DiagnosticsProperty('useCriticalAlert', useCriticalAlert))
       ..add(DiagnosticsProperty('criticalAlertVolume', criticalAlertVolume))
       ..add(DiagnosticsProperty('useAlarmKit', useAlarmKit))
-      ..add(DiagnosticsProperty('timezoneDatabaseName', timezoneDatabaseName));
+      ..add(DiagnosticsProperty('timezoneDatabaseName', timezoneDatabaseName))
+      ..add(DiagnosticsProperty('partnerNotificationTime', partnerNotificationTime))
+      ..add(DiagnosticsProperty('partnerNotificationMessage', partnerNotificationMessage));
   }
 
   @override
@@ -661,7 +732,10 @@ class _$SettingImpl extends _Setting with DiagnosticableTreeMixin {
             (identical(other.useCriticalAlert, useCriticalAlert) || other.useCriticalAlert == useCriticalAlert) &&
             (identical(other.criticalAlertVolume, criticalAlertVolume) || other.criticalAlertVolume == criticalAlertVolume) &&
             (identical(other.useAlarmKit, useAlarmKit) || other.useAlarmKit == useAlarmKit) &&
-            (identical(other.timezoneDatabaseName, timezoneDatabaseName) || other.timezoneDatabaseName == timezoneDatabaseName));
+            (identical(other.timezoneDatabaseName, timezoneDatabaseName) || other.timezoneDatabaseName == timezoneDatabaseName) &&
+            (identical(other.partnerNotificationTime, partnerNotificationTime) || other.partnerNotificationTime == partnerNotificationTime) &&
+            (identical(other.partnerNotificationMessage, partnerNotificationMessage) ||
+                other.partnerNotificationMessage == partnerNotificationMessage));
   }
 
   @JsonKey(ignore: true)
@@ -679,7 +753,9 @@ class _$SettingImpl extends _Setting with DiagnosticableTreeMixin {
       useCriticalAlert,
       criticalAlertVolume,
       useAlarmKit,
-      timezoneDatabaseName);
+      timezoneDatabaseName,
+      partnerNotificationTime,
+      partnerNotificationMessage);
 
   @JsonKey(ignore: true)
   @override
@@ -707,7 +783,9 @@ abstract class _Setting extends Setting {
       final bool useCriticalAlert,
       final double criticalAlertVolume,
       final bool useAlarmKit,
-      required final String? timezoneDatabaseName}) = _$SettingImpl;
+      required final String? timezoneDatabaseName,
+      required final ReminderTime? partnerNotificationTime,
+      required final String? partnerNotificationMessage}) = _$SettingImpl;
   const _Setting._() : super._();
 
   factory _Setting.fromJson(Map<String, dynamic> json) = _$SettingImpl.fromJson;
@@ -798,6 +876,21 @@ abstract class _Setting extends Setting {
   /// timezone パッケージで使用されるタイムゾーン識別子です。
   /// nullの場合は端末のローカルタイムゾーンが使用されます。
   String? get timezoneDatabaseName;
+  @override
+
+  /// パートナーの LINE へ飲み忘れを知らせる時刻
+  ///
+  /// ユーザーのタイムゾーンでこの時刻になっても今日の服用が記録されていない時に、
+  /// サーバーがパートナーの LINE へ partnerNotificationMessage を送ります。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  ReminderTime? get partnerNotificationTime;
+  @override
+
+  /// パートナーの LINE へ送る文面
+  ///
+  /// ユーザーが自分で書いた文面です。
+  /// nullの場合は、パートナーへの通知をまだ設定していません。
+  String? get partnerNotificationMessage;
   @override
   @JsonKey(ignore: true)
   _$$SettingImplCopyWith<_$SettingImpl> get copyWith => throw _privateConstructorUsedError;

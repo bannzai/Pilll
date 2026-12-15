@@ -68,6 +68,10 @@ mixin _$RemoteConfigParameter {
   /// trueの場合、利用日数が対象範囲のユーザーに買い切りオファーのバー・起動時モーダルを表示する
   bool get lifetimeOfferEnabled => throw _privateConstructorUsedError;
 
+  /// パートナーへのLINE通知の設定を表示するかどうか
+  /// trueの場合、設定画面に「LINEでパートナーに知らせる」の行を表示する
+  bool get partnerLineNotificationEnabled => throw _privateConstructorUsedError;
+
   /// 買い切りオファー表示開始の利用日数（排他境界）
   /// 利用日数がこの値を超えた（>）ユーザーが表示対象となる
   int get lifetimeOfferUserCreationDaysSince => throw _privateConstructorUsedError;
@@ -116,6 +120,7 @@ abstract class $RemoteConfigParameterCopyWith<$Res> {
       int specialOfferingUserCreationDateTimeOffsetUntil,
       bool specialOffering2UseAlternativeText,
       bool lifetimeOfferEnabled,
+      bool partnerLineNotificationEnabled,
       int lifetimeOfferUserCreationDaysSince,
       int lifetimeOfferUserCreationDaysUntil,
       int lifetimeOfferDurationHours,
@@ -148,6 +153,7 @@ class _$RemoteConfigParameterCopyWithImpl<$Res, $Val extends RemoteConfigParamet
     Object? specialOfferingUserCreationDateTimeOffsetUntil = null,
     Object? specialOffering2UseAlternativeText = null,
     Object? lifetimeOfferEnabled = null,
+    Object? partnerLineNotificationEnabled = null,
     Object? lifetimeOfferUserCreationDaysSince = null,
     Object? lifetimeOfferUserCreationDaysUntil = null,
     Object? lifetimeOfferDurationHours = null,
@@ -204,6 +210,10 @@ class _$RemoteConfigParameterCopyWithImpl<$Res, $Val extends RemoteConfigParamet
           ? _value.lifetimeOfferEnabled
           : lifetimeOfferEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      partnerLineNotificationEnabled: null == partnerLineNotificationEnabled
+          ? _value.partnerLineNotificationEnabled
+          : partnerLineNotificationEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
       lifetimeOfferUserCreationDaysSince: null == lifetimeOfferUserCreationDaysSince
           ? _value.lifetimeOfferUserCreationDaysSince
           : lifetimeOfferUserCreationDaysSince // ignore: cast_nullable_to_non_nullable
@@ -251,6 +261,7 @@ abstract class _$$RemoteConfigParameterImplCopyWith<$Res> implements $RemoteConf
       int specialOfferingUserCreationDateTimeOffsetUntil,
       bool specialOffering2UseAlternativeText,
       bool lifetimeOfferEnabled,
+      bool partnerLineNotificationEnabled,
       int lifetimeOfferUserCreationDaysSince,
       int lifetimeOfferUserCreationDaysUntil,
       int lifetimeOfferDurationHours,
@@ -280,6 +291,7 @@ class __$$RemoteConfigParameterImplCopyWithImpl<$Res> extends _$RemoteConfigPara
     Object? specialOfferingUserCreationDateTimeOffsetUntil = null,
     Object? specialOffering2UseAlternativeText = null,
     Object? lifetimeOfferEnabled = null,
+    Object? partnerLineNotificationEnabled = null,
     Object? lifetimeOfferUserCreationDaysSince = null,
     Object? lifetimeOfferUserCreationDaysUntil = null,
     Object? lifetimeOfferDurationHours = null,
@@ -336,6 +348,10 @@ class __$$RemoteConfigParameterImplCopyWithImpl<$Res> extends _$RemoteConfigPara
           ? _value.lifetimeOfferEnabled
           : lifetimeOfferEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      partnerLineNotificationEnabled: null == partnerLineNotificationEnabled
+          ? _value.partnerLineNotificationEnabled
+          : partnerLineNotificationEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
       lifetimeOfferUserCreationDaysSince: null == lifetimeOfferUserCreationDaysSince
           ? _value.lifetimeOfferUserCreationDaysSince
           : lifetimeOfferUserCreationDaysSince // ignore: cast_nullable_to_non_nullable
@@ -380,6 +396,7 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
       this.specialOfferingUserCreationDateTimeOffsetUntil = RemoteConfigParameterDefaultValues.specialOfferingUserCreationDateTimeOffsetUntil,
       this.specialOffering2UseAlternativeText = RemoteConfigParameterDefaultValues.specialOffering2UseAlternativeText,
       this.lifetimeOfferEnabled = RemoteConfigParameterDefaultValues.lifetimeOfferEnabled,
+      this.partnerLineNotificationEnabled = RemoteConfigParameterDefaultValues.partnerLineNotificationEnabled,
       this.lifetimeOfferUserCreationDaysSince = RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysSince,
       this.lifetimeOfferUserCreationDaysUntil = RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysUntil,
       this.lifetimeOfferDurationHours = RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
@@ -462,6 +479,12 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
   @JsonKey()
   final bool lifetimeOfferEnabled;
 
+  /// パートナーへのLINE通知の設定を表示するかどうか
+  /// trueの場合、設定画面に「LINEでパートナーに知らせる」の行を表示する
+  @override
+  @JsonKey()
+  final bool partnerLineNotificationEnabled;
+
   /// 買い切りオファー表示開始の利用日数（排他境界）
   /// 利用日数がこの値を超えた（>）ユーザーが表示対象となる
   @override
@@ -501,7 +524,7 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
 
   @override
   String toString() {
-    return 'RemoteConfigParameter(isPaywallFirst: $isPaywallFirst, skipInitialSetting: $skipInitialSetting, trialDeadlineDateOffsetDay: $trialDeadlineDateOffsetDay, discountEntitlementOffsetDay: $discountEntitlementOffsetDay, discountCountdownBoundaryHour: $discountCountdownBoundaryHour, premiumIntroductionPattern: $premiumIntroductionPattern, premiumIntroductionShowsAppStoreReviewCard: $premiumIntroductionShowsAppStoreReviewCard, specialOfferingUserCreationDateTimeOffset: $specialOfferingUserCreationDateTimeOffset, specialOfferingUserCreationDateTimeOffsetSince: $specialOfferingUserCreationDateTimeOffsetSince, specialOfferingUserCreationDateTimeOffsetUntil: $specialOfferingUserCreationDateTimeOffsetUntil, specialOffering2UseAlternativeText: $specialOffering2UseAlternativeText, lifetimeOfferEnabled: $lifetimeOfferEnabled, lifetimeOfferUserCreationDaysSince: $lifetimeOfferUserCreationDaysSince, lifetimeOfferUserCreationDaysUntil: $lifetimeOfferUserCreationDaysUntil, lifetimeOfferDurationHours: $lifetimeOfferDurationHours, lifetimeOfferCopyVariant: $lifetimeOfferCopyVariant, endedPillSheetDialogVariant: $endedPillSheetDialogVariant, onboardingPaywallVariant: $onboardingPaywallVariant)';
+    return 'RemoteConfigParameter(isPaywallFirst: $isPaywallFirst, skipInitialSetting: $skipInitialSetting, trialDeadlineDateOffsetDay: $trialDeadlineDateOffsetDay, discountEntitlementOffsetDay: $discountEntitlementOffsetDay, discountCountdownBoundaryHour: $discountCountdownBoundaryHour, premiumIntroductionPattern: $premiumIntroductionPattern, premiumIntroductionShowsAppStoreReviewCard: $premiumIntroductionShowsAppStoreReviewCard, specialOfferingUserCreationDateTimeOffset: $specialOfferingUserCreationDateTimeOffset, specialOfferingUserCreationDateTimeOffsetSince: $specialOfferingUserCreationDateTimeOffsetSince, specialOfferingUserCreationDateTimeOffsetUntil: $specialOfferingUserCreationDateTimeOffsetUntil, specialOffering2UseAlternativeText: $specialOffering2UseAlternativeText, lifetimeOfferEnabled: $lifetimeOfferEnabled, partnerLineNotificationEnabled: $partnerLineNotificationEnabled, lifetimeOfferUserCreationDaysSince: $lifetimeOfferUserCreationDaysSince, lifetimeOfferUserCreationDaysUntil: $lifetimeOfferUserCreationDaysUntil, lifetimeOfferDurationHours: $lifetimeOfferDurationHours, lifetimeOfferCopyVariant: $lifetimeOfferCopyVariant, endedPillSheetDialogVariant: $endedPillSheetDialogVariant, onboardingPaywallVariant: $onboardingPaywallVariant)';
   }
 
   @override
@@ -530,6 +553,8 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
             (identical(other.specialOffering2UseAlternativeText, specialOffering2UseAlternativeText) ||
                 other.specialOffering2UseAlternativeText == specialOffering2UseAlternativeText) &&
             (identical(other.lifetimeOfferEnabled, lifetimeOfferEnabled) || other.lifetimeOfferEnabled == lifetimeOfferEnabled) &&
+            (identical(other.partnerLineNotificationEnabled, partnerLineNotificationEnabled) ||
+                other.partnerLineNotificationEnabled == partnerLineNotificationEnabled) &&
             (identical(other.lifetimeOfferUserCreationDaysSince, lifetimeOfferUserCreationDaysSince) ||
                 other.lifetimeOfferUserCreationDaysSince == lifetimeOfferUserCreationDaysSince) &&
             (identical(other.lifetimeOfferUserCreationDaysUntil, lifetimeOfferUserCreationDaysUntil) ||
@@ -544,26 +569,28 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      isPaywallFirst,
-      skipInitialSetting,
-      trialDeadlineDateOffsetDay,
-      discountEntitlementOffsetDay,
-      discountCountdownBoundaryHour,
-      premiumIntroductionPattern,
-      premiumIntroductionShowsAppStoreReviewCard,
-      specialOfferingUserCreationDateTimeOffset,
-      specialOfferingUserCreationDateTimeOffsetSince,
-      specialOfferingUserCreationDateTimeOffsetUntil,
-      specialOffering2UseAlternativeText,
-      lifetimeOfferEnabled,
-      lifetimeOfferUserCreationDaysSince,
-      lifetimeOfferUserCreationDaysUntil,
-      lifetimeOfferDurationHours,
-      lifetimeOfferCopyVariant,
-      endedPillSheetDialogVariant,
-      onboardingPaywallVariant);
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        isPaywallFirst,
+        skipInitialSetting,
+        trialDeadlineDateOffsetDay,
+        discountEntitlementOffsetDay,
+        discountCountdownBoundaryHour,
+        premiumIntroductionPattern,
+        premiumIntroductionShowsAppStoreReviewCard,
+        specialOfferingUserCreationDateTimeOffset,
+        specialOfferingUserCreationDateTimeOffsetSince,
+        specialOfferingUserCreationDateTimeOffsetUntil,
+        specialOffering2UseAlternativeText,
+        lifetimeOfferEnabled,
+        partnerLineNotificationEnabled,
+        lifetimeOfferUserCreationDaysSince,
+        lifetimeOfferUserCreationDaysUntil,
+        lifetimeOfferDurationHours,
+        lifetimeOfferCopyVariant,
+        endedPillSheetDialogVariant,
+        onboardingPaywallVariant
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -593,6 +620,7 @@ abstract class _RemoteConfigParameter extends RemoteConfigParameter {
       final int specialOfferingUserCreationDateTimeOffsetUntil,
       final bool specialOffering2UseAlternativeText,
       final bool lifetimeOfferEnabled,
+      final bool partnerLineNotificationEnabled,
       final int lifetimeOfferUserCreationDaysSince,
       final int lifetimeOfferUserCreationDaysUntil,
       final int lifetimeOfferDurationHours,
@@ -663,6 +691,11 @@ abstract class _RemoteConfigParameter extends RemoteConfigParameter {
   /// 買い切りオファーを有効にするかどうか
   /// trueの場合、利用日数が対象範囲のユーザーに買い切りオファーのバー・起動時モーダルを表示する
   bool get lifetimeOfferEnabled;
+  @override
+
+  /// パートナーへのLINE通知の設定を表示するかどうか
+  /// trueの場合、設定画面に「LINEでパートナーに知らせる」の行を表示する
+  bool get partnerLineNotificationEnabled;
   @override
 
   /// 買い切りオファー表示開始の利用日数（排他境界）

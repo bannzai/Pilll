@@ -27,6 +27,8 @@ void main() {
               durationMenstruation: 5,
               isOnReminder: false,
               timezoneDatabaseName: null,
+              partnerNotificationTime: null,
+              partnerNotificationMessage: null,
             ),
           ),
         ),

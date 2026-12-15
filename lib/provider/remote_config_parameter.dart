@@ -54,6 +54,10 @@ RemoteConfigParameter remoteConfigParameter(RemoteConfigParameterRef ref) {
       RemoteConfigKeys.lifetimeOfferEnabled,
       RemoteConfigParameterDefaultValues.lifetimeOfferEnabled,
     ),
+    partnerLineNotificationEnabled: remoteConfig.getBoolOrDefault(
+      RemoteConfigKeys.partnerLineNotificationEnabled,
+      RemoteConfigParameterDefaultValues.partnerLineNotificationEnabled,
+    ),
     lifetimeOfferUserCreationDaysSince: remoteConfig.getIntOrDefault(
       RemoteConfigKeys.lifetimeOfferUserCreationDaysSince,
       RemoteConfigParameterDefaultValues.lifetimeOfferUserCreationDaysSince,

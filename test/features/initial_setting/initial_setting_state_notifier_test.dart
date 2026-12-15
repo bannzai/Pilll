@@ -462,6 +462,8 @@ void main() {
         ],
         pillSheetTypes: [PillSheetType.pillsheet_21],
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
       );
       final batchSetSetting = MockBatchSetSetting();
       when(batchSetSetting(batch, setting)).thenReturn(null);
@@ -575,6 +577,8 @@ void main() {
           PillSheetType.pillsheet_21,
         ],
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
       );
       final batchSetSetting = MockBatchSetSetting();
       when(batchSetSetting(batch, setting)).thenReturn(null);
@@ -631,6 +635,8 @@ void main() {
         ],
         pillSheetTypes: [PillSheetType.pillsheet_24_rest_4],
         timezoneDatabaseName: null,
+        partnerNotificationTime: null,
+        partnerNotificationMessage: null,
       );
 
       final remoteConfigParameter = RemoteConfigParameter();

@@ -47,6 +47,8 @@ void main() {
           durationMenstruation: durationMenstruation,
           isOnReminder: true,
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         final pillSheet = PillSheet.v1(
           id: firestoreIDGenerator(),
@@ -119,6 +121,8 @@ void main() {
           durationMenstruation: durationMenstruation,
           isOnReminder: true,
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
 
         final pillSheet = PillSheet.v1(
@@ -191,6 +195,8 @@ void main() {
             durationMenstruation: durationMenstruation,
             isOnReminder: true,
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           final pillSheet = PillSheet.v1(
             id: firestoreIDGenerator(),
@@ -264,6 +270,8 @@ void main() {
           durationMenstruation: durationMenstruation,
           isOnReminder: true,
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         final pillSheet = PillSheet.v1(
           id: firestoreIDGenerator(),
@@ -337,6 +345,8 @@ void main() {
             durationMenstruation: durationMenstruation,
             isOnReminder: true,
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           final pillSheet = PillSheet.v1(
             id: firestoreIDGenerator(),
@@ -409,6 +419,8 @@ void main() {
             durationMenstruation: durationMenstruation,
             isOnReminder: true,
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           final pillSheet = PillSheet.v1(
             id: firestoreIDGenerator(),

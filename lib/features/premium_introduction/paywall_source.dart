@@ -25,6 +25,7 @@ enum PaywallSource {
   settingsQuickRecordRow,
   settingsReminderCustomizeRow,
   settingsAlarmKitRow,
+  settingsPartnerLineNotificationRow,
   featureAppealAlarmKit,
   featureAppealAppearanceMode,
   featureAppealCreatingPillSheet,
@@ -81,6 +82,8 @@ extension PaywallSourceFunction on PaywallSource {
         return 'settings_quick_record_row';
       case PaywallSource.settingsReminderCustomizeRow:
         return 'settings_reminder_customize_row';
+      case PaywallSource.settingsPartnerLineNotificationRow:
+        return 'settings_partner_line_notification_row';
       case PaywallSource.settingsAlarmKitRow:
         return 'settings_alarm_kit_row';
       case PaywallSource.featureAppealAlarmKit:
