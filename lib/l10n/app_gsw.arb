@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähl als letschte Tag s Startdatum vo de Iinahmepause oder es spöters Datum",
   "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
-  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)"
+  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)",
+  "restDurationRangeEditSheetTodayPillNumber": "Hüt ({today}): {before} → {after}"
 }

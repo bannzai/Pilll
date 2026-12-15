@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Соңғы күнді кідіріс басталатын күні немесе одан кейін таңдаңыз",
   "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн · қайта қабылдау {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Соңғы күн: кешеге дейін",
-  "pauseLastDateLimitBeforeNextPause": "Соңғы күн: {date} алдында (кідіріс)"
+  "pauseLastDateLimitBeforeNextPause": "Соңғы күн: {date} алдында (кідіріс)",
+  "restDurationRangeEditSheetTodayPillNumber": "Бүгін ({today}): {before} → {after}"
 }

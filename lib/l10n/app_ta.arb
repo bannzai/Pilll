@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "இடைநிறுத்தம் தொடங்கும் தேதி அல்லது அதற்குப் பிந்தைய நாளைக் கடைசி நாளாகத் தேர்ந்தெடுக்கவும்",
   "restDurationRangeEditSheetSummary": "இடைநிறுத்தம்: {days} நாட்கள் · {resumeDate} முதல் மீண்டும்",
   "pauseLastDateLimitIsYesterday": "கடைசி நாள்: நேற்று வரை",
-  "pauseLastDateLimitBeforeNextPause": "கடைசி நாள்: {date}க்கு முன் (இடைநிறுத்தம்)"
+  "pauseLastDateLimitBeforeNextPause": "கடைசி நாள்: {date}க்கு முன் (இடைநிறுத்தம்)",
+  "restDurationRangeEditSheetTodayPillNumber": "இன்று ({today}): {before} → {after}"
 }

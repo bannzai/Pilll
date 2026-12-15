@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Kies asseblief 'n laaste dag op of ná die begindatum van die innameonderbreking",
   "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
-  "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)"
+  "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)",
+  "restDurationRangeEditSheetTodayPillNumber": "Vandag ({today}): {before} → {after}"
 }

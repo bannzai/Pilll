@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "آخری دن کے طور پر توقف شروع ہونے کی تاریخ یا اس کے بعد کا دن منتخب کریں",
   "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
   "pauseLastDateLimitIsYesterday": "آخری دن: کل تک",
-  "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)"
+  "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
+  "restDurationRangeEditSheetTodayPillNumber": "آج ({today}): {before} ← {after}"
 }

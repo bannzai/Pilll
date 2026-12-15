@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "විරාමය ආරම්භ වන දිනය හෝ ඉන් පසු දිනයක් අවසන් දිනය ලෙස තෝරන්න",
   "restDurationRangeEditSheetSummary": "පෙති ගැනීමේ විරාමය: දින {days} · {resumeDate} සිට නැවත",
   "pauseLastDateLimitIsYesterday": "අවසන් දිනය: ඊයේ දක්වා",
-  "pauseLastDateLimitBeforeNextPause": "අවසන් දිනය: {date}ට පෙර (පෙති ගැනීමේ විරාමය)"
+  "pauseLastDateLimitBeforeNextPause": "අවසන් දිනය: {date}ට පෙර (පෙති ගැනීමේ විරාමය)",
+  "restDurationRangeEditSheetTodayPillNumber": "අද ({today}): {before} → {after}"
 }

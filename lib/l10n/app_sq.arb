@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Zgjidhni ditën e fundit në datën e fillimit të pauzës ose më vonë",
   "restDurationRangeEditSheetSummary": "Pauzë: {days} ditë · rifillim më {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dita e fundit: deri dje",
-  "pauseLastDateLimitBeforeNextPause": "Dita e fundit: para {date} (pauzë)"
+  "pauseLastDateLimitBeforeNextPause": "Dita e fundit: para {date} (pauzë)",
+  "restDurationRangeEditSheetTodayPillNumber": "Sot ({today}): {before} → {after}"
 }

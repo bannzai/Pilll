@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Välj en sista dag på eller efter pausens startdatum",
   "restDurationRangeEditSheetSummary": "Paus: {days} dagar · börja igen {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Sista dag: senast i går",
-  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)"
+  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)",
+  "restDurationRangeEditSheetTodayPillNumber": "I dag ({today}): {before} → {after}"
 }

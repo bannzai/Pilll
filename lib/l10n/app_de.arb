@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähle als letzten Tag bitte das Startdatum der Pillenpause oder ein späteres Datum",
   "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage · Wiederbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letzter Tag: bis gestern",
-  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)"
+  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)",
+  "restDurationRangeEditSheetTodayPillNumber": "Heute ({today}): {before} → {after}"
 }

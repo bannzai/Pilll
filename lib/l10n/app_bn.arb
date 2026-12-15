@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "সেবন স্থগিত শুরুর তারিখ বা তার পরের কোনো দিন শেষ দিন হিসেবে বেছে নিন",
   "restDurationRangeEditSheetSummary": "সেবন স্থগিত: {days} দিন · {resumeDate} থেকে আবার শুরু",
   "pauseLastDateLimitIsYesterday": "শেষ দিন: গতকাল পর্যন্ত",
-  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date} এর আগে (সেবন স্থগিত)"
+  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date} এর আগে (সেবন স্থগিত)",
+  "restDurationRangeEditSheetTodayPillNumber": "আজ ({today}): {before} → {after}"
 }

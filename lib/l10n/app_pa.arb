@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਦਾ ਦਿਨ ਆਖਰੀ ਦਿਨ ਵਜੋਂ ਚੁਣੋ",
   "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ · {resumeDate} ਤੋਂ ਮੁੜ",
   "pauseLastDateLimitIsYesterday": "ਆਖਰੀ ਦਿਨ: ਕੱਲ੍ਹ ਤੱਕ",
-  "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)"
+  "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
+  "restDurationRangeEditSheetTodayPillNumber": "ਅੱਜ ({today}): {before} → {after}"
 }

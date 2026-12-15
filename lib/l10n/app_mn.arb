@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Сүүлийн өдрийг завсарлага эхлэх өдөр эсвэл түүнээс хойш сонгоно уу",
   "restDurationRangeEditSheetSummary": "Түр завсарлага: {days} өдөр · {resumeDate}-нд дахин уух",
   "pauseLastDateLimitIsYesterday": "Сүүлийн өдөр: өчигдрийг хүртэл",
-  "pauseLastDateLimitBeforeNextPause": "Сүүлийн өдөр: {date}-аас өмнө (түр завсарлага)"
+  "pauseLastDateLimitBeforeNextPause": "Сүүлийн өдөр: {date}-аас өмнө (түр завсарлага)",
+  "restDurationRangeEditSheetTodayPillNumber": "Өнөөдөр ({today}): {before} → {after}"
 }

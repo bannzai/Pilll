@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "请选择暂停服药开始日期当天或之后的日期作为最后一天",
   "restDurationRangeEditSheetSummary": "暂停服药 {days} 天· {resumeDate} 起恢复服药",
   "pauseLastDateLimitIsYesterday": "最后一天：最晚昨天",
-  "pauseLastDateLimitBeforeNextPause": "最后一天：{date}之前（暂停服药）"
+  "pauseLastDateLimitBeforeNextPause": "最后一天：{date}之前（暂停服药）",
+  "restDurationRangeEditSheetTodayPillNumber": "今天（{today}）：{before} → {after}"
 }

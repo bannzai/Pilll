@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Oxirgi kunni pauza boshlanish sanasida yoki undan keyin tanlang",
   "restDurationRangeEditSheetSummary": "Pauza: {days} kun · {resumeDate} dan qayta ichish",
   "pauseLastDateLimitIsYesterday": "Oxirgi kun: kechagacha",
-  "pauseLastDateLimitBeforeNextPause": "Oxirgi kun: {date} dan oldin (pauza)"
+  "pauseLastDateLimitBeforeNextPause": "Oxirgi kun: {date} dan oldin (pauza)",
+  "restDurationRangeEditSheetTodayPillNumber": "Bugun ({today}): {before} → {after}"
 }

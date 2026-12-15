@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "နောက်ဆုံးနေ့ကို ခေတ္တရပ်နား စတင်သည့်ရက် သို့မဟုတ် ၎င်းနောက်ပိုင်းရက်ကို ရွေးပါ",
   "restDurationRangeEditSheetSummary": "ခေတ္တရပ်နား: {days} ရက် · {resumeDate} တွင် ပြန်သောက်",
   "pauseLastDateLimitIsYesterday": "နောက်ဆုံးနေ့: မနေ့အထိ",
-  "pauseLastDateLimitBeforeNextPause": "နောက်ဆုံးနေ့: {date} မတိုင်မီ (ခေတ္တရပ်နား)"
+  "pauseLastDateLimitBeforeNextPause": "နောက်ဆုံးနေ့: {date} မတိုင်မီ (ခေတ္တရပ်နား)",
+  "restDurationRangeEditSheetTodayPillNumber": "ယနေ့ ({today}): {before} → {after}"
 }

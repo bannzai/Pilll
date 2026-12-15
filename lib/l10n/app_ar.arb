@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "يرجى اختيار آخر يوم في تاريخ بدء إيقاف تناول الحبوب أو بعده",
   "restDurationRangeEditSheetSummary": "إيقاف تناول الحبوب: {days} أيام · الاستئناف في {resumeDate}",
   "pauseLastDateLimitIsYesterday": "آخر يوم: حتى الأمس",
-  "pauseLastDateLimitBeforeNextPause": "آخر يوم: قبل {date} (إيقاف تناول الحبوب)"
+  "pauseLastDateLimitBeforeNextPause": "آخر يوم: قبل {date} (إيقاف تناول الحبوب)",
+  "restDurationRangeEditSheetTodayPillNumber": "اليوم ({today}): {before} ← {after}"
 }

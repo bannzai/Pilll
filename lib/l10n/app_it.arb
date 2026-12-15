@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Scegli un ultimo giorno uguale o successivo alla data di inizio della sospensione",
   "restDurationRangeEditSheetSummary": "Sospensione: {days} giorni · ripresa il {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ultimo giorno: entro ieri",
-  "pauseLastDateLimitBeforeNextPause": "Ultimo giorno: prima del {date} (sospensione)"
+  "pauseLastDateLimitBeforeNextPause": "Ultimo giorno: prima del {date} (sospensione)",
+  "restDurationRangeEditSheetTodayPillNumber": "Oggi ({today}): {before} → {after}"
 }

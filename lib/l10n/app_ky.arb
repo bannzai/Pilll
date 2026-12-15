@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Акыркы күндү токтотуу башталган күнү же андан кийин тандаңыз",
   "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн · кайра ичүү {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Акыркы күн: кечээге чейин",
-  "pauseLastDateLimitBeforeNextPause": "Акыркы күн: {date} чейин (убактылуу токтотуу)"
+  "pauseLastDateLimitBeforeNextPause": "Акыркы күн: {date} чейин (убактылуу токтотуу)",
+  "restDurationRangeEditSheetTodayPillNumber": "Бүгүн ({today}): {before} → {after}"
 }

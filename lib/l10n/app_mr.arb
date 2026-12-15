@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "विराम सुरू होण्याची तारीख किंवा त्यानंतरचा दिवस शेवटचा दिवस म्हणून निवडा",
   "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस · {resumeDate} पासून पुन्हा",
   "pauseLastDateLimitIsYesterday": "शेवटचा दिवस: कालपर्यंत",
-  "pauseLastDateLimitBeforeNextPause": "शेवटचा दिवस: {date} पूर्वी (सेवन विराम)"
+  "pauseLastDateLimitBeforeNextPause": "शेवटचा दिवस: {date} पूर्वी (सेवन विराम)",
+  "restDurationRangeEditSheetTodayPillNumber": "आज ({today}): {before} → {after}"
 }

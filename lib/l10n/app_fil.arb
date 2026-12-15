@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pakipili po ang huling araw na kapareho o pagkatapos ng petsa ng simula ng pause",
   "restDurationRangeEditSheetSummary": "Pause: {days} araw · balik-inom sa {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
-  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (pause)"
+  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (pause)",
+  "restDurationRangeEditSheetTodayPillNumber": "Ngayon ({today}): {before} → {after}"
 }

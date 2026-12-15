@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Son günü ara verme başlangıç tarihinde veya sonrasında seçin",
   "restDurationRangeEditSheetSummary": "Ara verme: {days} gün · {resumeDate} yeniden başlama",
   "pauseLastDateLimitIsYesterday": "Son gün: düne kadar",
-  "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)"
+  "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)",
+  "restDurationRangeEditSheetTodayPillNumber": "Bugün ({today}): {before} → {after}"
 }

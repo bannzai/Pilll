@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Калі ласка, выберыце апошні дзень у дзень пачатку прыпыну або пазней",
   "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён · аднаўленне {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Апошні дзень: да ўчора",
-  "pauseLastDateLimitBeforeNextPause": "Апошні дзень: да {date} (прыпын)"
+  "pauseLastDateLimitBeforeNextPause": "Апошні дзень: да {date} (прыпын)",
+  "restDurationRangeEditSheetTodayPillNumber": "Сёння ({today}): {before} → {after}"
 }

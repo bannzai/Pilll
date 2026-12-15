@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Επιλέξτε τελευταία ημέρα ίδια ή μεταγενέστερη της ημερομηνίας έναρξης της παύσης",
   "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες · επανέναρξη στις {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Τελευταία ημέρα: έως χθες",
-  "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)"
+  "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)",
+  "restDurationRangeEditSheetTodayPillNumber": "Σήμερα ({today}): {before} → {after}"
 }

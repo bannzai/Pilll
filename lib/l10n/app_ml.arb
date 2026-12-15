@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ആരംഭ തീയതിയോ അതിനു ശേഷമുള്ള ദിവസമോ അവസാന ദിവസമായി തിരഞ്ഞെടുക്കുക",
   "restDurationRangeEditSheetSummary": "താൽക്കാലികമായി നിർത്തൽ: {days} ദിവസം · {resumeDate} മുതൽ വീണ്ടും",
   "pauseLastDateLimitIsYesterday": "അവസാന ദിവസം: ഇന്നലെ വരെ",
-  "pauseLastDateLimitBeforeNextPause": "അവസാന ദിവസം: {date}ന് മുമ്പ് (താൽക്കാലികമായി നിർത്തൽ)"
+  "pauseLastDateLimitBeforeNextPause": "അവസാന ദിവസം: {date}ന് മുമ്പ് (താൽക്കാലികമായി നിർത്തൽ)",
+  "restDurationRangeEditSheetTodayPillNumber": "ഇന്ന് ({today}): {before} → {after}"
 }

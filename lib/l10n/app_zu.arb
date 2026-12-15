@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Khetha usuku lokugcina ngosuku lokuqala lokumisa noma ngemuva kwalo",
   "restDurationRangeEditSheetSummary": "Ukumisa okwesikhashana: izinsuku ezingu-{days} · qala futhi ngo-{resumeDate}",
   "pauseLastDateLimitIsYesterday": "Usuku lokugcina: kuze kube izolo",
-  "pauseLastDateLimitBeforeNextPause": "Usuku lokugcina: ngaphambi kuka-{date} (misa okwesikhashana)"
+  "pauseLastDateLimitBeforeNextPause": "Usuku lokugcina: ngaphambi kuka-{date} (misa okwesikhashana)",
+  "restDurationRangeEditSheetTodayPillNumber": "Namuhla ({today}): {before} → {after}"
 }

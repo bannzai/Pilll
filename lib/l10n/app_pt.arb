@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Escolha um último dia igual ou posterior à data de início da interrupção",
   "restDurationRangeEditSheetSummary": "Interrupção: {days} dias · retomada em {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último dia: até ontem",
-  "pauseLastDateLimitBeforeNextPause": "Último dia: antes de {date} (interrupção)"
+  "pauseLastDateLimitBeforeNextPause": "Último dia: antes de {date} (interrupção)",
+  "restDurationRangeEditSheetTodayPillNumber": "Hoje ({today}): {before} → {after}"
 }

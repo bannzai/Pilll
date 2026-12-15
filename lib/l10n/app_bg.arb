@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Моля, изберете последен ден на или след началната дата на спирането на приема",
   "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни · подновяване на {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
-  "pauseLastDateLimitBeforeNextPause": "Последен ден: преди {date} (спиране на приема)"
+  "pauseLastDateLimitBeforeNextPause": "Последен ден: преди {date} (спиране на приема)",
+  "restDurationRangeEditSheetTodayPillNumber": "Днес ({today}): {before} → {after}"
 }

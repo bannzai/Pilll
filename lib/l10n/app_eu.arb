@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat azken egun gisa",
   "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun · berriz {resumeDate}(e)tik",
   "pauseLastDateLimitIsYesterday": "Azken eguna: atzo arte",
-  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)"
+  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)",
+  "restDurationRangeEditSheetTodayPillNumber": "Gaur ({today}): {before} → {after}"
 }

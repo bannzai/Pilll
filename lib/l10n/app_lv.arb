@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Izvēlieties pēdējo dienu lietošanas pauzes sākuma datumā vai vēlāk",
   "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas · atsākšana {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Pēdējā diena: līdz vakardienai",
-  "pauseLastDateLimitBeforeNextPause": "Pēdējā diena: pirms {date} (lietošanas pauze)"
+  "pauseLastDateLimitBeforeNextPause": "Pēdējā diena: pirms {date} (lietošanas pauze)",
+  "restDurationRangeEditSheetTodayPillNumber": "Šodien ({today}): {before} → {after}"
 }

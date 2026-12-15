@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ગોળી લેવાનું થોડા સમય માટે બંધ કરવાની શરૂઆતની તારીખ અથવા તે પછીનો દિવસ છેલ્લા દિવસ તરીકે પસંદ કરો",
   "restDurationRangeEditSheetSummary": "ગોળી લેવાનું થોડા સમય માટે બંધ: {days} દિવસ · {resumeDate}થી ફરી શરૂ",
   "pauseLastDateLimitIsYesterday": "છેલ્લો દિવસ: ગઈકાલ સુધી",
-  "pauseLastDateLimitBeforeNextPause": "છેલ્લો દિવસ: {date} પહેલાં (ગોળી લેવાનું થોડા સમય માટે બંધ)"
+  "pauseLastDateLimitBeforeNextPause": "છેલ્લો દિવસ: {date} પહેલાં (ગોળી લેવાનું થોડા સમય માટે બંધ)",
+  "restDurationRangeEditSheetTodayPillNumber": "આજે ({today}): {before} → {after}"
 }

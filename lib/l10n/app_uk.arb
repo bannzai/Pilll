@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Виберіть останній день не раніше дати початку призупинення",
   "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. · відновлення {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Останній день: до вчора",
-  "pauseLastDateLimitBeforeNextPause": "Останній день: до {date} (призупинення)"
+  "pauseLastDateLimitBeforeNextPause": "Останній день: до {date} (призупинення)",
+  "restDurationRangeEditSheetTodayPillNumber": "Сьогодні ({today}): {before} → {after}"
 }

@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Valitse viimeiseksi päiväksi taukotilan alkamispäivä tai sitä myöhäisempi päivä",
   "restDurationRangeEditSheetSummary": "Taukotila: {days} päivää · jatko {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Viimeinen päivä: viimeistään eilen",
-  "pauseLastDateLimitBeforeNextPause": "Viimeinen päivä: ennen {date} (taukotila)"
+  "pauseLastDateLimitBeforeNextPause": "Viimeinen päivä: ennen {date} (taukotila)",
+  "restDurationRangeEditSheetTodayPillNumber": "Tänään ({today}): {before} → {after}"
 }

@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Dewiswch ddiwrnod olaf ar ddyddiad dechrau'r oedi neu wedi hynny",
   "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod · ailddechrau ar {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Diwrnod olaf: hyd ddoe",
-  "pauseLastDateLimitBeforeNextPause": "Diwrnod olaf: cyn {date} (oedi)"
+  "pauseLastDateLimitBeforeNextPause": "Diwrnod olaf: cyn {date} (oedi)",
+  "restDurationRangeEditSheetTodayPillNumber": "Heddiw ({today}): {before} → {after}"
 }

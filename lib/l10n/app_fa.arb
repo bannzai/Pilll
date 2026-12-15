@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "لطفاً آخرین روز را در تاریخ شروع توقف موقت مصرف یا پس از آن انتخاب کنید",
   "restDurationRangeEditSheetSummary": "توقف موقت مصرف: {days} روز · شروع دوباره در {resumeDate}",
   "pauseLastDateLimitIsYesterday": "آخرین روز: تا دیروز",
-  "pauseLastDateLimitBeforeNextPause": "آخرین روز: پیش از {date} (توقف موقت مصرف)"
+  "pauseLastDateLimitBeforeNextPause": "آخرین روز: پیش از {date} (توقف موقت مصرف)",
+  "restDurationRangeEditSheetTodayPillNumber": "امروز ({today}): {before} ← {after}"
 }

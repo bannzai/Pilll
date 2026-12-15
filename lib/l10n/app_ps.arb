@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "وروستۍ ورځ د درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
   "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
   "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
-  "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)"
+  "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)",
+  "restDurationRangeEditSheetTodayPillNumber": "نن ({today}): {before} ← {after}"
 }

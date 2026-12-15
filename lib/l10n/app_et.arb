@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vali viimaseks päevaks võtmise pausi alguskuupäev või hilisem päev",
   "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva · uuesti alates {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Viimane päev: kuni eile",
-  "pauseLastDateLimitBeforeNextPause": "Viimane päev: enne {date} (võtmise paus)"
+  "pauseLastDateLimitBeforeNextPause": "Viimane päev: enne {date} (võtmise paus)",
+  "restDurationRangeEditSheetTodayPillNumber": "Täna ({today}): {before} → {after}"
 }

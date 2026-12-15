@@ -2954,5 +2954,20 @@
         "type": "String"
       }
     }
+  },
+  "restDurationRangeEditSheetTodayPillNumber": "今日({today})：{before} → {after}",
+  "@restDurationRangeEditSheetTodayPillNumber": {
+    "description": "服用お休み期間を編集するシートで、保存すると記録画面の「今日飲むピル」の表示がどう変わるかを示す1行。today は今日の月日（例: 12/14）。「今日({today})」の部分は selectTodayPillNumber の1行目と同じ訳にする。before と after は記録画面と同じ表記の変更前と変更後の表示（例: 27番、42日目、偽薬2日目）。変わらない時も同じ形で出す。右から左へ書く言語では矢印を ← にする",
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
   }
 }

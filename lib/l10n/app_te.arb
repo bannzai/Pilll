@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "విరామం ప్రారంభ తేదీ లేదా తర్వాతి రోజును చివరి రోజుగా ఎంచుకోండి",
   "restDurationRangeEditSheetSummary": "తాత్కాలిక విరామం: {days} రోజులు · {resumeDate} నుండి మళ్లీ",
   "pauseLastDateLimitIsYesterday": "చివరి రోజు: నిన్నటి వరకు",
-  "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)"
+  "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)",
+  "restDurationRangeEditSheetTodayPillNumber": "ఈ రోజు ({today}): {before} → {after}"
 }

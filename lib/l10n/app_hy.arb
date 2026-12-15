@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Խնդրում ենք ընտրել վերջին օրը ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
   "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
-  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)"
+  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)",
+  "restDurationRangeEditSheetTodayPillNumber": "Այսօր ({today}): {before} → {after}"
 }

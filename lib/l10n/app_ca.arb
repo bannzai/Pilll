@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Tria un últim dia igual o posterior a la data d’inici de la pausa",
   "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
-  "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)"
+  "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)",
+  "restDurationRangeEditSheetTodayPillNumber": "Avui ({today}): {before} → {after}"
 }

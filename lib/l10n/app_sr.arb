@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Изаберите последњи дан на датум почетка прекида или касније",
   "restDurationRangeEditSheetSummary": "Прекид: {days} дана · наставак {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последњи дан: до јуче",
-  "pauseLastDateLimitBeforeNextPause": "Последњи дан: пре {date} (прекид)"
+  "pauseLastDateLimitBeforeNextPause": "Последњи дан: пре {date} (прекид)",
+  "restDurationRangeEditSheetTodayPillNumber": "Данас ({today}): {before} → {after}"
 }

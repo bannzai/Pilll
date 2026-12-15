@@ -8,10 +8,14 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/components/molecules/diagonal_striped_line.dart';
 import 'package:pilll/components/organisms/calendar/band/calendar_band.dart';
 import 'package:pilll/components/organisms/calendar/week/utility.dart';
+import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
+import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/weekday.dart';
+import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/features/record/weekday_badge.dart';
 import 'package:pilll/provider/first_weekday.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -64,6 +68,12 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
       beginDateLimit: beginDateLimit,
     );
     final lastPauseDateLimitText = pillSheetGroup.availableRestDurationLastPauseDateLimitText(restDuration: restDuration);
+    final todayPillNumberText = restDurationRangeEditSheetTodayPillNumberText(
+      pillSheetGroup: pillSheetGroup,
+      restDuration: restDuration,
+      beginDate: beginDate.value,
+      lastPauseDate: lastPauseDate.value,
+    );
 
     return Container(
       decoration: const BoxDecoration(
@@ -163,15 +173,28 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
               // 要約とエラーは保存できるかどうかと一緒に変わるため、読み上げにも変化を伝える
               Semantics(
                 liveRegion: true,
-                child: Text(
-                  errorText ?? restDurationRangeEditSheetSummary(beginDate: beginDate.value, lastPauseDate: lastPauseDate.value),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: FontFamily.japanese,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
-                    color: errorText == null ? TextColor.main : AppColors.danger,
-                  ),
+                child: Column(
+                  children: [
+                    Text(
+                      errorText ?? restDurationRangeEditSheetSummary(beginDate: beginDate.value, lastPauseDate: lastPauseDate.value),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                        color: errorText == null ? TextColor.main : AppColors.danger,
+                      ),
+                    ),
+                    // 服用お休み期間を変えると今日飲むピルの番号も変わるため、保存する前に変わり方を見せる
+                    if (errorText == null && todayPillNumberText != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        todayPillNumberText,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontFamily: FontFamily.japanese, fontSize: 13, color: TextColor.main),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               // 選べない日を灰色にするだけでは、そこで止まる理由が分からないため、上限に達した時だけ理由を出す
@@ -625,4 +648,61 @@ String restDurationRangeEditSheetSummary({
     return null;
   }
   return (startColumn: daysBetween(weekDateRange.begin.date(), bandBegin), columnCount: daysBetween(bandBegin, bandEnd) + 1);
+}
+
+/// 服用お休み期間を [beginDate] から [lastPauseDate] までに変えて保存した時に、記録画面の「今日飲むピル」の表示がどう変わるかを表す文を返す。
+/// 変わらない時も、変わらないことを確かめられるよう同じ形で出す。
+/// 変更の前後どちらかで記録画面が今日の番号を出さない時 ([restDurationRangeEditSheetTodayPillNumberLabel] が null) や、
+/// 保存処理が受け付けない期間の時は null を返す
+String? restDurationRangeEditSheetTodayPillNumberText({
+  required PillSheetGroup pillSheetGroup,
+  required RestDuration restDuration,
+  required DateTime beginDate,
+  required DateTime lastPauseDate,
+}) {
+  final PillSheetGroup changedPillSheetGroup;
+  try {
+    changedPillSheetGroup = changedRestDurationPillSheetGroup(
+      fromRestDuration: restDuration,
+      // 保存する時 (ChangeManualRestDuration) と同じく新しい id で作る。保存処理は id が一致するピルシートを優先して期間を置くため、
+      // 元の id のままだと、別のピルシートへ移した期間が元のピルシートに残る計算になり、保存後の番号と食い違う
+      toRestDuration: RestDuration(
+        id: firestoreIDGenerator(),
+        beginDate: beginDate.date(),
+        endDate: lastPauseDate.date().addDays(1),
+        createdDate: now(),
+      ),
+      pillSheetGroup: pillSheetGroup,
+    );
+    // 他の服用お休み期間と重なる期間は、シートの選べる日の上限で選べないため通常は起きない
+  } on AlertError {
+    return null;
+  } on AssertionError catch (error, stackTrace) {
+    // 期間が当てはまるピルシートが無いなど、データの整合性が崩れている時に投げられる。確認の行を出さずにシートは使えるようにし、調査のためにログに残す
+    debugPrint('restDurationRangeEditSheetTodayPillNumberText: $error\n$stackTrace');
+    return null;
+  }
+  final beforeLabel = restDurationRangeEditSheetTodayPillNumberLabel(pillSheetGroup: pillSheetGroup);
+  final afterLabel = restDurationRangeEditSheetTodayPillNumberLabel(pillSheetGroup: changedPillSheetGroup);
+  if (beforeLabel == null || afterLabel == null) {
+    return null;
+  }
+  return L.restDurationRangeEditSheetTodayPillNumber(DateTimeFormatter.monthAndDay(today()), beforeLabel, afterLabel);
+}
+
+/// [pillSheetGroup] で、記録画面の上部 (TodayTakenPillNumber) が「今日飲むピル」として出す表示を文字列で返す。
+/// 確認の表示が保存後に記録画面で見る表示と一致するよう、TodayTakenPillNumber と同じ分岐で作る。
+/// 記録画面が番号を出さず「-」にする時 (今日に当たるピルシートが無い・服用お休み中) は null を返す
+String? restDurationRangeEditSheetTodayPillNumberLabel({required PillSheetGroup pillSheetGroup}) {
+  final activePillSheet = pillSheetGroup.activePillSheet;
+  if (activePillSheet == null || pillSheetGroup.isDeactived || pillSheetGroup.lastActiveRestDuration != null) {
+    return null;
+  }
+  if (activePillSheet.inNotTakenDuration) {
+    return L.withDay('${activePillSheet.pillSheetType.notTakenWord}${activePillSheet.todayPillNumber - activePillSheet.typeInfo.dosingPeriod}');
+  }
+  return switch (pillSheetGroup.pillSheetAppearanceMode) {
+    PillSheetAppearanceMode.number || PillSheetAppearanceMode.date => L.formattedPillNumber('${activePillSheet.todayPillNumber}'),
+    PillSheetAppearanceMode.sequential || PillSheetAppearanceMode.cyclicSequential => '${pillSheetGroup.sequentialTodayPillNumber}${L.dayNumber}',
+  };
 }

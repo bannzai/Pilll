@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Alege o ultimă zi egală sau ulterioară datei de început a întreruperii",
   "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile · reluare pe {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ultima zi: până ieri",
-  "pauseLastDateLimitBeforeNextPause": "Ultima zi: înainte de {date} (întrerupere)"
+  "pauseLastDateLimitBeforeNextPause": "Ultima zi: înainte de {date} (întrerupere)",
+  "restDurationRangeEditSheetTodayPillNumber": "Astăzi ({today}): {before} → {after}"
 }

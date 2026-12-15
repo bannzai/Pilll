@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Velg en siste dag på eller etter startdatoen for inntakspausen",
   "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager · starter igjen {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Siste dag: senest i går",
-  "pauseLastDateLimitBeforeNextPause": "Siste dag: før {date} (inntakspause)"
+  "pauseLastDateLimitBeforeNextPause": "Siste dag: før {date} (inntakspause)",
+  "restDurationRangeEditSheetTodayPillNumber": "I dag ({today}): {before} → {after}"
 }

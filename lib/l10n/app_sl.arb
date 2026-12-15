@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Izberite zadnji dan na datum začetka prekinitve ali pozneje",
   "restDurationRangeEditSheetSummary": "Prekinitev: {days} dni · znova od {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Zadnji dan: do včeraj",
-  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: pred {date} (prekinitev)"
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: pred {date} (prekinitev)",
+  "restDurationRangeEditSheetTodayPillNumber": "Danes ({today}): {before} → {after}"
 }

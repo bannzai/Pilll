@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Veuillez choisir un dernier jour identique ou postérieur à la date de début de la pause de prise",
   "restDurationRangeEditSheetSummary": "Pause de prise : {days} jours · reprise le {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dernier jour : jusqu’à hier",
-  "pauseLastDateLimitBeforeNextPause": "Dernier jour : avant le {date} (pause de prise)"
+  "pauseLastDateLimitBeforeNextPause": "Dernier jour : avant le {date} (pause de prise)",
+  "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui ({today}) : {before} → {after}"
 }

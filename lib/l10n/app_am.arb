@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "የመጨረሻውን ቀን ለጊዜው ማቆም ከሚጀምርበት ቀን ጀምሮ ወይም ከዚያ በኋላ ይምረጡ",
   "restDurationRangeEditSheetSummary": "ለጊዜው ማቆም፦ {days} ቀናት · {resumeDate} ላይ መቀጠል",
   "pauseLastDateLimitIsYesterday": "የመጨረሻ ቀን፦ እስከ ትላንት",
-  "pauseLastDateLimitBeforeNextPause": "የመጨረሻ ቀን፦ ከ{date} በፊት (ለጊዜው ማቆም)"
+  "pauseLastDateLimitBeforeNextPause": "የመጨረሻ ቀን፦ ከ{date} በፊት (ለጊዜው ማቆም)",
+  "restDurationRangeEditSheetTodayPillNumber": "ዛሬ ({today}): {before} → {after}"
 }

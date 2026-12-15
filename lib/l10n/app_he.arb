@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "יש לבחור יום אחרון בתאריך תחילת השהיית הנטילה או אחריו",
   "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים · חידוש ב־{resumeDate}",
   "pauseLastDateLimitIsYesterday": "יום אחרון: עד אתמול",
-  "pauseLastDateLimitBeforeNextPause": "יום אחרון: לפני {date} (השהיית נטילה)"
+  "pauseLastDateLimitBeforeNextPause": "יום אחרון: לפני {date} (השהיית נטילה)",
+  "restDurationRangeEditSheetTodayPillNumber": "היום ({today}): {before} ← {after}"
 }

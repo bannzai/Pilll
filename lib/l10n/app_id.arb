@@ -599,5 +599,6 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pilih hari terakhir pada atau setelah tanggal mulai jeda minum",
   "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari · mulai lagi {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Hari terakhir: sampai kemarin",
-  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda minum)"
+  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda minum)",
+  "restDurationRangeEditSheetTodayPillNumber": "Hari ini ({today}): {before} → {after}"
 }
