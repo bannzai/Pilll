@@ -760,7 +760,7 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
   /// 服用お休みの長さに仕様上の上限は無い。DatePickerのlastDateが必須のため、十分に長い値として1年を置く
   static const int maxRestDurationDays = 365;
 
-  /// 既存の服用お休み期間を変更する際に終了日として選択できる最終日を返す。ChangeManualRestDurationのDateRangePickerのlastDateに利用する
+  /// 既存の服用お休み期間を変更する際に終了日として選択できる最終日を返す。RestDurationRangeEditSheetのカレンダーで選べる最終日に利用する
   /// 休薬中や服用再開直後はlastTakenDateが休薬開始の前日のまま止まるため、availableRestDurationBeginDate（最終服用日の翌日）を
   /// そのまま上限にすると休薬開始日と一致し、休薬開始日より後の日付=終了日が選択できなくなる
   /// そのため「今日」も選択できるようにavailableRestDurationBeginDateと今日の遅い方を上限とする
@@ -768,7 +768,7 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
   /// ただし、服用お休み中（endDateがnullまたは今日より後）の期間は服用再開予定日を延ばせるべきなので今日の上限を適用せず、開始日から[maxRestDurationDays]日後を上限にする
   /// また、変更対象より後に開始する服用お休み期間がある場合はその開始日で上限を打ち切り、後続の休薬期間との重複を防ぐ
   /// （endDateは服用再開日でお休み期間には含まれないため、後続の開始日と同日までは重複しない）
-  /// また、変更対象の既存の終了日は常に選択できるようにする（DateRangePickerのinitialDateRangeがlastDateを超えると表示できないため）
+  /// また、変更対象の既存の終了日は常に選択できるようにする（既存の値を開いた時に、選べない日が選択済みになるのを防ぐため）
   DateTime availableRestDurationEndDate({required RestDuration restDuration}) {
     final nextRestDurationBeginDate = _nextRestDurationBeginDate(restDuration: restDuration);
     final selectableLastDate = _selectableLastRestDurationEndDate(restDuration: restDuration);
@@ -798,12 +798,10 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
     ].reduce((a, b) => a.isAfter(b) ? a : b);
   }
 
-  /// 既存の服用お休み期間を変更するDateRangePickerのhelpTextに出す文言を返す
-  /// DateRangePickerは開始日から終了日までをハイライトするため、利用者は終了日を最後のお休みの日と読みやすい。
-  /// 終了日は服用再開日でお休み期間に含まれないことを、どの文言でも伝える。
-  /// 後続の服用お休み期間で打ち切られる時と、終了済みの期間で今日が上限の時は、服用再開日の上限の理由もあわせて返す。
-  /// 理由に当たらない時（服用お休み中で開始日から[maxRestDurationDays]日後が上限の時など）は、終了日に服用再開日を選ぶことだけを返す
-  String availableRestDurationEndDateHelpText({required RestDuration restDuration}) {
+  /// 既存の服用お休み期間を変更する時に、服用再開日として選べる最終日 ([availableRestDurationEndDate]) の理由を返す
+  /// 後続の服用お休み期間で打ち切られる時と、終了済みの期間で今日が上限の時に返す。
+  /// 理由に当たらない時（服用お休み中で開始日から[maxRestDurationDays]日後が上限の時など）は、利用者が上限に当たることが無いため null を返す
+  String? availableRestDurationEndDateLimitText({required RestDuration restDuration}) {
     final nextRestDurationBeginDate = _nextRestDurationBeginDate(restDuration: restDuration);
     if (nextRestDurationBeginDate != null && nextRestDurationBeginDate.isBefore(_selectableLastRestDurationEndDate(restDuration: restDuration))) {
       return L.pauseResumeDateLimitBeforeNextPause(DateTimeFormatter.monthAndDay(nextRestDurationBeginDate));
@@ -813,10 +811,10 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
     if (isFinished && !availableRestDurationBeginDate.date().isAfter(today())) {
       return L.pauseResumeDateLimitIsToday;
     }
-    return L.selectPauseEndDateAsResumeDate;
+    return null;
   }
 
-  /// 開始日だけを変更するDatePickerのhelpTextに出す、選べる開始日の上限の理由を返す
+  /// 開始日を変更するDatePickerのhelpTextと RestDurationRangeEditSheet に出す、選べる開始日の上限の理由を返す
   /// 上限は [restDuration] を変更する時の [availableRestDurationBeginDateExcluding]
   String availableRestDurationBeginDateHelpText({required RestDuration restDuration}) {
     final beginDate = availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration);

@@ -19775,7 +19775,7 @@ void main() {
     });
   });
 
-  group("#availableRestDurationEndDateHelpText", () {
+  group("#availableRestDurationEndDateLimitText", () {
     PillSheetGroup pillSheetGroupWith({
       required DateTime lastTakenDate,
       required List<RestDuration> restDurations,
@@ -19829,7 +19829,7 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: finishedRestDuration),
         "服用再開日は次のお休み（9/15〜）まで",
       );
     });
@@ -19859,7 +19859,7 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: plannedRestDuration),
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: plannedRestDuration),
         "服用再開日は次のお休み（12/1〜）まで",
       );
     });
@@ -19875,7 +19875,7 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: finishedRestDuration),
         "服用再開日は今日まで",
       );
     });
@@ -19898,12 +19898,12 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: finishedRestDuration),
         "服用再開日は今日まで",
       );
     });
 
-    test("終了済みの期間で最終服用日の翌日が今日より後の場合は今日が上限ではないので終了日が服用再開日であることを伝える文言を返す", () {
+    test("終了済みの期間で最終服用日の翌日が今日より後の場合は今日が上限ではないので理由は無くnullを返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19914,12 +19914,12 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
-        "終了日は服用を再開する日を選択",
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: finishedRestDuration),
+        isNull,
       );
     });
 
-    test("服用再開予定日がある服用お休み中で開始日の365日後が上限の場合は終了日が服用再開日であることを伝える文言を返す", () {
+    test("服用再開予定日がある服用お休み中で開始日の365日後が上限の場合は理由は無くnullを返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19936,8 +19936,8 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: plannedRestDuration),
-        "終了日は服用を再開する日を選択",
+        pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: plannedRestDuration),
+        isNull,
       );
     });
   });
