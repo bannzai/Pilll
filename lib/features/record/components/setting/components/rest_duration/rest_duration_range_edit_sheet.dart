@@ -174,14 +174,19 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                   ),
                 ),
               ),
-              // 選べない日を灰色にするだけでは、そこで止まる理由が分からないため、編集している日付欄の上限を出す。
-              // 服用お休み最終日は昨日や次の服用お休みで止まる理由がある時だけ出す
-              if (!isEditingLastPauseDate.value || lastPauseDateLimitText != null) ...[
+              // 選べない日を灰色にするだけでは、そこで止まる理由が分からないため、上限に達した時だけ理由を出す
+              if (restDurationRangeEditSheetLimitText(
+                isEditingLastPauseDate: isEditingLastPauseDate.value,
+                beginDate: beginDate.value,
+                lastPauseDate: lastPauseDate.value,
+                beginDateLimit: beginDateLimit,
+                lastPauseDateLimit: lastPauseDateLimit,
+                lastPauseDateLimitText: lastPauseDateLimitText,
+              )
+                  case final limitText?) ...[
                 const SizedBox(height: 4),
                 Text(
-                  isEditingLastPauseDate.value
-                      ? lastPauseDateLimitText!
-                      : L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})'),
+                  limitText,
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontFamily: FontFamily.japanese, fontSize: 12, color: TextColor.gray),
                 ),
@@ -442,7 +447,9 @@ class _WeekLine extends ConsumerWidget {
                 bottom: 6,
                 child: IgnorePointer(
                   child: CustomPaint(
-                    painter: DiagonalStripedLine(color: AppColors.duration, isNecessaryBorder: false),
+                    // 休む日は生理が来る期間に当たるため、記録・カレンダー画面の生理の帯 (CalendarMenstruationBand) と同じ色にする。
+                    // 青 (AppColors.duration) はカレンダーで新しいシートの始まりを表すため使わない
+                    painter: DiagonalStripedLine(color: AppColors.menstruation.withValues(alpha: 0.6), isNecessaryBorder: false),
                     size: const Size.fromHeight(CalendarBandConst.height),
                   ),
                 ),
@@ -574,6 +581,25 @@ String? restDurationRangeEditSheetErrorText({
 
 /// 選んだお休み開始日と服用お休み最終日から、休む日数と服用再開日を1文で返す。
 /// 保存されるのは服用再開日 (最後に休む日の翌日) のため、どの日から飲み始めるかを添える
+/// 編集している日付欄の日付が上限に達している時だけ、その上限を伝える文言を返す。上限に達していなければ null。
+/// 上限の手前では灰色の日を選べないことが見て分かるため、文字を増やさない。
+/// 服用お休み最終日の上限は昨日や次の服用お休みで止まる理由がある時だけ [lastPauseDateLimitText] が渡る
+String? restDurationRangeEditSheetLimitText({
+  required bool isEditingLastPauseDate,
+  required DateTime beginDate,
+  required DateTime lastPauseDate,
+  required DateTime beginDateLimit,
+  required DateTime lastPauseDateLimit,
+  required String? lastPauseDateLimitText,
+}) {
+  if (isEditingLastPauseDate) {
+    return lastPauseDate.date().isBefore(lastPauseDateLimit.date()) ? null : lastPauseDateLimitText;
+  }
+  return beginDate.date().isBefore(beginDateLimit.date())
+      ? null
+      : L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})');
+}
+
 String restDurationRangeEditSheetSummary({
   required DateTime beginDate,
   required DateTime lastPauseDate,

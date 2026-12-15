@@ -470,6 +470,117 @@ void main() {
     });
   });
 
+  group("#restDurationRangeEditSheetLimitText", () {
+    // お休み開始日の上限は 12/13、服用お休み最終日の上限は 12/13 (昨日)
+    String? limitText({
+      required bool isEditingLastPauseDate,
+      required DateTime beginDate,
+      required DateTime lastPauseDate,
+      String? lastPauseDateLimitText = "服用お休み最終日の上限",
+    }) =>
+        restDurationRangeEditSheetLimitText(
+          isEditingLastPauseDate: isEditingLastPauseDate,
+          beginDate: beginDate,
+          lastPauseDate: lastPauseDate,
+          beginDateLimit: DateTime.parse("2026-12-13"),
+          lastPauseDateLimit: DateTime.parse("2026-12-13"),
+          lastPauseDateLimitText: lastPauseDateLimitText,
+        );
+
+    group("服用お休み最終日を編集している", () {
+      test("服用お休み最終日が上限の前日なら、上限は出さない", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime.parse("2026-12-12")),
+            isNull);
+      });
+      test("服用お休み最終日が上限の日なら、上限を出す", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime.parse("2026-12-13")),
+            "服用お休み最終日の上限");
+      });
+      test("服用お休み最終日が上限の日で時刻を含んでいても、上限の日として上限を出す", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime(2026, 12, 13, 23, 59)),
+            "服用お休み最終日の上限");
+      });
+      test("服用お休み最終日が上限より後 (保存できない期間) でも、上限を出す", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime.parse("2026-12-14")),
+            "服用お休み最終日の上限");
+      });
+      test("上限の日でも、止まる理由の文言が無ければ何も出さない", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime.parse("2026-12-13"),
+                lastPauseDateLimitText: null),
+            isNull);
+      });
+      test("お休み開始日が上限の日でも、服用お休み最終日を編集している間はお休み開始日の上限を出さない", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: true,
+                beginDate: DateTime.parse("2026-12-13"),
+                lastPauseDate: DateTime.parse("2026-12-12"),
+                lastPauseDateLimitText: null),
+            isNull);
+      });
+    });
+
+    group("お休み開始日を編集している", () {
+      test("お休み開始日が上限の前日なら、上限は出さない", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: false,
+                beginDate: DateTime.parse("2026-12-12"),
+                lastPauseDate: DateTime.parse("2026-12-13")),
+            isNull);
+      });
+      test("お休み開始日が上限の日なら、お休み開始日の上限を出す", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: false,
+                beginDate: DateTime.parse("2026-12-13"),
+                lastPauseDate: DateTime.parse("2026-12-13")),
+            isNotNull);
+      });
+      test("服用お休み最終日が上限の日でも、お休み開始日を編集している間は服用お休み最終日の上限を出さない", () {
+        expect(
+            limitText(
+                isEditingLastPauseDate: false,
+                beginDate: DateTime.parse("2026-12-07"),
+                lastPauseDate: DateTime.parse("2026-12-13")),
+            isNull);
+      });
+    });
+
+    test("上限が月初めの時、前の月の末日はまだ上限ではない", () {
+      expect(
+          restDurationRangeEditSheetLimitText(
+            isEditingLastPauseDate: true,
+            beginDate: DateTime.parse("2026-12-28"),
+            lastPauseDate: DateTime.parse("2026-12-31"),
+            beginDateLimit: DateTime.parse("2027-01-01"),
+            lastPauseDateLimit: DateTime.parse("2027-01-01"),
+            lastPauseDateLimitText: "服用お休み最終日の上限",
+          ),
+          isNull);
+    });
+  });
+
   group("#restDurationRangeEditSheetSummary", () {
     test("休む日数はお休み開始日から服用お休み最終日までを数え、服用再開日は最終日の翌日になる", () {
       expect(
