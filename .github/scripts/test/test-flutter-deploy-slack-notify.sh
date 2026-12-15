@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # flutter-deploy.yml の iOS・Android の「Slack に配布結果を通知」step の inline `run` を、workflow の YAML から
 # 取り出して実行し、配布の結果ごとに Slack へ投稿するか・何を投稿するかを確かめるテスト。
+# run の外にある step の `if`・`continue-on-error`・`shell`・`env` の式も、期待する値と一致するかを確かめる。
 #
 # step の `run` は別ファイルのスクリプトに切り出していない。`if: always()` の step が checkout 済みの作業ツリーに
 # 頼ると、checkout より前で落ちた job が失敗を通知できなくなるため。そのため、このテストは YAML の `run` そのものを実行する。
@@ -90,6 +91,24 @@ check_job() {
     fail "$job: run が \${{ }} の式を含むため、このテストでは実行を再現できません"
     return
   fi
+
+  # 下の run_step は env の値・shell をテストが与えるため、step の設定は YAML の値をここで確かめる。
+  # if が always() でないと配布が失敗した job で step が動かず、continue-on-error が true でないと通知の失敗が
+  # 配布の job を失敗にし、shell を指定すると run_step の `bash -e` と実行が食い違う (null は既定の shell)
+  local key expected_value actual_value
+  while IFS='=' read -r key expected_value; do
+    actual_value="$(yq ".jobs.$job.steps[] | select(.name == \"$step_name\") | .$key" "$workflow")"
+    [ "$actual_value" = "$expected_value" ] \
+      || fail "$job: step の $key が「${actual_value}」(期待「${expected_value}」)"
+  done << 'STEP_SETTINGS'
+if=always()
+continue-on-error=true
+shell=null
+env.SLACK_BOT_TOKEN=${{ secrets.SLACK_BOT_TOKEN }}
+env.JOB_STATUS=${{ job.status }}
+env.FLAVOR=${{ matrix.flavor }}
+env.RUN_URL=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+STEP_SETTINGS
 
   # 配布が成功した時は投稿しない
   run_step "$run_file" "xoxb-test" "success" '{"ok":true}'
