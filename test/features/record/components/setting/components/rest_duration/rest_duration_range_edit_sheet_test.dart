@@ -303,17 +303,21 @@ void main() {
     // iOS 15 (アプリの最小対応) が動く端末で最も狭い論理幅 (iPhone SE 第 1 世代の 320pt)
     const narrowestScreenWidth = 320.0;
 
-    /// 2026-12-14 を今日とし、12/1 に始めた 28 錠のシートで 12/7〜12/10 を休み 12/11 に服用再開した記録と、そのピルシートグループを返す。
-    /// Figma の P0-1 の代表例 (12/11 から服用再開・今日 12/14) に合わせる
+    /// 2026-12-14 を今日とし、12/1 に始めて 12/13 まで服用した 28 錠のシートに、[beginDate] に始めて [endDate] に服用再開した
+    /// 服用お休みの記録があるピルシートグループを返す。シートを開いた時点の選択はこの期間になる。
+    /// 日付は Figma の P0-1 の代表例 (12/7〜12/10 を休み 12/11 から服用再開・今日 12/14) に合わせる
     ({RestDuration restDuration, PillSheetGroup pillSheetGroup})
-        finishedRestDurationFixture() {
+        finishedRestDurationFixture({
+      required DateTime beginDate,
+      required DateTime endDate,
+    }) {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-12-14"));
       final restDuration = RestDuration(
         id: "rest_duration_id",
-        beginDate: DateTime.parse("2026-12-07"),
-        endDate: DateTime.parse("2026-12-11"),
+        beginDate: beginDate,
+        endDate: endDate,
         createdDate: DateTime.parse("2026-12-07"),
       );
       const sheetType = PillSheetType.pillsheet_28_0;
@@ -348,7 +352,9 @@ void main() {
     });
 
     testWidgets("登録済みの期間を開くと、カレンダーと保存ボタンが表示され、そのまま保存できる", (tester) async {
-      final fixture = finishedRestDurationFixture();
+      final fixture = finishedRestDurationFixture(
+          beginDate: DateTime.parse("2026-12-07"),
+          endDate: DateTime.parse("2026-12-11"));
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
@@ -364,9 +370,29 @@ void main() {
           isNotNull);
     });
 
+    testWidgets("服用再開日がお休み開始日より前の期間を開くと、保存ボタンが押せない", (tester) async {
+      final fixture = finishedRestDurationFixture(
+          beginDate: DateTime.parse("2026-12-12"),
+          endDate: DateTime.parse("2026-12-11"));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RestDurationRangeEditSheet(
+                restDuration: fixture.restDuration,
+                pillSheetGroup: fixture.pillSheetGroup),
+          ),
+        ),
+      );
+
+      expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
+          isNull);
+    });
+
     for (final languageCode in ['ja', 'de', 'ta']) {
       testWidgets("$languageCode 表示で論理幅 320pt の画面でもレイアウトが溢れない", (tester) async {
-        final fixture = finishedRestDurationFixture();
+        final fixture = finishedRestDurationFixture(
+            beginDate: DateTime.parse("2026-12-07"),
+            endDate: DateTime.parse("2026-12-11"));
         final originalL = L;
         addTearDown(() => L = originalL);
         L = lookupAppLocalizations(Locale(languageCode));

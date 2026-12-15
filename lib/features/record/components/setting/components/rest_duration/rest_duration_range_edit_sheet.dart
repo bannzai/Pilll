@@ -375,6 +375,8 @@ class _DayCell extends StatelessWidget {
         if (dayState == RestDurationRangeEditSheetDayState.rest) L.restDurationRangeEditSheetRestDayLabel,
         if (dayState == RestDurationRangeEditSheetDayState.resume) L.restDurationRangeEditSheetResumeDateLabel,
       ].join(', '),
+      // excludeSemantics で子の InkWell のタップ操作も読み上げから外れるため、読み上げ操作で日付を選べるようにここでも渡す
+      onTap: isSelectable ? () => onSelected(date) : null,
       excludeSemantics: true,
       child: InkWell(
         onTap: isSelectable ? () => onSelected(date) : null,
