@@ -35,27 +35,27 @@ apply_variant.sh NAME
   └─ _variant-{NAME}/{locale}/*.png を fastlane/screenshots/{locale}/ へ配置
 ```
 
-**ja の例外**: メイン商品ページの日本語は従来の App Store 掲載スクショ（横長4枚）を維持する方針のため、
-`apply_variant.sh main` の後に `fastlane/screenshots/ja/` の中身を、`cpp/assets/ja-appstore-202607/` の
-4枚（`1.png`〜`4.png`）と、その続きの横長ページ（`5.png`〜。下の「ja の横長ページ」で生成する）へ差し替えてから
-アップロードする。`fastlane/metadata/ja/` もライブ値のまま維持する（cpp/plan.md 参照）。
+**ja の例外**: メイン商品ページの日本語は横長のスクリーンショットを使う方針のため、
+`apply_variant.sh main` の後に `fastlane/screenshots/ja/` の中身を、下の「ja の横長ページ」で生成する
+横長の全ページ（`1.png`〜）へ差し替えてからアップロードする。`fastlane/metadata/ja/` もライブ値のまま維持する（cpp/plan.md 参照）。
 
 ### ja の横長ページ（2688×1242）
 
-掲載中の 4 枚の後ろに、同じ寸法・同じ背景（単色のネイビーと円）で続けるページを生成する。並べるページは
-`lib/features/appstore_screenshot/screenshot_variant.dart` の `japaneseLandscapeExtraPages` が SSOT。
+1 枚目からの全ページを、以前に掲載していた横長の画像（`cpp/assets/ja-appstore-202607/`）と同じ寸法・同じ背景
+（単色のネイビーと円）で生成する。並べるページは
+`lib/features/appstore_screenshot/screenshot_variant.dart` の `japaneseLandscapePages` が SSOT。
 この寸法（iPhone 6.5" の横向き）の Simulator は無いため、Simulator 実撮影ではなく widget test のハーネス
 （`test/appstore_screenshot/generate_screenshots_test.dart`）で描く。出力は
-`scripts/generate_screenshots/artifacts/ja-landscape/5.png`〜で、掲載中の 4 枚と同じディレクトリへそのまま置ける。
+`scripts/generate_screenshots/artifacts/ja-landscape/1.png`〜。
 
 GitHub Actions（`.github/workflows/appstore-screenshots-ja-landscape.yml`。Linux Runner）で生成して回収する:
 
 ```sh
 gh workflow run appstore-screenshots-ja-landscape.yml --ref <ブランチ>
 gh run download <run ID> -n ja-landscape-screenshots -D scripts/generate_screenshots/artifacts/ja-landscape
-# ここまでが成功してから、apply_variant.sh main が置いた縦長の画像を消して横長の 8 枚だけにする
+# ここまでが成功してから、apply_variant.sh main が置いた縦長の画像を消して横長の画像だけにする
 find fastlane/screenshots/ja -maxdepth 1 -type f -name '*.png' -delete
-cp cpp/assets/ja-appstore-202607/*.png scripts/generate_screenshots/artifacts/ja-landscape/*.png fastlane/screenshots/ja/
+cp scripts/generate_screenshots/artifacts/ja-landscape/*.png fastlane/screenshots/ja/
 ```
 
 workflow は生成した PNG から alpha チャンネルを除去する（App Store Connect は alpha 付きのスクリーンショットを受け付けない）。
@@ -126,7 +126,7 @@ capture_duo_screenshots.sh [-l LANGS] [--poses closed,open] [--skip-build] [--ud
   └─ 寸法（1398×2034 / 2853×2007）・alpha 無し・枚数を sips で検証
 
 organize_duo_screenshots.dart（dart run）
-  └─ _captured/{outer|inner}/{lang}/p{N}.png を main の並び順で
+  └─ _captured/{outer|inner}/{lang}/p{N}.png を iPhoneDuoPages（screenshot_variant.dart）の並び順で
      artifacts/iphone-duo/{ASCロケール}/{idx}_APP_IPHONE_DUO_{OUTER|INNER}_p{N}.png へ 37 ロケール展開
 ```
 
@@ -188,7 +188,7 @@ generate_appstore_screenshots.sh -l LANGS -n PAGES --variant NAME
             L と MaterialApp.locale を対象ロケールへ差し替え
             → screenshotPage() を 1290×2796 で描画
               （SCREENSHOT_DEVICE=iphone65-landscape の時は ja だけを 2688×1242 で描き、
-               artifacts/ja-landscape/{掲載中の 4 枚の続きの番号}.png へ出す）
+               japaneseLandscapePages の並びの 1 枚目からの番号で artifacts/ja-landscape/{番号}.png へ出す）
             → RepaintBoundary.toImage → PNG
             → artifacts/_variant-{NAME}/{fastlaneロケール}/{idx}_APP_IPHONE_67_{idx}.png
             （SCREENSHOT_DEVICE=duo-outer|duo-inner を渡すと iPhone Duo の寸法で描き、
