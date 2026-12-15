@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "गोली लेने में विराम: {days} दिन · {resumeDate} से फिर शुरू",
   "pauseLastDateLimitIsYesterday": "आख़िरी दिन: कल तक",
   "pauseLastDateLimitBeforeNextPause": "आख़िरी दिन: {date} से पहले (गोली लेने में विराम)",
-  "restDurationRangeEditSheetTodayPillNumber": "आज ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}"
 }

@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
   "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
   "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)",
-  "restDurationRangeEditSheetTodayPillNumber": "نن ({today}): {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "نن: {before} ← {after}"
 }

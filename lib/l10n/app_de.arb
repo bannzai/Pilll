@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage · Wiederbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letzter Tag: bis gestern",
   "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)",
-  "restDurationRangeEditSheetTodayPillNumber": "Heute ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Heute: {before} → {after}"
 }

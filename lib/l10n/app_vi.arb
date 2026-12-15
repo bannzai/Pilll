@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Tạm ngừng uống thuốc: {days} ngày · uống lại từ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ngày cuối: chậm nhất hôm qua",
   "pauseLastDateLimitBeforeNextPause": "Ngày cuối: trước {date} (tạm ngừng uống thuốc)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hôm nay ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hôm nay: {before} → {after}"
 }

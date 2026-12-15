@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días · retomar o {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último día: ata onte",
   "pauseLastDateLimitBeforeNextPause": "Último día: antes do {date} (pausa na toma)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hoxe ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hoxe: {before} → {after}"
 }

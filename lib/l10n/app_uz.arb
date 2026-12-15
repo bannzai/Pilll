@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pauza: {days} kun · {resumeDate} dan qayta ichish",
   "pauseLastDateLimitIsYesterday": "Oxirgi kun: kechagacha",
   "pauseLastDateLimitBeforeNextPause": "Oxirgi kun: {date} dan oldin (pauza)",
-  "restDurationRangeEditSheetTodayPillNumber": "Bugun ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Bugun: {before} → {after}"
 }

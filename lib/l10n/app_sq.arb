@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pauzë: {days} ditë · rifillim më {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dita e fundit: deri dje",
   "pauseLastDateLimitBeforeNextPause": "Dita e fundit: para {date} (pauzë)",
-  "restDurationRangeEditSheetTodayPillNumber": "Sot ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Sot: {before} → {after}"
 }

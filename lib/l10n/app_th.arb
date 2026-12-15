@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "หยุดกินยาชั่วคราว {days} วัน · ทานต่อ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "วันสุดท้าย: ไม่เกินเมื่อวาน",
   "pauseLastDateLimitBeforeNextPause": "วันสุดท้าย: ก่อน {date} (หยุดกินยาชั่วคราว)",
-  "restDurationRangeEditSheetTodayPillNumber": "วันนี้ ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "วันนี้: {before} → {after}"
 }

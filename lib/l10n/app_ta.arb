@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "இடைநிறுத்தம்: {days} நாட்கள் · {resumeDate} முதல் மீண்டும்",
   "pauseLastDateLimitIsYesterday": "கடைசி நாள்: நேற்று வரை",
   "pauseLastDateLimitBeforeNextPause": "கடைசி நாள்: {date}க்கு முன் (இடைநிறுத்தம்)",
-  "restDurationRangeEditSheetTodayPillNumber": "இன்று ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "இன்று: {before} → {after}"
 }

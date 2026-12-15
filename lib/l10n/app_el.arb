@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες · επανέναρξη στις {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Τελευταία ημέρα: έως χθες",
   "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)",
-  "restDurationRangeEditSheetTodayPillNumber": "Σήμερα ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Σήμερα: {before} → {after}"
 }

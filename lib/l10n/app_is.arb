@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pilluhlé: {days} dagar · taka hafin aftur {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Síðasti dagur: í síðasta lagi í gær",
   "pauseLastDateLimitBeforeNextPause": "Síðasti dagur: fyrir {date} (pilluhlé)",
-  "restDurationRangeEditSheetTodayPillNumber": "Í dag ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Í dag: {before} → {after}"
 }

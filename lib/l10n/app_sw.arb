@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Kusitisha: siku {days} · anza tena {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Siku ya mwisho: hadi jana",
   "pauseLastDateLimitBeforeNextPause": "Siku ya mwisho: kabla ya {date} (kusitisha)",
-  "restDurationRangeEditSheetTodayPillNumber": "Leo ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Leo: {before} → {after}"
 }

@@ -851,7 +851,7 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-09"),
           ),
-          L.restDurationRangeEditSheetTodayPillNumber("12/14",
+          L.restDurationRangeEditSheetTodayPillNumber(
               L.formattedPillNumber('10'), L.formattedPillNumber('11')),
         );
       });
@@ -866,11 +866,11 @@ void main() {
             lastPauseDate: DateTime.parse("2026-12-11"),
           ),
           L.restDurationRangeEditSheetTodayPillNumber(
-              "12/14", L.formattedPillNumber('10'), L.formattedPillNumber('9')),
+              L.formattedPillNumber('10'), L.formattedPillNumber('9')),
         );
       });
 
-      test("開いたままの期間では、今日の番号は変わらない", () {
+      test("開いたままの期間では、今日の番号は変わらないため文を出さない", () {
         final fixture = v1Fixture();
         expect(
           restDurationRangeEditSheetTodayPillNumberText(
@@ -879,12 +879,11 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-10"),
           ),
-          L.restDurationRangeEditSheetTodayPillNumber("12/14",
-              L.formattedPillNumber('10'), L.formattedPillNumber('10')),
+          isNull,
         );
       });
 
-      test("日数を変えずに期間をずらすと、今日の番号は変わらない", () {
+      test("日数を変えずに期間をずらすと、今日の番号は変わらないため文を出さない", () {
         final fixture = v1Fixture();
         expect(
           restDurationRangeEditSheetTodayPillNumberText(
@@ -893,8 +892,7 @@ void main() {
             beginDate: DateTime.parse("2026-12-06"),
             lastPauseDate: DateTime.parse("2026-12-09"),
           ),
-          L.restDurationRangeEditSheetTodayPillNumber("12/14",
-              L.formattedPillNumber('10'), L.formattedPillNumber('10')),
+          isNull,
         );
       });
 
@@ -907,7 +905,7 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-06"),
           ),
-          L.restDurationRangeEditSheetTodayPillNumber("12/14",
+          L.restDurationRangeEditSheetTodayPillNumber(
               L.formattedPillNumber('10'), L.formattedPillNumber('14')),
         );
       });
@@ -985,7 +983,7 @@ void main() {
             lastPauseDate: DateTime.parse("2027-01-01"),
           ),
           L.restDurationRangeEditSheetTodayPillNumber(
-              "1/5", L.formattedPillNumber('15'), L.formattedPillNumber('14')),
+              L.formattedPillNumber('15'), L.formattedPillNumber('14')),
         );
       });
 
@@ -1040,7 +1038,7 @@ void main() {
               beginDate: DateTime.parse("2026-11-10"),
               lastPauseDate: DateTime.parse("2026-11-10"),
             ),
-            L.restDurationRangeEditSheetTodayPillNumber("12/14",
+            L.restDurationRangeEditSheetTodayPillNumber(
                 L.formattedPillNumber('11'), L.formattedPillNumber('13')),
           );
         });
@@ -1058,7 +1056,7 @@ void main() {
               beginDate: DateTime.parse("2026-12-05"),
               lastPauseDate: DateTime.parse("2026-12-05"),
             ),
-            L.restDurationRangeEditSheetTodayPillNumber("12/14",
+            L.restDurationRangeEditSheetTodayPillNumber(
                 L.formattedPillNumber('11'), L.formattedPillNumber('13')),
           );
         });
@@ -1076,7 +1074,7 @@ void main() {
               lastPauseDate: DateTime.parse("2026-11-10"),
             ),
             L.restDurationRangeEditSheetTodayPillNumber(
-                "12/14", '32${L.dayNumber}', '34${L.dayNumber}'),
+                '32${L.dayNumber}', '34${L.dayNumber}'),
           );
         });
       });
@@ -1118,7 +1116,7 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-09"),
           ),
-          L.restDurationRangeEditSheetTodayPillNumber("12/14",
+          L.restDurationRangeEditSheetTodayPillNumber(
               L.formattedPillNumber('10'), L.formattedPillNumber('11')),
         );
       });
@@ -1177,7 +1175,7 @@ void main() {
       analytics = FakeAnalytics();
     });
 
-    testWidgets("登録済みの期間を開くと、カレンダーと保存ボタンと今日の番号の変わり方 (矢印つきの行) が表示され、そのまま保存できる",
+    testWidgets("登録済みの期間を開くと、カレンダーと保存ボタンが表示されてそのまま保存でき、今日の番号は変わらないため矢印つきの行は出ない",
         (tester) async {
       final fixture = finishedRestDurationFixture(
           beginDate: DateTime.parse("2026-12-07"),
@@ -1196,7 +1194,7 @@ void main() {
       );
 
       expect(find.byType(RestDurationRangeEditSheetCalendar), findsOneWidget);
-      expect(find.textContaining('→'), findsOneWidget);
+      expect(find.textContaining('→'), findsNothing);
       expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
           isNotNull);
     });

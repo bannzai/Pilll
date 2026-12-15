@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Interrupção: {days} dias · retomada em {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último dia: até ontem",
   "pauseLastDateLimitBeforeNextPause": "Último dia: antes de {date} (interrupção)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hoje ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hoje: {before} → {after}"
 }

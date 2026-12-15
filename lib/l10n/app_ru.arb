@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. · возобновление {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последний день: до вчера",
   "pauseLastDateLimitBeforeNextPause": "Последний день: до {date} (приостановка)",
-  "restDurationRangeEditSheetTodayPillNumber": "Сегодня ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Сегодня: {before} → {after}"
 }

@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე · განახლება {resumeDate}",
   "pauseLastDateLimitIsYesterday": "ბოლო დღე: გუშინდლამდე",
   "pauseLastDateLimitBeforeNextPause": "ბოლო დღე: {date}-მდე (მიღების პაუზა)",
-  "restDurationRangeEditSheetTodayPillNumber": "დღეს ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "დღეს: {before} → {after}"
 }

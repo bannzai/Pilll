@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים · חידוש ב־{resumeDate}",
   "pauseLastDateLimitIsYesterday": "יום אחרון: עד אתמול",
   "pauseLastDateLimitBeforeNextPause": "יום אחרון: לפני {date} (השהיית נטילה)",
-  "restDurationRangeEditSheetTodayPillNumber": "היום ({today}): {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "היום: {before} ← {after}"
 }

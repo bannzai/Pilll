@@ -651,7 +651,7 @@ String restDurationRangeEditSheetSummary({
 }
 
 /// 服用お休み期間を [beginDate] から [lastPauseDate] までに変えて保存した時に、記録画面の「今日飲むピル」の表示がどう変わるかを表す文を返す。
-/// 変わらない時も、変わらないことを確かめられるよう同じ形で出す。
+/// 変わらない時は確かめることが無く文字が増えるだけのため、シートを開いたままの時も含めて null を返す。
 /// 変更の前後どちらかで記録画面が今日の番号を出さない時 ([restDurationRangeEditSheetTodayPillNumberLabel] が null) や、
 /// 保存処理が受け付けない期間の時は null を返す
 String? restDurationRangeEditSheetTodayPillNumberText({
@@ -684,10 +684,10 @@ String? restDurationRangeEditSheetTodayPillNumberText({
   }
   final beforeLabel = restDurationRangeEditSheetTodayPillNumberLabel(pillSheetGroup: pillSheetGroup);
   final afterLabel = restDurationRangeEditSheetTodayPillNumberLabel(pillSheetGroup: changedPillSheetGroup);
-  if (beforeLabel == null || afterLabel == null) {
+  if (beforeLabel == null || afterLabel == null || beforeLabel == afterLabel) {
     return null;
   }
-  return L.restDurationRangeEditSheetTodayPillNumber(DateTimeFormatter.monthAndDay(today()), beforeLabel, afterLabel);
+  return L.restDurationRangeEditSheetTodayPillNumber(beforeLabel, afterLabel);
 }
 
 /// [pillSheetGroup] で、記録画面の上部 (TodayTakenPillNumber) が「今日飲むピル」として出す表示を文字列で返す。

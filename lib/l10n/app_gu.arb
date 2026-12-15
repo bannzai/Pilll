@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ગોળી લેવાનું થોડા સમય માટે બંધ: {days} દિવસ · {resumeDate}થી ફરી શરૂ",
   "pauseLastDateLimitIsYesterday": "છેલ્લો દિવસ: ગઈકાલ સુધી",
   "pauseLastDateLimitBeforeNextPause": "છેલ્લો દિવસ: {date} પહેલાં (ગોળી લેવાનું થોડા સમય માટે બંધ)",
-  "restDurationRangeEditSheetTodayPillNumber": "આજે ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "આજે: {before} → {after}"
 }

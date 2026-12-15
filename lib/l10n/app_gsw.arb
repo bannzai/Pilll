@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
   "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hüt ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hüt: {before} → {after}"
 }

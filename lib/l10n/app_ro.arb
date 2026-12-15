@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile · reluare pe {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ultima zi: până ieri",
   "pauseLastDateLimitBeforeNextPause": "Ultima zi: înainte de {date} (întrerupere)",
-  "restDurationRangeEditSheetTodayPillNumber": "Astăzi ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Astăzi: {before} → {after}"
 }

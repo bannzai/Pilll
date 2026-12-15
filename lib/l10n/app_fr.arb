@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pause de prise : {days} jours · reprise le {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dernier jour : jusqu’à hier",
   "pauseLastDateLimitBeforeNextPause": "Dernier jour : avant le {date} (pause de prise)",
-  "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui ({today}) : {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui : {before} → {after}"
 }

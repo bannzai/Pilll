@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Прекин: {days} дена · повторно од {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
   "pauseLastDateLimitBeforeNextPause": "Последен ден: пред {date} (прекин)",
-  "restDurationRangeEditSheetTodayPillNumber": "Денес ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Денес: {before} → {after}"
 }

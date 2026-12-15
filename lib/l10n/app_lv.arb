@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas · atsākšana {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Pēdējā diena: līdz vakardienai",
   "pauseLastDateLimitBeforeNextPause": "Pēdējā diena: pirms {date} (lietošanas pauze)",
-  "restDurationRangeEditSheetTodayPillNumber": "Šodien ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Šodien: {before} → {after}"
 }

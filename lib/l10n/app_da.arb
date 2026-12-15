@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Indtagelsespause: {days} dage · genoptages {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Sidste dag: senest i går",
   "pauseLastDateLimitBeforeNextPause": "Sidste dag: før {date} (indtagelsespause)",
-  "restDurationRangeEditSheetTodayPillNumber": "I dag ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}"
 }

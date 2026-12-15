@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "일시 중지 {days}일 · {resumeDate}부터 복용 재개",
   "pauseLastDateLimitIsYesterday": "마지막 날: 어제까지",
   "pauseLastDateLimitBeforeNextPause": "마지막 날: {date} 전날까지 (일시 중지)",
-  "restDurationRangeEditSheetTodayPillNumber": "오늘 ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "오늘: {before} → {after}"
 }

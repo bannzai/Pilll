@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "সেবন স্থগিত: {days} দিন · {resumeDate} থেকে আবার শুরু",
   "pauseLastDateLimitIsYesterday": "শেষ দিন: গতকাল পর্যন্ত",
   "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date} এর আগে (সেবন স্থগিত)",
-  "restDurationRangeEditSheetTodayPillNumber": "আজ ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "আজ: {before} → {after}"
 }

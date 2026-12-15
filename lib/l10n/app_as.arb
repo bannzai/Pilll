@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন · {resumeDate}ৰ পৰা পুনৰ খোৱা",
   "pauseLastDateLimitIsYesterday": "শেষ দিন: কালিলৈকে",
   "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date}ৰ আগলৈকে (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
-  "restDurationRangeEditSheetTodayPillNumber": "আজি ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "আজি: {before} → {after}"
 }

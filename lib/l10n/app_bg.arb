@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни · подновяване на {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
   "pauseLastDateLimitBeforeNextPause": "Последен ден: преди {date} (спиране на приема)",
-  "restDurationRangeEditSheetTodayPillNumber": "Днес ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Днес: {before} → {after}"
 }

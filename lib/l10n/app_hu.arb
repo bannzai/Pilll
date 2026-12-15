@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap · folytatás: {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Utolsó nap: legkésőbb tegnap",
   "pauseLastDateLimitBeforeNextPause": "Utolsó nap: {date} előtt (szüneteltet)",
-  "restDurationRangeEditSheetTodayPillNumber": "Ma ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Ma: {before} → {after}"
 }

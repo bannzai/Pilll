@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस · {resumeDate} पासून पुन्हा",
   "pauseLastDateLimitIsYesterday": "शेवटचा दिवस: कालपर्यंत",
   "pauseLastDateLimitBeforeNextPause": "शेवटचा दिवस: {date} पूर्वी (सेवन विराम)",
-  "restDurationRangeEditSheetTodayPillNumber": "आज ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}"
 }

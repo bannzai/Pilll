@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ସେବନ ବିରତି: {days} ଦିନ · {resumeDate}ରୁ ପୁଣି",
   "pauseLastDateLimitIsYesterday": "ଶେଷ ଦିନ: ଗତକାଲି ପର୍ଯ୍ୟନ୍ତ",
   "pauseLastDateLimitBeforeNextPause": "ଶେଷ ଦିନ: {date} ପୂର୍ବରୁ (ସେବନ ବିରତି)",
-  "restDurationRangeEditSheetTodayPillNumber": "ଆଜି ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ଆଜି: {before} → {after}"
 }

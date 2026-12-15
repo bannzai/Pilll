@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
   "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)",
-  "restDurationRangeEditSheetTodayPillNumber": "Այսօր ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Այսօր: {before} → {after}"
 }

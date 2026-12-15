@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün · {resumeDate} yenidən qəbul",
   "pauseLastDateLimitIsYesterday": "Son gün: dünənədək",
   "pauseLastDateLimitBeforeNextPause": "Son gün: {date}-dən əvvəl (Həb qəbuluna fasilə)",
-  "restDurationRangeEditSheetTodayPillNumber": "Bu gün ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Bu gün: {before} → {after}"
 }

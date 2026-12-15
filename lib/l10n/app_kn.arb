@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ಮಾತ್ರೆ ವಿರಾಮ: {days} ದಿನಗಳು · {resumeDate} ರಿಂದ ಮತ್ತೆ",
   "pauseLastDateLimitIsYesterday": "ಕೊನೆಯ ದಿನ: ನಿನ್ನೆಯವರೆಗೆ",
   "pauseLastDateLimitBeforeNextPause": "ಕೊನೆಯ ದಿನ: {date}ರ ಮೊದಲು (ಮಾತ್ರೆ ವಿರಾಮ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ಇಂದು ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ಇಂದು: {before} → {after}"
 }

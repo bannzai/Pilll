@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Paghinto sa pag-inom: {days} araw · balik-inom sa {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
   "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (paghinto sa pag-inom)",
-  "restDurationRangeEditSheetTodayPillNumber": "Ngayon ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Ngayon: {before} → {after}"
 }

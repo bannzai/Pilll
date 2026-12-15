@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. · відновлення {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Останній день: до вчора",
   "pauseLastDateLimitBeforeNextPause": "Останній день: до {date} (призупинення)",
-  "restDurationRangeEditSheetTodayPillNumber": "Сьогодні ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Сьогодні: {before} → {after}"
 }

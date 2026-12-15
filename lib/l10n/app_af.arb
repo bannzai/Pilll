@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
   "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)",
-  "restDurationRangeEditSheetTodayPillNumber": "Vandag ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Vandag: {before} → {after}"
 }

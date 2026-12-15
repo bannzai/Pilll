@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिन · {resumeDate} देखि फेरि",
   "pauseLastDateLimitIsYesterday": "अन्तिम दिन: हिजोसम्म",
   "pauseLastDateLimitBeforeNextPause": "अन्तिम दिन: {date} अघि (सेवन विराम)",
-  "restDurationRangeEditSheetTodayPillNumber": "आज ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}"
 }

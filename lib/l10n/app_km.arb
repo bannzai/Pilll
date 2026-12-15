@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ · លេបវិញនៅ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "ថ្ងៃចុងក្រោយ៖ ត្រឹមម្សិលមិញ",
   "pauseLastDateLimitBeforeNextPause": "ថ្ងៃចុងក្រោយ៖ មុន {date} (ផ្អាកការលេបថ្នាំ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ថ្ងៃនេះ ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ថ្ងៃនេះ: {before} → {after}"
 }

@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pristabdymas: {days} d. · atnaujinama {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Paskutinė diena: iki vakar",
   "pauseLastDateLimitBeforeNextPause": "Paskutinė diena: iki {date} (pristabdymas)",
-  "restDurationRangeEditSheetTodayPillNumber": "Šiandien ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Šiandien: {before} → {after}"
 }

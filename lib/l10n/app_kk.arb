@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн · қайта қабылдау {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Соңғы күн: кешеге дейін",
   "pauseLastDateLimitBeforeNextPause": "Соңғы күн: {date} алдында (кідіріс)",
-  "restDurationRangeEditSheetTodayPillNumber": "Бүгін ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Бүгін: {before} → {after}"
 }

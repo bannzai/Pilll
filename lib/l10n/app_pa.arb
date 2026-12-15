@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ · {resumeDate} ਤੋਂ ਮੁੜ",
   "pauseLastDateLimitIsYesterday": "ਆਖਰੀ ਦਿਨ: ਕੱਲ੍ਹ ਤੱਕ",
   "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ਅੱਜ ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ਅੱਜ: {before} → {after}"
 }

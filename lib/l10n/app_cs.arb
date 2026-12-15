@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pozastavení užívání: {days} dní · obnovení {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Poslední den: do včerejška",
   "pauseLastDateLimitBeforeNextPause": "Poslední den: před {date} (pozastavení užívání)",
-  "restDurationRangeEditSheetTodayPillNumber": "Dnes ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Dnes: {before} → {after}"
 }

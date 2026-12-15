@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
   "pauseLastDateLimitIsYesterday": "آخری دن: کل تک",
   "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
-  "restDurationRangeEditSheetTodayPillNumber": "آج ({today}): {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "آج: {before} ← {after}"
 }

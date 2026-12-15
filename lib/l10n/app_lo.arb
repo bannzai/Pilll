@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "ຢຸດກິນຢາຊົ່ວຄາວ: {days} ວັນ · ກິນຄືນ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "ວັນສຸດທ້າຍ: ບໍ່ເກີນມື້ວານ",
   "pauseLastDateLimitBeforeNextPause": "ວັນສຸດທ້າຍ: ກ່ອນ {date} (ຢຸດກິນຢາຊົ່ວຄາວ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ມື້ນີ້ ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ມື້ນີ້: {before} → {after}"
 }

@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari · mula semula {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Hari terakhir: selewatnya semalam",
   "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda pengambilan pil)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hari ini ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}"
 }

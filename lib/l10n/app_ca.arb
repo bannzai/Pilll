@@ -600,5 +600,5 @@
   "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
   "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)",
-  "restDurationRangeEditSheetTodayPillNumber": "Avui ({today}): {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Avui: {before} → {after}"
 }
