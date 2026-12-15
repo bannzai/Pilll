@@ -9,7 +9,8 @@
 #   workflow のパスを省くとリポジトリの .github/workflows/flutter-deploy.yml を読む。
 #   別のパスを渡すと、変更前の版や壊した版にこのテストを当てられる。
 # 必要なコマンド: bash・yq (mikefarah/yq v4)・jq
-# exit code: 0 は全件成功、1 は 1 件以上失敗、2 は前提 (コマンド・step) が揃わない
+# exit code: 0 は全件成功、1 は 1 件以上失敗 (job に通知の step の run が無い・run が `${{ }}` の式を含む時を含む)、
+#   2 は前提 (コマンド・workflow のファイル・workflow の env の SLACK_NOTIFY_CHANNEL) が揃わない
 set -u
 
 workflow="${1:-$(cd "$(dirname "$0")" && pwd)/../../workflows/flutter-deploy.yml}"
