@@ -20,13 +20,9 @@ import 'package:pilll/utils/local_notification.dart';
 /// 今飲んでいるシートの今日の番号が変わる。その時に服用記録を残すと飲んでいないピルが服用済みの表示になり、
 /// 消すと服用記録そのものが失われるため、どちらに倒しても当人の記録と食い違う。
 /// この判断は owner が https://github.com/bannzai/Pilll/pull/2038 で行った。
-/// ユーザーから問い合わせがあり、どうしても取り除きたい時は、この行の変更で開始日と終了日を同じ日にして
-/// 期間を 0 日にする操作を案内する (RestDurationRangeEditSheet は同じ日を開始日と服用再開日に選べる)。
-/// 案内できるのは、現在のピルシートグループにある終了日が決まった期間だけ。
-/// 服用お休み中 (終了日が無い) の期間は単一日付の DatePicker で開始日しか変えられず、
-/// 前回のピルシートグループの期間は同じ日の範囲を保存時のエラーにしている
-/// (restDurationRangeErrorMessageForBeforePillSheetGroup) ため、0 日にできない。
-/// 0 日にした時も後続のピルシートの開始日は同じ理由でずれるので、その点も合わせて伝える。
+/// 以前は取り除きたい時の案内として、開始日と終了日を同じ日にして期間を 0 日にする操作を使っていたが、
+/// 終了済みの期間は RestDurationRangeEditSheet で最後に休む日を選ぶ形にしたため、0 日にはできなくなった
+/// (問い合わせで多い「最後に休んだ日を終了日に選ぶ」選び間違いを防ぐことを優先した。2026-12 オーナー判断)。
 class ChangeManualRestDuration extends HookConsumerWidget {
   final RestDuration restDuration;
   final PillSheetGroup pillSheetGroup;

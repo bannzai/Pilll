@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Velg startdato for inntakspause",
   "selectPauseEndDateAsResumeDate": "Sluttdato = start på p-piller igjen",
-  "pauseResumeDateLimitIsToday": "Starte igjen: senest i dag",
-  "pauseResumeDateLimitBeforeNextPause": "Start igjen innen {date} (inntakspause)",
   "pauseStartDate": "Startdato for inntakspause",
   "pauseEndDate": "Sluttdato for inntakspause",
   "endPillSheet": "Pillebrett avsluttet",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Svar ut fra hvor mange dager som har gått siden slutten av pillepausen før du startet på brettet",
   "yazFlexNextInputIsRestDuration": "Deretter kan du legge inn forrige pillepause",
   "maintenanceDefaultMessage": "Appen er under vedlikehold\nVent litt\nog prøv igjen",
-  "restDurationRangeEditSheetResumeDateLabel": "Dag for å starte igjen",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Velg en dag for å starte igjen på eller etter startdatoen for inntakspausen",
   "restDurationRangeEditSheetRestDayLabel": "Dag i inntakspausen",
-  "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Inntakspause: 0 dager"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Siste dag i inntakspausen",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Velg en siste dag på eller etter startdatoen for inntakspausen",
+  "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager · starter igjen {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Siste dag: senest i går",
+  "pauseLastDateLimitBeforeNextPause": "Siste dag: før {date} (inntakspause)"
 }

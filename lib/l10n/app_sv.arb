@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Välj startdatum för pausen",
   "selectPauseEndDateAsResumeDate": "Slutdatum = börja ta p-piller igen",
-  "pauseResumeDateLimitIsToday": "Börja ta igen: senast i dag",
-  "pauseResumeDateLimitBeforeNextPause": "Återuppta senast {date} (paus)",
   "pauseStartDate": "Startdatum för pausen",
   "pauseEndDate": "Slutdatum för pausen",
   "endPillSheet": "Avslutad p-pillerkarta",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Svara utifrån hur många dagar som gått sedan uppehållet före kartans start tog slut",
   "yazFlexNextInputIsRestDuration": "Därefter kan du ange ditt senaste uppehåll med p-piller",
   "maintenanceDefaultMessage": "Appen underhålls just nu\nVänta en stund\noch försök igen",
-  "restDurationRangeEditSheetResumeDateLabel": "Dag att börja igen",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Välj en dag att börja igen på eller efter pausens startdatum",
   "restDurationRangeEditSheetRestDayLabel": "Pausdag",
-  "restDurationRangeEditSheetSummary": "Paus: {days} dagar ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Paus: 0 dagar"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Sista dag i pausen",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Välj en sista dag på eller efter pausens startdatum",
+  "restDurationRangeEditSheetSummary": "Paus: {days} dagar · börja igen {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Sista dag: senast i går",
+  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)"
 }

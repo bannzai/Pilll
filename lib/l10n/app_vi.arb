@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Số {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Chọn ngày bắt đầu tạm ngừng uống thuốc",
   "selectPauseEndDateAsResumeDate": "Ngày kết thúc = ngày uống lại thuốc",
-  "pauseResumeDateLimitIsToday": "Ngày uống lại: chậm nhất hôm nay",
-  "pauseResumeDateLimitBeforeNextPause": "Uống lại muộn nhất {date} (tạm ngừng uống thuốc)",
   "pauseStartDate": "Ngày bắt đầu tạm ngừng uống thuốc",
   "pauseEndDate": "Ngày kết thúc tạm ngừng uống thuốc",
   "endPillSheet": "Vỉ thuốc đã dùng hết",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Vui lòng trả lời dựa trên số ngày đã qua kể từ khi kết thúc đợt nghỉ thuốc trước khi bắt đầu vỉ thuốc",
   "yazFlexNextInputIsRestDuration": "Tiếp theo, vui lòng nhập đợt nghỉ thuốc trước đó",
   "maintenanceDefaultMessage": "Ứng dụng đang được bảo trì\nVui lòng đợi một lát\nrồi thử lại",
-  "restDurationRangeEditSheetResumeDateLabel": "Ngày uống lại",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vui lòng chọn ngày uống lại trùng hoặc sau ngày bắt đầu tạm ngừng uống thuốc",
   "restDurationRangeEditSheetRestDayLabel": "Ngày tạm ngừng uống thuốc",
-  "restDurationRangeEditSheetSummary": "Tạm ngừng uống thuốc: {days} ngày ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Tạm ngừng uống thuốc: 0 ngày"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ngày cuối tạm ngừng uống thuốc",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vui lòng chọn ngày cuối vào hoặc sau ngày bắt đầu tạm ngừng",
+  "restDurationRangeEditSheetSummary": "Tạm ngừng uống thuốc: {days} ngày · uống lại từ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Ngày cuối: chậm nhất hôm qua",
+  "pauseLastDateLimitBeforeNextPause": "Ngày cuối: trước {date} (tạm ngừng uống thuốc)"
 }

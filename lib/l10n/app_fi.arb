@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nro {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Valitse taukotilan alkamispäivä",
   "selectPauseEndDateAsResumeDate": "Päättymispäivä = jatka pillereitä",
-  "pauseResumeDateLimitIsToday": "Jatkamispäivä: viimeistään tänään",
-  "pauseResumeDateLimitBeforeNextPause": "Jatka viimeistään {date} (taukotila)",
   "pauseStartDate": "Taukotilan alkamispäivä",
   "pauseEndDate": "Taukotilan päättymispäivä",
   "endPillSheet": "Pilleriliuska käytetty loppuun",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Vastaa sen mukaan, montako päivää on kulunut ennen liuskan aloittamista pidetyn taukojakson päättymisestä",
   "yazFlexNextInputIsRestDuration": "Seuraavaksi voit lisätä edellisen taukojakson",
   "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen",
-  "restDurationRangeEditSheetResumeDateLabel": "Jatkamispäivä",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Valitse jatkamispäiväksi taukotilan alkamispäivä tai sitä myöhäisempi päivä",
   "restDurationRangeEditSheetRestDayLabel": "Taukotilan päivä",
-  "restDurationRangeEditSheetSummary": "Taukotila: {days} päivää ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Taukotila: 0 päivää"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Taukotilan viimeinen päivä",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Valitse viimeiseksi päiväksi taukotilan alkamispäivä tai sitä myöhäisempi päivä",
+  "restDurationRangeEditSheetSummary": "Taukotila: {days} päivää · jatko {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Viimeinen päivä: viimeistään eilen",
+  "pauseLastDateLimitBeforeNextPause": "Viimeinen päivä: ennen {date} (taukotila)"
 }

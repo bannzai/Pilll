@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "бр. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Избор на датум за почеток на прекин",
   "selectPauseEndDateAsResumeDate": "Краен датум = повторно земање",
-  "pauseResumeDateLimitIsToday": "Повторно до денес",
-  "pauseResumeDateLimitBeforeNextPause": "Продолжете до {date} (прекин)",
   "pauseStartDate": "Датум на почеток на прекин",
   "pauseEndDate": "Датум на завршување на прекин",
   "endPillSheet": "Крај на блистер",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Ве молиме, одговорете според бројот на денови од крајот на пауза пред почетокот на блистерот",
   "yazFlexNextInputIsRestDuration": "Следно, внесете ја претходната пауза во земањето таблета",
   "maintenanceDefaultMessage": "Апликацијата моментално е на одржување\nПочекајте малку\nпа обидете се повторно",
-  "restDurationRangeEditSheetResumeDateLabel": "Ден на повторно земање",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Ве молиме, изберете ден на повторно земање на датумот на почеток на прекинот или подоцна",
   "restDurationRangeEditSheetRestDayLabel": "Ден на прекин",
-  "restDurationRangeEditSheetSummary": "Прекин: {days} дена ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Прекин: 0 дена"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последен ден на прекинот",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Изберете последен ден на или по датумот на почеток на прекинот",
+  "restDurationRangeEditSheetSummary": "Прекин: {days} дена · повторно од {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
+  "pauseLastDateLimitBeforeNextPause": "Последен ден: пред {date} (прекин)"
 }

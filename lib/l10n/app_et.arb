@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "nr {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Vali võtmise pausi alguskuupäev",
   "selectPauseEndDateAsResumeDate": "Lõppkuupäev = pilli jätkamine",
-  "pauseResumeDateLimitIsToday": "Uuesti alustamine: kuni täna",
-  "pauseResumeDateLimitBeforeNextPause": "Jätka hiljemalt {date} (võtmise paus)",
   "pauseStartDate": "Võtmise pausi alguskuupäev",
   "pauseEndDate": "Võtmise pausi lõppkuupäev",
   "endPillSheet": "Pillileht on lõpetatud",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Vasta selle järgi, mitu päeva on möödunud enne pillilehe alustamist olnud pillipausi lõpust",
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
   "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
-  "restDurationRangeEditSheetResumeDateLabel": "Uuesti alustamise päev",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vali uuesti alustamise päevaks võtmise pausi alguskuupäev või hilisem päev",
   "restDurationRangeEditSheetRestDayLabel": "Võtmise pausi päev",
-  "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Võtmise paus: 0 päeva"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Võtmise pausi viimane päev",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vali viimaseks päevaks võtmise pausi alguskuupäev või hilisem päev",
+  "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva · uuesti alates {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Viimane päev: kuni eile",
+  "pauseLastDateLimitBeforeNextPause": "Viimane päev: enne {date} (võtmise paus)"
 }

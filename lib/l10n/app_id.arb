@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nomor {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Pilih tanggal mulai jeda minum",
   "selectPauseEndDateAsResumeDate": "Tanggal akhir = mulai minum pil lagi",
-  "pauseResumeDateLimitIsToday": "Mulai lagi sampai hari ini",
-  "pauseResumeDateLimitBeforeNextPause": "Lanjut paling lambat {date} (jeda minum)",
   "pauseStartDate": "Tanggal mulai jeda minum",
   "pauseEndDate": "Tanggal akhir jeda minum",
   "endPillSheet": "Strip pil sudah habis",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Jawab berdasarkan jumlah hari sejak berakhirnya jeda sebelum lembar pil dimulai",
   "yazFlexNextInputIsRestDuration": "Selanjutnya, masukkan jeda minum pil sebelumnya",
   "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi",
-  "restDurationRangeEditSheetResumeDateLabel": "Hari mulai lagi",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Pilih hari mulai lagi pada atau setelah tanggal mulai jeda minum",
   "restDurationRangeEditSheetRestDayLabel": "Hari jeda minum",
-  "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Jeda minum: 0 hari"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Hari terakhir jeda minum",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pilih hari terakhir pada atau setelah tanggal mulai jeda minum",
+  "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari · mulai lagi {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Hari terakhir: sampai kemarin",
+  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda minum)"
 }

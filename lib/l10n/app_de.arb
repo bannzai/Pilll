@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Startdatum der Pillenpause auswählen",
   "selectPauseEndDateAsResumeDate": "Enddatum = wieder Pille nehmen",
-  "pauseResumeDateLimitIsToday": "Wiederbeginn: bis heute",
-  "pauseResumeDateLimitBeforeNextPause": "Neustart bis {date} (Pillenpause)",
   "pauseStartDate": "Startdatum der Pillenpause",
   "pauseEndDate": "Enddatum der Pillenpause",
   "endPillSheet": "Pillenblister aufgebraucht",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Bitte antworte anhand der Tage seit dem Ende der Einnahmepause vor Beginn des Blisters",
   "yazFlexNextInputIsRestDuration": "Als Nächstes gibst du deine letzte Einnahmepause ein",
   "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut",
-  "restDurationRangeEditSheetResumeDateLabel": "Wiederbeginn",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wähle für den Wiederbeginn bitte das Startdatum der Pillenpause oder ein späteres Datum",
   "restDurationRangeEditSheetRestDayLabel": "Tag der Pillenpause",
-  "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pillenpause: 0 Tage"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Letzter Tag der Pillenpause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähle als letzten Tag bitte das Startdatum der Pillenpause oder ein späteres Datum",
+  "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage · Wiederbeginn am {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Letzter Tag: bis gestern",
+  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)"
 }

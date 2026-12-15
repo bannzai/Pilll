@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "លេខ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "សូមជ្រើសរើសថ្ងៃចាប់ផ្តើមផ្អាកការលេបថ្នាំ",
   "selectPauseEndDateAsResumeDate": "ថ្ងៃបញ្ចប់ = ថ្ងៃចាប់ផ្តើមលេបថ្នាំវិញ",
-  "pauseResumeDateLimitIsToday": "ថ្ងៃចាប់ផ្តើមលេបវិញ៖ ត្រឹមថ្ងៃនេះ",
-  "pauseResumeDateLimitBeforeNextPause": "បន្តលេបត្រឹម {date} (ផ្អាកការលេបថ្នាំ)",
   "pauseStartDate": "ថ្ងៃចាប់ផ្តើមផ្អាកការលេបថ្នាំ",
   "pauseEndDate": "កាលបរិច្ឆេទបញ្ចប់ការផ្អាកការលេបថ្នាំ",
   "endPillSheet": "បញ្ចប់បន្ទះថ្នាំគ្រាប់",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "សូមឆ្លើយដោយផ្អែកលើចំនួនថ្ងៃដែលបានកន្លងផុតចាប់ពីពេលបញ្ចប់ការផ្អាកលេបថ្នាំ មុនពេលចាប់ផ្តើមបន្ទះថ្នាំ",
   "yazFlexNextInputIsRestDuration": "បន្ទាប់ សូមបញ្ចូលរយៈពេលផ្អាកលេបថ្នាំលើកមុន",
   "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត",
-  "restDurationRangeEditSheetResumeDateLabel": "ថ្ងៃចាប់ផ្តើមលេបវិញ",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "សូមជ្រើសរើសថ្ងៃចាប់ផ្តើមលេបវិញ នៅថ្ងៃចាប់ផ្តើមផ្អាកការលេបថ្នាំ ឬក្រោយនោះ",
   "restDurationRangeEditSheetRestDayLabel": "ថ្ងៃផ្អាកការលេបថ្នាំ",
-  "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "ផ្អាកការលេបថ្នាំ៖ 0 ថ្ងៃ"
+  "restDurationRangeEditSheetLastPauseDateLabel": "ថ្ងៃចុងក្រោយនៃការផ្អាកការលេបថ្នាំ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "សូមជ្រើសរើសថ្ងៃចុងក្រោយនៅថ្ងៃចាប់ផ្តើមផ្អាក ឬក្រោយនោះ",
+  "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ · លេបវិញនៅ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "ថ្ងៃចុងក្រោយ៖ ត្រឹមម្សិលមិញ",
+  "pauseLastDateLimitBeforeNextPause": "ថ្ងៃចុងក្រោយ៖ មុន {date} (ផ្អាកការលេបថ្នាំ)"
 }

@@ -23,137 +23,99 @@ import '../../../../../../helper/fake.dart';
 import '../../../../../../helper/mock.mocks.dart';
 
 void main() {
-  group("#restDurationRangeEditSheetDayState", () {
-    test("お休み開始日は休む日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-07"),
+  group("#restDurationRangeEditSheetIsRestDay", () {
+    // 12/7 から 12/10 まで休む
+    bool isRestDay({required DateTime date}) =>
+        restDurationRangeEditSheetIsRestDay(
+          date: date,
           beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        RestDurationRangeEditSheetDayState.rest,
-      );
-    });
-
-    test("お休み開始日の前日は期間の外になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-06"),
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        RestDurationRangeEditSheetDayState.outside,
-      );
-    });
-
-    test("服用再開日の前日は休む日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-10"),
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        RestDurationRangeEditSheetDayState.rest,
-      );
-    });
-
-    test("服用再開日は休む日ではなく服用再開日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-11"),
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        RestDurationRangeEditSheetDayState.resume,
-      );
-    });
-
-    test("服用再開日の翌日は期間の外になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-12"),
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        RestDurationRangeEditSheetDayState.outside,
-      );
-    });
-
-    test("お休み開始日と服用再開日が同じ日 (0日のお休み) は、その日が服用再開日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-07"),
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-07"),
-        ),
-        RestDurationRangeEditSheetDayState.resume,
-      );
-    });
-
-    test("月をまたぐ期間で、前の月の末日と次の月の初日はどちらも休む日になる", () {
-      for (final date in [
-        DateTime.parse("2026-11-30"),
-        DateTime.parse("2026-12-01")
-      ]) {
-        expect(
-          restDurationRangeEditSheetDayState(
-            date: date,
-            beginDate: DateTime.parse("2026-11-29"),
-            resumeDate: DateTime.parse("2026-12-02"),
-          ),
-          RestDurationRangeEditSheetDayState.rest,
-          reason: date.toIso8601String(),
+          lastPauseDate: DateTime.parse("2026-12-10"),
         );
-      }
-    });
 
-    test("年をまたぐ期間で、12/31 は休む日、服用再開日の 1/1 は服用再開日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2026-12-31"),
-          beginDate: DateTime.parse("2026-12-30"),
-          resumeDate: DateTime.parse("2027-01-01"),
-        ),
-        RestDurationRangeEditSheetDayState.rest,
-      );
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2027-01-01"),
-          beginDate: DateTime.parse("2026-12-30"),
-          resumeDate: DateTime.parse("2027-01-01"),
-        ),
-        RestDurationRangeEditSheetDayState.resume,
-      );
+    test("お休み開始日の前日は休む日ではない", () {
+      expect(isRestDay(date: DateTime.parse("2026-12-06")), isFalse);
     });
-
-    test("うるう年の 2/29 は、3/1 に服用再開する期間の休む日になる", () {
-      expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime.parse("2028-02-29"),
-          beginDate: DateTime.parse("2028-02-27"),
-          resumeDate: DateTime.parse("2028-03-01"),
-        ),
-        RestDurationRangeEditSheetDayState.rest,
-      );
+    test("お休み開始日は休む日", () {
+      expect(isRestDay(date: DateTime.parse("2026-12-07")), isTrue);
     });
-
-    test("時刻を含む日付でも、日付だけで比べる", () {
+    test("服用お休み最終日は休む日", () {
+      expect(isRestDay(date: DateTime.parse("2026-12-10")), isTrue);
+    });
+    test("服用お休み最終日の翌日 (服用再開日) は休む日ではない", () {
+      expect(isRestDay(date: DateTime.parse("2026-12-11")), isFalse);
+    });
+    test("時刻が含まれていても日付で判定する", () {
+      expect(isRestDay(date: DateTime(2026, 12, 10, 23, 59)), isTrue);
+    });
+    test("お休み開始日と服用お休み最終日が同じ日 (1日のお休み) なら、その日だけが休む日", () {
       expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime(2026, 12, 7),
-          beginDate: DateTime(2026, 12, 7, 23, 59),
-          resumeDate: DateTime(2026, 12, 11, 8, 30),
-        ),
-        RestDurationRangeEditSheetDayState.rest,
-      );
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-07"),
+              beginDate: DateTime.parse("2026-12-07"),
+              lastPauseDate: DateTime.parse("2026-12-07")),
+          isTrue);
       expect(
-        restDurationRangeEditSheetDayState(
-          date: DateTime(2026, 12, 11),
-          beginDate: DateTime(2026, 12, 7, 23, 59),
-          resumeDate: DateTime(2026, 12, 11, 8, 30),
-        ),
-        RestDurationRangeEditSheetDayState.resume,
-      );
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-08"),
+              beginDate: DateTime.parse("2026-12-07"),
+              lastPauseDate: DateTime.parse("2026-12-07")),
+          isFalse);
+    });
+    test("最後に休む日がお休み開始日より前 (保存済みの0日のお休み) なら、どの日も休む日ではない", () {
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-07"),
+              beginDate: DateTime.parse("2026-12-07"),
+              lastPauseDate: DateTime.parse("2026-12-06")),
+          isFalse);
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-06"),
+              beginDate: DateTime.parse("2026-12-07"),
+              lastPauseDate: DateTime.parse("2026-12-06")),
+          isFalse);
+    });
+    test("月をまたぐお休みは、前の月の末日も次の月の1日も休む日", () {
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-11-30"),
+              beginDate: DateTime.parse("2026-11-29"),
+              lastPauseDate: DateTime.parse("2026-12-02")),
+          isTrue);
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-01"),
+              beginDate: DateTime.parse("2026-11-29"),
+              lastPauseDate: DateTime.parse("2026-12-02")),
+          isTrue);
+    });
+    test("年をまたぐお休みは、12/31 も 1/1 も休む日", () {
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2026-12-31"),
+              beginDate: DateTime.parse("2026-12-30"),
+              lastPauseDate: DateTime.parse("2027-01-01")),
+          isTrue);
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2027-01-01"),
+              beginDate: DateTime.parse("2026-12-30"),
+              lastPauseDate: DateTime.parse("2027-01-01")),
+          isTrue);
+    });
+    test("うるう年の 2/29 まで休むと、2/29 は休む日で 3/1 は休む日ではない", () {
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2028-02-29"),
+              beginDate: DateTime.parse("2028-02-27"),
+              lastPauseDate: DateTime.parse("2028-02-29")),
+          isTrue);
+      expect(
+          restDurationRangeEditSheetIsRestDay(
+              date: DateTime.parse("2028-03-01"),
+              beginDate: DateTime.parse("2028-02-27"),
+              lastPauseDate: DateTime.parse("2028-02-29")),
+          isFalse);
     });
   });
 
@@ -166,116 +128,114 @@ void main() {
       Intl.defaultLocale = 'ja';
     });
 
-    test("お休み開始日が上限と同じ日で、服用再開日がそれより後なら保存できる", () {
+    test("お休み開始日が上限と同じ日で、服用お休み最終日がそれ以降なら保存できる", () {
       expect(
         restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-          beginDateLimit: DateTime.parse("2026-12-07"),
-        ),
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-10"),
+            beginDateLimit: DateTime.parse("2026-12-07")),
         isNull,
+      );
+    });
+
+    test("お休み開始日と服用お休み最終日が同じ日 (1日のお休み) なら保存できる", () {
+      expect(
+        restDurationRangeEditSheetErrorText(
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-07"),
+            beginDateLimit: DateTime.parse("2026-12-13")),
+        isNull,
+      );
+    });
+
+    test("服用お休み最終日がお休み開始日の前日 (保存済みの0日のお休み) なら、最終日のエラーを返す", () {
+      expect(
+        restDurationRangeEditSheetErrorText(
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-06"),
+            beginDateLimit: DateTime.parse("2026-12-13")),
+        L.restDurationRangeEditSheetLastPauseDateBeforeBeginDate,
       );
     });
 
     test("お休み開始日が上限の翌日なら、上限の日付を含むエラーを返す", () {
       expect(
         restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-08"),
-          resumeDate: DateTime.parse("2026-12-11"),
-          beginDateLimit: DateTime.parse("2026-12-07"),
-        ),
+            beginDate: DateTime.parse("2026-12-08"),
+            lastPauseDate: DateTime.parse("2026-12-10"),
+            beginDateLimit: DateTime.parse("2026-12-07")),
         L.pauseStartDateMustBeOnOrBefore("12/7(月)"),
       );
     });
 
-    test("上限に時刻が含まれていても、日付だけで比べる", () {
+    test("上限に時刻が含まれていても、日付で比べる", () {
       expect(
         restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-          beginDateLimit: DateTime(2026, 12, 7, 0, 0, 1),
-        ),
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-10"),
+            beginDateLimit: DateTime(2026, 12, 7, 0, 1)),
         isNull,
       );
     });
 
-    test("服用再開日がお休み開始日と同じ日 (0日のお休み) なら保存できる", () {
+    test("2つのエラーが重なる時は、お休み開始日の上限のエラーを返す", () {
       expect(
         restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-07"),
-          beginDateLimit: DateTime.parse("2026-12-10"),
-        ),
-        isNull,
-      );
-    });
-
-    test("服用再開日がお休み開始日の前日なら、服用再開日のエラーを返す", () {
-      expect(
-        restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-06"),
-          beginDateLimit: DateTime.parse("2026-12-10"),
-        ),
-        L.restDurationRangeEditSheetResumeDateBeforeBeginDate,
-      );
-    });
-
-    test("お休み開始日が上限を超え、服用再開日もお休み開始日より前の時は、お休み開始日のエラーを先に返す", () {
-      expect(
-        restDurationRangeEditSheetErrorText(
-          beginDate: DateTime.parse("2026-12-12"),
-          resumeDate: DateTime.parse("2026-12-11"),
-          beginDateLimit: DateTime.parse("2026-12-07"),
-        ),
+            beginDate: DateTime.parse("2026-12-09"),
+            lastPauseDate: DateTime.parse("2026-12-08"),
+            beginDateLimit: DateTime.parse("2026-12-07")),
         L.pauseStartDateMustBeOnOrBefore("12/7(月)"),
       );
     });
   });
 
   group("#restDurationRangeEditSheetIsSelectable", () {
-    // お休み開始日 12/7、選べる最初の日 12/1、お休み開始日の上限 12/13、服用再開日の上限 12/14
+    // お休み開始日 12/7、選べる最初の日 12/1、お休み開始日の上限 12/13、服用お休み最終日の上限 12/14
     bool isSelectable(
-            {required DateTime date, required bool isEditingResumeDate}) =>
+            {required DateTime date, required bool isEditingLastPauseDate}) =>
         restDurationRangeEditSheetIsSelectable(
           date: date,
-          isEditingResumeDate: isEditingResumeDate,
+          isEditingLastPauseDate: isEditingLastPauseDate,
           beginDate: DateTime.parse("2026-12-07"),
           firstDate: DateTime.parse("2026-12-01"),
           beginDateLimit: DateTime.parse("2026-12-13"),
-          lastDate: DateTime.parse("2026-12-14"),
+          lastPauseDateLimit: DateTime.parse("2026-12-14"),
         );
 
-    group("服用再開日を選んでいる時", () {
+    group("服用お休み最終日を選んでいる時", () {
       test("お休み開始日の前日は選べない", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-06"), isEditingResumeDate: true),
+                date: DateTime.parse("2026-12-06"),
+                isEditingLastPauseDate: true),
             isFalse);
       });
-      test("お休み開始日と同じ日 (0日のお休み) は選べる", () {
+      test("お休み開始日と同じ日 (1日のお休み) は選べる", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-07"), isEditingResumeDate: true),
+                date: DateTime.parse("2026-12-07"),
+                isEditingLastPauseDate: true),
             isTrue);
       });
-      test("服用再開日の上限の日は選べる", () {
+      test("服用お休み最終日の上限の日は選べる", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-14"), isEditingResumeDate: true),
+                date: DateTime.parse("2026-12-14"),
+                isEditingLastPauseDate: true),
             isTrue);
       });
-      test("服用再開日の上限の翌日は選べない", () {
+      test("服用お休み最終日の上限の翌日は選べない", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-15"), isEditingResumeDate: true),
+                date: DateTime.parse("2026-12-15"),
+                isEditingLastPauseDate: true),
             isFalse);
       });
       test("時刻が含まれていても日付で判定する", () {
         expect(
             isSelectable(
                 date: DateTime(2026, 12, 14, 23, 59),
-                isEditingResumeDate: true),
+                isEditingLastPauseDate: true),
             isTrue);
       });
     });
@@ -284,62 +244,67 @@ void main() {
       test("選べる最初の日の前日は選べない", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-11-30"), isEditingResumeDate: false),
+                date: DateTime.parse("2026-11-30"),
+                isEditingLastPauseDate: false),
             isFalse);
       });
       test("選べる最初の日は選べる", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-01"), isEditingResumeDate: false),
+                date: DateTime.parse("2026-12-01"),
+                isEditingLastPauseDate: false),
             isTrue);
       });
       test("お休み開始日の上限の日は選べる", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-13"), isEditingResumeDate: false),
+                date: DateTime.parse("2026-12-13"),
+                isEditingLastPauseDate: false),
             isTrue);
       });
       test("お休み開始日の上限の翌日は選べない", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-14"), isEditingResumeDate: false),
+                date: DateTime.parse("2026-12-14"),
+                isEditingLastPauseDate: false),
             isFalse);
       });
-      group("後に次の服用お休みがあり、お休み開始日の上限が服用再開日の上限より後になる時", () {
-        // 次の服用お休みが 12/15 から始まり服用再開日の上限は 12/15、お休み開始日の上限は 12/21
+      group("後に次の服用お休みがあり、お休み開始日の上限が服用お休み最終日の上限より後になる時", () {
+        // 次の服用お休みが 12/15 から始まり服用お休み最終日の上限は 12/15、お休み開始日の上限は 12/21
         bool isSelectableWithNextRestDuration({required DateTime date}) =>
             restDurationRangeEditSheetIsSelectable(
               date: date,
-              isEditingResumeDate: false,
+              isEditingLastPauseDate: false,
               beginDate: DateTime.parse("2026-12-07"),
               firstDate: DateTime.parse("2026-12-01"),
               beginDateLimit: DateTime.parse("2026-12-21"),
-              lastDate: DateTime.parse("2026-12-15"),
+              lastPauseDateLimit: DateTime.parse("2026-12-15"),
             );
 
-        test("服用再開日の上限の日は、0日のお休みにできるため選べる", () {
+        test("服用お休み最終日の上限の日は、1日のお休みにできるため選べる", () {
           expect(
               isSelectableWithNextRestDuration(
                   date: DateTime.parse("2026-12-15")),
               isTrue);
         });
-        test("服用再開日の上限の翌日は、選べる服用再開日が無くなるため選べない", () {
+        test("服用お休み最終日の上限の翌日は、選べる服用お休み最終日が無くなるため選べない", () {
           expect(
               isSelectableWithNextRestDuration(
                   date: DateTime.parse("2026-12-16")),
               isFalse);
         });
-        test("お休み開始日の上限の日でも、服用再開日の上限より後なら選べない", () {
+        test("お休み開始日の上限の日でも、服用お休み最終日の上限より後なら選べない", () {
           expect(
               isSelectableWithNextRestDuration(
                   date: DateTime.parse("2026-12-21")),
               isFalse);
         });
       });
-      test("服用再開日より後の日も、上限までなら選べる (選んだ後に保存できない理由を出す)", () {
+      test("服用お休み最終日より後の日も、上限までなら選べる (選んだ後に保存できない理由を出す)", () {
         expect(
             isSelectable(
-                date: DateTime.parse("2026-12-12"), isEditingResumeDate: false),
+                date: DateTime.parse("2026-12-12"),
+                isEditingLastPauseDate: false),
             isTrue);
       });
     });
@@ -358,19 +323,19 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(2),
           beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
+          lastPauseDate: DateTime.parse("2026-12-10"),
         ),
         (startColumn: 1, columnCount: 4),
       );
     });
 
-    test("服用再開日がある列には帯を引かない (服用再開日が週の最初の日なら、その週には帯が無い)", () {
+    test("最後に休む日が前の週の最後の日なら、その週には帯が無い", () {
       expect(
         restDurationRangeEditSheetRestBandColumns(
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(2),
           beginDate: DateTime.parse("2026-12-01"),
-          resumeDate: DateTime.parse("2026-12-06"),
+          lastPauseDate: DateTime.parse("2026-12-05"),
         ),
         isNull,
       );
@@ -382,7 +347,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(1),
           beginDate: DateTime.parse("2026-12-04"),
-          resumeDate: DateTime.parse("2026-12-08"),
+          lastPauseDate: DateTime.parse("2026-12-07"),
         ),
         (startColumn: 5, columnCount: 2),
       );
@@ -391,7 +356,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(2),
           beginDate: DateTime.parse("2026-12-04"),
-          resumeDate: DateTime.parse("2026-12-08"),
+          lastPauseDate: DateTime.parse("2026-12-07"),
         ),
         (startColumn: 0, columnCount: 2),
       );
@@ -403,7 +368,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(1),
           beginDate: DateTime.parse("2026-11-29"),
-          resumeDate: DateTime.parse("2026-12-03"),
+          lastPauseDate: DateTime.parse("2026-12-02"),
         ),
         (startColumn: 2, columnCount: 2),
       );
@@ -415,7 +380,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(1),
           beginDate: DateTime.parse("2026-11-29"),
-          resumeDate: DateTime.parse("2026-12-01"),
+          lastPauseDate: DateTime.parse("2026-11-30"),
         ),
         isNull,
       );
@@ -429,7 +394,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: lastLine.dateRangeOfLine(lastLine.weeklineCount()),
           beginDate: DateTime.parse("2026-12-30"),
-          resumeDate: DateTime.parse("2027-01-03"),
+          lastPauseDate: DateTime.parse("2027-01-02"),
         ),
         (startColumn: 3, columnCount: 2),
       );
@@ -443,14 +408,14 @@ void main() {
                   firstWeekday: Weekday.Sunday)
               .dateRangeOfLine(1),
           beginDate: DateTime.parse("2026-12-30"),
-          resumeDate: DateTime.parse("2027-01-03"),
+          lastPauseDate: DateTime.parse("2027-01-02"),
         ),
         // 2027年1月1日は金曜日
         (startColumn: 5, columnCount: 2),
       );
     });
 
-    test("うるう年の 2/29 まで休み 3/1 に服用再開すると、2月の最後の行は 2/29 まで帯を引く", () {
+    test("うるう年の 2/29 まで休むと、2月の最後の行は 2/29 まで帯を引く", () {
       final calculator = WeekCalendarDateRangeCalculator(DateTime(2028, 2),
           firstWeekday: Weekday.Sunday);
       expect(
@@ -458,7 +423,7 @@ void main() {
           month: DateTime(2028, 2),
           weekDateRange: calculator.dateRangeOfLine(calculator.weeklineCount()),
           beginDate: DateTime.parse("2028-02-28"),
-          resumeDate: DateTime.parse("2028-03-01"),
+          lastPauseDate: DateTime.parse("2028-02-29"),
         ),
         // 2028年2月27日は日曜日なので、最後の行は 2/27〜2/29
         (startColumn: 1, columnCount: 2),
@@ -474,19 +439,19 @@ void main() {
                   firstWeekday: Weekday.Monday)
               .dateRangeOfLine(2),
           beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
+          lastPauseDate: DateTime.parse("2026-12-10"),
         ),
         (startColumn: 0, columnCount: 4),
       );
     });
 
-    test("0日のお休みには帯を引かない", () {
+    test("最後に休む日がお休み開始日より前 (保存済みの0日のお休み) なら帯を引かない", () {
       expect(
         restDurationRangeEditSheetRestBandColumns(
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(2),
           beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-07"),
+          lastPauseDate: DateTime.parse("2026-12-06"),
         ),
         isNull,
       );
@@ -498,7 +463,7 @@ void main() {
           month: DateTime(2026, 12),
           weekDateRange: sundayFirstLine(2),
           beginDate: DateTime(2026, 12, 7, 23, 59),
-          resumeDate: DateTime(2026, 12, 11, 0, 1),
+          lastPauseDate: DateTime(2026, 12, 10, 0, 1),
         ),
         (startColumn: 1, columnCount: 4),
       );
@@ -506,73 +471,57 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetSummary", () {
-    test("休む最後の日は服用再開日の前日になる", () {
+    test("休む日数はお休み開始日から服用お休み最終日までを数え、服用再開日は最終日の翌日になる", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-11"),
-        ),
-        L.restDurationRangeEditSheetSummary("4", "12/7", "12/10"),
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-10")),
+        L.restDurationRangeEditSheetSummary("4", "12/11"),
       );
     });
 
-    test("1日だけのお休みは、休む最初の日と最後の日が同じ日になる", () {
+    test("お休み開始日と服用お休み最終日が同じ日なら、1日のお休みで翌日に服用再開する", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-08"),
-        ),
-        L.restDurationRangeEditSheetSummary("1", "12/7", "12/7"),
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-07")),
+        L.restDurationRangeEditSheetSummary("1", "12/8"),
       );
     });
 
-    test("お休み開始日と服用再開日が同じ日なら、0日のお休みの文を返す", () {
+    test("月末まで休むと、次の月の1日に服用再開する", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2026-12-07"),
-          resumeDate: DateTime.parse("2026-12-07"),
-        ),
-        L.restDurationRangeEditSheetSummaryZeroDays,
+            beginDate: DateTime.parse("2026-11-28"),
+            lastPauseDate: DateTime.parse("2026-11-30")),
+        L.restDurationRangeEditSheetSummary("3", "12/1"),
       );
     });
 
-    test("月をまたぐ時は、休む最後の日が前の月の末日になる", () {
+    test("12/31 まで休むと、1/1 に服用再開する", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2026-11-28"),
-          resumeDate: DateTime.parse("2026-12-01"),
-        ),
-        L.restDurationRangeEditSheetSummary("3", "11/28", "11/30"),
+            beginDate: DateTime.parse("2026-12-30"),
+            lastPauseDate: DateTime.parse("2026-12-31")),
+        L.restDurationRangeEditSheetSummary("2", "1/1"),
       );
     });
 
-    test("年をまたぐ時は、休む最後の日が 12/31 になる", () {
+    test("うるう年は 2/29 も休む日に数え、3/1 に服用再開する", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2026-12-30"),
-          resumeDate: DateTime.parse("2027-01-01"),
-        ),
-        L.restDurationRangeEditSheetSummary("2", "12/30", "12/31"),
+            beginDate: DateTime.parse("2028-02-27"),
+            lastPauseDate: DateTime.parse("2028-02-29")),
+        L.restDurationRangeEditSheetSummary("3", "3/1"),
       );
     });
 
-    test("うるう年は、3/1 に服用再開すると休む最後の日が 2/29 になり日数にも含まれる", () {
+    test("うるう年でない年は 2/28 まで休むと 3/1 に服用再開する", () {
       expect(
         restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2028-02-27"),
-          resumeDate: DateTime.parse("2028-03-01"),
-        ),
-        L.restDurationRangeEditSheetSummary("3", "2/27", "2/29"),
-      );
-    });
-
-    test("うるう年でない年は、3/1 に服用再開すると休む最後の日が 2/28 になる", () {
-      expect(
-        restDurationRangeEditSheetSummary(
-          beginDate: DateTime.parse("2027-02-27"),
-          resumeDate: DateTime.parse("2027-03-01"),
-        ),
-        L.restDurationRangeEditSheetSummary("2", "2/27", "2/28"),
+            beginDate: DateTime.parse("2027-02-27"),
+            lastPauseDate: DateTime.parse("2027-02-28")),
+        L.restDurationRangeEditSheetSummary("2", "3/1"),
       );
     });
   });
@@ -651,9 +600,11 @@ void main() {
           isNotNull);
     });
 
-    testWidgets("服用再開日がお休み開始日より前の期間を開くと、保存ボタンが押せない", (tester) async {
+    testWidgets(
+        "保存済みの0日のお休み (お休み開始日と服用再開日が同じ日) を開くと、最後に休む日が開始日より前になり保存ボタンが押せない",
+        (tester) async {
       final fixture = finishedRestDurationFixture(
-          beginDate: DateTime.parse("2026-12-12"),
+          beginDate: DateTime.parse("2026-12-11"),
           endDate: DateTime.parse("2026-12-11"));
       await tester.pumpWidget(
         ProviderScope(

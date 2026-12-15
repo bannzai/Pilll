@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Kies de startdatum van de innamepauze",
   "selectPauseEndDateAsResumeDate": "Einddatum = weer beginnen met de pil",
-  "pauseResumeDateLimitIsToday": "Weer beginnen: uiterlijk vandaag",
-  "pauseResumeDateLimitBeforeNextPause": "Hervat uiterlijk {date} (innamepauze)",
   "pauseStartDate": "Startdatum van de innamepauze",
   "pauseEndDate": "Einddatum van de innamepauze",
   "endPillSheet": "Pillenstrip is op",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Beantwoord de vraag op basis van het aantal dagen sinds de stopweek vóór de start van de strip eindigde",
   "yazFlexNextInputIsRestDuration": "Hierna kun je je vorige stopweek invullen",
   "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw",
-  "restDurationRangeEditSheetResumeDateLabel": "Herstartdag",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Kies een herstartdag op of na de startdatum van de innamepauze",
   "restDurationRangeEditSheetRestDayLabel": "Dag van de innamepauze",
-  "restDurationRangeEditSheetSummary": "Innamepauze: {days} dagen ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Innamepauze: 0 dagen"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Laatste dag van de innamepauze",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Kies een laatste dag op of na de startdatum van de innamepauze",
+  "restDurationRangeEditSheetSummary": "Innamepauze: {days} dagen · herstart op {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Laatste dag: uiterlijk gisteren",
+  "pauseLastDateLimitBeforeNextPause": "Laatste dag: vóór {date} (innamepauze)"
 }

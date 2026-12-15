@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Alege data de la care vrei să întrerupi administrarea",
   "selectPauseEndDateAsResumeDate": "Data de sfârșit = reiei pilula",
-  "pauseResumeDateLimitIsToday": "Reluarea pilulei: până azi",
-  "pauseResumeDateLimitBeforeNextPause": "Reia până la {date} (întrerupere)",
   "pauseStartDate": "Data de început a întreruperii",
   "pauseEndDate": "Data de încheiere a întreruperii",
   "endPillSheet": "Blister terminat",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Răspunde în funcție de câte zile au trecut de la sfârșitul pauzei dinaintea începerii blisterului",
   "yazFlexNextInputIsRestDuration": "Apoi, introdu pauza anterioară de la administrarea pilulei",
   "maintenanceDefaultMessage": "Aplicația este în mentenanță\nAșteaptă puțin\nși încearcă din nou",
-  "restDurationRangeEditSheetResumeDateLabel": "Ziua reluării",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Alege o zi a reluării egală sau ulterioară datei de început a întreruperii",
   "restDurationRangeEditSheetRestDayLabel": "Zi de întrerupere",
-  "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Întrerupere: 0 zile"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ultima zi de întrerupere",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Alege o ultimă zi egală sau ulterioară datei de început a întreruperii",
+  "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile · reluare pe {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Ultima zi: până ieri",
+  "pauseLastDateLimitBeforeNextPause": "Ultima zi: înainte de {date} (întrerupere)"
 }

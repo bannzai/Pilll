@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Αρ. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Επιλέξτε ημερομηνία έναρξης της παύσης",
   "selectPauseEndDateAsResumeDate": "Λήξη = επανέναρξη λήψης",
-  "pauseResumeDateLimitIsToday": "Επανέναρξη λήψης: έως σήμερα",
-  "pauseResumeDateLimitBeforeNextPause": "Επανέναρξη έως {date} (παύση)",
   "pauseStartDate": "Ημερομηνία έναρξης της παύσης",
   "pauseEndDate": "Ημερομηνία λήξης της παύσης",
   "endPillSheet": "Η καρτέλα χαπιών ολοκληρώθηκε",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Απαντήστε με βάση πόσες ημέρες έχουν περάσει από τότε που τελείωσε το διάλειμμα πριν ξεκινήσετε την καρτέλα",
   "yazFlexNextInputIsRestDuration": "Στη συνέχεια, θα καταχωρίσετε το προηγούμενο διάλειμμα από τα χάπια",
   "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά",
-  "restDurationRangeEditSheetResumeDateLabel": "Ημέρα επανέναρξης",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Επιλέξτε ημέρα επανέναρξης ίδια ή μεταγενέστερη της ημερομηνίας έναρξης της παύσης",
   "restDurationRangeEditSheetRestDayLabel": "Ημέρα παύσης",
-  "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Παύση: 0 ημέρες"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Τελευταία ημέρα παύσης",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Επιλέξτε τελευταία ημέρα ίδια ή μεταγενέστερη της ημερομηνίας έναρξης της παύσης",
+  "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες · επανέναρξη στις {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Τελευταία ημέρα: έως χθες",
+  "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)"
 }

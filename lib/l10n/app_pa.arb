@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "ਗੋਲੀ ਨੰਬਰ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਤਾਰੀਖ ਚੁਣੋ",
   "selectPauseEndDateAsResumeDate": "ਆਖਰੀ ਤਾਰੀਖ = ਮੁੜ ਗੋਲੀ ਲੈਣ ਦਾ ਦਿਨ",
-  "pauseResumeDateLimitIsToday": "ਮੁੜ ਗੋਲੀ ਲੈਣ ਦਾ ਦਿਨ: ਅੱਜ ਤੱਕ",
-  "pauseResumeDateLimitBeforeNextPause": "{date} ਤੱਕ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
   "pauseStartDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ",
   "pauseEndDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਖ਼ਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ",
   "endPillSheet": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਖ਼ਤਮ ਹੋ ਗਈ",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਵਾਲਾ ਵਿਰਾਮ ਖ਼ਤਮ ਹੋਏ ਕਿੰਨੇ ਦਿਨ ਹੋਏ ਹਨ, ਉਸ ਦੇ ਆਧਾਰ ’ਤੇ ਕਿਰਪਾ ਕਰਕੇ ਜਵਾਬ ਦਿਓ",
   "yazFlexNextInputIsRestDuration": "ਅਗਲੇ ਪੰਨੇ ’ਤੇ ਗੋਲੀ ਲੈਣ ਦਾ ਪਿਛਲਾ ਵਿਰਾਮ ਦਰਜ ਕੀਤਾ ਜਾਵੇਗਾ",
   "maintenanceDefaultMessage": "ਐਪ ਵਿੱਚ ਇਸ ਵੇਲੇ ਰੱਖ-ਰਖਾਅ ਦਾ ਕੰਮ ਚੱਲ ਰਿਹਾ ਹੈ\nਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮਾਂ ਉਡੀਕ ਕਰੋ\nਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-  "restDurationRangeEditSheetResumeDateLabel": "ਮੁੜ ਗੋਲੀ ਲੈਣ ਦਾ ਦਿਨ",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ਕਿਰਪਾ ਕਰਕੇ ਮੁੜ ਲੈਣ ਦਾ ਦਿਨ ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਦਾ ਚੁਣੋ",
   "restDurationRangeEditSheetRestDayLabel": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦਾ ਦਿਨ",
-  "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: 0 ਦਿਨ"
+  "restDurationRangeEditSheetLastPauseDateLabel": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦਾ ਆਖਰੀ ਦਿਨ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਦਾ ਦਿਨ ਆਖਰੀ ਦਿਨ ਵਜੋਂ ਚੁਣੋ",
+  "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ · {resumeDate} ਤੋਂ ਮੁੜ",
+  "pauseLastDateLimitIsYesterday": "ਆਖਰੀ ਦਿਨ: ਕੱਲ੍ਹ ਤੱਕ",
+  "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)"
 }

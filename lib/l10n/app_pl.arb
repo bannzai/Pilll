@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Wybierz datę, od której chcesz wstrzymać przyjmowanie",
   "selectPauseEndDateAsResumeDate": "Data końca = powrót do tabletek",
-  "pauseResumeDateLimitIsToday": "Wznowienie brania: do dziś",
-  "pauseResumeDateLimitBeforeNextPause": "Wznów do {date} (wstrzymanie)",
   "pauseStartDate": "Data rozpoczęcia wstrzymania",
   "pauseEndDate": "Data zakończenia wstrzymania",
   "endPillSheet": "blist zużyty",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Odpowiedz na podstawie liczby dni od końca przerwy przed rozpoczęciem blistra",
   "yazFlexNextInputIsRestDuration": "Następnie wpisz poprzednią przerwę w przyjmowaniu tabletek",
   "maintenanceDefaultMessage": "Trwa konserwacja aplikacji\nPoczekaj chwilę\ni spróbuj ponownie",
-  "restDurationRangeEditSheetResumeDateLabel": "Dzień wznowienia",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wybierz dzień wznowienia w dniu rozpoczęcia wstrzymania lub później",
   "restDurationRangeEditSheetRestDayLabel": "Dzień wstrzymania",
-  "restDurationRangeEditSheetSummary": "Wstrzymanie: {days} dni ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Wstrzymanie: 0 dni"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ostatni dzień wstrzymania",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wybierz ostatni dzień w dniu rozpoczęcia wstrzymania lub później",
+  "restDurationRangeEditSheetSummary": "Wstrzymanie: {days} dni · wznowienie {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Ostatni dzień: do wczoraj",
+  "pauseLastDateLimitBeforeNextPause": "Ostatni dzień: przed {date} (wstrzymanie)"
 }

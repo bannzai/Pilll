@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "rhif {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Dewiswch ddyddiad dechrau'r oedi",
   "selectPauseEndDateAsResumeDate": "Dyddiad gorffen = ailgychwyn y bilsen",
-  "pauseResumeDateLimitIsToday": "Ailddechrau cymryd: hyd heddiw",
-  "pauseResumeDateLimitBeforeNextPause": "Ailddechrau erbyn {date} (oedi)",
   "pauseStartDate": "Dyddiad dechrau'r oedi",
   "pauseEndDate": "Dyddiad gorffen yr oedi",
   "endPillSheet": "Stribed pils wedi gorffen",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Atebwch yn ôl nifer y diwrnodau ers i'r seibiant cyn dechrau'r stribed pils ddod i ben",
   "yazFlexNextInputIsRestDuration": "Nesaf, byddwch yn nodi eich seibiant blaenorol",
   "maintenanceDefaultMessage": "Mae'r ap wrthi'n cael ei gynnal a'i gadw\nArhoswch ychydig, os gwelwch yn dda\nac yna rhowch gynnig arall arni",
-  "restDurationRangeEditSheetResumeDateLabel": "Diwrnod ailddechrau",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Dewiswch ddiwrnod ailddechrau ar ddyddiad dechrau'r oedi neu wedi hynny",
   "restDurationRangeEditSheetRestDayLabel": "Diwrnod oedi",
-  "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Oedi: 0 diwrnod"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Diwrnod olaf yr oedi",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Dewiswch ddiwrnod olaf ar ddyddiad dechrau'r oedi neu wedi hynny",
+  "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod · ailddechrau ar {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Diwrnod olaf: hyd ddoe",
+  "pauseLastDateLimitBeforeNextPause": "Diwrnod olaf: cyn {date} (oedi)"
 }

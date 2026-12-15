@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "หมายเลข {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "เลือกวันที่เริ่มหยุดกินยาชั่วคราว",
   "selectPauseEndDateAsResumeDate": "วันสิ้นสุด = วันกลับมาทานยา",
-  "pauseResumeDateLimitIsToday": "วันเริ่มทานยาอีกครั้ง: ไม่เกินวันนี้",
-  "pauseResumeDateLimitBeforeNextPause": "กลับมาทานภายใน {date} (หยุดกินยาชั่วคราว)",
   "pauseStartDate": "วันที่เริ่มหยุดกินยาชั่วคราว",
   "pauseEndDate": "วันที่สิ้นสุดการหยุดกินยาชั่วคราว",
   "endPillSheet": "แผงยาหมดแล้ว",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "กรุณาตอบตามจำนวนวันที่ผ่านไปนับจากช่วงหยุดยาก่อนเริ่มแผงยาสิ้นสุดลงค่ะ",
   "yazFlexNextInputIsRestDuration": "ถัดไปจะให้กรอกช่วงหยุดยาครั้งก่อนค่ะ",
   "maintenanceDefaultMessage": "ขณะนี้แอปกำลังปิดปรับปรุงค่ะ\nกรุณารอสักครู่\nแล้วลองอีกครั้งนะคะ",
-  "restDurationRangeEditSheetResumeDateLabel": "วันเริ่มทานยาอีกครั้ง",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "กรุณาเลือกวันเริ่มทานยาอีกครั้งเป็นวันที่เริ่มหยุดกินยาชั่วคราวหรือหลังจากนั้นค่ะ",
   "restDurationRangeEditSheetRestDayLabel": "วันหยุดกินยาชั่วคราว",
-  "restDurationRangeEditSheetSummary": "หยุดกินยาชั่วคราว {days} วัน ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "หยุดกินยาชั่วคราว 0 วัน"
+  "restDurationRangeEditSheetLastPauseDateLabel": "วันสุดท้ายของการหยุดกินยาชั่วคราว",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "โปรดเลือกวันสุดท้ายในวันที่เริ่มหยุดหรือหลังจากนั้น",
+  "restDurationRangeEditSheetSummary": "หยุดกินยาชั่วคราว {days} วัน · ทานต่อ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "วันสุดท้าย: ไม่เกินเมื่อวาน",
+  "pauseLastDateLimitBeforeNextPause": "วันสุดท้าย: ก่อน {date} (หยุดกินยาชั่วคราว)"
 }

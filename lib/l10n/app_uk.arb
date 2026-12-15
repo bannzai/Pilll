@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Виберіть дату початку призупинення прийому",
   "selectPauseEndDateAsResumeDate": "Кінець = відновлення прийому",
-  "pauseResumeDateLimitIsToday": "Відновлення прийому: до сьогодні",
-  "pauseResumeDateLimitBeforeNextPause": "Відновити до {date} (призупинення)",
   "pauseStartDate": "Дата початку призупинення",
   "pauseEndDate": "Дата завершення призупинення",
   "endPillSheet": "Блістер закінчився",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Будь ласка, дайте відповідь з огляду на кількість днів від завершення перерви перед початком блістера",
   "yazFlexNextInputIsRestDuration": "Далі вкажіть попередню перерву в прийомі пігулок",
   "maintenanceDefaultMessage": "Зараз у застосунку тривають технічні роботи\nБудь ласка, трохи зачекайте\nі спробуйте ще раз",
-  "restDurationRangeEditSheetResumeDateLabel": "День відновлення прийому",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Будь ласка, виберіть день відновлення в дату початку призупинення або пізніше",
   "restDurationRangeEditSheetRestDayLabel": "День призупинення",
-  "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Призупинення: 0 дн."
+  "restDurationRangeEditSheetLastPauseDateLabel": "Останній день призупинення",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Виберіть останній день не раніше дати початку призупинення",
+  "restDurationRangeEditSheetSummary": "Призупинення: {days} дн. · відновлення {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Останній день: до вчора",
+  "pauseLastDateLimitBeforeNextPause": "Останній день: до {date} (призупинення)"
 }

@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Blg. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Piliin ang petsa ng simula ng pause",
   "selectPauseEndDateAsResumeDate": "Wakas = balik sa pag-inom",
-  "pauseResumeDateLimitIsToday": "Balik-inom hanggang ngayon",
-  "pauseResumeDateLimitBeforeNextPause": "Ituloy sa {date} (pause)",
   "pauseStartDate": "Petsa ng simula ng pause",
   "pauseEndDate": "Petsa ng pagtatapos ng pause",
   "endPillSheet": "Naubos na ang pakete ng pildoras",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Pakisagot ayon sa bilang ng mga araw mula nang matapos ang pahinga bago ninyo sinimulan ang pakete ng pildoras",
   "yazFlexNextInputIsRestDuration": "Susunod, ilalagay po ninyo ang nakaraang pahinga",
   "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit",
-  "restDurationRangeEditSheetResumeDateLabel": "Araw ng balik-inom",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Pakipili po ang araw ng balik-inom na kapareho o pagkatapos ng petsa ng simula ng pause",
   "restDurationRangeEditSheetRestDayLabel": "Araw ng pause",
-  "restDurationRangeEditSheetSummary": "Pause: {days} araw ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pause: 0 araw"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Huling araw ng pause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pakipili po ang huling araw na kapareho o pagkatapos ng petsa ng simula ng pause",
+  "restDurationRangeEditSheetSummary": "Pause: {days} araw · balik-inom sa {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
+  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (pause)"
 }

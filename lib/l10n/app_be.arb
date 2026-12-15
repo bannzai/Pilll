@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Выберыце дату пачатку прыпыну",
   "selectPauseEndDateAsResumeDate": "Дата канца = аднаўленне прыёму",
-  "pauseResumeDateLimitIsToday": "Аднаўленне прыёму: да сёння",
-  "pauseResumeDateLimitBeforeNextPause": "Аднавіць да {date} (прыпын)",
   "pauseStartDate": "Дата пачатку прыпыну",
   "pauseEndDate": "Дата заканчэння прыпыну",
   "endPillSheet": "Блістар скончыўся",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Калі ласка, адкажыце з улікам колькасці дзён пасля таго, як скончыўся перапын перад пачаткам блістара",
   "yazFlexNextInputIsRestDuration": "Далей вы ўвядзіце звесткі пра папярэдні перапын",
   "maintenanceDefaultMessage": "Зараз у праграме праводзіцца абслугоўванне\nКалі ласка, пачакайце крыху\nі паспрабуйце яшчэ раз",
-  "restDurationRangeEditSheetResumeDateLabel": "Дзень аднаўлення прыёму",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Калі ласка, выберыце дзень аднаўлення ў дзень пачатку прыпыну або пазней",
   "restDurationRangeEditSheetRestDayLabel": "Дзень прыпыну",
-  "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Прыпын: 0 дзён"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Апошні дзень прыпыну",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Калі ласка, выберыце апошні дзень у дзень пачатку прыпыну або пазней",
+  "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён · аднаўленне {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Апошні дзень: да ўчора",
+  "pauseLastDateLimitBeforeNextPause": "Апошні дзень: да {date} (прыпын)"
 }

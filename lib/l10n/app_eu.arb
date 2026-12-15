@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}.→{afterDisplayNumberSettingEndPillNumber}. pilula",
   "selectPauseStartDate": "Aukeratu etenaldiaren hasiera-data",
   "selectPauseEndDateAsResumeDate": "Amaiera = pilula berriz hartzea",
-  "pauseResumeDateLimitIsToday": "Berriz hartzeko eguna: gaur arte",
-  "pauseResumeDateLimitBeforeNextPause": "Berriz hasi {date}rako (etenaldi)",
   "pauseStartDate": "Etenaldiaren hasiera-data",
   "pauseEndDate": "Etenaldiaren amaiera-data",
   "endPillSheet": "Pilula-blisterra amaituta",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Erantzun, mesedez, pilula-orria hasi aurreko atsedenaldia amaitu zenetik igarotako egunen arabera",
   "yazFlexNextInputIsRestDuration": "Hurrengo urratsean aurreko atsedenaldia sartuko duzu",
   "maintenanceDefaultMessage": "Aplikazioa mantentze-lanetan dago\nItxaron pixka bat\neta saiatu berriro",
-  "restDurationRangeEditSheetResumeDateLabel": "Berriz hartzeko eguna",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat berriz hartzeko egun gisa",
   "restDurationRangeEditSheetRestDayLabel": "Etenaldiko eguna",
-  "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Etenaldia: 0 egun"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Etenaldiaren azken eguna",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat azken egun gisa",
+  "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun · berriz {resumeDate}(e)tik",
+  "pauseLastDateLimitIsYesterday": "Azken eguna: atzo arte",
+  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)"
 }

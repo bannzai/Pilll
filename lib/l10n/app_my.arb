@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "နံပါတ် {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "ခေတ္တရပ်နားမည့် စတင်ရက်ကို ရွေးချယ်ပါ",
   "selectPauseEndDateAsResumeDate": "ပြီးဆုံးရက် = ဆေးပြန်သောက်မည့်ရက်",
-  "pauseResumeDateLimitIsToday": "ဆေးပြန်သောက်မည့်နေ့: ယနေ့အထိ",
-  "pauseResumeDateLimitBeforeNextPause": "{date} အထိ ပြန်သောက်ပါ (ခေတ္တရပ်နား)",
   "pauseStartDate": "ခေတ္တရပ်နား စတင်သည့်ရက်",
   "pauseEndDate": "ခေတ္တရပ်နား ပြီးဆုံးမည့်ရက်",
   "endPillSheet": "ဆေးပြားကတ် ပြီးဆုံးခြင်း",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "ဆေးကတ် မစတင်မီက ဆေးနားရက် ပြီးဆုံးပြီးနောက် ဘယ်နှရက် ကြာပြီလဲဆိုတာကို အခြေခံပြီး ဖြေပေးပါ",
   "yazFlexNextInputIsRestDuration": "နောက်တစ်ဆင့်မှာ ယခင် ဆေးနားရက်ကို ထည့်သွင်းပါမယ်",
   "maintenanceDefaultMessage": "အက်ပ်ကို ယခု ပြုပြင်ထိန်းသိမ်းနေပါတယ်\nခဏစောင့်ပြီးမှ\nထပ်မံကြိုးစားကြည့်ပါ",
-  "restDurationRangeEditSheetResumeDateLabel": "ဆေးပြန်သောက်မည့်နေ့",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ဆေးပြန်သောက်မည့်နေ့ကို ခေတ္တရပ်နား စတင်သည့်ရက် သို့မဟုတ် ထို့နောက်ရက်ကို ရွေးပါ",
   "restDurationRangeEditSheetRestDayLabel": "ခေတ္တရပ်နားသည့်နေ့",
-  "restDurationRangeEditSheetSummary": "ခေတ္တရပ်နား: {days} ရက် ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "ခေတ္တရပ်နား: 0 ရက်"
+  "restDurationRangeEditSheetLastPauseDateLabel": "ခေတ္တရပ်နား နောက်ဆုံးနေ့",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "နောက်ဆုံးနေ့ကို ခေတ္တရပ်နား စတင်သည့်ရက် သို့မဟုတ် ၎င်းနောက်ပိုင်းရက်ကို ရွေးပါ",
+  "restDurationRangeEditSheetSummary": "ခေတ္တရပ်နား: {days} ရက် · {resumeDate} တွင် ပြန်သောက်",
+  "pauseLastDateLimitIsYesterday": "နောက်ဆုံးနေ့: မနေ့အထိ",
+  "pauseLastDateLimitBeforeNextPause": "နောက်ဆုံးနေ့: {date} မတိုင်မီ (ခေတ္တရပ်နား)"
 }

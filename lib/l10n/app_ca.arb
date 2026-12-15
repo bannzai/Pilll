@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→núm. {afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Tria la data d'inici de la pausa",
   "selectPauseEndDateAsResumeDate": "Data final = reprendre la píndola",
-  "pauseResumeDateLimitIsToday": "Reprendre la píndola: fins avui",
-  "pauseResumeDateLimitBeforeNextPause": "Reprèn fins al {date} (pausa)",
   "pauseStartDate": "Data d’inici de la pausa",
   "pauseEndDate": "Data de finalització de la pausa",
   "endPillSheet": "Blíster acabat",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Respon segons els dies que han passat des que va acabar el descans anterior a l’inici del blíster",
   "yazFlexNextInputIsRestDuration": "A continuació, introduiràs el descans anterior",
   "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
-  "restDurationRangeEditSheetResumeDateLabel": "Dia de represa",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Tria un dia de represa igual o posterior a la data d’inici de la pausa",
   "restDurationRangeEditSheetRestDayLabel": "Dia de pausa",
-  "restDurationRangeEditSheetSummary": "Pausa: {days} dies ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pausa: 0 dies"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Últim dia de pausa",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Tria un últim dia igual o posterior a la data d’inici de la pausa",
+  "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
+  "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)"
 }

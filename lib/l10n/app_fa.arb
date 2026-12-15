@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "شمارهٔ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "تاریخ شروع توقف موقت مصرف را انتخاب کنید",
   "selectPauseEndDateAsResumeDate": "تاریخ پایان = شروع دوباره قرص",
-  "pauseResumeDateLimitIsToday": "روز شروع دوباره: تا امروز",
-  "pauseResumeDateLimitBeforeNextPause": "شروع دوباره تا {date} (توقف موقت مصرف)",
   "pauseStartDate": "تاریخ شروع توقف موقت مصرف",
   "pauseEndDate": "تاریخ پایان توقف موقت مصرف",
   "endPillSheet": "ورق قرص تمام شد",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "لطفاً بر اساس تعداد روزهایی که از پایان وقفه پیش از شروع ورق قرص گذشته است پاسخ دهید",
   "yazFlexNextInputIsRestDuration": "در مرحلهٔ بعد، وقفهٔ قبلی مصرف قرص را وارد می‌کنید",
   "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید",
-  "restDurationRangeEditSheetResumeDateLabel": "روز شروع دوباره",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "لطفاً روز شروع دوباره را در تاریخ شروع توقف موقت مصرف یا پس از آن انتخاب کنید",
   "restDurationRangeEditSheetRestDayLabel": "روز توقف موقت مصرف",
-  "restDurationRangeEditSheetSummary": "توقف موقت مصرف: {days} روز ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "توقف موقت مصرف: 0 روز"
+  "restDurationRangeEditSheetLastPauseDateLabel": "آخرین روز توقف موقت مصرف",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "لطفاً آخرین روز را در تاریخ شروع توقف موقت مصرف یا پس از آن انتخاب کنید",
+  "restDurationRangeEditSheetSummary": "توقف موقت مصرف: {days} روز · شروع دوباره در {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "آخرین روز: تا دیروز",
+  "pauseLastDateLimitBeforeNextPause": "آخرین روز: پیش از {date} (توقف موقت مصرف)"
 }

@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Izvēlieties lietošanas pauzes sākuma datumu",
   "selectPauseEndDateAsResumeDate": "Beigu datums = atsākt lietošanu",
-  "pauseResumeDateLimitIsToday": "Lietošanas atsākšana: līdz šodienai",
-  "pauseResumeDateLimitBeforeNextPause": "Atsākšana līdz {date} (lietošanas pauze)",
   "pauseStartDate": "Lietošanas pauzes sākuma datums",
   "pauseEndDate": "Lietošanas pauzes beigu datums",
   "endPillSheet": "Tablešu blisteris pabeigts",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Lūdzu, atbildiet, ņemot vērā, cik dienu pagājušas kopš tā pārtraukuma beigām, kas bija pirms plāksnītes sākšanas",
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
   "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
-  "restDurationRangeEditSheetResumeDateLabel": "Lietošanas atsākšanas diena",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Lūdzu, izvēlieties atsākšanas dienu lietošanas pauzes sākuma datumā vai vēlāk",
   "restDurationRangeEditSheetRestDayLabel": "Lietošanas pauzes diena",
-  "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Lietošanas pauze: 0 dienas"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Lietošanas pauzes pēdējā diena",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Izvēlieties pēdējo dienu lietošanas pauzes sākuma datumā vai vēlāk",
+  "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas · atsākšana {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Pēdējā diena: līdz vakardienai",
+  "pauseLastDateLimitBeforeNextPause": "Pēdējā diena: pirms {date} (lietošanas pauze)"
 }

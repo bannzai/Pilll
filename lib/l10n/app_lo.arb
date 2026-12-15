@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "ເລກ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "ກະລຸນາເລືອກວັນເລີ່ມຢຸດກິນຢາຊົ່ວຄາວ",
   "selectPauseEndDateAsResumeDate": "ມື້ສິ້ນສຸດ = ມື້ກັບມາກິນຢາ",
-  "pauseResumeDateLimitIsToday": "ວັນເລີ່ມກິນຢາຄືນ: ບໍ່ເກີນມື້ນີ້",
-  "pauseResumeDateLimitBeforeNextPause": "ກັບມາກິນຢາພາຍໃນ {date} (ຢຸດກິນຢາຊົ່ວຄາວ)",
   "pauseStartDate": "ວັນເລີ່ມຢຸດກິນຢາຊົ່ວຄາວ",
   "pauseEndDate": "ວັນສິ້ນສຸດການຢຸດກິນຢາຊົ່ວຄາວ",
   "endPillSheet": "ແຜງຢາຄຸມໝົດແລ້ວ",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "ກະລຸນາຕອບຕາມຈຳນວນມື້ທີ່ຜ່ານມານັບແຕ່ຊ່ວງພັກຢາກ່ອນເລີ່ມແຜງຢາສິ້ນສຸດລົງ",
   "yazFlexNextInputIsRestDuration": "ຕໍ່ໄປ ກະລຸນາປ້ອນໄລຍະພັກຢາຄັ້ງກ່ອນ",
   "maintenanceDefaultMessage": "ແອັບກຳລັງຢູ່ໃນລະຫວ່າງການບຳລຸງຮັກສາ\nກະລຸນາລໍຖ້າຈັກໜ້ອຍ\nແລ້ວລອງໃໝ່",
-  "restDurationRangeEditSheetResumeDateLabel": "ວັນເລີ່ມກິນຢາຄືນ",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "ກະລຸນາເລືອກວັນເລີ່ມກິນຢາຄືນ ໃນວັນເລີ່ມຢຸດກິນຢາຊົ່ວຄາວ ຫຼືຫຼັງຈາກນັ້ນ",
   "restDurationRangeEditSheetRestDayLabel": "ວັນຢຸດກິນຢາຊົ່ວຄາວ",
-  "restDurationRangeEditSheetSummary": "ຢຸດກິນຢາຊົ່ວຄາວ: {days} ວັນ ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "ຢຸດກິນຢາຊົ່ວຄາວ: 0 ວັນ"
+  "restDurationRangeEditSheetLastPauseDateLabel": "ວັນສຸດທ້າຍຂອງການຢຸດກິນຢາຊົ່ວຄາວ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ກະລຸນາເລືອກວັນສຸດທ້າຍໃນວັນເລີ່ມຢຸດ ຫຼື ຫຼັງຈາກນັ້ນ",
+  "restDurationRangeEditSheetSummary": "ຢຸດກິນຢາຊົ່ວຄາວ: {days} ວັນ · ກິນຄືນ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "ວັນສຸດທ້າຍ: ບໍ່ເກີນມື້ວານ",
+  "pauseLastDateLimitBeforeNextPause": "ວັນສຸດທ້າຍ: ກ່ອນ {date} (ຢຸດກິນຢາຊົ່ວຄາວ)"
 }

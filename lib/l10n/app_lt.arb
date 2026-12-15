@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Pasirinkite datą, nuo kurios norite pristabdyti vartojimą",
   "selectPauseEndDateAsResumeDate": "Pabaiga = vėl gerti",
-  "pauseResumeDateLimitIsToday": "Vartojimo atnaujinimas: iki šiandien",
-  "pauseResumeDateLimitBeforeNextPause": "Atnaujinti iki {date} (pristabdymas)",
   "pauseStartDate": "Pristabdymo pradžios data",
   "pauseEndDate": "Pristabdymo pabaigos data",
   "endPillSheet": "Tablečių plokštelė baigta",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Atsakykite pagal tai, kiek dienų praėjo nuo pertraukos, buvusios prieš pradedant lizdinę plokštelę, pabaigos",
   "yazFlexNextInputIsRestDuration": "Toliau įvesite ankstesnę tablečių vartojimo pertrauką",
   "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą",
-  "restDurationRangeEditSheetResumeDateLabel": "Vartojimo atnaujinimo diena",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Pasirinkite atnaujinimo dieną, sutampančią su pristabdymo pradžios data arba vėlesnę",
   "restDurationRangeEditSheetRestDayLabel": "Pristabdymo diena",
-  "restDurationRangeEditSheetSummary": "Pristabdymas: {days} d. ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pristabdymas: 0 d."
+  "restDurationRangeEditSheetLastPauseDateLabel": "Paskutinė pristabdymo diena",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pasirinkite paskutinę dieną pristabdymo pradžios dieną arba vėliau",
+  "restDurationRangeEditSheetSummary": "Pristabdymas: {days} d. · atnaujinama {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Paskutinė diena: iki vakar",
+  "pauseLastDateLimitBeforeNextPause": "Paskutinė diena: iki {date} (pristabdymas)"
 }

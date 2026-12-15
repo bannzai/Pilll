@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} numara",
   "selectPauseStartDate": "Hap alımına ara vermeye başlayacağınız tarihi seçin",
   "selectPauseEndDateAsResumeDate": "Bitiş tarihi = yeniden başlama günü",
-  "pauseResumeDateLimitIsToday": "Yeniden başlama günü: bugüne kadar",
-  "pauseResumeDateLimitBeforeNextPause": "{date}’e dek sürdürün (ara verme)",
   "pauseStartDate": "Ara verme başlangıç tarihi",
   "pauseEndDate": "Hap alımına ara verme bitiş tarihi",
   "endPillSheet": "Blister tamamlandı",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Lütfen blistere başlamadan önceki ara dönem bittikten sonra kaç gün geçtiğine göre yanıtlayın",
   "yazFlexNextInputIsRestDuration": "Sonraki adımda önceki ara dönemi gireceksiniz",
   "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin",
-  "restDurationRangeEditSheetResumeDateLabel": "Yeniden başlama günü",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Lütfen yeniden başlama günü olarak ara verme başlangıç tarihini veya sonraki bir günü seçin",
   "restDurationRangeEditSheetRestDayLabel": "Ara verme günü",
-  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Ara verme: 0 gün"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ara vermenin son günü",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Son günü ara verme başlangıç tarihinde veya sonrasında seçin",
+  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün · {resumeDate} yeniden başlama",
+  "pauseLastDateLimitIsYesterday": "Son gün: düne kadar",
+  "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)"
 }

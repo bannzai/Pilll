@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} nömrəli həb",
   "selectPauseStartDate": "Həb qəbuluna fasilə üçün başlanğıc tarixini seçin",
   "selectPauseEndDateAsResumeDate": "Bitiş tarixi = həbə başlama günü",
-  "pauseResumeDateLimitIsToday": "Yenidən qəbul günü: bu günədək",
-  "pauseResumeDateLimitBeforeNextPause": "{date}-dək davam edin (Həb qəbuluna fasilə)",
   "pauseStartDate": "Həb qəbuluna fasilə başlanğıc tarixi",
   "pauseEndDate": "Həb qəbuluna fasilənin bitmə tarixi",
   "endPillSheet": "həb blister tamamlandı",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Zəhmət olmasa, həb blisterinə başlamazdan əvvəlki fasilə bitəndən neçə gün keçdiyinə əsasən cavab verin",
   "yazFlexNextInputIsRestDuration": "Növbəti addımda əvvəlki fasilə müddətini daxil edin",
   "maintenanceDefaultMessage": "Tətbiq hazırda texniki xidmətdədir\nZəhmət olmasa, bir az gözləyib\nyenidən cəhd edin",
-  "restDurationRangeEditSheetResumeDateLabel": "Yenidən qəbul günü",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Yenidən qəbul gününü həb qəbuluna fasilənin başlanğıc tarixində və ya ondan sonra seçin",
   "restDurationRangeEditSheetRestDayLabel": "Həb qəbuluna fasilə günü",
-  "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Həb qəbuluna fasilə: 0 gün"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Həb qəbuluna fasilənin son günü",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Son günü həb qəbuluna fasilənin başlanğıc tarixində və ya ondan sonra seçin",
+  "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün · {resumeDate} yenidən qəbul",
+  "pauseLastDateLimitIsYesterday": "Son gün: dünənədək",
+  "pauseLastDateLimitBeforeNextPause": "Son gün: {date}-dən əvvəl (Həb qəbuluna fasilə)"
 }

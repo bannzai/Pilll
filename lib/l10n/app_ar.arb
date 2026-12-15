@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "اختيار تاريخ بدء إيقاف تناول الحبوب",
   "selectPauseEndDateAsResumeDate": "تاريخ الانتهاء = استئناف الحبوب",
-  "pauseResumeDateLimitIsToday": "يوم استئناف الحبوب: حتى اليوم",
-  "pauseResumeDateLimitBeforeNextPause": "استئناف التناول بحلول {date} (إيقاف تناول الحبوب)",
   "pauseStartDate": "تاريخ بدء إيقاف تناول الحبوب",
   "pauseEndDate": "تاريخ انتهاء إيقاف تناول الحبوب",
   "endPillSheet": "انتهى شريط الحبوب",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "يرجى الإجابة حسب عدد الأيام التي مرت منذ انتهاء فترة راحة تناول الحبوب التي سبقت بدء الشريط",
   "yazFlexNextInputIsRestDuration": "بعد ذلك، أدخلي فترة راحة تناول الحبوب السابقة",
   "maintenanceDefaultMessage": "التطبيق قيد الصيانة حاليًا\nيرجى الانتظار قليلًا\nثم المحاولة مرة أخرى",
-  "restDurationRangeEditSheetResumeDateLabel": "يوم استئناف الحبوب",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "يرجى اختيار يوم استئناف في تاريخ بدء إيقاف تناول الحبوب أو بعده",
   "restDurationRangeEditSheetRestDayLabel": "يوم إيقاف تناول الحبوب",
-  "restDurationRangeEditSheetSummary": "إيقاف تناول الحبوب: {days} أيام ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "إيقاف تناول الحبوب: 0 أيام"
+  "restDurationRangeEditSheetLastPauseDateLabel": "آخر يوم في إيقاف تناول الحبوب",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "يرجى اختيار آخر يوم في تاريخ بدء إيقاف تناول الحبوب أو بعده",
+  "restDurationRangeEditSheetSummary": "إيقاف تناول الحبوب: {days} أيام · الاستئناف في {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "آخر يوم: حتى الأمس",
+  "pauseLastDateLimitBeforeNextPause": "آخر يوم: قبل {date} (إيقاف تناول الحبوب)"
 }

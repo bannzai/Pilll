@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "აირჩიეთ მიღების პაუზის დაწყების თარიღი",
   "selectPauseEndDateAsResumeDate": "დასასრული = მიღების განახლება",
-  "pauseResumeDateLimitIsToday": "მიღების განახლება: დღემდე",
-  "pauseResumeDateLimitBeforeNextPause": "განახლება {date}-მდე (მიღების პაუზა)",
   "pauseStartDate": "მიღების პაუზის დაწყების თარიღი",
   "pauseEndDate": "მიღების პაუზის დასრულების თარიღი",
   "endPillSheet": "აბების ბლისტერი დასრულებულია",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "გთხოვთ, უპასუხოთ იმის მიხედვით, რამდენი დღე გავიდა ფირფიტის დაწყებამდე არსებული შესვენების დასრულებიდან",
   "yazFlexNextInputIsRestDuration": "შემდეგ ეტაპზე შეიყვანთ აბების მიღების წინა შესვენების პერიოდს",
   "maintenanceDefaultMessage": "აპლიკაციაში ამჟამად ტექნიკური სამუშაოები მიმდინარეობს\nგთხოვთ, ცოტა ხანს დაელოდოთ\nდა შემდეგ ხელახლა სცადოთ",
-  "restDurationRangeEditSheetResumeDateLabel": "მიღების განახლების დღე",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "გთხოვთ, განახლების დღედ აირჩიოთ მიღების პაუზის დაწყების თარიღი ან უფრო გვიანდელი დღე",
   "restDurationRangeEditSheetRestDayLabel": "მიღების პაუზის დღე",
-  "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "მიღების პაუზა: 0 დღე"
+  "restDurationRangeEditSheetLastPauseDateLabel": "მიღების პაუზის ბოლო დღე",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "გთხოვთ, ბოლო დღედ აირჩიოთ მიღების პაუზის დაწყების თარიღი ან უფრო გვიანი დღე",
+  "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე · განახლება {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "ბოლო დღე: გუშინდლამდე",
+  "pauseLastDateLimitBeforeNextPause": "ბოლო დღე: {date}-მდე (მიღების პაუზა)"
 }

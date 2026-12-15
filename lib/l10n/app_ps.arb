@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "شمېره {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "د لنډمهاله درول د پیل نېټه وټاکئ",
   "selectPauseEndDateAsResumeDate": "د پای نېټه = د ګولۍ بیا پیل",
-  "pauseResumeDateLimitIsToday": "د بیا اخیستلو ورځ: تر نن پورې",
-  "pauseResumeDateLimitBeforeNextPause": "تر {date} پورې بیا پیل (لنډمهاله درول)",
   "pauseStartDate": "د لنډمهاله درول د پیل نېټه",
   "pauseEndDate": "د لنډمهاله درول پای نېټه",
   "endPillSheet": "د ګولیو پاڼه پای ته ورسېده",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "مهرباني وکړئ د ګولیو د پاڼې له پیل مخکې د وقف له پای ته رسېدو راهیسې د تېرو ورځو د شمېر پر بنسټ ځواب ورکړئ",
   "yazFlexNextInputIsRestDuration": "په راتلونکې پاڼه کې به پخوانی وقف ولیکئ",
   "maintenanceDefaultMessage": "اپلېکېشن اوس د ساتنې په حال کې دی\nمهرباني وکړئ لږ صبر وکړئ\nاو بیا هڅه وکړئ",
-  "restDurationRangeEditSheetResumeDateLabel": "د بیا اخیستلو ورځ",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "مهرباني وکړئ د بیا اخیستلو ورځ د لنډمهاله درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
   "restDurationRangeEditSheetRestDayLabel": "د لنډمهاله درول ورځ",
-  "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "لنډمهاله درول: 0 ورځې"
+  "restDurationRangeEditSheetLastPauseDateLabel": "د لنډمهاله درول وروستۍ ورځ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "وروستۍ ورځ د درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
+  "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
+  "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
+  "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)"
 }

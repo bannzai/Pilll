@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Núm. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Escolle a data de inicio da pausa na toma",
   "selectPauseEndDateAsResumeDate": "Data final = retomar a pílula",
-  "pauseResumeDateLimitIsToday": "Retomar a toma: ata hoxe",
-  "pauseResumeDateLimitBeforeNextPause": "Retoma ata o {date} (pausa na toma)",
   "pauseStartDate": "Data de inicio da pausa na toma",
   "pauseEndDate": "Data de fin da pausa na toma",
   "endPillSheet": "Blíster rematado",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Responde segundo os días transcorridos desde que rematou o descanso anterior ao inicio do blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, introducirás o descanso anterior",
   "maintenanceDefaultMessage": "A aplicación está en mantemento\nAgarda un pouco\ne volve tentalo",
-  "restDurationRangeEditSheetResumeDateLabel": "Día para retomar",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Escolle un día para retomar igual ou posterior á data de inicio da pausa na toma",
   "restDurationRangeEditSheetRestDayLabel": "Día de pausa na toma",
-  "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pausa na toma: 0 días"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Último día da pausa na toma",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Escolle un último día igual ou posterior á data de inicio da pausa na toma",
+  "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días · retomar o {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Último día: ata onte",
+  "pauseLastDateLimitBeforeNextPause": "Último día: antes do {date} (pausa na toma)"
 }

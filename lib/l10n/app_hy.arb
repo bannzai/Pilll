@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Ընտրեք ընդունման դադարի մեկնարկի ամսաթիվը",
   "selectPauseEndDateAsResumeDate": "Ավարտ = ընդունման վերսկսում",
-  "pauseResumeDateLimitIsToday": "Ընդունման վերսկսումը՝ մինչև այսօր",
-  "pauseResumeDateLimitBeforeNextPause": "Վերսկսում մինչև {date} (ընդունման դադար)",
   "pauseStartDate": "ընդունման դադարի մեկնարկի ամսաթիվ",
   "pauseEndDate": "ընդունման դադարի ավարտի ամսաթիվ",
   "endPillSheet": "Ավարտվել է հաբերի բլիստերը",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Խնդրում ենք պատասխանել՝ հաշվի առնելով, թե քանի օր է անցել հաբերի թերթիկը սկսելուց առաջ եղած դադարն ավարտվելուց հետո",
   "yazFlexNextInputIsRestDuration": "Հաջորդ քայլում կմուտքագրեք հաբերի ընդունման նախորդ դադարը",
   "maintenanceDefaultMessage": "Հավելվածում այժմ սպասարկման աշխատանքներ են ընթանում\nԽնդրում ենք մի փոքր սպասել\nև կրկին փորձել",
-  "restDurationRangeEditSheetResumeDateLabel": "Ընդունման վերսկսման օր",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Խնդրում ենք վերսկսման օրն ընտրել ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
   "restDurationRangeEditSheetRestDayLabel": "Ընդունման դադարի օր",
-  "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Ընդունման դադար՝ 0 օր"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ընդունման դադարի վերջին օր",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Խնդրում ենք ընտրել վերջին օրը ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
+  "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
+  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)"
 }

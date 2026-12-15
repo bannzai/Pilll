@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}. szám",
   "selectPauseStartDate": "Válaszd ki, mikortól szeretnéd szüneteltetni a szedést",
   "selectPauseEndDateAsResumeDate": "Zárónap = a szedés folytatása",
-  "pauseResumeDateLimitIsToday": "Szedés folytatása: legkésőbb ma",
-  "pauseResumeDateLimitBeforeNextPause": "Folytatás {date}-ig (szüneteltet)",
   "pauseStartDate": "A szüneteltetés kezdőnapja",
   "pauseEndDate": "A szüneteltetés befejezőnapja",
   "endPillSheet": "Tablettacsomag befejezve",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "A válaszhoz vedd alapul, hány nap telt el a levél megkezdése előtti szünet vége óta",
   "yazFlexNextInputIsRestDuration": "Ezután add meg a legutóbbi szünet időtartamát",
   "maintenanceDefaultMessage": "Az alkalmazás jelenleg karbantartás alatt áll\nVárj egy kicsit\nés próbáld újra",
-  "restDurationRangeEditSheetResumeDateLabel": "Folytatás napja",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "A folytatás napjának a szüneteltetés kezdőnapját vagy egy későbbi napot válassz",
   "restDurationRangeEditSheetRestDayLabel": "Szüneteltetési nap",
-  "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Szüneteltetés: 0 nap"
+  "restDurationRangeEditSheetLastPauseDateLabel": "A szüneteltetés utolsó napja",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Az utolsó napot a szüneteltetés kezdőnapjára vagy későbbre válaszd",
+  "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap · folytatás: {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Utolsó nap: legkésőbb tegnap",
+  "pauseLastDateLimitBeforeNextPause": "Utolsó nap: {date} előtt (szüneteltet)"
 }

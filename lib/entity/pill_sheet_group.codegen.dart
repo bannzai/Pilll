@@ -798,23 +798,24 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
     ].reduce((a, b) => a.isAfter(b) ? a : b);
   }
 
-  /// 既存の服用お休み期間を変更する時に、服用再開日として選べる最終日 ([availableRestDurationEndDate]) の理由を返す
-  /// 後続の服用お休み期間で打ち切られる時と、終了済みの期間で今日が上限の時に返す。
+  /// 既存の服用お休み期間を変更する時に、最後に休む日 (服用お休み最終日) として選べる最終日の理由を返す。
+  /// 選べる最終日は服用再開日として選べる最終日 ([availableRestDurationEndDate]) の前日。
+  /// 後続の服用お休み期間で打ち切られる時と、終了済みの期間で昨日が上限の時 (服用再開日の上限が今日) に返す。
   /// 理由に当たらない時（服用お休み中で開始日から[maxRestDurationDays]日後が上限の時など）は、利用者が上限に当たることが無いため null を返す
-  String? availableRestDurationEndDateLimitText({required RestDuration restDuration}) {
+  String? availableRestDurationLastPauseDateLimitText({required RestDuration restDuration}) {
     final nextRestDurationBeginDate = _nextRestDurationBeginDate(restDuration: restDuration);
     if (nextRestDurationBeginDate != null && nextRestDurationBeginDate.isBefore(_selectableLastRestDurationEndDate(restDuration: restDuration))) {
-      return L.pauseResumeDateLimitBeforeNextPause(DateTimeFormatter.monthAndDay(nextRestDurationBeginDate));
+      return L.pauseLastDateLimitBeforeNextPause(DateTimeFormatter.monthAndDay(nextRestDurationBeginDate));
     }
     final endDate = restDuration.endDate;
     final isFinished = endDate != null && !endDate.date().isAfter(today());
     if (isFinished && !availableRestDurationBeginDate.date().isAfter(today())) {
-      return L.pauseResumeDateLimitIsToday;
+      return L.pauseLastDateLimitIsYesterday;
     }
     return null;
   }
 
-  /// 開始日を変更するDatePickerのhelpTextと RestDurationRangeEditSheet に出す、選べる開始日の上限の理由を返す
+  /// 開始日を変更するDatePickerのhelpTextと 選べる開始日の上限の理由を返す
   /// 上限は [restDuration] を変更する時の [availableRestDurationBeginDateExcluding]
   String availableRestDurationBeginDateHelpText({required RestDuration restDuration}) {
     final beginDate = availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration);

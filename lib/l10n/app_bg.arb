@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Изберете начална дата за спиране на приема",
   "selectPauseEndDateAsResumeDate": "Край = отново прием",
-  "pauseResumeDateLimitIsToday": "Подновяване на приема: до днес",
-  "pauseResumeDateLimitBeforeNextPause": "Подновяване до {date} (спиране на приема)",
   "pauseStartDate": "Начална дата на спиране на приема",
   "pauseEndDate": "Крайна дата на спиране на приема",
   "endPillSheet": "Край на блистера",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Моля, отговорете според броя дни, изминали от края на паузата преди началото на блистера",
   "yazFlexNextInputIsRestDuration": "Следващата стъпка е въвеждане на предишната пауза в приема на хапчета",
   "maintenanceDefaultMessage": "В момента приложението е в поддръжка\nМоля, изчакайте известно време\nи опитайте отново",
-  "restDurationRangeEditSheetResumeDateLabel": "Ден за подновяване",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Моля, изберете ден за подновяване на или след началната дата на спирането на приема",
   "restDurationRangeEditSheetRestDayLabel": "Ден на спиране на приема",
-  "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Спиране на приема: 0 дни"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последен ден на спирането на приема",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Моля, изберете последен ден на или след началната дата на спирането на приема",
+  "restDurationRangeEditSheetSummary": "Спиране на приема: {days} дни · подновяване на {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
+  "pauseLastDateLimitBeforeNextPause": "Последен ден: преди {date} (спиране на приема)"
 }

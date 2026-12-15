@@ -21,14 +21,15 @@ import 'package:pilll/utils/datetime/date_range.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
-/// 終了日 (服用再開日) が決まった服用お休み期間の、お休み開始日と服用再開日を編集するシート。
+/// 終了日 (服用再開日) が決まった服用お休み期間の、お休み開始日と最後にお休みする日 (服用お休み最終日) を編集するシート。
 ///
-/// 標準の DateRangePicker は開始日から終了日までを同じ塗りでハイライトするため、終了日に選んだ服用再開日が
-/// 「最後のお休みの日」に見える。保存されるのは「その日に服用を再開する」で、お休みの日数は1日少ない。
-/// このシートは2つの日付欄を分け、カレンダーでは休む日だけに帯を引き、服用再開日は帯を引かずに丸い枠で示して、
-/// 見た目と保存内容 ([RestDuration.endDate] は服用再開日でお休みに含まない) を一致させる。
+/// 保存する [RestDuration.endDate] は服用再開日でお休みに含まないが、問い合わせでは「◯日まで休んだ」と最後に休んだ日で
+/// 考える人が多く、標準の DateRangePicker で終了日に最後に休んだ日を選んで、お休みが1日短く保存されていた。
+/// このシートは最後に休む日を選ばせ、カレンダーではお休み開始日から最後に休む日までに帯を引き、
+/// 服用再開日 (最後に休む日の翌日) は要約の1文で添える。
+/// 最後に休む日はお休み開始日より前にできないため、0日のお休みはこのシートでは作れない (2026-12 オーナー判断)。
 /// カレンダーは記録・カレンダー画面と同じ曜日の見出し・週の初めの曜日の設定・帯を使う。
-/// 選んだ期間は [DateTimeRange] (start: お休み開始日, end: 服用再開日) で返し、保存は呼び出し側が行う。
+/// 選んだ期間は保存する形の [DateTimeRange] (start: お休み開始日, end: 服用再開日) で返し、保存は呼び出し側が行う。
 class RestDurationRangeEditSheet extends HookConsumerWidget {
   /// 編集する服用お休み期間。endDate が決まっていることを前提にする
   final RestDuration restDuration;
@@ -45,17 +46,24 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final beginDate = useState(restDuration.beginDate.date());
-    // 開いた時は服用再開日の側を編集する。問い合わせで多いのは服用再開日の選び間違いのため
-    final isEditingResumeDate = useState(true);
-    final resumeDate = useState(restDuration.endDate!.date());
-    final displayMonth = useState(DateTime(resumeDate.value.year, resumeDate.value.month));
-    final beginDateLimit = pillSheetGroup.availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration).date();
+    // 開いた時は最後に休む日の側を編集する。問い合わせで多いのは終わりの日の選び間違いのため
+    final isEditingLastPauseDate = useState(true);
+    // 保存されている endDate は服用再開日のため、その前日が最後に休んだ日
+    final lastPauseDate = useState(restDuration.endDate!.date().addDays(-1));
+    final displayMonth = useState(DateTime(lastPauseDate.value.year, lastPauseDate.value.month));
+    // 最後に休む日の上限は服用再開日の上限の前日
+    final lastPauseDateLimit = pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration).date().addDays(-1);
+    // お休み開始日は最後に休む日より後にできないため、最後に休む日の上限でも打ち切る
+    final beginDateLimit = [
+      pillSheetGroup.availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration).date(),
+      lastPauseDateLimit,
+    ].reduce((a, b) => a.isBefore(b) ? a : b);
     final errorText = restDurationRangeEditSheetErrorText(
       beginDate: beginDate.value,
-      resumeDate: resumeDate.value,
+      lastPauseDate: lastPauseDate.value,
       beginDateLimit: beginDateLimit,
     );
-    final resumeDateLimitText = pillSheetGroup.availableRestDurationEndDateLimitText(restDuration: restDuration);
+    final lastPauseDateLimitText = pillSheetGroup.availableRestDurationLastPauseDateLimitText(restDuration: restDuration);
 
     return Container(
       decoration: const BoxDecoration(
@@ -94,10 +102,10 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                     child: _DateField(
                       label: L.pauseStartDate,
                       date: beginDate.value,
-                      isEditing: !isEditingResumeDate.value,
+                      isEditing: !isEditingLastPauseDate.value,
                       onTap: () {
                         analytics.logEvent(name: 'rest_duration_range_edit_begin_field', parameters: {'rest_duration_id': restDuration.id});
-                        isEditingResumeDate.value = false;
+                        isEditingLastPauseDate.value = false;
                         displayMonth.value = DateTime(beginDate.value.year, beginDate.value.month);
                       },
                     ),
@@ -105,49 +113,49 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: _DateField(
-                      label: L.restDurationRangeEditSheetResumeDateLabel,
-                      date: resumeDate.value,
-                      isEditing: isEditingResumeDate.value,
+                      label: L.restDurationRangeEditSheetLastPauseDateLabel,
+                      date: lastPauseDate.value,
+                      isEditing: isEditingLastPauseDate.value,
                       onTap: () {
-                        analytics.logEvent(name: 'rest_duration_range_edit_resume_field', parameters: {'rest_duration_id': restDuration.id});
-                        isEditingResumeDate.value = true;
-                        displayMonth.value = DateTime(resumeDate.value.year, resumeDate.value.month);
+                        analytics.logEvent(name: 'rest_duration_range_edit_last_pause', parameters: {'rest_duration_id': restDuration.id});
+                        isEditingLastPauseDate.value = true;
+                        displayMonth.value = DateTime(lastPauseDate.value.year, lastPauseDate.value.month);
                       },
                     ),
                   ),
                 ],
               ),
-              // お休み開始日を選ぶと編集する日付欄が服用再開日へ自動で切り替わるため、どちらを選んでいるかを読み上げで伝える
+              // お休み開始日を選ぶと編集する日付欄が服用お休み最終日へ自動で切り替わるため、どちらを選んでいるかを読み上げで伝える
               Semantics(
                 liveRegion: true,
-                label: isEditingResumeDate.value ? L.restDurationRangeEditSheetResumeDateLabel : L.pauseStartDate,
+                label: isEditingLastPauseDate.value ? L.restDurationRangeEditSheetLastPauseDateLabel : L.pauseStartDate,
                 child: const SizedBox(height: 8),
               ),
               RestDurationRangeEditSheetCalendar(
                 displayMonth: displayMonth,
                 beginDate: beginDate.value,
-                resumeDate: resumeDate.value,
+                lastPauseDate: lastPauseDate.value,
                 firstDate: pillSheetGroup.pillSheets.first.beginDate.date(),
-                lastDate: pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration).date(),
+                lastDate: lastPauseDateLimit,
                 isSelectable: (date) => restDurationRangeEditSheetIsSelectable(
                   date: date,
-                  isEditingResumeDate: isEditingResumeDate.value,
+                  isEditingLastPauseDate: isEditingLastPauseDate.value,
                   beginDate: beginDate.value,
                   firstDate: pillSheetGroup.pillSheets.first.beginDate,
                   beginDateLimit: beginDateLimit,
-                  lastDate: pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+                  lastPauseDateLimit: lastPauseDateLimit,
                 ),
                 onSelected: (date) {
                   analytics.logEvent(
                     name: 'rest_duration_range_edit_select_day',
-                    parameters: {'rest_duration_id': restDuration.id, 'is_editing_resume_date': isEditingResumeDate.value},
+                    parameters: {'rest_duration_id': restDuration.id, 'is_editing_last_pause_date': isEditingLastPauseDate.value},
                   );
-                  if (isEditingResumeDate.value) {
-                    resumeDate.value = date;
+                  if (isEditingLastPauseDate.value) {
+                    lastPauseDate.value = date;
                   } else {
                     beginDate.value = date;
-                    // お休み開始日を選んだら、続けて服用再開日を選べるように編集する側を切り替える
-                    isEditingResumeDate.value = true;
+                    // お休み開始日を選んだら、続けて服用お休み最終日を選べるように編集する側を切り替える
+                    isEditingLastPauseDate.value = true;
                   }
                 },
               ),
@@ -156,7 +164,7 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
               Semantics(
                 liveRegion: true,
                 child: Text(
-                  errorText ?? restDurationRangeEditSheetSummary(beginDate: beginDate.value, resumeDate: resumeDate.value),
+                  errorText ?? restDurationRangeEditSheetSummary(beginDate: beginDate.value, lastPauseDate: lastPauseDate.value),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: FontFamily.japanese,
@@ -167,13 +175,13 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                 ),
               ),
               // 選べない日を灰色にするだけでは、そこで止まる理由が分からないため、編集している日付欄の上限を出す。
-              // 服用再開日は今日や次の服用お休みで止まる理由がある時だけ出す
-              if (!isEditingResumeDate.value || resumeDateLimitText != null) ...[
+              // 服用お休み最終日は昨日や次の服用お休みで止まる理由がある時だけ出す
+              if (!isEditingLastPauseDate.value || lastPauseDateLimitText != null) ...[
                 const SizedBox(height: 4),
                 Text(
-                  isEditingResumeDate.value
-                      ? resumeDateLimitText!
-                      : pillSheetGroup.availableRestDurationBeginDateHelpText(restDuration: restDuration),
+                  isEditingLastPauseDate.value
+                      ? lastPauseDateLimitText!
+                      : L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})'),
                   textAlign: TextAlign.center,
                   style: const TextStyle(fontFamily: FontFamily.japanese, fontSize: 12, color: TextColor.gray),
                 ),
@@ -191,7 +199,7 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                               name: 'rest_duration_range_edit_save',
                               parameters: {'rest_duration_id': restDuration.id},
                             );
-                            Navigator.of(context).pop(DateTimeRange(start: beginDate.value, end: resumeDate.value));
+                            Navigator.of(context).pop(DateTimeRange(start: beginDate.value, end: lastPauseDate.value.addDays(1)));
                           },
                   ),
                 ),
@@ -270,7 +278,7 @@ class _DateField extends StatelessWidget {
 
 /// [RestDurationRangeEditSheet] の月のカレンダー。
 /// 曜日の見出し ([WeekdayBadge])・週の初めの曜日の設定・週ごとの区切り線・帯は記録・カレンダー画面の月のカレンダーにそろえる。
-/// 休む日には帯を引き、服用再開日は帯を引かずに丸い枠で示す
+/// お休み開始日から服用お休み最終日までに帯を引く
 class RestDurationRangeEditSheetCalendar extends ConsumerWidget {
   /// 表示している月の1日。前後の月への移動で書き換える
   final ValueNotifier<DateTime> displayMonth;
@@ -278,8 +286,8 @@ class RestDurationRangeEditSheetCalendar extends ConsumerWidget {
   /// お休み開始日
   final DateTime beginDate;
 
-  /// 服用再開日
-  final DateTime resumeDate;
+  /// 服用お休み最終日。最後に休む日
+  final DateTime lastPauseDate;
 
   /// 前の月へ移動できる最初の日
   final DateTime firstDate;
@@ -297,7 +305,7 @@ class RestDurationRangeEditSheetCalendar extends ConsumerWidget {
     super.key,
     required this.displayMonth,
     required this.beginDate,
-    required this.resumeDate,
+    required this.lastPauseDate,
     required this.firstDate,
     required this.lastDate,
     required this.isSelectable,
@@ -356,7 +364,7 @@ class RestDurationRangeEditSheetCalendar extends ConsumerWidget {
             month: month,
             weekDateRange: weekCalendarDateRangeCalculator.dateRangeOfLine(line),
             beginDate: beginDate,
-            resumeDate: resumeDate,
+            lastPauseDate: lastPauseDate,
             isSelectable: isSelectable,
             onSelected: onSelected,
           ),
@@ -378,8 +386,8 @@ class _WeekLine extends ConsumerWidget {
   /// お休み開始日
   final DateTime beginDate;
 
-  /// 服用再開日
-  final DateTime resumeDate;
+  /// 服用お休み最終日。最後に休む日
+  final DateTime lastPauseDate;
 
   /// その日を選べるかどうか
   final bool Function(DateTime date) isSelectable;
@@ -391,7 +399,7 @@ class _WeekLine extends ConsumerWidget {
     required this.month,
     required this.weekDateRange,
     required this.beginDate,
-    required this.resumeDate,
+    required this.lastPauseDate,
     required this.isSelectable,
     required this.onSelected,
   });
@@ -402,7 +410,7 @@ class _WeekLine extends ConsumerWidget {
       month: month,
       weekDateRange: weekDateRange,
       beginDate: beginDate,
-      resumeDate: resumeDate,
+      lastPauseDate: lastPauseDate,
     );
     // 帯の位置と長さはマスの幅の倍数で決める。記録・カレンダー画面の週の行 (CalendarWeekLine) と同じく、画面幅ではなく行自身の幅から求める
     return LayoutBuilder(
@@ -419,7 +427,7 @@ class _WeekLine extends ConsumerWidget {
                 return Expanded(
                   child: _DayTile(
                     date: date,
-                    dayState: restDurationRangeEditSheetDayState(date: date, beginDate: beginDate, resumeDate: resumeDate),
+                    isRestDay: restDurationRangeEditSheetIsRestDay(date: date, beginDate: beginDate, lastPauseDate: lastPauseDate),
                     isSelectable: isSelectable(date),
                     onSelected: onSelected,
                   ),
@@ -455,8 +463,8 @@ class _DayTile extends ConsumerWidget {
   /// マスの日付
   final DateTime date;
 
-  /// 服用お休み期間との関係
-  final RestDurationRangeEditSheetDayState dayState;
+  /// 休む日かどうか
+  final bool isRestDay;
 
   /// 選べる日かどうか
   final bool isSelectable;
@@ -464,7 +472,7 @@ class _DayTile extends ConsumerWidget {
   /// 選べる日をタップした時に呼ぶ
   final void Function(DateTime date) onSelected;
 
-  const _DayTile({required this.date, required this.dayState, required this.isSelectable, required this.onSelected});
+  const _DayTile({required this.date, required this.isRestDay, required this.isSelectable, required this.onSelected});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -475,8 +483,7 @@ class _DayTile extends ConsumerWidget {
       label: [
         MaterialLocalizations.of(context).formatFullDate(date),
         if (isSameDay(date, today())) MaterialLocalizations.of(context).currentDateLabel,
-        if (dayState == RestDurationRangeEditSheetDayState.rest) L.restDurationRangeEditSheetRestDayLabel,
-        if (dayState == RestDurationRangeEditSheetDayState.resume) L.restDurationRangeEditSheetResumeDateLabel,
+        if (isRestDay) L.restDurationRangeEditSheetRestDayLabel,
       ].join(', '),
       // excludeSemantics で子の InkWell のタップ操作も読み上げから外れるため、読み上げ操作で日付を選べるようにここでも渡す
       onTap: isSelectable ? () => onSelected(date) : null,
@@ -494,7 +501,6 @@ class _DayTile extends ConsumerWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isSameDay(date, today()) ? AppColors.primary : null,
-                border: dayState == RestDurationRangeEditSheetDayState.resume ? Border.all(color: AppColors.secondary, width: 2) : null,
               ),
               child: Text(
                 '${date.day}',
@@ -519,103 +525,76 @@ class _DayTile extends ConsumerWidget {
   }
 }
 
-/// カレンダーの1日と、編集中の服用お休み期間との関係
-enum RestDurationRangeEditSheetDayState {
-  /// 服用お休み期間の外の日
-  outside,
-
-  /// 休む日。お休み開始日から服用再開日の前日まで
-  rest,
-
-  /// 服用再開日。お休みには含まない
-  resume,
-}
-
-/// [date] が、[beginDate] から [resumeDate] の前日までを休む服用お休み期間のどの日に当たるかを返す。
-/// 服用再開日はお休みに含まないため、お休み開始日と同じ日 (0日のお休み) でも [RestDurationRangeEditSheetDayState.resume] を返す
-RestDurationRangeEditSheetDayState restDurationRangeEditSheetDayState({
+/// [date] が、[beginDate] から [lastPauseDate] までを休む服用お休み期間の休む日かどうかを返す
+bool restDurationRangeEditSheetIsRestDay({
   required DateTime date,
   required DateTime beginDate,
-  required DateTime resumeDate,
+  required DateTime lastPauseDate,
 }) {
-  if (isSameDay(date, resumeDate)) {
-    return RestDurationRangeEditSheetDayState.resume;
-  }
-  if (!date.date().isBefore(beginDate.date()) && date.date().isBefore(resumeDate.date())) {
-    return RestDurationRangeEditSheetDayState.rest;
-  }
-  return RestDurationRangeEditSheetDayState.outside;
+  return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastPauseDate.date());
 }
 
 /// カレンダーで [date] を選べるかどうかを返す。編集している日付欄で選べる範囲が変わる。
 /// お休み開始日は [firstDate] から [beginDateLimit] まで。[beginDateLimit] より後に始めると、
 /// 最後の服用日との間に服用記録も服用お休みも無い日ができるため。
-/// お休み開始日は [lastDate] より後にもできない。後に次の服用お休みがあると [beginDateLimit] が [lastDate] より後になり、
-/// その間の日を開始日にすると、選べる服用再開日が無くなるため。
-/// 服用再開日は [beginDate] から [lastDate] まで。お休み開始日より前は期間が成り立たず、
-/// お休み開始日と同じ日 (0日のお休み) は期間を取り除きたい時の案内 (ChangeManualRestDuration のドキュメントコメント) に使うため選べる
+/// お休み開始日は [lastPauseDateLimit] より後にもできない。後に次の服用お休みがあると [beginDateLimit] が [lastPauseDateLimit] より後になり、
+/// その間の日を開始日にすると、選べる服用お休み最終日が無くなるため。
+/// 服用お休み最終日は [beginDate] から [lastPauseDateLimit] まで。お休み開始日より前は期間が成り立たない。
+/// お休み開始日と同じ日は1日のお休みになる。0日のお休みはこのシートでは作れない
 bool restDurationRangeEditSheetIsSelectable({
   required DateTime date,
-  required bool isEditingResumeDate,
+  required bool isEditingLastPauseDate,
   required DateTime beginDate,
   required DateTime firstDate,
   required DateTime beginDateLimit,
-  required DateTime lastDate,
+  required DateTime lastPauseDateLimit,
 }) {
-  if (isEditingResumeDate) {
-    return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastDate.date());
+  if (isEditingLastPauseDate) {
+    return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastPauseDateLimit.date());
   }
-  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date()) && !date.date().isAfter(lastDate.date());
+  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date()) && !date.date().isAfter(lastPauseDateLimit.date());
 }
 
-/// 選んだお休み開始日と服用再開日を保存できない理由を返す。保存できる時は null。
-/// カレンダーでは選べない組み合わせだが、お休み開始日を服用再開日より後に選び直した時と、
-/// 保存済みの期間がすでに上限を外れている時に出る。
-/// お休み開始日の上限は [PillSheetGroupRestDurationDomain.availableRestDurationBeginDateExcluding]
+/// 選んだお休み開始日と服用お休み最終日を保存できない理由を返す。保存できる時は null。
+/// カレンダーでは選べない組み合わせだが、お休み開始日を服用お休み最終日より後に選び直した時と、
+/// 保存済みの期間がすでに上限を外れている時 (0日のお休みとして保存済みの時を含む) に出る
 String? restDurationRangeEditSheetErrorText({
   required DateTime beginDate,
-  required DateTime resumeDate,
+  required DateTime lastPauseDate,
   required DateTime beginDateLimit,
 }) {
   if (beginDate.date().isAfter(beginDateLimit.date())) {
     return L.pauseStartDateMustBeOnOrBefore('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})');
   }
-  if (resumeDate.date().isBefore(beginDate.date())) {
-    return L.restDurationRangeEditSheetResumeDateBeforeBeginDate;
+  if (lastPauseDate.date().isBefore(beginDate.date())) {
+    return L.restDurationRangeEditSheetLastPauseDateBeforeBeginDate;
   }
   return null;
 }
 
-/// 選んだお休み開始日と服用再開日から、休む日数と休む日の範囲を1文で返す。
-/// 服用再開日は日付欄に出ているため繰り返さない。休む日の最後は服用再開日の前日。
-/// 0日のお休みは休む日の範囲が無いため、別の文にする
+/// 選んだお休み開始日と服用お休み最終日から、休む日数と服用再開日を1文で返す。
+/// 保存されるのは服用再開日 (最後に休む日の翌日) のため、どの日から飲み始めるかを添える
 String restDurationRangeEditSheetSummary({
   required DateTime beginDate,
-  required DateTime resumeDate,
+  required DateTime lastPauseDate,
 }) {
-  final days = daysBetween(beginDate, resumeDate);
-  if (days == 0) {
-    return L.restDurationRangeEditSheetSummaryZeroDays;
-  }
   return L.restDurationRangeEditSheetSummary(
-    days.toString(),
-    DateTimeFormatter.monthAndDay(beginDate),
-    DateTimeFormatter.monthAndDay(resumeDate.addDays(-1)),
+    (daysBetween(beginDate, lastPauseDate) + 1).toString(),
+    DateTimeFormatter.monthAndDay(lastPauseDate.addDays(1)),
   );
 }
 
 /// 週の行に引く休む日の帯の、左端の列 ([startColumn]) と列の数 ([columnCount]) を返す。帯を引かない時は null。
-/// 休む日 (お休み開始日から服用再開日の前日まで) のうち、この週の行にあり、かつ表示している月の日だけに引く。
-/// 前後の月の日はマスを空けているため、そこに帯を引くと何も無いマスに帯だけが出る。0日のお休みは休む日が無いため null
+/// 休む日 (お休み開始日から服用お休み最終日まで) のうち、この週の行にあり、かつ表示している月の日だけに引く。
+/// 前後の月の日はマスを空けているため、そこに帯を引くと何も無いマスに帯だけが出る
 ({int startColumn, int columnCount})? restDurationRangeEditSheetRestBandColumns({
   required DateTime month,
   required DateRange weekDateRange,
   required DateTime beginDate,
-  required DateTime resumeDate,
+  required DateTime lastPauseDate,
 }) {
   final bandBegin = [beginDate.date(), weekDateRange.begin.date(), DateTime(month.year, month.month, 1)].reduce((a, b) => a.isAfter(b) ? a : b);
-  final bandEnd =
-      [resumeDate.date().addDays(-1), weekDateRange.end.date(), DateTime(month.year, month.month + 1, 0)].reduce((a, b) => a.isBefore(b) ? a : b);
+  final bandEnd = [lastPauseDate.date(), weekDateRange.end.date(), DateTime(month.year, month.month + 1, 0)].reduce((a, b) => a.isBefore(b) ? a : b);
   if (bandEnd.isBefore(bandBegin)) {
     return null;
   }

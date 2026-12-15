@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Бр. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Изаберите датум почетка прекида узимања",
   "selectPauseEndDateAsResumeDate": "Крај = наставак узимања",
-  "pauseResumeDateLimitIsToday": "Наставак узимања: до данас",
-  "pauseResumeDateLimitBeforeNextPause": "Наставак до {date} (прекид)",
   "pauseStartDate": "Датум почетка прекида",
   "pauseEndDate": "Датум завршетка прекида",
   "endPillSheet": "Крај блистера",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Молимо Вас, одговорите према броју дана од краја паузе пре почетка блистера",
   "yazFlexNextInputIsRestDuration": "Следеће ћете унети претходну паузу у узимању пилула",
   "maintenanceDefaultMessage": "Апликација је тренутно на одржавању\nМолимо Вас да сачекате мало\nпа покушате поново",
-  "restDurationRangeEditSheetResumeDateLabel": "Дан наставка",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Молимо Вас, изаберите дан наставка на датум почетка прекида или касније",
   "restDurationRangeEditSheetRestDayLabel": "Дан прекида",
-  "restDurationRangeEditSheetSummary": "Прекид: {days} дана ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Прекид: 0 дана"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последњи дан прекида",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Изаберите последњи дан на датум почетка прекида или касније",
+  "restDurationRangeEditSheetSummary": "Прекид: {days} дана · наставак {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последњи дан: до јуче",
+  "pauseLastDateLimitBeforeNextPause": "Последњи дан: пре {date} (прекид)"
 }

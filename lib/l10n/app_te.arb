@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "మాత్ర సంఖ్య {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "మాత్రలు తీసుకోవడంలో తాత్కాలిక విరామం ప్రారంభమయ్యే తేదీని ఎంచుకోండి",
   "selectPauseEndDateAsResumeDate": "ముగింపు తేదీ = మళ్లీ మాత్ర వేసుకునే రోజు",
-  "pauseResumeDateLimitIsToday": "మళ్లీ మాత్ర తీసుకునే రోజు: ఈ రోజు వరకు",
-  "pauseResumeDateLimitBeforeNextPause": "{date} లోపు మళ్లీ ప్రారంభించండి (తాత్కాలిక విరామం)",
   "pauseStartDate": "తాత్కాలిక విరామం ప్రారంభ తేదీ",
   "pauseEndDate": "తాత్కాలిక విరామం ముగింపు తేదీ",
   "endPillSheet": "మాత్రల స్ట్రిప్ పూర్తయింది",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "మాత్రల స్ట్రిప్‌ను ప్రారంభించే ముందు ఉన్న విరామం ముగిసినప్పటి నుంచి ఎన్ని రోజులు గడిచాయో దాని ఆధారంగా దయచేసి సమాధానం ఇవ్వండి",
   "yazFlexNextInputIsRestDuration": "తర్వాతి పేజీలో మీరు గత విరామ వివరాలను నమోదు చేస్తారు",
   "maintenanceDefaultMessage": "యాప్‌లో ప్రస్తుతం నిర్వహణ పనులు జరుగుతున్నాయి\nదయచేసి కాసేపు వేచి ఉండి\nమళ్లీ ప్రయత్నించండి",
-  "restDurationRangeEditSheetResumeDateLabel": "మళ్లీ మాత్ర తీసుకునే రోజు",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "మళ్లీ తీసుకునే రోజుగా తాత్కాలిక విరామం ప్రారంభ తేదీ లేదా ఆ తర్వాతి రోజును ఎంచుకోండి",
   "restDurationRangeEditSheetRestDayLabel": "తాత్కాలిక విరామ రోజు",
-  "restDurationRangeEditSheetSummary": "తాత్కాలిక విరామం: {days} రోజులు ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "తాత్కాలిక విరామం: 0 రోజులు"
+  "restDurationRangeEditSheetLastPauseDateLabel": "తాత్కాలిక విరామం చివరి రోజు",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "విరామం ప్రారంభ తేదీ లేదా తర్వాతి రోజును చివరి రోజుగా ఎంచుకోండి",
+  "restDurationRangeEditSheetSummary": "తాత్కాలిక విరామం: {days} రోజులు · {resumeDate} నుండి మళ్లీ",
+  "pauseLastDateLimitIsYesterday": "చివరి రోజు: నిన్నటి వరకు",
+  "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)"
 }

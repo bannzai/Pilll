@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nombor {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Sila pilih tarikh mula jeda pengambilan pil",
   "selectPauseEndDateAsResumeDate": "Tarikh tamat = mula makan pil semula",
-  "pauseResumeDateLimitIsToday": "Mula semula: selewatnya hari ini",
-  "pauseResumeDateLimitBeforeNextPause": "Sambung selewat {date} (jeda pengambilan pil)",
   "pauseStartDate": "Tarikh mula jeda pengambilan pil",
   "pauseEndDate": "Tarikh tamat jeda pengambilan pil",
   "endPillSheet": "Pek pil tamat",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Sila jawab berdasarkan bilangan hari sejak tamatnya rehat sebelum pek pil dimulakan",
   "yazFlexNextInputIsRestDuration": "Seterusnya, sila masukkan tempoh rehat pengambilan pil yang lalu",
   "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
-  "restDurationRangeEditSheetResumeDateLabel": "Hari mula semula",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Sila pilih hari mula semula pada atau selepas tarikh mula jeda pengambilan pil",
   "restDurationRangeEditSheetRestDayLabel": "Hari jeda pengambilan pil",
-  "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Jeda pengambilan pil: 0 hari"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Hari terakhir jeda pengambilan pil",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Sila pilih hari terakhir pada atau selepas tarikh mula jeda",
+  "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari · mula semula {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Hari terakhir: selewatnya semalam",
+  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda pengambilan pil)"
 }

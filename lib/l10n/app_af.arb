@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Kies die begindatum van die innameonderbreking",
   "selectPauseEndDateAsResumeDate": "Einddatum = herbegin pil",
-  "pauseResumeDateLimitIsToday": "Hervatdag: tot vandag",
-  "pauseResumeDateLimitBeforeNextPause": "Hervat teen {date} (innameonderbreking)",
   "pauseStartDate": "Begindatum van innameonderbreking",
   "pauseEndDate": "Einddatum van innameonderbreking",
   "endPillSheet": "Pilstrokie voltooi",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Antwoord asseblief volgens die aantal dae sedert die pouse wat geëindig het voordat jy met die pilstrokie begin het",
   "yazFlexNextInputIsRestDuration": "Volgende kan jy jou vorige pouse invul",
   "maintenanceDefaultMessage": "Die app is tans vir onderhoud gesluit\nWag asseblief 'n rukkie\nen probeer dan weer",
-  "restDurationRangeEditSheetResumeDateLabel": "Hervatdag",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Kies asseblief 'n hervatdag op of ná die begindatum van die innameonderbreking",
   "restDurationRangeEditSheetRestDayLabel": "Dag van innameonderbreking",
-  "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Innameonderbreking: 0 dae"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Laaste dag van innameonderbreking",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Kies asseblief 'n laaste dag op of ná die begindatum van die innameonderbreking",
+  "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
+  "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)"
 }

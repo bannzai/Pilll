@@ -500,19 +500,6 @@
   "@selectPauseEndDateAsResumeDate": {
     "description": "服用お休み期間を追加・変更するカレンダーの見出しです。カレンダーで選ぶ終了日は服用を再開する日で、お休みの日数には含まれないことを伝えます。例: 10/26〜10/29の4日間お休みする場合、終了日には10/30を選びます。見出しは1行で、入りきらない分は省略記号で切れます。iPhone SEの幅に収めるため、英字なら16文字以内で訳してください。収まらない言語では一部の語を省いてかまいません。文にせず、「終了日＝服用再開日」が伝わる最短の語句にします。英語の例: End date = restart day"
   },
-  "pauseResumeDateLimitIsToday": "服用再開日は今日まで",
-  "@pauseResumeDateLimitIsToday": {
-    "description": "終了済みの服用お休み期間を変更するカレンダーの見出しです。終了日は服用を再開する日であり、その服用再開日に選べる最終日が今日であることを伝えます。未来の日付を選べない理由を示します。見出しは1行で、入りきらない分は省略記号で切れます。iPhone SEの幅に収めるため、英字なら16文字以内で訳してください。収まらない言語では一部の語を省いてかまいません。文にせず、最短の語句にします。英語の例: Restart day: up to today"
-  },
-  "pauseResumeDateLimitBeforeNextPause": "服用再開日は次のお休み（{date}〜）まで",
-  "@pauseResumeDateLimitBeforeNextPause": {
-    "description": "服用お休み期間を変更するカレンダーの見出しです。終了日は服用を再開する日であり、後続の服用お休み期間があるため、服用再開日に選べる日が次の服用お休みの開始日までに限られることを伝えます。{date}には次の服用お休みの開始日（例: 7/13）が入り、その日も選べます。見出しは1行で、入りきらない分は省略記号で切れます。iPhone SEの幅に収めるため、{date}を含めて英字なら25文字以内で、文にせず最短の語句にしてください。ただし「次の服用お休み」が上限の理由であることは省かずに必ず含めます。文にすると長くなるため、「{date}までに再開」の短い語句のあとに、服用お休みを表す名詞を括弧で添える形にしてください。この名詞は用語集の「服用お休み」の訳語にし、用語集の「休薬」の訳語 (ピルシートの種類で決まる休薬期間。別の機能) は使わない。例: en「Restart by {date} (pause)」、de「Neustart bis {date} (Pillenpause)」",
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "pauseStartDate": "服用お休み開始日",
   "@pauseStartDate": {
     "description": "「服用お休み」機能 (ユーザーが任意のタイミングで服用を中断し、その間ピル番号が進まない機能。ピルシートの種類で決まる休薬期間とは別の機能) の開始日を表示・指定するラベルです。用語集の「休薬」ではなく「服用お休み」の訳語を使う。\n[翻訳の決定 en] 「Pill break start date」ではなく「Pause start date」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2002)\n[翻訳の決定 de] 「Beginn der Pillenpause」ではなく「Startdatum der Pillenpause」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2001)\n[翻訳の決定 ko] 「복용 휴식 시작일」ではなく「일시 중지 시작일」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2005)"
@@ -2931,35 +2918,41 @@
   "@maintenanceDefaultMessage": {
     "description": "運営者がアプリをメンテナンス中に切り替えた時に、通常の画面の代わりに全画面で出す文です。運営者が個別の文を設定しなかった時だけ出します。アプリが一時的に使えないことと、時間をおいて再度開いてほしいことを伝えます。改行は画面上の行の区切りです。"
   },
-  "restDurationRangeEditSheetResumeDateLabel": "服用再開日",
-  "@restDurationRangeEditSheetResumeDateLabel": {
-    "description": "服用お休み期間を編集するシートで、服用再開日の日付欄の見出し"
-  },
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "服用再開日は服用お休み開始日以降の日付を選択してください",
-  "@restDurationRangeEditSheetResumeDateBeforeBeginDate": {
-    "description": "服用お休み期間を編集するシートで、服用再開日にお休み開始日より前の日を選んだ時に出すエラーです。お休み開始日と同じ日は選べます (0日のお休み)。"
-  },
   "restDurationRangeEditSheetRestDayLabel": "服用お休みの日",
   "@restDurationRangeEditSheetRestDayLabel": {
     "description": "服用お休み期間を編集するシートのカレンダーで、お休みする日のマスを読み上げる時に日付の後ろに付ける語です。画面には出しません。"
   },
-  "restDurationRangeEditSheetSummary": "服用お休み {days}日間（{beginDate}〜{lastPauseDate}）",
+  "restDurationRangeEditSheetLastPauseDateLabel": "服用お休み最終日",
+  "@restDurationRangeEditSheetLastPauseDateLabel": {
+    "description": "服用お休み期間を編集するシートで、最後にお休みする日 (服用お休み最終日) の日付欄の見出しです。保存されるのはこの日の翌日 (服用再開日) です。用語集の「休薬」ではなく「服用お休み」の訳語を使う。"
+  },
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "服用お休み最終日は服用お休み開始日以降の日付を選択してください",
+  "@restDurationRangeEditSheetLastPauseDateBeforeBeginDate": {
+    "description": "服用お休み期間を編集するシートで、服用お休み最終日にお休み開始日より前の日を選んだ時に出すエラーです。お休み開始日と同じ日は選べます (1日のお休み)。"
+  },
+  "restDurationRangeEditSheetSummary": "服用お休み {days}日間・{resumeDate} から服用再開",
   "@restDurationRangeEditSheetSummary": {
-    "description": "服用お休み期間を編集するシートで、選んだ期間を1文でまとめて出す文です。{days}はお休みする日数 (服用再開日を含まない)、{beginDate}はお休み開始日、{lastPauseDate}は最後にお休みする日 (服用再開日の前日) で、日付は例: 12/7 の形で入ります。服用再開日は日付欄に出ているため含めません。例: 服用お休み 4日間（12/7〜12/10）",
+    "description": "服用お休み期間を編集するシートで、選んだ期間を1文でまとめて出す文です。{days}はお休みする日数 (開始日から最終日まで)、{resumeDate}は服用を再開する日 (最終日の翌日。例: 12/11) です。例: 服用お休み 4日間・12/11 から服用再開",
     "placeholders": {
       "days": {
         "type": "String"
       },
-      "beginDate": {
-        "type": "String"
-      },
-      "lastPauseDate": {
+      "resumeDate": {
         "type": "String"
       }
     }
   },
-  "restDurationRangeEditSheetSummaryZeroDays": "服用お休み 0日間",
-  "@restDurationRangeEditSheetSummaryZeroDays": {
-    "description": "服用お休み期間を編集するシートで、お休み開始日と服用再開日が同じ日 (お休みが0日) の時に出す文です。"
+  "pauseLastDateLimitIsYesterday": "服用お休み最終日は昨日まで",
+  "@pauseLastDateLimitIsYesterday": {
+    "description": "終了済みの服用お休み期間を変更するシートで、服用お休み最終日に選べる最後の日が昨日であることを伝える1行です (服用再開日が今日までのため)。未来の日付を選べない理由を示します。文にせず最短の語句にします。英語の例: Last pause day: up to yesterday"
+  },
+  "pauseLastDateLimitBeforeNextPause": "服用お休み最終日は次のお休み（{date}〜）の前日まで",
+  "@pauseLastDateLimitBeforeNextPause": {
+    "description": "服用お休み期間を変更するシートで、後続の服用お休み期間があるため、服用お休み最終日に選べる日が次の服用お休みの開始日の前日までに限られることを伝える1行です。{date}には次の服用お休みの開始日 (例: 7/13) が入り、その日は選べません。「次の服用お休み」が上限の理由であることは省かずに含めます。用語集の「休薬」の訳語は使わない。英語の例: Last pause day: before {date} (next pause)。ja 以外は文にせず、「{date}より前」の短い語句のあとに、服用お休みを表す名詞を括弧で添える形にする。括弧の名詞は用語集の「服用お休み」の訳語を省略せずに使う (省略すると用語集の「休薬」の訳語と同じ語になる言語がある)。例: en「Last pause day: before {date} (pause)」、fr「Dernier jour : avant le {date} (pause de prise)」",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

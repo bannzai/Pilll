@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "අංක {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "පෙති ගැනීමේ විරාමය ආරම්භ වන දිනය තෝරන්න",
   "selectPauseEndDateAsResumeDate": "අවසන් දිනය = පෙත්ත නැවත ගන්නා දිනය",
-  "pauseResumeDateLimitIsToday": "නැවත පෙති ගැනීම අරඹන දිනය: අද දක්වා",
-  "pauseResumeDateLimitBeforeNextPause": "{date} වන විට නැවත ගන්න (පෙති ගැනීමේ විරාමය)",
   "pauseStartDate": "පෙති ගැනීමේ විරාමය ආරම්භ වන දිනය",
   "pauseEndDate": "පෙති ගැනීමේ විරාමය අවසන් වන දිනය",
   "endPillSheet": "පෙති කාඩ්පත අවසන් වීම",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "පෙති පත්‍රය ආරම්භ කිරීමට පෙර තිබූ විරාමය අවසන් වූ දින සිට ගතවූ දින ගණන අනුව කරුණාකර පිළිතුරු දෙන්න",
   "yazFlexNextInputIsRestDuration": "ඊළඟට, පෙර විරාමය ඇතුළත් කරනු ඇත",
   "maintenanceDefaultMessage": "යෙදුමේ නඩත්තු කටයුතු දැන් සිදු වෙමින් පවතී\nකරුණාකර මඳක් රැඳී සිට\nනැවත උත්සාහ කරන්න",
-  "restDurationRangeEditSheetResumeDateLabel": "නැවත පෙති ගැනීම අරඹන දිනය",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "කරුණාකර නැවත අරඹන දිනය ලෙස පෙති ගැනීමේ විරාමය ආරම්භ වන දිනය හෝ ඉන් පසු දිනයක් තෝරන්න",
   "restDurationRangeEditSheetRestDayLabel": "පෙති ගැනීමේ විරාම දිනය",
-  "restDurationRangeEditSheetSummary": "පෙති ගැනීමේ විරාමය: දින {days} ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "පෙති ගැනීමේ විරාමය: දින 0"
+  "restDurationRangeEditSheetLastPauseDateLabel": "පෙති ගැනීමේ විරාමයේ අවසන් දිනය",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "විරාමය ආරම්භ වන දිනය හෝ ඉන් පසු දිනයක් අවසන් දිනය ලෙස තෝරන්න",
+  "restDurationRangeEditSheetSummary": "පෙති ගැනීමේ විරාමය: දින {days} · {resumeDate} සිට නැවත",
+  "pauseLastDateLimitIsYesterday": "අවසන් දිනය: ඊයේ දක්වා",
+  "pauseLastDateLimitBeforeNextPause": "අවසන් දිනය: {date}ට පෙර (පෙති ගැනීමේ විරාමය)"
 }

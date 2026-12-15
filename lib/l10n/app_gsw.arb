@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Wähl s Startdatum vo de Iinahmepause",
   "selectPauseEndDateAsResumeDate": "Änddatum = wieder Pille näh",
-  "pauseResumeDateLimitIsToday": "Wider iinäh: bis hüt",
-  "pauseResumeDateLimitBeforeNextPause": "Witer bis {date} (Iinahmepause)",
   "pauseStartDate": "Startdatum vo de Iinahmepause",
   "pauseEndDate": "Änddatum vo de Iinahmepause",
   "endPillSheet": "Pilleblister isch fertig",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Antwort bitte nach de Aazahl Täg, wo sit em Ändi vo de Pillepause vor em Aafang vom Blister verbiigange sind",
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
   "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
-  "restDurationRangeEditSheetResumeDateLabel": "Widerbeginn",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Wähl bitte für de Widerbeginn s Startdatum vo de Iinahmepause oder es spöters Datum",
   "restDurationRangeEditSheetRestDayLabel": "Tag vo de Iinahmepause",
-  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Iinahmepause: 0 Täg"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Letschte Tag vo de Iinahmepause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähl als letschte Tag s Startdatum vo de Iinahmepause oder es spöters Datum",
+  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
+  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)"
 }

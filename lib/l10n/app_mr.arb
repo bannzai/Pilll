@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "क्रमांक {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "कृपया सेवन विराम सुरू होण्याची तारीख निवडा",
   "selectPauseEndDateAsResumeDate": "शेवटची तारीख = गोळी पुन्हा सुरू करण्याचा दिवस",
-  "pauseResumeDateLimitIsToday": "गोळी पुन्हा घेण्याचा दिवस: आजपर्यंत",
-  "pauseResumeDateLimitBeforeNextPause": "{date} पर्यंत पुन्हा सुरू करा (सेवन विराम)",
   "pauseStartDate": "सेवन विराम सुरू होण्याची तारीख",
   "pauseEndDate": "सेवन विराम संपण्याची तारीख",
   "endPillSheet": "पिल शीट संपली",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "गोळ्यांची पट्टी सुरू करण्यापूर्वीचा विराम संपल्यापासून किती दिवस झाले आहेत, यानुसार कृपया उत्तर द्या",
   "yazFlexNextInputIsRestDuration": "पुढील पानावर मागील विरामाची माहिती भरायची आहे",
   "maintenanceDefaultMessage": "ॲपची सध्या देखभाल सुरू आहे\nकृपया थोडा वेळ थांबा\nआणि पुन्हा प्रयत्न करा",
-  "restDurationRangeEditSheetResumeDateLabel": "गोळी पुन्हा घेण्याचा दिवस",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "कृपया सेवन विराम सुरू होण्याची तारीख किंवा त्यानंतरचा दिवस पुन्हा घेण्याचा दिवस म्हणून निवडा",
   "restDurationRangeEditSheetRestDayLabel": "सेवन विरामाचा दिवस",
-  "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "सेवन विराम: 0 दिवस"
+  "restDurationRangeEditSheetLastPauseDateLabel": "सेवन विरामाचा शेवटचा दिवस",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "विराम सुरू होण्याची तारीख किंवा त्यानंतरचा दिवस शेवटचा दिवस म्हणून निवडा",
+  "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस · {resumeDate} पासून पुन्हा",
+  "pauseLastDateLimitIsYesterday": "शेवटचा दिवस: कालपर्यंत",
+  "pauseLastDateLimitBeforeNextPause": "शेवटचा दिवस: {date} पूर्वी (सेवन विराम)"
 }

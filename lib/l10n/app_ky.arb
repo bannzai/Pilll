@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} номер",
   "selectPauseStartDate": "Убактылуу токтотуу баштала турган күндү тандаңыз",
   "selectPauseEndDateAsResumeDate": "Аяктоо күнү = кайра ичүү күнү",
-  "pauseResumeDateLimitIsToday": "Кайра ичүү күнү: бүгүнгө чейин",
-  "pauseResumeDateLimitBeforeNextPause": "{date} чейин улантуу (убактылуу токтотуу)",
   "pauseStartDate": "Убактылуу токтотуу башталган күн",
   "pauseEndDate": "Убактылуу токтотуу аяктаган күн",
   "endPillSheet": "таблетка блистери бүттү",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Блистерди баштоонун алдындагы тыныгуу аяктагандан бери канча күн өткөнүнө жараша жооп бериңиз",
   "yazFlexNextInputIsRestDuration": "Андан кийин таблетка ичүүдөгү мурунку тыныгуу мөөнөтүн киргизиңиз",
   "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз",
-  "restDurationRangeEditSheetResumeDateLabel": "Кайра ичүү күнү",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Кайра ичүү күнү катары убактылуу токтотуу башталган күндү же андан кийинки күндү тандаңыз",
   "restDurationRangeEditSheetRestDayLabel": "Убактылуу токтотуу күнү",
-  "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Убактылуу токтотуу: 0 күн"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Убактылуу токтотуунун акыркы күнү",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Акыркы күндү токтотуу башталган күнү же андан кийин тандаңыз",
+  "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн · кайра ичүү {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Акыркы күн: кечээге чейин",
+  "pauseLastDateLimitBeforeNextPause": "Акыркы күн: {date} чейин (убактылуу токтотуу)"
 }

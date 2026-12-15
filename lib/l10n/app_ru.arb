@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Выберите дату начала приостановки приёма",
   "selectPauseEndDateAsResumeDate": "Конец = возобновление приёма",
-  "pauseResumeDateLimitIsToday": "Возобновление приёма: до сегодня",
-  "pauseResumeDateLimitBeforeNextPause": "Возобновить до {date} (приостановка)",
   "pauseStartDate": "Дата начала приостановки",
   "pauseEndDate": "Дата окончания приостановки",
   "endPillSheet": "Блистер закончился",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Пожалуйста, ответьте с учётом количества дней с конца перерыва перед началом блистера",
   "yazFlexNextInputIsRestDuration": "Далее вы укажете предыдущий перерыв в приёме таблеток",
   "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова",
-  "restDurationRangeEditSheetResumeDateLabel": "День возобновления",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Пожалуйста, выберите день возобновления в дату начала приостановки или позже",
   "restDurationRangeEditSheetRestDayLabel": "День приостановки",
-  "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Приостановка: 0 дн."
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последний день приостановки",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Выберите последний день не раньше даты начала приостановки",
+  "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. · возобновление {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последний день: до вчера",
+  "pauseLastDateLimitBeforeNextPause": "Последний день: до {date} (приостановка)"
 }

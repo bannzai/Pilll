@@ -107,8 +107,6 @@
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→č. {afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Vybrat datum začátku pozastavení užívání",
   "selectPauseEndDateAsResumeDate": "Konec = den obnovení užívání",
-  "pauseResumeDateLimitIsToday": "Obnovení užívání: do dneška",
-  "pauseResumeDateLimitBeforeNextPause": "Obnovit do {date} (pozastavení užívání)",
   "pauseStartDate": "Datum začátku pozastavení užívání",
   "pauseEndDate": "Datum ukončení pozastavení užívání",
   "endPillSheet": "Blistr dokončen",
@@ -596,9 +594,10 @@
   "yazFlexBeginPillNumberPageNote": "Odpovězte prosím podle počtu dní od konce pauzy před začátkem blistru",
   "yazFlexNextInputIsRestDuration": "Na další obrazovce zadáte předchozí pauzu v užívání pilulek",
   "maintenanceDefaultMessage": "Aplikace právě prochází údržbou\nPočkejte prosím chvíli\na zkuste to znovu",
-  "restDurationRangeEditSheetResumeDateLabel": "Den obnovení užívání",
-  "restDurationRangeEditSheetResumeDateBeforeBeginDate": "Vyberte prosím den obnovení užívání v den začátku pozastavení užívání nebo později",
   "restDurationRangeEditSheetRestDayLabel": "Den pozastavení užívání",
-  "restDurationRangeEditSheetSummary": "Pozastavení užívání: {days} dní ({beginDate}–{lastPauseDate})",
-  "restDurationRangeEditSheetSummaryZeroDays": "Pozastavení užívání: 0 dní"
+  "restDurationRangeEditSheetLastPauseDateLabel": "Poslední den pozastavení užívání",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vyberte prosím poslední den v den začátku pozastavení užívání nebo později",
+  "restDurationRangeEditSheetSummary": "Pozastavení užívání: {days} dní · obnovení {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Poslední den: do včerejška",
+  "pauseLastDateLimitBeforeNextPause": "Poslední den: před {date} (pozastavení užívání)"
 }
