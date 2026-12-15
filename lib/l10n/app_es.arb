@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "¿En qué día de tu ciclo de toma de píldoras empieza el blíster?",
   "yazFlexBeginPillNumberPageNote": "Responde según los días que han pasado desde que terminó el descanso previo al inicio del blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, indica tu descanso anterior de la píldora",
-  "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo"
+  "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo",
+  "aiGuideTitle": "Introduce los datos por escrito",
+  "aiGuideDescription": "Escribe lo que quieres hacer. Leeremos el texto y prepararemos la pantalla de entrada. Podrás revisar los datos antes de guardarlos.\n\nAcciones que podemos reconocer\n・Cambiar el número de píldora de hoy\n・Iniciar una pausa en la toma\n・Reanudar la toma",
+  "aiGuideTextFieldHint": "Ej.: pon la píldora 15 para hoy",
+  "aiGuideSubmit": "Analizar texto",
+  "aiGuideUnsupportedRequest": "No pudimos entender el texto. Escribe si quieres cambiar el número de píldora de hoy, iniciar una pausa o reanudar la toma.",
+  "aiGuidePillNumberNotFound": "La píldora con ese número no está en el blíster",
+  "aiGuideAlreadyPausingTaking": "Tu pausa ya está en curso",
+  "aiGuideNotPausingTaking": "Ahora no estás en una pausa de la toma de la píldora",
+  "aiGuideResumeDateOutOfRange": "No puedes elegir esa fecha para volver a tomar la píldora",
+  "aiGuideResumeTakingConfirmTitle": "¿Quieres volver a tomar la píldora?"
 }

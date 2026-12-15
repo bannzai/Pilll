@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Lembar pil dimulai pada hari ke berapa dalam siklus minum pil Anda?",
   "yazFlexBeginPillNumberPageNote": "Jawab berdasarkan jumlah hari sejak berakhirnya jeda sebelum lembar pil dimulai",
   "yazFlexNextInputIsRestDuration": "Selanjutnya, masukkan jeda minum pil sebelumnya",
-  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi",
+  "aiGuideTitle": "Masukkan dengan menulis",
+  "aiGuideDescription": "Tulis apa yang ingin Anda lakukan. Kami akan membaca teksnya dan menyiapkan layar pengisian. Anda dapat memeriksa detailnya sebelum menyimpan.\n\nTindakan yang dapat kami pahami\n・Mengubah nomor pil hari ini\n・Memulai jeda minum pil\n・Melanjutkan minum pil",
+  "aiGuideTextFieldHint": "Contoh: atur pil nomor 15 untuk hari ini",
+  "aiGuideSubmit": "Analisis teks",
+  "aiGuideUnsupportedRequest": "Kami belum memahami tulisan Anda. Tulis apakah Anda ingin mengubah nomor pil hari ini, memulai jeda minum pil, atau kembali minum pil.",
+  "aiGuidePillNumberNotFound": "Pil dengan nomor tersebut tidak ada di strip pil",
+  "aiGuideAlreadyPausingTaking": "jeda minum sudah berlangsung",
+  "aiGuideNotPausingTaking": "Anda sedang tidak dalam jeda minum pil",
+  "aiGuideResumeDateOutOfRange": "Tanggal tersebut tidak dapat dipilih untuk mulai minum pil lagi",
+  "aiGuideResumeTakingConfirmTitle": "Ingin mulai minum pil lagi?"
 }

@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "En quin dia del teu cicle de preses comença el blíster?",
   "yazFlexBeginPillNumberPageNote": "Respon segons els dies que han passat des que va acabar el descans anterior a l’inici del blíster",
   "yazFlexNextInputIsRestDuration": "A continuació, introduiràs el descans anterior",
-  "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar"
+  "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
+  "aiGuideTitle": "Introdueix-ho per escrit",
+  "aiGuideDescription": "Escriu què vols fer. Llegirem el text i prepararem la pantalla d’entrada. Podràs revisar les dades abans de desar-les.\n\nAccions que podem reconèixer\n・Canviar el número de píndola d’avui\n・Començar una pausa en la presa de píndoles\n・Reprendre la presa de píndoles",
+  "aiGuideTextFieldHint": "P. ex., posa la píndola 15 per a avui",
+  "aiGuideSubmit": "Analitza el text",
+  "aiGuideUnsupportedRequest": "No hem pogut entendre el text. Escriu si vols canviar el número de píndola d’avui, iniciar una pausa o reprendre la presa.",
+  "aiGuidePillNumberNotFound": "La píndola amb aquest número no és al blíster",
+  "aiGuideAlreadyPausingTaking": "La pausa ja està en curs",
+  "aiGuideNotPausingTaking": "Ara no estàs en una pausa de la presa de la píndola",
+  "aiGuideResumeDateOutOfRange": "No pots triar aquesta data per tornar a prendre la píndola",
+  "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?"
 }

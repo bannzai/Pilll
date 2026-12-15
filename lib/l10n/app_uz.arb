@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Tabletkalar varagʻining boshi davr boʻyicha nechanchi qabulga toʻgʻri keladi?",
   "yazFlexBeginPillNumberPageNote": "Iltimos, tabletka blisterni boshlashdan oldingi tanaffus tugaganidan beri necha kun oʻtganiga qarab javob bering",
   "yazFlexNextInputIsRestDuration": "Keyingi qadamda oldingi tanaffusni kiritasiz",
-  "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring"
+  "maintenanceDefaultMessage": "Ilovada hozir texnik xizmat ishlari olib borilmoqda\nIltimos, biroz kutib\nqayta urinib ko‘ring",
+  "aiGuideTitle": "Yozib kiriting",
+  "aiGuideDescription": "Nima qilmoqchi ekaningizni yozing. Matnni o‘qib, ma’lumot kiritish ekranini tayyorlaymiz. Saqlashdan oldin ma’lumotlarni tekshirishingiz mumkin.\n\nTushuna oladigan amallarimiz\n・Bugungi tabletka raqamini o‘zgartirish\n・Tabletka qabul qilishda pauza boshlash\n・Tabletka qabul qilishni qayta boshlash",
+  "aiGuideTextFieldHint": "Masalan: bugun uchun 15-raqamli tabletkani tanlang",
+  "aiGuideSubmit": "Matnni tahlil qiling",
+  "aiGuideUnsupportedRequest": "Yozganingizni tushuna olmadik. Iltimos, bugungi tabletka raqamini oʻzgartirish, qabul qilishda pauza boshlash yoki tabletkani yana qabul qilishni boshlash istagingizni yozing.",
+  "aiGuidePillNumberNotFound": "Bu raqamli tabletka tabletka blisterda yoʻq",
+  "aiGuideAlreadyPausingTaking": "pauza allaqachon davom etmoqda",
+  "aiGuideNotPausingTaking": "Hozir siz tabletkalarni qabul qilishda pauza holatida emassiz",
+  "aiGuideResumeDateOutOfRange": "Bu sanani tabletkani qayta qabul qilishni boshlash kuni sifatida tanlay olmaysiz",
+  "aiGuideResumeTakingConfirmTitle": "Tabletkani yana qabul qilishni boshlamoqchimisiz?"
 }

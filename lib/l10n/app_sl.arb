@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Na kateri dan cikla jemanja tablet se začne omot?",
   "yazFlexBeginPillNumberPageNote": "Odgovorite glede na število dni od konca premora pred začetkom jemanja tablet iz omota",
   "yazFlexNextInputIsRestDuration": "Nato boste vnesli prejšnji premor pri jemanju tablet",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno v vzdrževanju\nPočakajte nekaj časa\nin poskusite znova"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno v vzdrževanju\nPočakajte nekaj časa\nin poskusite znova",
+  "aiGuideTitle": "Vnesite z besedilom",
+  "aiGuideDescription": "Napišite, kaj želite storiti. Besedilo bomo prebrali in pripravili zaslon za vnos. Pred shranjevanjem lahko podatke preverite.\n\nDejanja, ki jih lahko prepoznamo\n・Sprememba številke tablete za danes\n・Začetek prekinitve jemanja\n・Nadaljevanje jemanja",
+  "aiGuideTextFieldHint": "Npr. za danes nastavite tableto št. 15",
+  "aiGuideSubmit": "Analizirajte besedilo",
+  "aiGuideUnsupportedRequest": "Besedila nismo razumeli. Napišite, ali želite spremeniti današnjo številko tablete, začeti prekinitev jemanja ali znova začeti jemati tableto.",
+  "aiGuidePillNumberNotFound": "Tablete s to številko ni na ploščici",
+  "aiGuideAlreadyPausingTaking": "prekinitev jemanja že poteka",
+  "aiGuideNotPausingTaking": "Jemanje tablet trenutno ni prekinjeno",
+  "aiGuideResumeDateOutOfRange": "Tega datuma ni mogoče izbrati za načrtovani ponovni začetek jemanja tabletke",
+  "aiGuideResumeTakingConfirmTitle": "Želite znova začeti jemati tabletke?"
 }

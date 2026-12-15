@@ -50,6 +50,15 @@ jobs:
     - run: flutter pub get
     - name: Run iOS
       run: flutter build ios --debug --no-codesign --target lib/main.dev.dart --dart-define-from-file=environment/dev.json
+  # Runner に XCTest の target が無いため、AIGuide.dateList のテストは swiftc で AIGuide.swift と一緒にコンパイルして実行する。
+  # checkout とコンパイルだけで 5 分を超えないため、build-ios-debug と違い PR の push でも動かす
+  test-ios-ai-guide-date-list:
+    runs-on: macos-26
+    if: ${{ !contains(github.event.pull_request.title, '[Skip CI]') }}
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - run: swiftc ios/Runner/AIGuide.swift ios/RunnerTests/AIGuideDateListTest/main.swift -o "$RUNNER_TEMP/ai_guide_date_list_test"
+    - run: '"$RUNNER_TEMP/ai_guide_date_list_test"'
   build-android-debug:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.pull_request.title, '[Skip CI]') }}

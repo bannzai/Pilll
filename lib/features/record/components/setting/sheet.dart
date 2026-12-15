@@ -4,6 +4,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/features/record/components/setting/components/ai_guide/ai_guide_row.dart';
 import 'package:pilll/features/record/components/setting/components/appearance_mode/switching_appearance_mode.dart';
 import 'package:pilll/features/record/components/setting/components/delete/pill_sheet_group_delete.dart';
 import 'package:pilll/features/record/components/setting/components/display_number_setting/display_number_setting.dart';
@@ -80,6 +81,10 @@ class PillSheetSettingSheet extends HookConsumerWidget {
                 restDuration: restDuration,
                 pillSheetGroup: pillSheetGroup,
               ),
+            AIGuideRow(
+              pillSheetGroup: pillSheetGroup,
+              activePillSheet: activePillSheet,
+            ),
             PillSheetGroupDelete(
               pillSheetGroup: pillSheetGroup,
               activePillSheet: activePillSheet,

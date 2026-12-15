@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "A weläm Tag i dim Pillezyklus fangt de Blister aa?",
   "yazFlexBeginPillNumberPageNote": "Antwort bitte nach de Aazahl Täg, wo sit em Ändi vo de Pillepause vor em Aafang vom Blister verbiigange sind",
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
-  "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal"
+  "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
+  "aiGuideTitle": "Mit Text iigäh",
+  "aiGuideDescription": "Schriib, was du wotsch mache. Mir läsed din Text und mached d Iigabsiite parat. Vor em Spiichere chasch alles prüefe.\n\nDas chönd mir usem Text läse\n・S Pillenummer für hüt ändere\n・E Iinahmepause afange\n・D Iinahm wider ufneh",
+  "aiGuideTextFieldHint": "Z. B. stell de hütig Pille uf Nr. 15",
+  "aiGuideSubmit": "Text uswerte",
+  "aiGuideUnsupportedRequest": "Mir händ din Text nöd verstande. Schriib bitte, öb du s hütig Pillenummer ändere, e Iinahmepause afange oder d Pille wieder näh wotsch.",
+  "aiGuidePillNumberNotFound": "D Pille mit dere Nummere isch nöd im Pilleblister",
+  "aiGuideAlreadyPausingTaking": "Dini Iinahmepause lauft scho",
+  "aiGuideNotPausingTaking": "Du bisch grad nöd i de Iinahmepause",
+  "aiGuideResumeDateOutOfRange": "Das Datum chasch nöd uswähle, zum wider mit de Pille aafange",
+  "aiGuideResumeTakingConfirmTitle": "Wotsch d Pille wieder iinäh?"
 }

@@ -595,5 +595,15 @@
   "yazFlexBeginPillNumberPageTitle": "Monesko ottokerta jaksossa liuskan ensimmäinen pilleri on?",
   "yazFlexBeginPillNumberPageNote": "Vastaa sen mukaan, montako päivää on kulunut ennen liuskan aloittamista pidetyn taukojakson päättymisestä",
   "yazFlexNextInputIsRestDuration": "Seuraavaksi voit lisätä edellisen taukojakson",
-  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen"
+  "maintenanceDefaultMessage": "Sovellusta huolletaan parhaillaan\nOdota hetki\nja yritä sitten uudelleen",
+  "aiGuideTitle": "Syötä kirjoittamalla",
+  "aiGuideDescription": "Kirjoita, mitä haluat tehdä. Luemme tekstin ja valmistelemme tietojen syöttönäkymän. Voit tarkistaa tiedot ennen tallentamista.\n\nToiminnot, jotka tunnistamme\n・Vaihda tämän päivän pillerinumero\n・Aloita taukotila pillereiden ottamisessa\n・Jatka pillereiden ottamista",
+  "aiGuideTextFieldHint": "Esim. aseta tälle päivälle pilleri nro 15",
+  "aiGuideSubmit": "Analysoi teksti",
+  "aiGuideUnsupportedRequest": "Emme ymmärtäneet tekstiä. Kirjoita, haluatko vaihtaa tämän päivän pillerinumeron, aloittaa taukotilan vai jatkaa pillerin ottamista.",
+  "aiGuidePillNumberNotFound": "Tämän numeroista pilleriä ei ole pilleriliuskassa",
+  "aiGuideAlreadyPausingTaking": "Taukotila on jo käytössä",
+  "aiGuideNotPausingTaking": "Et ole tällä hetkellä taukotilassa",
+  "aiGuideResumeDateOutOfRange": "Et voi valita tätä päivää pillerin käytön jatkamispäiväksi",
+  "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?"
 }

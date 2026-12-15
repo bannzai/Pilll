@@ -19,21 +19,27 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
   final PillSheetGroup pillSheetGroup;
   final PillSheet activePillSheet;
 
+  /// ページを開いた時点で選択済みにするピルの位置。今日飲むピルを選択済みにして開く時はnull。
+  /// 選択状態は[useState]で持つため、開いた後に変わっても反映しない
+  final ({int pillSheetPageIndex, int pillNumberInPillSheet})? initialSelectedPill;
+
   const SettingTodayPillNumberPage({
     super.key,
     required this.pillSheetGroup,
     required this.activePillSheet,
+    required this.initialSelectedPill,
   });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pillNumberInPillSheetState = useState(
-      _pillNumberInPillSheet(
-        activePillSheet: activePillSheet,
-        pillSheetGroup: pillSheetGroup,
-      ),
+      initialSelectedPill?.pillNumberInPillSheet ??
+          _pillNumberInPillSheet(
+            activePillSheet: activePillSheet,
+            pillSheetGroup: pillSheetGroup,
+          ),
     );
-    final pillSheetPageIndexState = useState(activePillSheet.groupIndex);
+    final pillSheetPageIndexState = useState(initialSelectedPill?.pillSheetPageIndex ?? activePillSheet.groupIndex);
     final changePillNumber = ref.watch(changePillNumberProvider);
     final registerReminderLocalNotification = ref.watch(
       registerReminderLocalNotificationProvider,
@@ -75,6 +81,8 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
                     child: SettingTodayPillNumberPillSheetList(
                       pillSheetTypes: pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList(),
                       pillSheetAppearanceMode: pillSheetGroup.pillSheetAppearanceMode,
+                      // 文章で入力するページから開いた時は、選択済みのピルのピルシートを最初に見せる。それ以外は今までどおり 1 枚目から見せる
+                      initialPageIndex: initialSelectedPill?.pillSheetPageIndex ?? 0,
                       displayNumberSetting: pillSheetGroup.displayNumberSetting,
                       selectedTodayPillNumberIntoPillSheet: (pageIndex) {
                         if (pillSheetPageIndexState.value != pageIndex) {
@@ -148,12 +156,14 @@ extension SettingTodayPillNumberPageRoute on SettingTodayPillNumberPage {
   static Route<dynamic> route({
     required PillSheetGroup pillSheetGroup,
     required PillSheet activePillSheet,
+    required ({int pillSheetPageIndex, int pillNumberInPillSheet})? initialSelectedPill,
   }) {
     return MaterialPageRoute(
       settings: const RouteSettings(name: 'SettingTodayPillNumberPage'),
       builder: (_) => SettingTodayPillNumberPage(
         pillSheetGroup: pillSheetGroup,
         activePillSheet: activePillSheet,
+        initialSelectedPill: initialSelectedPill,
       ),
     );
   }
