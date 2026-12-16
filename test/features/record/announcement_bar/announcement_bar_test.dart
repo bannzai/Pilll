@@ -2752,6 +2752,9 @@ void main() {
       WidgetTester tester, {
       required User user,
       Map<String, Object> initialSharedPreferencesValues = const {},
+      DateTime? lifetimeOfferEntitlementExpirationDate,
+      FakeTick? fakeTick,
+      int? usageDays,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2026, 7, 3);
@@ -2793,7 +2796,8 @@ void main() {
               (ref) => sharedPreferences,
             ),
             // 本物のTickはTimer.periodicを作りpending timerでテストが失敗するためFakeに差し替える
-            tickProvider.overrideWith(() => FakeTick(fakeDateTime: mockToday)),
+            tickProvider.overrideWith(
+                () => fakeTick ?? FakeTick(fakeDateTime: mockToday)),
             remoteConfigParameterProvider.overrideWithValue(
               RemoteConfigParameter(lifetimeOfferEnabled: true),
             ),
@@ -2804,13 +2808,14 @@ void main() {
               (ref) => FakeRevenueCatPackage(),
             ),
             lifetimeOfferEntitlementExpirationDateProvider.overrideWith(
-              (ref) => Future.value(null),
+              (ref) => Future.value(lifetimeOfferEntitlementExpirationDate),
             ),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
+                  // 340日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間内になる利用日数
                   fakeCreationTime:
-                      mockToday.subtract(const Duration(days: 340)),
+                      mockToday.subtract(Duration(days: usageDays ?? 340)),
                 ),
               ),
             ),
@@ -2880,6 +2885,86 @@ void main() {
         sharedPreferences
             .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
         DateTime(2026, 7, 3).toIso8601String(),
+      );
+    });
+
+    testWidgets(
+        '運営が付与した買い切りオファーの表示中は初回表示時刻を記録せず、バーを表示したまま付与の期限を過ぎて通常のオファーに切り替わった時に記録する',
+        (WidgetTester tester) async {
+      // 付与の期限: 2026-07-03 12:00。表示した時の現在時刻(tick)は2026-07-03 00:00で、その後13:00へ進める。
+      // 利用日数340日は通常のオファーの表示期間内のため、付与の期限を過ぎてもバーは表示されたまま
+      final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+      final sharedPreferences = await pumpAnnouncementBar(
+        tester,
+        user: const User(
+          isPremium: false,
+          trialDeadlineDate: null,
+          beginTrialDate: null,
+          discountEntitlementDeadlineDate: null,
+        ),
+        lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+        fakeTick: fakeTick,
+      );
+
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        isNull,
+      );
+
+      fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsOneWidget,
+      );
+      // 初回表示時刻は now()（todayRepositoryのモックで2026-07-03 00:00）で記録される
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        DateTime(2026, 7, 3).toIso8601String(),
+      );
+    });
+
+    testWidgets('通常のオファーの表示期間外の利用者では、付与の期限を過ぎるとバーが消え、初回表示時刻を記録しない',
+        (WidgetTester tester) async {
+      // 利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+      final sharedPreferences = await pumpAnnouncementBar(
+        tester,
+        user: const User(
+          isPremium: false,
+          trialDeadlineDate: null,
+          beginTrialDate: null,
+          discountEntitlementDeadlineDate: null,
+        ),
+        lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+        fakeTick: fakeTick,
+        usageDays: 100,
+      );
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsOneWidget,
+      );
+
+      fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsNothing,
+      );
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        isNull,
       );
     });
 
