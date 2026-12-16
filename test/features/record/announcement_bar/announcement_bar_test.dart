@@ -2803,6 +2803,9 @@ void main() {
             lifetimeDiscountPackageProvider.overrideWith(
               (ref) => FakeRevenueCatPackage(),
             ),
+            lifetimeOfferEntitlementExpirationDateProvider.overrideWith(
+              (ref) => Future.value(null),
+            ),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
