@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "បន្ទះថ្នាំចាប់ផ្តើមនៅការលេបលើកទីប៉ុន្មាននៃវដ្តលេបថ្នាំរបស់អ្នក?",
   "yazFlexBeginPillNumberPageNote": "សូមឆ្លើយដោយផ្អែកលើចំនួនថ្ងៃដែលបានកន្លងផុតចាប់ពីពេលបញ្ចប់ការផ្អាកលេបថ្នាំ មុនពេលចាប់ផ្តើមបន្ទះថ្នាំ",
   "yazFlexNextInputIsRestDuration": "បន្ទាប់ សូមបញ្ចូលរយៈពេលផ្អាកលេបថ្នាំលើកមុន",
-  "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត"
+  "maintenanceDefaultMessage": "កម្មវិធីកំពុងស្ថិតក្នុងការថែទាំ\nសូមរង់ចាំបន្តិច\nរួចសាកល្បងម្ដងទៀត",
+  "changePillNumberRemovesPauseDialogTitle": "កំណត់ត្រាផ្អាកការលេបថ្នាំនឹងត្រូវលុប",
+  "changePillNumberRemovesPauseDialogBody": "ប្រសិនបើអ្នកប្តូរលេខគ្រាប់ថ្នាំ ការផ្អាកដែលបានចុះឈ្មោះទាំងអស់នឹងត្រូវលុប ហើយគ្រាប់ថ្នាំមុនលេខដែលបានជ្រើសនឹងត្រូវកត់ត្រាថាបានលេប។",
+  "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ"
 }

@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "ଆପଣଙ୍କ ବଟିକା ଖାଇବା ଚକ୍ରର କେଉଁ ଦିନରେ ପତାଟି ଆରମ୍ଭ ହୁଏ?",
   "yazFlexBeginPillNumberPageNote": "ବଟିକା ପତା ଆରମ୍ଭ କରିବା ପୂର୍ବର ବିରତି ଶେଷ ହେବା ପରଠାରୁ କେତେ ଦିନ ବିତିଛି, ତାହା ଆଧାରରେ ଦୟାକରି ଉତ୍ତର ଦିଅନ୍ତୁ",
   "yazFlexNextInputIsRestDuration": "ପରବର୍ତ୍ତୀ ସୋପାନରେ ବଟିକା ଖାଇବାର ପୂର୍ବ ବିରତି ଅବଧି ଲେଖନ୍ତୁ",
-  "maintenanceDefaultMessage": "ଆପ୍‌ରେ ବର୍ତ୍ତମାନ ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି\nଦୟାକରି କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ\nଓ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+  "maintenanceDefaultMessage": "ଆପ୍‌ରେ ବର୍ତ୍ତମାନ ରକ୍ଷଣାବେକ୍ଷଣ ଚାଲିଛି\nଦୟାକରି କିଛି ସମୟ ଅପେକ୍ଷା କରନ୍ତୁ\nଓ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
+  "changePillNumberRemovesPauseDialogTitle": "ସେବନ ବିରତିର ରେକର୍ଡ ଡିଲିଟ୍ ହେବ",
+  "changePillNumberRemovesPauseDialogBody": "ବଟିକା ନମ୍ବର ବଦଳାଇଲେ, ପଞ୍ଜୀକୃତ ସମସ୍ତ ବିରତି ଡିଲିଟ୍ ହେବ ଏବଂ ବଛାଯାଇଥିବା ନମ୍ବର ପୂର୍ବରୁ ଥିବା ବଟିକାଗୁଡ଼ିକ ସେବନ କରାଯାଇଛି ବୋଲି ରେକର୍ଡ ହେବ।",
+  "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ"
 }

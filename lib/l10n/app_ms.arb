@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Pada hari ke berapa dalam kitaran pengambilan pil anda pek ini bermula?",
   "yazFlexBeginPillNumberPageNote": "Sila jawab berdasarkan bilangan hari sejak tamatnya rehat sebelum pek pil dimulakan",
   "yazFlexNextInputIsRestDuration": "Seterusnya, sila masukkan tempoh rehat pengambilan pil yang lalu",
-  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang diselenggara\nSila tunggu sebentar\nkemudian cuba lagi",
+  "changePillNumberRemovesPauseDialogTitle": "Rekod jeda pengambilan pil akan dipadam",
+  "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan pil sebelum nombor yang dipilih akan ditandakan sebagai sudah diambil.",
+  "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar"
 }

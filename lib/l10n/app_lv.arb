@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Kurā jūsu tablešu lietošanas cikla dienā sākas plāksnīte?",
   "yazFlexBeginPillNumberPageNote": "Lūdzu, atbildiet, ņemot vērā, cik dienu pagājušas kopš tā pārtraukuma beigām, kas bija pirms plāksnītes sākšanas",
   "yazFlexNextInputIsRestDuration": "Tālāk ievadīsiet iepriekšējo pārtraukumu",
-  "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz"
+  "maintenanceDefaultMessage": "Pašlaik notiek lietotnes apkope\nLūdzu, mazliet uzgaidiet\nun mēģiniet vēlreiz",
+  "changePillNumberRemovesPauseDialogTitle": "Lietošanas pauzes ieraksti tiks dzēsti",
+  "changePillNumberRemovesPauseDialogBody": "Ja mainīsiet tabletes numuru, visas reģistrētās pauzes tiks dzēstas, bet tabletes pirms izvēlētā numura tiks atzīmētas kā lietotas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt"
 }

@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "V ktorý deň cyklu užívania tabletiek sa začína blist?",
   "yazFlexBeginPillNumberPageNote": "Odpovedzte podľa počtu dní od konca prestávky pred začiatkom blistra",
   "yazFlexNextInputIsRestDuration": "Ďalej zadajte predchádzajúcu prestávku v užívaní tabletiek",
-  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova"
+  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova",
+  "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívania budú vymazané",
+  "changePillNumberRemovesPauseDialogBody": "Ak zmeníte číslo tabletky, všetky zaznamenané pozastavenia budú vymazané a tabletky pred zvoleným číslom budú označené ako užité.",
+  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť"
 }

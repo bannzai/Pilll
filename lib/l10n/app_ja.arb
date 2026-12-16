@@ -2930,5 +2930,17 @@
   "maintenanceDefaultMessage": "ただいまメンテナンス中です\nしばらく時間をおいてから\nもう一度お試しください",
   "@maintenanceDefaultMessage": {
     "description": "運営者がアプリをメンテナンス中に切り替えた時に、通常の画面の代わりに全画面で出す文です。運営者が個別の文を設定しなかった時だけ出します。アプリが一時的に使えないことと、時間をおいて再度開いてほしいことを伝えます。改行は画面上の行の区切りです。"
+  },
+  "changePillNumberRemovesPauseDialogTitle": "服用お休みの記録が消えます",
+  "@changePillNumberRemovesPauseDialogTitle": {
+    "description": "今日飲むピル番号の変更ページで「変更」を押した時、服用お休み (ピルを飲まない期間) が登録されている場合に出す確認ダイアログの見出しです。"
+  },
+  "changePillNumberRemovesPauseDialogBody": "ピル番号を変更すると、登録済みの服用お休みはすべて消え、選んだ番号より前のピルが服用済みになります。",
+  "@changePillNumberRemovesPauseDialogBody": {
+    "description": "今日飲むピル番号の変更ページの確認ダイアログの本文です。ピル番号を変更すると登録済みの服用お休みがすべて消え、選んだ番号より前のピルが服用済みになることを伝えます。お休みしていた日がそのまま服用済みになるわけではなく、どの日が服用済みになるかは選んだ番号で変わります。"
+  },
+  "changePillNumberRemovesPauseDialogConfirm": "消して変更する",
+  "@changePillNumberRemovesPauseDialogConfirm": {
+    "description": "今日飲むピル番号の変更ページの確認ダイアログで、服用お休みを消してピル番号を変更するボタンの文言です。"
   }
 }

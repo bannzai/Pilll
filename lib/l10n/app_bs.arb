@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Kojeg dana Vašeg ciklusa uzimanja pilula počinje blister?",
   "yazFlexBeginPillNumberPageNote": "Molimo, odgovorite prema broju dana od završetka pauze prije početka blistera",
   "yazFlexNextInputIsRestDuration": "Zatim možete unijeti prethodnu pauzu u uzimanju pilula",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

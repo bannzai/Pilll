@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "À quel jour de votre cycle de prise de pilules commence la plaquette ?",
   "yazFlexBeginPillNumberPageNote": "Veuillez répondre selon le nombre de jours écoulés depuis la fin de la pause précédant le début de la plaquette",
   "yazFlexNextInputIsRestDuration": "À l’étape suivante, vous indiquerez votre pause précédente",
-  "maintenanceDefaultMessage": "L’application est en cours de maintenance\nVeuillez patienter un moment\npuis réessayer"
+  "maintenanceDefaultMessage": "L’application est en cours de maintenance\nVeuillez patienter un moment\npuis réessayer",
+  "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
+  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
 }

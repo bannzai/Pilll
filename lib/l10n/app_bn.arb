@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "পিল খাওয়ার চক্রের কততম দিনে এই পিলের পাতা শুরু হয়?",
   "yazFlexBeginPillNumberPageNote": "পিলের পাতা শুরু করার আগের বিরতি শেষ হওয়ার পর কত দিন কেটেছে, তার ভিত্তিতে উত্তর দিন",
   "yazFlexNextInputIsRestDuration": "এরপর আগের বিরতির তথ্য লিখবেন",
-  "maintenanceDefaultMessage": "অ্যাপটি এখন রক্ষণাবেক্ষণের জন্য বন্ধ আছে\nঅনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে\nআবার চেষ্টা করুন"
+  "maintenanceDefaultMessage": "অ্যাপটি এখন রক্ষণাবেক্ষণের জন্য বন্ধ আছে\nঅনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে\nআবার চেষ্টা করুন",
+  "changePillNumberRemovesPauseDialogTitle": "সেবন স্থগিতের রেকর্ড মুছে যাবে",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বর পরিবর্তন করলে, নিবন্ধিত সব স্থগিতের রেকর্ড মুছে যাবে এবং বেছে নেওয়া নম্বরের আগের পিলগুলো সেবন করা হয়েছে বলে রেকর্ড হবে।",
+  "changePillNumberRemovesPauseDialogConfirm": "মুছে পরিবর্তন করুন"
 }

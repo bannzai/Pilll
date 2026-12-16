@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "ನಿಮ್ಮ ಮಾತ್ರೆ ಸೇವನೆಯ ಚಕ್ರದ ಎಷ್ಟನೇ ದಿನ ಸ್ಟ್ರಿಪ್ ಆರಂಭವಾಗುತ್ತದೆ?",
   "yazFlexBeginPillNumberPageNote": "ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಆರಂಭಿಸುವ ಮೊದಲು ಇದ್ದ ವಿರಾಮ ಮುಗಿದು ಎಷ್ಟು ದಿನಗಳಾಗಿವೆ ಎಂಬುದರ ಆಧಾರದಲ್ಲಿ ದಯವಿಟ್ಟು ಉತ್ತರಿಸಿ",
   "yazFlexNextInputIsRestDuration": "ಮುಂದೆ ನೀವು ಹಿಂದಿನ ವಿರಾಮವನ್ನು ನಮೂದಿಸುತ್ತೀರಿ",
-  "maintenanceDefaultMessage": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಈಗ ನಿರ್ವಹಣಾ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ\nದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾದು\nಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  "maintenanceDefaultMessage": "ಆ್ಯಪ್‌ನಲ್ಲಿ ಈಗ ನಿರ್ವಹಣಾ ಕೆಲಸ ನಡೆಯುತ್ತಿದೆ\nದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯ ಕಾದು\nಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "changePillNumberRemovesPauseDialogTitle": "ಮಾತ್ರೆ ವಿರಾಮದ ದಾಖಲೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ",
+  "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆಯ ಹಿಂದಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
+  "changePillNumberRemovesPauseDialogConfirm": "ಅಳಿಸಿ ಬದಲಾಯಿಸಿ"
 }

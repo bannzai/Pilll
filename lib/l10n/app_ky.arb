@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Таблетка ичүү циклиңиздин канчанчы күнүндө блистер башталат?",
   "yazFlexBeginPillNumberPageNote": "Блистерди баштоонун алдындагы тыныгуу аяктагандан бери канча күн өткөнүнө жараша жооп бериңиз",
   "yazFlexNextInputIsRestDuration": "Андан кийин таблетка ичүүдөгү мурунку тыныгуу мөөнөтүн киргизиңиз",
-  "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз"
+  "maintenanceDefaultMessage": "Тиркемеде азыр техникалык тейлөө жүрүп жатат\nБир аз күтө туруп\nкайра аракет кылып көрүңүз",
+  "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
+  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми тандалган номерге чейинки таблеткалар ичилген деп белгиленет.",
+  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
 }

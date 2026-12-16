@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Op welke dag van je pilcyclus begint de strip?",
   "yazFlexBeginPillNumberPageNote": "Beantwoord de vraag op basis van het aantal dagen sinds de stopweek vóór de start van de strip eindigde",
   "yazFlexNextInputIsRestDuration": "Hierna kun je je vorige stopweek invullen",
-  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw"
+  "maintenanceDefaultMessage": "De app is momenteel in onderhoud\nWacht even\nen probeer het daarna opnieuw",
+  "changePillNumberRemovesPauseDialogTitle": "Je innamepauzes worden verwijderd",
+  "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pillen vóór het gekozen nummer als ingenomen gemarkeerd.",
+  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen"
 }

@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "An welchem Tag deines Pillenzyklus beginnt der Blister?",
   "yazFlexBeginPillNumberPageNote": "Bitte antworte anhand der Tage seit dem Ende der Einnahmepause vor Beginn des Blisters",
   "yazFlexNextInputIsRestDuration": "Als Nächstes gibst du deine letzte Einnahmepause ein",
-  "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut"
+  "maintenanceDefaultMessage": "Die App wird gerade gewartet\nWarte bitte eine Weile\nund versuche es dann erneut",
+  "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern"
 }

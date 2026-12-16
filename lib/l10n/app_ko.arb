@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "복용 주기의 몇 번째 날에 피임약 시트가 시작되나요?",
   "yazFlexBeginPillNumberPageNote": "시트를 시작하기 전 휴약이 끝난 후 며칠이 지났는지에 따라 답해 주세요",
   "yazFlexNextInputIsRestDuration": "다음으로 지난 휴약 기간을 입력해요",
-  "maintenanceDefaultMessage": "지금 앱을 점검하고 있어요\n잠시 후에\n다시 시도해 주세요"
+  "maintenanceDefaultMessage": "지금 앱을 점검하고 있어요\n잠시 후에\n다시 시도해 주세요",
+  "changePillNumberRemovesPauseDialogTitle": "일시 중지 기록이 삭제됩니다",
+  "changePillNumberRemovesPauseDialogBody": "알약 번호를 변경하면 등록된 모든 일시 중지 기록이 삭제되고, 선택한 번호 이전의 알약은 복용한 것으로 기록됩니다.",
+  "changePillNumberRemovesPauseDialogConfirm": "삭제하고 변경"
 }

@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Iphakethe lamaphilisi liqala ngosuku lwesingaki emjikelezweni wokuwaphuza?",
   "yazFlexBeginPillNumberPageNote": "Sicela uphendule ngokwenani lezinsuku ezidlule kusukela kuphele ikhefu langaphambi kokuqala iphakethe lamaphilisi",
   "yazFlexNextInputIsRestDuration": "Okulandelayo, sicela ufake isikhathi sekhefu sangaphambilini sokungawaphuzi amaphilisi",
-  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi"
+  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi",
+  "changePillNumberRemovesPauseDialogTitle": "Amarekhodi okumisa okwesikhashana azosuswa",
+  "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi amaphilisi angaphambi kwenombolo oyikhethile azomakwa njengathathiwe.",
+  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha"
 }

@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "¿En qué día de tu ciclo de toma de píldoras empieza el blíster?",
   "yazFlexBeginPillNumberPageNote": "Responde según los días que han pasado desde que terminó el descanso previo al inicio del blíster",
   "yazFlexNextInputIsRestDuration": "A continuación, indica tu descanso anterior de la píldora",
-  "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo"
+  "maintenanceDefaultMessage": "La aplicación está en mantenimiento\nEspera un momento\ny vuelve a intentarlo",
+  "changePillNumberRemovesPauseDialogTitle": "Se eliminarán tus pausas registradas",
+  "changePillNumberRemovesPauseDialogBody": "Si cambias el número de píldora, se eliminarán todas las pausas registradas y las píldoras anteriores al número elegido se marcarán como tomadas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar y cambiar"
 }

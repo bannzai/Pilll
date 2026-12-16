@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "Эм уух мөчлөгийн хэд дэх өдөр блистер эхэлж байна вэ?",
   "yazFlexBeginPillNumberPageNote": "Эмийн блистерийг эхлүүлэхийн өмнөх завсарлага дууссанаас хойш хэдэн өдөр өнгөрснийг үндэслэн хариулна уу",
   "yazFlexNextInputIsRestDuration": "Дараагийн алхамд өмнөх завсарлагаа оруулна",
-  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу"
+  "maintenanceDefaultMessage": "Аппликейшнд одоогоор засвар үйлчилгээ хийж байна\nТа түр хүлээгээд\nдахин оролдоно уу",
+  "changePillNumberRemovesPauseDialogTitle": "Түр завсарлагын бүртгэл устгагдана",
+  "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, сонгосон дугаараас өмнөх эмүүд уусан гэж тэмдэглэгдэнэ.",
+  "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх"
 }

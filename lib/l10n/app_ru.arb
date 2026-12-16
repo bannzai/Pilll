@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "На какой день цикла приёма таблеток начинается блистер?",
   "yazFlexBeginPillNumberPageNote": "Пожалуйста, ответьте с учётом количества дней с конца перерыва перед началом блистера",
   "yazFlexNextInputIsRestDuration": "Далее вы укажете предыдущий перерыв в приёме таблеток",
-  "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова"
+  "maintenanceDefaultMessage": "В приложении сейчас проводятся технические работы\nПожалуйста, подождите немного\nи попробуйте снова",
+  "changePillNumberRemovesPauseDialogTitle": "Записи о приостановке приёма будут удалены",
+  "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а таблетки до выбранного номера будут отмечены как принятые.",
+  "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить"
 }

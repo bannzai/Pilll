@@ -595,5 +595,8 @@
   "yazFlexBeginPillNumberPageTitle": "ورق قرص از چندمین روز چرخهٔ مصرف شما شروع می‌شود؟",
   "yazFlexBeginPillNumberPageNote": "لطفاً بر اساس تعداد روزهایی که از پایان وقفه پیش از شروع ورق قرص گذشته است پاسخ دهید",
   "yazFlexNextInputIsRestDuration": "در مرحلهٔ بعد، وقفهٔ قبلی مصرف قرص را وارد می‌کنید",
-  "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید"
+  "maintenanceDefaultMessage": "برنامه در حال حاضر در دست تعمیر است\nلطفاً کمی صبر کنید\nو دوباره تلاش کنید",
+  "changePillNumberRemovesPauseDialogTitle": "سوابق توقف موقت مصرف حذف می‌شود",
+  "changePillNumberRemovesPauseDialogBody": "اگر شماره قرص را تغییر دهید، همه توقف‌های ثبت‌شده حذف می‌شوند و قرص‌های قبل از شماره انتخاب‌شده به‌عنوان مصرف‌شده ثبت می‌شوند.",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف و تغییر"
 }
