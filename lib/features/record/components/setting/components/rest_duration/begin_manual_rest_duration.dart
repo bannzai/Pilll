@@ -78,8 +78,6 @@ void showBeginManualRestDurationDialog(
         name: 'done_rest_duration',
         parameters: {'has_end_date': endDate != null},
       );
-      // ref は呼び出し元の Widget のもので、保存を待つ間にその Widget が破棄されると、以後の ref.read が StateError を投げてリマインドを更新できない。
-      // 破棄されてもリマインドを更新するため、保存を待つ前に読む
       final cancelReminderLocalNotification = ref.read(
         cancelReminderLocalNotificationProvider,
       );
