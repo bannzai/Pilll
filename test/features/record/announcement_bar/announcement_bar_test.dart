@@ -3316,6 +3316,26 @@ void main() {
             find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
       });
 
+      testWidgets('運営が付与した買い切りオファーの期限を取得できなかったら、付与なしとして待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            // pumpAnnouncementBar は provider が購読する前に await するため、受け手の無い失敗としてテストが落ちないよう ignore で受け手を付けておく
+            lifetimeOfferEntitlementExpirationDate:
+                Future<DateTime?>.error(Exception('付与の期限の取得に失敗'))..ignore(),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
+      });
+
       testWidgets('どちらも読み込んだ後、買い切りオファーの対象でなければ AdMob を出す', (tester) async {
         expect(
           await pumpAnnouncementBar(

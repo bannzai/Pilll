@@ -771,6 +771,8 @@ void main() {
       bool hasPurchasedAnyProduct = false,
       // true なら付与の期限を取得し終わらない状態にする
       bool isExpirationDateLoading = false,
+      // true なら付与の期限の取得に失敗した状態にする
+      bool isExpirationDateError = false,
     }) async {
       final mockTodayRepository = MockTodayService();
       when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
@@ -789,10 +791,12 @@ void main() {
           tickProvider.overrideWith(() => FakeTick(fakeDateTime: tick)),
           remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter(
               lifetimeOfferEnabled: lifetimeOfferEnabled)),
-          lifetimeOfferEntitlementExpirationDateProvider.overrideWith((ref) =>
-              isExpirationDateLoading
+          lifetimeOfferEntitlementExpirationDateProvider
+              .overrideWith((ref) => isExpirationDateLoading
                   ? Completer<DateTime?>().future
-                  : Future.value(expirationDate)),
+                  : isExpirationDateError
+                      ? Future<DateTime?>.error(Exception('付与の期限の取得に失敗'))
+                      : Future.value(expirationDate)),
           isLifetimePurchasedProvider
               .overrideWith((ref) => Future.value(isLifetimePurchased)),
           lifetimeDiscountPackageProvider.overrideWith((ref) =>
@@ -811,7 +815,12 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      if (!isExpirationDateLoading) {
+      if (isExpirationDateError) {
+        await expectLater(
+            container
+                .read(lifetimeOfferEntitlementExpirationDateProvider.future),
+            throwsException);
+      } else if (!isExpirationDateLoading) {
         await container
             .read(lifetimeOfferEntitlementExpirationDateProvider.future);
       }
@@ -856,6 +865,18 @@ void main() {
                 .listen(shouldShowLifetimeOfferProvider, (_, __) {})
                 .read(),
             isFalse);
+      });
+
+      test('付与の期限の取得に失敗した場合は、付与なしとして利用日数が周期の範囲内（340日）なら表示される', () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: null,
+                    tick: tickBeforeGrantExpiration,
+                    usageDays: 340,
+                    isExpirationDateError: true))
+                .listen(shouldShowLifetimeOfferProvider, (_, __) {})
+                .read(),
+            isTrue);
       });
 
       test('付与の期限内なら、利用日数が周期の範囲外（100日）でも表示される', () async {
@@ -1011,6 +1032,19 @@ void main() {
                 .listen(isMonthly300OfferProvider, (_, __) {})
                 .read(),
             isNull);
+      });
+
+      test('付与の期限の取得に失敗した場合は、付与なしとして3年以上・無料・購入履歴なしの利用者に月額300円プランを提示する',
+          () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: null,
+                    tick: tickBeforeGrantExpiration,
+                    usageDays: 1095,
+                    isExpirationDateError: true))
+                .listen(isMonthly300OfferProvider, (_, __) {})
+                .read(),
+            isTrue);
       });
 
       test('付与の期限内は、3年以上・無料・購入履歴なしの利用者にも買い切りプランを提示する', () async {
