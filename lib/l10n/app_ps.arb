@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
   "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
   "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)",
-  "restDurationRangeEditSheetTodayPillNumber": "نن: {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "نن: {before} ← {after}",
+  "changePillNumberRemovesPauseDialogTitle": "د لنډمهاله درولو ثبتونه به ړنګ شي",
+  "changePillNumberRemovesPauseDialogBody": "که د ګولۍ شمېر بدل کړئ، ټول ثبت شوي درولونه به ړنګ شي او له ټاکل شوي شمېر مخکې ګولۍ به د خوړل شویو په توګه ثبت شي.",
+  "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ"
 }

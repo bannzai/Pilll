@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Oedi: {days} diwrnod · ailddechrau ar {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Diwrnod olaf: hyd ddoe",
   "pauseLastDateLimitBeforeNextPause": "Diwrnod olaf: cyn {date} (oedi)",
-  "restDurationRangeEditSheetTodayPillNumber": "Heddiw: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Heddiw: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Bydd eich cofnodion oedi yn cael eu dileu",
+  "changePillNumberRemovesPauseDialogBody": "Os byddwch yn newid rhif y bilsen, bydd pob cyfnod oedi sydd wedi'i gofrestru yn cael ei ddileu, a bydd y pils cyn y rhif a ddewiswyd yn cael eu nodi fel rhai a gymerwyd.",
+  "changePillNumberRemovesPauseDialogConfirm": "Dileu a newid"
 }

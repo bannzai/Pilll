@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "ផ្អាកការលេបថ្នាំ៖ {days} ថ្ងៃ · លេបវិញនៅ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "ថ្ងៃចុងក្រោយ៖ ត្រឹមម្សិលមិញ",
   "pauseLastDateLimitBeforeNextPause": "ថ្ងៃចុងក្រោយ៖ មុន {date} (ផ្អាកការលេបថ្នាំ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ថ្ងៃនេះ: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ថ្ងៃនេះ: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "កំណត់ត្រាផ្អាកការលេបថ្នាំនឹងត្រូវលុប",
+  "changePillNumberRemovesPauseDialogBody": "ប្រសិនបើអ្នកប្តូរលេខគ្រាប់ថ្នាំ ការផ្អាកដែលបានចុះឈ្មោះទាំងអស់នឹងត្រូវលុប ហើយគ្រាប់ថ្នាំមុនលេខដែលបានជ្រើសនឹងត្រូវកត់ត្រាថាបានលេប។",
+  "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ"
 }

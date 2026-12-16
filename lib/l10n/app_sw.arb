@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Kusitisha: siku {days} · anza tena {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Siku ya mwisho: hadi jana",
   "pauseLastDateLimitBeforeNextPause": "Siku ya mwisho: kabla ya {date} (kusitisha)",
-  "restDurationRangeEditSheetTodayPillNumber": "Leo: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Leo: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Rekodi za kusitisha kumeza vidonge zitafutwa",
+  "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na vidonge vilivyo kabla ya nambari uliyochagua vitawekwa alama kuwa vimemezwa.",
+  "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe"
 }

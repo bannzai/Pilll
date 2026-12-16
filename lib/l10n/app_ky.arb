@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн · кайра ичүү {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Акыркы күн: кечээге чейин",
   "pauseLastDateLimitBeforeNextPause": "Акыркы күн: {date} чейин (убактылуу токтотуу)",
-  "restDurationRangeEditSheetTodayPillNumber": "Бүгүн: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Бүгүн: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
+  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми тандалган номерге чейинки таблеткалар ичилген деп белгиленет.",
+  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
 }

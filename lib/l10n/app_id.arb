@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari · mulai lagi {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Hari terakhir: sampai kemarin",
   "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda minum)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Catatan jeda minum akan dihapus",
+  "changePillNumberRemovesPauseDialogBody": "Jika Anda mengubah nomor pil, semua jeda yang terdaftar akan dihapus, dan pil sebelum nomor yang dipilih akan ditandai sudah diminum.",
+  "changePillNumberRemovesPauseDialogConfirm": "Hapus dan ubah"
 }

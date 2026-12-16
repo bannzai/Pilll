@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "ለጊዜው ማቆም፦ {days} ቀናት · {resumeDate} ላይ መቀጠል",
   "pauseLastDateLimitIsYesterday": "የመጨረሻ ቀን፦ እስከ ትላንት",
   "pauseLastDateLimitBeforeNextPause": "የመጨረሻ ቀን፦ ከ{date} በፊት (ለጊዜው ማቆም)",
-  "restDurationRangeEditSheetTodayPillNumber": "ዛሬ: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ዛሬ: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "የማቆሚያ መዝገቦችዎ ይሰረዛሉ",
+  "changePillNumberRemovesPauseDialogBody": "የክኒን ቁጥሩን ከቀየሩ፣ የተመዘገቡ ሁሉም የማቆሚያ ጊዜያት ይሰረዛሉ፣ ከመረጡት ቁጥር በፊት ያሉት ክኒኖችም እንደተወሰዱ ይመዘገባሉ።",
+  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ"
 }

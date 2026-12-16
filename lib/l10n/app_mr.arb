@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिवस · {resumeDate} पासून पुन्हा",
   "pauseLastDateLimitIsYesterday": "शेवटचा दिवस: कालपर्यंत",
   "pauseLastDateLimitBeforeNextPause": "शेवटचा दिवस: {date} पूर्वी (सेवन विराम)",
-  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "सेवन विरामाच्या नोंदी हटवल्या जातील",
+  "changePillNumberRemovesPauseDialogBody": "गोळी क्रमांक बदलल्यास, नोंदवलेले सर्व विराम हटवले जातील आणि निवडलेल्या क्रमांकाच्या आधीच्या गोळ्या घेतलेल्या म्हणून नोंदवल्या जातील.",
+  "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला"
 }

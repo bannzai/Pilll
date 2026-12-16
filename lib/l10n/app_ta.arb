@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "இடைநிறுத்தம்: {days} நாட்கள் · {resumeDate} முதல் மீண்டும்",
   "pauseLastDateLimitIsYesterday": "கடைசி நாள்: நேற்று வரை",
   "pauseLastDateLimitBeforeNextPause": "கடைசி நாள்: {date}க்கு முன் (இடைநிறுத்தம்)",
-  "restDurationRangeEditSheetTodayPillNumber": "இன்று: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "இன்று: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "இடைநிறுத்தப் பதிவுகள் நீக்கப்படும்",
+  "changePillNumberRemovesPauseDialogBody": "மாத்திரை எண்ணை மாற்றினால், பதிவுசெய்த அனைத்து இடைநிறுத்தங்களும் நீக்கப்படும், தேர்ந்தெடுத்த எண்ணுக்கு முந்தைய மாத்திரைகள் உட்கொண்டதாகக் குறிக்கப்படும்.",
+  "changePillNumberRemovesPauseDialogConfirm": "நீக்கி மாற்றுங்கள்"
 }

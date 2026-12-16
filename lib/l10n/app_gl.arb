@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días · retomar o {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último día: ata onte",
   "pauseLastDateLimitBeforeNextPause": "Último día: antes do {date} (pausa na toma)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hoxe: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hoxe: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Eliminaranse os rexistros de pausa na toma",
+  "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar"
 }

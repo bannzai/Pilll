@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Lietošanas pauze: {days} dienas · atsākšana {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Pēdējā diena: līdz vakardienai",
   "pauseLastDateLimitBeforeNextPause": "Pēdējā diena: pirms {date} (lietošanas pauze)",
-  "restDurationRangeEditSheetTodayPillNumber": "Šodien: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Šodien: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Lietošanas pauzes ieraksti tiks dzēsti",
+  "changePillNumberRemovesPauseDialogBody": "Ja mainīsiet tabletes numuru, visas reģistrētās pauzes tiks dzēstas, bet tabletes pirms izvēlētā numura tiks atzīmētas kā lietotas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt"
 }

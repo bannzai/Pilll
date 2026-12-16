@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "إيقاف تناول الحبوب: {days} أيام · الاستئناف في {resumeDate}",
   "pauseLastDateLimitIsYesterday": "آخر يوم: حتى الأمس",
   "pauseLastDateLimitBeforeNextPause": "آخر يوم: قبل {date} (إيقاف تناول الحبوب)",
-  "restDurationRangeEditSheetTodayPillNumber": "اليوم: {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "اليوم: {before} ← {after}",
+  "changePillNumberRemovesPauseDialogTitle": "سيتم حذف سجلات إيقاف تناول الحبوب",
+  "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الحبوب التي تسبق الرقم المختار على أنها تم تناولها.",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير"
 }

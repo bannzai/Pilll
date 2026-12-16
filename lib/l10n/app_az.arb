@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Həb qəbuluna fasilə: {days} gün · {resumeDate} yenidən qəbul",
   "pauseLastDateLimitIsYesterday": "Son gün: dünənədək",
   "pauseLastDateLimitBeforeNextPause": "Son gün: {date}-dən əvvəl (Həb qəbuluna fasilə)",
-  "restDurationRangeEditSheetTodayPillNumber": "Bu gün: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Bu gün: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Həb qəbuluna fasilə qeydləri silinəcək",
+  "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və seçdiyiniz nömrədən əvvəlki həblər qəbul edilmiş kimi qeyd olunacaq.",
+  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin"
 }

@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "ગોળી લેવાનું થોડા સમય માટે બંધ: {days} દિવસ · {resumeDate}થી ફરી શરૂ",
   "pauseLastDateLimitIsYesterday": "છેલ્લો દિવસ: ગઈકાલ સુધી",
   "pauseLastDateLimitBeforeNextPause": "છેલ્લો દિવસ: {date} પહેલાં (ગોળી લેવાનું થોડા સમય માટે બંધ)",
-  "restDurationRangeEditSheetTodayPillNumber": "આજે: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "આજે: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "ગોળી લેવાનું થોડા સમય માટે બંધના રેકોર્ડ કાઢી નાખવામાં આવશે",
+  "changePillNumberRemovesPauseDialogBody": "જો તમે ગોળી નંબર બદલશો, તો નોંધાયેલા તમામ વિરામ કાઢી નાખવામાં આવશે અને પસંદ કરેલા નંબર પહેલાંની ગોળીઓ લીધેલી તરીકે નોંધાશે.",
+  "changePillNumberRemovesPauseDialogConfirm": "કાઢી નાખો અને બદલો"
 }

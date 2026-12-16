@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Interrupção: {days} dias · retomada em {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último dia: até ontem",
   "pauseLastDateLimitBeforeNextPause": "Último dia: antes de {date} (interrupção)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hoje: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hoje: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Os registros de interrupção serão excluídos",
+  "changePillNumberRemovesPauseDialogBody": "Se você alterar o número da pílula, todas as interrupções registradas serão excluídas e as pílulas anteriores ao número escolhido serão marcadas como tomadas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Excluir e alterar"
 }

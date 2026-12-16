@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Pause de prise : {days} jours · reprise le {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dernier jour : jusqu’à hier",
   "pauseLastDateLimitBeforeNextPause": "Dernier jour : avant le {date} (pause de prise)",
-  "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui : {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui : {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
+  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
 }

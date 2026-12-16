@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Sospensione: {days} giorni · ripresa il {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ultimo giorno: entro ieri",
   "pauseLastDateLimitBeforeNextPause": "Ultimo giorno: prima del {date} (sospensione)",
-  "restDurationRangeEditSheetTodayPillNumber": "Oggi: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Oggi: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Le sospensioni registrate verranno eliminate",
+  "changePillNumberRemovesPauseDialogBody": "Se modifichi il numero della pillola, tutte le sospensioni registrate verranno eliminate e le pillole prima del numero scelto verranno segnate come assunte.",
+  "changePillNumberRemovesPauseDialogConfirm": "Elimina e modifica"
 }

@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Ara verme: {days} gün · {resumeDate} yeniden başlama",
   "pauseLastDateLimitIsYesterday": "Son gün: düne kadar",
   "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)",
-  "restDurationRangeEditSheetTodayPillNumber": "Bugün: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Bugün: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Ara verme kayıtlarınız silinecek",
+  "changePillNumberRemovesPauseDialogBody": "Hap numarasını değiştirirseniz kayıtlı tüm aralar silinir ve seçtiğiniz numaradan önceki haplar alınmış olarak işaretlenir.",
+  "changePillNumberRemovesPauseDialogConfirm": "Sil ve değiştir"
 }

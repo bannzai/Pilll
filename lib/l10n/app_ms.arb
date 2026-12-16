@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari · mula semula {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Hari terakhir: selewatnya semalam",
   "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda pengambilan pil)",
-  "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Rekod jeda pengambilan pil akan dipadam",
+  "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan pil sebelum nombor yang dipilih akan ditandakan sebagai sudah diambil.",
+  "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar"
 }

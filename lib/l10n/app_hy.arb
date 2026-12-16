@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
   "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)",
-  "restDurationRangeEditSheetTodayPillNumber": "Այսօր: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Այսօր: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
+  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
 }

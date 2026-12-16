@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים · חידוש ב־{resumeDate}",
   "pauseLastDateLimitIsYesterday": "יום אחרון: עד אתמול",
   "pauseLastDateLimitBeforeNextPause": "יום אחרון: לפני {date} (השהיית נטילה)",
-  "restDurationRangeEditSheetTodayPillNumber": "היום: {before} ← {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "היום: {before} ← {after}",
+  "changePillNumberRemovesPauseDialogTitle": "רישומי השהיית הנטילה יימחקו",
+  "changePillNumberRemovesPauseDialogBody": "אם תשני את מספר הגלולה, כל ההשהיות הרשומות יימחקו, והגלולות שלפני המספר שבחרת יסומנו כנלקחו.",
+  "changePillNumberRemovesPauseDialogConfirm": "מחיקה ושינוי"
 }

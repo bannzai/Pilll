@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Inntakspause: {days} dager · starter igjen {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Siste dag: senest i går",
   "pauseLastDateLimitBeforeNextPause": "Siste dag: før {date} (inntakspause)",
-  "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Inntakspausene dine blir slettet",
+  "changePillNumberRemovesPauseDialogBody": "Hvis du endrer pillenummeret, blir alle registrerte pauser slettet, og pillene før det valgte nummeret markeres som tatt.",
+  "changePillNumberRemovesPauseDialogConfirm": "Slett og endre"
 }

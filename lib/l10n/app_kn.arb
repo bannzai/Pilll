@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "ಮಾತ್ರೆ ವಿರಾಮ: {days} ದಿನಗಳು · {resumeDate} ರಿಂದ ಮತ್ತೆ",
   "pauseLastDateLimitIsYesterday": "ಕೊನೆಯ ದಿನ: ನಿನ್ನೆಯವರೆಗೆ",
   "pauseLastDateLimitBeforeNextPause": "ಕೊನೆಯ ದಿನ: {date}ರ ಮೊದಲು (ಮಾತ್ರೆ ವಿರಾಮ)",
-  "restDurationRangeEditSheetTodayPillNumber": "ಇಂದು: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "ಇಂದು: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "ಮಾತ್ರೆ ವಿರಾಮದ ದಾಖಲೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ",
+  "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆಯ ಹಿಂದಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
+  "changePillNumberRemovesPauseDialogConfirm": "ಅಳಿಸಿ ಬದಲಾಯಿಸಿ"
 }

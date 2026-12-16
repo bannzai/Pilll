@@ -2966,5 +2966,17 @@
         "type": "String"
       }
     }
+  },
+  "changePillNumberRemovesPauseDialogTitle": "服用お休みの記録が消えます",
+  "@changePillNumberRemovesPauseDialogTitle": {
+    "description": "今日飲むピル番号の変更ページで「変更」を押した時、服用お休み (ピルを飲まない期間) が登録されている場合に出す確認ダイアログの見出しです。"
+  },
+  "changePillNumberRemovesPauseDialogBody": "ピル番号を変更すると、登録済みの服用お休みはすべて消え、選んだ番号より前のピルが服用済みになります。",
+  "@changePillNumberRemovesPauseDialogBody": {
+    "description": "今日飲むピル番号の変更ページの確認ダイアログの本文です。ピル番号を変更すると登録済みの服用お休みがすべて消え、選んだ番号より前のピルが服用済みになることを伝えます。お休みしていた日がそのまま服用済みになるわけではなく、どの日が服用済みになるかは選んだ番号で変わります。"
+  },
+  "changePillNumberRemovesPauseDialogConfirm": "消して変更する",
+  "@changePillNumberRemovesPauseDialogConfirm": {
+    "description": "今日飲むピル番号の変更ページの確認ダイアログで、服用お休みを消してピル番号を変更するボタンの文言です。"
   }
 }

@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Întrerupere: {days} zile · reluare pe {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ultima zi: până ieri",
   "pauseLastDateLimitBeforeNextPause": "Ultima zi: înainte de {date} (întrerupere)",
-  "restDurationRangeEditSheetTodayPillNumber": "Astăzi: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Astăzi: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Înregistrările întreruperii administrării vor fi șterse",
+  "changePillNumberRemovesPauseDialogBody": "Dacă schimbi numărul pilulei, toate întreruperile înregistrate vor fi șterse, iar pilulele dinaintea numărului ales vor fi marcate ca luate.",
+  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă"
 }

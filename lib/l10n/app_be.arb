@@ -600,5 +600,8 @@
   "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён · аднаўленне {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Апошні дзень: да ўчора",
   "pauseLastDateLimitBeforeNextPause": "Апошні дзень: да {date} (прыпын)",
-  "restDurationRangeEditSheetTodayPillNumber": "Сёння: {before} → {after}"
+  "restDurationRangeEditSheetTodayPillNumber": "Сёння: {before} → {after}",
+  "changePillNumberRemovesPauseDialogTitle": "Запісы пра прыпынак будуць выдалены",
+  "changePillNumberRemovesPauseDialogBody": "Калі змяніць нумар пігулкі, усе зарэгістраваныя прыпынкі будуць выдалены, а пігулкі перад выбраным нумарам будуць адзначаны як прынятыя.",
+  "changePillNumberRemovesPauseDialogConfirm": "Выдаліць і змяніць"
 }
