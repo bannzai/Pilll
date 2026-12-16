@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
@@ -11,6 +12,7 @@ import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/tick.dart';
+import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -665,6 +667,387 @@ void main() {
       addTearDown(container.dispose);
 
       expect(container.read(lifetimeOfferUsageDaysProvider), isNull);
+    });
+  });
+  group('#isLifetimeOfferGrantedProvider', () {
+    // 付与の期限（RevenueCatのentitlementのexpirationDate）と現在時刻(tick)を操作して判定結果を返す
+    Future<bool> readIsLifetimeOfferGranted(
+        {required FutureOr<DateTime?> expirationDate,
+        required DateTime tick}) async {
+      final container = ProviderContainer(
+        overrides: [
+          tickProvider.overrideWith(() => FakeTick(fakeDateTime: tick)),
+          lifetimeOfferEntitlementExpirationDateProvider
+              .overrideWith((ref) => expirationDate),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      final subscription =
+          container.listen(isLifetimeOfferGrantedProvider, (_, __) {});
+      if (expirationDate is Future<DateTime?>) {
+        await expirationDate.catchError((_) => null);
+      }
+      await Future<void>.delayed(Duration.zero);
+      return subscription.read();
+    }
+
+    test('付与の期限の1秒前は期限内', () async {
+      expect(
+          await readIsLifetimeOfferGranted(
+              expirationDate: DateTime(2026, 7, 10, 9, 0, 0),
+              tick: DateTime(2026, 7, 10, 8, 59, 59)),
+          isTrue);
+    });
+
+    test('付与の期限と同時刻は期限外', () async {
+      expect(
+          await readIsLifetimeOfferGranted(
+              expirationDate: DateTime(2026, 7, 10, 9, 0, 0),
+              tick: DateTime(2026, 7, 10, 9, 0, 0)),
+          isFalse);
+    });
+
+    test('付与されていない場合は期限外', () async {
+      expect(
+          await readIsLifetimeOfferGranted(
+              expirationDate: null, tick: DateTime(2026, 7, 10, 9, 0, 0)),
+          isFalse);
+    });
+
+    test('付与の期限の取得中は期限外', () async {
+      expect(
+          await readIsLifetimeOfferGranted(
+              expirationDate: Completer<DateTime?>().future,
+              tick: DateTime(2026, 7, 10, 9, 0, 0)),
+          isFalse);
+    });
+
+    test('付与の期限の取得がエラーの場合は期限外', () async {
+      expect(
+        await readIsLifetimeOfferGranted(
+          expirationDate: Future<DateTime?>.error(
+              Exception('failed to fetch customer info')),
+          tick: DateTime(2026, 7, 10, 9, 0, 0),
+        ),
+        isFalse,
+      );
+    });
+  });
+
+  group('運営が付与した買い切りオファー', () {
+    // 付与の期限の前後を tick で表す。付与の期限は 2026-07-10 09:00:00
+    final grantExpirationDate = DateTime(2026, 7, 10, 9, 0, 0);
+    final tickBeforeGrantExpiration = DateTime(2026, 7, 3, 9, 0, 0);
+    final tickAfterGrantExpiration = DateTime(2026, 7, 10, 9, 0, 1);
+
+    // 付与の期限・利用日数・初回表示時刻（周期0のキー）・現在時刻(tick)とその他の表示条件を操作したProviderContainerを返す
+    Future<ProviderContainer> makeContainer({
+      required DateTime? expirationDate,
+      required DateTime tick,
+      int usageDays = 100,
+      String? firstDisplayedDateTime,
+      bool lifetimeOfferEnabled = true,
+      bool isLifetimePurchased = false,
+      bool hasLifetimeDiscountPackage = true,
+      bool isPremium = false,
+      bool hasPurchasedAnyProduct = false,
+    }) async {
+      final mockTodayRepository = MockTodayService();
+      when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
+      todayRepository = mockTodayRepository;
+
+      SharedPreferences.setMockInitialValues({
+        if (firstDisplayedDateTime != null)
+          lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0):
+              firstDisplayedDateTime,
+      });
+      final sharedPreferences = await SharedPreferences.getInstance();
+
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
+          tickProvider.overrideWith(() => FakeTick(fakeDateTime: tick)),
+          remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter(
+              lifetimeOfferEnabled: lifetimeOfferEnabled)),
+          lifetimeOfferEntitlementExpirationDateProvider
+              .overrideWith((ref) => Future.value(expirationDate)),
+          isLifetimePurchasedProvider
+              .overrideWith((ref) => Future.value(isLifetimePurchased)),
+          lifetimeDiscountPackageProvider.overrideWith((ref) =>
+              hasLifetimeDiscountPackage ? FakeRevenueCatPackage() : null),
+          monthlyDiscountPackageProvider
+              .overrideWith((ref) => FakeRevenueCatPackage()),
+          userProvider
+              .overrideWith((ref) => Stream.value(User(isPremium: isPremium))),
+          hasPurchasedAnyProductProvider
+              .overrideWith((ref) => Future.value(hasPurchasedAnyProduct)),
+          firebaseUserStateProvider.overrideWith(
+            (ref) => Stream.value(FakeFirebaseAuthUser(
+                fakeCreationTime:
+                    DateTime(2026, 7, 3).subtract(Duration(days: usageDays)))),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      await container
+          .read(lifetimeOfferEntitlementExpirationDateProvider.future);
+      await container.read(isLifetimePurchasedProvider.future);
+      await container.read(userProvider.future);
+      await container.read(hasPurchasedAnyProductProvider.future);
+      await container.read(firebaseUserStateProvider.future);
+      return container;
+    }
+
+    // 付与の期限・現在時刻とその他の表示条件を操作して shouldShowLifetimeOfferProvider の値を返す
+    Future<bool> readShouldShowLifetimeOffer({
+      required DateTime? expirationDate,
+      required DateTime tick,
+      int usageDays = 100,
+      String? firstDisplayedDateTime,
+      bool lifetimeOfferEnabled = true,
+      bool isLifetimePurchased = false,
+      bool hasLifetimeDiscountPackage = true,
+    }) async {
+      return (await makeContainer(
+        expirationDate: expirationDate,
+        tick: tick,
+        usageDays: usageDays,
+        firstDisplayedDateTime: firstDisplayedDateTime,
+        lifetimeOfferEnabled: lifetimeOfferEnabled,
+        isLifetimePurchased: isLifetimePurchased,
+        hasLifetimeDiscountPackage: hasLifetimeDiscountPackage,
+      ))
+          .listen(shouldShowLifetimeOfferProvider, (_, __) {})
+          .read();
+    }
+
+    group('#shouldShowLifetimeOfferProvider', () {
+      test('付与の期限内なら、利用日数が周期の範囲外（100日）でも表示される', () async {
+        expect(
+            await readShouldShowLifetimeOffer(
+                expirationDate: grantExpirationDate,
+                tick: tickBeforeGrantExpiration),
+            isTrue);
+      });
+
+      test('付与の期限内なら、その周期の24時間の表示期限を過ぎていても表示される', () async {
+        expect(
+          await readShouldShowLifetimeOffer(
+            expirationDate: grantExpirationDate,
+            tick: tickBeforeGrantExpiration,
+            usageDays: 340,
+            firstDisplayedDateTime:
+                DateTime(2026, 7, 1, 9, 0, 0).toIso8601String(),
+          ),
+          isTrue,
+        );
+      });
+
+      test('付与の期限を過ぎると、利用日数が周期の範囲外（100日）なら表示されない', () async {
+        expect(
+            await readShouldShowLifetimeOffer(
+                expirationDate: grantExpirationDate,
+                tick: tickAfterGrantExpiration),
+            isFalse);
+      });
+
+      test('付与の期限を過ぎても、利用日数が周期の範囲内（340日）で初回表示前なら通常どおり表示される', () async {
+        expect(
+            await readShouldShowLifetimeOffer(
+                expirationDate: grantExpirationDate,
+                tick: tickAfterGrantExpiration,
+                usageDays: 340),
+            isTrue);
+      });
+
+      test('付与の期限を過ぎ、その周期の24時間の表示期限も過ぎていれば表示されない', () async {
+        expect(
+          await readShouldShowLifetimeOffer(
+            expirationDate: grantExpirationDate,
+            tick: tickAfterGrantExpiration,
+            usageDays: 340,
+            firstDisplayedDateTime:
+                DateTime(2026, 7, 9, 9, 0, 0).toIso8601String(),
+          ),
+          isFalse,
+        );
+      });
+
+      test('付与されていない場合、利用日数が周期の範囲外（100日）なら表示されない', () async {
+        expect(
+            await readShouldShowLifetimeOffer(
+                expirationDate: null, tick: tickBeforeGrantExpiration),
+            isFalse);
+      });
+
+      test('付与されていない場合、利用日数が周期の範囲内（340日）なら表示される', () async {
+        expect(
+            await readShouldShowLifetimeOffer(
+                expirationDate: null,
+                tick: tickBeforeGrantExpiration,
+                usageDays: 340),
+            isTrue);
+      });
+
+      test('付与の期限内でも、Remote ConfigのlifetimeOfferEnabledがfalseなら表示されない',
+          () async {
+        expect(
+          await readShouldShowLifetimeOffer(
+              expirationDate: grantExpirationDate,
+              tick: tickBeforeGrantExpiration,
+              lifetimeOfferEnabled: false),
+          isFalse,
+        );
+      });
+
+      test('付与の期限内でも、買い切り購入済みなら表示されない', () async {
+        expect(
+          await readShouldShowLifetimeOffer(
+              expirationDate: grantExpirationDate,
+              tick: tickBeforeGrantExpiration,
+              isLifetimePurchased: true),
+          isFalse,
+        );
+      });
+
+      test(
+          '付与の期限内でも、Discount offeringのlifetime packageが取得できない場合（Android相当）は表示されない',
+          () async {
+        expect(
+          await readShouldShowLifetimeOffer(
+              expirationDate: grantExpirationDate,
+              tick: tickBeforeGrantExpiration,
+              hasLifetimeDiscountPackage: false),
+          isFalse,
+        );
+      });
+    });
+
+    group('#lifetimeOfferDeadlineProvider', () {
+      test('付与の期限内は、付与の期限を表示期限にする', () async {
+        final container = await makeContainer(
+          expirationDate: grantExpirationDate,
+          tick: tickBeforeGrantExpiration,
+          usageDays: 340,
+          firstDisplayedDateTime:
+              DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
+        );
+        expect(
+            container.listen(lifetimeOfferDeadlineProvider, (_, __) {}).read(),
+            grantExpirationDate);
+      });
+
+      test('付与の期限を過ぎると、その周期の初回表示時刻から24時間後を表示期限にする', () async {
+        final container = await makeContainer(
+          expirationDate: grantExpirationDate,
+          tick: tickAfterGrantExpiration,
+          usageDays: 340,
+          firstDisplayedDateTime:
+              DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
+        );
+        expect(
+            container.listen(lifetimeOfferDeadlineProvider, (_, __) {}).read(),
+            DateTime(2026, 7, 3, 9, 0, 0));
+      });
+    });
+
+    group('#lifetimeOfferRemainingDurationProvider', () {
+      test('付与の期限内は、付与の期限までの残り時間を返す', () async {
+        final container = await makeContainer(
+            expirationDate: grantExpirationDate,
+            tick: tickBeforeGrantExpiration);
+        expect(
+            container
+                .listen(lifetimeOfferRemainingDurationProvider, (_, __) {})
+                .read(),
+            const Duration(days: 7));
+      });
+    });
+
+    group('#isMonthly300OfferProvider', () {
+      test('付与の期限内は、3年以上・無料・購入履歴なしの利用者にも買い切りプランを提示する', () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: grantExpirationDate,
+                    tick: tickBeforeGrantExpiration,
+                    usageDays: 1095))
+                .listen(isMonthly300OfferProvider, (_, __) {})
+                .read(),
+            isFalse);
+      });
+
+      test('付与の期限を過ぎると、3年以上・無料・購入履歴なしの利用者には月額300円プランを提示する', () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: grantExpirationDate,
+                    tick: tickAfterGrantExpiration,
+                    usageDays: 1095))
+                .listen(isMonthly300OfferProvider, (_, __) {})
+                .read(),
+            isTrue);
+      });
+    });
+
+    group('#setLifetimeOfferFirstDisplayedDateTimeIfAbsent', () {
+      // 付与の期限と現在時刻を操作し、初回表示時刻の記録を呼んだ後の周期0のキーの値を返す
+      Future<String?> readFirstDisplayedDateTimeAfterSet(WidgetTester tester,
+          {required DateTime tick}) async {
+        final mockTodayRepository = MockTodayService();
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime(2026, 7, 3, 9, 0, 0));
+        todayRepository = mockTodayRepository;
+
+        SharedPreferences.setMockInitialValues({});
+        final sharedPreferences = await SharedPreferences.getInstance();
+
+        late WidgetRef widgetRef;
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider
+                  .overrideWith((ref) => sharedPreferences),
+              tickProvider.overrideWith(() => FakeTick(fakeDateTime: tick)),
+              lifetimeOfferEntitlementExpirationDateProvider
+                  .overrideWith((ref) => Future.value(grantExpirationDate)),
+              firebaseUserStateProvider.overrideWith(
+                (ref) => Stream.value(FakeFirebaseAuthUser(
+                    fakeCreationTime: DateTime(2026, 7, 3)
+                        .subtract(const Duration(days: 340)))),
+              ),
+            ],
+            child: Consumer(
+              builder: (context, ref, child) {
+                widgetRef = ref;
+                ref.watch(isLifetimeOfferGrantedProvider);
+                ref.watch(lifetimeOfferCycleProvider);
+                ref.watch(stringSharedPreferencesProvider(
+                    lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)));
+                return const SizedBox();
+              },
+            ),
+          ),
+        );
+        await tester.pump();
+
+        await setLifetimeOfferFirstDisplayedDateTimeIfAbsent(widgetRef);
+        return sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0));
+      }
+
+      testWidgets('付与の期限内は、その周期の初回表示時刻を記録しない', (tester) async {
+        expect(
+            await readFirstDisplayedDateTimeAfterSet(tester,
+                tick: tickBeforeGrantExpiration),
+            isNull);
+      });
+
+      testWidgets('付与の期限を過ぎると、その周期の初回表示時刻を記録する', (tester) async {
+        expect(
+            await readFirstDisplayedDateTimeAfterSet(tester,
+                tick: tickAfterGrantExpiration),
+            DateTime(2026, 7, 3, 9, 0, 0).toIso8601String());
+      });
     });
   });
 }
