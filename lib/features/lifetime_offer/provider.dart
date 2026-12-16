@@ -31,6 +31,7 @@ const monthly300OfferUsageDaysSince = _lifetimeOfferCycleDays * 3;
 ///
 /// tickProviderにより毎秒再評価されるが、依存元へ通知されるのは値が変わる（期限を過ぎてtrue→false）瞬間だけ。
 /// 付与されていない・期限の取得中・取得に失敗した場合はfalseを返し、通常の表示条件に従わせる。
+/// 期限の取得中に通常の表示条件でオファーを出さないよう、isMonthly300OfferProvider が取得の完了を待つ。
 final isLifetimeOfferGrantedProvider = Provider.autoDispose<bool>((ref) {
   final expirationDate = ref.watch(lifetimeOfferEntitlementExpirationDateProvider).valueOrNull;
   if (expirationDate == null) {
@@ -44,6 +45,13 @@ final isLifetimeOfferGrantedProvider = Provider.autoDispose<bool>((ref) {
 /// 無料・3年以上・購入履歴なしの利用者が対象。ただし運営が買い切りオファーを付与した期限内は、買い切りプランを提示する。
 /// 判定に必要な情報の取得中はnullを返す。
 final isMonthly300OfferProvider = Provider.autoDispose<bool?>((ref) {
+  // 付与の期限の取得中に、付与した利用者へ月額300円オファーや利用日数の周期の買い切りオファーを出すと、
+  // その周期の初回表示時刻と起動時自動モーダルの表示済みフラグを消費するため、取得が終わるまで判定しない。
+  // 取得に失敗した場合は付与なしとして判定を続ける
+  final lifetimeOfferEntitlementExpirationDate = ref.watch(lifetimeOfferEntitlementExpirationDateProvider);
+  if (!lifetimeOfferEntitlementExpirationDate.hasValue && !lifetimeOfferEntitlementExpirationDate.hasError) {
+    return null;
+  }
   if (ref.watch(isLifetimeOfferGrantedProvider)) {
     return false;
   }
@@ -94,6 +102,7 @@ String lifetimeOfferAutoModalShownKey({required int cycle}) => '${BoolKey.lifeti
 /// - その周期の初回表示から lifetimeOfferDurationHours 時間の表示期限を過ぎた
 /// - 買い切り購入済み（購入状態のロード中・エラー時も誤表示を避けるため非表示）
 /// - Discount offeringのlifetime packageが取得できない（買い切りはiOSのみ実装のためAndroidは常に非表示）
+/// - 提示するプランの判定（isMonthly300OfferProvider）に必要な情報（運営の付与の期限を含む）を取得中
 /// - 365日周期に換算した利用日数が lifetimeOfferUserCreationDaysSince < n < lifetimeOfferUserCreationDaysUntil の排他境界の範囲外
 ///   （上限は1年の年会費更新と重なる課金トラブルを避けるため、更新直前を除外する意図で設定されている）
 ///

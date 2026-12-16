@@ -40,10 +40,14 @@ void main() {
               (ref) => hasMonthlyPackage ? FakeRevenueCatPackage() : null),
           hasPurchasedAnyProductProvider
               .overrideWith((ref) => hasPurchasedAnyProduct),
+          lifetimeOfferEntitlementExpirationDateProvider
+              .overrideWith((ref) => Future.value(null)),
         ],
       );
       addTearDown(container.dispose);
       await container.read(userProvider.future);
+      await container
+          .read(lifetimeOfferEntitlementExpirationDateProvider.future);
       await container.read(hasPurchasedAnyProductProvider.future);
       return container.read(isMonthly300OfferProvider)!;
     }
@@ -77,10 +81,14 @@ void main() {
               .overrideWith((ref) => FakeRevenueCatPackage()),
           hasPurchasedAnyProductProvider
               .overrideWith((ref) => Completer<bool>().future),
+          lifetimeOfferEntitlementExpirationDateProvider
+              .overrideWith((ref) => Future.value(null)),
         ],
       );
       addTearDown(container.dispose);
       await container.read(userProvider.future);
+      await container
+          .read(lifetimeOfferEntitlementExpirationDateProvider.future);
 
       expect(container.read(isMonthly300OfferProvider), isNull);
     });
@@ -113,6 +121,8 @@ void main() {
                 .overrideWith((ref) => Future.value(false)),
             lifetimeDiscountPackageProvider
                 .overrideWith((ref) => FakeRevenueCatPackage()),
+            lifetimeOfferEntitlementExpirationDateProvider
+                .overrideWith((ref) => Future.value(null)),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
@@ -129,6 +139,8 @@ void main() {
             container.listen(shouldShowLifetimeOfferProvider, (_, __) {});
         await container.read(isLifetimePurchasedProvider.future);
         await container.read(firebaseUserStateProvider.future);
+        await container
+            .read(lifetimeOfferEntitlementExpirationDateProvider.future);
         return subscription.read();
       }
 
@@ -203,6 +215,8 @@ void main() {
                     : isLifetimePurchased!),
             lifetimeDiscountPackageProvider.overrideWith((ref) =>
                 hasLifetimeDiscountPackage ? FakeRevenueCatPackage() : null),
+            lifetimeOfferEntitlementExpirationDateProvider
+                .overrideWith((ref) => Future.value(null)),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
@@ -219,6 +233,8 @@ void main() {
         final subscription =
             container.listen(shouldShowLifetimeOfferProvider, (_, __) {});
         await container.read(firebaseUserStateProvider.future);
+        await container
+            .read(lifetimeOfferEntitlementExpirationDateProvider.future);
         return subscription.read();
       }
 
@@ -309,6 +325,8 @@ void main() {
                 .overrideWith((ref) => Future.value(false)),
             lifetimeDiscountPackageProvider
                 .overrideWith((ref) => FakeRevenueCatPackage()),
+            lifetimeOfferEntitlementExpirationDateProvider
+                .overrideWith((ref) => Future.value(null)),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
@@ -325,6 +343,8 @@ void main() {
             container.listen(shouldShowLifetimeOfferProvider, (_, __) {});
         await container.read(isLifetimePurchasedProvider.future);
         await container.read(firebaseUserStateProvider.future);
+        await container
+            .read(lifetimeOfferEntitlementExpirationDateProvider.future);
         return subscription.read();
       }
 
@@ -749,6 +769,8 @@ void main() {
       bool hasLifetimeDiscountPackage = true,
       bool isPremium = false,
       bool hasPurchasedAnyProduct = false,
+      // true なら付与の期限を取得し終わらない状態にする
+      bool isExpirationDateLoading = false,
     }) async {
       final mockTodayRepository = MockTodayService();
       when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
@@ -767,8 +789,10 @@ void main() {
           tickProvider.overrideWith(() => FakeTick(fakeDateTime: tick)),
           remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter(
               lifetimeOfferEnabled: lifetimeOfferEnabled)),
-          lifetimeOfferEntitlementExpirationDateProvider
-              .overrideWith((ref) => Future.value(expirationDate)),
+          lifetimeOfferEntitlementExpirationDateProvider.overrideWith((ref) =>
+              isExpirationDateLoading
+                  ? Completer<DateTime?>().future
+                  : Future.value(expirationDate)),
           isLifetimePurchasedProvider
               .overrideWith((ref) => Future.value(isLifetimePurchased)),
           lifetimeDiscountPackageProvider.overrideWith((ref) =>
@@ -787,8 +811,10 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      await container
-          .read(lifetimeOfferEntitlementExpirationDateProvider.future);
+      if (!isExpirationDateLoading) {
+        await container
+            .read(lifetimeOfferEntitlementExpirationDateProvider.future);
+      }
       await container.read(isLifetimePurchasedProvider.future);
       await container.read(userProvider.future);
       await container.read(hasPurchasedAnyProductProvider.future);
@@ -820,6 +846,18 @@ void main() {
     }
 
     group('#shouldShowLifetimeOfferProvider', () {
+      test('付与の期限の取得中は、利用日数が周期の範囲内（340日）でも表示しない', () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: null,
+                    tick: tickBeforeGrantExpiration,
+                    usageDays: 340,
+                    isExpirationDateLoading: true))
+                .listen(shouldShowLifetimeOfferProvider, (_, __) {})
+                .read(),
+            isFalse);
+      });
+
       test('付与の期限内なら、利用日数が周期の範囲外（100日）でも表示される', () async {
         expect(
             await readShouldShowLifetimeOffer(
@@ -963,6 +1001,18 @@ void main() {
     });
 
     group('#isMonthly300OfferProvider', () {
+      test('付与の期限の取得中は、3年以上・無料・購入履歴なしの利用者にも提示するプランを確定しない', () async {
+        expect(
+            (await makeContainer(
+                    expirationDate: null,
+                    tick: tickBeforeGrantExpiration,
+                    usageDays: 1095,
+                    isExpirationDateLoading: true))
+                .listen(isMonthly300OfferProvider, (_, __) {})
+                .read(),
+            isNull);
+      });
+
       test('付与の期限内は、3年以上・無料・購入履歴なしの利用者にも買い切りプランを提示する', () async {
         expect(
             (await makeContainer(

@@ -19,7 +19,7 @@
   - `lifetimeOfferDeadlineProvider`: その周期の初回表示時刻（`lifetimeOfferFirstDisplayedDateTimeKey`）+ `lifetimeOfferDurationHours` 時間の表示期限。周期が変わると新しい表示期限が始まる。その周期で初回表示前はnull
   - `lifetimeOfferRemainingDurationProvider`: 表示期限までの残り時間。`tickProvider` により毎秒更新されるため、カウントダウン表示するWidget内でのみwatchする
   - `setLifetimeOfferFirstDisplayedDateTimeIfAbsent`: その周期の初回表示時刻のset-if-absent永続化。バー・モーダルどちらが先に表示されても同じ起点になる
-  - `isLifetimeOfferGrantedProvider`: 運営が付与した `LifetimeOffer` entitlement の期限内か。期限内は表示期限（`lifetimeOfferDeadlineProvider`）を付与の期限にし、月額300円オファーではなく買い切りを出し、その周期の初回表示時刻と起動時自動モーダルの表示済みフラグを消費しない
+  - `isLifetimeOfferGrantedProvider`: 運営が付与した `LifetimeOffer` entitlement の期限内か。期限内は表示期限（`lifetimeOfferDeadlineProvider`）を付与の期限にし、月額300円オファーではなく買い切りを出し、その周期の初回表示時刻と起動時自動モーダルの表示済みフラグを消費しない。期限の取得中は `isMonthly300OfferProvider` が null を返し、表示条件を判定しない（取得の完了前に通常の表示条件でオファーを出して、付与した利用者の初回表示時刻と表示済みフラグを消費しないため）
 - `page.dart`: オファー画面。割引版買い切り（Discount offering）の価格と通常価格・割引率、利用日数、残り時間カウントダウン、月額・年額課金中ユーザーへの解約誘導文言を表示する
 
 ## 導線

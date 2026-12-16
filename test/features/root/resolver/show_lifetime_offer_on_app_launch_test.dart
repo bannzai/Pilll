@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -66,6 +68,8 @@ void main() {
       bool shownPaywallOnThisAppLaunch = false,
       int usageDays = 340,
       DateTime? lifetimeOfferEntitlementExpirationDate,
+      // true なら付与の期限を取得し終わらない状態にする
+      bool isLifetimeOfferEntitlementExpirationDateLoading = false,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2026, 7, 3);
@@ -89,7 +93,9 @@ void main() {
               (ref) => Future.value(false),
             ),
             lifetimeOfferEntitlementExpirationDateProvider.overrideWith(
-              (ref) => Future.value(lifetimeOfferEntitlementExpirationDate),
+              (ref) => isLifetimeOfferEntitlementExpirationDateLoading
+                  ? Completer<DateTime?>().future
+                  : Future.value(lifetimeOfferEntitlementExpirationDate),
             ),
             lifetimeDiscountPackageProvider.overrideWith(
               (ref) => _LifetimeFakePackage(),
@@ -174,6 +180,23 @@ void main() {
         (WidgetTester tester) async {
       final sharedPreferences = await pumpShowLifetimeOfferOnAppLaunch(tester,
           lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 10));
+
+      expect(find.byWidgetPredicate((widget) => widget is LifetimeOfferPage),
+          findsNothing);
+      expect(
+          sharedPreferences.getBool(lifetimeOfferAutoModalShownKey(cycle: 0)),
+          isNull);
+      expect(
+          sharedPreferences
+              .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+          isNull);
+    });
+
+    testWidgets(
+        '運営が付与した買い切りオファーの期限の取得中は、利用日数が周期の範囲内でもモーダルが表示されず、表示済みフラグと初回表示時刻も記録されない',
+        (WidgetTester tester) async {
+      final sharedPreferences = await pumpShowLifetimeOfferOnAppLaunch(tester,
+          isLifetimeOfferEntitlementExpirationDateLoading: true);
 
       expect(find.byWidgetPredicate((widget) => widget is LifetimeOfferPage),
           findsNothing);
