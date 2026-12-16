@@ -365,13 +365,19 @@ const lifetimeOfferEntitlements = 'LifetimeOffer';
 /// 取得に失敗した場合はAsyncErrorになり、参照側では付与なしとして通常の表示条件に戻す。
 final lifetimeOfferEntitlementExpirationDateProvider = FutureProvider.autoDispose<DateTime?>((ref) async {
   try {
-    final expirationDate = (await Purchases.getCustomerInfo()).entitlements.all[lifetimeOfferEntitlements]?.expirationDate;
-    if (expirationDate == null) {
-      return null;
-    }
-    return DateTime.parse(expirationDate).toLocal();
+    return lifetimeOfferEntitlementExpirationDate(entitlementInfos: (await Purchases.getCustomerInfo()).entitlements);
   } catch (e, stack) {
     errorLogger.recordError(e, stack);
     rethrow;
   }
 });
+
+/// RevenueCatのentitlementの一覧から、運営が付与した買い切りオファー（lifetimeOfferEntitlements）の期限を端末のタイムゾーンで返す。
+/// 付与されていない場合はnullを返す。
+DateTime? lifetimeOfferEntitlementExpirationDate({required EntitlementInfos entitlementInfos}) {
+  final expirationDate = entitlementInfos.all[lifetimeOfferEntitlements]?.expirationDate;
+  if (expirationDate == null) {
+    return null;
+  }
+  return DateTime.parse(expirationDate).toLocal();
+}
