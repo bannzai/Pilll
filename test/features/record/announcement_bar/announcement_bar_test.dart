@@ -2936,7 +2936,7 @@ void main() {
     /// AnnouncementBar を表示し、google_mobile_ads のプラットフォームチャネルで呼ばれたメソッド名を返す。
     /// AdMob より先に判定する値 ([appIsReleased]・[pilllAds]・[pillSheetModifiedHistories]) を引数で差し替える。
     /// [firebaseUserCreationDaysAgo] は利用開始から今日までの日数で、null なら利用開始日を取得できていない状態にする。
-    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings] と、
+    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings]・[lifetimeOfferEntitlementExpirationDate] と、
     /// 利用 3 年以上の無料ユーザーでは [hasPurchasedAnyProduct] を AdMob の前に待つ
     Future<List<String>> pumpAnnouncementBar(
       WidgetTester tester, {
@@ -2957,6 +2957,8 @@ void main() {
       Future<bool>? hasPurchasedAnyProduct,
       // null なら割引の Offering に月額のパッケージが無い状態 (purchaseOfferings の既定の、Offering が 1 つも無い状態と同じ) にする
       Package? monthlyDiscountPackage,
+      // null なら運営が買い切りオファーを付与していない状態 (ほとんどの利用者の状態) にする
+      Future<DateTime?>? lifetimeOfferEntitlementExpirationDate,
       // 自社広告は日本語のロケールで出すため、既定は自社広告の待ちが効く日本語にする
       bool isJaLocale = true,
     }) async {
@@ -3018,6 +3020,8 @@ void main() {
                 (ref) => hasPurchasedAnyProduct ?? Future.value(false)),
             monthlyDiscountPackageProvider
                 .overrideWith((ref) => monthlyDiscountPackage),
+            lifetimeOfferEntitlementExpirationDateProvider.overrideWith((ref) =>
+                lifetimeOfferEntitlementExpirationDate ?? Future.value(null)),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             remoteConfigParameterProvider.overrideWithValue(
                 RemoteConfigParameter(
@@ -3287,6 +3291,24 @@ void main() {
             pillSheetModifiedHistories: Stream.value([]),
             lifetimeOfferEnabled: true,
             purchaseOfferings: Completer<Offerings>().future,
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('運営が付与した買い切りオファーの期限を読み込んでいる間は AdMob を出さない', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            lifetimeOfferEntitlementExpirationDate:
+                Completer<DateTime?>().future,
           ),
           isEmpty,
         );

@@ -685,9 +685,6 @@ void main() {
 
       final subscription =
           container.listen(isLifetimeOfferGrantedProvider, (_, __) {});
-      if (expirationDate is Future<DateTime?>) {
-        await expirationDate.catchError((_) => null);
-      }
       await Future<void>.delayed(Duration.zero);
       return subscription.read();
     }
