@@ -63,7 +63,6 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
       lastPauseDate: lastPauseDate.value,
       beginDateLimit: beginDateLimit,
     );
-    final lastPauseDateLimitText = pillSheetGroup.availableRestDurationLastPauseDateLimitText(restDuration: restDuration);
 
     return Container(
       decoration: const BoxDecoration(
@@ -181,7 +180,7 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
                 lastPauseDate: lastPauseDate.value,
                 beginDateLimit: beginDateLimit,
                 lastPauseDateLimit: lastPauseDateLimit,
-                lastPauseDateLimitText: lastPauseDateLimitText,
+                lastPauseDateLimitText: pillSheetGroup.availableRestDurationLastPauseDateLimitText(restDuration: restDuration),
               )
                   case final limitText?) ...[
                 const SizedBox(height: 4),
@@ -579,8 +578,6 @@ String? restDurationRangeEditSheetErrorText({
   return null;
 }
 
-/// 選んだお休み開始日と服用お休み最終日から、休む日数と服用再開日を1文で返す。
-/// 保存されるのは服用再開日 (最後に休む日の翌日) のため、どの日から飲み始めるかを添える
 /// 編集している日付欄の日付が上限に達している時だけ、その上限を伝える文言を返す。上限に達していなければ null。
 /// 上限の手前では灰色の日を選べないことが見て分かるため、文字を増やさない。
 /// 服用お休み最終日の上限は昨日や次の服用お休みで止まる理由がある時だけ [lastPauseDateLimitText] が渡る
@@ -600,6 +597,8 @@ String? restDurationRangeEditSheetLimitText({
       : L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})');
 }
 
+/// 選んだお休み開始日と服用お休み最終日から、休む日数と服用再開日を1文で返す。
+/// 保存されるのは服用再開日 (最後に休む日の翌日) のため、どの日から飲み始めるかを添える
 String restDurationRangeEditSheetSummary({
   required DateTime beginDate,
   required DateTime lastPauseDate,
