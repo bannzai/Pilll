@@ -8,6 +8,7 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 生理記録 (無料機能) の説明と「確認する」導線を持つヘルプページ。
 class MenstruationHelpPage extends ConsumerWidget {
@@ -15,102 +16,104 @@ class MenstruationHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.menstruationFeatureAppealTitle),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.menstruationFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/menstruation.svg',
-                width: 80,
-                height: 80,
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.menstruationFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: SvgPicture.asset(
+                  'images/menstruation.svg',
+                  width: 80,
+                  height: 80,
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.edit_calendar, text: L.menstruationFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.trending_up, text: L.menstruationFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.tune, text: L.menstruationFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.menstruationFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 3),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.primary, width: 1.5),
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.edit_calendar, text: L.menstruationFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.trending_up, text: L.menstruationFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.tune, text: L.menstruationFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
               ),
-              child: IgnorePointer(
-                child: ListTile(
-                  title: Text(
-                    L.aboutMenstruation,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.roboto,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 16,
+              const SizedBox(height: 8),
+              _mockTabBar(selectedIndex: 3),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
+                ),
+                child: IgnorePointer(
+                  child: ListTile(
+                    title: Text(
+                      L.aboutMenstruation,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.roboto,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: PrimaryButton(
-            text: L.featureAppealTryFeature,
-            onPressed: () async {
-              analytics.logEvent(
-                name: 'feature_appeal_try_tapped',
-                parameters: {
-                  'feature_key': 'menstruation',
-                  'feature_type': 'free',
-                  'is_paywall_shown': 0,
-                },
-              );
-              final tabController = ref.read(homeTabControllerProvider);
-              Navigator.of(context).popUntil((r) => r.isFirst);
-              tabController?.animateTo(HomePageTabType.setting.index);
-            },
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: PrimaryButton(
+              text: L.featureAppealTryFeature,
+              onPressed: () async {
+                analytics.logEvent(
+                  name: 'feature_appeal_try_tapped',
+                  parameters: {
+                    'feature_key': 'menstruation',
+                    'feature_type': 'free',
+                    'is_paywall_shown': 0,
+                  },
+                );
+                final tabController = ref.read(homeTabControllerProvider);
+                Navigator.of(context).popUntil((r) => r.isFirst);
+                tabController?.animateTo(HomePageTabType.setting.index);
+              },
+            ),
           ),
         ),
       ),

@@ -20,6 +20,7 @@ import 'package:pilll/components/picker/time_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class ReminderTimesPage extends HookConsumerWidget {
   const ReminderTimesPage({super.key});
@@ -80,74 +81,76 @@ class ReminderTimesPageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        title: Text(
-          L.notificationTime,
-          style: const TextStyle(color: TextColor.black),
-        ),
-        actions: [
-          IconButton(
-            onPressed: () {
-              analytics.logEvent(name: 'pressed_tz_setting_action');
-              showDialog(
-                context: context,
-                builder: (_) => TimezoneSettingDialog(
-                  setting: setting,
-                  deviceTimezoneName: deviceTimezoneName,
-                  onDone: (tz) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        duration: const Duration(seconds: 2),
-                        content: Text(L.timeZoneChangedTo(tz)),
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
-            icon: const Icon(Icons.timer_sharp, color: AppColors.primary),
-          ),
-        ],
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-      ),
-      body: SafeArea(
-        child: ListView(
-          children: [
-            ...setting.reminderTimes
-                .asMap()
-                .map(
-                  (offset, reminderTime) => MapEntry(
-                    offset,
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 15, right: 15),
-                          child: Container(height: 1, color: AppColors.border),
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: Text(
+            L.notificationTime,
+            style: const TextStyle(color: TextColor.black),
+          ),
+          actions: [
+            IconButton(
+              onPressed: () {
+                analytics.logEvent(name: 'pressed_tz_setting_action');
+                showDialog(
+                  context: context,
+                  builder: (_) => TimezoneSettingDialog(
+                    setting: setting,
+                    deviceTimezoneName: deviceTimezoneName,
+                    onDone: (tz) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          duration: const Duration(seconds: 2),
+                          content: Text(L.timeZoneChangedTo(tz)),
                         ),
-                        _component(
-                          context,
-                          setting: setting,
-                          reminderTime: reminderTime,
-                          setSetting: setSetting,
-                          number: offset + 1,
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
-                )
-                .values,
-            Padding(
-              padding: const EdgeInsets.only(left: 15, right: 15),
-              child: Container(height: 1, color: AppColors.border),
+                );
+              },
+              icon: const Icon(Icons.timer_sharp, color: AppColors.primary),
             ),
-            _add(context, setting: setting, setSetting: setSetting),
           ],
+          backgroundColor: AppColors.background,
+        ),
+        body: SafeArea(
+          child: ListView(
+            children: [
+              ...setting.reminderTimes
+                  .asMap()
+                  .map(
+                    (offset, reminderTime) => MapEntry(
+                      offset,
+                      Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left: 15, right: 15),
+                            child: Container(height: 1, color: AppColors.border),
+                          ),
+                          _component(
+                            context,
+                            setting: setting,
+                            reminderTime: reminderTime,
+                            setSetting: setSetting,
+                            number: offset + 1,
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                  .values,
+              Padding(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: Container(height: 1, color: AppColors.border),
+              ),
+              _add(context, setting: setting, setSetting: setSetting),
+            ],
+          ),
         ),
       ),
     );
