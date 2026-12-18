@@ -23,7 +23,7 @@ class SettingMenstruationPageTemplate extends StatelessWidget {
   });
 
   @override
-  Scaffold build(BuildContext context) {
+  Widget build(BuildContext context) {
     final doneButton = this.doneButton;
     return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
