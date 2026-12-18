@@ -550,13 +550,19 @@ void main() {
                 lastPauseDate: DateTime.parse("2026-12-13")),
             isNull);
       });
-      test("お休み開始日が上限の日なら、お休み開始日の上限を出す", () {
+      test("お休み開始日が上限の日なら、お休み開始日の上限 (上限の日付と曜日) を出す", () async {
+        // 上限の日付に付く曜日は端末の言語で決まるため、日本語の曜日で比べる
+        await initializeDateFormatting('ja');
+        final originalDefaultLocale = Intl.defaultLocale;
+        addTearDown(() => Intl.defaultLocale = originalDefaultLocale);
+        Intl.defaultLocale = 'ja';
+
         expect(
             limitText(
                 isEditingLastPauseDate: false,
                 beginDate: DateTime.parse("2026-12-13"),
                 lastPauseDate: DateTime.parse("2026-12-13")),
-            isNotNull);
+            L.pauseStartDateLimit("12/13(日)"));
       });
       test("服用お休み最終日が上限の日でも、お休み開始日を編集している間は服用お休み最終日の上限を出さない", () {
         expect(
@@ -579,6 +585,79 @@ void main() {
             lastPauseDateLimitText: "服用お休み最終日の上限",
           ),
           isNull);
+    });
+  });
+
+  group("#restDurationLastPauseDate", () {
+    test("服用再開日の前日を、最後に休んだ日として返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-12")), DateTime.parse("2026-12-11"));
+    });
+
+    test("1日のお休み (服用再開日が開始日の翌日) は、開始日と同じ日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-09")), DateTime.parse("2026-12-08"));
+    });
+
+    test("保存済みの0日のお休み (開始日と服用再開日が同じ日) は、開始日より前の日にせず開始日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-08")), DateTime.parse("2026-12-08"));
+    });
+
+    test("服用再開日が年の初めなら、前の年の末日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-30"), endDate: DateTime.parse("2027-01-01")), DateTime.parse("2026-12-31"));
+    });
+  });
+
+  group("#restDurationRangeEditSheetSelectedRange", () {
+    test("服用お休み最終日の翌日を服用再開日 (保存する endDate) にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08"),
+            lastPauseDate: DateTime.parse("2026-12-11")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-12")),
+      );
+    });
+
+    test("お休み開始日と服用お休み最終日が同じ日 (1日のお休み) なら、翌日を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08"),
+            lastPauseDate: DateTime.parse("2026-12-08")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-09")),
+      );
+    });
+
+    test("月末まで休むと、次の月の1日を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+                beginDate: DateTime.parse("2026-11-28"),
+                lastPauseDate: DateTime.parse("2026-11-30"))
+            .end,
+        DateTime.parse("2026-12-01"),
+      );
+    });
+
+    test("12/31 まで休むと、次の年の 1/1 を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+                beginDate: DateTime.parse("2026-12-30"),
+                lastPauseDate: DateTime.parse("2026-12-31"))
+            .end,
+        DateTime.parse("2027-01-01"),
+      );
+    });
+
+    test("時刻が含まれていても、日付だけの期間にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08 10:30"),
+            lastPauseDate: DateTime.parse("2026-12-11 23:59")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-12")),
+      );
     });
   });
 
@@ -1185,7 +1264,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -1210,7 +1289,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -1223,6 +1302,67 @@ void main() {
       expect(find.textContaining('→'), findsNothing);
     });
 
+    group("開いた時に編集する側", () {
+      /// お休み開始日 2026-11-28・最後に休む日 2026-12-02 (月をまたぐ期間) を初期値にしたシートを描画し、
+      /// カレンダーに出ている月と、日付欄 (お休み開始日・服用お休み最終日の順) のうち編集中を示している欄を返す
+      Future<({DateTime displayMonth, List<bool?> dateFieldSelections})> pumpSheet(
+          WidgetTester tester,
+          {required bool isEditingLastPauseDateInitially}) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: RestDurationRangeEditSheet(
+                  restDurationID: null,
+                  initialBeginDate: DateTime.parse("2026-11-28"),
+                  initialLastPauseDate: DateTime.parse("2026-12-02"),
+                  isEditingLastPauseDateInitially:
+                      isEditingLastPauseDateInitially,
+                  firstDate: DateTime.parse("2026-11-01"),
+                  beginDateLimit: DateTime.parse("2026-12-17"),
+                  lastPauseDateLimit: DateTime.parse("2026-12-17"),
+                  lastPauseDateLimitText: null,
+                  todayPillNumberPillSheetGroup: null,
+                  todayPillNumberRestDuration: null,
+                ),
+              ),
+            ),
+          ),
+        );
+        return (
+          displayMonth: tester
+              .widget<RestDurationRangeEditSheetCalendar>(
+                  find.byType(RestDurationRangeEditSheetCalendar))
+              .displayMonth
+              .value,
+          dateFieldSelections: tester
+              .widgetList<Semantics>(find.byWidgetPredicate((widget) =>
+                  widget is Semantics &&
+                  widget.properties.button == true &&
+                  widget.properties.selected != null))
+              .map((semantics) => semantics.properties.selected)
+              .toList(),
+        );
+      }
+
+      testWidgets("期間を足す時 (お休み開始日の側から開く) は、お休み開始日の欄が編集中で、お休み開始日の月を出す",
+          (tester) async {
+        final sheet =
+            await pumpSheet(tester, isEditingLastPauseDateInitially: false);
+        expect(sheet.displayMonth, DateTime(2026, 11));
+        expect(sheet.dateFieldSelections, [true, false]);
+      });
+
+      testWidgets("期間を変える時 (服用お休み最終日の側から開く) は、服用お休み最終日の欄が編集中で、服用お休み最終日の月を出す",
+          (tester) async {
+        final sheet =
+            await pumpSheet(tester, isEditingLastPauseDateInitially: true);
+        expect(sheet.displayMonth, DateTime(2026, 12));
+        expect(sheet.dateFieldSelections, [false, true]);
+      });
+    });
+
     testWidgets("週の初めが月曜日の設定でも、レイアウトが溢れずに表示される", (tester) async {
       final fixture = finishedRestDurationFixture(
           beginDate: DateTime.parse("2026-12-07"),
@@ -1232,7 +1372,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Monday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -1260,7 +1400,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -1304,7 +1444,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
-                body: RestDurationRangeEditSheet(
+                body: RestDurationRangeEditSheet.currentPillSheetGroup(
                     restDuration: fixture.restDuration,
                     pillSheetGroup: fixture.pillSheetGroup),
               ),
@@ -1316,5 +1456,107 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group("#RestDurationRangeEditSheetCalendar", () {
+    /// [displayMonth] の月を表示し、[firstDate] の月まで前へ、[lastDate] の月まで次へ移動できるカレンダーを表示する
+    Future<void> pumpCalendar(
+      WidgetTester tester, {
+      required DateTime displayMonth,
+      required DateTime firstDate,
+      required DateTime lastDate,
+    }) async {
+      analytics = FakeAnalytics();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: RestDurationRangeEditSheetCalendar(
+                  displayMonth: ValueNotifier(displayMonth),
+                  beginDate: DateTime.parse("2026-12-07"),
+                  lastPauseDate: DateTime.parse("2026-12-10"),
+                  firstDate: firstDate,
+                  lastDate: lastDate,
+                  isSelectable: (date) => true,
+                  onSelected: (date) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    /// [icon] の月移動ボタン (前の月は chevron_left、次の月は chevron_right) が押せる状態かどうかを返す
+    bool canMove(WidgetTester tester, {required IconData icon}) =>
+        tester
+            .widget<IconButton>(find.widgetWithIcon(IconButton, icon))
+            .onPressed !=
+        null;
+
+    group("前の月へのボタン", () {
+      testWidgets("表示している月が、移動できる最初の日の月より後なら押せる", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-11-30"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isTrue);
+      });
+      testWidgets("表示している月が、移動できる最初の日 (月の途中) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-15"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最初の日 (月の1日) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最初の日の月より前 (0日のお休みを開いた時) なら押せない",
+          (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 11),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+    });
+
+    group("次の月へのボタン", () {
+      testWidgets("表示している月が、移動できる最後の日の月より前なら押せる", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2027-01-01"));
+        expect(canMove(tester, icon: Icons.chevron_right), isTrue);
+      });
+      testWidgets("表示している月が、移動できる最後の日 (月の途中) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-15"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最後の日 (月の末日) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最後の日の月より後なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2027, 1),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+    });
   });
 }

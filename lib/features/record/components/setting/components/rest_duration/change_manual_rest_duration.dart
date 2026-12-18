@@ -48,7 +48,9 @@ class ChangeManualRestDuration extends HookConsumerWidget {
     }
 
     final begin = format(restDuration.beginDate);
-    final end = restDuration.endDate != null ? format(restDuration.endDate!) : null;
+    // RestDurationRangeEditSheet が服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
+    final end =
+        restDuration.endDate != null ? format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: restDuration.endDate!)) : null;
 
     void onChanged() {
       ScaffoldMessenger.of(context).showSnackBar(

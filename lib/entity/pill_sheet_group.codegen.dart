@@ -815,7 +815,7 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
     return null;
   }
 
-  /// 開始日を変更するDatePickerのhelpTextと 選べる開始日の上限の理由を返す
+  /// 開始日を変更するDatePickerのhelpTextに出す、選べる開始日の上限の理由を返す
   /// 上限は [restDuration] を変更する時の [availableRestDurationBeginDateExcluding]
   String availableRestDurationBeginDateHelpText({required RestDuration restDuration}) {
     final beginDate = availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration);
