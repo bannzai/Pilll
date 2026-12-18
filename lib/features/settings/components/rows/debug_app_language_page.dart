@@ -6,6 +6,7 @@ import 'package:pilll/l10n/app_localizations.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// debug ビルドの表示言語を対象言語 ([AppLocalizations.supportedLocales]) から選ぶページ。
 /// 開発者オプションからアクセスし、端末の言語を変えずに ja 以外の文言を確認する用途 (翻訳の画面比較の撮影フロー
@@ -18,33 +19,36 @@ class DebugAppLanguagePage extends ConsumerWidget {
     final selectedLocale = debugAppLocale(
       savedLanguageCode: ref.watch(stringSharedPreferencesProvider(StringKey.debugAppLanguageCode)).value,
     );
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('表示言語'),
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-      ),
-      body: ListView(
-        children: [
-          for (final locale in AppLocalizations.supportedLocales)
-            Semantics(
-              identifier: locale.languageCode,
-              button: true,
-              child: ListTile(
-                title: Text(locale.languageCode),
-                trailing: locale == selectedLocale ? const Icon(Icons.check) : null,
-                onTap: () async {
-                  analytics.logEvent(
-                    name: 'debug_app_language_selected',
-                    parameters: {'language_code': locale.languageCode},
-                  );
-                  final navigator = Navigator.of(context);
-                  await ref.read(stringSharedPreferencesProvider(StringKey.debugAppLanguageCode).notifier).set(locale.languageCode);
-                  navigator.pop();
-                },
+        appBar: AppBar(
+          title: const Text('表示言語'),
+          backgroundColor: AppColors.background,
+        ),
+        body: ListView(
+          children: [
+            for (final locale in AppLocalizations.supportedLocales)
+              Semantics(
+                identifier: locale.languageCode,
+                button: true,
+                child: ListTile(
+                  title: Text(locale.languageCode),
+                  trailing: locale == selectedLocale ? const Icon(Icons.check) : null,
+                  onTap: () async {
+                    analytics.logEvent(
+                      name: 'debug_app_language_selected',
+                      parameters: {'language_code': locale.languageCode},
+                    );
+                    final navigator = Navigator.of(context);
+                    await ref.read(stringSharedPreferencesProvider(StringKey.debugAppLanguageCode).notifier).set(locale.languageCode);
+                    navigator.pop();
+                  },
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

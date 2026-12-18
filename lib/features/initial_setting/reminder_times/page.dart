@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class InitialSettingReminderTimesPage extends HookConsumerWidget {
   const InitialSettingReminderTimesPage({super.key});
@@ -29,159 +30,162 @@ class InitialSettingReminderTimesPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(initialSettingStateNotifierProvider.notifier);
     final state = ref.watch(initialSettingStateNotifierProvider);
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+      scaffold: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: const Text('3/3', style: TextStyle(color: TextColor.black)),
+          backgroundColor: AppColors.white,
         ),
-        title: const Text('3/3', style: TextStyle(color: TextColor.black)),
-        backgroundColor: AppColors.white,
-      ),
-      body: SafeArea(
-        child: Center(
-          child: Column(
-            children: <Widget>[
-              const SizedBox(height: 24),
-              Text(
-                L.missedPillNotification,
-                style: const TextStyle(
-                  fontFamily: FontFamily.japanese,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 17,
-                  color: TextColor.main,
+        body: SafeArea(
+          child: Center(
+            child: Column(
+              children: <Widget>[
+                const SizedBox(height: 24),
+                Text(
+                  L.missedPillNotification,
+                  style: const TextStyle(
+                    fontFamily: FontFamily.japanese,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 17,
+                    color: TextColor.main,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              const Spacer(),
-              Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 36),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(3, (index) {
-                        return _form(context, store, state, index);
-                      }),
+                const Spacer(),
+                Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 36),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(3, (index) {
+                          return _form(context, store, state, index);
+                        }),
+                      ),
                     ),
-                  ),
-                  Text(
-                    L.setMultipleReminders,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
-                      color: TextColor.main,
+                    Text(
+                      L.setMultipleReminders,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
+                        color: TextColor.main,
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const Spacer(),
-              Column(
-                children: [
-                  RichText(
-                    textAlign: TextAlign.center,
-                    text: TextSpan(
-                      children: [
-                        // TODO: [Localizations]
-                        TextSpan(
-                          text: L.privacyPolicy,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 10,
-                            color: TextColor.link,
+                  ],
+                ),
+                const Spacer(),
+                Column(
+                  children: [
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        children: [
+                          // TODO: [Localizations]
+                          TextSpan(
+                            text: L.privacyPolicy,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 10,
+                              color: TextColor.link,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                launchUrl(
+                                  Uri.parse(
+                                    'https://bannzai.github.io/Pilll/PrivacyPolicy',
+                                  ),
+                                  mode: LaunchMode.inAppBrowserView,
+                                );
+                              },
                           ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              launchUrl(
-                                Uri.parse(
-                                  'https://bannzai.github.io/Pilll/PrivacyPolicy',
-                                ),
-                                mode: LaunchMode.inAppBrowserView,
-                              );
-                            },
-                        ),
-                        TextSpan(
-                          text: L.and,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 10,
-                            color: TextColor.gray,
+                          TextSpan(
+                            text: L.and,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 10,
+                              color: TextColor.gray,
+                            ),
                           ),
-                        ),
-                        TextSpan(
-                          text: L.termsOfService,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 10,
-                            color: TextColor.link,
+                          TextSpan(
+                            text: L.termsOfService,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 10,
+                              color: TextColor.link,
+                            ),
+                            recognizer: TapGestureRecognizer()
+                              ..onTap = () {
+                                launchUrl(
+                                  Uri.parse(
+                                    'https://bannzai.github.io/Pilll/Terms',
+                                  ),
+                                  mode: LaunchMode.inAppBrowserView,
+                                );
+                              },
                           ),
-                          recognizer: TapGestureRecognizer()
-                            ..onTap = () {
-                              launchUrl(
-                                Uri.parse(
-                                  'https://bannzai.github.io/Pilll/Terms',
-                                ),
-                                mode: LaunchMode.inAppBrowserView,
-                              );
-                            },
-                        ),
-                        TextSpan(
-                          text: L.readAndStartUsing,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 10,
-                            color: TextColor.gray,
+                          TextSpan(
+                            text: L.readAndStartUsing,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 10,
+                              color: TextColor.gray,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  SizedBox(
-                    width: 180,
-                    child: PrimaryButton(
-                      text: L.next,
-                      onPressed: () async {
-                        analytics.logEvent(
-                          name: 'next_initial_setting_reminder_times',
-                        );
-                        // A/B テスト (PilllBackend issue #417): 群の割当をここで計測し、実験群には premium_trial 紹介の前に Paywall を出す。
-                        // 対照群も割当イベントを送ることで、BigQuery で群間のトライアル開始率・転換率を比較できる。
-                        // 初回起動では setupRemoteConfig の fetchAndActivate を待たずに画面が進み、remoteConfigParameterProvider は
-                        // 起動直後の値 (未取得なら既定の空文字) を保持し続けるため、provider ではなくタップ時点の Remote Config を直接読む。
-                        // provider を invalidate すると、それを watch する initialSettingStateNotifierProvider の入力状態が消えるので使わない。
-                        final onboardingPaywallVariant = onboardingPaywallVariantFromRemoteConfig(
-                          remoteConfig.getStringOrDefault(
-                            RemoteConfigKeys.onboardingPaywallVariant,
-                            RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
-                          ),
-                        );
-                        if (onboardingPaywallVariant != null) {
+                    const SizedBox(height: 24),
+                    SizedBox(
+                      width: 180,
+                      child: PrimaryButton(
+                        text: L.next,
+                        onPressed: () async {
                           analytics.logEvent(
-                            name: 'onboarding_paywall_assigned',
-                            parameters: {'variant': onboardingPaywallVariant.value},
+                            name: 'next_initial_setting_reminder_times',
                           );
-                        }
-                        if (onboardingPaywallVariant == OnboardingPaywallVariant.paywall) {
-                          await showPremiumIntroductionSheet(context, source: PaywallSource.onboarding);
-                        }
-                        if (!context.mounted) return;
-                        Navigator.of(context).push(
-                          IntiialSettingPremiumTrialStartPageRoute.route(),
-                        );
-                      },
+                          // A/B テスト (PilllBackend issue #417): 群の割当をここで計測し、実験群には premium_trial 紹介の前に Paywall を出す。
+                          // 対照群も割当イベントを送ることで、BigQuery で群間のトライアル開始率・転換率を比較できる。
+                          // 初回起動では setupRemoteConfig の fetchAndActivate を待たずに画面が進み、remoteConfigParameterProvider は
+                          // 起動直後の値 (未取得なら既定の空文字) を保持し続けるため、provider ではなくタップ時点の Remote Config を直接読む。
+                          // provider を invalidate すると、それを watch する initialSettingStateNotifierProvider の入力状態が消えるので使わない。
+                          final onboardingPaywallVariant = onboardingPaywallVariantFromRemoteConfig(
+                            remoteConfig.getStringOrDefault(
+                              RemoteConfigKeys.onboardingPaywallVariant,
+                              RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
+                            ),
+                          );
+                          if (onboardingPaywallVariant != null) {
+                            analytics.logEvent(
+                              name: 'onboarding_paywall_assigned',
+                              parameters: {'variant': onboardingPaywallVariant.value},
+                            );
+                          }
+                          if (onboardingPaywallVariant == OnboardingPaywallVariant.paywall) {
+                            await showPremiumIntroductionSheet(context, source: PaywallSource.onboarding);
+                          }
+                          if (!context.mounted) return;
+                          Navigator.of(context).push(
+                            IntiialSettingPremiumTrialStartPageRoute.route(),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 35),
-            ],
+                  ],
+                ),
+                const SizedBox(height: 35),
+              ],
+            ),
           ),
         ),
       ),

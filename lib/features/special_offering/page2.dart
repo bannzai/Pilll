@@ -21,6 +21,7 @@ import 'package:pilll/provider/user.dart';
 import 'package:pilll/features/premium_introduction/premium_complete_dialog.dart';
 import 'package:pilll/utils/links.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class SpecialOfferingPage2 extends HookConsumerWidget {
   final ValueNotifier<bool> specialOfferingIsClosed2;
@@ -87,167 +88,170 @@ class SpecialOfferingPageBody extends HookConsumerWidget {
       initialChildSize: 0.9,
       maxChildSize: 0.9,
       builder: (context, scrollController) {
-        return Scaffold(
-          appBar: AppBar(
-            title: const Text(
-              '今回限りの特別オファー',
-              style: TextStyle(
-                color: TextColor.main,
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
+        return horizontalSafeAreaPage(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          scaffold: Scaffold(
+            appBar: AppBar(
+              title: const Text(
+                '今回限りの特別オファー',
+                style: TextStyle(
+                  color: TextColor.main,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                ),
+              ),
+              leading: IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: isClosing.value
+                    ? null
+                    : () async {
+                        analytics.logEvent(
+                          name: 'special_offering_close_button_tapped2',
+                        );
+
+                        final shouldClose = await showDialog<bool>(
+                          context: context,
+                          builder: (context) {
+                            return AlertDialog(
+                              title: const Text(
+                                '本当に閉じますか？',
+                                style: TextStyle(
+                                  color: TextColor.main,
+                                  fontFamily: FontFamily.japanese,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              content: const Text(
+                                'この特典は今回限りです。閉じると今後受け取ることができません。本当に閉じてもよろしいですか？',
+                                style: TextStyle(
+                                  color: TextColor.main,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              actions: [
+                                AlertButton(
+                                  onPressed: () async {
+                                    analytics.logEvent(
+                                      name: 'special_offering_alert_cancel2',
+                                    );
+                                    Navigator.of(context).pop(false);
+                                  },
+                                  text: '閉じない',
+                                ),
+                                AlertButton(
+                                  onPressed: () async {
+                                    analytics.logEvent(
+                                      name: 'special_offering_alert_close2',
+                                    );
+                                    specialOfferingIsClosed2.value = true;
+                                    Navigator.of(context).pop(true);
+                                  },
+                                  text: '閉じる',
+                                ),
+                              ],
+                            );
+                          },
+                        );
+                        if (shouldClose == true) {
+                          isClosing.value = true;
+                          if (context.mounted) {
+                            Navigator.of(context).pop();
+                          }
+                        }
+                      },
               ),
             ),
-            leading: IconButton(
-              icon: const Icon(Icons.close),
-              onPressed: isClosing.value
-                  ? null
-                  : () async {
-                      analytics.logEvent(
-                        name: 'special_offering_close_button_tapped2',
-                      );
+            body: SafeArea(
+              child: Stack(
+                children: [
+                  Container(
+                    decoration: const BoxDecoration(
+                      color: Colors.transparent,
+                      image: DecorationImage(
+                        image: AssetImage('images/premium_background.png'),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                    padding: const EdgeInsets.only(
+                      left: 40,
+                      right: 40,
+                      bottom: 40,
+                    ),
+                    width: MediaQuery.of(context).size.width,
+                  ),
+                  SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        PremiumIntroductionDiscountAppeal(
+                          monthlyPremiumPackage: monthlyPremiumPackage,
+                        ),
+                        const SizedBox(height: 10),
+                        SvgPicture.asset('images/arrow_down.svg'),
+                        const SizedBox(height: 10),
+                        const Text(
+                          '今回だけの特別価格でプレミアム機能をゲット！',
+                          style: TextStyle(
+                            color: TextColor.main,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        MonthlyPurchaseButton(
+                          monthlyPackage: monthlySpecialOfferingPackage,
+                          onTap: (package) async {
+                            if (isLoading.value) return;
+                            isLoading.value = true;
 
-                      final shouldClose = await showDialog<bool>(
-                        context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            title: const Text(
-                              '本当に閉じますか？',
-                              style: TextStyle(
-                                color: TextColor.main,
-                                fontFamily: FontFamily.japanese,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
-                              ),
-                            ),
-                            content: const Text(
-                              'この特典は今回限りです。閉じると今後受け取ることができません。本当に閉じてもよろしいですか？',
-                              style: TextStyle(
-                                color: TextColor.main,
-                                fontSize: 16,
-                              ),
-                            ),
-                            actions: [
-                              AlertButton(
-                                onPressed: () async {
-                                  analytics.logEvent(
-                                    name: 'special_offering_alert_cancel2',
+                            try {
+                              final shouldShowCompleteDialog = await purchase(package, source: source);
+                              if (shouldShowCompleteDialog) {
+                                if (context.mounted) {
+                                  showDialog(
+                                    context: context,
+                                    builder: (_) {
+                                      return PremiumCompleteDialog(
+                                        onClose: () {
+                                          Navigator.of(context).pop();
+                                        },
+                                      );
+                                    },
                                   );
-                                  Navigator.of(context).pop(false);
-                                },
-                                text: '閉じない',
-                              ),
-                              AlertButton(
-                                onPressed: () async {
-                                  analytics.logEvent(
-                                    name: 'special_offering_alert_close2',
-                                  );
-                                  specialOfferingIsClosed2.value = true;
-                                  Navigator.of(context).pop(true);
-                                },
-                                text: '閉じる',
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                      if (shouldClose == true) {
-                        isClosing.value = true;
-                        if (context.mounted) {
-                          Navigator.of(context).pop();
-                        }
-                      }
-                    },
-            ),
-          ),
-          body: SafeArea(
-            child: Stack(
-              children: [
-                Container(
-                  decoration: const BoxDecoration(
-                    color: Colors.transparent,
-                    image: DecorationImage(
-                      image: AssetImage('images/premium_background.png'),
-                      fit: BoxFit.cover,
+                                }
+                              }
+                            } catch (error) {
+                              debugPrint('caused purchase error for $error');
+                              if (context.mounted) {
+                                showErrorAlert(context, error);
+                              }
+                            } finally {
+                              isLoading.value = false;
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        AlertButton(
+                          onPressed: () async {
+                            analytics.logEvent(
+                              name: 'pressed_premium_functions_on_sheet2',
+                            );
+                            await launchUrl(Uri.parse(preimumLink));
+                          },
+                          text: L.viewPremiumFeatures,
+                        ),
+                        const SizedBox(height: 20),
+                        const AppStoreReviewCards(),
+                        const SizedBox(height: 24),
+                        PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
+                      ],
                     ),
                   ),
-                  padding: const EdgeInsets.only(
-                    left: 40,
-                    right: 40,
-                    bottom: 40,
-                  ),
-                  width: MediaQuery.of(context).size.width,
-                ),
-                SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(vertical: 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      PremiumIntroductionDiscountAppeal(
-                        monthlyPremiumPackage: monthlyPremiumPackage,
-                      ),
-                      const SizedBox(height: 10),
-                      SvgPicture.asset('images/arrow_down.svg'),
-                      const SizedBox(height: 10),
-                      const Text(
-                        '今回だけの特別価格でプレミアム機能をゲット！',
-                        style: TextStyle(
-                          color: TextColor.main,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      MonthlyPurchaseButton(
-                        monthlyPackage: monthlySpecialOfferingPackage,
-                        onTap: (package) async {
-                          if (isLoading.value) return;
-                          isLoading.value = true;
-
-                          try {
-                            final shouldShowCompleteDialog = await purchase(package, source: source);
-                            if (shouldShowCompleteDialog) {
-                              if (context.mounted) {
-                                showDialog(
-                                  context: context,
-                                  builder: (_) {
-                                    return PremiumCompleteDialog(
-                                      onClose: () {
-                                        Navigator.of(context).pop();
-                                      },
-                                    );
-                                  },
-                                );
-                              }
-                            }
-                          } catch (error) {
-                            debugPrint('caused purchase error for $error');
-                            if (context.mounted) {
-                              showErrorAlert(context, error);
-                            }
-                          } finally {
-                            isLoading.value = false;
-                          }
-                        },
-                      ),
-                      const SizedBox(height: 20),
-                      AlertButton(
-                        onPressed: () async {
-                          analytics.logEvent(
-                            name: 'pressed_premium_functions_on_sheet2',
-                          );
-                          await launchUrl(Uri.parse(preimumLink));
-                        },
-                        text: L.viewPremiumFeatures,
-                      ),
-                      const SizedBox(height: 20),
-                      const AppStoreReviewCards(),
-                      const SizedBox(height: 24),
-                      PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
-                    ],
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );

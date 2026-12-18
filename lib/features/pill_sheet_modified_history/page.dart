@@ -11,6 +11,7 @@ import 'package:pilll/features/calendar/components/pill_sheet_modified_history/p
 import 'package:pilll/features/error/page.dart';
 import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/provider/user.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
   const PillSheetModifiedHistoriesPage({super.key});
@@ -42,53 +43,56 @@ class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
           ),
           loading: () => const ScaffoldIndicator(),
           data: (user) {
-            return Scaffold(
+            return horizontalSafeAreaPage(
               backgroundColor: AppColors.white,
-              appBar: AppBar(
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.black),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                title: Text(
-                  L.medicationHistory,
-                  style: const TextStyle(color: TextColor.main),
-                ),
-                centerTitle: false,
+              scaffold: Scaffold(
                 backgroundColor: AppColors.white,
-              ),
-              body: SafeArea(
-                child: NotificationListener<ScrollNotification>(
-                  onNotification: (notification) {
-                    if (histories.value.isNotEmpty &&
-                        histories.value.length == limit.value &&
-                        notification.metrics.pixels >= notification.metrics.maxScrollExtent) {
-                      print('[DEBUG] LoadNext: limit.value: ${limit.value}');
-                      limit.value += 20;
-                    }
-                    return true;
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.only(
-                      left: 24,
-                      right: 24,
-                      top: 24,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const PillSheetModifiedHisotiryListHeader(),
-                        const SizedBox(height: 4),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            child: PillSheetModifiedHistoryList(
-                              pillSheetModifiedHistories: histories.value,
-                              premiumOrTrial: user.premiumOrTrial,
+                appBar: AppBar(
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Colors.black),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                  title: Text(
+                    L.medicationHistory,
+                    style: const TextStyle(color: TextColor.main),
+                  ),
+                  centerTitle: false,
+                  backgroundColor: AppColors.white,
+                ),
+                body: SafeArea(
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (notification) {
+                      if (histories.value.isNotEmpty &&
+                          histories.value.length == limit.value &&
+                          notification.metrics.pixels >= notification.metrics.maxScrollExtent) {
+                        print('[DEBUG] LoadNext: limit.value: ${limit.value}');
+                        limit.value += 20;
+                      }
+                      return true;
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(
+                        left: 24,
+                        right: 24,
+                        top: 24,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const PillSheetModifiedHisotiryListHeader(),
+                          const SizedBox(height: 4),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.only(bottom: 20),
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              child: PillSheetModifiedHistoryList(
+                                pillSheetModifiedHistories: histories.value,
+                                premiumOrTrial: user.premiumOrTrial,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

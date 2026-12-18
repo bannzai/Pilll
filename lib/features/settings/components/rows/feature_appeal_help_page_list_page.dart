@@ -13,6 +13,7 @@ import 'package:pilll/features/feature_appeal/record_pill/record_pill_help_page.
 import 'package:pilll/features/feature_appeal/reminder_notification_customize_word/reminder_notification_customize_word_help_page.dart';
 import 'package:pilll/features/feature_appeal/rest_duration/rest_duration_help_page.dart';
 import 'package:pilll/features/feature_appeal/today_pill_number/today_pill_number_help_page.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// FeatureAppeal の全 HelpPage への遷移リンクを一覧表示するページ。
 /// 開発者オプションからアクセスし、各ページの内容を確認・評価する用途。
@@ -37,24 +38,27 @@ class FeatureAppealHelpPageListPage extends StatelessWidget {
       (label: '服用おやすみ', type: 'free', routeFactory: RestDurationHelpPageRoute.route),
     ];
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('FeatureAppeal HelpPage 一覧'),
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-      ),
-      body: ListView.separated(
-        itemCount: pages.length,
-        separatorBuilder: (_, __) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final page = pages[index];
-          return ListTile(
-            title: Text(page.label),
-            subtitle: Text(page.type),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.of(context).push(page.routeFactory()),
-          );
-        },
+        appBar: AppBar(
+          title: const Text('FeatureAppeal HelpPage 一覧'),
+          backgroundColor: AppColors.background,
+        ),
+        body: ListView.separated(
+          itemCount: pages.length,
+          separatorBuilder: (_, __) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final page = pages[index];
+            return ListTile(
+              title: Text(page.label),
+              subtitle: Text(page.type),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(page.routeFactory()),
+            );
+          },
+        ),
       ),
     );
   }

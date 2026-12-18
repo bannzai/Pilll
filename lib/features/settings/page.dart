@@ -51,6 +51,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'components/rows/about_churn.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 enum SettingSection {
   account,
@@ -93,17 +94,6 @@ class SettingPage extends HookConsumerWidget {
   }
 }
 
-/// 設定の画面の Scaffold を左右の SafeArea の内側に置く包み。child には設定の画面の Scaffold を受け取る。
-/// iPhone Duo では OS が画面の端に時刻・電波の列を置き、その幅が左右の inset になる。
-/// AppBar の白い面と本文の区切り線がその列の背後まで広がらないように列の手前で止め、列の部分は画面の背景色で塗る。
-/// 縦向きの iPhone では左右の inset が 0 のため見た目は変わらない
-Widget settingPageHorizontalSafeArea({required Widget child}) {
-  return ColoredBox(
-    color: AppColors.background,
-    child: SafeArea(top: false, bottom: false, child: child),
-  );
-}
-
 class SettingPageBody extends StatelessWidget {
   final User user;
   final Setting setting;
@@ -126,8 +116,9 @@ class SettingPageBody extends StatelessWidget {
     // タブの切り替えの途中ではなく設定画面の表示を待ってから撮るため
     return Semantics(
       identifier: 'settings_page_body',
-      child: settingPageHorizontalSafeArea(
-        child: Scaffold(
+      child: horizontalSafeAreaPage(
+        backgroundColor: AppColors.background,
+        scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(
             title: Text(L.settings, style: const TextStyle(color: TextColor.main)),

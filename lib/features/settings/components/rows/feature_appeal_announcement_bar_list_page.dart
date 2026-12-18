@@ -14,6 +14,7 @@ import 'package:pilll/features/feature_appeal/record_pill/record_pill_announceme
 import 'package:pilll/features/feature_appeal/reminder_notification_customize_word/reminder_notification_customize_word_announcement_bar.dart';
 import 'package:pilll/features/feature_appeal/rest_duration/rest_duration_announcement_bar.dart';
 import 'package:pilll/features/feature_appeal/today_pill_number/today_pill_number_announcement_bar.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// FeatureAppeal の全 AnnouncementBar Widget を 1 画面に並べて確認するページ。
 /// 開発者オプションからアクセスし、日次ローテーションや dismiss 状態に依存せず
@@ -37,42 +38,45 @@ class FeatureAppealAnnouncementBarListPage extends HookWidget {
     final todayPillNumberClosed = useState(false);
     final restDurationClosed = useState(false);
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: const Text('FeatureAppeal AnnouncementBar 一覧'),
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-      ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          if (!criticalAlertClosed.value) CriticalAlertAnnouncementBar(isClosed: criticalAlertClosed),
-          const SizedBox(height: 8),
-          if (!reminderNotificationCustomizeWordClosed.value)
-            ReminderNotificationCustomizeWordAnnouncementBar(isClosed: reminderNotificationCustomizeWordClosed),
-          const SizedBox(height: 8),
-          if (!appearanceModeDateClosed.value) AppearanceModeDateAnnouncementBar(isClosed: appearanceModeDateClosed),
-          const SizedBox(height: 8),
-          if (!recordPillClosed.value) RecordPillAnnouncementBar(isClosed: recordPillClosed),
-          const SizedBox(height: 8),
-          if (!menstruationClosed.value) MenstruationAnnouncementBar(isClosed: menstruationClosed),
-          const SizedBox(height: 8),
-          if (!calendarDiaryClosed.value) CalendarDiaryAnnouncementBar(isClosed: calendarDiaryClosed),
-          const SizedBox(height: 8),
-          if (!futureScheduleClosed.value) FutureScheduleAnnouncementBar(isClosed: futureScheduleClosed),
-          const SizedBox(height: 8),
-          if (!healthCareIntegrationClosed.value) HealthCareIntegrationAnnouncementBar(isClosed: healthCareIntegrationClosed),
-          const SizedBox(height: 8),
-          if (!quickRecordClosed.value) QuickRecordAnnouncementBar(isClosed: quickRecordClosed),
-          const SizedBox(height: 8),
-          if (!creatingNewPillSheetClosed.value) CreatingNewPillSheetAnnouncementBar(isClosed: creatingNewPillSheetClosed),
-          const SizedBox(height: 8),
-          if (!alarmKitClosed.value) AlarmKitAnnouncementBar(isClosed: alarmKitClosed),
-          const SizedBox(height: 8),
-          if (!todayPillNumberClosed.value) TodayPillNumberAnnouncementBar(isClosed: todayPillNumberClosed),
-          const SizedBox(height: 8),
-          if (!restDurationClosed.value) RestDurationAnnouncementBar(isClosed: restDurationClosed),
-        ],
+        appBar: AppBar(
+          title: const Text('FeatureAppeal AnnouncementBar 一覧'),
+          backgroundColor: AppColors.background,
+        ),
+        body: ListView(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          children: [
+            if (!criticalAlertClosed.value) CriticalAlertAnnouncementBar(isClosed: criticalAlertClosed),
+            const SizedBox(height: 8),
+            if (!reminderNotificationCustomizeWordClosed.value)
+              ReminderNotificationCustomizeWordAnnouncementBar(isClosed: reminderNotificationCustomizeWordClosed),
+            const SizedBox(height: 8),
+            if (!appearanceModeDateClosed.value) AppearanceModeDateAnnouncementBar(isClosed: appearanceModeDateClosed),
+            const SizedBox(height: 8),
+            if (!recordPillClosed.value) RecordPillAnnouncementBar(isClosed: recordPillClosed),
+            const SizedBox(height: 8),
+            if (!menstruationClosed.value) MenstruationAnnouncementBar(isClosed: menstruationClosed),
+            const SizedBox(height: 8),
+            if (!calendarDiaryClosed.value) CalendarDiaryAnnouncementBar(isClosed: calendarDiaryClosed),
+            const SizedBox(height: 8),
+            if (!futureScheduleClosed.value) FutureScheduleAnnouncementBar(isClosed: futureScheduleClosed),
+            const SizedBox(height: 8),
+            if (!healthCareIntegrationClosed.value) HealthCareIntegrationAnnouncementBar(isClosed: healthCareIntegrationClosed),
+            const SizedBox(height: 8),
+            if (!quickRecordClosed.value) QuickRecordAnnouncementBar(isClosed: quickRecordClosed),
+            const SizedBox(height: 8),
+            if (!creatingNewPillSheetClosed.value) CreatingNewPillSheetAnnouncementBar(isClosed: creatingNewPillSheetClosed),
+            const SizedBox(height: 8),
+            if (!alarmKitClosed.value) AlarmKitAnnouncementBar(isClosed: alarmKitClosed),
+            const SizedBox(height: 8),
+            if (!todayPillNumberClosed.value) TodayPillNumberAnnouncementBar(isClosed: todayPillNumberClosed),
+            const SizedBox(height: 8),
+            if (!restDurationClosed.value) RestDurationAnnouncementBar(isClosed: restDurationClosed),
+          ],
+        ),
       ),
     );
   }

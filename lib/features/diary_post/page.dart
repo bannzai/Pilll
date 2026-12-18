@@ -23,6 +23,7 @@ import 'package:pilll/provider/root.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class DiaryPostPage extends HookConsumerWidget {
   final DateTime date;
@@ -102,90 +103,93 @@ class DiaryPostPageBody extends HookConsumerWidget {
       return null;
     }, []);
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.white,
-      resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        elevation: 0.0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          AlertButton(
-            text: L.save,
-            onPressed: () async {
-              analytics.logEvent(name: 'diary_post_button_tapped');
-
-              final navigator = Navigator.of(context);
-              await setDiary(
-                diary.copyWith(
-                  physicalConditionStatus: physicalCondition.value,
-                  physicalConditions: physicalConditionDetails.value,
-                  hasSex: sex.value,
-                  memo: memoTextEditingController.text,
-                ),
-              );
-
-              navigator.pop();
-            },
-          ),
-        ],
+      scaffold: Scaffold(
         backgroundColor: AppColors.white,
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 16,
-                ),
-                controller: scrollController,
-                children: [
-                  Text(
-                    DateTimeFormatter.yearAndMonthAndDay(date),
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 20,
-                      color: TextColor.main,
-                    ),
+        resizeToAvoidBottomInset: false,
+        appBar: AppBar(
+          elevation: 0.0,
+          leading: IconButton(
+            icon: const Icon(Icons.close, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          actions: [
+            AlertButton(
+              text: L.save,
+              onPressed: () async {
+                analytics.logEvent(name: 'diary_post_button_tapped');
+
+                final navigator = Navigator.of(context);
+                await setDiary(
+                  diary.copyWith(
+                    physicalConditionStatus: physicalCondition.value,
+                    physicalConditions: physicalConditionDetails.value,
+                    hasSex: sex.value,
+                    memo: memoTextEditingController.text,
                   ),
-                  const SizedBox(height: 20),
-                  DiaryPostPhysicalCondition(
-                    physicalCondition: physicalCondition,
-                  ),
-                  const SizedBox(height: 20),
-                  DiaryPostPhysicalConditionDetails(
-                    user: user,
-                    diarySetting: diarySetting,
-                    context: context,
-                    physicalConditionDetails: physicalConditionDetails,
-                  ),
-                  const SizedBox(height: 20),
-                  DiaryPostSex(sex: sex),
-                  const SizedBox(height: 20),
-                  DiaryPostMemo(
-                    textEditingController: memoTextEditingController,
-                    focusNode: focusNode,
-                  ),
-                ],
-              ),
+                );
+
+                navigator.pop();
+              },
             ),
-            if (focusNode.hasPrimaryFocus) ...[
-              KeyboardToolbar(
-                doneButton: AlertButton(
-                  text: L.completed,
-                  onPressed: () async {
-                    analytics.logEvent(name: 'post_diary_done_button_pressed');
-                    focusNode.unfocus();
-                  },
+          ],
+          backgroundColor: AppColors.white,
+        ),
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 16,
+                  ),
+                  controller: scrollController,
+                  children: [
+                    Text(
+                      DateTimeFormatter.yearAndMonthAndDay(date),
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 20,
+                        color: TextColor.main,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    DiaryPostPhysicalCondition(
+                      physicalCondition: physicalCondition,
+                    ),
+                    const SizedBox(height: 20),
+                    DiaryPostPhysicalConditionDetails(
+                      user: user,
+                      diarySetting: diarySetting,
+                      context: context,
+                      physicalConditionDetails: physicalConditionDetails,
+                    ),
+                    const SizedBox(height: 20),
+                    DiaryPostSex(sex: sex),
+                    const SizedBox(height: 20),
+                    DiaryPostMemo(
+                      textEditingController: memoTextEditingController,
+                      focusNode: focusNode,
+                    ),
+                  ],
                 ),
               ),
+              if (focusNode.hasPrimaryFocus) ...[
+                KeyboardToolbar(
+                  doneButton: AlertButton(
+                    text: L.completed,
+                    onPressed: () async {
+                      analytics.logEvent(name: 'post_diary_done_button_pressed');
+                      focusNode.unfocus();
+                    },
+                  ),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

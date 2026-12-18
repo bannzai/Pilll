@@ -16,6 +16,7 @@ import 'package:pilll/entity/link_account_type.dart';
 import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/error/page.dart';
 import 'package:pilll/features/sign_in/sign_in_sheet.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class SettingAccountCooperationLinkPage extends HookConsumerWidget {
   const SettingAccountCooperationLinkPage({super.key});
@@ -31,152 +32,155 @@ class SettingAccountCooperationLinkPage extends HookConsumerWidget {
       reload: () => error.value = null,
       child: Builder(
         builder: (BuildContext context) {
-          return Scaffold(
+          return horizontalSafeAreaPage(
             backgroundColor: AppColors.background,
-            appBar: AppBar(
-              leading: IconButton(
-                icon: const Icon(Icons.arrow_back, color: Colors.black),
-                onPressed: () => Navigator.of(context).pop(),
+            scaffold: Scaffold(
+              backgroundColor: AppColors.background,
+              appBar: AppBar(
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back, color: Colors.black),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+                title: Text(
+                  L.accountSettings,
+                  style: const TextStyle(color: TextColor.main),
+                ),
+                backgroundColor: AppColors.white,
               ),
-              title: Text(
-                L.accountSettings,
-                style: const TextStyle(color: TextColor.main),
-              ),
-              backgroundColor: AppColors.white,
-            ),
-            body: ListView(
-              children: [
-                Container(
-                  padding: const EdgeInsets.only(top: 16, left: 15, right: 16),
-                  child: Text(
-                    L.registerAccount,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
-                      color: TextColor.primary,
+              body: ListView(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.only(top: 16, left: 15, right: 16),
+                    child: Text(
+                      L.registerAccount,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
+                        color: TextColor.primary,
+                      ),
                     ),
                   ),
-                ),
-                SettingAccountCooperationRow(
-                  accountType: LinkAccountType.apple,
-                  isLinked: () => isAppleLinked,
-                  onTap: () async {
-                    analytics.logEvent(name: 'a_c_l_apple_tapped');
-                    if (isAppleLinked) {
-                      return;
-                    }
-                    _showSignInSheet(context);
-                  },
-                  onLongPress: () async {
-                    analytics.logEvent(name: 'a_c_l_apple_long_press');
+                  SettingAccountCooperationRow(
+                    accountType: LinkAccountType.apple,
+                    isLinked: () => isAppleLinked,
+                    onTap: () async {
+                      analytics.logEvent(name: 'a_c_l_apple_tapped');
+                      if (isAppleLinked) {
+                        return;
+                      }
+                      _showSignInSheet(context);
+                    },
+                    onLongPress: () async {
+                      analytics.logEvent(name: 'a_c_l_apple_long_press');
 
-                    showDiscardDialog(
-                      context,
-                      title: L.updateAuthenticationInformation,
-                      message: L.updateAuthenticationAfterReLogin,
-                      actions: [
-                        AlertButton(
-                          text: L.cancel,
-                          onPressed: () async {
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        AlertButton(
-                          text: L.reLogin,
-                          onPressed: () async {
-                            try {
-                              final messenger = ScaffoldMessenger.of(context);
-                              final navigator = Navigator.of(context);
-                              analytics.logEvent(
-                                name: 'a_c_l_apple_long_press_result',
-                              );
+                      showDiscardDialog(
+                        context,
+                        title: L.updateAuthenticationInformation,
+                        message: L.updateAuthenticationAfterReLogin,
+                        actions: [
+                          AlertButton(
+                            text: L.cancel,
+                            onPressed: () async {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                          AlertButton(
+                            text: L.reLogin,
+                            onPressed: () async {
+                              try {
+                                final messenger = ScaffoldMessenger.of(context);
+                                final navigator = Navigator.of(context);
+                                analytics.logEvent(
+                                  name: 'a_c_l_apple_long_press_result',
+                                );
 
-                              await appleReauthentification();
+                                await appleReauthentification();
 
-                              messenger.showSnackBar(
-                                SnackBar(
-                                  duration: const Duration(seconds: 2),
-                                  content: Text(L.authenticationInfoUpdated),
-                                ),
-                              );
-                              navigator.pop();
-                            } catch (error) {
-                              showErrorAlert(context, error);
-                            }
-                          },
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                const Divider(indent: 16),
-                SettingAccountCooperationRow(
-                  accountType: LinkAccountType.google,
-                  isLinked: () => isGoogleLinked,
-                  onTap: () async {
-                    analytics.logEvent(name: 'a_c_l_google_tapped');
-                    if (isGoogleLinked) {
-                      return;
-                    }
-                    _showSignInSheet(context);
-                  },
-                  onLongPress: () async {
-                    analytics.logEvent(name: 'a_c_l_google_long_press');
-                    showDiscardDialog(
-                      context,
-                      title: L.updateAuthenticationInformation,
-                      message: L.updateAuthenticationAfterReLogin,
-                      actions: [
-                        AlertButton(
-                          text: L.cancel,
-                          onPressed: () async {
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        AlertButton(
-                          text: L.reLogin,
-                          onPressed: () async {
-                            try {
-                              final messenger = ScaffoldMessenger.of(context);
-                              final navigator = Navigator.of(context);
-                              analytics.logEvent(
-                                name: 'a_c_l_google_long_press_result',
-                              );
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    duration: const Duration(seconds: 2),
+                                    content: Text(L.authenticationInfoUpdated),
+                                  ),
+                                );
+                                navigator.pop();
+                              } catch (error) {
+                                showErrorAlert(context, error);
+                              }
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  const Divider(indent: 16),
+                  SettingAccountCooperationRow(
+                    accountType: LinkAccountType.google,
+                    isLinked: () => isGoogleLinked,
+                    onTap: () async {
+                      analytics.logEvent(name: 'a_c_l_google_tapped');
+                      if (isGoogleLinked) {
+                        return;
+                      }
+                      _showSignInSheet(context);
+                    },
+                    onLongPress: () async {
+                      analytics.logEvent(name: 'a_c_l_google_long_press');
+                      showDiscardDialog(
+                        context,
+                        title: L.updateAuthenticationInformation,
+                        message: L.updateAuthenticationAfterReLogin,
+                        actions: [
+                          AlertButton(
+                            text: L.cancel,
+                            onPressed: () async {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                          AlertButton(
+                            text: L.reLogin,
+                            onPressed: () async {
+                              try {
+                                final messenger = ScaffoldMessenger.of(context);
+                                final navigator = Navigator.of(context);
+                                analytics.logEvent(
+                                  name: 'a_c_l_google_long_press_result',
+                                );
 
-                              await googleReauthentification();
+                                await googleReauthentification();
 
-                              messenger.showSnackBar(
-                                SnackBar(
-                                  duration: const Duration(seconds: 2),
-                                  content: Text(L.authenticationInfoUpdated),
-                                ),
-                              );
-                              navigator.pop();
-                            } catch (error) {
-                              showErrorAlert(context, error);
-                            }
-                          },
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                Container(
-                  padding: const EdgeInsets.only(top: 16, left: 15, right: 16),
-                  child: Text(
-                    L.deleteAccount,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
-                      color: TextColor.primary,
+                                messenger.showSnackBar(
+                                  SnackBar(
+                                    duration: const Duration(seconds: 2),
+                                    content: Text(L.authenticationInfoUpdated),
+                                  ),
+                                );
+                                navigator.pop();
+                              } catch (error) {
+                                showErrorAlert(context, error);
+                              }
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  Container(
+                    padding: const EdgeInsets.only(top: 16, left: 15, right: 16),
+                    child: Text(
+                      L.deleteAccount,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
+                        color: TextColor.primary,
+                      ),
                     ),
                   ),
-                ),
-                const Divider(indent: 16),
-                const UserDelete(),
-              ],
+                  const Divider(indent: 16),
+                  const UserDelete(),
+                ],
+              ),
             ),
           );
         },

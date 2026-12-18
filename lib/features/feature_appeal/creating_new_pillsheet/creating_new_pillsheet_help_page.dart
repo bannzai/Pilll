@@ -13,6 +13,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// ピルシートグループ自動追加 (Premium機能) の説明と「実際に試す」導線を持つヘルプページ。
 /// 「実際に試す」では設定タブへ案内する (設定画面のピルシートグループ自動追加トグルから操作する)。
@@ -22,143 +23,146 @@ class CreatingNewPillSheetHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.creatingNewPillSheetFeatureAppealTitle),
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.creatingNewPillSheetFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/empty_pill_sheet_type.svg',
-                width: 80,
-                height: 80,
-                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.creatingNewPillSheetFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: SvgPicture.asset(
+                  'images/empty_pill_sheet_type.svg',
+                  width: 80,
+                  height: 80,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.auto_awesome, text: L.creatingNewPillSheetFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.autorenew, text: L.creatingNewPillSheetFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.toggle_on, text: L.creatingNewPillSheetFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.creatingNewPillSheetFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 3),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            // SwitchListTile は内部の ListTile が onTap を持つため、背景色付きの Container で包むと Flutter 3.44 以降の debug ビルドで
-            // 「ListTile background color or ink splashes may be invisible」の assertion になる。背景と枠線は Material に持たせる
-            Material(
-              color: AppColors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-                side: const BorderSide(color: AppColors.primary, width: 1.5),
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.auto_awesome, text: L.creatingNewPillSheetFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.autorenew, text: L.creatingNewPillSheetFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.toggle_on, text: L.creatingNewPillSheetFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
               ),
-              child: IgnorePointer(
-                child: SwitchListTile(
-                  value: false,
-                  onChanged: (_) {},
-                  title: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          L.autoAddPillSheetGroup,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 16,
+              const SizedBox(height: 8),
+              _mockTabBar(selectedIndex: 3),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              // SwitchListTile は内部の ListTile が onTap を持つため、背景色付きの Container で包むと Flutter 3.44 以降の debug ビルドで
+              // 「ListTile background color or ink splashes may be invisible」の assertion になる。背景と枠線は Material に持たせる
+              Material(
+                color: AppColors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: AppColors.primary, width: 1.5),
+                ),
+                child: IgnorePointer(
+                  child: SwitchListTile(
+                    value: false,
+                    onChanged: (_) {},
+                    title: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            L.autoAddPillSheetGroup,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 16,
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
+                        const PremiumBadge(),
+                      ],
+                    ),
+                    subtitle: Text(
+                      L.autoAddNewSheetAfterCurrentEnds,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
                       ),
-                      const SizedBox(width: 8),
-                      const PremiumBadge(),
-                    ],
-                  ),
-                  subtitle: Text(
-                    L.autoAddNewSheetAfterCurrentEnds,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              PrimaryButton(
-                text: L.featureAppealTryFeature,
-                onPressed: () async {
-                  final user = ref.read(userProvider).requireValue;
-                  analytics.logEvent(
-                    name: 'feature_appeal_try_tapped',
-                    parameters: {
-                      'feature_key': 'creating_new_pillsheet',
-                      'feature_type': 'premium',
-                      'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
-                    },
-                  );
-                  if (!user.premiumOrTrial) {
-                    analytics.logEvent(
-                      name: 'feature_appeal_paywall_shown',
-                      parameters: {'feature_key': 'creating_new_pillsheet', 'trigger': 'try'},
-                    );
-                    await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealCreatingPillSheet);
-                    return;
-                  }
-                  final tabController = ref.read(homeTabControllerProvider);
-                  Navigator.of(context).popUntil((r) => r.isFirst);
-                  tabController?.animateTo(HomePageTabType.setting.index);
-                },
-              ),
-              const SizedBox(height: 8),
-              const FeatureAppealPremiumPlanButton(
-                featureKey: 'creating_new_pillsheet',
-                paywallSource: PaywallSource.featureAppealCreatingPillSheet,
-              ),
             ],
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PrimaryButton(
+                  text: L.featureAppealTryFeature,
+                  onPressed: () async {
+                    final user = ref.read(userProvider).requireValue;
+                    analytics.logEvent(
+                      name: 'feature_appeal_try_tapped',
+                      parameters: {
+                        'feature_key': 'creating_new_pillsheet',
+                        'feature_type': 'premium',
+                        'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
+                      },
+                    );
+                    if (!user.premiumOrTrial) {
+                      analytics.logEvent(
+                        name: 'feature_appeal_paywall_shown',
+                        parameters: {'feature_key': 'creating_new_pillsheet', 'trigger': 'try'},
+                      );
+                      await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealCreatingPillSheet);
+                      return;
+                    }
+                    final tabController = ref.read(homeTabControllerProvider);
+                    Navigator.of(context).popUntil((r) => r.isFirst);
+                    tabController?.animateTo(HomePageTabType.setting.index);
+                  },
+                ),
+                const SizedBox(height: 8),
+                const FeatureAppealPremiumPlanButton(
+                  featureKey: 'creating_new_pillsheet',
+                  paywallSource: PaywallSource.featureAppealCreatingPillSheet,
+                ),
+              ],
+            ),
           ),
         ),
       ),

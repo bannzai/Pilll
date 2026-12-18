@@ -8,6 +8,7 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 未来の予定 (無料機能) の説明と「実際に試す」導線を持つヘルプページ。
 class FutureScheduleHelpPage extends ConsumerWidget {
@@ -15,85 +16,88 @@ class FutureScheduleHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.futureScheduleFeatureAppealTitle),
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.futureScheduleFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/hospital.svg',
-                width: 80,
-                height: 80,
-                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.futureScheduleFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: SvgPicture.asset(
+                  'images/hospital.svg',
+                  width: 80,
+                  height: 80,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.event, text: L.futureScheduleFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.local_hospital, text: L.futureScheduleFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.alarm, text: L.futureScheduleFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.futureScheduleFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 2),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            _mockCalendar(),
-          ],
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.event, text: L.futureScheduleFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.local_hospital, text: L.futureScheduleFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.alarm, text: L.futureScheduleFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _mockTabBar(selectedIndex: 2),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              _mockCalendar(),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: PrimaryButton(
-            text: L.featureAppealTryFeature,
-            onPressed: () async {
-              analytics.logEvent(
-                name: 'feature_appeal_try_tapped',
-                parameters: {
-                  'feature_key': 'future_schedule',
-                  'feature_type': 'free',
-                  'is_paywall_shown': 0,
-                },
-              );
-              final tabController = ref.read(homeTabControllerProvider);
-              Navigator.of(context).popUntil((r) => r.isFirst);
-              tabController?.animateTo(HomePageTabType.calendar.index);
-            },
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: PrimaryButton(
+              text: L.featureAppealTryFeature,
+              onPressed: () async {
+                analytics.logEvent(
+                  name: 'feature_appeal_try_tapped',
+                  parameters: {
+                    'feature_key': 'future_schedule',
+                    'feature_type': 'free',
+                    'is_paywall_shown': 0,
+                  },
+                );
+                final tabController = ref.read(homeTabControllerProvider);
+                Navigator.of(context).popUntil((r) => r.isFirst);
+                tabController?.animateTo(HomePageTabType.calendar.index);
+              },
+            ),
           ),
         ),
       ),

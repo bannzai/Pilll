@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pilll/features/settings/page.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 void main() {
-  group('#settingPageHorizontalSafeArea', () {
-    /// 画面の大きさと左右の inset (論理 px) を与え、AppBar と区切り線の本文を持つ Scaffold を settingPageHorizontalSafeArea で包んで描く
+  group('#horizontalSafeAreaPage', () {
+    /// 画面の大きさと左右の inset (論理 px) を与え、AppBar と区切り線の本文を持つ Scaffold を horizontalSafeAreaPage で包んで描く
     Future<void> pumpScreen(WidgetTester tester, {required Size size, required double leftInset, required double rightInset}) async {
       tester.view.devicePixelRatio = 3;
       tester.view.physicalSize = size * 3;
@@ -12,8 +12,9 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          home: settingPageHorizontalSafeArea(
-            child: Scaffold(
+          home: horizontalSafeAreaPage(
+            backgroundColor: Colors.green,
+            scaffold: Scaffold(
               appBar: AppBar(title: const Text('設定')),
               body: ListView(children: const [Divider()]),
             ),
@@ -37,6 +38,14 @@ void main() {
       expect(tester.getRect(find.byType(AppBar)).left, 84);
       expect(tester.getRect(find.byType(Divider)).left, 84);
       expect(tester.getRect(find.byType(AppBar)).right, 951);
+    });
+
+    testWidgets('右に inset がある時、inset の部分は backgroundColor で塗られる', (tester) async {
+      await pumpScreen(tester, size: const Size(951, 669), leftInset: 0, rightInset: 84);
+
+      final coloredBox = find.byWidgetPredicate((widget) => widget is ColoredBox && widget.color == Colors.green);
+      expect(tester.getRect(coloredBox).left, 0);
+      expect(tester.getRect(coloredBox).right, 951);
     });
 
     testWidgets('縦向きの iPhone のように左右の inset が無い時、AppBar の面と本文の区切り線は画面の幅いっぱいのまま', (tester) async {

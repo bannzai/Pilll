@@ -26,6 +26,7 @@ import 'package:pilll/provider/schedule.dart';
 import 'package:pilll/utils/local_notification.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class SchedulePostPage extends HookConsumerWidget {
   final DateTime date;
@@ -79,166 +80,105 @@ class _SchedulePostPage extends HookConsumerWidget {
     final scrollController = useScrollController();
     bool isInvalid() => !(date.date().isAfter(today())) || title.value.isEmpty;
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
       backgroundColor: AppColors.white,
-      resizeToAvoidBottomInset: false,
-      appBar: AppBar(
-        elevation: 0.0,
-        title: Text(
-          DateTimeFormatter.yearAndMonthAndDay(date),
-          style: const TextStyle(
-            fontFamily: FontFamily.japanese,
-            fontWeight: FontWeight.w500,
-            fontSize: 20,
-            color: TextColor.main,
-          ),
-        ),
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+      scaffold: Scaffold(
         backgroundColor: AppColors.white,
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  controller: scrollController,
-                  child: Column(
-                    children: [
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minWidth: MediaQuery.of(context).size.width,
-                          maxWidth: MediaQuery.of(context).size.width,
-                          minHeight: 40,
-                          maxHeight: 200,
+        resizeToAvoidBottomInset: false,
+        appBar: AppBar(
+          elevation: 0.0,
+          title: Text(
+            DateTimeFormatter.yearAndMonthAndDay(date),
+            style: const TextStyle(
+              fontFamily: FontFamily.japanese,
+              fontWeight: FontWeight.w500,
+              fontSize: 20,
+              color: TextColor.main,
+            ),
+          ),
+          leading: IconButton(
+            icon: const Icon(Icons.close, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          backgroundColor: AppColors.white,
+        ),
+        body: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scrollController,
+                    child: Column(
+                      children: [
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minWidth: MediaQuery.of(context).size.width,
+                            maxWidth: MediaQuery.of(context).size.width,
+                            minHeight: 40,
+                            maxHeight: 200,
+                          ),
+                          child: TextFormField(
+                            onChanged: (text) {
+                              title.value = text;
+                            },
+                            decoration: InputDecoration(
+                              hintText: L.visitHospital,
+                              border: const OutlineInputBorder(),
+                            ),
+                            controller: textEditingController,
+                            maxLines: null,
+                            maxLength: 60,
+                            keyboardType: TextInputType.multiline,
+                            focusNode: focusNode,
+                          ),
                         ),
-                        child: TextFormField(
-                          onChanged: (text) {
-                            title.value = text;
+                        SwitchListTile(
+                          title: Text(
+                            L.receiveNotificationAt9AM,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.roboto,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 16,
+                            ),
+                          ),
+                          activeThumbColor: AppColors.secondary,
+                          onChanged: (bool value) {
+                            analytics.logEvent(
+                              name: 'schedule_post_remind_toggle',
+                            );
+                            isOnRemind.value = value;
                           },
-                          decoration: InputDecoration(
-                            hintText: L.visitHospital,
-                            border: const OutlineInputBorder(),
-                          ),
-                          controller: textEditingController,
-                          maxLines: null,
-                          maxLength: 60,
-                          keyboardType: TextInputType.multiline,
-                          focusNode: focusNode,
+                          value: isOnRemind.value,
+                          // NOTE: when configured subtitle, the space between elements becomes very narrow
+                          contentPadding: const EdgeInsets.all(0),
                         ),
-                      ),
-                      SwitchListTile(
-                        title: Text(
-                          L.receiveNotificationAt9AM,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.roboto,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 16,
-                          ),
-                        ),
-                        activeThumbColor: AppColors.secondary,
-                        onChanged: (bool value) {
-                          analytics.logEvent(
-                            name: 'schedule_post_remind_toggle',
-                          );
-                          isOnRemind.value = value;
-                        },
-                        value: isOnRemind.value,
-                        // NOTE: when configured subtitle, the space between elements becomes very narrow
-                        contentPadding: const EdgeInsets.all(0),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              if (focusNode.hasPrimaryFocus) ...[
-                KeyboardToolbar(
-                  doneButton: AlertButton(
-                    text: L.completed,
-                    onPressed: () async {
-                      analytics.logEvent(name: 'schedule_post_toolbar_done');
-                      focusNode.unfocus();
-                    },
+                if (focusNode.hasPrimaryFocus) ...[
+                  KeyboardToolbar(
+                    doneButton: AlertButton(
+                      text: L.completed,
+                      onPressed: () async {
+                        analytics.logEvent(name: 'schedule_post_toolbar_done');
+                        focusNode.unfocus();
+                      },
+                    ),
                   ),
-                ),
-              ],
-              const Spacer(),
-              if (date.date().isAfter(today())) ...[
-                PrimaryButton(
-                  text: L.save,
-                  onPressed: isInvalid()
-                      ? null
-                      : () async {
-                          analytics.logEvent(name: 'schedule_post_pressed');
-                          final navigator = Navigator.of(context);
-
-                          try {
-                            final localNotificationID = schedule.localNotification?.localNotificationID;
-                            if (localNotificationID != null) {
-                              await localNotificationService.cancelNotification(
-                                localNotificationID: localNotificationID,
-                              );
-                            }
-
-                            final Schedule newSchedule;
-                            if (isOnRemind.value) {
-                              newSchedule = schedule.copyWith(
-                                title: title.value,
-                                localNotification: LocalNotification(
-                                  localNotificationID: Random().nextInt(
-                                    scheduleNotificationIdentifierOffset,
-                                  ),
-                                  remindDateTime: DateTime(
-                                    date.year,
-                                    date.month,
-                                    date.day,
-                                    9,
-                                  ),
-                                ),
-                              );
-                              await localNotificationService.scheduleCalendarScheduleNotification(
-                                schedule: newSchedule,
-                              );
-                            } else {
-                              newSchedule = schedule.copyWith(
-                                title: title.value,
-                                localNotification: null,
-                              );
-                            }
-
-                            await ref.read(databaseProvider).schedulesReference().doc(newSchedule.id).set(newSchedule, SetOptions(merge: true));
-                            navigator.pop();
-                          } catch (error) {
-                            if (context.mounted) showErrorAlert(context, error);
-                          }
-                        },
-                ),
-                const SizedBox(height: 10),
-              ],
-              if (scheduleID != null)
-                AppOutlinedButton(
-                  text: L.delete,
-                  onPressed: () async {
-                    analytics.logEvent(name: 'schedule_delete_pressed');
-                    showDiscardDialog(
-                      context,
-                      title: L.deleteSchedule,
-                      message: L.deletedScheduleCannotBeRestored,
-                      actions: [
-                        AlertButton(
-                          text: L.cancel,
-                          onPressed: () async {
-                            Navigator.of(context).pop();
-                          },
-                        ),
-                        AlertButton(
-                          text: L.delete,
-                          onPressed: () async {
+                ],
+                const Spacer(),
+                if (date.date().isAfter(today())) ...[
+                  PrimaryButton(
+                    text: L.save,
+                    onPressed: isInvalid()
+                        ? null
+                        : () async {
+                            analytics.logEvent(name: 'schedule_post_pressed');
                             final navigator = Navigator.of(context);
+
                             try {
                               final localNotificationID = schedule.localNotification?.localNotificationID;
                               if (localNotificationID != null) {
@@ -247,19 +187,83 @@ class _SchedulePostPage extends HookConsumerWidget {
                                 );
                               }
 
-                              await ref.read(databaseProvider).schedulesReference().doc(scheduleID).delete();
-                              navigator.popUntil((route) => route.isFirst);
+                              final Schedule newSchedule;
+                              if (isOnRemind.value) {
+                                newSchedule = schedule.copyWith(
+                                  title: title.value,
+                                  localNotification: LocalNotification(
+                                    localNotificationID: Random().nextInt(
+                                      scheduleNotificationIdentifierOffset,
+                                    ),
+                                    remindDateTime: DateTime(
+                                      date.year,
+                                      date.month,
+                                      date.day,
+                                      9,
+                                    ),
+                                  ),
+                                );
+                                await localNotificationService.scheduleCalendarScheduleNotification(
+                                  schedule: newSchedule,
+                                );
+                              } else {
+                                newSchedule = schedule.copyWith(
+                                  title: title.value,
+                                  localNotification: null,
+                                );
+                              }
+
+                              await ref.read(databaseProvider).schedulesReference().doc(newSchedule.id).set(newSchedule, SetOptions(merge: true));
+                              navigator.pop();
                             } catch (error) {
                               if (context.mounted) showErrorAlert(context, error);
                             }
                           },
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              const SizedBox(height: 20),
-            ],
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                if (scheduleID != null)
+                  AppOutlinedButton(
+                    text: L.delete,
+                    onPressed: () async {
+                      analytics.logEvent(name: 'schedule_delete_pressed');
+                      showDiscardDialog(
+                        context,
+                        title: L.deleteSchedule,
+                        message: L.deletedScheduleCannotBeRestored,
+                        actions: [
+                          AlertButton(
+                            text: L.cancel,
+                            onPressed: () async {
+                              Navigator.of(context).pop();
+                            },
+                          ),
+                          AlertButton(
+                            text: L.delete,
+                            onPressed: () async {
+                              final navigator = Navigator.of(context);
+                              try {
+                                final localNotificationID = schedule.localNotification?.localNotificationID;
+                                if (localNotificationID != null) {
+                                  await localNotificationService.cancelNotification(
+                                    localNotificationID: localNotificationID,
+                                  );
+                                }
+
+                                await ref.read(databaseProvider).schedulesReference().doc(scheduleID).delete();
+                                navigator.popUntil((route) => route.isFirst);
+                              } catch (error) {
+                                if (context.mounted) showErrorAlert(context, error);
+                              }
+                            },
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                const SizedBox(height: 20),
+              ],
+            ),
           ),
         ),
       ),

@@ -32,6 +32,7 @@ import 'package:pilll/provider/setting.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 abstract class MenstruationPageConst {
   static const double calendarHeaderDropShadowOffset = 2;
@@ -128,58 +129,61 @@ class MenstruationPageBody extends HookConsumerWidget {
     // タブの切り替え前の画面や読み込み中のインジケーターではなく生理記録の表示を待ってから撮るため
     return Semantics(
       identifier: 'menstruation_page_body',
-      child: Scaffold(
+      child: horizontalSafeAreaPage(
         backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: SizedBox(
-            child: Text(
-              DateTimeFormatter.abbreviatedMonth(
-                endDayOfWeekday(
-                  today().addDays((page.value - todayPageIndex) * Weekday.values.length),
-                  firstWeekday: firstWeekday,
+        scaffold: Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            title: SizedBox(
+              child: Text(
+                DateTimeFormatter.abbreviatedMonth(
+                  endDayOfWeekday(
+                    today().addDays((page.value - todayPageIndex) * Weekday.values.length),
+                    firstWeekday: firstWeekday,
+                  ),
                 ),
+                style: const TextStyle(color: TextColor.black),
               ),
-              style: const TextStyle(color: TextColor.black),
             ),
+            backgroundColor: AppColors.white,
+            elevation: 0,
           ),
-          backgroundColor: AppColors.white,
-          elevation: 0,
-        ),
-        body: SafeArea(
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  MenstruationCalendarHeader(
-                    pageController: pageController,
-                    calendarMenstruationBandModels: calendarMenstruationBandModels,
-                    calendarNextPillSheetBandModels: calendarNextPillSheetBandModels,
-                    calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
-                    diaries: diaries,
-                    schedules: schedules,
-                  ),
-                  MenstruationCardList(
-                    calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
-                    user: user,
-                    setting: setting,
-                    latestPillSheetGroup: latestPillSheetGroup,
-                    latestMenstruation: latestMenstruation,
-                    allMenstruation: allMenstruation,
-                  ),
-                  const SizedBox(height: 40),
-                ],
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 20.0),
-                  child: MenstruationRecordButton(
-                    latestMenstruation: latestMenstruation,
-                    setting: setting,
+          body: SafeArea(
+            child: Stack(
+              children: [
+                Column(
+                  children: [
+                    MenstruationCalendarHeader(
+                      pageController: pageController,
+                      calendarMenstruationBandModels: calendarMenstruationBandModels,
+                      calendarNextPillSheetBandModels: calendarNextPillSheetBandModels,
+                      calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
+                      diaries: diaries,
+                      schedules: schedules,
+                    ),
+                    MenstruationCardList(
+                      calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
+                      user: user,
+                      setting: setting,
+                      latestPillSheetGroup: latestPillSheetGroup,
+                      latestMenstruation: latestMenstruation,
+                      allMenstruation: allMenstruation,
+                    ),
+                    const SizedBox(height: 40),
+                  ],
+                ),
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 20.0),
+                    child: MenstruationRecordButton(
+                      latestMenstruation: latestMenstruation,
+                      setting: setting,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

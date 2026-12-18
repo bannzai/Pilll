@@ -11,6 +11,7 @@ import 'package:pilll/features/error/page.dart';
 import 'package:pilll/features/diary_setting_physical_condtion_detail/provider.dart';
 import 'package:pilll/features/diary_setting_physical_condtion_detail/state.codegen.dart';
 import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class DiarySettingPhysicalConditionDetailPage extends HookConsumerWidget {
   const DiarySettingPhysicalConditionDetailPage({super.key});
@@ -53,73 +54,76 @@ class DiarySettingPhysicalConditionDetailPage extends HookConsumerWidget {
         if (diarySetting == null) {
           return const ScaffoldIndicator();
         }
-        return Scaffold(
-          appBar: AppBar(
-            title: Text(
-              L.physicalConditionDetail,
-              style: const TextStyle(
-                fontSize: 17,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.main,
-                fontWeight: FontWeight.w600,
+        return horizontalSafeAreaPage(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          scaffold: Scaffold(
+            appBar: AppBar(
+              title: Text(
+                L.physicalConditionDetail,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.main,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
+              shadowColor: Colors.transparent,
             ),
-            shadowColor: Colors.transparent,
-          ),
-          body: ListView(
-            controller: scrollController,
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: TextField(
-                  controller: textFieldController,
-                  decoration: InputDecoration(
-                    focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.secondary),
+            body: ListView(
+              controller: scrollController,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: TextField(
+                    controller: textFieldController,
+                    decoration: InputDecoration(
+                      focusedBorder: const UnderlineInputBorder(
+                        borderSide: BorderSide(color: AppColors.secondary),
+                      ),
+                      hintText: L.inputAndAdd,
                     ),
-                    hintText: L.inputAndAdd,
-                  ),
-                  onSubmitted: (physicalConditionDetail) async {
-                    analytics.logEvent(
-                      name: 'submit_physical_condition_detail',
-                      parameters: {'element': physicalConditionDetail},
-                    );
-                    try {
-                      await addDiarySetting(
-                        diarySetting: diarySetting,
-                        physicalConditionDetail: physicalConditionDetail,
+                    onSubmitted: (physicalConditionDetail) async {
+                      analytics.logEvent(
+                        name: 'submit_physical_condition_detail',
+                        parameters: {'element': physicalConditionDetail},
                       );
-                      textFieldController.text = '';
-                    } catch (error) {
-                      if (context.mounted) showErrorAlert(context, error);
-                    }
-                  },
-                  maxLength: 8,
+                      try {
+                        await addDiarySetting(
+                          diarySetting: diarySetting,
+                          physicalConditionDetail: physicalConditionDetail,
+                        );
+                        textFieldController.text = '';
+                      } catch (error) {
+                        if (context.mounted) showErrorAlert(context, error);
+                      }
+                    },
+                    maxLength: 8,
+                  ),
                 ),
-              ),
-              for (final p in diarySetting.physicalConditions)
-                Column(
-                  children: [
-                    ListTile(
-                      title: Text(p),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 0,
+                for (final p in diarySetting.physicalConditions)
+                  Column(
+                    children: [
+                      ListTile(
+                        title: Text(p),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 0,
+                        ),
+                        trailing: IconButton(
+                          icon: const Icon(Icons.delete),
+                          onPressed: () async {
+                            await deleteDiarySetting(
+                              diarySetting: diarySetting,
+                              physicalConditionDetail: p,
+                            );
+                          },
+                        ),
                       ),
-                      trailing: IconButton(
-                        icon: const Icon(Icons.delete),
-                        onPressed: () async {
-                          await deleteDiarySetting(
-                            diarySetting: diarySetting,
-                            physicalConditionDetail: p,
-                          );
-                        },
-                      ),
-                    ),
-                    const Divider(),
-                  ],
-                ),
-            ],
+                      const Divider(),
+                    ],
+                  ),
+              ],
+            ),
           ),
         );
       },
