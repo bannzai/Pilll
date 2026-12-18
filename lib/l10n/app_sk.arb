@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "č. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Č. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Vyberte dátum, od ktorého chcete pozastaviť užívanie",
-  "selectPauseEndDateAsResumeDate": "Koniec = obnovenie užívania",
-  "pauseResumeDateLimitIsToday": "Obnovenie užívania: do dnes",
-  "pauseResumeDateLimitBeforeNextPause": "Pokračovanie do {date} (pozastavenie)",
   "pauseStartDate": "Dátum začiatku pozastavenia",
-  "pauseEndDate": "Dátum ukončenia pozastavenia",
   "endPillSheet": "Blist sa skončil",
   "discardPillSheet": "Vyhodiť blist",
   "takingTime": "Čas užitia tabletky",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "V ktorý deň cyklu užívania tabletiek sa začína blist?",
   "yazFlexBeginPillNumberPageNote": "Odpovedzte podľa počtu dní od konca prestávky pred začiatkom blistra",
   "yazFlexNextInputIsRestDuration": "Ďalej zadajte predchádzajúcu prestávku v užívaní tabletiek",
-  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova"
+  "maintenanceDefaultMessage": "Momentálne prebieha údržba aplikácie\nChvíľu počkajte\na skúste to znova",
+  "restDurationRangeEditSheetRestDayLabel": "Deň pozastavenia",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Posledný deň pozastavenia",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vyberte posledný deň v deň začiatku pozastavenia alebo neskôr",
+  "restDurationRangeEditSheetSummary": "Pozastavenie: {days} dní · obnovenie {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Posledný deň: do včera",
+  "pauseLastDateLimitBeforeNextPause": "Posledný deň: pred {date} (pozastavenie)",
+  "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívania budú vymazané",
+  "changePillNumberRemovesPauseDialogBody": "Ak zmeníte číslo tabletky, všetky zaznamenané pozastavenia budú vymazané a tabletky pred zvoleným číslom budú označené ako užité.",
+  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Blg. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Blg. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Piliin ninyo ang petsa ng simula ng paghinto sa pag-inom",
-  "selectPauseEndDateAsResumeDate": "Wakas = balik sa pag-inom",
-  "pauseResumeDateLimitIsToday": "Balik-inom hanggang ngayon",
-  "pauseResumeDateLimitBeforeNextPause": "Ituloy sa {date} (paghinto sa pag-inom)",
   "pauseStartDate": "Petsa ng simula ng paghinto sa pag-inom",
-  "pauseEndDate": "Petsa ng pagtatapos ng paghinto sa pag-inom",
   "endPillSheet": "Naubos na ang pakete ng pildoras",
   "discardPillSheet": "itapon ang pakete ng pildoras",
   "takingTime": "Oras ng pag-inom ng pildoras",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Sa anong araw po ng siklo ng pag-inom ninyo ng pildoras nagsisimula ang pakete?",
   "yazFlexBeginPillNumberPageNote": "Pakiusap, sumagot ayon sa bilang ng mga araw mula nang matapos ang pahinga bago ninyo sinimulan ang pakete ng pildoras",
   "yazFlexNextInputIsRestDuration": "Susunod, pakilagay po ang nakaraang pahinga sa pag-inom ng pildoras",
-  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit"
+  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit",
+  "restDurationRangeEditSheetRestDayLabel": "Araw ng paghinto sa pag-inom",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Huling araw ng paghinto sa pag-inom",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pakipili po ang huling araw na kapareho o pagkatapos ng petsa ng simula ng paghinto",
+  "restDurationRangeEditSheetSummary": "Paghinto sa pag-inom: {days} araw · balik-inom sa {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
+  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (paghinto sa pag-inom)",
+  "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga tala ng paghinto sa pag-inom",
+  "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng pildoras, mabubura ang lahat ng nakatalang paghinto, at mamarkahang nainom ang mga pildoras bago ang napiling numero.",
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
 }

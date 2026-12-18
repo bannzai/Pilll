@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Wähl s Startdatum vo de Iinahmepause",
-  "selectPauseEndDateAsResumeDate": "Änddatum = wieder Pille näh",
-  "pauseResumeDateLimitIsToday": "Wider iinäh: bis hüt",
-  "pauseResumeDateLimitBeforeNextPause": "Witer bis {date} (Iinahmepause)",
   "pauseStartDate": "Startdatum vo de Iinahmepause",
-  "pauseEndDate": "Änddatum vo de Iinahmepause",
   "endPillSheet": "Pilleblister isch fertig",
   "discardPillSheet": "Pilleblister glöscht",
   "takingTime": "Iinahmziit",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "A weläm Tag i dim Pillezyklus fangt de Blister aa?",
   "yazFlexBeginPillNumberPageNote": "Antwort bitte nach de Aazahl Täg, wo sit em Ändi vo de Pillepause vor em Aafang vom Blister verbiigange sind",
   "yazFlexNextInputIsRestDuration": "Als Nöchschts chasch dini letschti Pillepause iiträge",
-  "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal"
+  "maintenanceDefaultMessage": "D App isch grad i de Wartig\nWart bitte es Wiili\nund probier s dänn nomal",
+  "restDurationRangeEditSheetRestDayLabel": "Tag vo de Iinahmepause",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Letschte Tag vo de Iinahmepause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähl als letschte Tag s Startdatum vo de Iinahmepause oder es spöters Datum",
+  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
+  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)",
+  "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere"
 }

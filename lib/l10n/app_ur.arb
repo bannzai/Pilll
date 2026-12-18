@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "نمبر 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "نمبر {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "گولی لینے میں توقف شروع ہونے کی تاریخ منتخب کریں",
-  "selectPauseEndDateAsResumeDate": "اختتامی تاریخ = دوبارہ گولی لینے کا دن",
-  "pauseResumeDateLimitIsToday": "دوبارہ گولی لینے کا دن: آج تک",
-  "pauseResumeDateLimitBeforeNextPause": "{date} تک دوبارہ شروع کریں (توقف)",
   "pauseStartDate": "توقف شروع ہونے کی تاریخ",
-  "pauseEndDate": "توقف ختم ہونے کی تاریخ",
   "endPillSheet": "گولیوں کی پٹی ختم ہو گئی",
   "discardPillSheet": "گولیوں کی پٹی ہٹا دی گئی",
   "takingTime": "گولی لینے کا وقت",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "گولیاں لینے کے چکر کے کس دن سے گولیوں کی پٹی شروع ہوتی ہے؟",
   "yazFlexBeginPillNumberPageNote": "براہِ کرم گولیوں کی پٹی شروع کرنے سے پہلے کا وقفہ ختم ہونے کے بعد گزرے دنوں کی تعداد کے مطابق جواب دیں",
   "yazFlexNextInputIsRestDuration": "اس کے بعد گولیاں لینے کے پچھلے وقفے کی مدت درج کریں",
-  "maintenanceDefaultMessage": "ایپ کی دیکھ بھال جاری ہے\nبراہِ کرم کچھ دیر انتظار کریں\nاور دوبارہ کوشش کریں"
+  "maintenanceDefaultMessage": "ایپ کی دیکھ بھال جاری ہے\nبراہِ کرم کچھ دیر انتظار کریں\nاور دوبارہ کوشش کریں",
+  "restDurationRangeEditSheetRestDayLabel": "توقف کا دن",
+  "restDurationRangeEditSheetLastPauseDateLabel": "توقف کا آخری دن",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "آخری دن کے طور پر توقف شروع ہونے کی تاریخ یا اس کے بعد کا دن منتخب کریں",
+  "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
+  "pauseLastDateLimitIsYesterday": "آخری دن: گزشتہ کل تک",
+  "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
+  "changePillNumberRemovesPauseDialogTitle": "توقف کے ریکارڈ حذف ہو جائیں گے",
+  "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں"
 }

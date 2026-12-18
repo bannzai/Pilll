@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Inombolo 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Inombolo {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Sicela ukhethe usuku lokuqala ukumisa okwesikhashana ukuphuza amaphilisi",
-  "selectPauseEndDateAsResumeDate": "Ukuphela = ukuqala futhi",
-  "pauseResumeDateLimitIsToday": "Qala futhi kuze kube namuhla",
-  "pauseResumeDateLimitBeforeNextPause": "Qala kuze kube ngu-{date} (misa okwesikhashana)",
   "pauseStartDate": "Usuku lokuqala ukumisa okwesikhashana",
-  "pauseEndDate": "Usuku lokuphela kokumisa okwesikhashana",
   "endPillSheet": "Ishidi lamaphilisi seliphelile",
   "discardPillSheet": "Ukulahlwa kweshidi lamaphilisi",
   "takingTime": "Isikhathi sokuphuza iphilisi",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Iphakethe lamaphilisi liqala ngosuku lwesingaki emjikelezweni wokuwaphuza?",
   "yazFlexBeginPillNumberPageNote": "Sicela uphendule ngokwenani lezinsuku ezidlule kusukela kuphele ikhefu langaphambi kokuqala iphakethe lamaphilisi",
   "yazFlexNextInputIsRestDuration": "Okulandelayo, sicela ufake isikhathi sekhefu sangaphambilini sokungawaphuzi amaphilisi",
-  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi"
+  "maintenanceDefaultMessage": "Uhlelo lokusebenza lusalungiswa okwamanje\nSicela ulinde isikhashana\nbese uzama futhi",
+  "restDurationRangeEditSheetRestDayLabel": "Usuku lokumisa okwesikhashana",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Usuku lokugcina lokumisa okwesikhashana",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Khetha usuku lokugcina ngosuku lokuqala lokumisa noma ngemuva kwalo",
+  "restDurationRangeEditSheetSummary": "Ukumisa okwesikhashana: izinsuku ezingu-{days} · qala futhi ngo-{resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Usuku lokugcina: kuze kube izolo",
+  "pauseLastDateLimitBeforeNextPause": "Usuku lokugcina: ngaphambi kuka-{date} (misa okwesikhashana)",
+  "changePillNumberRemovesPauseDialogTitle": "Amarekhodi okumisa okwesikhashana azosuswa",
+  "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi amaphilisi angaphambi kwenombolo oyikhethile azomakwa njengathathiwe.",
+  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha"
 }

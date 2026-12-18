@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} numara",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} numara",
   "selectPauseStartDate": "Hap alımına ara vermeye başlayacağınız tarihi seçin",
-  "selectPauseEndDateAsResumeDate": "Bitiş tarihi = yeniden başlama günü",
-  "pauseResumeDateLimitIsToday": "Yeniden başlama günü: bugüne kadar",
-  "pauseResumeDateLimitBeforeNextPause": "{date}’e dek sürdürün (ara verme)",
   "pauseStartDate": "Ara verme başlangıç tarihi",
-  "pauseEndDate": "Hap alımına ara verme bitiş tarihi",
   "endPillSheet": "Blister tamamlandı",
   "discardPillSheet": "Blister silindi",
   "takingTime": "Hap alma saati",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Hap kullanma döngünüzün kaçıncı gününde blister başlıyor?",
   "yazFlexBeginPillNumberPageNote": "Lütfen blistere başlamadan önceki ara dönem bittikten sonra kaç gün geçtiğine göre yanıtlayın",
   "yazFlexNextInputIsRestDuration": "Sonraki adımda önceki ara dönemi gireceksiniz",
-  "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin"
+  "maintenanceDefaultMessage": "Uygulamada şu anda bakım yapılıyor\nLütfen biraz bekleyip\nyeniden deneyin",
+  "restDurationRangeEditSheetRestDayLabel": "Ara verme günü",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ara vermenin son günü",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Son günü ara verme başlangıç tarihinde veya sonrasında seçin",
+  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün · {resumeDate} yeniden başlama",
+  "pauseLastDateLimitIsYesterday": "Son gün: düne kadar",
+  "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)",
+  "changePillNumberRemovesPauseDialogTitle": "Ara verme kayıtlarınız silinecek",
+  "changePillNumberRemovesPauseDialogBody": "Hap numarasını değiştirirseniz kayıtlı tüm aralar silinir ve seçtiğiniz numaradan önceki haplar alınmış olarak işaretlenir.",
+  "changePillNumberRemovesPauseDialogConfirm": "Sil ve değiştir"
 }

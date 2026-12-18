@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} شمېره",
   "beforeEndToAfterDisplayNumberEndPillNumber": "شمېره {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "د لنډمهاله درول د پیل نېټه وټاکئ",
-  "selectPauseEndDateAsResumeDate": "د پای نېټه = د ګولۍ بیا پیل",
-  "pauseResumeDateLimitIsToday": "د بیا اخیستلو ورځ: تر نن پورې",
-  "pauseResumeDateLimitBeforeNextPause": "تر {date} پورې بیا پیل (لنډمهاله درول)",
   "pauseStartDate": "د لنډمهاله درول د پیل نېټه",
-  "pauseEndDate": "د لنډمهاله درول پای نېټه",
   "endPillSheet": "د ګولیو پاڼه پای ته ورسېده",
   "discardPillSheet": "د ګولیو پاڼې لرې کول",
   "takingTime": "د ګولۍ اخیستلو وخت",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "د ګولیو پاڼه د ګولیو د اخیستلو د دورې په څویمه ورځ پیلېږي؟",
   "yazFlexBeginPillNumberPageNote": "مهرباني وکړئ د ګولیو د پاڼې له پیل مخکې د وقف له پای ته رسېدو راهیسې د تېرو ورځو د شمېر پر بنسټ ځواب ورکړئ",
   "yazFlexNextInputIsRestDuration": "په راتلونکې پاڼه کې به پخوانی وقف ولیکئ",
-  "maintenanceDefaultMessage": "اپلېکېشن اوس د ساتنې په حال کې دی\nمهرباني وکړئ لږ صبر وکړئ\nاو بیا هڅه وکړئ"
+  "maintenanceDefaultMessage": "اپلېکېشن اوس د ساتنې په حال کې دی\nمهرباني وکړئ لږ صبر وکړئ\nاو بیا هڅه وکړئ",
+  "restDurationRangeEditSheetRestDayLabel": "د لنډمهاله درول ورځ",
+  "restDurationRangeEditSheetLastPauseDateLabel": "د لنډمهاله درول وروستۍ ورځ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "وروستۍ ورځ د درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
+  "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
+  "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
+  "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)",
+  "changePillNumberRemovesPauseDialogTitle": "د لنډمهاله درولو ثبتونه به ړنګ شي",
+  "changePillNumberRemovesPauseDialogBody": "که د ګولۍ شمېر بدل کړئ، ټول ثبت شوي درولونه به ړنګ شي او له ټاکل شوي شمېر مخکې ګولۍ به د خوړل شویو په توګه ثبت شي.",
+  "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ"
 }

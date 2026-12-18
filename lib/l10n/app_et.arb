@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "nr 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "nr {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Vali võtmise pausi alguskuupäev",
-  "selectPauseEndDateAsResumeDate": "Lõppkuupäev = pilli jätkamine",
-  "pauseResumeDateLimitIsToday": "Uuesti alustamine: kuni täna",
-  "pauseResumeDateLimitBeforeNextPause": "Jätka hiljemalt {date} (võtmise paus)",
   "pauseStartDate": "Võtmise pausi alguskuupäev",
-  "pauseEndDate": "Võtmise pausi lõppkuupäev",
   "endPillSheet": "Pillileht on lõpetatud",
   "discardPillSheet": "pillilehe kustutamine",
   "takingTime": "Pilli võtmise aeg",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Millisel sinu pillivõtmise tsükli päeval algab pillileht?",
   "yazFlexBeginPillNumberPageNote": "Vasta selle järgi, mitu päeva on möödunud enne pillilehe alustamist olnud pillipausi lõpust",
   "yazFlexNextInputIsRestDuration": "Järgmisena sisesta oma eelmine pillipaus",
-  "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti"
+  "maintenanceDefaultMessage": "Rakendust hooldatakse praegu\nOota veidi\nja proovi siis uuesti",
+  "restDurationRangeEditSheetRestDayLabel": "Võtmise pausi päev",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Võtmise pausi viimane päev",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vali viimaseks päevaks võtmise pausi alguskuupäev või hilisem päev",
+  "restDurationRangeEditSheetSummary": "Võtmise paus: {days} päeva · uuesti alates {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Viimane päev: kuni eile",
+  "pauseLastDateLimitBeforeNextPause": "Viimane päev: enne {date} (võtmise paus)",
+  "changePillNumberRemovesPauseDialogTitle": "Võtmise pausid kustutatakse",
+  "changePillNumberRemovesPauseDialogBody": "Kui muudad pillinumbrit, kustutatakse kõik registreeritud pausid ja valitud numbrist eelnevad pillid märgitakse võetuks.",
+  "changePillNumberRemovesPauseDialogConfirm": "Kustuta ja muuda"
 }

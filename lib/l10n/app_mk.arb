@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "бр. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "бр. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Избор на датум за почеток на прекин",
-  "selectPauseEndDateAsResumeDate": "Краен датум = повторно земање",
-  "pauseResumeDateLimitIsToday": "Повторно до денес",
-  "pauseResumeDateLimitBeforeNextPause": "Продолжете до {date} (прекин)",
   "pauseStartDate": "Датум на почеток на прекин",
-  "pauseEndDate": "Датум на завршување на прекин",
   "endPillSheet": "Крај на блистер",
   "discardPillSheet": "Бришење блистер",
   "takingTime": "Време за земање таблета",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "На кој ден од Вашиот циклус на земање таблета започнува блистерот?",
   "yazFlexBeginPillNumberPageNote": "Ве молиме, одговорете според бројот на денови од крајот на пауза пред почетокот на блистерот",
   "yazFlexNextInputIsRestDuration": "Следно, внесете ја претходната пауза во земањето таблета",
-  "maintenanceDefaultMessage": "Апликацијата моментално е на одржување\nПочекајте малку\nпа обидете се повторно"
+  "maintenanceDefaultMessage": "Апликацијата моментално е на одржување\nПочекајте малку\nпа обидете се повторно",
+  "restDurationRangeEditSheetRestDayLabel": "Ден на прекин",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последен ден на прекинот",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Изберете последен ден на или по датумот на почеток на прекинот",
+  "restDurationRangeEditSheetSummary": "Прекин: {days} дена · повторно од {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
+  "pauseLastDateLimitBeforeNextPause": "Последен ден: пред {date} (прекин)",
+  "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
+  "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а таблетите пред избраниот број ќе бидат означени како земени.",
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
 }

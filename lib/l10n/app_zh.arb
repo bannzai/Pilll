@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber}号",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}号",
   "selectPauseStartDate": "选择暂停服药的开始日期",
-  "selectPauseEndDateAsResumeDate": "结束日期＝恢复服药日",
-  "pauseResumeDateLimitIsToday": "恢复服药日期：最晚今天",
-  "pauseResumeDateLimitBeforeNextPause": "最晚于{date}恢复服药（暂停服药）",
   "pauseStartDate": "暂停服药开始日期",
-  "pauseEndDate": "暂停服药结束日期",
   "endPillSheet": "药板已用完",
   "discardPillSheet": "删除药板",
   "takingTime": "服药时间",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "这板药从服药周期的第几天开始？",
   "yazFlexBeginPillNumberPageNote": "请根据开始服用这板药之前的停药期结束后经过的天数回答",
   "yazFlexNextInputIsRestDuration": "接下来，请填写上一次停药的时间",
-  "maintenanceDefaultMessage": "应用正在维护中\n请稍等片刻\n再试一次"
+  "maintenanceDefaultMessage": "应用正在维护中\n请稍等片刻\n再试一次",
+  "restDurationRangeEditSheetRestDayLabel": "暂停服药日",
+  "restDurationRangeEditSheetLastPauseDateLabel": "暂停服药最后一天",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "请选择暂停服药开始日期当天或之后的日期作为最后一天",
+  "restDurationRangeEditSheetSummary": "暂停服药 {days} 天· {resumeDate} 起恢复服药",
+  "pauseLastDateLimitIsYesterday": "最后一天：最晚昨天",
+  "pauseLastDateLimitBeforeNextPause": "最后一天：{date}之前（暂停服药）",
+  "changePillNumberRemovesPauseDialogTitle": "暂停服药的记录将被删除",
+  "changePillNumberRemovesPauseDialogBody": "更改药片编号后，已登记的所有暂停服药记录都会被删除，所选编号之前的药片将记录为已服药。",
+  "changePillNumberRemovesPauseDialogConfirm": "删除并更改"
 }
