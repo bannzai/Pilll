@@ -33,7 +33,6 @@ class SettingAccountCooperationLinkPage extends HookConsumerWidget {
       child: Builder(
         builder: (BuildContext context) {
           return horizontalSafeAreaPage(
-            backgroundColor: AppColors.background,
             scaffold: Scaffold(
               backgroundColor: AppColors.background,
               appBar: AppBar(

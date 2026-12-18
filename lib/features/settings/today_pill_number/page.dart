@@ -43,7 +43,6 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
     final navigator = Navigator.of(context);
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

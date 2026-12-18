@@ -34,7 +34,6 @@ class CriticalAlertPage extends HookConsumerWidget {
     }
 
     return horizontalSafeAreaPage(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       scaffold: Scaffold(
         appBar: AppBar(
           title: Text(L.enableNotificationInSilentModeSetting),

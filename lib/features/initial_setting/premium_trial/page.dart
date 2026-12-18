@@ -36,7 +36,6 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
     final user = ref.watch(userProvider).requireValue;
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

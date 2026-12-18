@@ -39,7 +39,6 @@ class FeatureAppealAnnouncementBarListPage extends HookWidget {
     final restDurationClosed = useState(false);
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

@@ -104,7 +104,6 @@ class DiaryPostPageBody extends HookConsumerWidget {
     }, []);
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.white,
       scaffold: Scaffold(
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,

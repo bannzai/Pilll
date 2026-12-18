@@ -29,7 +29,6 @@ class InitialSettingYazFlexBeginPillNumberPage extends ConsumerWidget {
     final pillSheetGroup = state.buildPillSheetGroup();
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

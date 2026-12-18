@@ -96,7 +96,6 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
     }
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         extendBodyBehindAppBar: true,

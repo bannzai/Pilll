@@ -26,7 +26,6 @@ class InitialSettingYazFlexPage extends ConsumerWidget {
     return HUD(
       shown: state.isLoading,
       child: horizontalSafeAreaPage(
-        backgroundColor: AppColors.background,
         scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(backgroundColor: AppColors.white),

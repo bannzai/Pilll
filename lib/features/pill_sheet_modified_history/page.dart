@@ -44,7 +44,6 @@ class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
           loading: () => const ScaffoldIndicator(),
           data: (user) {
             return horizontalSafeAreaPage(
-              backgroundColor: AppColors.white,
               scaffold: Scaffold(
                 backgroundColor: AppColors.white,
                 appBar: AppBar(

@@ -130,7 +130,6 @@ class MenstruationPageBody extends HookConsumerWidget {
     return Semantics(
       identifier: 'menstruation_page_body',
       child: horizontalSafeAreaPage(
-        backgroundColor: AppColors.background,
         scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(

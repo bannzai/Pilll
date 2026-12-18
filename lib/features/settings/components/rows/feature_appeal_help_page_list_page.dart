@@ -39,7 +39,6 @@ class FeatureAppealHelpPageListPage extends StatelessWidget {
     ];
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

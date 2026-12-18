@@ -26,7 +26,6 @@ class _WebViewPageState extends State<WebViewPage> {
   @override
   Widget build(BuildContext context) {
     return horizontalSafeAreaPage(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       scaffold: Scaffold(
         appBar: AppBar(
           title: Text(

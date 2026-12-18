@@ -130,7 +130,6 @@ class _CalendarPageBody extends StatelessWidget {
     return Semantics(
       identifier: 'calendar_page_body',
       child: horizontalSafeAreaPage(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         scaffold: Scaffold(
           floatingActionButton: Container(
             padding: const EdgeInsets.only(right: 10, bottom: 32),

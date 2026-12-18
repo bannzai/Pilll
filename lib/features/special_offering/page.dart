@@ -89,7 +89,6 @@ class SpecialOfferingPageBody extends HookConsumerWidget {
       maxChildSize: 0.9,
       builder: (context, scrollController) {
         return horizontalSafeAreaPage(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           scaffold: Scaffold(
             appBar: AppBar(
               title: const Text(

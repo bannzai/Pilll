@@ -117,7 +117,6 @@ class SettingPageBody extends StatelessWidget {
     return Semantics(
       identifier: 'settings_page_body',
       child: horizontalSafeAreaPage(
-        backgroundColor: AppColors.background,
         scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(

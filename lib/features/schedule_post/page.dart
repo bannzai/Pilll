@@ -81,7 +81,6 @@ class _SchedulePostPage extends HookConsumerWidget {
     bool isInvalid() => !(date.date().isAfter(today())) || title.value.isEmpty;
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.white,
       scaffold: Scaffold(
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: false,

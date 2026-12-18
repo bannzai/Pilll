@@ -21,7 +21,6 @@ class MenstruationListPage extends HookConsumerWidget {
     final menstruations = menstruationsAsyncValue.valueOrNull ?? [];
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

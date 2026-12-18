@@ -130,7 +130,6 @@ class ReminderNotificationCustomizeWordPage extends HookConsumerWidget {
     return Semantics(
       identifier: 'reminder_notification_customize_word_page_body',
       child: horizontalSafeAreaPage(
-        backgroundColor: AppColors.background,
         scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(

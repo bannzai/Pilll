@@ -47,7 +47,6 @@ class AddPillSheetGroupPage extends HookConsumerWidget {
     final pillTakenCount = useState(initialPillTakenCount);
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(

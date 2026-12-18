@@ -39,7 +39,6 @@ class InquiryPage extends HookWidget {
     }
 
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.white,
       scaffold: Scaffold(
         backgroundColor: AppColors.white,
         resizeToAvoidBottomInset: true,

@@ -78,7 +78,6 @@ class InitialSettingPillSheetGroupPage extends HookConsumerWidget {
     return HUD(
       shown: state.isLoading,
       child: horizontalSafeAreaPage(
-        backgroundColor: AppColors.background,
         scaffold: Scaffold(
           backgroundColor: AppColors.background,
           appBar: AppBar(

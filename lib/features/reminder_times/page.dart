@@ -82,7 +82,6 @@ class ReminderTimesPageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return horizontalSafeAreaPage(
-      backgroundColor: AppColors.background,
       scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
