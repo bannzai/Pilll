@@ -129,18 +129,6 @@ Widget maintenanceResolverBuilder(BuildContext context, Widget? child, {http.Cli
   );
 }
 
-/// MaterialApp の builder に置く、すべての画面の左右を SafeArea の内側に収める包み。
-/// iPhone Duo では OS が画面の端に時刻・電波の列を置き、その幅が SafeArea の左右の inset になる。
-/// AppBar・タブバーの背景や本文の区切り線がその列の背後まで塗られないように、画面全体を左右の inset の内側に置き、
-/// 列の部分は画面の背景色で塗る。縦向きの iPhone では左右の inset が 0 のため見た目は変わらない。
-/// 上下の inset は AppBar・タブバー・各画面の SafeArea が既に扱っているため、ここでは扱わない
-Widget horizontalSafeAreaBuilder(BuildContext context, Widget? child) {
-  return ColoredBox(
-    color: AppColors.background,
-    child: SafeArea(top: false, bottom: false, child: child!),
-  );
-}
-
 class App extends StatelessWidget {
   const App({super.key});
 
@@ -152,7 +140,7 @@ class App extends StatelessWidget {
         FirebaseAnalyticsObserver(analytics: firebaseAnalytics),
       ],
       theme: appThemeData,
-      builder: (context, child) => horizontalSafeAreaBuilder(context, maintenanceResolverBuilder(context, child)),
+      builder: maintenanceResolverBuilder,
       home: const ProviderScope(child: RootPage()),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: appSupportedLocales,
