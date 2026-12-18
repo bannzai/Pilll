@@ -587,6 +587,61 @@ void main() {
     });
   });
 
+  group("#restDurationRangeEditSheetSelectedRange", () {
+    test("服用お休み最終日の翌日を服用再開日 (保存する endDate) にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08"),
+            lastPauseDate: DateTime.parse("2026-12-11")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-12")),
+      );
+    });
+
+    test("お休み開始日と服用お休み最終日が同じ日 (1日のお休み) なら、翌日を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08"),
+            lastPauseDate: DateTime.parse("2026-12-08")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-09")),
+      );
+    });
+
+    test("月末まで休むと、次の月の1日を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+                beginDate: DateTime.parse("2026-11-28"),
+                lastPauseDate: DateTime.parse("2026-11-30"))
+            .end,
+        DateTime.parse("2026-12-01"),
+      );
+    });
+
+    test("12/31 まで休むと、次の年の 1/1 を服用再開日にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+                beginDate: DateTime.parse("2026-12-30"),
+                lastPauseDate: DateTime.parse("2026-12-31"))
+            .end,
+        DateTime.parse("2027-01-01"),
+      );
+    });
+
+    test("時刻が含まれていても、日付だけの期間にする", () {
+      expect(
+        restDurationRangeEditSheetSelectedRange(
+            beginDate: DateTime.parse("2026-12-08 10:30"),
+            lastPauseDate: DateTime.parse("2026-12-11 23:59")),
+        DateTimeRange(
+            start: DateTime.parse("2026-12-08"),
+            end: DateTime.parse("2026-12-12")),
+      );
+    });
+  });
+
   group("#restDurationRangeEditSheetSummary", () {
     test("休む日数はお休み開始日から服用お休み最終日までを数え、服用再開日は最終日の翌日になる", () {
       expect(
@@ -704,7 +759,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -728,7 +783,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -749,7 +804,7 @@ void main() {
           overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Monday)],
           child: MaterialApp(
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -777,7 +832,7 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: RestDurationRangeEditSheet(
+              body: RestDurationRangeEditSheet.currentPillSheetGroup(
                   restDuration: fixture.restDuration,
                   pillSheetGroup: fixture.pillSheetGroup),
             ),
@@ -821,7 +876,7 @@ void main() {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
-                body: RestDurationRangeEditSheet(
+                body: RestDurationRangeEditSheet.currentPillSheetGroup(
                     restDuration: fixture.restDuration,
                     pillSheetGroup: fixture.pillSheetGroup),
               ),
