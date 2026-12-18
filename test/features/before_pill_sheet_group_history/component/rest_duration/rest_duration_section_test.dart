@@ -258,7 +258,7 @@ void main() {
       });
 
       test("選べる最後のお休み開始日が今日以降なら、昨日 (最後に休む日の上限) からの1日のお休みを初期値にする", () {
-        // 最後の服用日の翌日 (12/18) が今日と同じ日になる
+        // 最後の服用日の翌日 (12/8) が今日と同じ日になる
         fixToday(DateTime.parse("2026-12-08"));
         final sheet = beforePillSheetGroupRestDurationRangeEditSheet(
           pillSheetGroup: beforePillSheetGroupOf(restDurations: []),

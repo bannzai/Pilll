@@ -21,7 +21,8 @@ import 'package:pilll/utils/datetime/date_range.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
-/// 終了日 (服用再開日) が決まった服用お休み期間の、お休み開始日と最後にお休みする日 (服用お休み最終日) を編集するシート。
+/// 服用お休み期間のお休み開始日と最後にお休みする日 (服用お休み最終日) を選ぶシート。
+/// 期間の変更と、前回のピルシートグループでの期間の追加・継続中の期間の変更に使う。
 ///
 /// 保存する [RestDuration.endDate] は服用再開日でお休みに含まないが、問い合わせでは「◯日まで休んだ」と最後に休んだ日で
 /// 考える人が多く、標準の DateRangePicker で終了日に最後に休んだ日を選んで、お休みが1日短く保存されていた。

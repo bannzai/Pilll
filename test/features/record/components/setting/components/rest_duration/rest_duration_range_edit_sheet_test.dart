@@ -795,6 +795,65 @@ void main() {
           isNull);
     });
 
+    group("開いた時に編集する側", () {
+      /// お休み開始日 2026-11-28・最後に休む日 2026-12-02 (月をまたぐ期間) を初期値にしたシートを描画し、
+      /// カレンダーに出ている月と、日付欄 (お休み開始日・服用お休み最終日の順) のうち編集中を示している欄を返す
+      Future<({DateTime displayMonth, List<bool?> dateFieldSelections})> pumpSheet(
+          WidgetTester tester,
+          {required bool isEditingLastPauseDateInitially}) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: RestDurationRangeEditSheet(
+                  restDurationID: null,
+                  initialBeginDate: DateTime.parse("2026-11-28"),
+                  initialLastPauseDate: DateTime.parse("2026-12-02"),
+                  isEditingLastPauseDateInitially:
+                      isEditingLastPauseDateInitially,
+                  firstDate: DateTime.parse("2026-11-01"),
+                  beginDateLimit: DateTime.parse("2026-12-17"),
+                  lastPauseDateLimit: DateTime.parse("2026-12-17"),
+                  lastPauseDateLimitText: null,
+                ),
+              ),
+            ),
+          ),
+        );
+        return (
+          displayMonth: tester
+              .widget<RestDurationRangeEditSheetCalendar>(
+                  find.byType(RestDurationRangeEditSheetCalendar))
+              .displayMonth
+              .value,
+          dateFieldSelections: tester
+              .widgetList<Semantics>(find.byWidgetPredicate((widget) =>
+                  widget is Semantics &&
+                  widget.properties.button == true &&
+                  widget.properties.selected != null))
+              .map((semantics) => semantics.properties.selected)
+              .toList(),
+        );
+      }
+
+      testWidgets("期間を足す時 (お休み開始日の側から開く) は、お休み開始日の欄が編集中で、お休み開始日の月を出す",
+          (tester) async {
+        final sheet =
+            await pumpSheet(tester, isEditingLastPauseDateInitially: false);
+        expect(sheet.displayMonth, DateTime(2026, 11));
+        expect(sheet.dateFieldSelections, [true, false]);
+      });
+
+      testWidgets("期間を変える時 (服用お休み最終日の側から開く) は、服用お休み最終日の欄が編集中で、服用お休み最終日の月を出す",
+          (tester) async {
+        final sheet =
+            await pumpSheet(tester, isEditingLastPauseDateInitially: true);
+        expect(sheet.displayMonth, DateTime(2026, 12));
+        expect(sheet.dateFieldSelections, [false, true]);
+      });
+    });
+
     testWidgets("週の初めが月曜日の設定でも、レイアウトが溢れずに表示される", (tester) async {
       final fixture = finishedRestDurationFixture(
           beginDate: DateTime.parse("2026-12-07"),
