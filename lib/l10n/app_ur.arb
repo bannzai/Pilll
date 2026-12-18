@@ -596,7 +596,7 @@
   "restDurationRangeEditSheetLastPauseDateLabel": "توقف کا آخری دن",
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "آخری دن کے طور پر توقف شروع ہونے کی تاریخ یا اس کے بعد کا دن منتخب کریں",
   "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
-  "pauseLastDateLimitIsYesterday": "آخری دن: کل تک",
+  "pauseLastDateLimitIsYesterday": "آخری دن: گزشتہ کل تک",
   "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
   "changePillNumberRemovesPauseDialogTitle": "توقف کے ریکارڈ حذف ہو جائیں گے",
   "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",

@@ -594,7 +594,7 @@
   "maintenanceDefaultMessage": "యాప్‌లో ప్రస్తుతం నిర్వహణ పనులు జరుగుతున్నాయి\nదయచేసి కాసేపు వేచి ఉండి\nమళ్లీ ప్రయత్నించండి",
   "restDurationRangeEditSheetRestDayLabel": "తాత్కాలిక విరామ రోజు",
   "restDurationRangeEditSheetLastPauseDateLabel": "తాత్కాలిక విరామం చివరి రోజు",
-  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "విరామం ప్రారంభ తేదీ లేదా తర్వాతి రోజును చివరి రోజుగా ఎంచుకోండి",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "చివరి రోజుగా విరామం ప్రారంభ తేదీని లేదా ఆ తర్వాత ఏదైనా తేదీని ఎంచుకోండి",
   "restDurationRangeEditSheetSummary": "తాత్కాలిక విరామం: {days} రోజులు · {resumeDate} నుండి మళ్లీ",
   "pauseLastDateLimitIsYesterday": "చివరి రోజు: నిన్నటి వరకు",
   "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)",
