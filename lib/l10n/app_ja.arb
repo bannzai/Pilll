@@ -496,17 +496,9 @@
   "@selectPauseStartDate": {
     "description": "「服用お休み」機能 (ユーザーが任意のタイミングで服用を中断し、その間ピル番号が進まない機能。ピルシートの種類で決まる休薬期間とは別の機能) の開始日をカレンダーから選択する画面のタイトルです。用語集の「休薬」ではなく「服用お休み」の訳語を使う。\n[翻訳の決定 en] 「Select pill break start date」ではなく「Select pause start date」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2002)\n[翻訳の決定 ko] 「복용 휴식 시작일 선택」ではなく「일시 중지 시작일 선택」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2005)"
   },
-  "selectPauseEndDateAsResumeDate": "終了日は服用を再開する日を選択",
-  "@selectPauseEndDateAsResumeDate": {
-    "description": "服用お休み期間を追加・変更するカレンダーの見出しです。カレンダーで選ぶ終了日は服用を再開する日で、お休みの日数には含まれないことを伝えます。例: 10/26〜10/29の4日間お休みする場合、終了日には10/30を選びます。見出しは1行で、入りきらない分は省略記号で切れます。iPhone SEの幅に収めるため、英字なら16文字以内で訳してください。収まらない言語では一部の語を省いてかまいません。文にせず、「終了日＝服用再開日」が伝わる最短の語句にします。英語の例: End date = restart day"
-  },
   "pauseStartDate": "服用お休み開始日",
   "@pauseStartDate": {
     "description": "「服用お休み」機能 (ユーザーが任意のタイミングで服用を中断し、その間ピル番号が進まない機能。ピルシートの種類で決まる休薬期間とは別の機能) の開始日を表示・指定するラベルです。用語集の「休薬」ではなく「服用お休み」の訳語を使う。\n[翻訳の決定 en] 「Pill break start date」ではなく「Pause start date」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2002)\n[翻訳の決定 de] 「Beginn der Pillenpause」ではなく「Startdatum der Pillenpause」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2001)\n[翻訳の決定 ko] 「복용 휴식 시작일」ではなく「일시 중지 시작일」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2005)"
-  },
-  "pauseEndDate": "服用お休み終了日",
-  "@pauseEndDate": {
-    "description": "「服用お休み」機能 (ユーザーが任意のタイミングで服用を中断し、その間ピル番号が進まない機能。ピルシートの種類で決まる休薬期間とは別の機能) の終了日 (服用を再開する日) を表示・指定するラベルです。用語集の「休薬」ではなく「服用お休み」の訳語を使う。\n[翻訳の決定 en] 「Pill break end date」ではなく「Pause end date」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2002)\n[翻訳の決定 de] 「Ende der Pillenpause」ではなく「Enddatum der Pillenpause」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2001)\n[翻訳の決定 ko] 「복용 휴식 종료일」ではなく「일시 중지 종료일」: 服用お休みを休薬と別の訳語に統一するため (https://github.com/bannzai/Pilll/issues/2005)"
   },
   "endPillSheet": "ピルシート終了",
   "@endPillSheet": {
