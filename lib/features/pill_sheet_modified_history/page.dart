@@ -12,6 +12,7 @@ import 'package:pilll/features/calendar/components/pill_sheet_modified_history/p
 import 'package:pilll/features/error/page.dart';
 import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/provider/user.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
   const PillSheetModifiedHistoriesPage({super.key});
@@ -43,7 +44,8 @@ class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
           ),
           loading: () => const ScaffoldIndicator(),
           data: (user) {
-            return Scaffold(
+            return horizontalSafeAreaPage(
+              scaffold: Scaffold(
               backgroundColor: AppColors.white,
               appBar: AppBar(
                 leading: IconButton(
@@ -93,6 +95,7 @@ class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
                     ),
                   ),
                 ),
+              ),
               ),
             );
           },

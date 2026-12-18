@@ -13,6 +13,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// ピルシート外観モード(date) (有料機能) の説明と「実際に試す」導線を持つヘルプページ。
 class AppearanceModeDateHelpPage extends ConsumerWidget {
@@ -20,7 +21,8 @@ class AppearanceModeDateHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(L.appearanceModeDateFeatureAppealTitle),
@@ -136,6 +138,7 @@ class AppearanceModeDateHelpPage extends ConsumerWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

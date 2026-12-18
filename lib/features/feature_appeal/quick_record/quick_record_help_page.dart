@@ -16,6 +16,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// クイックレコード (Premium機能: 通知アクションから服用記録) の説明と「実際に試す」導線を持つヘルプページ。
 /// 「実際に試す」では設定タブへ案内する (設定画面のクイックレコード行から案内される)。
@@ -25,7 +26,8 @@ class QuickRecordHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(L.quickRecordFeatureAppealTitle),
@@ -165,6 +167,7 @@ class QuickRecordHelpPage extends ConsumerWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

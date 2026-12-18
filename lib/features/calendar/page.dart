@@ -37,6 +37,7 @@ import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/utils/datetime/date_compare.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/emoji/emoji.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 // NOTE: 数字に特に意味はないが、ユーザーが過去のカレンダーも見たいということで十分な枠をとっている。Pilllの開始が2018年なので、それより後のデータが見れるくらいで良い
 const _calendarDataSourceLength = 120;
@@ -134,7 +135,8 @@ class _CalendarPageBody extends StatelessWidget {
     // 読み込み中のインジケーターではなくカレンダーの表示を待ってから撮るため
     return Semantics(
       identifier: 'calendar_page_body',
-      child: Scaffold(
+      child: horizontalSafeAreaPage(
+        scaffold: Scaffold(
         floatingActionButton: Container(
           padding: const EdgeInsets.only(right: 10, bottom: 32),
           child: FloatingActionButton(
@@ -199,6 +201,7 @@ class _CalendarPageBody extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

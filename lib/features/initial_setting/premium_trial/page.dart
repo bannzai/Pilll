@@ -19,6 +19,7 @@ import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/utils/local_notification.dart';
 import 'package:pilll/utils/router.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
   const IntiialSettingPremiumTrialStartPage({super.key});
@@ -38,7 +39,8 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
     // UserSetup が CustomerInfo の取得後にだけ画面を表示するため、ここでは値が入っている
     final customerInfo = ref.watch(customerInfoProvider).requireValue;
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         leading: Container(),
@@ -187,6 +189,7 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
             const SizedBox(height: 35),
           ],
         ),
+      ),
       ),
     );
   }

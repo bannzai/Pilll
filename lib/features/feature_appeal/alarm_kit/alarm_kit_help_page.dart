@@ -14,6 +14,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// AlarmKit (Premium機能: iOS 26+ で目覚ましアラームとして通知) の説明と「実際に試す」導線を持つヘルプページ。
 /// 「実際に試す」では設定タブへ案内する。iOS 26 未満 / Android では設定行が消えているが、訴求自体は行う。
@@ -22,7 +23,8 @@ class AlarmKitHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(L.alarmKitFeatureAppealTitle),
@@ -157,6 +159,7 @@ class AlarmKitHelpPage extends ConsumerWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

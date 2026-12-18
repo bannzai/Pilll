@@ -24,6 +24,7 @@ import 'package:pilll/features/premium_introduction/premium_complete_dialog.dart
 import 'package:pilll/utils/links.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 利用開始から約1年になる約1ヶ月前のユーザーへ、割引版の買い切りプランを期間限定で訴求するオファー画面
 class LifetimeOfferPage extends HookConsumerWidget {
@@ -95,7 +96,8 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
       return const ScaffoldIndicator();
     }
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -289,6 +291,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

@@ -53,6 +53,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'components/rows/about_churn.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 enum SettingSection {
   account,
@@ -123,7 +124,8 @@ class SettingPageBody extends StatelessWidget {
     // タブの切り替えの途中ではなく設定画面の表示を待ってから撮るため
     return Semantics(
       identifier: 'settings_page_body',
-      child: Scaffold(
+      child: horizontalSafeAreaPage(
+        scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
           title: Text(L.settings, style: const TextStyle(color: TextColor.main)),
@@ -506,6 +508,7 @@ Android: https://onl.sc/c9xnQUk''';
             addRepaintBoundaries: false,
           ),
         ),
+      ),
       ),
     );
   }
