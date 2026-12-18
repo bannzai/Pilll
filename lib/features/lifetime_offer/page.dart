@@ -23,6 +23,7 @@ import 'package:pilll/features/premium_introduction/premium_complete_dialog.dart
 import 'package:pilll/utils/links.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 利用開始から約1年になる約1ヶ月前のユーザーへ、割引版の買い切りプランを期間限定で訴求するオファー画面
 class LifetimeOfferPage extends HookConsumerWidget {
@@ -102,197 +103,199 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
       return const ScaffoldIndicator();
     }
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      extendBodyBehindAppBar: true,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.close, color: TextColor.main),
-          onPressed: () {
-            analytics.logEvent(
-              name: 'lifetime_offer_close_button_tapped',
-              parameters: {'copy_variant': copyVariant.value},
-            );
-            // オファーは表示期限まで有効でバーから再度開けるため、確認なしで閉じる
-            Navigator.of(context).pop();
-          },
-        ),
-      ),
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('images/lifetime_offer_background.jpg'),
-            fit: BoxFit.cover,
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
+        backgroundColor: AppColors.background,
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.close, color: TextColor.main),
+            onPressed: () {
+              analytics.logEvent(
+                name: 'lifetime_offer_close_button_tapped',
+                parameters: {'copy_variant': copyVariant.value},
+              );
+              // オファーは表示期限まで有効でバーから再度開けるため、確認なしで閉じる
+              Navigator.of(context).pop();
+            },
           ),
         ),
-        child: SafeArea(
-          bottom: false,
-          child: SingleChildScrollView(
-            child: Column(
-              children: [
-                const SizedBox(height: 32),
-                const Text(
-                  'いつもご利用ありがとうございます',
-                  style: TextStyle(
-                    color: TextColor.primary,
-                    fontFamily: FontFamily.japanese,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14,
+        body: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage('images/lifetime_offer_background.jpg'),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: SafeArea(
+            bottom: false,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  const SizedBox(height: 32),
+                  const Text(
+                    'いつもご利用ありがとうございます',
+                    style: TextStyle(
+                      color: TextColor.primary,
+                      fontFamily: FontFamily.japanese,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
                   ),
-                ),
-                if (usageDays != null) ...[
+                  if (usageDays != null) ...[
+                    const SizedBox(height: 12),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          const TextSpan(
+                            text: 'Pilllを使い始めて',
+                            style: TextStyle(
+                              color: TextColor.main,
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 18,
+                            ),
+                          ),
+                          TextSpan(
+                            text: '$usageDays',
+                            style: const TextStyle(
+                              color: TextColor.primary,
+                              fontFamily: FontFamily.number,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 48,
+                            ),
+                          ),
+                          const TextSpan(
+                            text: '日',
+                            style: TextStyle(
+                              color: TextColor.main,
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 12),
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        const TextSpan(
-                          text: 'Pilllを使い始めて',
-                          style: TextStyle(
-                            color: TextColor.main,
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '$usageDays',
-                          style: const TextStyle(
-                            color: TextColor.primary,
-                            fontFamily: FontFamily.number,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 48,
-                          ),
-                        ),
-                        const TextSpan(
-                          text: '日',
-                          style: TextStyle(
-                            color: TextColor.main,
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ],
+                  Text(
+                    isMonthly300Offer
+                        ? '長くご愛顧いただいている皆様へ\n月額プランのご案内です'
+                        : switch (copyVariant) {
+                            LifetimeOfferCopyVariant.defaultVariant => '長く使ってくださっている方へ\n買い切りプランのご案内です',
+                            LifetimeOfferCopyVariant.ownership => '一度の購入で、ずっとプレミアム。\n月々のお支払いは不要です',
+                          },
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      color: TextColor.main,
+                      fontFamily: FontFamily.japanese,
+                      fontWeight: FontWeight.w400,
+                      fontSize: 15,
+                      height: 1.7,
                     ),
                   ),
-                ],
-                const SizedBox(height: 12),
-                Text(
-                  isMonthly300Offer
-                      ? '長くご愛顧いただいている皆様へ\n月額プランのご案内です'
-                      : switch (copyVariant) {
-                          LifetimeOfferCopyVariant.defaultVariant => '長く使ってくださっている方へ\n買い切りプランのご案内です',
-                          LifetimeOfferCopyVariant.ownership => '一度の購入で、ずっとプレミアム。\n月々のお支払いは不要です',
-                        },
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: TextColor.main,
-                    fontFamily: FontFamily.japanese,
-                    fontWeight: FontWeight.w400,
-                    fontSize: 15,
-                    height: 1.7,
+                  const SizedBox(height: 8),
+                  const Text(
+                    '期間限定の特別価格です！',
+                    style: TextStyle(
+                      color: TextColor.primary,
+                      fontFamily: FontFamily.japanese,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  '期間限定の特別価格です！',
-                  style: TextStyle(
-                    color: TextColor.primary,
-                    fontFamily: FontFamily.japanese,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                LifetimeOfferCountdownText(isLifetimeOfferEnded: isLifetimeOfferEnded),
-                const SizedBox(height: 28),
-                if (!isMonthly300Offer && isActiveSubscriber) ...[
-                  const LifetimeOfferSubscriptionCancelNotice(),
-                  const SizedBox(height: 16),
-                ],
-                if (!isMonthly300Offer)
-                  LifetimeOfferPriceCard(
-                    lifetimeDiscountPackage: offerPackage,
-                    lifetimePremiumPackage: lifetimePremiumPackage,
-                    lifetimeDiscountRate: lifetimeDiscountRate,
-                  )
-                else
-                  Monthly300OfferPriceCard(monthlyDiscountPackage: offerPackage),
-                const SizedBox(height: 24),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: PrimaryButton(
-                      text: '期間限定の価格で購入する',
-                      // 表示期限切れ・購入済みの場合は割引価格での(再)購入導線を無効化する
-                      onPressed: isLifetimeOfferEnded || isLifetimePurchased
-                          ? null
-                          : () async {
-                              analytics.logEvent(
-                                name: 'pressed_lifetime_purchase_button',
-                                parameters: {
-                                  'paywall_source': source.value,
-                                  'copy_variant': copyVariant.value,
-                                  'offer_plan': isMonthly300Offer ? 'monthly_300' : 'lifetime'
-                                },
-                              );
-                              if (isLoading.value) return;
-                              isLoading.value = true;
+                  const SizedBox(height: 8),
+                  LifetimeOfferCountdownText(isLifetimeOfferEnded: isLifetimeOfferEnded),
+                  const SizedBox(height: 28),
+                  if (!isMonthly300Offer && isActiveSubscriber) ...[
+                    const LifetimeOfferSubscriptionCancelNotice(),
+                    const SizedBox(height: 16),
+                  ],
+                  if (!isMonthly300Offer)
+                    LifetimeOfferPriceCard(
+                      lifetimeDiscountPackage: offerPackage,
+                      lifetimePremiumPackage: lifetimePremiumPackage,
+                      lifetimeDiscountRate: lifetimeDiscountRate,
+                    )
+                  else
+                    Monthly300OfferPriceCard(monthlyDiscountPackage: offerPackage),
+                  const SizedBox(height: 24),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: PrimaryButton(
+                        text: '期間限定の価格で購入する',
+                        // 表示期限切れ・購入済みの場合は割引価格での(再)購入導線を無効化する
+                        onPressed: isLifetimeOfferEnded || isLifetimePurchased
+                            ? null
+                            : () async {
+                                analytics.logEvent(
+                                  name: 'pressed_lifetime_purchase_button',
+                                  parameters: {
+                                    'paywall_source': source.value,
+                                    'copy_variant': copyVariant.value,
+                                    'offer_plan': isMonthly300Offer ? 'monthly_300' : 'lifetime'
+                                  },
+                                );
+                                if (isLoading.value) return;
+                                isLoading.value = true;
 
-                              try {
-                                final shouldShowCompleteDialog = await purchase.call(offerPackage, source: source);
-                                if (shouldShowCompleteDialog) {
-                                  // isLifetimePurchasedProviderは一発取得でwatch中はキャッシュが残り続けるため、
-                                  // 購入完了を反映してオファーバーの非表示・解約警告バーの表示を再起動なしで切り替える
-                                  ref.invalidate(isLifetimePurchasedProvider);
-                                  if (context.mounted) {
-                                    showDialog(
-                                      context: context,
-                                      builder: (_) {
-                                        return PremiumCompleteDialog(
-                                          onClose: () {
-                                            // 購入完了後は再購入導線を残さないため、完了ダイアログと一緒にオファーページも閉じる
-                                            Navigator.of(context)
-                                              ..pop()
-                                              ..pop();
-                                          },
-                                        );
-                                      },
-                                    );
+                                try {
+                                  final shouldShowCompleteDialog = await purchase.call(offerPackage, source: source);
+                                  if (shouldShowCompleteDialog) {
+                                    // isLifetimePurchasedProviderは一発取得でwatch中はキャッシュが残り続けるため、
+                                    // 購入完了を反映してオファーバーの非表示・解約警告バーの表示を再起動なしで切り替える
+                                    ref.invalidate(isLifetimePurchasedProvider);
+                                    if (context.mounted) {
+                                      showDialog(
+                                        context: context,
+                                        builder: (_) {
+                                          return PremiumCompleteDialog(
+                                            onClose: () {
+                                              // 購入完了後は再購入導線を残さないため、完了ダイアログと一緒にオファーページも閉じる
+                                              Navigator.of(context)
+                                                ..pop()
+                                                ..pop();
+                                            },
+                                          );
+                                        },
+                                      );
+                                    }
                                   }
+                                } catch (error) {
+                                  debugPrint('caused purchase error for $error');
+                                  if (context.mounted) {
+                                    showErrorAlert(context, error);
+                                  }
+                                } finally {
+                                  isLoading.value = false;
                                 }
-                              } catch (error) {
-                                debugPrint('caused purchase error for $error');
-                                if (context.mounted) {
-                                  showErrorAlert(context, error);
-                                }
-                              } finally {
-                                isLoading.value = false;
-                              }
-                            },
+                              },
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 40),
-                const AppStoreReviewCards(),
-                const SizedBox(height: 24),
-                AlertButton(
-                  onPressed: () async {
-                    analytics.logEvent(
-                      name: 'pressed_premium_functions_on_sheet',
-                    );
-                    await launchUrl(Uri.parse(preimumLink));
-                  },
-                  text: L.viewPremiumFeatures,
-                ),
-                const SizedBox(height: 16),
-                PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: Colors.transparent),
-              ],
+                  const SizedBox(height: 40),
+                  const AppStoreReviewCards(),
+                  const SizedBox(height: 24),
+                  AlertButton(
+                    onPressed: () async {
+                      analytics.logEvent(
+                        name: 'pressed_premium_functions_on_sheet',
+                      );
+                      await launchUrl(Uri.parse(preimumLink));
+                    },
+                    text: L.viewPremiumFeatures,
+                  ),
+                  const SizedBox(height: 16),
+                  PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: Colors.transparent),
+                ],
+              ),
             ),
           ),
         ),

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nomor 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nomor {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Pilih tanggal mulai jeda minum",
-  "selectPauseEndDateAsResumeDate": "Tanggal akhir = mulai minum pil lagi",
-  "pauseResumeDateLimitIsToday": "Mulai lagi sampai hari ini",
-  "pauseResumeDateLimitBeforeNextPause": "Lanjut paling lambat {date} (jeda minum)",
   "pauseStartDate": "Tanggal mulai jeda minum",
-  "pauseEndDate": "Tanggal akhir jeda minum",
   "endPillSheet": "Strip pil sudah habis",
   "discardPillSheet": "Strip pil dibuang",
   "takingTime": "Waktu minum pil",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Lembar pil dimulai pada hari ke berapa dalam siklus minum pil Anda?",
   "yazFlexBeginPillNumberPageNote": "Jawab berdasarkan jumlah hari sejak berakhirnya jeda sebelum lembar pil dimulai",
   "yazFlexNextInputIsRestDuration": "Selanjutnya, masukkan jeda minum pil sebelumnya",
-  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi"
+  "maintenanceDefaultMessage": "Aplikasi sedang dalam pemeliharaan\nMohon tunggu sebentar\nlalu coba lagi",
+  "restDurationRangeEditSheetRestDayLabel": "Hari jeda minum",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Hari terakhir jeda minum",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pilih hari terakhir pada atau setelah tanggal mulai jeda minum",
+  "restDurationRangeEditSheetSummary": "Jeda minum: {days} hari · mulai lagi {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Hari terakhir: sampai kemarin",
+  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda minum)",
+  "changePillNumberRemovesPauseDialogTitle": "Catatan jeda minum akan dihapus",
+  "changePillNumberRemovesPauseDialogBody": "Jika Anda mengubah nomor pil, semua jeda yang terdaftar akan dihapus, dan pil sebelum nomor yang dipilih akan ditandai sudah diminum.",
+  "changePillNumberRemovesPauseDialogConfirm": "Hapus dan ubah"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Αρ. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Αρ. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Επιλέξτε ημερομηνία έναρξης της παύσης",
-  "selectPauseEndDateAsResumeDate": "Λήξη = επανέναρξη λήψης",
-  "pauseResumeDateLimitIsToday": "Επανέναρξη λήψης: έως σήμερα",
-  "pauseResumeDateLimitBeforeNextPause": "Επανέναρξη έως {date} (παύση)",
   "pauseStartDate": "Ημερομηνία έναρξης της παύσης",
-  "pauseEndDate": "Ημερομηνία λήξης της παύσης",
   "endPillSheet": "Η καρτέλα χαπιών ολοκληρώθηκε",
   "discardPillSheet": "Η καρτέλα χαπιών απορρίφθηκε",
   "takingTime": "Ώρα λήψης του χαπιού",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Σε ποια ημέρα του κύκλου λήψης αντιστοιχεί η αρχή της καρτέλας χαπιών;",
   "yazFlexBeginPillNumberPageNote": "Απαντήστε με βάση πόσες ημέρες έχουν περάσει από τότε που τελείωσε το διάλειμμα πριν ξεκινήσετε την καρτέλα",
   "yazFlexNextInputIsRestDuration": "Στη συνέχεια, θα καταχωρίσετε το προηγούμενο διάλειμμα από τα χάπια",
-  "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά"
+  "maintenanceDefaultMessage": "Η εφαρμογή βρίσκεται σε συντήρηση\nΠεριμένετε λίγο\nκαι δοκιμάστε ξανά",
+  "restDurationRangeEditSheetRestDayLabel": "Ημέρα παύσης",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Τελευταία ημέρα παύσης",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Επιλέξτε τελευταία ημέρα ίδια ή μεταγενέστερη της ημερομηνίας έναρξης της παύσης",
+  "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες · επανέναρξη στις {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Τελευταία ημέρα: έως χθες",
+  "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)",
+  "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
+  "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και τα χάπια πριν από τον επιλεγμένο αριθμό θα σημειωθούν ως ληφθέντα.",
+  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"
 }

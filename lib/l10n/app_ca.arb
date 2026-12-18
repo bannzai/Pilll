@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→núm. {afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→núm. {afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Tria la data d'inici de la pausa",
-  "selectPauseEndDateAsResumeDate": "Data final = reprendre la píndola",
-  "pauseResumeDateLimitIsToday": "Reprendre la píndola: fins avui",
-  "pauseResumeDateLimitBeforeNextPause": "Reprèn fins al {date} (pausa)",
   "pauseStartDate": "Data d’inici de la pausa",
-  "pauseEndDate": "Data de finalització de la pausa",
   "endPillSheet": "Blíster acabat",
   "discardPillSheet": "Blíster descartat",
   "takingTime": "Hora de prendre la píndola",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "En quin dia del teu cicle de preses comença el blíster?",
   "yazFlexBeginPillNumberPageNote": "Respon segons els dies que han passat des que va acabar el descans anterior a l’inici del blíster",
   "yazFlexNextInputIsRestDuration": "A continuació, introduiràs el descans anterior",
-  "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar"
+  "maintenanceDefaultMessage": "L'aplicació està en manteniment\nEspera una estona\ni torna-ho a provar",
+  "restDurationRangeEditSheetRestDayLabel": "Dia de pausa",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Últim dia de pausa",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Tria un últim dia igual o posterior a la data d’inici de la pausa",
+  "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
+  "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)",
+  "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
+  "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
+  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
 }

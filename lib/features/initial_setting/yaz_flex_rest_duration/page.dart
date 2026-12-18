@@ -12,6 +12,7 @@ import 'package:pilll/features/initial_setting/reminder_times/page.dart';
 import 'package:pilll/features/initial_setting/yaz_flex/pill_sheet_group_preview.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 休薬の日数として選べる最大の日数
 /// ヤーズフレックスの休薬は 4 日間が原則で、飲み忘れ等で延びても 1 か月を超えることは想定しない
@@ -31,146 +32,148 @@ class InitialSettingYazFlexRestDurationPage extends ConsumerWidget {
     final lastTakenPillPositionBeforeRest = state.yazFlexLastTakenPillPositionBeforeRest;
     final pillSheetGroup = state.buildPillSheetGroup();
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          backgroundColor: AppColors.white,
         ),
-        backgroundColor: AppColors.white,
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    const SizedBox(height: 24),
-                    Text(
-                      L.yazFlexLastRestDurationTitle,
-                      style: const TextStyle(
-                        fontFamily: FontFamily.japanese,
-                        fontWeight: FontWeight.w500,
-                        fontSize: 20,
-                        color: TextColor.main,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 24),
+                      Text(
+                        L.yazFlexLastRestDurationTitle,
+                        style: const TextStyle(
+                          fontFamily: FontFamily.japanese,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20,
+                          color: TextColor.main,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      L.yazFlexLastRestDurationNote,
-                      style: const TextStyle(
-                        fontFamily: FontFamily.japanese,
-                        fontWeight: FontWeight.w300,
-                        fontSize: 12,
-                        color: TextColor.gray,
+                      const SizedBox(height: 8),
+                      Text(
+                        L.yazFlexLastRestDurationNote,
+                        style: const TextStyle(
+                          fontFamily: FontFamily.japanese,
+                          fontWeight: FontWeight.w300,
+                          fontSize: 12,
+                          color: TextColor.gray,
+                        ),
+                        textAlign: TextAlign.center,
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
-                    if (pillSheetGroup != null)
-                      YazFlexPillSheetGroupPreview(
-                        pillSheetGroup: pillSheetGroup,
-                        markedPill: lastTakenPillPositionBeforeRest,
-                        // 休薬中は休薬のピルが今日のピルの 1 つ前に決まるので、タップで選ばせない
-                        onPillTap: state.yazFlexIsResting
-                            ? null
-                            : ({required pageIndex, required pillNumberInPillSheet}) {
-                                analytics.logEvent(
-                                  name: 'yaz_flex_rest_pill_tapped',
-                                  parameters: {'page_index': pageIndex, 'pill_number_in_pill_sheet': pillNumberInPillSheet},
-                                );
-                                store.setYazFlexLastTakenPillNumberBeforeRest(pageIndex: pageIndex, pillNumberInPillSheet: pillNumberInPillSheet);
-                              },
-                        // 選んだピルが無い時は今日飲むピルのピルシートを開き、休薬のピルを探しやすくする
-                        initialPageIndex: lastTakenPillPositionBeforeRest?.pageIndex ?? state.todayPillNumber?.pageIndex ?? 0,
-                      ),
-                    const SizedBox(height: 16),
-                    YazFlexRestingSwitch(
-                      isResting: state.yazFlexIsResting,
-                      onChanged: (isResting) {
-                        analytics.logEvent(name: 'yaz_flex_is_resting_toggled', parameters: {'is_resting': isResting});
-                        store.setYazFlexIsResting(yazFlexIsResting: isResting);
-                      },
-                    ),
-                    const SizedBox(height: 16),
-                    if (state.yazFlexIsResting || lastTakenPillPositionBeforeRest != null) ...[
-                      YazFlexRestDurationDaysField(
+                      const SizedBox(height: 24),
+                      if (pillSheetGroup != null)
+                        YazFlexPillSheetGroupPreview(
+                          pillSheetGroup: pillSheetGroup,
+                          markedPill: lastTakenPillPositionBeforeRest,
+                          // 休薬中は休薬のピルが今日のピルの 1 つ前に決まるので、タップで選ばせない
+                          onPillTap: state.yazFlexIsResting
+                              ? null
+                              : ({required pageIndex, required pillNumberInPillSheet}) {
+                                  analytics.logEvent(
+                                    name: 'yaz_flex_rest_pill_tapped',
+                                    parameters: {'page_index': pageIndex, 'pill_number_in_pill_sheet': pillNumberInPillSheet},
+                                  );
+                                  store.setYazFlexLastTakenPillNumberBeforeRest(pageIndex: pageIndex, pillNumberInPillSheet: pillNumberInPillSheet);
+                                },
+                          // 選んだピルが無い時は今日飲むピルのピルシートを開き、休薬のピルを探しやすくする
+                          initialPageIndex: lastTakenPillPositionBeforeRest?.pageIndex ?? state.todayPillNumber?.pageIndex ?? 0,
+                        ),
+                      const SizedBox(height: 16),
+                      YazFlexRestingSwitch(
                         isResting: state.yazFlexIsResting,
-                        restDurationDays: state.yazFlexRestDurationDays,
-                        onTap: () {
-                          analytics.logEvent(name: 'yaz_flex_rest_duration_days_tapped');
-                          _showDaysPicker(
-                            context,
-                            store: store,
-                            isResting: state.yazFlexIsResting,
-                            restDurationDays: state.yazFlexRestDurationDays,
-                          );
+                        onChanged: (isResting) {
+                          analytics.logEvent(name: 'yaz_flex_is_resting_toggled', parameters: {'is_resting': isResting});
+                          store.setYazFlexIsResting(yazFlexIsResting: isResting);
                         },
                       ),
                       const SizedBox(height: 16),
+                      if (state.yazFlexIsResting || lastTakenPillPositionBeforeRest != null) ...[
+                        YazFlexRestDurationDaysField(
+                          isResting: state.yazFlexIsResting,
+                          restDurationDays: state.yazFlexRestDurationDays,
+                          onTap: () {
+                            analytics.logEvent(name: 'yaz_flex_rest_duration_days_tapped');
+                            _showDaysPicker(
+                              context,
+                              store: store,
+                              isResting: state.yazFlexIsResting,
+                              restDurationDays: state.yazFlexRestDurationDays,
+                            );
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                      ],
+                      InconspicuousButton(
+                        text: L.yazFlexSkipRestDuration,
+                        onPressed: () async {
+                          analytics.logEvent(name: 'yaz_flex_skip_rest_duration_tapped');
+                          showDiscardDialog(
+                            context,
+                            title: L.yazFlexSkipRestDurationDialogTitle,
+                            message: L.yazFlexSkipRestDurationDialogMessage,
+                            actions: [
+                              AlertButton(
+                                text: L.cancel,
+                                onPressed: () async {
+                                  analytics.logEvent(name: 'yaz_flex_skip_rest_duration_cancel');
+                                  Navigator.of(context).pop();
+                                },
+                              ),
+                              AlertButton(
+                                text: L.yazFlexSkipRestDurationDialogSkip,
+                                onPressed: () async {
+                                  analytics.logEvent(
+                                    name: 'yaz_flex_skip_rest_duration',
+                                    parameters: {'begin_pill_number': state.yazFlexBeginPillNumber},
+                                  );
+                                  store.setYazFlexHasNotRestedYet(yazFlexHasNotRestedYet: true);
+                                  Navigator.of(context).pop();
+                                  Navigator.of(context).push(InitialSettingReminderTimesPageRoute.route());
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ],
-                    InconspicuousButton(
-                      text: L.yazFlexSkipRestDuration,
-                      onPressed: () async {
-                        analytics.logEvent(name: 'yaz_flex_skip_rest_duration_tapped');
-                        showDiscardDialog(
-                          context,
-                          title: L.yazFlexSkipRestDurationDialogTitle,
-                          message: L.yazFlexSkipRestDurationDialogMessage,
-                          actions: [
-                            AlertButton(
-                              text: L.cancel,
-                              onPressed: () async {
-                                analytics.logEvent(name: 'yaz_flex_skip_rest_duration_cancel');
-                                Navigator.of(context).pop();
-                              },
-                            ),
-                            AlertButton(
-                              text: L.yazFlexSkipRestDurationDialogSkip,
-                              onPressed: () async {
-                                analytics.logEvent(
-                                  name: 'yaz_flex_skip_rest_duration',
-                                  parameters: {'begin_pill_number': state.yazFlexBeginPillNumber},
-                                );
-                                store.setYazFlexHasNotRestedYet(yazFlexHasNotRestedYet: true);
-                                Navigator.of(context).pop();
-                                Navigator.of(context).push(InitialSettingReminderTimesPageRoute.route());
-                              },
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 30),
-            SizedBox(
-              width: 180,
-              child: PrimaryButton(
-                text: L.next,
-                onPressed: !state.yazFlexIsResting && lastTakenPillPositionBeforeRest == null
-                    ? null
-                    : () async {
-                        analytics.logEvent(
-                          name: 'done_yaz_flex_rest_duration',
-                          parameters: {
-                            'rest_duration_days': state.yazFlexRestDurationDays,
-                            'is_resting': state.yazFlexIsResting,
-                            'begin_pill_number': state.yazFlexBeginPillNumber,
-                          },
-                        );
-                        store.setYazFlexHasNotRestedYet(yazFlexHasNotRestedYet: false);
-                        Navigator.of(context).push(InitialSettingReminderTimesPageRoute.route());
-                      },
+              const SizedBox(height: 30),
+              SizedBox(
+                width: 180,
+                child: PrimaryButton(
+                  text: L.next,
+                  onPressed: !state.yazFlexIsResting && lastTakenPillPositionBeforeRest == null
+                      ? null
+                      : () async {
+                          analytics.logEvent(
+                            name: 'done_yaz_flex_rest_duration',
+                            parameters: {
+                              'rest_duration_days': state.yazFlexRestDurationDays,
+                              'is_resting': state.yazFlexIsResting,
+                              'begin_pill_number': state.yazFlexBeginPillNumber,
+                            },
+                          );
+                          store.setYazFlexHasNotRestedYet(yazFlexHasNotRestedYet: false);
+                          Navigator.of(context).push(InitialSettingReminderTimesPageRoute.route());
+                        },
+                ),
               ),
-            ),
-            const SizedBox(height: 35),
-          ],
+              const SizedBox(height: 35),
+            ],
+          ),
         ),
       ),
     );

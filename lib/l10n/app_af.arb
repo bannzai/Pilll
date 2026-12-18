@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Kies die begindatum van die innameonderbreking",
-  "selectPauseEndDateAsResumeDate": "Einddatum = herbegin pil",
-  "pauseResumeDateLimitIsToday": "Hervatdag: tot vandag",
-  "pauseResumeDateLimitBeforeNextPause": "Hervat teen {date} (innameonderbreking)",
   "pauseStartDate": "Begindatum van innameonderbreking",
-  "pauseEndDate": "Einddatum van innameonderbreking",
   "endPillSheet": "Pilstrokie voltooi",
   "discardPillSheet": "Pilstrokie weggegooi",
   "takingTime": "Innametyd",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Op watter dag van jou pilsiklus begin die pilstrokie?",
   "yazFlexBeginPillNumberPageNote": "Antwoord asseblief volgens die aantal dae sedert die pouse wat geëindig het voordat jy met die pilstrokie begin het",
   "yazFlexNextInputIsRestDuration": "Volgende kan jy jou vorige pouse invul",
-  "maintenanceDefaultMessage": "Die app is tans vir onderhoud gesluit\nWag asseblief 'n rukkie\nen probeer dan weer"
+  "maintenanceDefaultMessage": "Die app is tans vir onderhoud gesluit\nWag asseblief 'n rukkie\nen probeer dan weer",
+  "restDurationRangeEditSheetRestDayLabel": "Dag van innameonderbreking",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Laaste dag van innameonderbreking",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Kies asseblief 'n laaste dag op of ná die begindatum van die innameonderbreking",
+  "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
+  "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)",
+  "changePillNumberRemovesPauseDialogTitle": "Jou innameonderbrekings sal uitgevee word",
+  "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die pille voor die gekose nommer word as ingeneem gemerk.",
+  "changePillNumberRemovesPauseDialogConfirm": "Vee uit en verander"
 }

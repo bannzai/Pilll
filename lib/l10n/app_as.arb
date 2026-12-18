@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} নম্বৰ",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} নম্বৰ",
   "selectPauseStartDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ কৰাৰ তাৰিখ বাছক",
-  "selectPauseEndDateAsResumeDate": "শেষৰ দিন = পুনৰ বড়ি খোৱাৰ দিন",
-  "pauseResumeDateLimitIsToday": "পুনৰ খোৱাৰ দিন: আজিলৈকে",
-  "pauseResumeDateLimitBeforeNextPause": "{date}ৰ ভিতৰত পুনৰ খাওক (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
   "pauseStartDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ তাৰিখ",
-  "pauseEndDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ কৰাৰ শেষ তাৰিখ",
   "endPillSheet": "পিলৰ ষ্ট্ৰিপ শেষ হৈছে",
   "discardPillSheet": "পিলৰ ষ্ট্ৰিপ বাতিল",
   "takingTime": "পিল খোৱাৰ সময়",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "আপোনাৰ পিল খোৱাৰ চক্ৰৰ কিমান নম্বৰ দিনত পিলৰ ষ্ট্ৰিপখন আৰম্ভ হয়?",
   "yazFlexBeginPillNumberPageNote": "শ্বীটখন আৰম্ভ কৰাৰ আগৰ বিৰতি শেষ হোৱাৰ পৰা কিমান দিন পাৰ হৈছে, তাৰ ভিত্তিত অনুগ্ৰহ কৰি উত্তৰ দিয়ক",
   "yazFlexNextInputIsRestDuration": "পৰৱৰ্তী ধাপত আগৰ বিৰতিৰ তথ্য দিয়ক",
-  "maintenanceDefaultMessage": "এতিয়া এপটোৰ ৰক্ষণাবেক্ষণ চলি আছে\nঅনুগ্ৰহ কৰি কিছু সময় অপেক্ষা কৰি\nপুনৰ চেষ্টা কৰক"
+  "maintenanceDefaultMessage": "এতিয়া এপটোৰ ৰক্ষণাবেক্ষণ চলি আছে\nঅনুগ্ৰহ কৰি কিছু সময় অপেক্ষা কৰি\nপুনৰ চেষ্টা কৰক",
+  "restDurationRangeEditSheetRestDayLabel": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ দিন",
+  "restDurationRangeEditSheetLastPauseDateLabel": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ শেষ দিন",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ দিন বা তাৰ পিছৰ এটা দিন শেষ দিন হিচাপে বাছনি কৰক",
+  "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন · {resumeDate}ৰ পৰা পুনৰ খোৱা",
+  "pauseLastDateLimitIsYesterday": "শেষ দিন: কালিলৈকে",
+  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date}ৰ আগলৈকে (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
+  "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বাছনি কৰা নম্বৰৰ আগৰ বড়িবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
+  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক"
 }

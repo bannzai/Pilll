@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Blg. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Blg. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Piliin ang petsa ng simula ng pause",
-  "selectPauseEndDateAsResumeDate": "Wakas = balik sa pag-inom",
-  "pauseResumeDateLimitIsToday": "Balik-inom hanggang ngayon",
-  "pauseResumeDateLimitBeforeNextPause": "Ituloy sa {date} (pause)",
   "pauseStartDate": "Petsa ng simula ng pause",
-  "pauseEndDate": "Petsa ng pagtatapos ng pause",
   "endPillSheet": "Naubos na ang pakete ng pildoras",
   "discardPillSheet": "Itinapon ang pakete ng pildoras",
   "takingTime": "Oras ng pag-inom ng pildoras",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Sa anong araw po ng siklo ng pag-inom ninyo ng pildoras nagsisimula ang pakete?",
   "yazFlexBeginPillNumberPageNote": "Pakisagot ayon sa bilang ng mga araw mula nang matapos ang pahinga bago ninyo sinimulan ang pakete ng pildoras",
   "yazFlexNextInputIsRestDuration": "Susunod, ilalagay po ninyo ang nakaraang pahinga",
-  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit"
+  "maintenanceDefaultMessage": "Kasalukuyang inaayos ang app\nMaghintay po muna sandali\nat subukan ulit",
+  "restDurationRangeEditSheetRestDayLabel": "Araw ng pause",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Huling araw ng pause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pakipili po ang huling araw na kapareho o pagkatapos ng petsa ng simula ng pause",
+  "restDurationRangeEditSheetSummary": "Pause: {days} araw · balik-inom sa {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
+  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (pause)",
+  "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga record ng pause",
+  "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng tableta, mabubura ang lahat ng naka-register na pause, at mamarkahang nainom ang mga tableta bago ang napiling numero.",
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
 }

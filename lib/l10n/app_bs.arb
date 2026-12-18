@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "br. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "br. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Molimo, odaberite datum početka prekida",
-  "selectPauseEndDateAsResumeDate": "Završni datum = nastavak uzimanja",
-  "pauseResumeDateLimitIsToday": "Nastavak uzimanja: do danas",
-  "pauseResumeDateLimitBeforeNextPause": "Nastavak do {date} (prekid)",
   "pauseStartDate": "Datum početka prekida",
-  "pauseEndDate": "Datum završetka prekida",
   "endPillSheet": "Kraj blistera",
   "discardPillSheet": "Brisanje blistera",
   "takingTime": "Vrijeme uzimanja pilule",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Kojeg dana Vašeg ciklusa uzimanja pilula počinje blister?",
   "yazFlexBeginPillNumberPageNote": "Molimo, odgovorite prema broju dana od završetka pauze prije početka blistera",
   "yazFlexNextInputIsRestDuration": "Zatim možete unijeti prethodnu pauzu u uzimanju pilula",
-  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo"
+  "maintenanceDefaultMessage": "Aplikacija je trenutno na održavanju\nMolimo Vas da malo pričekate\npa pokušate ponovo",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekida",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Zadnji dan prekida",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Molimo, odaberite zadnji dan na datum početka prekida ili kasnije",
+  "restDurationRangeEditSheetSummary": "Prekid: {days} dana · nastavak {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Zadnji dan: do jučer",
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: prije {date} (prekid)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

@@ -6,6 +6,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/features/settings/today_pill_number/change_pill_number_removes_rest_durations_dialog.dart';
 import 'package:pilll/features/settings/today_pill_number/setting_today_pill_number_pill_sheet_list.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -14,6 +15,7 @@ import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:flutter/material.dart';
 import 'package:pilll/utils/local_notification.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class SettingTodayPillNumberPage extends HookConsumerWidget {
   final PillSheetGroup pillSheetGroup;
@@ -40,84 +42,95 @@ class SettingTodayPillNumberPage extends HookConsumerWidget {
     );
     final navigator = Navigator.of(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          title: Text(
+            L.changePillNumber,
+            style: const TextStyle(color: TextColor.black),
+          ),
+          backgroundColor: AppColors.white,
         ),
-        title: Text(
-          L.changePillNumber,
-          style: const TextStyle(color: TextColor.black),
-        ),
-        backgroundColor: AppColors.white,
-      ),
-      body: SafeArea(
-        child: Center(
-          child: Stack(
-            children: [
-              ListView(
-                children: [
-                  const SizedBox(height: 20),
-                  Text(
-                    L.selectTodayPillNumber(_today()),
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w500,
-                      fontSize: 20,
-                      color: TextColor.main,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 56),
-                  Center(
-                    child: SettingTodayPillNumberPillSheetList(
-                      pillSheetTypes: pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList(),
-                      pillSheetAppearanceMode: pillSheetGroup.pillSheetAppearanceMode,
-                      displayNumberSetting: pillSheetGroup.displayNumberSetting,
-                      selectedTodayPillNumberIntoPillSheet: (pageIndex) {
-                        if (pillSheetPageIndexState.value != pageIndex) {
-                          return null;
-                        }
-                        return pillNumberInPillSheetState.value;
-                      },
-                      markSelected: (pillSheetPageIndex, pillNumberInPillSheet) {
-                        pillSheetPageIndexState.value = pillSheetPageIndex;
-                        pillNumberInPillSheetState.value = pillNumberInPillSheet;
-                      },
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                ],
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
+        body: SafeArea(
+          child: Center(
+            child: Stack(
+              children: [
+                ListView(
                   children: [
-                    SizedBox(
-                      width: 180,
-                      child: PrimaryButton(
-                        onPressed: () async {
-                          await changePillNumber(
-                            pillSheetGroup: pillSheetGroup,
-                            activePillSheet: activePillSheet,
-                            pillSheetPageIndex: pillSheetPageIndexState.value,
-                            pillNumberInPillSheet: pillNumberInPillSheetState.value,
-                          );
-                          await registerReminderLocalNotification();
-
-                          navigator.pop();
+                    const SizedBox(height: 20),
+                    Text(
+                      L.selectTodayPillNumber(_today()),
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 20,
+                        color: TextColor.main,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 56),
+                    Center(
+                      child: SettingTodayPillNumberPillSheetList(
+                        pillSheetTypes: pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList(),
+                        pillSheetAppearanceMode: pillSheetGroup.pillSheetAppearanceMode,
+                        displayNumberSetting: pillSheetGroup.displayNumberSetting,
+                        selectedTodayPillNumberIntoPillSheet: (pageIndex) {
+                          if (pillSheetPageIndexState.value != pageIndex) {
+                            return null;
+                          }
+                          return pillNumberInPillSheetState.value;
                         },
-                        text: L.change,
+                        markSelected: (pillSheetPageIndex, pillNumberInPillSheet) {
+                          pillSheetPageIndexState.value = pillSheetPageIndex;
+                          pillNumberInPillSheetState.value = pillNumberInPillSheet;
+                        },
                       ),
                     ),
-                    const SizedBox(height: 35),
+                    const SizedBox(height: 20),
                   ],
                 ),
-              ),
-            ],
+                Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      SizedBox(
+                        width: 180,
+                        child: PrimaryButton(
+                          onPressed: () async {
+                            // ピル番号の変更は登録済みの服用お休みをすべて消すため、お休みがある時だけ変更前に確認する
+                            if (pillSheetGroup.restDurations.isNotEmpty &&
+                                await showDialog<bool>(
+                                      context: context,
+                                      builder: (_) => const ChangePillNumberRemovesRestDurationsDialog(),
+                                    ) !=
+                                    true) {
+                              return;
+                            }
+                            await changePillNumber(
+                              pillSheetGroup: pillSheetGroup,
+                              activePillSheet: activePillSheet,
+                              pillSheetPageIndex: pillSheetPageIndexState.value,
+                              pillNumberInPillSheet: pillNumberInPillSheetState.value,
+                            );
+                            await registerReminderLocalNotification();
+
+                            navigator.pop();
+                          },
+                          text: L.change,
+                        ),
+                      ),
+                      const SizedBox(height: 35),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

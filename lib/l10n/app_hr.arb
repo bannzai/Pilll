@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "br. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "br. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Odabir datuma početka prekida",
-  "selectPauseEndDateAsResumeDate": "Završni datum = nastavak uzimanja",
-  "pauseResumeDateLimitIsToday": "Nastavak uzimanja: do danas",
-  "pauseResumeDateLimitBeforeNextPause": "Nastavak do {date} (prekid)",
   "pauseStartDate": "Datum početka prekida",
-  "pauseEndDate": "Datum završetka prekida",
   "endPillSheet": "Blister završen",
   "discardPillSheet": "Blister odbačen",
   "takingTime": "Vrijeme uzimanja pilule",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Kojeg dana vašeg ciklusa uzimanja pilula počinje blister?",
   "yazFlexBeginPillNumberPageNote": "Odgovorite prema broju dana od završetka pauze prije početka blistera",
   "yazFlexNextInputIsRestDuration": "Zatim unesite prethodnu pauzu u uzimanju pilule",
-  "maintenanceDefaultMessage": "Aplikacija je trenutačno na održavanju\nPričekajte malo\npa pokušajte ponovno"
+  "maintenanceDefaultMessage": "Aplikacija je trenutačno na održavanju\nPričekajte malo\npa pokušajte ponovno",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekida",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Zadnji dan prekida",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Molimo, odaberite zadnji dan na datum početka prekida ili kasnije",
+  "restDurationRangeEditSheetSummary": "Prekid: {days} dana · nastavak {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Zadnji dan: do jučer",
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: prije {date} (prekid)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu uzimanja bit će izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi zabilježeni prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

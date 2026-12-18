@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Pasirinkite datą, nuo kurios norite pristabdyti vartojimą",
-  "selectPauseEndDateAsResumeDate": "Pabaiga = vėl gerti",
-  "pauseResumeDateLimitIsToday": "Vartojimo atnaujinimas: iki šiandien",
-  "pauseResumeDateLimitBeforeNextPause": "Atnaujinti iki {date} (pristabdymas)",
   "pauseStartDate": "Pristabdymo pradžios data",
-  "pauseEndDate": "Pristabdymo pabaigos data",
   "endPillSheet": "Tablečių plokštelė baigta",
   "discardPillSheet": "Išmesta tablečių plokštelė",
   "takingTime": "Tabletės vartojimo laikas",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "Kurią jūsų tablečių vartojimo ciklo dieną prasideda lizdinė plokštelė?",
   "yazFlexBeginPillNumberPageNote": "Atsakykite pagal tai, kiek dienų praėjo nuo pertraukos, buvusios prieš pradedant lizdinę plokštelę, pabaigos",
   "yazFlexNextInputIsRestDuration": "Toliau įvesite ankstesnę tablečių vartojimo pertrauką",
-  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą"
+  "maintenanceDefaultMessage": "Šiuo metu atliekama programėlės priežiūra\nŠiek tiek palaukite\nir bandykite dar kartą",
+  "restDurationRangeEditSheetRestDayLabel": "Pristabdymo diena",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Paskutinė pristabdymo diena",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pasirinkite paskutinę dieną pristabdymo pradžios dieną arba vėliau",
+  "restDurationRangeEditSheetSummary": "Pristabdymas: {days} d. · atnaujinama {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Paskutinė diena: iki vakar",
+  "pauseLastDateLimitBeforeNextPause": "Paskutinė diena: iki {date} (pristabdymas)",
+  "changePillNumberRemovesPauseDialogTitle": "Vartojimo pristabdymo įrašai bus ištrinti",
+  "changePillNumberRemovesPauseDialogBody": "Jei pakeisite tabletės numerį, visi užregistruoti pristabdymai bus ištrinti, o tabletės prieš pasirinktą numerį bus pažymėtos kaip išgertos.",
+  "changePillNumberRemovesPauseDialogConfirm": "Ištrinti ir keisti"
 }

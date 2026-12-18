@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "№ 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "აირჩიეთ მიღების პაუზის დაწყების თარიღი",
-  "selectPauseEndDateAsResumeDate": "დასასრული = მიღების განახლება",
-  "pauseResumeDateLimitIsToday": "მიღების განახლება: დღემდე",
-  "pauseResumeDateLimitBeforeNextPause": "განახლება {date}-მდე (მიღების პაუზა)",
   "pauseStartDate": "მიღების პაუზის დაწყების თარიღი",
-  "pauseEndDate": "მიღების პაუზის დასრულების თარიღი",
   "endPillSheet": "აბების ბლისტერი დასრულებულია",
   "discardPillSheet": "აბების ბლისტერის გადაგდება",
   "takingTime": "აბის მიღების დრო",
@@ -595,5 +591,14 @@
   "yazFlexBeginPillNumberPageTitle": "აბების მიღების ციკლის მერამდენე დღეს იწყება ფირფიტა?",
   "yazFlexBeginPillNumberPageNote": "გთხოვთ, უპასუხოთ იმის მიხედვით, რამდენი დღე გავიდა ფირფიტის დაწყებამდე არსებული შესვენების დასრულებიდან",
   "yazFlexNextInputIsRestDuration": "შემდეგ ეტაპზე შეიყვანთ აბების მიღების წინა შესვენების პერიოდს",
-  "maintenanceDefaultMessage": "აპლიკაციაში ამჟამად ტექნიკური სამუშაოები მიმდინარეობს\nგთხოვთ, ცოტა ხანს დაელოდოთ\nდა შემდეგ ხელახლა სცადოთ"
+  "maintenanceDefaultMessage": "აპლიკაციაში ამჟამად ტექნიკური სამუშაოები მიმდინარეობს\nგთხოვთ, ცოტა ხანს დაელოდოთ\nდა შემდეგ ხელახლა სცადოთ",
+  "restDurationRangeEditSheetRestDayLabel": "მიღების პაუზის დღე",
+  "restDurationRangeEditSheetLastPauseDateLabel": "მიღების პაუზის ბოლო დღე",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "გთხოვთ, ბოლო დღედ აირჩიოთ მიღების პაუზის დაწყების თარიღი ან უფრო გვიანი დღე",
+  "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე · განახლება {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "ბოლო დღე: გუშინდლამდე",
+  "pauseLastDateLimitBeforeNextPause": "ბოლო დღე: {date}-მდე (მიღების პაუზა)",
+  "changePillNumberRemovesPauseDialogTitle": "მიღების პაუზის ჩანაწერები წაიშლება",
+  "changePillNumberRemovesPauseDialogBody": "თუ აბის ნომერს შეცვლით, ყველა რეგისტრირებული პაუზა წაიშლება, ხოლო არჩეულ ნომრამდე არსებული აბები მიღებულად მოინიშნება.",
+  "changePillNumberRemovesPauseDialogConfirm": "წაშლა და შეცვლა"
 }
