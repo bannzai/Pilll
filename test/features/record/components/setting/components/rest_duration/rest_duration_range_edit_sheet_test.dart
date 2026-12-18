@@ -587,6 +587,24 @@ void main() {
     });
   });
 
+  group("#restDurationLastPauseDate", () {
+    test("服用再開日の前日を、最後に休んだ日として返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-12")), DateTime.parse("2026-12-11"));
+    });
+
+    test("1日のお休み (服用再開日が開始日の翌日) は、開始日と同じ日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-09")), DateTime.parse("2026-12-08"));
+    });
+
+    test("保存済みの0日のお休み (開始日と服用再開日が同じ日) は、開始日より前の日にせず開始日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-08"), endDate: DateTime.parse("2026-12-08")), DateTime.parse("2026-12-08"));
+    });
+
+    test("服用再開日が年の初めなら、前の年の末日を返す", () {
+      expect(restDurationLastPauseDate(beginDate: DateTime.parse("2026-12-30"), endDate: DateTime.parse("2027-01-01")), DateTime.parse("2026-12-31"));
+    });
+  });
+
   group("#restDurationRangeEditSheetSelectedRange", () {
     test("服用お休み最終日の翌日を服用再開日 (保存する endDate) にする", () {
       expect(

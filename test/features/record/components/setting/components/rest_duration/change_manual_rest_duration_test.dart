@@ -116,6 +116,21 @@ void main() {
       expect(find.text("12/7(月) - 12/7(月)"), findsOneWidget);
     });
 
+    testWidgets("保存済みの0日の期間 (開始日と服用再開日が同じ日) は、最終日に開始日を表示し、範囲を逆転させない", (tester) async {
+      await pumpChangeManualRestDuration(
+        tester,
+        restDuration: RestDuration(
+          id: "rest_duration_id",
+          beginDate: DateTime.parse("2026-12-07"),
+          endDate: DateTime.parse("2026-12-07"),
+          createdDate: DateTime.parse("2026-12-07"),
+        ),
+      );
+
+      expect(find.text("12/7(月) - 12/7(月)"), findsOneWidget);
+      expect(find.textContaining("12/6(日)"), findsNothing);
+    });
+
     testWidgets("月をまたぐ期間 (服用再開日が月初) は、最終日に前月の末日を表示する", (tester) async {
       await pumpChangeManualRestDuration(
         tester,

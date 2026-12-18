@@ -76,8 +76,6 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
     required RestDuration restDuration,
     required PillSheetGroup pillSheetGroup,
   }) {
-    // 最後に休む日の上限は服用再開日の上限の前日
-    final lastPauseDateLimit = pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration).date().addDays(-1);
     return RestDurationRangeEditSheet(
       key: key,
       restDurationID: restDuration.id,
@@ -88,7 +86,8 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
       isEditingLastPauseDateInitially: true,
       firstDate: pillSheetGroup.pillSheets.first.beginDate.date(),
       beginDateLimit: pillSheetGroup.availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration).date(),
-      lastPauseDateLimit: lastPauseDateLimit,
+      // 最後に休む日の上限は服用再開日の上限の前日
+      lastPauseDateLimit: pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration).date().addDays(-1),
       lastPauseDateLimitText: pillSheetGroup.availableRestDurationLastPauseDateLimitText(restDuration: restDuration),
     );
   }
@@ -587,6 +586,14 @@ bool restDurationRangeEditSheetIsRestDay({
   required DateTime lastPauseDate,
 }) {
   return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastPauseDate.date());
+}
+
+/// 服用お休み期間の行・変更の履歴に、終わりの日として出す服用お休み最終日 (最後に休んだ日) を返す。
+/// [endDate] は保存されている服用再開日でお休みに含まないため、その前日を返す。
+/// 開始日と服用再開日が同じ日で保存済みの0日のお休み (このシートより前の画面で作れた) は、前日が開始日より前になり範囲が逆転して読めるため、
+/// [beginDate] を返して、このシートより前の表示 (開始日 - 服用再開日) と同じ日を出す
+DateTime restDurationLastPauseDate({required DateTime beginDate, required DateTime endDate}) {
+  return endDate.date().isAfter(beginDate.date()) ? endDate.addDays(-1) : beginDate;
 }
 
 /// カレンダーで [date] を選べるかどうかを返す。編集している日付欄で選べる範囲が変わる。

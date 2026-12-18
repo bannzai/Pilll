@@ -4,7 +4,7 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history_value.codegen.dart';
 import 'package:pilll/features/localizations/l.dart';
-import 'package:pilll/utils/datetime/date_add.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/rest_duration_range_edit_sheet.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
 class PillNumber extends StatelessWidget {
@@ -235,8 +235,8 @@ abstract class PillSheetModifiedHistoryPillNumberOrDate {
 
     String f(DateTime date) => DateTimeFormatter.slashMonthAndDay(date);
 
-    // endDate は服用再開日でお休み期間に含まれない。服用お休み期間を編集するシートと同じく、範囲の終わりには最後に休んだ日 (endDate の前日) を出す
-    return '${f(before.beginDate)}~${f(beforeEnd.addDays(-1))}\n↓\n${f(after.beginDate)}~${f(afterEnd.addDays(-1))}';
+    // 服用お休み期間を編集するシートと同じく、範囲の終わりには服用再開日ではなく服用お休み最終日を出す
+    return '${f(before.beginDate)}~${f(restDurationLastPauseDate(beginDate: before.beginDate, endDate: beforeEnd))}\n↓\n${f(after.beginDate)}~${f(restDurationLastPauseDate(beginDate: after.beginDate, endDate: afterEnd))}';
   }
 
   static String changedRestDurationBeginDate(

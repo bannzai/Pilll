@@ -602,6 +602,34 @@ void main() {
       );
     });
 
+    test('変更前が保存済みの0日のお休み (開始日と服用再開日が同じ日) なら、変更前の範囲の終わりに開始日を出し、範囲を逆転させない', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-12-08'),
+            beforeEndDate: DateTime.parse('2026-12-08'),
+            afterBeginDate: DateTime.parse('2026-12-08'),
+            afterEndDate: DateTime.parse('2026-12-10'),
+          ),
+        ),
+        '12/08~12/08\n↓\n12/08~12/09',
+      );
+    });
+
+    test('変更後が0日のお休み (開始日と服用再開日が同じ日) なら、変更後の範囲の終わりに開始日を出し、範囲を逆転させない', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-12-08'),
+            beforeEndDate: DateTime.parse('2026-12-10'),
+            afterBeginDate: DateTime.parse('2026-12-01'),
+            afterEndDate: DateTime.parse('2026-12-01'),
+          ),
+        ),
+        '12/08~12/09\n↓\n12/01~12/01',
+      );
+    });
+
     test('変更前か変更後の服用再開日が無い (服用お休み中) なら、空文字を返す', () {
       expect(
         PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(

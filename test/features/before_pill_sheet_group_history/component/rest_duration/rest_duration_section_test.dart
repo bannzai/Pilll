@@ -4,7 +4,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
+import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
@@ -12,6 +14,7 @@ import 'package:pilll/features/before_pill_sheet_group_history/component/rest_du
 import 'package:pilll/features/before_pill_sheet_group_history/component/rest_duration/rest_duration_section.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
+import 'package:pilll/provider/first_weekday.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 
@@ -129,6 +132,21 @@ void main() {
       expect(find.text("12/8(火) - 12/8(火)"), findsOneWidget);
     });
 
+    testWidgets("保存済みの0日の期間 (開始日と服用再開日が同じ日) は、終わりの日に開始日を表示し、範囲を逆転させない", (tester) async {
+      await pumpSection(
+        tester,
+        restDuration: RestDuration(
+          id: "rest_duration_id",
+          beginDate: DateTime.parse("2026-12-08"),
+          endDate: DateTime.parse("2026-12-08"),
+          createdDate: DateTime.parse("2026-12-08"),
+        ),
+      );
+
+      expect(find.text("12/8(火) - 12/8(火)"), findsOneWidget);
+      expect(find.textContaining("12/7(月)"), findsNothing);
+    });
+
     testWidgets("月をまたぐ期間 (服用再開日が月初め) は、最後に休んだ日に前の月の末日を表示する", (tester) async {
       await pumpSection(
         tester,
@@ -224,6 +242,47 @@ void main() {
         expect(sheet.initialLastPauseDate, DateTime.parse("2026-12-20"));
         expect(sheet.lastPauseDateLimit, DateTime.parse("2026-12-20"));
         expect(sheet.lastPauseDateLimitText, isNull);
+      });
+    });
+
+    group("保存済みの0日の期間 (開始日と服用再開日が同じ日) を変更する時", () {
+      // 開始日をグループの開始日 (11/20) にし、最後に休んだ日 (服用再開日の前日) が選べる最初の日より前になる組み合わせにする
+      final zeroDayRestDuration = RestDuration(
+        id: "rest_duration_id",
+        beginDate: DateTime.parse("2026-11-20"),
+        endDate: DateTime.parse("2026-11-20"),
+        createdDate: DateTime.parse("2026-11-20"),
+      );
+
+      test("最後に休む日の初期値は服用再開日の前日のままにし、今のピルシートのシートと同じく保存できない状態で開く", () {
+        final sheet = beforePillSheetGroupRestDurationRangeEditSheet(
+          pillSheetGroup: beforePillSheetGroupOf(restDurations: [zeroDayRestDuration]),
+          restDuration: zeroDayRestDuration,
+        );
+        expect(sheet.initialBeginDate, DateTime.parse("2026-11-20"));
+        expect(sheet.initialLastPauseDate, DateTime.parse("2026-11-19"));
+        expect(sheet.firstDate, DateTime.parse("2026-11-20"));
+      });
+
+      testWidgets("最後に休む日の初期値が選べる最初の日より前でも、例外を出さずに描画し、保存ボタンは押せない", (tester) async {
+        analytics = FakeAnalytics();
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: beforePillSheetGroupRestDurationRangeEditSheet(
+                  pillSheetGroup: beforePillSheetGroupOf(restDurations: [zeroDayRestDuration]),
+                  restDuration: zeroDayRestDuration,
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed, isNull);
       });
     });
 

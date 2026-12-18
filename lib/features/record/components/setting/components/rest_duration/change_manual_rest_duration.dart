@@ -9,7 +9,6 @@ import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/rest_duration_range_edit_sheet.dart';
 import 'package:pilll/utils/analytics.dart';
-import 'package:pilll/utils/datetime/date_add.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 import 'package:pilll/utils/local_notification.dart';
@@ -49,8 +48,9 @@ class ChangeManualRestDuration extends HookConsumerWidget {
     }
 
     final begin = format(restDuration.beginDate);
-    // endDate は服用再開日でお休み期間に含まれない。RestDurationRangeEditSheet が服用お休み最終日 (endDate の前日) を選ばせるため、行にも同じ日を出す
-    final end = restDuration.endDate != null ? format(restDuration.endDate!.addDays(-1)) : null;
+    // RestDurationRangeEditSheet が服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
+    final end =
+        restDuration.endDate != null ? format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: restDuration.endDate!)) : null;
 
     void onChanged() {
       ScaffoldMessenger.of(context).showSnackBar(

@@ -116,8 +116,9 @@ class _ChangeRestDuration extends HookConsumerWidget {
     return ListTile(
       leading: const Icon(Icons.date_range_outlined),
       title: Text(L.changePausePeriod),
-      // endDate は服用再開日でお休み期間に含まれない。編集するシートが服用お休み最終日 (endDate の前日) を選ばせるため、行にも同じ日を出す
-      subtitle: Text('${_format(restDuration.beginDate)} - ${endDate != null ? _format(endDate.addDays(-1)) : L.duringPauseTaking}'),
+      // 編集するシートが服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
+      subtitle: Text(
+          '${_format(restDuration.beginDate)} - ${endDate != null ? _format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: endDate)) : L.duringPauseTaking}'),
       onTap: () async {
         analytics.logEvent(
           name: 'change_rest_duration_in_before_group',
