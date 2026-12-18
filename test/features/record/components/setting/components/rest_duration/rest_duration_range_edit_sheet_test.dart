@@ -549,13 +549,19 @@ void main() {
                 lastPauseDate: DateTime.parse("2026-12-13")),
             isNull);
       });
-      test("お休み開始日が上限の日なら、お休み開始日の上限を出す", () {
+      test("お休み開始日が上限の日なら、お休み開始日の上限 (上限の日付と曜日) を出す", () async {
+        // 上限の日付に付く曜日は端末の言語で決まるため、日本語の曜日で比べる
+        await initializeDateFormatting('ja');
+        final originalDefaultLocale = Intl.defaultLocale;
+        addTearDown(() => Intl.defaultLocale = originalDefaultLocale);
+        Intl.defaultLocale = 'ja';
+
         expect(
             limitText(
                 isEditingLastPauseDate: false,
                 beginDate: DateTime.parse("2026-12-13"),
                 lastPauseDate: DateTime.parse("2026-12-13")),
-            isNotNull);
+            L.pauseStartDateLimit("12/13(日)"));
       });
       test("服用お休み最終日が上限の日でも、お休み開始日を編集している間は服用お休み最終日の上限を出さない", () {
         expect(
@@ -827,5 +833,107 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group("#RestDurationRangeEditSheetCalendar", () {
+    /// [displayMonth] の月を表示し、[firstDate] の月まで前へ、[lastDate] の月まで次へ移動できるカレンダーを表示する
+    Future<void> pumpCalendar(
+      WidgetTester tester, {
+      required DateTime displayMonth,
+      required DateTime firstDate,
+      required DateTime lastDate,
+    }) async {
+      analytics = FakeAnalytics();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: RestDurationRangeEditSheetCalendar(
+                  displayMonth: ValueNotifier(displayMonth),
+                  beginDate: DateTime.parse("2026-12-07"),
+                  lastPauseDate: DateTime.parse("2026-12-10"),
+                  firstDate: firstDate,
+                  lastDate: lastDate,
+                  isSelectable: (date) => true,
+                  onSelected: (date) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    /// [icon] の月移動ボタン (前の月は chevron_left、次の月は chevron_right) が押せる状態かどうかを返す
+    bool canMove(WidgetTester tester, {required IconData icon}) =>
+        tester
+            .widget<IconButton>(find.widgetWithIcon(IconButton, icon))
+            .onPressed !=
+        null;
+
+    group("前の月へのボタン", () {
+      testWidgets("表示している月が、移動できる最初の日の月より後なら押せる", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-11-30"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isTrue);
+      });
+      testWidgets("表示している月が、移動できる最初の日 (月の途中) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-15"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最初の日 (月の1日) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最初の日の月より前 (0日のお休みを開いた時) なら押せない",
+          (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 11),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_left), isFalse);
+      });
+    });
+
+    group("次の月へのボタン", () {
+      testWidgets("表示している月が、移動できる最後の日の月より前なら押せる", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2027-01-01"));
+        expect(canMove(tester, icon: Icons.chevron_right), isTrue);
+      });
+      testWidgets("表示している月が、移動できる最後の日 (月の途中) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-15"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最後の日 (月の末日) と同じ月なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2026, 12),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+      testWidgets("表示している月が、移動できる最後の日の月より後なら押せない", (tester) async {
+        await pumpCalendar(tester,
+            displayMonth: DateTime(2027, 1),
+            firstDate: DateTime.parse("2026-12-01"),
+            lastDate: DateTime.parse("2026-12-31"));
+        expect(canMove(tester, icon: Icons.chevron_right), isFalse);
+      });
+    });
   });
 }
