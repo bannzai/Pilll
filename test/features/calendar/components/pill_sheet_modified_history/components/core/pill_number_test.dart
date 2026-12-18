@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
+import 'package:pilll/entity/pill_sheet_modified_history_value.codegen.dart';
 import 'package:pilll/features/calendar/components/pill_sheet_modified_history/components/core/pill_number.dart';
 
 void main() {
@@ -531,6 +533,87 @@ void main() {
         'id3',
       ]);
       expect(result, '3枚');
+    });
+  });
+
+  group('#changedRestDuration', () {
+    /// 変更前と変更後の服用お休み期間の開始日・服用再開日 (endDate) から、服用お休み期間の変更の履歴の値を作る
+    ChangedRestDurationValue changedRestDurationValue({
+      required DateTime beforeBeginDate,
+      required DateTime? beforeEndDate,
+      required DateTime afterBeginDate,
+      required DateTime? afterEndDate,
+    }) {
+      return ChangedRestDurationValue(
+        beforeRestDuration: RestDuration(
+          id: 'before_rest_duration_id',
+          beginDate: beforeBeginDate,
+          endDate: beforeEndDate,
+          createdDate: beforeBeginDate,
+        ),
+        afterRestDuration: RestDuration(
+          id: 'after_rest_duration_id',
+          beginDate: afterBeginDate,
+          endDate: afterEndDate,
+          createdDate: afterBeginDate,
+        ),
+      );
+    }
+
+    test('範囲の終わりには、服用再開日 (endDate) ではなく最後に休んだ日 (endDate の前日) を出す', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-12-08'),
+            beforeEndDate: DateTime.parse('2026-12-12'),
+            afterBeginDate: DateTime.parse('2026-12-08'),
+            afterEndDate: DateTime.parse('2026-12-14'),
+          ),
+        ),
+        '12/08~12/11\n↓\n12/08~12/13',
+      );
+    });
+
+    test('服用再開日が月初めなら、範囲の終わりには前の月の末日を出す', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-11-28'),
+            beforeEndDate: DateTime.parse('2026-12-01'),
+            afterBeginDate: DateTime.parse('2026-11-27'),
+            afterEndDate: DateTime.parse('2026-12-01'),
+          ),
+        ),
+        '11/28~11/30\n↓\n11/27~11/30',
+      );
+    });
+
+    test('1日のお休み (服用再開日が開始日の翌日) は、範囲の始まりと終わりに同じ日を出す', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-12-08'),
+            beforeEndDate: DateTime.parse('2026-12-10'),
+            afterBeginDate: DateTime.parse('2026-12-08'),
+            afterEndDate: DateTime.parse('2026-12-09'),
+          ),
+        ),
+        '12/08~12/09\n↓\n12/08~12/08',
+      );
+    });
+
+    test('変更前か変更後の服用再開日が無い (服用お休み中) なら、空文字を返す', () {
+      expect(
+        PillSheetModifiedHistoryPillNumberOrDate.changedRestDuration(
+          changedRestDurationValue(
+            beforeBeginDate: DateTime.parse('2026-12-08'),
+            beforeEndDate: null,
+            afterBeginDate: DateTime.parse('2026-12-08'),
+            afterEndDate: DateTime.parse('2026-12-12'),
+          ),
+        ),
+        '',
+      );
     });
   });
 }
