@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Molimo, odaberite zadnji dan na datum početka prekida ili kasnije",
   "restDurationRangeEditSheetSummary": "Prekid: {days} dana · nastavak {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Zadnji dan: do jučer",
-  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: prije {date} (prekid)"
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: prije {date} (prekid)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Izberite zadnji dan na datum začetka prekinitve ali pozneje",
   "restDurationRangeEditSheetSummary": "Prekinitev: {days} dni · znova od {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Zadnji dan: do včeraj",
-  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: pred {date} (prekinitev)"
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: pred {date} (prekinitev)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekinitvi jemanja bodo izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, tablete pred izbrano številko pa bodo označene kot vzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni"
 }

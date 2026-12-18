@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Please choose a last pause day on or after the pause start date",
   "restDurationRangeEditSheetSummary": "Pause: {days} days · restart on {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Last pause day: up to yesterday",
-  "pauseLastDateLimitBeforeNextPause": "Last pause day: before {date} (pause)"
+  "pauseLastDateLimitBeforeNextPause": "Last pause day: before {date} (pause)",
+  "changePillNumberRemovesPauseDialogTitle": "Your pill pauses will be deleted",
+  "changePillNumberRemovesPauseDialogBody": "If you change the pill number, all registered pill pauses will be deleted, and the pills before the number you choose will be marked as taken.",
+  "changePillNumberRemovesPauseDialogConfirm": "Delete and change"
 }

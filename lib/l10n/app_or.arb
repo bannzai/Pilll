@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ବିରତି ଆରମ୍ଭ ତାରିଖ କିମ୍ବା ତା’ପରର ଦିନକୁ ଶେଷ ଦିନ ଭାବେ ବାଛନ୍ତୁ",
   "restDurationRangeEditSheetSummary": "ସେବନ ବିରତି: {days} ଦିନ · {resumeDate}ରୁ ପୁଣି",
   "pauseLastDateLimitIsYesterday": "ଶେଷ ଦିନ: ଗତକାଲି ପର୍ଯ୍ୟନ୍ତ",
-  "pauseLastDateLimitBeforeNextPause": "ଶେଷ ଦିନ: {date} ପୂର୍ବରୁ (ସେବନ ବିରତି)"
+  "pauseLastDateLimitBeforeNextPause": "ଶେଷ ଦିନ: {date} ପୂର୍ବରୁ (ସେବନ ବିରତି)",
+  "changePillNumberRemovesPauseDialogTitle": "ସେବନ ବିରତିର ରେକର୍ଡ ଡିଲିଟ୍ ହେବ",
+  "changePillNumberRemovesPauseDialogBody": "ବଟିକା ନମ୍ବର ବଦଳାଇଲେ, ପଞ୍ଜୀକୃତ ସମସ୍ତ ବିରତି ଡିଲିଟ୍ ହେବ ଏବଂ ବଛାଯାଇଥିବା ନମ୍ବର ପୂର୍ବରୁ ଥିବା ବଟିକାଗୁଡ଼ିକ ସେବନ କରାଯାଇଛି ବୋଲି ରେକର୍ଡ ହେବ।",
+  "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Խնդրում ենք ընտրել վերջին օրը ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
   "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
-  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)"
+  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)",
+  "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
+  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
 }

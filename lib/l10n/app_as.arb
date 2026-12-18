@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ দিন বা তাৰ পিছৰ এটা দিন শেষ দিন হিচাপে বাছনি কৰক",
   "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন · {resumeDate}ৰ পৰা পুনৰ খোৱা",
   "pauseLastDateLimitIsYesterday": "শেষ দিন: কালিলৈকে",
-  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date}ৰ আগলৈকে (বড়ি খোৱা সাময়িকভাৱে বন্ধ)"
+  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date}ৰ আগলৈকে (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
+  "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বাছনি কৰা নম্বৰৰ আগৰ বড়িবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
+  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Oxirgi kunni pauza boshlanish sanasida yoki undan keyin tanlang",
   "restDurationRangeEditSheetSummary": "Pauza: {days} kun · {resumeDate} dan qayta ichish",
   "pauseLastDateLimitIsYesterday": "Oxirgi kun: kechagacha",
-  "pauseLastDateLimitBeforeNextPause": "Oxirgi kun: {date} dan oldin (pauza)"
+  "pauseLastDateLimitBeforeNextPause": "Oxirgi kun: {date} dan oldin (pauza)",
+  "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
+  "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va tanlangan raqamdan oldingi tabletkalar ichilgan deb belgilanadi.",
+  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish"
 }

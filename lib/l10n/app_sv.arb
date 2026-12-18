@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Välj en sista dag på eller efter pausens startdatum",
   "restDurationRangeEditSheetSummary": "Paus: {days} dagar · börja igen {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Sista dag: senast i går",
-  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)"
+  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)",
+  "changePillNumberRemovesPauseDialogTitle": "Dina pauser raderas",
+  "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och tabletterna före det valda numret markeras som tagna.",
+  "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra"
 }

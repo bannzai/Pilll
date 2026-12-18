@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat azken egun gisa",
   "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun · berriz {resumeDate}(e)tik",
   "pauseLastDateLimitIsYesterday": "Azken eguna: atzo arte",
-  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)"
+  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)",
+  "changePillNumberRemovesPauseDialogTitle": "Etenaldien erregistroak ezabatuko dira",
+  "changePillNumberRemovesPauseDialogBody": "Pilula-zenbakia aldatzen baduzu, erregistratutako etenaldi guztiak ezabatuko dira, eta aukeratutako zenbakiaren aurreko pilulak hartutako gisa markatuko dira.",
+  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu"
 }

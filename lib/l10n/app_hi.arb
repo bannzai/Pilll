@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "विराम शुरू होने की तारीख या उसके बाद का दिन आख़िरी दिन के रूप में चुनें",
   "restDurationRangeEditSheetSummary": "गोली लेने में विराम: {days} दिन · {resumeDate} से फिर शुरू",
   "pauseLastDateLimitIsYesterday": "आख़िरी दिन: कल तक",
-  "pauseLastDateLimitBeforeNextPause": "आख़िरी दिन: {date} से पहले (गोली लेने में विराम)"
+  "pauseLastDateLimitBeforeNextPause": "आख़िरी दिन: {date} से पहले (गोली लेने में विराम)",
+  "changePillNumberRemovesPauseDialogTitle": "गोली लेने में विराम के रिकॉर्ड हट जाएंगे",
+  "changePillNumberRemovesPauseDialogBody": "गोली नंबर बदलने पर, दर्ज किए गए सभी विराम हट जाएंगे और चुने गए नंबर से पहले की गोलियां ली गई के रूप में दर्ज होंगी।",
+  "changePillNumberRemovesPauseDialogConfirm": "हटाएं और बदलें"
 }

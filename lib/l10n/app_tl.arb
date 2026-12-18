@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Pakipili po ang huling araw na kapareho o pagkatapos ng petsa ng simula ng paghinto",
   "restDurationRangeEditSheetSummary": "Paghinto sa pag-inom: {days} araw · balik-inom sa {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
-  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (paghinto sa pag-inom)"
+  "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (paghinto sa pag-inom)",
+  "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga tala ng paghinto sa pag-inom",
+  "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng pildoras, mabubura ang lahat ng nakatalang paghinto, at mamarkahang nainom ang mga pildoras bago ang napiling numero.",
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähle als letzten Tag bitte das Startdatum der Pillenpause oder ein späteres Datum",
   "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage · Wiederbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letzter Tag: bis gestern",
-  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)"
+  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)",
+  "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern"
 }

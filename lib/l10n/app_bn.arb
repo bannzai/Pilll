@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "সেবন স্থগিত শুরুর তারিখ বা তার পরের কোনো দিন শেষ দিন হিসেবে বেছে নিন",
   "restDurationRangeEditSheetSummary": "সেবন স্থগিত: {days} দিন · {resumeDate} থেকে আবার শুরু",
   "pauseLastDateLimitIsYesterday": "শেষ দিন: গতকাল পর্যন্ত",
-  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date} এর আগে (সেবন স্থগিত)"
+  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date} এর আগে (সেবন স্থগিত)",
+  "changePillNumberRemovesPauseDialogTitle": "সেবন স্থগিতের রেকর্ড মুছে যাবে",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বর পরিবর্তন করলে, নিবন্ধিত সব স্থগিতের রেকর্ড মুছে যাবে এবং বেছে নেওয়া নম্বরের আগের পিলগুলো সেবন করা হয়েছে বলে রেকর্ড হবে।",
+  "changePillNumberRemovesPauseDialogConfirm": "মুছে পরিবর্তন করুন"
 }

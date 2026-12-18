@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähl als letschte Tag s Startdatum vo de Iinahmepause oder es spöters Datum",
   "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
-  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)"
+  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)",
+  "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Khetha usuku lokugcina ngosuku lokuqala lokumisa noma ngemuva kwalo",
   "restDurationRangeEditSheetSummary": "Ukumisa okwesikhashana: izinsuku ezingu-{days} · qala futhi ngo-{resumeDate}",
   "pauseLastDateLimitIsYesterday": "Usuku lokugcina: kuze kube izolo",
-  "pauseLastDateLimitBeforeNextPause": "Usuku lokugcina: ngaphambi kuka-{date} (misa okwesikhashana)"
+  "pauseLastDateLimitBeforeNextPause": "Usuku lokugcina: ngaphambi kuka-{date} (misa okwesikhashana)",
+  "changePillNumberRemovesPauseDialogTitle": "Amarekhodi okumisa okwesikhashana azosuswa",
+  "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi amaphilisi angaphambi kwenombolo oyikhethile azomakwa njengathathiwe.",
+  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha"
 }

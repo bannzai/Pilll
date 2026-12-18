@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vyberte prosím poslední den v den začátku pozastavení užívání nebo později",
   "restDurationRangeEditSheetSummary": "Pozastavení užívání: {days} dní · obnovení {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Poslední den: do včerejška",
-  "pauseLastDateLimitBeforeNextPause": "Poslední den: před {date} (pozastavení užívání)"
+  "pauseLastDateLimitBeforeNextPause": "Poslední den: před {date} (pozastavení užívání)",
+  "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívání budou smazány",
+  "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a tablety před zvoleným číslem budou označeny jako užité.",
+  "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit"
 }

@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "విరామం ప్రారంభ తేదీ లేదా తర్వాతి రోజును చివరి రోజుగా ఎంచుకోండి",
   "restDurationRangeEditSheetSummary": "తాత్కాలిక విరామం: {days} రోజులు · {resumeDate} నుండి మళ్లీ",
   "pauseLastDateLimitIsYesterday": "చివరి రోజు: నిన్నటి వరకు",
-  "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)"
+  "pauseLastDateLimitBeforeNextPause": "చివరి రోజు: {date} ముందు (తాత్కాలిక విరామం)",
+  "changePillNumberRemovesPauseDialogTitle": "తాత్కాలిక విరామ రికార్డులు తొలగించబడతాయి",
+  "changePillNumberRemovesPauseDialogBody": "మాత్ర సంఖ్య మార్చితే, నమోదు చేసిన అన్ని విరామాలు తొలగించబడతాయి మరియు ఎంచుకున్న సంఖ్యకు ముందున్న మాత్రలు వేసుకున్నట్లుగా గుర్తించబడతాయి.",
+  "changePillNumberRemovesPauseDialogConfirm": "తొలగించి మార్చండి"
 }

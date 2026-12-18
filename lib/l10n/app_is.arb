@@ -599,5 +599,8 @@
   "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Veldu síðasta dag á upphafsdegi pilluhlés eða síðar",
   "restDurationRangeEditSheetSummary": "Pilluhlé: {days} dagar · taka hafin aftur {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Síðasti dagur: í síðasta lagi í gær",
-  "pauseLastDateLimitBeforeNextPause": "Síðasti dagur: fyrir {date} (pilluhlé)"
+  "pauseLastDateLimitBeforeNextPause": "Síðasti dagur: fyrir {date} (pilluhlé)",
+  "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
+  "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og pillurnar á undan valda númerinu merktar sem teknar.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta"
 }
