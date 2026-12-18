@@ -108,11 +108,17 @@ class FakeTick extends Tick {
 
   @override
   DateTime build() => fakeDateTime;
+
+  /// 表示中のWidgetで時刻の経過（期限の到来など）を再現するため、現在時刻を差し替えて依存先へ通知する
+  void setFakeDateTime({required DateTime dateTime}) {
+    state = dateTime;
+  }
 }
 
 /// InAppReview の Fake。端末のストアのレビュー依頼を出さずに、requestReview が呼ばれた回数を数える
 class FakeInAppReview extends Fake implements InAppReview {
-  FakeInAppReview({required this.fakeIsAvailable, required this.fakeRequestReviewError});
+  FakeInAppReview(
+      {required this.fakeIsAvailable, required this.fakeRequestReviewError});
 
   /// isAvailable が返す値。端末でストアのレビュー依頼を出せるかどうか
   final bool fakeIsAvailable;
