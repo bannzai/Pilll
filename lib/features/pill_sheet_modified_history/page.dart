@@ -46,56 +46,56 @@ class PillSheetModifiedHistoriesPage extends HookConsumerWidget {
           data: (user) {
             return horizontalSafeAreaPage(
               scaffold: Scaffold(
-              backgroundColor: AppColors.white,
-              appBar: AppBar(
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.black),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                title: Text(
-                  L.medicationHistory,
-                  style: const TextStyle(color: TextColor.main),
-                ),
-                centerTitle: false,
                 backgroundColor: AppColors.white,
-              ),
-              body: SafeArea(
-                child: NotificationListener<ScrollNotification>(
-                  onNotification: (notification) {
-                    if (histories.value.isNotEmpty &&
-                        histories.value.length == limit.value &&
-                        notification.metrics.pixels >= notification.metrics.maxScrollExtent) {
-                      print('[DEBUG] LoadNext: limit.value: ${limit.value}');
-                      limit.value += 20;
-                    }
-                    return true;
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.only(
-                      left: 24,
-                      right: 24,
-                      top: 24,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const PillSheetModifiedHisotiryListHeader(),
-                        const SizedBox(height: 4),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            padding: const EdgeInsets.only(bottom: 20),
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            child: PillSheetModifiedHistoryList(
-                              pillSheetModifiedHistories: histories.value,
-                              premiumOrTrial: ref.watch(customerInfoProvider).requireValue.premiumOrTrial(user: user),
+                appBar: AppBar(
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Colors.black),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                  title: Text(
+                    L.medicationHistory,
+                    style: const TextStyle(color: TextColor.main),
+                  ),
+                  centerTitle: false,
+                  backgroundColor: AppColors.white,
+                ),
+                body: SafeArea(
+                  child: NotificationListener<ScrollNotification>(
+                    onNotification: (notification) {
+                      if (histories.value.isNotEmpty &&
+                          histories.value.length == limit.value &&
+                          notification.metrics.pixels >= notification.metrics.maxScrollExtent) {
+                        print('[DEBUG] LoadNext: limit.value: ${limit.value}');
+                        limit.value += 20;
+                      }
+                      return true;
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.only(
+                        left: 24,
+                        right: 24,
+                        top: 24,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const PillSheetModifiedHisotiryListHeader(),
+                          const SizedBox(height: 4),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              padding: const EdgeInsets.only(bottom: 20),
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              child: PillSheetModifiedHistoryList(
+                                pillSheetModifiedHistories: histories.value,
+                                premiumOrTrial: ref.watch(customerInfoProvider).requireValue.premiumOrTrial(user: user),
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
               ),
             );
           },

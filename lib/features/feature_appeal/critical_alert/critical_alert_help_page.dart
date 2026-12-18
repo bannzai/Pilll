@@ -24,139 +24,139 @@ class CriticalAlertHelpPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return horizontalSafeAreaPage(
       scaffold: Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.criticalAlertFeatureAppealTitle),
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.criticalAlertFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/alerm.svg',
-                width: 80,
-                height: 80,
-                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.criticalAlertFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: SvgPicture.asset(
+                  'images/alerm.svg',
+                  width: 80,
+                  height: 80,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.notifications_active, text: L.criticalAlertFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.schedule, text: L.criticalAlertFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.touch_app, text: L.criticalAlertFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.criticalAlertFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 3),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.primary, width: 1.5),
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.notifications_active, text: L.criticalAlertFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.schedule, text: L.criticalAlertFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.touch_app, text: L.criticalAlertFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
               ),
-              child: IgnorePointer(
-                child: ListTile(
-                  title: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          L.enableNotificationInSilentModeSetting,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.roboto,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 16,
+              const SizedBox(height: 8),
+              _mockTabBar(selectedIndex: 3),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
+                ),
+                child: IgnorePointer(
+                  child: ListTile(
+                    title: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            L.enableNotificationInSilentModeSetting,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.roboto,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 16,
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
+                        const PremiumBadge(),
+                      ],
+                    ),
+                    subtitle: Text(
+                      L.silentModeNotificationDescription,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
                       ),
-                      const SizedBox(width: 8),
-                      const PremiumBadge(),
-                    ],
-                  ),
-                  subtitle: Text(
-                    L.silentModeNotificationDescription,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              PrimaryButton(
-                text: L.featureAppealTryFeature,
-                onPressed: () async {
-                  final user = ref.read(userProvider).requireValue;
-                  final premiumOrTrial = ref.read(customerInfoProvider).requireValue.premiumOrTrial(user: user);
-                  analytics.logEvent(
-                    name: 'feature_appeal_try_tapped',
-                    parameters: {
-                      'feature_key': 'critical_alert',
-                      'feature_type': 'premium',
-                      'is_paywall_shown': !premiumOrTrial ? 1 : 0,
-                    },
-                  );
-                  if (!premiumOrTrial) {
-                    analytics.logEvent(
-                      name: 'feature_appeal_paywall_shown',
-                      parameters: {'feature_key': 'critical_alert', 'trigger': 'try'},
-                    );
-                    await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealCriticalAlert);
-                    return;
-                  }
-                  final tabController = ref.read(homeTabControllerProvider);
-                  Navigator.of(context).popUntil((r) => r.isFirst);
-                  tabController?.animateTo(HomePageTabType.setting.index);
-                },
-              ),
-              const SizedBox(height: 8),
-              const FeatureAppealPremiumPlanButton(featureKey: 'critical_alert', paywallSource: PaywallSource.featureAppealCriticalAlert),
             ],
           ),
         ),
-      ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PrimaryButton(
+                  text: L.featureAppealTryFeature,
+                  onPressed: () async {
+                    final user = ref.read(userProvider).requireValue;
+                    final premiumOrTrial = ref.read(customerInfoProvider).requireValue.premiumOrTrial(user: user);
+                    analytics.logEvent(
+                      name: 'feature_appeal_try_tapped',
+                      parameters: {
+                        'feature_key': 'critical_alert',
+                        'feature_type': 'premium',
+                        'is_paywall_shown': !premiumOrTrial ? 1 : 0,
+                      },
+                    );
+                    if (!premiumOrTrial) {
+                      analytics.logEvent(
+                        name: 'feature_appeal_paywall_shown',
+                        parameters: {'feature_key': 'critical_alert', 'trigger': 'try'},
+                      );
+                      await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealCriticalAlert);
+                      return;
+                    }
+                    final tabController = ref.read(homeTabControllerProvider);
+                    Navigator.of(context).popUntil((r) => r.isFirst);
+                    tabController?.animateTo(HomePageTabType.setting.index);
+                  },
+                ),
+                const SizedBox(height: 8),
+                const FeatureAppealPremiumPlanButton(featureKey: 'critical_alert', paywallSource: PaywallSource.featureAppealCriticalAlert),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

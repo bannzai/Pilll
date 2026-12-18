@@ -137,71 +137,71 @@ class _CalendarPageBody extends StatelessWidget {
       identifier: 'calendar_page_body',
       child: horizontalSafeAreaPage(
         scaffold: Scaffold(
-        floatingActionButton: Container(
-          padding: const EdgeInsets.only(right: 10, bottom: 32),
-          child: FloatingActionButton(
-            onPressed: () {
-              analytics.logEvent(name: 'calendar_fab_pressed');
-              Navigator.of(
-                context,
-              ).push(DiaryPostPageRoute.route(today(), todayDiary));
-            },
-            backgroundColor: AppColors.primary,
-            child: const Icon(Icons.add, color: Colors.white),
+          floatingActionButton: Container(
+            padding: const EdgeInsets.only(right: 10, bottom: 32),
+            child: FloatingActionButton(
+              onPressed: () {
+                analytics.logEvent(name: 'calendar_fab_pressed');
+                Navigator.of(
+                  context,
+                ).push(DiaryPostPageRoute.route(today(), todayDiary));
+              },
+              backgroundColor: AppColors.primary,
+              child: const Icon(Icons.add, color: Colors.white),
+            ),
           ),
-        ),
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: CalendarPageTitle(
-            displayedMonth: displayedMonth,
-            page: page,
-            pageController: pageController,
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            title: CalendarPageTitle(
+              displayedMonth: displayedMonth,
+              page: page,
+              pageController: pageController,
+            ),
+            centerTitle: true,
+            elevation: 0,
+            backgroundColor: AppColors.white,
           ),
-          centerTitle: true,
-          elevation: 0,
-          backgroundColor: AppColors.white,
-        ),
-        extendBodyBehindAppBar: true,
-        body: SafeArea(
-          child: ListView(
-            children: <Widget>[
-              SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: _monthlyCalendarHeight,
-                child: PageView(
-                  controller: pageController,
-                  scrollDirection: Axis.horizontal,
-                  physics: const PageScrollPhysics(),
-                  children: List.generate(_calendarDataSourceLength, (index) {
-                    // NOTE: 生理タブ上部のカレンダーの90日のデータと合わせて3index分の表示をフリープランとする
-                    final withInFreePlanMonth = _todayCalendarPageIndex + 3 >= index && index >= _todayCalendarPageIndex - 3;
-                    return Stack(
-                      children: [
-                        MonthCalendarPager(
-                          displayedMonth: displayedMonth,
-                          calendarMenstruationBandModels: calendarMenstruationBandModels,
-                          calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
-                          calendarNextPillSheetBandModels: calendarNextPillSheetBandModels,
-                        ),
-                        if (!premiumOrTrial && !withInFreePlanMonth) const PremiumIntroductionOverlay(),
-                      ],
-                    );
-                  }),
+          extendBodyBehindAppBar: true,
+          body: SafeArea(
+            child: ListView(
+              children: <Widget>[
+                SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  height: _monthlyCalendarHeight,
+                  child: PageView(
+                    controller: pageController,
+                    scrollDirection: Axis.horizontal,
+                    physics: const PageScrollPhysics(),
+                    children: List.generate(_calendarDataSourceLength, (index) {
+                      // NOTE: 生理タブ上部のカレンダーの90日のデータと合わせて3index分の表示をフリープランとする
+                      final withInFreePlanMonth = _todayCalendarPageIndex + 3 >= index && index >= _todayCalendarPageIndex - 3;
+                      return Stack(
+                        children: [
+                          MonthCalendarPager(
+                            displayedMonth: displayedMonth,
+                            calendarMenstruationBandModels: calendarMenstruationBandModels,
+                            calendarScheduledMenstruationBandModels: calendarScheduledMenstruationBandModels,
+                            calendarNextPillSheetBandModels: calendarNextPillSheetBandModels,
+                          ),
+                          if (!premiumOrTrial && !withInFreePlanMonth) const PremiumIntroductionOverlay(),
+                        ],
+                      );
+                    }),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 30),
-              Padding(
-                padding: const EdgeInsets.only(left: 16, right: 16),
-                child: CalendarPillSheetModifiedHistoryCard(
-                  histories: histories,
-                  user: user,
+                const SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.only(left: 16, right: 16),
+                  child: CalendarPillSheetModifiedHistoryCard(
+                    histories: histories,
+                    user: user,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 120),
-            ],
+                const SizedBox(height: 120),
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }
