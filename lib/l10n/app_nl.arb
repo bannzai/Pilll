@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Innamepauze: {days} dagen · herstart op {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Laatste dag: uiterlijk gisteren",
   "pauseLastDateLimitBeforeNextPause": "Laatste dag: vóór {date} (innamepauze)",
+  "restDurationRangeEditSheetTodayPillNumber": "Vandaag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Je innamepauzes worden verwijderd",
   "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pillen vóór het gekozen nummer als ingenomen gemarkeerd.",
   "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen"

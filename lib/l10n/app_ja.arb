@@ -2947,6 +2947,18 @@
       }
     }
   },
+  "restDurationRangeEditSheetTodayPillNumber": "今日：{before} → {after}",
+  "@restDurationRangeEditSheetTodayPillNumber": {
+    "description": "服用お休み期間を編集するシートで、保存すると記録画面の「今日飲むピル」の表示がどう変わるかを示す1行。「今日」は selectTodayPillNumber の1行目と同じ訳にする（今日の日付はカレンダーに丸で出ているため入れない）。before と after は記録画面と同じ表記の変更前と変更後の表示（例: 27番、42日目、偽薬2日目）。変わらない時は出さない。右から左へ書く言語では矢印を ← にする",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
   "changePillNumberRemovesPauseDialogTitle": "服用お休みの記録が消えます",
   "@changePillNumberRemovesPauseDialogTitle": {
     "description": "今日飲むピル番号の変更ページで「変更」を押した時、服用お休み (ピルを飲まない期間) が登録されている場合に出す確認ダイアログの見出しです。"
