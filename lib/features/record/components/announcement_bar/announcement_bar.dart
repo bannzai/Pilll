@@ -258,6 +258,8 @@ class AnnouncementBar extends HookConsumerWidget {
             lifetimePurchaseStatus.valueOrNull != true &&
             (_isWaitingFirstValue(lifetimePurchaseStatus) ||
                 _isWaitingFirstValue(ref.watch(purchaseOfferingsProvider)) ||
+                // 運営が付与した買い切りオファー (isLifetimeOfferGrantedProvider) の期限内は、利用日数によらずオファーを出す
+                _isWaitingFirstValue(ref.watch(lifetimeOfferEntitlementExpirationDateProvider)) ||
                 // 月額 300 円オファーの判定 (isMonthly300OfferProvider) は、利用日数が分かっていて null の時だけ購入履歴の読み込みを待っている。
                 // それ以外で購入履歴を読むと、オファーの対象外のユーザーにも RevenueCat への問い合わせが増える。
                 // 割引の Offering にオファーのパッケージが無ければ、購入履歴によらずオファーを出さないため待たない
