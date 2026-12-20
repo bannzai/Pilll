@@ -5,7 +5,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
-import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/end_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -15,32 +14,6 @@ import 'package:pilll/utils/local_notification.dart';
 import '../../../../../../helper/fake.dart';
 import '../../../../../../helper/pill_sheet_group.dart';
 import '../../../../../../helper/mock.mocks.dart';
-
-/// 呼ばれた回数を記録する [EndRestDuration]。[completer] がある時はそれが終わるまで、[error] がある時はそれを投げて保存を終える
-class RecordingEndRestDuration extends Fake implements EndRestDuration {
-  /// 呼ばれた回数
-  int callCount = 0;
-
-  /// 保存を終える時点を決める。null の時はすぐに終える
-  Completer<void>? completer;
-
-  /// 保存の失敗として投げる値。null の時は成功する
-  Object? error;
-
-  @override
-  Future<PillSheetGroup> call({
-    required RestDuration restDuration,
-    required PillSheet activePillSheet,
-    required PillSheetGroup pillSheetGroup,
-  }) async {
-    callCount++;
-    await completer?.future;
-    if (error != null) {
-      throw error!;
-    }
-    return pillSheetGroup;
-  }
-}
 
 /// 最初の画面の上に呼び出し元の画面を積み、そこから [endManualRestDuration] を呼ぶボタンを押した直後の画面にする。
 /// 呼び出し元の画面の route を返す (保存の途中で呼び出し元を破棄するテストが使う)

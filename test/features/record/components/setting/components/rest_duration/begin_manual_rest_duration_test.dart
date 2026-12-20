@@ -6,7 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
+import 'package:pilll/entity/pill.codegen.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
+import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/record/components/pill_sheet/components/record_page_rest_duration_dialog.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/begin_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/invalid_already_taken_pill_dialog.dart';
@@ -122,6 +125,47 @@ Future<Route<void>> showDialogFromCaller(
     await tester.pumpAndSettle();
   });
   return callerRoute;
+}
+
+/// 2020-09-01 に始まる 28 錠の v2 (1 日 2 錠) のピルシート 1 枚のピルシートグループ。
+/// 2020-09-18 までは 2 錠とも服用済みで、今日 (2020-09-19) のピルは [todayTakenCount] 錠だけ服用済み
+PillSheetGroup buildSingleV2PillSheetGroup({required int todayTakenCount}) {
+  return PillSheetGroup(
+    id: 'group_id',
+    pillSheetIDs: ['pill_sheet_id'],
+    pillSheets: [
+      PillSheet.v2(
+        id: 'pill_sheet_id',
+        groupIndex: 0,
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: DateTime.parse('2020-09-01'),
+        createdAt: DateTime.parse('2020-09-01'),
+        restDurations: [],
+        pills: Pill.testGenerateAndIterateTo(
+          pillSheetType: PillSheetType.pillsheet_28_0,
+          fromDate: DateTime.parse('2020-09-01'),
+          lastTakenDate: DateTime.parse('2020-09-18'),
+          pillTakenCount: 2,
+        ).map((pill) {
+          if (pill.index != 18) {
+            return pill;
+          }
+          return pill.copyWith(
+            pillTakens: List.generate(
+              todayTakenCount,
+              (_) => PillTaken(
+                recordedTakenDateTime: DateTime.parse('2020-09-19'),
+                createdDateTime: DateTime.parse('2020-09-19'),
+                updatedDateTime: DateTime.parse('2020-09-19'),
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    ],
+    createdAt: DateTime.parse('2020-09-01'),
+    pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+  );
 }
 
 void main() {
@@ -257,6 +301,53 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
       // 呼び出し元が無いため popUntil を呼ばず、確認のダイアログは残る
       expect(find.byType(RecordPageRestDurationDialog), findsOneWidget);
+    });
+
+    testWidgets('v2 で今日のピルを 2 錠とも飲み終えている時は、始められない説明のダイアログを出す', (
+      WidgetTester tester,
+    ) async {
+      final beginRestDuration = RecordingBeginRestDuration();
+      await showDialogFromCaller(
+        tester,
+        pillSheetGroup: buildSingleV2PillSheetGroup(todayTakenCount: 2),
+        initialEndDate: null,
+        beginRestDuration: beginRestDuration,
+        cancelReminderLocalNotification:
+            RecordingCancelReminderLocalNotification(),
+        registerReminderLocalNotification:
+            RecordingRegisterReminderLocalNotification(),
+      );
+
+      expect(find.byType(InvalidAlreadyTakenPillDialog), findsOneWidget);
+      expect(find.byType(RecordPageRestDurationDialog), findsNothing);
+      expect(beginRestDuration.endDates, isEmpty);
+    });
+
+    testWidgets('v2 で今日のピルを 2 錠のうち 1 錠だけ飲んだ時は、確認のダイアログを出し、確定すると保存する', (
+      WidgetTester tester,
+    ) async {
+      final beginRestDuration = RecordingBeginRestDuration();
+      await showDialogFromCaller(
+        tester,
+        pillSheetGroup: buildSingleV2PillSheetGroup(todayTakenCount: 1),
+        initialEndDate: null,
+        beginRestDuration: beginRestDuration,
+        cancelReminderLocalNotification:
+            RecordingCancelReminderLocalNotification(),
+        registerReminderLocalNotification:
+            RecordingRegisterReminderLocalNotification(),
+      );
+
+      expect(find.byType(InvalidAlreadyTakenPillDialog), findsNothing);
+      expect(find.byType(RecordPageRestDurationDialog), findsOneWidget);
+
+      await runIgnoringRenderFlexOverflow(() async {
+        await tester.tap(find.byType(AppOutlinedButton));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      });
+
+      expect(beginRestDuration.endDates, [null]);
     });
   });
 }

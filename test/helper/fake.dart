@@ -1,9 +1,13 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:in_app_review/in_app_review.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
+import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/provider/change_pill_number.dart';
 import 'package:pilll/provider/tick.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -118,6 +122,51 @@ class FakeChangePillNumber extends Fake implements ChangePillNumber {}
 /// 今日飲むピル番号の変更ページの表示だけを確かめるテストで使う差し替え。通知の登録は行わないため、呼ばれない前提
 class FakeRegisterReminderLocalNotification extends Fake
     implements RegisterReminderLocalNotification {}
+
+/// 受け取ったピルの位置を記録する [ChangePillNumber]
+class RecordingChangePillNumber extends Fake implements ChangePillNumber {
+  /// 呼ばれるたびに受け取った、ピルシートグループの中の index とピルシートの中の番号
+  final pillPositions = <({int pillSheetPageIndex, int pillNumberInPillSheet})>[];
+
+  @override
+  Future<void> call({
+    required PillSheetGroup pillSheetGroup,
+    required PillSheet activePillSheet,
+    required int pillSheetPageIndex,
+    required int pillNumberInPillSheet,
+  }) async {
+    pillPositions.add((pillSheetPageIndex: pillSheetPageIndex, pillNumberInPillSheet: pillNumberInPillSheet));
+  }
+}
+
+/// 受け取った服用お休みを記録する [EndRestDuration]。[completer] がある時はそれが終わるまで、[error] がある時はそれを投げて保存を終える
+class RecordingEndRestDuration extends Fake implements EndRestDuration {
+  /// 呼ばれるたびに受け取った、終える服用お休み
+  final restDurations = <RestDuration>[];
+
+  /// 呼ばれた回数
+  int get callCount => restDurations.length;
+
+  /// 保存を終える時点を決める。null の時はすぐに終える
+  Completer<void>? completer;
+
+  /// 保存の失敗として投げる値。null の時は成功する
+  Object? error;
+
+  @override
+  Future<PillSheetGroup> call({
+    required RestDuration restDuration,
+    required PillSheet activePillSheet,
+    required PillSheetGroup pillSheetGroup,
+  }) async {
+    restDurations.add(restDuration);
+    await completer?.future;
+    if (error != null) {
+      throw error!;
+    }
+    return pillSheetGroup;
+  }
+}
 
 /// 呼ばれた回数を記録する [RegisterReminderLocalNotification]
 class RecordingRegisterReminderLocalNotification extends Fake

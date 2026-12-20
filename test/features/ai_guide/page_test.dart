@@ -7,8 +7,10 @@ import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/features/ai_guide/page.dart';
 import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/pill_sheet/components/record_page_rest_duration_dialog.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/invalid_already_taken_pill_dialog.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/features/settings/today_pill_number/page.dart';
 import 'package:pilll/native/ai_guide.dart';
 import 'package:pilll/provider/change_pill_number.dart';
@@ -20,6 +22,7 @@ import 'package:mockito/mockito.dart';
 import '../../helper/fake.dart';
 import '../../helper/ignore_render_flex_overflow.dart';
 import '../../helper/mock.mocks.dart';
+import '../../helper/pump_past_transition.dart';
 
 /// 2020-09-18 まで服用済みの 28 錠のピルシート 1 枚のピルシートグループ
 PillSheetGroup buildPillSheetGroup() {
@@ -109,14 +112,6 @@ Future<void> submitAIGuidePage(
     await tester.tap(find.byType(PrimaryButton));
     await pumpPastTransition(tester);
   });
-}
-
-/// 画面の遷移とダイアログの表示のアニメーションが終わるまで進める。
-/// pumpAndSettle を使わないのは、番号の変更ページのピルの印 (PillMark) が止まらないアニメーションを持ち、落ち着かないため。
-/// 1 秒は、MaterialPageRoute の遷移 (300ms) とダイアログの表示 (150ms) が終わるのに足りる長さ
-Future<void> pumpPastTransition(WidgetTester tester) async {
-  await tester.pump();
-  await tester.pump(const Duration(seconds: 1));
 }
 
 void main() {
@@ -296,7 +291,7 @@ void main() {
               .widget<TextField>(find.byType(TextField))
               .decoration
               ?.errorText,
-          isNotNull);
+          L.aiGuideUnsupportedRequest);
     });
 
     testWidgets('モデルの呼び出しが失敗した時は、エラーのアラートを出してページに留まる',
@@ -338,6 +333,101 @@ void main() {
 
       expect(find.byType(AlertDialog), findsOneWidget);
       expect(find.byType(AlertButton), findsNWidgets(2));
+    });
+
+    /// 最初の画面から、続いている服用お休み [restDuration] を終える確認のダイアログを開いた後の画面にする
+    Future<void> showConfirmDialog(
+      WidgetTester tester, {
+      required RestDuration restDuration,
+      required RecordingEndRestDuration endRestDuration,
+      required RecordingRegisterReminderLocalNotification
+          registerReminderLocalNotification,
+    }) async {
+      final pillSheetGroup = buildPillSheetGroupWith(
+        lastTakenDate: DateTime.parse('2020-09-17'),
+        restDurations: [restDuration],
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            endRestDurationProvider.overrideWith((ref) => endRestDuration),
+            registerReminderLocalNotificationProvider
+                .overrideWith((ref) => registerReminderLocalNotification),
+          ],
+          child: MaterialApp(
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: TextButton(
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (_) => AIGuideResumeTakingConfirmDialog(
+                      restDuration: restDuration,
+                      activePillSheet: pillSheetGroup.pillSheets[0],
+                      pillSheetGroup: pillSheetGroup,
+                    ),
+                  ),
+                  child: const Text('first'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('first'));
+      await pumpPastTransition(tester);
+    }
+
+    testWidgets('服用再開を押すと、読み取った服用お休みを終えて保存し、リマインドを登録しなおしてダイアログを閉じる', (
+      WidgetTester tester,
+    ) async {
+      final restDuration = RestDuration(
+        id: 'rest_duration_id',
+        beginDate: DateTime.parse('2020-09-18'),
+        createdDate: DateTime.parse('2020-09-18'),
+      );
+      final endRestDuration = RecordingEndRestDuration();
+      final registerReminderLocalNotification =
+          RecordingRegisterReminderLocalNotification();
+      await showConfirmDialog(
+        tester,
+        restDuration: restDuration,
+        endRestDuration: endRestDuration,
+        registerReminderLocalNotification: registerReminderLocalNotification,
+      );
+
+      await tester.tap(find.text(L.resumeTaking));
+      await pumpPastTransition(tester);
+
+      expect(endRestDuration.restDurations, [restDuration]);
+      expect(registerReminderLocalNotification.callCount, 1);
+      expect(find.byType(AIGuideResumeTakingConfirmDialog), findsNothing);
+      expect(find.text(L.pauseTakingPeriodEnded), findsOneWidget);
+    });
+
+    testWidgets('キャンセルを押すと、保存せずにダイアログを閉じる', (
+      WidgetTester tester,
+    ) async {
+      final endRestDuration = RecordingEndRestDuration();
+      final registerReminderLocalNotification =
+          RecordingRegisterReminderLocalNotification();
+      await showConfirmDialog(
+        tester,
+        restDuration: RestDuration(
+          id: 'rest_duration_id',
+          beginDate: DateTime.parse('2020-09-18'),
+          createdDate: DateTime.parse('2020-09-18'),
+        ),
+        endRestDuration: endRestDuration,
+        registerReminderLocalNotification: registerReminderLocalNotification,
+      );
+
+      await tester.tap(find.text(L.cancel));
+      await pumpPastTransition(tester);
+
+      expect(endRestDuration.restDurations, isEmpty);
+      expect(registerReminderLocalNotification.callCount, 0);
+      expect(find.byType(AIGuideResumeTakingConfirmDialog), findsNothing);
+      expect(find.text('first'), findsOneWidget);
     });
   });
 }
