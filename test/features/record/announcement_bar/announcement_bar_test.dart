@@ -2993,25 +2993,54 @@ void main() {
         );
       });
 
-      testWidgets('トライアル中は、付与の期限内でも買い切りオファーのバーを表示しない',
-          (WidgetTester tester) async {
-        await pumpAnnouncementBar(
-          tester,
-          // トライアルの期限 2026-07-20 が今日 2026-07-03 より後のためトライアル中
-          user: User(
-            isPremium: false,
-            trialDeadlineDate: DateTime(2026, 7, 20),
-            beginTrialDate: DateTime(2026, 6, 20),
-          ),
-          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
-          usageDays: 100,
+      group('トライアル中の利用者', () {
+        // トライアルの期限 2026-07-08 が今日 2026-07-03 の 5 日後で、残り 10 日以内のトライアルの案内 (PremiumTrialLimitAnnouncementBar) の対象
+        final userInTrial = User(
+          isPremium: false,
+          trialDeadlineDate: DateTime(2026, 7, 8),
+          beginTrialDate: DateTime(2026, 6, 8),
         );
 
-        expect(
-          find.byWidgetPredicate(
-              (widget) => widget is LifetimeOfferAnnouncementBar),
-          findsNothing,
-        );
+        testWidgets('付与の期限内は、トライアルの案内より先に買い切りオファーのバーを表示する',
+            (WidgetTester tester) async {
+          await pumpAnnouncementBar(
+            tester,
+            user: userInTrial,
+            lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+            usageDays: 100,
+          );
+
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is LifetimeOfferAnnouncementBar),
+            findsOneWidget,
+          );
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is PremiumTrialLimitAnnouncementBar),
+            findsNothing,
+          );
+        });
+
+        testWidgets('運営の付与が無い時は、これまでどおりトライアルの案内を表示する',
+            (WidgetTester tester) async {
+          await pumpAnnouncementBar(
+            tester,
+            user: userInTrial,
+            usageDays: 100,
+          );
+
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is PremiumTrialLimitAnnouncementBar),
+            findsOneWidget,
+          );
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is LifetimeOfferAnnouncementBar),
+            findsNothing,
+          );
+        });
       });
     });
 

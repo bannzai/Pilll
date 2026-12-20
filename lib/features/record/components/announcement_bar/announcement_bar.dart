@@ -157,9 +157,9 @@ class AnnouncementBar extends HookConsumerWidget {
     }
 
     if (!user.isPremium) {
-      // 運営が付与した買い切りオファーの期限内は、トライアル終了後の割引の期限表示 (DiscountPriceDeadline)・ピルシート終了・純広告より先に出す。
-      // 付与はオファーを出し直すために運営がその利用者を選んだもので、期限が短く、起動時の自動モーダルも出さないため、ほかのバーに隠れると利用者が買い切りの画面に進めない
-      if (!user.isTrial && ref.watch(isLifetimeOfferGrantedProvider) && shouldShowLifetimeOffer) {
+      // 運営が付与した買い切りオファーの期限内は、トライアル中でも、トライアルの案内・トライアル終了後の割引の期限表示 (DiscountPriceDeadline)・ピルシート終了・純広告より先に出す。
+      // 付与はオファーを出し直すために運営がその利用者を選んだもので、期限が短く、起動時の自動モーダルも出さないため、ほかのバーに隠れると利用者が買い切りの画面に進めない (owner の決定: https://github.com/bannzai/Pilll/issues/2259#issuecomment-7894973784)
+      if (ref.watch(isLifetimeOfferGrantedProvider) && shouldShowLifetimeOffer) {
         return LifetimeOfferAnnouncementBar(
           copyVariant: LifetimeOfferCopyVariant.fromString(remoteConfigParameter.lifetimeOfferCopyVariant),
           isMonthly300Offer: isMonthly300Offer!,
