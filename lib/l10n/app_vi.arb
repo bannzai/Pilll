@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Số 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Số {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Chọn ngày bắt đầu tạm ngừng uống thuốc",
-  "selectPauseEndDateAsResumeDate": "Ngày kết thúc = ngày uống lại thuốc",
-  "pauseResumeDateLimitIsToday": "Ngày uống lại: chậm nhất hôm nay",
-  "pauseResumeDateLimitBeforeNextPause": "Uống lại muộn nhất {date} (tạm ngừng uống thuốc)",
   "pauseStartDate": "Ngày bắt đầu tạm ngừng uống thuốc",
-  "pauseEndDate": "Ngày kết thúc tạm ngừng uống thuốc",
   "endPillSheet": "Vỉ thuốc đã dùng hết",
   "discardPillSheet": "Bỏ vỉ thuốc",
   "takingTime": "Giờ uống thuốc",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Bạn đang tạm ngừng uống thuốc rồi",
   "aiGuideNotPausingTaking": "Hiện bạn không trong thời gian tạm ngừng uống thuốc",
   "aiGuideResumeDateOutOfRange": "Bạn không thể chọn ngày này để bắt đầu uống thuốc lại",
-  "aiGuideResumeTakingConfirmTitle": "Bạn muốn uống thuốc trở lại không?"
+  "aiGuideResumeTakingConfirmTitle": "Bạn muốn uống thuốc trở lại không?",
+  "restDurationRangeEditSheetRestDayLabel": "Ngày tạm ngừng uống thuốc",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ngày cuối tạm ngừng uống thuốc",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vui lòng chọn ngày cuối vào hoặc sau ngày bắt đầu tạm ngừng",
+  "restDurationRangeEditSheetSummary": "Tạm ngừng uống thuốc: {days} ngày · uống lại từ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Ngày cuối: chậm nhất hôm qua",
+  "pauseLastDateLimitBeforeNextPause": "Ngày cuối: trước {date} (tạm ngừng uống thuốc)",
+  "changePillNumberRemovesPauseDialogTitle": "Bản ghi tạm ngừng uống thuốc sẽ bị xóa",
+  "changePillNumberRemovesPauseDialogBody": "Nếu đổi số thứ tự viên thuốc, tất cả các lần tạm ngừng đã đăng ký sẽ bị xóa và các viên trước số đã chọn sẽ được đánh dấu là đã uống.",
+  "changePillNumberRemovesPauseDialogConfirm": "Xóa và đổi"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} numara",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} numara",
   "selectPauseStartDate": "Hap alımına ara vermeye başlayacağınız tarihi seçin",
-  "selectPauseEndDateAsResumeDate": "Bitiş tarihi = yeniden başlama günü",
-  "pauseResumeDateLimitIsToday": "Yeniden başlama günü: bugüne kadar",
-  "pauseResumeDateLimitBeforeNextPause": "{date}’e dek sürdürün (ara verme)",
   "pauseStartDate": "Ara verme başlangıç tarihi",
-  "pauseEndDate": "Hap alımına ara verme bitiş tarihi",
   "endPillSheet": "Blister tamamlandı",
   "discardPillSheet": "Blister silindi",
   "takingTime": "Hap alma saati",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "ara verme süreci zaten devam ediyor",
   "aiGuideNotPausingTaking": "Şu anda hap kullanımına ara vermiş durumda değilsiniz",
   "aiGuideResumeDateOutOfRange": "Bu tarihi hapı yeniden almaya başlayacağınız gün olarak seçemezsiniz",
-  "aiGuideResumeTakingConfirmTitle": "Hapı tekrar almaya başlamak ister misiniz?"
+  "aiGuideResumeTakingConfirmTitle": "Hapı tekrar almaya başlamak ister misiniz?",
+  "restDurationRangeEditSheetRestDayLabel": "Ara verme günü",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ara vermenin son günü",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Son günü ara verme başlangıç tarihinde veya sonrasında seçin",
+  "restDurationRangeEditSheetSummary": "Ara verme: {days} gün · {resumeDate} yeniden başlama",
+  "pauseLastDateLimitIsYesterday": "Son gün: düne kadar",
+  "pauseLastDateLimitBeforeNextPause": "Son gün: {date} öncesi (ara verme)",
+  "changePillNumberRemovesPauseDialogTitle": "Ara verme kayıtlarınız silinecek",
+  "changePillNumberRemovesPauseDialogBody": "Hap numarasını değiştirirseniz kayıtlı tüm aralar silinir ve seçtiğiniz numaradan önceki haplar alınmış olarak işaretlenir.",
+  "changePillNumberRemovesPauseDialogConfirm": "Sil ve değiştir"
 }

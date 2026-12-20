@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber}번",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}번",
   "selectPauseStartDate": "일시 중지 시작일 선택",
-  "selectPauseEndDateAsResumeDate": "종료일 = 복용 재개일",
-  "pauseResumeDateLimitIsToday": "복용 재개일: 오늘까지",
-  "pauseResumeDateLimitBeforeNextPause": "{date}까지 복용 재개 (일시 중지)",
   "pauseStartDate": "일시 중지 시작일",
-  "pauseEndDate": "일시 중지 종료일",
   "endPillSheet": "알약 시트 복용 완료",
   "discardPillSheet": "알약 시트 폐기",
   "takingTime": "약 복용 시간",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "이미 일시 중지 중이에요",
   "aiGuideNotPausingTaking": "현재 복용 일시 중지 중이 아니에요",
   "aiGuideResumeDateOutOfRange": "이 날짜는 복용을 다시 시작할 예정일로 선택할 수 없어요",
-  "aiGuideResumeTakingConfirmTitle": "다시 복용할까요?"
+  "aiGuideResumeTakingConfirmTitle": "다시 복용할까요?",
+  "restDurationRangeEditSheetRestDayLabel": "일시 중지한 날",
+  "restDurationRangeEditSheetLastPauseDateLabel": "일시 중지 마지막 날",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "마지막 날은 일시 중지 시작일 또는 그 이후 날짜로 선택해 주세요",
+  "restDurationRangeEditSheetSummary": "일시 중지 {days}일 · {resumeDate}부터 복용 재개",
+  "pauseLastDateLimitIsYesterday": "마지막 날: 어제까지",
+  "pauseLastDateLimitBeforeNextPause": "마지막 날: {date} 전날까지 (일시 중지)",
+  "changePillNumberRemovesPauseDialogTitle": "일시 중지 기록이 삭제됩니다",
+  "changePillNumberRemovesPauseDialogBody": "알약 번호를 변경하면 등록된 모든 일시 중지 기록이 삭제되고, 선택한 번호 이전의 알약은 복용한 것으로 기록됩니다.",
+  "changePillNumberRemovesPauseDialogConfirm": "삭제하고 변경"
 }

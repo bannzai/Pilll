@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "br. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "br. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Odabir datuma početka prekida",
-  "selectPauseEndDateAsResumeDate": "Završni datum = nastavak uzimanja",
-  "pauseResumeDateLimitIsToday": "Nastavak uzimanja: do danas",
-  "pauseResumeDateLimitBeforeNextPause": "Nastavak do {date} (prekid)",
   "pauseStartDate": "Datum početka prekida",
-  "pauseEndDate": "Datum završetka prekida",
   "endPillSheet": "Blister završen",
   "discardPillSheet": "Blister odbačen",
   "takingTime": "Vrijeme uzimanja pilule",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "prekid je već u tijeku",
   "aiGuideNotPausingTaking": "Trenutačno niste u razdoblju prekida uzimanja pilula",
   "aiGuideResumeDateOutOfRange": "Taj datum ne možete odabrati za planirani nastavak uzimanja pilule",
-  "aiGuideResumeTakingConfirmTitle": "Želite li ponovno početi uzimati pilulu?"
+  "aiGuideResumeTakingConfirmTitle": "Želite li ponovno početi uzimati pilulu?",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekida",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Zadnji dan prekida",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Molimo, odaberite zadnji dan na datum početka prekida ili kasnije",
+  "restDurationRangeEditSheetSummary": "Prekid: {days} dana · nastavak {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Zadnji dan: do jučer",
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: prije {date} (prekid)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu uzimanja bit će izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi zabilježeni prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber}. szám",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}. szám",
   "selectPauseStartDate": "Válaszd ki, mikortól szeretnéd szüneteltetni a szedést",
-  "selectPauseEndDateAsResumeDate": "Zárónap = a szedés folytatása",
-  "pauseResumeDateLimitIsToday": "Szedés folytatása: legkésőbb ma",
-  "pauseResumeDateLimitBeforeNextPause": "Folytatás {date}-ig (szüneteltet)",
   "pauseStartDate": "A szüneteltetés kezdőnapja",
-  "pauseEndDate": "A szüneteltetés befejezőnapja",
   "endPillSheet": "Tablettacsomag befejezve",
   "discardPillSheet": "Tablettacsomag törlése",
   "takingTime": "A tabletta szedésének ideje",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "A szüneteltet állapot már aktív",
   "aiGuideNotPausingTaking": "A tablettaszedés jelenleg nincs szüneteltetve",
   "aiGuideResumeDateOutOfRange": "Ezt a dátumot nem választhatod a tabletta szedésének folytatásához",
-  "aiGuideResumeTakingConfirmTitle": "Újra szeretnéd szedni a tablettát?"
+  "aiGuideResumeTakingConfirmTitle": "Újra szeretnéd szedni a tablettát?",
+  "restDurationRangeEditSheetRestDayLabel": "Szüneteltetési nap",
+  "restDurationRangeEditSheetLastPauseDateLabel": "A szüneteltetés utolsó napja",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Az utolsó napot a szüneteltetés kezdőnapjára vagy későbbre válaszd",
+  "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap · folytatás: {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Utolsó nap: legkésőbb tegnap",
+  "pauseLastDateLimitBeforeNextPause": "Utolsó nap: {date} előtt (szüneteltet)",
+  "changePillNumberRemovesPauseDialogTitle": "A szüneteltetések törlődnek",
+  "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a kiválasztott szám előtti tabletták pedig bevettként lesznek jelölve.",
+  "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás"
 }

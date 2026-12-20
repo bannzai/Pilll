@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Kies die begindatum van die innameonderbreking",
-  "selectPauseEndDateAsResumeDate": "Einddatum = herbegin pil",
-  "pauseResumeDateLimitIsToday": "Hervatdag: tot vandag",
-  "pauseResumeDateLimitBeforeNextPause": "Hervat teen {date} (innameonderbreking)",
   "pauseStartDate": "Begindatum van innameonderbreking",
-  "pauseEndDate": "Einddatum van innameonderbreking",
   "endPillSheet": "Pilstrokie voltooi",
   "discardPillSheet": "Pilstrokie weggegooi",
   "takingTime": "Innametyd",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Jou innameonderbreking is reeds aan die gang",
   "aiGuideNotPausingTaking": "Jy is nie tans in ’n innameonderbreking nie",
   "aiGuideResumeDateOutOfRange": "Jy kan nie daardie datum kies om weer jou pil te begin neem nie",
-  "aiGuideResumeTakingConfirmTitle": "Wil jy weer jou pil begin neem?"
+  "aiGuideResumeTakingConfirmTitle": "Wil jy weer jou pil begin neem?",
+  "restDurationRangeEditSheetRestDayLabel": "Dag van innameonderbreking",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Laaste dag van innameonderbreking",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Kies asseblief 'n laaste dag op of ná die begindatum van die innameonderbreking",
+  "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
+  "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)",
+  "changePillNumberRemovesPauseDialogTitle": "Jou innameonderbrekings sal uitgevee word",
+  "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die pille voor die gekose nommer word as ingeneem gemerk.",
+  "changePillNumberRemovesPauseDialogConfirm": "Vee uit en verander"
 }

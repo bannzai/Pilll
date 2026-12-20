@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Vælg startdato for indtagelsespause",
-  "selectPauseEndDateAsResumeDate": "Slutdato = start på p-piller",
-  "pauseResumeDateLimitIsToday": "Genoptagelse: senest i dag",
-  "pauseResumeDateLimitBeforeNextPause": "Genoptag senest {date} (indtagelsespause)",
   "pauseStartDate": "Startdato for indtagelsespause",
-  "pauseEndDate": "Slutdato for indtagelsespause",
   "endPillSheet": "Afsluttet pillekort",
   "discardPillSheet": "Kasseret pillekort",
   "takingTime": "Tidspunkt",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Din indtagelsespause er allerede i gang",
   "aiGuideNotPausingTaking": "Du er ikke i en indtagelsespause lige nu",
   "aiGuideResumeDateOutOfRange": "Du kan ikke vælge den dato til at begynde at tage p-pillen igen",
-  "aiGuideResumeTakingConfirmTitle": "Vil du begynde at tage p-piller igen?"
+  "aiGuideResumeTakingConfirmTitle": "Vil du begynde at tage p-piller igen?",
+  "restDurationRangeEditSheetRestDayLabel": "Dag i indtagelsespausen",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Sidste dag i indtagelsespausen",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Vælg en sidste dag på eller efter startdatoen for indtagelsespausen",
+  "restDurationRangeEditSheetSummary": "Indtagelsespause: {days} dage · genoptages {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Sidste dag: senest i går",
+  "pauseLastDateLimitBeforeNextPause": "Sidste dag: før {date} (indtagelsespause)",
+  "changePillNumberRemovesPauseDialogTitle": "Dine registrerede indtagelsespauser bliver slettet",
+  "changePillNumberRemovesPauseDialogBody": "Hvis du skifter pillenummer, bliver alle registrerede pauser slettet, og pillerne før det valgte nummer bliver markeret som indtaget.",
+  "changePillNumberRemovesPauseDialogConfirm": "Slet og skift"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Select pause start date",
-  "selectPauseEndDateAsResumeDate": "End date = restart day",
-  "pauseResumeDateLimitIsToday": "Restart day: up to today",
-  "pauseResumeDateLimitBeforeNextPause": "Restart by {date} (pause)",
   "pauseStartDate": "Pause start date",
-  "pauseEndDate": "Pause end date",
   "endPillSheet": "Pill pack finished",
   "discardPillSheet": "Pill pack discarded",
   "takingTime": "Time taken",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Your pause is already in progress",
   "aiGuideNotPausingTaking": "Pill taking isn't paused right now",
   "aiGuideResumeDateOutOfRange": "You can't choose that date to resume taking your pill",
-  "aiGuideResumeTakingConfirmTitle": "Resume taking your pill?"
+  "aiGuideResumeTakingConfirmTitle": "Resume taking your pill?",
+  "restDurationRangeEditSheetRestDayLabel": "Pause day",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Last pause day",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Please choose a last pause day on or after the pause start date",
+  "restDurationRangeEditSheetSummary": "Pause: {days} days · restart on {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Last pause day: up to yesterday",
+  "pauseLastDateLimitBeforeNextPause": "Last pause day: before {date} (pause)",
+  "changePillNumberRemovesPauseDialogTitle": "Your pill pauses will be deleted",
+  "changePillNumberRemovesPauseDialogBody": "If you change the pill number, all registered pill pauses will be deleted, and the pills before the number you choose will be marked as taken.",
+  "changePillNumberRemovesPauseDialogConfirm": "Delete and change"
 }

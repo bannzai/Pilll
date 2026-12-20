@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} дугаар",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} дугаар",
   "selectPauseStartDate": "Эм уух түр завсарлагын эхлэх өдрийг сонгоно уу",
-  "selectPauseEndDateAsResumeDate": "Дуусах өдөр = эмээ дахин уух өдөр",
-  "pauseResumeDateLimitIsToday": "Дахин уух: өнөөдрийг хүртэл",
-  "pauseResumeDateLimitBeforeNextPause": "{date} гэхэд дахин уух (түр завсарлага)",
   "pauseStartDate": "Эм уух түр завсарлагын эхлэх өдөр",
-  "pauseEndDate": "Эм уух түр завсарлагын дуусах өдөр",
   "endPillSheet": "Эмийн блистер дууссан",
   "discardPillSheet": "Эмийн блистерийг хаях",
   "takingTime": "Эм уух цаг",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "түр завсарлага аль хэдийн эхэлсэн",
   "aiGuideNotPausingTaking": "Одоогоор эм уух түр завсарлага аваагүй байна",
   "aiGuideResumeDateOutOfRange": "Энэ өдрийг эмээ дахин ууж эхлэхээр төлөвлөсөн өдөр болгон сонгох боломжгүй",
-  "aiGuideResumeTakingConfirmTitle": "Эмээ дахин ууж эхлэх үү?"
+  "aiGuideResumeTakingConfirmTitle": "Эмээ дахин ууж эхлэх үү?",
+  "restDurationRangeEditSheetRestDayLabel": "Түр завсарлагын өдөр",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Түр завсарлагын сүүлийн өдөр",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Сүүлийн өдрийг завсарлага эхлэх өдөр эсвэл түүнээс хойш сонгоно уу",
+  "restDurationRangeEditSheetSummary": "Түр завсарлага: {days} өдөр · {resumeDate}-нд дахин уух",
+  "pauseLastDateLimitIsYesterday": "Сүүлийн өдөр: өчигдрийг хүртэл",
+  "pauseLastDateLimitBeforeNextPause": "Сүүлийн өдөр: {date}-аас өмнө (түр завсарлага)",
+  "changePillNumberRemovesPauseDialogTitle": "Түр завсарлагын бүртгэл устгагдана",
+  "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, сонгосон дугаараас өмнөх эмүүд уусан гэж тэмдэглэгдэнэ.",
+  "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх"
 }

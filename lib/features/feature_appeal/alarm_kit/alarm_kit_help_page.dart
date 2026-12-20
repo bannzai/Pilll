@@ -13,6 +13,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// AlarmKit (Premium機能: iOS 26+ で目覚ましアラームとして通知) の説明と「実際に試す」導線を持つヘルプページ。
 /// 「実際に試す」では設定タブへ案内する。iOS 26 未満 / Android では設定行が消えているが、訴求自体は行う。
@@ -21,138 +22,140 @@ class AlarmKitHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.alarmKitFeatureAppealTitle),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.alarmKitFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/alerm.svg',
-                width: 80,
-                height: 80,
-                colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.alarmKitFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
-                ),
-              ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.alarm, text: L.alarmKitFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.volume_up, text: L.alarmKitFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.phone_iphone, text: L.alarmKitFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
-              ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 3),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.primary, width: 1.5),
-              ),
-              child: IgnorePointer(
-                // 設定行 (lib/features/settings/components/rows/alarm_kit.dart) と同じキーで同じ文言を表示する
-                child: ListTile(
-                  title: Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          L.alarmKitSettingTitle,
-                          style: const TextStyle(
-                            fontFamily: FontFamily.japanese,
-                            fontWeight: FontWeight.w300,
-                            fontSize: 16,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const PremiumBadge(),
-                    ],
-                  ),
-                  subtitle: Text(
-                    L.alarmKitSettingDescription,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 14,
-                    ),
-                  ),
-                  trailing: const Switch(value: false, onChanged: null),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PrimaryButton(
-                text: L.featureAppealTryFeature,
-                onPressed: () async {
-                  final user = ref.read(userProvider).requireValue;
-                  analytics.logEvent(
-                    name: 'feature_appeal_try_tapped',
-                    parameters: {
-                      'feature_key': 'alarm_kit',
-                      'feature_type': 'premium',
-                      'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
-                    },
-                  );
-                  if (!user.premiumOrTrial) {
-                    analytics.logEvent(
-                      name: 'feature_appeal_paywall_shown',
-                      parameters: {'feature_key': 'alarm_kit', 'trigger': 'try'},
-                    );
-                    await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealAlarmKit);
-                    return;
-                  }
-                  final tabController = ref.read(homeTabControllerProvider);
-                  Navigator.of(context).popUntil((r) => r.isFirst);
-                  tabController?.animateTo(HomePageTabType.setting.index);
-                },
+              Center(
+                child: SvgPicture.asset(
+                  'images/alerm.svg',
+                  width: 80,
+                  height: 80,
+                  colorFilter: const ColorFilter.mode(AppColors.primary, BlendMode.srcIn),
+                ),
+              ),
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.alarmKitFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.alarm, text: L.alarmKitFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.volume_up, text: L.alarmKitFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.phone_iphone, text: L.alarmKitFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
               ),
               const SizedBox(height: 8),
-              const FeatureAppealPremiumPlanButton(featureKey: 'alarm_kit', paywallSource: PaywallSource.featureAppealAlarmKit),
+              _mockTabBar(selectedIndex: 3),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
+                ),
+                child: IgnorePointer(
+                  // 設定行 (lib/features/settings/components/rows/alarm_kit.dart) と同じキーで同じ文言を表示する
+                  child: ListTile(
+                    title: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            L.alarmKitSettingTitle,
+                            style: const TextStyle(
+                              fontFamily: FontFamily.japanese,
+                              fontWeight: FontWeight.w300,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        const PremiumBadge(),
+                      ],
+                    ),
+                    subtitle: Text(
+                      L.alarmKitSettingDescription,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 14,
+                      ),
+                    ),
+                    trailing: const Switch(value: false, onChanged: null),
+                  ),
+                ),
+              ),
             ],
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PrimaryButton(
+                  text: L.featureAppealTryFeature,
+                  onPressed: () async {
+                    final user = ref.read(userProvider).requireValue;
+                    analytics.logEvent(
+                      name: 'feature_appeal_try_tapped',
+                      parameters: {
+                        'feature_key': 'alarm_kit',
+                        'feature_type': 'premium',
+                        'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
+                      },
+                    );
+                    if (!user.premiumOrTrial) {
+                      analytics.logEvent(
+                        name: 'feature_appeal_paywall_shown',
+                        parameters: {'feature_key': 'alarm_kit', 'trigger': 'try'},
+                      );
+                      await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealAlarmKit);
+                      return;
+                    }
+                    final tabController = ref.read(homeTabControllerProvider);
+                    Navigator.of(context).popUntil((r) => r.isFirst);
+                    tabController?.animateTo(HomePageTabType.setting.index);
+                  },
+                ),
+                const SizedBox(height: 8),
+                const FeatureAppealPremiumPlanButton(featureKey: 'alarm_kit', paywallSource: PaywallSource.featureAppealAlarmKit),
+              ],
+            ),
           ),
         ),
       ),

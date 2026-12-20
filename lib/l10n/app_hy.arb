@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "№ 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Ընտրեք ընդունման դադարի մեկնարկի ամսաթիվը",
-  "selectPauseEndDateAsResumeDate": "Ավարտ = ընդունման վերսկսում",
-  "pauseResumeDateLimitIsToday": "Ընդունման վերսկսումը՝ մինչև այսօր",
-  "pauseResumeDateLimitBeforeNextPause": "Վերսկսում մինչև {date} (ընդունման դադար)",
   "pauseStartDate": "ընդունման դադարի մեկնարկի ամսաթիվ",
-  "pauseEndDate": "ընդունման դադարի ավարտի ամսաթիվ",
   "endPillSheet": "Ավարտվել է հաբերի բլիստերը",
   "discardPillSheet": "Հեռացվել է հաբերի բլիստերը",
   "takingTime": "Հաբն ընդունելու ժամը",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "ընդունման դադարն արդեն ընթացքի մեջ է",
   "aiGuideNotPausingTaking": "Դուք այժմ ընդունման դադար չեք վերցրել",
   "aiGuideResumeDateOutOfRange": "Դուք չեք կարող ընտրել այդ ամսաթիվը որպես հաբի ընդունումը վերսկսելու նախատեսված օր",
-  "aiGuideResumeTakingConfirmTitle": "Ցանկանո՞ւմ եք կրկին սկսել հաբի ընդունումը։"
+  "aiGuideResumeTakingConfirmTitle": "Ցանկանո՞ւմ եք կրկին սկսել հաբի ընդունումը։",
+  "restDurationRangeEditSheetRestDayLabel": "Ընդունման դադարի օր",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Ընդունման դադարի վերջին օր",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Խնդրում ենք ընտրել վերջին օրը ընդունման դադարի մեկնարկի ամսաթվին կամ դրանից հետո",
+  "restDurationRangeEditSheetSummary": "Ընդունման դադար՝ {days} օր · վերսկսում՝ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Վերջին օր՝ մինչև երեկ",
+  "pauseLastDateLimitBeforeNextPause": "Վերջին օր՝ մինչև {date} (ընդունման դադար)",
+  "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
+  "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "n° 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "N° {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Choisissez la date de début de la pause de prise",
-  "selectPauseEndDateAsResumeDate": "Date de fin = reprise de la pilule",
-  "pauseResumeDateLimitIsToday": "Reprise jusqu’à aujourd’hui",
-  "pauseResumeDateLimitBeforeNextPause": "Reprise d’ici {date} (pause de prise)",
   "pauseStartDate": "Date de début de la pause de prise",
-  "pauseEndDate": "Date de fin de la pause de prise",
   "endPillSheet": "Plaquette terminée",
   "discardPillSheet": "Plaquette supprimée",
   "takingTime": "Heure de prise de la pilule",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Votre pause de prise est déjà en cours",
   "aiGuideNotPausingTaking": "Vous n’êtes pas en pause de prise actuellement",
   "aiGuideResumeDateOutOfRange": "Vous ne pouvez pas choisir cette date pour reprendre la prise de la pilule",
-  "aiGuideResumeTakingConfirmTitle": "Souhaitez-vous reprendre la prise de la pilule ?"
+  "aiGuideResumeTakingConfirmTitle": "Souhaitez-vous reprendre la prise de la pilule ?",
+  "restDurationRangeEditSheetRestDayLabel": "Jour de pause de prise",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Dernier jour de pause de prise",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Veuillez choisir un dernier jour identique ou postérieur à la date de début de la pause de prise",
+  "restDurationRangeEditSheetSummary": "Pause de prise : {days} jours · reprise le {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Dernier jour : jusqu’à hier",
+  "pauseLastDateLimitBeforeNextPause": "Dernier jour : avant le {date} (pause de prise)",
+  "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
+  "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
 }

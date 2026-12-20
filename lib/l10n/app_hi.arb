@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "गोली नंबर 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "गोली नंबर {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "गोली लेने में विराम शुरू होने की तारीख चुनें",
-  "selectPauseEndDateAsResumeDate": "अंतिम तारीख = फिर गोली लेने का दिन",
-  "pauseResumeDateLimitIsToday": "फिर से गोली लेने का दिन: आज तक",
-  "pauseResumeDateLimitBeforeNextPause": "{date} तक फिर शुरू करें (गोली लेने में विराम)",
   "pauseStartDate": "गोली लेने में विराम शुरू होने की तारीख",
-  "pauseEndDate": "गोली लेने में विराम समाप्त होने की तारीख",
   "endPillSheet": "पिल स्ट्रिप खत्म हो गई",
   "discardPillSheet": "पिल स्ट्रिप हटाई गई",
   "takingTime": "गोली लेने का समय",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "गोली लेने में विराम पहले से चल रहा है",
   "aiGuideNotPausingTaking": "अभी गोली लेने में विराम नहीं है",
   "aiGuideResumeDateOutOfRange": "गोली फिर से लेना शुरू करने के लिए यह तारीख नहीं चुनी जा सकती",
-  "aiGuideResumeTakingConfirmTitle": "क्या आप फिर से गोली लेना शुरू करना चाहती हैं?"
+  "aiGuideResumeTakingConfirmTitle": "क्या आप फिर से गोली लेना शुरू करना चाहती हैं?",
+  "restDurationRangeEditSheetRestDayLabel": "गोली लेने में विराम का दिन",
+  "restDurationRangeEditSheetLastPauseDateLabel": "गोली लेने में विराम का आख़िरी दिन",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "विराम शुरू होने की तारीख या उसके बाद का दिन आख़िरी दिन के रूप में चुनें",
+  "restDurationRangeEditSheetSummary": "गोली लेने में विराम: {days} दिन · {resumeDate} से फिर शुरू",
+  "pauseLastDateLimitIsYesterday": "आख़िरी दिन: कल तक",
+  "pauseLastDateLimitBeforeNextPause": "आख़िरी दिन: {date} से पहले (गोली लेने में विराम)",
+  "changePillNumberRemovesPauseDialogTitle": "गोली लेने में विराम के रिकॉर्ड हट जाएंगे",
+  "changePillNumberRemovesPauseDialogBody": "गोली नंबर बदलने पर, दर्ज किए गए सभी विराम हट जाएंगे और चुने गए नंबर से पहले की गोलियां ली गई के रूप में दर्ज होंगी।",
+  "changePillNumberRemovesPauseDialogConfirm": "हटाएं और बदलें"
 }

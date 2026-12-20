@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "бр. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "бр. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Избор на датум за почеток на прекин",
-  "selectPauseEndDateAsResumeDate": "Краен датум = повторно земање",
-  "pauseResumeDateLimitIsToday": "Повторно до денес",
-  "pauseResumeDateLimitBeforeNextPause": "Продолжете до {date} (прекин)",
   "pauseStartDate": "Датум на почеток на прекин",
-  "pauseEndDate": "Датум на завршување на прекин",
   "endPillSheet": "Крај на блистер",
   "discardPillSheet": "Бришење блистер",
   "takingTime": "Време за земање таблета",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "прекин веќе е во тек",
   "aiGuideNotPausingTaking": "Во моментов не сте во период на прекин на земањето",
   "aiGuideResumeDateOutOfRange": "Овој датум не може да се избере за планирано продолжување со земање на таблета",
-  "aiGuideResumeTakingConfirmTitle": "Дали сакате повторно да започнете со земање таблета?"
+  "aiGuideResumeTakingConfirmTitle": "Дали сакате повторно да започнете со земање таблета?",
+  "restDurationRangeEditSheetRestDayLabel": "Ден на прекин",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Последен ден на прекинот",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Изберете последен ден на или по датумот на почеток на прекинот",
+  "restDurationRangeEditSheetSummary": "Прекин: {days} дена · повторно од {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
+  "pauseLastDateLimitBeforeNextPause": "Последен ден: пред {date} (прекин)",
+  "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
+  "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а таблетите пред избраниот број ќе бидат означени како земени.",
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
 }

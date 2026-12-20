@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nro 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nro {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Valitse taukotilan alkamispäivä",
-  "selectPauseEndDateAsResumeDate": "Päättymispäivä = jatka pillereitä",
-  "pauseResumeDateLimitIsToday": "Jatkamispäivä: viimeistään tänään",
-  "pauseResumeDateLimitBeforeNextPause": "Jatka viimeistään {date} (taukotila)",
   "pauseStartDate": "Taukotilan alkamispäivä",
-  "pauseEndDate": "Taukotilan päättymispäivä",
   "endPillSheet": "Pilleriliuska käytetty loppuun",
   "discardPillSheet": "Pilleriliuska poistettu",
   "takingTime": "Pillerin ottoaika",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Taukotila on jo käytössä",
   "aiGuideNotPausingTaking": "Et ole tällä hetkellä taukotilassa",
   "aiGuideResumeDateOutOfRange": "Et voi valita tätä päivää pillerin käytön jatkamispäiväksi",
-  "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?"
+  "aiGuideResumeTakingConfirmTitle": "Haluatko aloittaa pillerin ottamisen uudelleen?",
+  "restDurationRangeEditSheetRestDayLabel": "Taukotilan päivä",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Taukotilan viimeinen päivä",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Valitse viimeiseksi päiväksi taukotilan alkamispäivä tai sitä myöhäisempi päivä",
+  "restDurationRangeEditSheetSummary": "Taukotila: {days} päivää · jatko {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Viimeinen päivä: viimeistään eilen",
+  "pauseLastDateLimitBeforeNextPause": "Viimeinen päivä: ennen {date} (taukotila)",
+  "changePillNumberRemovesPauseDialogTitle": "Taukotilan merkinnät poistetaan",
+  "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja valittua numeroa edeltävät pillerit merkitään otetuiksi.",
+  "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda"
 }

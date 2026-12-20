@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "№ 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "№ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Выберыце дату пачатку прыпыну",
-  "selectPauseEndDateAsResumeDate": "Дата канца = аднаўленне прыёму",
-  "pauseResumeDateLimitIsToday": "Аднаўленне прыёму: да сёння",
-  "pauseResumeDateLimitBeforeNextPause": "Аднавіць да {date} (прыпын)",
   "pauseStartDate": "Дата пачатку прыпыну",
-  "pauseEndDate": "Дата заканчэння прыпыну",
   "endPillSheet": "Блістар скончыўся",
   "discardPillSheet": "Выдаліць блістар",
   "takingTime": "Час прыёму пігулкі",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "прыпын ужо дзейнічае",
   "aiGuideNotPausingTaking": "Зараз у вас няма прыпыну прыёму пігулак",
   "aiGuideResumeDateOutOfRange": "Гэтую дату нельга выбраць як запланаваную дату аднаўлення прыёму пігулак",
-  "aiGuideResumeTakingConfirmTitle": "Хочаце зноў пачаць прымаць пігулкі?"
+  "aiGuideResumeTakingConfirmTitle": "Хочаце зноў пачаць прымаць пігулкі?",
+  "restDurationRangeEditSheetRestDayLabel": "Дзень прыпыну",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Апошні дзень прыпыну",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Калі ласка, выберыце апошні дзень у дзень пачатку прыпыну або пазней",
+  "restDurationRangeEditSheetSummary": "Прыпын: {days} дзён · аднаўленне {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Апошні дзень: да ўчора",
+  "pauseLastDateLimitBeforeNextPause": "Апошні дзень: да {date} (прыпын)",
+  "changePillNumberRemovesPauseDialogTitle": "Запісы пра прыпынак будуць выдалены",
+  "changePillNumberRemovesPauseDialogBody": "Калі змяніць нумар пігулкі, усе зарэгістраваныя прыпынкі будуць выдалены, а пігулкі перад выбраным нумарам будуць адзначаны як прынятыя.",
+  "changePillNumberRemovesPauseDialogConfirm": "Выдаліць і змяніць"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} нөмір",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} нөмір",
   "selectPauseStartDate": "Қабылдаудағы кідіріс басталатын күнді таңдаңыз",
-  "selectPauseEndDateAsResumeDate": "Аяқталу күні = қайта қабылдау күні",
-  "pauseResumeDateLimitIsToday": "Қайта қабылдау күні: бүгінге дейін",
-  "pauseResumeDateLimitBeforeNextPause": "{date} дейін жалғастыру (кідіріс)",
   "pauseStartDate": "Қабылдаудағы кідіріс басталатын күн",
-  "pauseEndDate": "Қабылдаудағы кідіріс аяқталатын күн",
   "endPillSheet": "таблетка блистер аяқталды",
   "discardPillSheet": "таблетка блистер тастау",
   "takingTime": "Таблетканы қабылдау уақыты",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "кідіріс әлдеқашан басталған",
   "aiGuideNotPausingTaking": "Қазір таблетка қабылдауда кідіріс жоқ",
   "aiGuideResumeDateOutOfRange": "Бұл күнді таблетканы қайта қабылдауды бастайтын күн ретінде таңдай алмайсыз",
-  "aiGuideResumeTakingConfirmTitle": "Таблетканы қайта қабылдауды бастағыңыз келе ме?"
+  "aiGuideResumeTakingConfirmTitle": "Таблетканы қайта қабылдауды бастағыңыз келе ме?",
+  "restDurationRangeEditSheetRestDayLabel": "Кідіріс күні",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Кідірістің соңғы күні",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Соңғы күнді кідіріс басталатын күні немесе одан кейін таңдаңыз",
+  "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн · қайта қабылдау {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Соңғы күн: кешеге дейін",
+  "pauseLastDateLimitBeforeNextPause": "Соңғы күн: {date} алдында (кідіріс)",
+  "changePillNumberRemovesPauseDialogTitle": "Кідіріс жазбалары жойылады",
+  "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал таңдалған нөмірге дейінгі таблеткалар қабылданған деп белгіленеді.",
+  "changePillNumberRemovesPauseDialogConfirm": "Жойып, өзгерту"
 }

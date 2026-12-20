@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} номер",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} номер",
   "selectPauseStartDate": "Убактылуу токтотуу баштала турган күндү тандаңыз",
-  "selectPauseEndDateAsResumeDate": "Аяктоо күнү = кайра ичүү күнү",
-  "pauseResumeDateLimitIsToday": "Кайра ичүү күнү: бүгүнгө чейин",
-  "pauseResumeDateLimitBeforeNextPause": "{date} чейин улантуу (убактылуу токтотуу)",
   "pauseStartDate": "Убактылуу токтотуу башталган күн",
-  "pauseEndDate": "Убактылуу токтотуу аяктаган күн",
   "endPillSheet": "таблетка блистери бүттү",
   "discardPillSheet": "таблетка блистери ыргытуу",
   "takingTime": "Таблетка ичүү убактысы",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "убактылуу токтотуу мурунтан эле жүрүп жатат",
   "aiGuideNotPausingTaking": "Учурда таблетка ичүү убактылуу токтотуу абалында эмес",
   "aiGuideResumeDateOutOfRange": "Бул күндү таблетканы кайра иче баштай турган күн катары тандай албайсыз",
-  "aiGuideResumeTakingConfirmTitle": "Таблетканы кайра иче баштагыңыз келеби?"
+  "aiGuideResumeTakingConfirmTitle": "Таблетканы кайра иче баштагыңыз келеби?",
+  "restDurationRangeEditSheetRestDayLabel": "Убактылуу токтотуу күнү",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Убактылуу токтотуунун акыркы күнү",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Акыркы күндү токтотуу башталган күнү же андан кийин тандаңыз",
+  "restDurationRangeEditSheetSummary": "Убактылуу токтотуу: {days} күн · кайра ичүү {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Акыркы күн: кечээге чейин",
+  "pauseLastDateLimitBeforeNextPause": "Акыркы күн: {date} чейин (убактылуу токтотуу)",
+  "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
+  "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми тандалган номерге чейинки таблеткалар ичилген деп белгиленет.",
+  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
 }

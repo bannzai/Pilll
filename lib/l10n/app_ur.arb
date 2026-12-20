@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "نمبر 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "نمبر {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "گولی لینے میں توقف شروع ہونے کی تاریخ منتخب کریں",
-  "selectPauseEndDateAsResumeDate": "اختتامی تاریخ = دوبارہ گولی لینے کا دن",
-  "pauseResumeDateLimitIsToday": "دوبارہ گولی لینے کا دن: آج تک",
-  "pauseResumeDateLimitBeforeNextPause": "{date} تک دوبارہ شروع کریں (توقف)",
   "pauseStartDate": "توقف شروع ہونے کی تاریخ",
-  "pauseEndDate": "توقف ختم ہونے کی تاریخ",
   "endPillSheet": "گولیوں کی پٹی ختم ہو گئی",
   "discardPillSheet": "گولیوں کی پٹی ہٹا دی گئی",
   "takingTime": "گولی لینے کا وقت",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "توقف پہلے ہی جاری ہے",
   "aiGuideNotPausingTaking": "فی الحال گولیاں لینے میں توقف نہیں ہے",
   "aiGuideResumeDateOutOfRange": "گولی دوبارہ لینا شروع کرنے کے لیے یہ تاریخ منتخب نہیں کی جا سکتی",
-  "aiGuideResumeTakingConfirmTitle": "کیا آپ دوبارہ گولی لینا شروع کرنا چاہیں گی؟"
+  "aiGuideResumeTakingConfirmTitle": "کیا آپ دوبارہ گولی لینا شروع کرنا چاہیں گی؟",
+  "restDurationRangeEditSheetRestDayLabel": "توقف کا دن",
+  "restDurationRangeEditSheetLastPauseDateLabel": "توقف کا آخری دن",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "آخری دن کے طور پر توقف شروع ہونے کی تاریخ یا اس کے بعد کا دن منتخب کریں",
+  "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
+  "pauseLastDateLimitIsYesterday": "آخری دن: گزشتہ کل تک",
+  "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
+  "changePillNumberRemovesPauseDialogTitle": "توقف کے ریکارڈ حذف ہو جائیں گے",
+  "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں"
 }

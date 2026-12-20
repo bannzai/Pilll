@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Núm. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Núm. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Escolle a data de inicio da pausa na toma",
-  "selectPauseEndDateAsResumeDate": "Data final = retomar a pílula",
-  "pauseResumeDateLimitIsToday": "Retomar a toma: ata hoxe",
-  "pauseResumeDateLimitBeforeNextPause": "Retoma ata o {date} (pausa na toma)",
   "pauseStartDate": "Data de inicio da pausa na toma",
-  "pauseEndDate": "Data de fin da pausa na toma",
   "endPillSheet": "Blíster rematado",
   "discardPillSheet": "descartar o blíster",
   "takingTime": "Hora de tomar a pílula",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "A pausa na toma xa está en curso",
   "aiGuideNotPausingTaking": "Agora non estás nunha pausa na toma da pílula",
   "aiGuideResumeDateOutOfRange": "Non podes escoller esa data para volver tomar a pílula",
-  "aiGuideResumeTakingConfirmTitle": "Queres volver tomar a pílula?"
+  "aiGuideResumeTakingConfirmTitle": "Queres volver tomar a pílula?",
+  "restDurationRangeEditSheetRestDayLabel": "Día de pausa na toma",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Último día da pausa na toma",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Escolle un último día igual ou posterior á data de inicio da pausa na toma",
+  "restDurationRangeEditSheetSummary": "Pausa na toma: {days} días · retomar o {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Último día: ata onte",
+  "pauseLastDateLimitBeforeNextPause": "Último día: antes do {date} (pausa na toma)",
+  "changePillNumberRemovesPauseDialogTitle": "Eliminaranse os rexistros de pausa na toma",
+  "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar"
 }

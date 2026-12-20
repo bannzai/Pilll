@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Startdatum der Pillenpause auswählen",
-  "selectPauseEndDateAsResumeDate": "Enddatum = wieder Pille nehmen",
-  "pauseResumeDateLimitIsToday": "Wiederbeginn: bis heute",
-  "pauseResumeDateLimitBeforeNextPause": "Neustart bis {date} (Pillenpause)",
   "pauseStartDate": "Startdatum der Pillenpause",
-  "pauseEndDate": "Enddatum der Pillenpause",
   "endPillSheet": "Pillenblister aufgebraucht",
   "discardPillSheet": "Pillenblister gelöscht",
   "takingTime": "Einnahmezeit",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Deine Pillenpause läuft bereits",
   "aiGuideNotPausingTaking": "Du bist gerade nicht in einer Pillenpause",
   "aiGuideResumeDateOutOfRange": "Dieses Datum kannst du nicht für die geplante Wiederaufnahme der Pilleneinnahme auswählen",
-  "aiGuideResumeTakingConfirmTitle": "Möchtest du die Pille wieder einnehmen?"
+  "aiGuideResumeTakingConfirmTitle": "Möchtest du die Pille wieder einnehmen?",
+  "restDurationRangeEditSheetRestDayLabel": "Tag der Pillenpause",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Letzter Tag der Pillenpause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähle als letzten Tag bitte das Startdatum der Pillenpause oder ein späteres Datum",
+  "restDurationRangeEditSheetSummary": "Pillenpause: {days} Tage · Wiederbeginn am {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Letzter Tag: bis gestern",
+  "pauseLastDateLimitBeforeNextPause": "Letzter Tag: vor {date} (Pillenpause)",
+  "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern"
 }

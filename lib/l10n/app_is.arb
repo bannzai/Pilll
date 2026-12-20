@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Veldu upphafsdag pilluhlés",
-  "selectPauseEndDateAsResumeDate": "Lokadagur = byrja aftur á pillunni",
-  "pauseResumeDateLimitIsToday": "Hefja töku aftur: í síðasta lagi í dag",
-  "pauseResumeDateLimitBeforeNextPause": "Hefja aftur í síðasta lagi {date} (pilluhlé)",
   "pauseStartDate": "Upphafsdagur pilluhlés",
-  "pauseEndDate": "Lokadagur pilluhlés",
   "endPillSheet": "Notkun pilluspjalds lokið",
   "discardPillSheet": "Förgun pilluspjalds",
   "takingTime": "Tími til að taka pilluna",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Pilluhlé er þegar hafið",
   "aiGuideNotPausingTaking": "Þú ert ekki í pilluhléi núna",
   "aiGuideResumeDateOutOfRange": "Þú getur ekki valið þennan dag til að byrja aftur að taka pilluna",
-  "aiGuideResumeTakingConfirmTitle": "Viltu byrja að taka pilluna aftur?"
+  "aiGuideResumeTakingConfirmTitle": "Viltu byrja að taka pilluna aftur?",
+  "restDurationRangeEditSheetRestDayLabel": "Dagur í pilluhléi",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Síðasti dagur pilluhlés",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Veldu síðasta dag á upphafsdegi pilluhlés eða síðar",
+  "restDurationRangeEditSheetSummary": "Pilluhlé: {days} dagar · taka hafin aftur {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Síðasti dagur: í síðasta lagi í gær",
+  "pauseLastDateLimitBeforeNextPause": "Síðasti dagur: fyrir {date} (pilluhlé)",
+  "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
+  "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og pillurnar á undan valda númerinu merktar sem teknar.",
+  "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta"
 }

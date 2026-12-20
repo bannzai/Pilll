@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nambari 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nambari {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Tafadhali chagua tarehe ya kuanza kusitisha kumeza vidonge",
-  "selectPauseEndDateAsResumeDate": "Tarehe ya mwisho = kumeza tena",
-  "pauseResumeDateLimitIsToday": "Siku ya kuanza kumeza tena: hadi leo",
-  "pauseResumeDateLimitBeforeNextPause": "Endelea kufikia {date} (kusitisha)",
   "pauseStartDate": "Tarehe ya kuanza kusitisha kumeza vidonge",
-  "pauseEndDate": "Tarehe ya mwisho ya kusitisha kumeza vidonge",
   "endPillSheet": "Pakiti ya vidonge imeisha",
   "discardPillSheet": "Pakiti ya vidonge imetupwa",
   "takingTime": "Wakati wa kumeza kidonge",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "kusitisha kumeza kidonge tayari kunaendelea",
   "aiGuideNotPausingTaking": "Kwa sasa huna kipindi cha kusitisha kumeza vidonge",
   "aiGuideResumeDateOutOfRange": "Huwezi kuchagua tarehe hiyo ya kuanza tena kumeza kidonge",
-  "aiGuideResumeTakingConfirmTitle": "Ungependa kuanza kumeza kidonge tena?"
+  "aiGuideResumeTakingConfirmTitle": "Ungependa kuanza kumeza kidonge tena?",
+  "restDurationRangeEditSheetRestDayLabel": "Siku ya kusitisha",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Siku ya mwisho ya kusitisha",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Chagua siku ya mwisho katika tarehe ya kuanza kusitisha au baadaye",
+  "restDurationRangeEditSheetSummary": "Kusitisha: siku {days} · anza tena {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Siku ya mwisho: hadi jana",
+  "pauseLastDateLimitBeforeNextPause": "Siku ya mwisho: kabla ya {date} (kusitisha)",
+  "changePillNumberRemovesPauseDialogTitle": "Rekodi za kusitisha kumeza vidonge zitafutwa",
+  "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na vidonge vilivyo kabla ya nambari uliyochagua vitawekwa alama kuwa vimemezwa.",
+  "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "மாத்திரை எண் 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "மாத்திரை எண் {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "மாத்திரை எடுத்துக்கொள்வதை இடைநிறுத்தத் தொடங்கும் தேதியைத் தேர்ந்தெடுக்குங்கள்",
-  "selectPauseEndDateAsResumeDate": "முடிவு நாள் = மாத்திரை மீண்டும் தொடங்கும் நாள்",
-  "pauseResumeDateLimitIsToday": "மீண்டும் மாத்திரை எடுக்கும் நாள்: இன்று வரை",
-  "pauseResumeDateLimitBeforeNextPause": "{date}க்குள் தொடங்குங்கள் (இடைநிறுத்தம்)",
   "pauseStartDate": "இடைநிறுத்தம் தொடங்கும் தேதி",
-  "pauseEndDate": "இடைநிறுத்தம் முடியும் தேதி",
   "endPillSheet": "மாத்திரை அட்டை முடிந்தது",
   "discardPillSheet": "மாத்திரை அட்டை நீக்கப்பட்டது",
   "takingTime": "மாத்திரை எடுத்துக்கொள்ளும் நேரம்",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "மாத்திரை உட்கொள்வதை இடைநிறுத்தும் காலம் ஏற்கனவே நடந்து கொண்டிருக்கிறது",
   "aiGuideNotPausingTaking": "இப்போது மாத்திரை உட்கொள்வதை இடைநிறுத்தவில்லை",
   "aiGuideResumeDateOutOfRange": "மாத்திரையை மீண்டும் எடுத்துக்கொள்ளத் தொடங்கும் நாளாக இந்தத் தேதியைத் தேர்ந்தெடுக்க முடியாது",
-  "aiGuideResumeTakingConfirmTitle": "மீண்டும் மாத்திரை எடுத்துக்கொள்ளத் தொடங்க விரும்புகிறீர்களா?"
+  "aiGuideResumeTakingConfirmTitle": "மீண்டும் மாத்திரை எடுத்துக்கொள்ளத் தொடங்க விரும்புகிறீர்களா?",
+  "restDurationRangeEditSheetRestDayLabel": "இடைநிறுத்த நாள்",
+  "restDurationRangeEditSheetLastPauseDateLabel": "இடைநிறுத்தத்தின் கடைசி நாள்",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "இடைநிறுத்தம் தொடங்கும் தேதி அல்லது அதற்குப் பிந்தைய நாளைக் கடைசி நாளாகத் தேர்ந்தெடுக்கவும்",
+  "restDurationRangeEditSheetSummary": "இடைநிறுத்தம்: {days} நாட்கள் · {resumeDate} முதல் மீண்டும்",
+  "pauseLastDateLimitIsYesterday": "கடைசி நாள்: நேற்று வரை",
+  "pauseLastDateLimitBeforeNextPause": "கடைசி நாள்: {date}க்கு முன் (இடைநிறுத்தம்)",
+  "changePillNumberRemovesPauseDialogTitle": "இடைநிறுத்தப் பதிவுகள் நீக்கப்படும்",
+  "changePillNumberRemovesPauseDialogBody": "மாத்திரை எண்ணை மாற்றினால், பதிவுசெய்த அனைத்து இடைநிறுத்தங்களும் நீக்கப்படும், தேர்ந்தெடுத்த எண்ணுக்கு முந்தைய மாத்திரைகள் உட்கொண்டதாகக் குறிக்கப்படும்.",
+  "changePillNumberRemovesPauseDialogConfirm": "நீக்கி மாற்றுங்கள்"
 }

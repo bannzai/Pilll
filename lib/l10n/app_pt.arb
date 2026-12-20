@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nº 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nº {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Escolha a data de início da interrupção",
-  "selectPauseEndDateAsResumeDate": "Data final = retomar a pílula",
-  "pauseResumeDateLimitIsToday": "Retomar a pílula: até hoje",
-  "pauseResumeDateLimitBeforeNextPause": "Retome até {date} (interrupção)",
   "pauseStartDate": "Data de início da interrupção",
-  "pauseEndDate": "Data de término da interrupção",
   "endPillSheet": "Cartela finalizada",
   "discardPillSheet": "Cartela descartada",
   "takingTime": "Horário de uso",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "A interrupção já está em andamento",
   "aiGuideNotPausingTaking": "Você não está em uma interrupção do uso da pílula no momento",
   "aiGuideResumeDateOutOfRange": "Você não pode escolher essa data para voltar a tomar a pílula",
-  "aiGuideResumeTakingConfirmTitle": "Quer voltar a tomar a pílula?"
+  "aiGuideResumeTakingConfirmTitle": "Quer voltar a tomar a pílula?",
+  "restDurationRangeEditSheetRestDayLabel": "Dia de interrupção",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Último dia de interrupção",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Escolha um último dia igual ou posterior à data de início da interrupção",
+  "restDurationRangeEditSheetSummary": "Interrupção: {days} dias · retomada em {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Último dia: até ontem",
+  "pauseLastDateLimitBeforeNextPause": "Último dia: antes de {date} (interrupção)",
+  "changePillNumberRemovesPauseDialogTitle": "Os registros de interrupção serão excluídos",
+  "changePillNumberRemovesPauseDialogBody": "Se você alterar o número da pílula, todas as interrupções registradas serão excluídas e as pílulas anteriores ao número escolhido serão marcadas como tomadas.",
+  "changePillNumberRemovesPauseDialogConfirm": "Excluir e alterar"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber}. zk.",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}.→{afterDisplayNumberSettingEndPillNumber}. pilula",
   "selectPauseStartDate": "Aukeratu etenaldiaren hasiera-data",
-  "selectPauseEndDateAsResumeDate": "Amaiera = pilula berriz hartzea",
-  "pauseResumeDateLimitIsToday": "Berriz hartzeko eguna: gaur arte",
-  "pauseResumeDateLimitBeforeNextPause": "Berriz hasi {date}rako (etenaldi)",
   "pauseStartDate": "Etenaldiaren hasiera-data",
-  "pauseEndDate": "Etenaldiaren amaiera-data",
   "endPillSheet": "Pilula-blisterra amaituta",
   "discardPillSheet": "Pilula-blisterra ezabatuta",
   "takingTime": "Pilula hartzeko ordua",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Etenaldi bat martxan dago jada",
   "aiGuideNotPausingTaking": "Une honetan ez zaude pilulak hartzeko etenaldi batean",
   "aiGuideResumeDateOutOfRange": "Ezin duzu data hori aukeratu pilula berriro hartzen hasteko",
-  "aiGuideResumeTakingConfirmTitle": "Pilula berriro hartzen hasi nahi duzu?"
+  "aiGuideResumeTakingConfirmTitle": "Pilula berriro hartzen hasi nahi duzu?",
+  "restDurationRangeEditSheetRestDayLabel": "Etenaldiko eguna",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Etenaldiaren azken eguna",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Aukeratu etenaldiaren hasiera-data edo geroagoko egun bat azken egun gisa",
+  "restDurationRangeEditSheetSummary": "Etenaldia: {days} egun · berriz {resumeDate}(e)tik",
+  "pauseLastDateLimitIsYesterday": "Azken eguna: atzo arte",
+  "pauseLastDateLimitBeforeNextPause": "Azken eguna: {date} baino lehen (etenaldi)",
+  "changePillNumberRemovesPauseDialogTitle": "Etenaldien erregistroak ezabatuko dira",
+  "changePillNumberRemovesPauseDialogBody": "Pilula-zenbakia aldatzen baduzu, erregistratutako etenaldi guztiak ezabatuko dira, eta aukeratutako zenbakiaren aurreko pilulak hartutako gisa markatuko dira.",
+  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu"
 }

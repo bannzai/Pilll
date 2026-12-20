@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nombor 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nombor {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Sila pilih tarikh mula jeda pengambilan pil",
-  "selectPauseEndDateAsResumeDate": "Tarikh tamat = mula makan pil semula",
-  "pauseResumeDateLimitIsToday": "Mula semula: selewatnya hari ini",
-  "pauseResumeDateLimitBeforeNextPause": "Sambung selewat {date} (jeda pengambilan pil)",
   "pauseStartDate": "Tarikh mula jeda pengambilan pil",
-  "pauseEndDate": "Tarikh tamat jeda pengambilan pil",
   "endPillSheet": "Pek pil tamat",
   "discardPillSheet": "Pek pil dibuang",
   "takingTime": "Masa mengambil pil",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "jeda pengambilan pil sudah berlangsung",
   "aiGuideNotPausingTaking": "Anda tidak berada dalam jeda pengambilan pil buat masa ini",
   "aiGuideResumeDateOutOfRange": "Tarikh ini tidak boleh dipilih untuk mula mengambil pil semula",
-  "aiGuideResumeTakingConfirmTitle": "Ingin mula mengambil pil semula?"
+  "aiGuideResumeTakingConfirmTitle": "Ingin mula mengambil pil semula?",
+  "restDurationRangeEditSheetRestDayLabel": "Hari jeda pengambilan pil",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Hari terakhir jeda pengambilan pil",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Sila pilih hari terakhir pada atau selepas tarikh mula jeda",
+  "restDurationRangeEditSheetSummary": "Jeda pengambilan pil: {days} hari · mula semula {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Hari terakhir: selewatnya semalam",
+  "pauseLastDateLimitBeforeNextPause": "Hari terakhir: sebelum {date} (jeda pengambilan pil)",
+  "changePillNumberRemovesPauseDialogTitle": "Rekod jeda pengambilan pil akan dipadam",
+  "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan pil sebelum nombor yang dipilih akan ditandakan sebagai sudah diambil.",
+  "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar"
 }

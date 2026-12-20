@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} নম্বৰ",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber} নম্বৰ",
   "selectPauseStartDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ কৰাৰ তাৰিখ বাছক",
-  "selectPauseEndDateAsResumeDate": "শেষৰ দিন = পুনৰ বড়ি খোৱাৰ দিন",
-  "pauseResumeDateLimitIsToday": "পুনৰ খোৱাৰ দিন: আজিলৈকে",
-  "pauseResumeDateLimitBeforeNextPause": "{date}ৰ ভিতৰত পুনৰ খাওক (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
   "pauseStartDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ তাৰিখ",
-  "pauseEndDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ কৰাৰ শেষ তাৰিখ",
   "endPillSheet": "পিলৰ ষ্ট্ৰিপ শেষ হৈছে",
   "discardPillSheet": "পিলৰ ষ্ট্ৰিপ বাতিল",
   "takingTime": "পিল খোৱাৰ সময়",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "বড়ি খোৱা সাময়িকভাৱে বন্ধ ইতিমধ্যে চলি আছে",
   "aiGuideNotPausingTaking": "আপুনি এতিয়া বড়ি খোৱা সাময়িকভাৱে বন্ধ অৱস্থাত নাই",
   "aiGuideResumeDateOutOfRange": "পুনৰ বড়ি খাবলৈ আৰম্ভ কৰাৰ তাৰিখ হিচাপে সেই তাৰিখটো বাছিব নোৱাৰি",
-  "aiGuideResumeTakingConfirmTitle": "আপুনি পুনৰ পিল খাবলৈ আৰম্ভ কৰিব বিচাৰেনে?"
+  "aiGuideResumeTakingConfirmTitle": "আপুনি পুনৰ পিল খাবলৈ আৰম্ভ কৰিব বিচাৰেনে?",
+  "restDurationRangeEditSheetRestDayLabel": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ দিন",
+  "restDurationRangeEditSheetLastPauseDateLabel": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ শেষ দিন",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "বড়ি খোৱা সাময়িকভাৱে বন্ধ আৰম্ভ হোৱাৰ দিন বা তাৰ পিছৰ এটা দিন শেষ দিন হিচাপে বাছনি কৰক",
+  "restDurationRangeEditSheetSummary": "বড়ি খোৱা সাময়িকভাৱে বন্ধ: {days} দিন · {resumeDate}ৰ পৰা পুনৰ খোৱা",
+  "pauseLastDateLimitIsYesterday": "শেষ দিন: কালিলৈকে",
+  "pauseLastDateLimitBeforeNextPause": "শেষ দিন: {date}ৰ আগলৈকে (বড়ি খোৱা সাময়িকভাৱে বন্ধ)",
+  "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
+  "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বাছনি কৰা নম্বৰৰ আগৰ বড়িবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
+  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক"
 }

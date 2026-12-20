@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Nr. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Wähl s Startdatum vo de Iinahmepause",
-  "selectPauseEndDateAsResumeDate": "Änddatum = wieder Pille näh",
-  "pauseResumeDateLimitIsToday": "Wider iinäh: bis hüt",
-  "pauseResumeDateLimitBeforeNextPause": "Witer bis {date} (Iinahmepause)",
   "pauseStartDate": "Startdatum vo de Iinahmepause",
-  "pauseEndDate": "Änddatum vo de Iinahmepause",
   "endPillSheet": "Pilleblister isch fertig",
   "discardPillSheet": "Pilleblister glöscht",
   "takingTime": "Iinahmziit",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Dini Iinahmepause lauft scho",
   "aiGuideNotPausingTaking": "Du bisch grad nöd i de Iinahmepause",
   "aiGuideResumeDateOutOfRange": "Das Datum chasch nöd uswähle, zum wider mit de Pille aafange",
-  "aiGuideResumeTakingConfirmTitle": "Wotsch d Pille wieder iinäh?"
+  "aiGuideResumeTakingConfirmTitle": "Wotsch d Pille wieder iinäh?",
+  "restDurationRangeEditSheetRestDayLabel": "Tag vo de Iinahmepause",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Letschte Tag vo de Iinahmepause",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Wähl als letschte Tag s Startdatum vo de Iinahmepause oder es spöters Datum",
+  "restDurationRangeEditSheetSummary": "Iinahmepause: {days} Täg · Widerbeginn am {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Letschte Tag: bis geschter",
+  "pauseLastDateLimitBeforeNextPause": "Letschte Tag: vor em {date} (Iinahmepause)",
+  "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
+  "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
+  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere"
 }

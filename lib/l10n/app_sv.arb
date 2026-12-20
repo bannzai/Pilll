@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "nr 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Nr {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Välj startdatum för pausen",
-  "selectPauseEndDateAsResumeDate": "Slutdatum = börja ta p-piller igen",
-  "pauseResumeDateLimitIsToday": "Börja ta igen: senast i dag",
-  "pauseResumeDateLimitBeforeNextPause": "Återuppta senast {date} (paus)",
   "pauseStartDate": "Startdatum för pausen",
-  "pauseEndDate": "Slutdatum för pausen",
   "endPillSheet": "Avslutad p-pillerkarta",
   "discardPillSheet": "Borttagen p-pillerkarta",
   "takingTime": "Intagstid",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "Din paus pågår redan",
   "aiGuideNotPausingTaking": "Du har ingen pågående paus i tablettintaget",
   "aiGuideResumeDateOutOfRange": "Du kan inte välja det datumet för att börja ta p-piller igen",
-  "aiGuideResumeTakingConfirmTitle": "Vill du börja ta p-pillret igen?"
+  "aiGuideResumeTakingConfirmTitle": "Vill du börja ta p-pillret igen?",
+  "restDurationRangeEditSheetRestDayLabel": "Pausdag",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Sista dag i pausen",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Välj en sista dag på eller efter pausens startdatum",
+  "restDurationRangeEditSheetSummary": "Paus: {days} dagar · börja igen {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Sista dag: senast i går",
+  "pauseLastDateLimitBeforeNextPause": "Sista dag: före {date} (paus)",
+  "changePillNumberRemovesPauseDialogTitle": "Dina pauser raderas",
+  "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och tabletterna före det valda numret markeras som tagna.",
+  "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra"
 }

@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "מס׳ 1←{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "מס׳ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "בחירת תאריך התחלה של השהיית נטילה",
-  "selectPauseEndDateAsResumeDate": "תאריך סיום = חזרה לנטילה",
-  "pauseResumeDateLimitIsToday": "יום חידוש הנטילה: עד היום",
-  "pauseResumeDateLimitBeforeNextPause": "חידוש נטילה עד {date} (השהיית נטילה)",
   "pauseStartDate": "תאריך תחילת השהיית נטילה",
-  "pauseEndDate": "תאריך סיום השהיית נטילה",
   "endPillSheet": "חפיסת הגלולות הסתיימה",
   "discardPillSheet": "מחיקת חפיסת הגלולות",
   "takingTime": "שעת נטילת הגלולה",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "השהיית נטילה כבר פעילה",
   "aiGuideNotPausingTaking": "אין כרגע השהיית נטילה",
   "aiGuideResumeDateOutOfRange": "אי אפשר לבחור בתאריך הזה לחידוש נטילת הגלולה",
-  "aiGuideResumeTakingConfirmTitle": "לחדש את נטילת הגלולה?"
+  "aiGuideResumeTakingConfirmTitle": "לחדש את נטילת הגלולה?",
+  "restDurationRangeEditSheetRestDayLabel": "יום של השהיית נטילה",
+  "restDurationRangeEditSheetLastPauseDateLabel": "היום האחרון של השהיית הנטילה",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "יש לבחור יום אחרון בתאריך תחילת השהיית הנטילה או אחריו",
+  "restDurationRangeEditSheetSummary": "השהיית נטילה: {days} ימים · חידוש ב־{resumeDate}",
+  "pauseLastDateLimitIsYesterday": "יום אחרון: עד אתמול",
+  "pauseLastDateLimitBeforeNextPause": "יום אחרון: לפני {date} (השהיית נטילה)",
+  "changePillNumberRemovesPauseDialogTitle": "רישומי השהיית הנטילה יימחקו",
+  "changePillNumberRemovesPauseDialogBody": "אם תשני את מספר הגלולה, כל ההשהיות הרשומות יימחקו, והגלולות שלפני המספר שבחרת יסומנו כנלקחו.",
+  "changePillNumberRemovesPauseDialogConfirm": "מחיקה ושינוי"
 }

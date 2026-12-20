@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→núm. {afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→núm. {afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Tria la data d'inici de la pausa",
-  "selectPauseEndDateAsResumeDate": "Data final = reprendre la píndola",
-  "pauseResumeDateLimitIsToday": "Reprendre la píndola: fins avui",
-  "pauseResumeDateLimitBeforeNextPause": "Reprèn fins al {date} (pausa)",
   "pauseStartDate": "Data d’inici de la pausa",
-  "pauseEndDate": "Data de finalització de la pausa",
   "endPillSheet": "Blíster acabat",
   "discardPillSheet": "Blíster descartat",
   "takingTime": "Hora de prendre la píndola",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "La pausa ja està en curs",
   "aiGuideNotPausingTaking": "Ara no estàs en una pausa de la presa de la píndola",
   "aiGuideResumeDateOutOfRange": "No pots triar aquesta data per tornar a prendre la píndola",
-  "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?"
+  "aiGuideResumeTakingConfirmTitle": "Vols tornar a prendre la píndola?",
+  "restDurationRangeEditSheetRestDayLabel": "Dia de pausa",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Últim dia de pausa",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Tria un últim dia igual o posterior a la data d’inici de la pausa",
+  "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
+  "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)",
+  "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
+  "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
+  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
 }

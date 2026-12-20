@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "ਗੋਲੀ ਨੰਬਰ 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "ਗੋਲੀ ਨੰਬਰ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਤਾਰੀਖ ਚੁਣੋ",
-  "selectPauseEndDateAsResumeDate": "ਆਖਰੀ ਤਾਰੀਖ = ਮੁੜ ਗੋਲੀ ਲੈਣ ਦਾ ਦਿਨ",
-  "pauseResumeDateLimitIsToday": "ਮੁੜ ਗੋਲੀ ਲੈਣ ਦਾ ਦਿਨ: ਅੱਜ ਤੱਕ",
-  "pauseResumeDateLimitBeforeNextPause": "{date} ਤੱਕ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
   "pauseStartDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ",
-  "pauseEndDate": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਖ਼ਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ",
   "endPillSheet": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਖ਼ਤਮ ਹੋ ਗਈ",
   "discardPillSheet": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਰੱਦ ਕੀਤੀ ਗਈ",
   "takingTime": "ਗੋਲੀ ਲੈਣ ਦਾ ਸਮਾਂ",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਪਹਿਲਾਂ ਹੀ ਚੱਲ ਰਹੀ ਹੈ",
   "aiGuideNotPausingTaking": "ਤੁਸੀਂ ਇਸ ਵੇਲੇ ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ 'ਤੇ ਨਹੀਂ ਹੋ",
   "aiGuideResumeDateOutOfRange": "ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨ ਦੀ ਤਾਰੀਖ ਵਜੋਂ ਇਹ ਤਾਰੀਖ ਨਹੀਂ ਚੁਣੀ ਜਾ ਸਕਦੀ",
-  "aiGuideResumeTakingConfirmTitle": "ਕੀ ਤੁਸੀਂ ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?"
+  "aiGuideResumeTakingConfirmTitle": "ਕੀ ਤੁਸੀਂ ਗੋਲੀ ਮੁੜ ਲੈਣੀ ਸ਼ੁਰੂ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+  "restDurationRangeEditSheetRestDayLabel": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦਾ ਦਿਨ",
+  "restDurationRangeEditSheetLastPauseDateLabel": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦਾ ਆਖਰੀ ਦਿਨ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ਛੁੱਟੀ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਦਾ ਦਿਨ ਆਖਰੀ ਦਿਨ ਵਜੋਂ ਚੁਣੋ",
+  "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ · {resumeDate} ਤੋਂ ਮੁੜ",
+  "pauseLastDateLimitIsYesterday": "ਆਖਰੀ ਦਿਨ: ਕੱਲ੍ਹ ਤੱਕ",
+  "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
+  "changePillNumberRemovesPauseDialogTitle": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦੇ ਰਿਕਾਰਡ ਮਿਟ ਜਾਣਗੇ",
+  "changePillNumberRemovesPauseDialogBody": "ਗੋਲੀ ਨੰਬਰ ਬਦਲਣ 'ਤੇ, ਦਰਜ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਛੁੱਟੀਆਂ ਮਿਟ ਜਾਣਗੀਆਂ ਅਤੇ ਚੁਣੇ ਗਏ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਗੋਲੀਆਂ ਲਈਆਂ ਗਈਆਂ ਵਜੋਂ ਦਰਜ ਹੋਣਗੀਆਂ।",
+  "changePillNumberRemovesPauseDialogConfirm": "ਮਿਟਾਓ ਅਤੇ ਬਦਲੋ"
 }

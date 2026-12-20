@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} നമ്പർ",
   "beforeEndToAfterDisplayNumberEndPillNumber": "നമ്പർ {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "താൽക്കാലികമായി നിർത്തുന്ന കാലയളവിന്റെ ആരംഭ തീയതി തിരഞ്ഞെടുക്കൂ",
-  "selectPauseEndDateAsResumeDate": "അവസാന ദിവസം = വീണ്ടും കഴിക്കുന്ന ദിവസം",
-  "pauseResumeDateLimitIsToday": "വീണ്ടും ഗുളിക കഴിക്കുന്ന ദിവസം: ഇന്നുവരെ",
-  "pauseResumeDateLimitBeforeNextPause": "{date}നകം വീണ്ടും തുടങ്ങൂ (താൽക്കാലികമായി നിർത്തൽ)",
   "pauseStartDate": "താൽക്കാലികമായി നിർത്തുന്ന കാലയളവിന്റെ ആരംഭ തീയതി",
-  "pauseEndDate": "താൽക്കാലികമായി നിർത്തുന്ന അവസാന തീയതി",
   "endPillSheet": "ഗുളിക സ്ട്രിപ്പ് തീർന്നു",
   "discardPillSheet": "ഗുളിക സ്ട്രിപ്പ് നീക്കം ചെയ്തു",
   "takingTime": "ഗുളിക കഴിച്ച സമയം",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "താൽക്കാലികമായി നിർത്തൽ ഇതിനകം തുടരുകയാണ്",
   "aiGuideNotPausingTaking": "ഇപ്പോൾ ഗുളിക കഴിക്കുന്നത് താൽക്കാലികമായി നിർത്തിയിട്ടില്ല",
   "aiGuideResumeDateOutOfRange": "ഗുളിക വീണ്ടും കഴിക്കാൻ തുടങ്ങുന്ന തീയതിയായി ഈ തീയതി തിരഞ്ഞെടുക്കാനാവില്ല",
-  "aiGuideResumeTakingConfirmTitle": "വീണ്ടും ഗുളിക കഴിക്കാൻ തുടങ്ങണോ?"
+  "aiGuideResumeTakingConfirmTitle": "വീണ്ടും ഗുളിക കഴിക്കാൻ തുടങ്ങണോ?",
+  "restDurationRangeEditSheetRestDayLabel": "താൽക്കാലികമായി നിർത്തിയ ദിവസം",
+  "restDurationRangeEditSheetLastPauseDateLabel": "താൽക്കാലികമായി നിർത്തുന്നതിന്റെ അവസാന ദിവസം",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ആരംഭ തീയതിയോ അതിനു ശേഷമുള്ള ദിവസമോ അവസാന ദിവസമായി തിരഞ്ഞെടുക്കുക",
+  "restDurationRangeEditSheetSummary": "താൽക്കാലികമായി നിർത്തൽ: {days} ദിവസം · {resumeDate} മുതൽ വീണ്ടും",
+  "pauseLastDateLimitIsYesterday": "അവസാന ദിവസം: ഇന്നലെ വരെ",
+  "pauseLastDateLimitBeforeNextPause": "അവസാന ദിവസം: {date}ന് മുമ്പ് (താൽക്കാലികമായി നിർത്തൽ)",
+  "changePillNumberRemovesPauseDialogTitle": "താൽക്കാലികമായി നിർത്തിയതിന്റെ രേഖകൾ ഇല്ലാതാകും",
+  "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, തിരഞ്ഞെടുത്ത നമ്പറിന് മുമ്പുള്ള ഗുളികകൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
+  "changePillNumberRemovesPauseDialogConfirm": "ഇല്ലാതാക്കി മാറ്റുക"
 }

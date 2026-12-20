@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "ಸಂ. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "ಸಂ. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "ಮಾತ್ರೆ ವಿರಾಮ ಆರಂಭಿಸುವ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-  "selectPauseEndDateAsResumeDate": "ಕೊನೆಯ ದಿನ = ಮಾತ್ರೆ ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳುವ ದಿನ",
-  "pauseResumeDateLimitIsToday": "ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳುವ ದಿನ: ಇಂದಿನವರೆಗೆ",
-  "pauseResumeDateLimitBeforeNextPause": "{date}ರೊಳಗೆ ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಿ (ಮಾತ್ರೆ ವಿರಾಮ)",
   "pauseStartDate": "ಮಾತ್ರೆ ವಿರಾಮ ಆರಂಭದ ದಿನಾಂಕ",
-  "pauseEndDate": "ಮಾತ್ರೆ ವಿರಾಮ ಅಂತ್ಯದ ದಿನಾಂಕ",
   "endPillSheet": "ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಮುಗಿದಿದೆ",
   "discardPillSheet": "ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
   "takingTime": "ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳುವ ಸಮಯ",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "ಮಾತ್ರೆ ವಿರಾಮ ಈಗಾಗಲೇ ಜಾರಿಯಲ್ಲಿದೆ",
   "aiGuideNotPausingTaking": "ನೀವು ಈಗ ಮಾತ್ರೆ ವಿರಾಮದಲ್ಲಿಲ್ಲ",
   "aiGuideResumeDateOutOfRange": "ಮಾತ್ರೆಗಳನ್ನು ಮತ್ತೆ ತೆಗೆದುಕೊಳ್ಳಲು ಆರಂಭಿಸುವ ದಿನವಾಗಿ ಈ ದಿನಾಂಕವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ",
-  "aiGuideResumeTakingConfirmTitle": "ನೀವು ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಪ್ರಾರಂಭಿಸಲು ಬಯಸುವಿರಾ?"
+  "aiGuideResumeTakingConfirmTitle": "ನೀವು ಮತ್ತೆ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲು ಪ್ರಾರಂಭಿಸಲು ಬಯಸುವಿರಾ?",
+  "restDurationRangeEditSheetRestDayLabel": "ಮಾತ್ರೆ ವಿರಾಮದ ದಿನ",
+  "restDurationRangeEditSheetLastPauseDateLabel": "ಮಾತ್ರೆ ವಿರಾಮದ ಕೊನೆಯ ದಿನ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "ವಿರಾಮ ಆರಂಭದ ದಿನಾಂಕ ಅಥವಾ ಅದರ ನಂತರದ ದಿನವನ್ನು ಕೊನೆಯ ದಿನವಾಗಿ ಆರಿಸಿ",
+  "restDurationRangeEditSheetSummary": "ಮಾತ್ರೆ ವಿರಾಮ: {days} ದಿನಗಳು · {resumeDate} ರಿಂದ ಮತ್ತೆ",
+  "pauseLastDateLimitIsYesterday": "ಕೊನೆಯ ದಿನ: ನಿನ್ನೆಯವರೆಗೆ",
+  "pauseLastDateLimitBeforeNextPause": "ಕೊನೆಯ ದಿನ: {date}ರ ಮೊದಲು (ಮಾತ್ರೆ ವಿರಾಮ)",
+  "changePillNumberRemovesPauseDialogTitle": "ಮಾತ್ರೆ ವಿರಾಮದ ದಾಖಲೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ",
+  "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆಯ ಹಿಂದಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
+  "changePillNumberRemovesPauseDialogConfirm": "ಅಳಿಸಿ ಬದಲಾಯಿಸಿ"
 }

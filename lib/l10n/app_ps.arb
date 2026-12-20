@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "1→{afterDisplayNumberSettingEndPillNumber} شمېره",
   "beforeEndToAfterDisplayNumberEndPillNumber": "شمېره {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "د لنډمهاله درول د پیل نېټه وټاکئ",
-  "selectPauseEndDateAsResumeDate": "د پای نېټه = د ګولۍ بیا پیل",
-  "pauseResumeDateLimitIsToday": "د بیا اخیستلو ورځ: تر نن پورې",
-  "pauseResumeDateLimitBeforeNextPause": "تر {date} پورې بیا پیل (لنډمهاله درول)",
   "pauseStartDate": "د لنډمهاله درول د پیل نېټه",
-  "pauseEndDate": "د لنډمهاله درول پای نېټه",
   "endPillSheet": "د ګولیو پاڼه پای ته ورسېده",
   "discardPillSheet": "د ګولیو پاڼې لرې کول",
   "takingTime": "د ګولۍ اخیستلو وخت",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "لنډمهاله درول لا دمخه روان دي",
   "aiGuideNotPausingTaking": "اوس د ګولیو اخیستل په لنډمهاله درول کې نه دي",
   "aiGuideResumeDateOutOfRange": "دا نېټه د ګولۍ د بیا پیلولو لپاره نشئ ټاکلی",
-  "aiGuideResumeTakingConfirmTitle": "ایا غواړئ چې د ګولۍ اخیستل بیا پیل کړئ؟"
+  "aiGuideResumeTakingConfirmTitle": "ایا غواړئ چې د ګولۍ اخیستل بیا پیل کړئ؟",
+  "restDurationRangeEditSheetRestDayLabel": "د لنډمهاله درول ورځ",
+  "restDurationRangeEditSheetLastPauseDateLabel": "د لنډمهاله درول وروستۍ ورځ",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "وروستۍ ورځ د درول د پیل په نېټه یا تر هغې وروسته وټاکئ",
+  "restDurationRangeEditSheetSummary": "لنډمهاله درول: {days} ورځې · له {resumeDate} څخه بیا",
+  "pauseLastDateLimitIsYesterday": "وروستۍ ورځ: تر پرون پورې",
+  "pauseLastDateLimitBeforeNextPause": "وروستۍ ورځ: له {date} مخکې (لنډمهاله درول)",
+  "changePillNumberRemovesPauseDialogTitle": "د لنډمهاله درولو ثبتونه به ړنګ شي",
+  "changePillNumberRemovesPauseDialogBody": "که د ګولۍ شمېر بدل کړئ، ټول ثبت شوي درولونه به ړنګ شي او له ټاکل شوي شمېر مخکې ګولۍ به د خوړل شویو په توګه ثبت شي.",
+  "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ"
 }

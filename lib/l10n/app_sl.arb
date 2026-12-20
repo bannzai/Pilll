@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "Št. 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "Št. {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "Izbira datuma začetka prekinitve jemanja tablet",
-  "selectPauseEndDateAsResumeDate": "Konec = spet jemanje",
-  "pauseResumeDateLimitIsToday": "Ponovni začetek jemanja: do danes",
-  "pauseResumeDateLimitBeforeNextPause": "Ponovno jemanje do {date} (prekinitev)",
   "pauseStartDate": "Datum začetka prekinitve jemanja tablet",
-  "pauseEndDate": "Datum konca prekinitve jemanja tablet",
   "endPillSheet": "Ploščica je porabljena",
   "discardPillSheet": "Ploščica zavržena",
   "takingTime": "Čas za jemanje tablete",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "prekinitev jemanja že poteka",
   "aiGuideNotPausingTaking": "Jemanje tablet trenutno ni prekinjeno",
   "aiGuideResumeDateOutOfRange": "Tega datuma ni mogoče izbrati za načrtovani ponovni začetek jemanja tabletke",
-  "aiGuideResumeTakingConfirmTitle": "Želite znova začeti jemati tabletke?"
+  "aiGuideResumeTakingConfirmTitle": "Želite znova začeti jemati tabletke?",
+  "restDurationRangeEditSheetRestDayLabel": "Dan prekinitve",
+  "restDurationRangeEditSheetLastPauseDateLabel": "Zadnji dan prekinitve",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "Izberite zadnji dan na datum začetka prekinitve ali pozneje",
+  "restDurationRangeEditSheetSummary": "Prekinitev: {days} dni · znova od {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "Zadnji dan: do včeraj",
+  "pauseLastDateLimitBeforeNextPause": "Zadnji dan: pred {date} (prekinitev)",
+  "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekinitvi jemanja bodo izbrisani",
+  "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, tablete pred izbrano številko pa bodo označene kot vzete.",
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni"
 }

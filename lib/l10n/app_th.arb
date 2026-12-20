@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "หมายเลข 1→{afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "หมายเลข {beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "เลือกวันที่เริ่มหยุดกินยาชั่วคราว",
-  "selectPauseEndDateAsResumeDate": "วันสิ้นสุด = วันกลับมาทานยา",
-  "pauseResumeDateLimitIsToday": "วันเริ่มทานยาอีกครั้ง: ไม่เกินวันนี้",
-  "pauseResumeDateLimitBeforeNextPause": "กลับมาทานภายใน {date} (หยุดกินยาชั่วคราว)",
   "pauseStartDate": "วันที่เริ่มหยุดกินยาชั่วคราว",
-  "pauseEndDate": "วันที่สิ้นสุดการหยุดกินยาชั่วคราว",
   "endPillSheet": "แผงยาหมดแล้ว",
   "discardPillSheet": "ทิ้งแผงยา",
   "takingTime": "เวลาทานยา",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "กำลังหยุดกินยาชั่วคราวอยู่แล้วค่ะ",
   "aiGuideNotPausingTaking": "ขณะนี้ไม่ได้อยู่ในช่วงหยุดกินยาชั่วคราวค่ะ",
   "aiGuideResumeDateOutOfRange": "ไม่สามารถเลือกวันที่นี้เป็นวันที่จะกลับมาทานยาได้ค่ะ",
-  "aiGuideResumeTakingConfirmTitle": "ต้องการกลับมาทานยาอีกครั้งไหมคะ"
+  "aiGuideResumeTakingConfirmTitle": "ต้องการกลับมาทานยาอีกครั้งไหมคะ",
+  "restDurationRangeEditSheetRestDayLabel": "วันหยุดกินยาชั่วคราว",
+  "restDurationRangeEditSheetLastPauseDateLabel": "วันสุดท้ายของการหยุดกินยาชั่วคราว",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "โปรดเลือกวันสุดท้ายในวันที่เริ่มหยุดหรือหลังจากนั้น",
+  "restDurationRangeEditSheetSummary": "หยุดกินยาชั่วคราว {days} วัน · ทานต่อ {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "วันสุดท้าย: ไม่เกินเมื่อวาน",
+  "pauseLastDateLimitBeforeNextPause": "วันสุดท้าย: ก่อน {date} (หยุดกินยาชั่วคราว)",
+  "changePillNumberRemovesPauseDialogTitle": "บันทึกการหยุดกินยาชั่วคราวจะถูกลบ",
+  "changePillNumberRemovesPauseDialogBody": "หากเปลี่ยนหมายเลขเม็ดยา การหยุดที่ลงทะเบียนไว้ทั้งหมดจะถูกลบ และเม็ดยาก่อนหมายเลขที่เลือกจะถูกบันทึกว่ากินแล้ว",
+  "changePillNumberRemovesPauseDialogConfirm": "ลบและเปลี่ยน"
 }

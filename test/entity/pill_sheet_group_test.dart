@@ -6004,7 +6004,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1枚目: 1-15, 休薬後1-13 (計28)
         // 2枚目: 14-41 (計28)
         expect(numbers.sublist(0, 28), [
@@ -6093,7 +6095,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 服用お休みが終わっていない場合は番号リセットは起きない
         expect(numbers, [
           1,
@@ -6199,7 +6203,9 @@ void main() {
           ),
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1枚目: 1-28
         // 2枚目: 1-28 (endPillNumberで1にリセット)
         expect(numbers.sublist(0, 28), [
@@ -6319,7 +6325,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         expect(numbers.length, 84); // 28 * 3
         // 1枚目: 1-28
         expect(numbers.sublist(0, 28), List.generate(28, (i) => i + 1));
@@ -6390,7 +6398,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1枚目: 1-28
         expect(numbers.sublist(0, 28), List.generate(28, (i) => i + 1));
         // 2枚目: 休薬開始は2020-10-05、終了は2020-10-08
@@ -6645,7 +6655,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1枚目（21錠タイプ、ただしtotalCount=28）: 1-28
         expect(numbers.sublist(0, 28), List.generate(28, (i) => i + 1));
         // 2枚目（28錠タイプ）: 29-56
@@ -6698,7 +6710,9 @@ void main() {
           ),
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 10から始まり、リセットなく連続増加
         // 1枚目: 10-37
         expect(numbers.sublist(0, 28), List.generate(28, (i) => i + 10));
@@ -6750,7 +6764,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 9/1-9/7: 1-7 (7日間)
         // 9/8-9/10: 休薬期間（スキップ）
         // 9/11: 休薬終了日なので1にリセット
@@ -6821,7 +6837,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1枚目: 9/1-9/14で14日、休薬後9/18にリセット、9/18-9/28で11日
         expect(numbers.sublist(0, 14), List.generate(14, (i) => i + 1));
         expect(numbers[14], 1); // 休薬終了後リセット
@@ -6994,7 +7012,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // pillsheet_24_0はtotalCount=24なので24番まで
         expect(numbers.length, 24);
         expect(numbers, List.generate(24, (i) => i + 1));
@@ -7027,7 +7047,9 @@ void main() {
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // pillsheet_24_rest_4はtotalCount=28なので28番まで
         expect(numbers.length, 28);
         expect(numbers, List.generate(28, (i) => i + 1));
@@ -7121,7 +7143,9 @@ void main() {
           ),
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 5から始まり、28個連続
         expect(numbers, List.generate(28, (i) => i + 5));
       });
@@ -7157,7 +7181,9 @@ void main() {
           ),
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         // 1から21まで、その後1から7まで
         expect(numbers, [
           ...List.generate(21, (i) => i + 1),
@@ -7193,7 +7219,9 @@ void main() {
           displayNumberSetting: null,
         );
 
-        final numbers = pillSheetGroup.pillNumbersForCyclicSequential.map((e) => e.number).toList();
+        final numbers = pillSheetGroup.pillNumbersForCyclicSequential
+            .map((e) => e.number)
+            .toList();
         expect(numbers, List.generate(28, (i) => i + 1));
       });
     });
@@ -12528,7 +12556,8 @@ void main() {
         );
 
         // 引数でcyclicSequentialを指定すると連続番号が返る
-        final resultSequential = pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
+        final resultSequential =
+            pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
           pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
           targetDate: DateTime.parse("2020-09-29"),
           estimatedEventCausingDate: DateTime.parse("2020-10-15"),
@@ -12645,7 +12674,8 @@ void main() {
         );
 
         // 2回目の休薬期間終了日（9/18）は番号1から再開
-        final resultAfterSecondRest = pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
+        final resultAfterSecondRest =
+            pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
           pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
           targetDate: DateTime.parse("2020-09-18"),
           estimatedEventCausingDate: DateTime.parse("2020-09-25"),
@@ -12653,7 +12683,8 @@ void main() {
         expect(resultAfterSecondRest, 1);
 
         // 1回目の休薬期間終了日（9/8）も番号1から再開
-        final resultAfterFirstRest = pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
+        final resultAfterFirstRest =
+            pillSheetGroup.pillNumberWithoutDateOrZeroFromDate(
           pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
           targetDate: DateTime.parse("2020-09-08"),
           estimatedEventCausingDate: DateTime.parse("2020-09-25"),
@@ -12900,7 +12931,9 @@ void main() {
       }
     });
 
-    group("pillNumberInPillSheet == 0 で displayNumberSetting.beginPillNumber が 10 の場合", () {
+    group(
+        "pillNumberInPillSheet == 0 で displayNumberSetting.beginPillNumber が 10 の場合",
+        () {
       // 未服用の番号は「最初の表示番号の 1 つ前」なので、開始番号を使う sequential / cyclicSequential では 9、物理番号を使う number / date では 0 になる
 
       /// 開始番号 10 で未服用の 28 錠 v1 ピルシート 1 枚のグループを、指定した表示モードで作る
@@ -12925,11 +12958,15 @@ void main() {
           ],
           createdAt: now(),
           pillSheetAppearanceMode: mode,
-          displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+          displayNumberSetting:
+              const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
         );
       }
 
-      for (final mode in [PillSheetAppearanceMode.sequential, PillSheetAppearanceMode.cyclicSequential]) {
+      for (final mode in [
+        PillSheetAppearanceMode.sequential,
+        PillSheetAppearanceMode.cyclicSequential
+      ]) {
         test("${mode.name} モードで開始番号の 1 つ前の 9 を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
@@ -12948,7 +12985,10 @@ void main() {
         });
       }
 
-      for (final mode in [PillSheetAppearanceMode.number, PillSheetAppearanceMode.date]) {
+      for (final mode in [
+        PillSheetAppearanceMode.number,
+        PillSheetAppearanceMode.date
+      ]) {
         test("${mode.name} モードでは開始番号に関わらず 0 を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
@@ -12980,7 +13020,8 @@ void main() {
             pillSheets: [],
             createdAt: now(),
             pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
-            displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10),
           ).pillNumberWithoutDateOrZero(
             pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
             pageIndex: 0,
@@ -12990,7 +13031,9 @@ void main() {
         );
       });
 
-      test("beginPillNumber が 1 の場合は sequential モードでも 0 を返す (開始番号 1 のグループの表示は変わらない)", () {
+      test(
+          "beginPillNumber が 1 の場合は sequential モードでも 0 を返す (開始番号 1 のグループの表示は変わらない)",
+          () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
         when(
@@ -12999,7 +13042,10 @@ void main() {
 
         expect(
           pillSheetGroup(mode: PillSheetAppearanceMode.sequential)
-              .copyWith(displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 1))
+              .copyWith(
+                  displayNumberSetting:
+                      const PillSheetGroupDisplayNumberSetting(
+                          beginPillNumber: 1))
               .pillNumberWithoutDateOrZero(
                 pillSheetAppearanceMode: PillSheetAppearanceMode.sequential,
                 pageIndex: 0,
@@ -18817,7 +18863,8 @@ void main() {
         );
 
         /// 2026-11-07 開始で服用記録の無い、[restDurations] を持つ pillsheet_28_0 のピルシート 1 枚のグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
-        PillSheetGroup notTakenPillSheetGroup({required bool isV2, required List<RestDuration> restDurations}) {
+        PillSheetGroup notTakenPillSheetGroup(
+            {required bool isV2, required List<RestDuration> restDurations}) {
           final beginDate = DateTime.parse("2026-11-07");
           return PillSheetGroup(
             pillSheetIDs: ["sheet_id1"],
@@ -18857,13 +18904,19 @@ void main() {
             test("終了済みの服用お休みの終了日が今日より前なら、今日ではなく服用お休みの終了日を返す", () {
               final mockTodayRepository = MockTodayService();
               todayRepository = mockTodayRepository;
-              when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-09"));
+              when(mockTodayRepository.now())
+                  .thenReturn(DateTime.parse("2026-11-09"));
 
-              final pillSheetGroup = notTakenPillSheetGroup(isV2: isV2, restDurations: [finishedRestDuration]);
+              final pillSheetGroup = notTakenPillSheetGroup(
+                  isV2: isV2, restDurations: [finishedRestDuration]);
               // 今日 (11/9) から始めると、終了日 (11/8) との間に服用記録も服用お休みも無い日ができる
-              expect(pillSheetGroup.availableRestDurationBeginDate, DateTime.parse("2026-11-08"));
+              expect(pillSheetGroup.availableRestDurationBeginDate,
+                  DateTime.parse("2026-11-08"));
               expect(
-                pillSheetGroup.overlapsOtherRestDuration(beginDate: pillSheetGroup.availableRestDurationBeginDate, endDate: null, excludingRestDuration: null),
+                pillSheetGroup.overlapsOtherRestDuration(
+                    beginDate: pillSheetGroup.availableRestDurationBeginDate,
+                    endDate: null,
+                    excludingRestDuration: null),
                 isFalse,
               );
             });
@@ -18871,10 +18924,13 @@ void main() {
             test("終了済みの服用お休みの終了日が今日なら、今日を返す", () {
               final mockTodayRepository = MockTodayService();
               todayRepository = mockTodayRepository;
-              when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-08"));
+              when(mockTodayRepository.now())
+                  .thenReturn(DateTime.parse("2026-11-08"));
 
               expect(
-                notTakenPillSheetGroup(isV2: isV2, restDurations: [finishedRestDuration]).availableRestDurationBeginDate,
+                notTakenPillSheetGroup(
+                        isV2: isV2, restDurations: [finishedRestDuration])
+                    .availableRestDurationBeginDate,
                 DateTime.parse("2026-11-08"),
               );
             });
@@ -18882,10 +18938,12 @@ void main() {
             test("終了済みの服用お休みが無ければ、今日を返す", () {
               final mockTodayRepository = MockTodayService();
               todayRepository = mockTodayRepository;
-              when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-09"));
+              when(mockTodayRepository.now())
+                  .thenReturn(DateTime.parse("2026-11-09"));
 
               expect(
-                notTakenPillSheetGroup(isV2: isV2, restDurations: []).availableRestDurationBeginDate,
+                notTakenPillSheetGroup(isV2: isV2, restDurations: [])
+                    .availableRestDurationBeginDate,
                 DateTime.parse("2026-11-09"),
               );
             });
@@ -18895,7 +18953,8 @@ void main() {
 
       group("全錠服用完了したピルシートの次の、服用記録の無いピルシートの場合", () {
         /// 2026-10-01 開始で 10/28 まで全錠服用した 1 枚目と、10/29 開始で服用記録の無い、[restDurations] を持つ 2 枚目の pillsheet_28_0 のグループを返す
-        PillSheetGroup pillSheetGroup({required List<RestDuration> restDurations}) {
+        PillSheetGroup pillSheetGroup(
+            {required List<RestDuration> restDurations}) {
           return PillSheetGroup(
             pillSheetIDs: ["sheet_id1", "sheet_id2"],
             pillSheets: [
@@ -18924,7 +18983,8 @@ void main() {
         test("1枚目の最終服用日より後に終了した服用お休みがあれば、今日ではなく服用お休みの終了日を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-09"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-11-09"));
 
           expect(
             pillSheetGroup(
@@ -18944,9 +19004,12 @@ void main() {
         test("終了済みの服用お休みが無ければ、今日を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-09"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-11-09"));
 
-          expect(pillSheetGroup(restDurations: []).availableRestDurationBeginDate, DateTime.parse("2026-11-09"));
+          expect(
+              pillSheetGroup(restDurations: []).availableRestDurationBeginDate,
+              DateTime.parse("2026-11-09"));
         });
       });
     });
@@ -19351,7 +19414,8 @@ void main() {
         // 不具合の再現ケース: lastTakenDateが休薬開始の前日のまま止まっていても、終了日は今日まで選択できる
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19382,7 +19446,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-20"),
         );
       });
@@ -19390,7 +19455,8 @@ void main() {
       test("既存の終了日が今日より後（服用再開予定日がある服用お休み中）の場合は今日の上限を適用せず、開始日の365日後を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19422,7 +19488,8 @@ void main() {
 
         // 2020/9/15 + 365日 = 2021/9/15
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2021-09-15"),
         );
       });
@@ -19430,7 +19497,8 @@ void main() {
       test("境界値テスト：既存の終了日が今日と同日の場合は終了済みなので今日を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19461,7 +19529,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-20"),
         );
       });
@@ -19469,7 +19538,8 @@ void main() {
       test("服用再開後に服用記録がある場合はlastTakenDateの翌日を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19501,7 +19571,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           lastTakenDate.addDays(1),
         );
       });
@@ -19509,7 +19580,8 @@ void main() {
       test("年をまたぐ服用お休み期間の場合も今日を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2021-01-03"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2021-01-03"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19540,7 +19612,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2021-01-03"),
         );
       });
@@ -19552,7 +19625,8 @@ void main() {
         // today()まで上限を広げると後続期間と重複するため、後続の開始日で打ち切る
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19591,7 +19665,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-15"),
         );
       });
@@ -19599,7 +19674,8 @@ void main() {
       test("後続の開始日がtoday()より後の場合は打ち切られずtoday()を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19638,7 +19714,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-20"),
         );
       });
@@ -19648,7 +19725,8 @@ void main() {
       test("今日の上限を適用せず、開始日の365日後を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19679,7 +19757,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2021-09-15"),
         );
       });
@@ -19688,7 +19767,8 @@ void main() {
         // 変更対象(9/5-9/25の予定)が服用お休み中でも、後続(9/30開始)と重ならない日までにする
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-20"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19727,7 +19807,8 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-30"),
         );
       });
@@ -19737,7 +19818,8 @@ void main() {
       test("休薬開始可能日・既存の終了日・今日がすべて同じ日の場合はその日を返す", () {
         final mockTodayRepository = MockTodayService();
         todayRepository = mockTodayRepository;
-        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-15"));
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-15"));
 
         const sheetType = PillSheetType.pillsheet_28_0;
         final restDuration = RestDuration(
@@ -19768,14 +19850,15 @@ void main() {
         );
 
         expect(
-          pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
+          pillSheetGroup.availableRestDurationEndDate(
+              restDuration: restDuration),
           DateTime.parse("2020-09-15"),
         );
       });
     });
   });
 
-  group("#availableRestDurationEndDateHelpText", () {
+  group("#availableRestDurationLastPauseDateLimitText", () {
     PillSheetGroup pillSheetGroupWith({
       required DateTime lastTakenDate,
       required List<RestDuration> restDurations,
@@ -19811,7 +19894,7 @@ void main() {
       endDate: DateTime.parse("2020-09-07"),
     );
 
-    test("後続の服用お休み期間で打ち切られる場合は服用再開日が次のお休みの開始日までの文言を返す", () {
+    test("後続の服用お休み期間で打ち切られる場合は服用お休み最終日が次のお休みの開始日の前日までの文言を返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19829,12 +19912,14 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
-        "服用再開日は次のお休み（9/15〜）まで",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: finishedRestDuration),
+        "服用お休み最終日は次のお休み（9/15〜）の前日まで",
       );
     });
 
-    test("服用再開予定日がある服用お休み中でも後続の服用お休み期間で打ち切られる場合は服用再開日が次のお休みの開始日までの文言を返す", () {
+    test("服用再開予定日がある服用お休み中でも後続の服用お休み期間で打ち切られる場合は服用お休み最終日が次のお休みの開始日の前日までの文言を返す",
+        () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19859,12 +19944,13 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: plannedRestDuration),
-        "服用再開日は次のお休み（12/1〜）まで",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: plannedRestDuration),
+        "服用お休み最終日は次のお休み（12/1〜）の前日まで",
       );
     });
 
-    test("終了済みの期間で今日が上限の場合は服用再開日は今日までの文言を返す", () {
+    test("終了済みの期間で今日が上限の場合は服用お休み最終日は昨日までの文言を返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19875,12 +19961,13 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
-        "服用再開日は今日まで",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: finishedRestDuration),
+        "服用お休み最終日は昨日まで",
       );
     });
 
-    test("後続の服用お休み期間の開始日が今日より後の場合は打ち切られないので服用再開日は今日までの文言を返す", () {
+    test("後続の服用お休み期間の開始日が今日より後の場合は打ち切られないので服用お休み最終日は昨日までの文言を返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19898,12 +19985,13 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
-        "服用再開日は今日まで",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: finishedRestDuration),
+        "服用お休み最終日は昨日まで",
       );
     });
 
-    test("終了済みの期間で最終服用日の翌日が今日より後の場合は今日が上限ではないので終了日が服用再開日であることを伝える文言を返す", () {
+    test("終了済みの期間で最終服用日の翌日が今日より後の場合は今日が上限ではないので理由は無くnullを返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19914,12 +20002,13 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: finishedRestDuration),
-        "終了日は服用を再開する日を選択",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: finishedRestDuration),
+        isNull,
       );
     });
 
-    test("服用再開予定日がある服用お休み中で開始日の365日後が上限の場合は終了日が服用再開日であることを伝える文言を返す", () {
+    test("服用再開予定日がある服用お休み中で開始日の365日後が上限の場合は理由は無くnullを返す", () {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-20"));
@@ -19936,8 +20025,9 @@ void main() {
       );
 
       expect(
-        pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: plannedRestDuration),
-        "終了日は服用を再開する日を選択",
+        pillSheetGroup.availableRestDurationLastPauseDateLimitText(
+            restDuration: plannedRestDuration),
+        isNull,
       );
     });
   });
@@ -20790,7 +20880,8 @@ void main() {
 
     test("終了日の無い期間が、終了済みの服用お休み期間の終了日より前に始まると重なる", () {
       expect(
-        pillSheetGroup(restDurations: [finishedRestDuration]).overlapsOtherRestDuration(
+        pillSheetGroup(restDurations: [finishedRestDuration])
+            .overlapsOtherRestDuration(
           beginDate: DateTime.parse("2026-10-28"),
           endDate: null,
           excludingRestDuration: null,
@@ -20801,7 +20892,8 @@ void main() {
 
     test("終了日の無い期間が、終了済みの服用お休み期間の終了日と同じ日に始まると重ならない", () {
       expect(
-        pillSheetGroup(restDurations: [finishedRestDuration]).overlapsOtherRestDuration(
+        pillSheetGroup(restDurations: [finishedRestDuration])
+            .overlapsOtherRestDuration(
           beginDate: DateTime.parse("2026-10-29"),
           endDate: null,
           excludingRestDuration: null,
@@ -20818,7 +20910,8 @@ void main() {
         createdDate: DateTime.parse("2026-10-29"),
       );
       expect(
-        pillSheetGroup(restDurations: [activeRestDuration]).overlapsOtherRestDuration(
+        pillSheetGroup(restDurations: [activeRestDuration])
+            .overlapsOtherRestDuration(
           beginDate: DateTime.parse("2026-10-26"),
           endDate: DateTime.parse("2026-10-29"),
           excludingRestDuration: null,
@@ -20829,7 +20922,8 @@ void main() {
 
     test("変更対象として除外した服用お休み期間とは重ならない", () {
       expect(
-        pillSheetGroup(restDurations: [finishedRestDuration]).overlapsOtherRestDuration(
+        pillSheetGroup(restDurations: [finishedRestDuration])
+            .overlapsOtherRestDuration(
           beginDate: DateTime.parse("2026-10-26"),
           endDate: DateTime.parse("2026-10-30"),
           excludingRestDuration: finishedRestDuration,
@@ -20846,7 +20940,8 @@ void main() {
         createdDate: DateTime.parse("2026-10-27"),
       );
       expect(
-        pillSheetGroup(restDurations: [zeroDayRestDuration]).overlapsOtherRestDuration(
+        pillSheetGroup(restDurations: [zeroDayRestDuration])
+            .overlapsOtherRestDuration(
           beginDate: DateTime.parse("2026-10-26"),
           endDate: null,
           excludingRestDuration: null,
@@ -20877,7 +20972,8 @@ void main() {
     );
 
     /// 2026-10-13 開始で 10/25 まで服用済みの、[restDurations] を持つ pillsheet_28_0 のピルシート 1 枚のグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
-    PillSheetGroup pillSheetGroup({required bool isV2, required List<RestDuration> restDurations}) {
+    PillSheetGroup pillSheetGroup(
+        {required bool isV2, required List<RestDuration> restDurations}) {
       final beginDate = DateTime.parse("2026-10-13");
       final lastTakenDate = DateTime.parse("2026-10-25");
       return PillSheetGroup(
@@ -20918,11 +21014,13 @@ void main() {
         test("変更対象の終了済みの服用お休みを除外すると、その終了日ではなくlastTakenDateの翌日を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-10-30"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-10-30"));
 
           expect(
             pillSheetGroup(isV2: isV2, restDurations: [finishedRestDuration])
-                .availableRestDurationBeginDateExcluding(excludingRestDuration: finishedRestDuration),
+                .availableRestDurationBeginDateExcluding(
+                    excludingRestDuration: finishedRestDuration),
             DateTime.parse("2026-10-26"),
           );
         });
@@ -20930,11 +21028,15 @@ void main() {
         test("変更対象より前に間に服用記録の無い日がある後続の終了済みの服用お休みがあっても、その終了日までは進めない", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-13"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-11-13"));
 
           expect(
-            pillSheetGroup(isV2: isV2, restDurations: [finishedRestDuration, laterFinishedRestDuration])
-                .availableRestDurationBeginDateExcluding(excludingRestDuration: finishedRestDuration),
+            pillSheetGroup(isV2: isV2, restDurations: [
+              finishedRestDuration,
+              laterFinishedRestDuration
+            ]).availableRestDurationBeginDateExcluding(
+                excludingRestDuration: finishedRestDuration),
             DateTime.parse("2026-10-26"),
           );
         });
@@ -20942,11 +21044,16 @@ void main() {
         test("最後の服用日の翌日を含む服用お休みの終了日と次の服用お休みの開始日が同じ日なら、次の服用お休みの終了日まで進める", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-13"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-11-13"));
 
           expect(
-            pillSheetGroup(isV2: isV2, restDurations: [finishedRestDuration, adjacentFinishedRestDuration, laterFinishedRestDuration])
-                .availableRestDurationBeginDateExcluding(excludingRestDuration: laterFinishedRestDuration),
+            pillSheetGroup(isV2: isV2, restDurations: [
+              finishedRestDuration,
+              adjacentFinishedRestDuration,
+              laterFinishedRestDuration
+            ]).availableRestDurationBeginDateExcluding(
+                excludingRestDuration: laterFinishedRestDuration),
             DateTime.parse("2026-11-01"),
           );
         });
@@ -21010,12 +21117,17 @@ void main() {
         test("終了日の無い服用お休みを追加しても後続の服用お休みと重ならないように、最も遅い終了日を返す", () {
           final mockTodayRepository = MockTodayService();
           todayRepository = mockTodayRepository;
-          when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-11-13"));
+          when(mockTodayRepository.now())
+              .thenReturn(DateTime.parse("2026-11-13"));
 
           final group = pillSheetGroup(isV2: isV2);
-          expect(group.availableRestDurationBeginDate, DateTime.parse("2026-11-12"));
+          expect(group.availableRestDurationBeginDate,
+              DateTime.parse("2026-11-12"));
           expect(
-            group.overlapsOtherRestDuration(beginDate: group.availableRestDurationBeginDate, endDate: null, excludingRestDuration: null),
+            group.overlapsOtherRestDuration(
+                beginDate: group.availableRestDurationBeginDate,
+                endDate: null,
+                excludingRestDuration: null),
             isFalse,
           );
         });
@@ -21029,13 +21141,17 @@ void main() {
     });
     test("始まりの番号が無い設定の時は 1", () {
       expect(
-        firstCyclicSequentialPillNumber(displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 7)),
+        firstCyclicSequentialPillNumber(
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(endPillNumber: 7)),
         1,
       );
     });
     test("始まりの番号が 10 の時は 10", () {
       expect(
-        firstCyclicSequentialPillNumber(displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
+        firstCyclicSequentialPillNumber(
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
         10,
       );
     });
@@ -21043,23 +21159,35 @@ void main() {
 
   group("#nextCyclicSequentialPillNumber", () {
     test("表示番号の設定が無い時は 28 の次が 29 になり、1 に戻らない", () {
-      expect(nextCyclicSequentialPillNumber(previousPillNumber: 28, displayNumberSetting: null), 29);
+      expect(
+          nextCyclicSequentialPillNumber(
+              previousPillNumber: 28, displayNumberSetting: null),
+          29);
     });
     test("終わりの番号が無い設定の時は 1 に戻らない", () {
       expect(
-        nextCyclicSequentialPillNumber(previousPillNumber: 37, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
+        nextCyclicSequentialPillNumber(
+            previousPillNumber: 37,
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(beginPillNumber: 10)),
         38,
       );
     });
     test("終わりの番号 28 の 1 つ前の 27 の次は 28", () {
       expect(
-        nextCyclicSequentialPillNumber(previousPillNumber: 27, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
+        nextCyclicSequentialPillNumber(
+            previousPillNumber: 27,
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
         28,
       );
     });
     test("終わりの番号 28 の次は 1 に戻る", () {
       expect(
-        nextCyclicSequentialPillNumber(previousPillNumber: 28, displayNumberSetting: const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
+        nextCyclicSequentialPillNumber(
+            previousPillNumber: 28,
+            displayNumberSetting:
+                const PillSheetGroupDisplayNumberSetting(endPillNumber: 28)),
         1,
       );
     });

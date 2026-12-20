@@ -106,11 +106,7 @@
   "oneToAfterDisplayNumberEndPillNumber": "الأرقام من 1 إلى {afterDisplayNumberSettingEndPillNumber}",
   "beforeEndToAfterDisplayNumberEndPillNumber": "{beforeEndPillNumber}→{afterDisplayNumberSettingEndPillNumber}",
   "selectPauseStartDate": "اختيار تاريخ بدء إيقاف تناول الحبوب",
-  "selectPauseEndDateAsResumeDate": "تاريخ الانتهاء = استئناف الحبوب",
-  "pauseResumeDateLimitIsToday": "يوم استئناف الحبوب: حتى اليوم",
-  "pauseResumeDateLimitBeforeNextPause": "استئناف التناول بحلول {date} (إيقاف تناول الحبوب)",
   "pauseStartDate": "تاريخ بدء إيقاف تناول الحبوب",
-  "pauseEndDate": "تاريخ انتهاء إيقاف تناول الحبوب",
   "endPillSheet": "انتهى شريط الحبوب",
   "discardPillSheet": "التخلص من شريط الحبوب",
   "takingTime": "وقت تناول الحبة",
@@ -605,5 +601,14 @@
   "aiGuideAlreadyPausingTaking": "إيقاف تناول الحبوب جارٍ بالفعل",
   "aiGuideNotPausingTaking": "أنتِ لستِ الآن في فترة إيقاف تناول الحبوب",
   "aiGuideResumeDateOutOfRange": "لا يمكنكِ اختيار هذا التاريخ موعدًا لاستئناف تناول الحبوب",
-  "aiGuideResumeTakingConfirmTitle": "هل ترغبين في استئناف تناول الحبوب؟"
+  "aiGuideResumeTakingConfirmTitle": "هل ترغبين في استئناف تناول الحبوب؟",
+  "restDurationRangeEditSheetRestDayLabel": "يوم إيقاف تناول الحبوب",
+  "restDurationRangeEditSheetLastPauseDateLabel": "آخر يوم في إيقاف تناول الحبوب",
+  "restDurationRangeEditSheetLastPauseDateBeforeBeginDate": "يرجى اختيار آخر يوم في تاريخ بدء إيقاف تناول الحبوب أو بعده",
+  "restDurationRangeEditSheetSummary": "إيقاف تناول الحبوب: {days} أيام · الاستئناف في {resumeDate}",
+  "pauseLastDateLimitIsYesterday": "آخر يوم: حتى الأمس",
+  "pauseLastDateLimitBeforeNextPause": "آخر يوم: قبل {date} (إيقاف تناول الحبوب)",
+  "changePillNumberRemovesPauseDialogTitle": "سيتم حذف سجلات إيقاف تناول الحبوب",
+  "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الحبوب التي تسبق الرقم المختار على أنها تم تناولها.",
+  "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير"
 }
