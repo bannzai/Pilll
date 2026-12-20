@@ -24,7 +24,7 @@
 
 ## 導線
 
-1. お知らせバー常設: `lib/features/record/components/announcement_bar/components/lifetime_offer.dart`。残り時間を毎秒カウントダウン表示し、表示期限を過ぎると自動で消える（閉じるボタンはない）。非プレミアム・非トライアル側の分岐では純広告（`PilllAdsAnnouncementBar`）の配信中はそちらが優先される（意図した優先順位）。運営の付与の期限内だけは、割引の期限表示・ピルシート終了・純広告より先に出す（下の「運営が特定の利用者にオファーを出す」）
+1. お知らせバー常設: `lib/features/record/components/announcement_bar/components/lifetime_offer.dart`。残り時間を毎秒カウントダウン表示し、表示期限を過ぎると自動で消える（閉じるボタンはない）。非プレミアム・非トライアル側の分岐では純広告（`PilllAdsAnnouncementBar`）の配信中はそちらが優先される（意図した優先順位）。運営の付与の期限内の順序は、下の「運営が特定の利用者にオファーを出す」に書く
 2. 起動時自動モーダル: `lib/features/root/resolver/show_lifetime_offer_on_app_launch.dart`。周期番号付きキー（`lifetimeOfferAutoModalShownKey`）で周期ごとに1回のみ。起動時ペイウォール（`ShowPaywallOnAppLaunch`）と同一起動で重ならないよう制御する
 
 ## 運営が特定の利用者にオファーを出す
