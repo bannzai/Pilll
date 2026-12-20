@@ -2755,6 +2755,8 @@ void main() {
       DateTime? lifetimeOfferEntitlementExpirationDate,
       FakeTick? fakeTick,
       int? usageDays,
+      DateTime? pillSheetBeginDate,
+      PilllAds? pilllAds,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2026, 7, 3);
@@ -2765,7 +2767,9 @@ void main() {
       var pillSheet = PillSheet.create(
         PillSheetType.pillsheet_21,
         lastTakenDate: mockToday,
-        beginDate: mockToday.subtract(const Duration(days: 10)),
+        // 10日前に始めた21錠のシートは今日を含み、ピルシート終了の表示 (EndedPillSheet) にならないため
+        beginDate:
+            pillSheetBeginDate ?? mockToday.subtract(const Duration(days: 10)),
         pillTakenCount: 1,
       );
       final pillSheetGroup = PillSheetGroup(
@@ -2792,6 +2796,7 @@ void main() {
             userProvider.overrideWith((ref) => Stream.value(user)),
             isLinkedProvider.overrideWithValue(true),
             isJaLocaleProvider.overrideWithValue(true),
+            pilllAdsProvider.overrideWith((ref) => Stream.value(pilllAds)),
             sharedPreferencesProvider.overrideWith(
               (ref) => sharedPreferences,
             ),
@@ -2918,6 +2923,90 @@ void main() {
           find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
           findsOneWidget,
         );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsNothing,
+        );
+      });
+    });
+
+    group('運営が付与した買い切りオファーの期限内で、ほかのバーの表示条件も満たす利用者', () {
+      // トライアルも割引の期限も終わった利用者。利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final userAfterDiscountDeadline = User(
+        isPremium: false,
+        trialDeadlineDate: DateTime(2026, 5, 1),
+        beginTrialDate: DateTime(2026, 4, 1),
+        discountEntitlementDeadlineDate: DateTime(2026, 5, 5),
+      );
+
+      testWidgets('ピルシートが終了していても、ピルシート終了の表示より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userAfterDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+          // 40日前に始めた21錠のシートは今日を含まず、activePillSheet が null になる
+          pillSheetBeginDate:
+              DateTime(2026, 7, 3).subtract(const Duration(days: 40)),
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is EndedPillSheet),
+          findsNothing,
+        );
+      });
+
+      testWidgets('純広告の配信中でも、純広告より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userAfterDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+          pilllAds: PilllAds(
+            pilllAdID: null,
+            description: 'これは広告用のテキスト',
+            destinationURL: 'https://github.com/bannzai',
+            // 今日 2026-07-03 を含む配信期間
+            startDateTime: DateTime(2026, 7, 1),
+            endDateTime: DateTime(2026, 7, 10, 23, 59, 59),
+            hexColor: '#111111',
+            imageURL: null,
+          ),
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is PilllAdsAnnouncementBar),
+          findsNothing,
+        );
+      });
+
+      testWidgets('トライアル中は、付与の期限内でも買い切りオファーのバーを表示しない',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          // トライアルの期限 2026-07-20 が今日 2026-07-03 より後のためトライアル中
+          user: User(
+            isPremium: false,
+            trialDeadlineDate: DateTime(2026, 7, 20),
+            beginTrialDate: DateTime(2026, 6, 20),
+          ),
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+        );
+
         expect(
           find.byWidgetPredicate(
               (widget) => widget is LifetimeOfferAnnouncementBar),
