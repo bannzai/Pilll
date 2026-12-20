@@ -10,12 +10,14 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/features/ai_guide/ai_guide_proposal.dart';
 import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/features/inquiry/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/begin_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/end_manual_rest_duration.dart';
 import 'package:pilll/features/settings/today_pill_number/page.dart';
 import 'package:pilll/native/ai_guide.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// やりたい操作を文章で書くと、端末内の言語モデルが内容を読み取り、既存の入力画面・確認ダイアログを読み取った値で開くページ。
 /// このページでは保存しない。保存は、開いた先の画面で利用者が確定した時に、その画面の既存の処理が行う
@@ -158,11 +160,48 @@ class AIGuidePage extends HookConsumerWidget {
                           }
                         },
                 ),
+                // 読み取れなかった・当てはめられなかった時に、文章での入力では答えられない疑問を、よくある質問かお問い合わせで解決できるようにする
+                if (invalidMessage.value != null) ...[
+                  const SizedBox(height: 24),
+                  const AIGuideHelpButtons(),
+                ],
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// 文章から操作を読み取れなかった時に出す、よくある質問とお問い合わせへのボタン
+class AIGuideHelpButtons extends StatelessWidget {
+  const AIGuideHelpButtons({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppOutlinedButton(
+          text: L.faq,
+          onPressed: () async {
+            analytics.logEvent(name: 'ai_guide_faq_pressed');
+            await launchUrl(
+              Uri.parse('https://pilll.notion.site/bb1f49eeded64b57929b7a13e9224d69'),
+              mode: LaunchMode.inAppBrowserView,
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+        AppOutlinedButton(
+          text: L.contactUs,
+          onPressed: () async {
+            analytics.logEvent(name: 'ai_guide_contact_us_pressed');
+            await Navigator.of(context).push(InquiryPageRoute.route());
+          },
+        ),
+      ],
     );
   }
 }
