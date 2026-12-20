@@ -2852,6 +2852,80 @@ void main() {
       );
     });
 
+    group('トライアル終了後の割引の期限内の利用者', () {
+      // トライアルは 2026-07-01 に終わり、割引の期限は 2026-07-05 (今日 2026-07-03 より後) のため、DiscountPriceDeadline の表示条件を満たす。
+      // 利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final userInDiscountDeadline = User(
+        isPremium: false,
+        trialDeadlineDate: DateTime(2026, 7, 1),
+        beginTrialDate: DateTime(2026, 6, 1),
+        discountEntitlementDeadlineDate: DateTime(2026, 7, 5),
+      );
+
+      testWidgets('運営が付与した買い切りオファーの期限内は、割引の期限表示より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsNothing,
+        );
+      });
+
+      testWidgets('運営の付与が無い時は、これまでどおり割引の期限表示を出す', (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          usageDays: 100,
+        );
+
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsNothing,
+        );
+      });
+
+      testWidgets('付与の期限を過ぎると、割引の期限表示に戻る', (WidgetTester tester) async {
+        final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          fakeTick: fakeTick,
+          usageDays: 100,
+        );
+
+        fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+        await tester.pump();
+        await tester.pump();
+
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsNothing,
+        );
+      });
+    });
+
     testWidgets('プレミアム（買い切り未購入）ユーザーでも表示される', (WidgetTester tester) async {
       await pumpAnnouncementBar(
         tester,

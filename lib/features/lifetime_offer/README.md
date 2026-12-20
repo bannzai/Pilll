@@ -40,6 +40,7 @@ scripts/grant_lifetime_offer.sh <本番の project ID> <Firebase Auth の uid> 2
 - 付与は秘密のAPIキーが要るRevenueCatのAPIでしか行えず、アプリ（公開SDKキー）からは付与できないため、利用者が自分で期限を書くことはできない
 - 期限を過ぎると通常の周期の表示条件に戻る。バーは自動で消える（通常のオファーの表示期間内の利用者には、通常のオファーのバーに切り替わり、その時から通常の表示期限が始まる）。付与の期限内に開いていたオファー画面は、購入ボタンが無効になり「このオファーは終了しました」を表示する
 - 付与の期限内でも、Remote Config の `lifetimeOfferEnabled` が無効・買い切り購入済み・Discount offering の lifetime package が無い（Android）時は出ない
+- 付与の期限内は、記録画面のお知らせバーでトライアル終了後の割引の期限表示（`DiscountPriceDeadline`）より先に出す。起動時の自動モーダルは出さないため、割引の期限表示に隠れると利用者がオファー画面に進めない
 - 起動時自動モーダルは出ない（その周期の表示済みフラグを消費しないため）。利用者にはお知らせバーから開いてもらう
 - 同じ利用者に期限の差が2時間以内の付与を重ねても、RevenueCat は重複として無視する。期限を延ばす時は2時間より後の期限で実行し直す
 - 早く終える時は `rc customers revoke <uid> LifetimeOffer --project-id <本番の project ID>` で付与を取り消す
