@@ -25,14 +25,14 @@ func todayAndCalendar(year: Int, month: Int, day: Int, identifier: Calendar.Iden
 }
 
 /// AIGuide.dateList を 1 行ずつに分けて返す
-func dateListLines(year: Int, month: Int, day: Int, identifier: Calendar.Identifier = .gregorian) -> [String] {
+func dateListLines(year: Int, month: Int, day: Int, identifier: Calendar.Identifier) -> [String] {
   let (today, calendar) = todayAndCalendar(year: year, month: month, day: day, identifier: identifier)
   return AIGuide.dateList(today: today, calendar: calendar).components(separatedBy: "\n")
 }
 
 // 今日が日曜 (週の最初の日): 今日から土曜までが今週、次の日曜から来週、その次の日曜から再来週、3 週間後の日曜は呼び方なし
 do {
-  let lines = dateListLines(year: 2026, month: 12, day: 6)
+  let lines = dateListLines(year: 2026, month: 12, day: 6, identifier: .gregorian)
   expectEqual(actual: String(lines.count), expected: "22", name: "日曜: 今日から 21 日後までの 22 行")
   expectEqual(actual: lines[0], expected: "2026-12-06 (日) 今日 今週", name: "日曜: 今日")
   expectEqual(actual: lines[1], expected: "2026-12-07 (月) 明日 今週", name: "日曜: 明日")
@@ -49,7 +49,7 @@ do {
 
 // 今日が土曜 (週の最後の日): 今週は今日だけで、明日の日曜から来週になる
 do {
-  let lines = dateListLines(year: 2026, month: 12, day: 12)
+  let lines = dateListLines(year: 2026, month: 12, day: 12, identifier: .gregorian)
   expectEqual(actual: lines[0], expected: "2026-12-12 (土) 今日 今週", name: "土曜: 今日")
   expectEqual(actual: lines[1], expected: "2026-12-13 (日) 明日 来週", name: "土曜: 明日の日曜は来週")
   expectEqual(actual: lines[7], expected: "2026-12-19 (土) 来週", name: "土曜: 来週の最後の土曜")
@@ -61,7 +61,7 @@ do {
 
 // 月・年をまたぐ: 2026-12-28 (月) から 4 日後が 2027-01-01
 do {
-  let lines = dateListLines(year: 2026, month: 12, day: 28)
+  let lines = dateListLines(year: 2026, month: 12, day: 28, identifier: .gregorian)
   expectEqual(actual: lines[3], expected: "2026-12-31 (木) 今週", name: "年末: 大晦日")
   expectEqual(actual: lines[4], expected: "2027-01-01 (金) 今週", name: "年末: 元日は西暦の翌年")
   expectEqual(actual: lines[6], expected: "2027-01-03 (日) 来週", name: "年末: 年をまたいだ日曜から来週")
@@ -69,7 +69,7 @@ do {
 
 // うるう年: 2028-02-28 (月) の翌日が 2028-02-29
 do {
-  let lines = dateListLines(year: 2028, month: 2, day: 28)
+  let lines = dateListLines(year: 2028, month: 2, day: 28, identifier: .gregorian)
   expectEqual(actual: lines[1], expected: "2028-02-29 (火) 明日 今週", name: "うるう年: 2 月 29 日")
   expectEqual(actual: lines[2], expected: "2028-03-01 (水) 明後日 今週", name: "うるう年: 3 月 1 日")
 }
