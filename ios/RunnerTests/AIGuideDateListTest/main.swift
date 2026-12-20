@@ -88,6 +88,43 @@ do {
   )
 }
 
+/// AIGuide.weekdayDate が返す日を yyyy-MM-dd で返す。nil の時は nil
+func weekdayDateText(text: String, year: Int, month: Int, day: Int) -> String? {
+  let (today, calendar) = todayAndCalendar(year: year, month: month, day: day, identifier: .gregorian)
+  let formatter = DateFormatter()
+  formatter.calendar = calendar
+  formatter.timeZone = calendar.timeZone
+  formatter.dateFormat = "yyyy-MM-dd"
+  return AIGuide.weekdayDate(text: text, today: today, calendar: calendar).map { formatter.string(from: $0) }
+}
+
+// AIGuide.weekdayDate: 「来週」「再来週」の無い曜日は、明日から 7 日後までのその曜日の日
+do {
+  // 2026-12-16 は水曜
+  expectEqual(actual: weekdayDateText(text: "金曜日まで休む", year: 2026, month: 12, day: 16), expected: "2026-12-18", name: "水曜: 今週の金曜")
+  expectEqual(actual: weekdayDateText(text: "月曜日まで休む", year: 2026, month: 12, day: 16), expected: "2026-12-21", name: "水曜: 次の月曜は週をまたぐ")
+  expectEqual(actual: weekdayDateText(text: "木曜から飲む", year: 2026, month: 12, day: 16), expected: "2026-12-17", name: "水曜: 明日の木曜")
+  expectEqual(actual: weekdayDateText(text: "水曜まで休む", year: 2026, month: 12, day: 16), expected: "2026-12-23", name: "水曜: 今日と同じ曜日は 7 日後")
+  expectEqual(actual: weekdayDateText(text: "火曜まで休む", year: 2026, month: 12, day: 16), expected: "2026-12-22", name: "水曜: 昨日と同じ曜日は 6 日後")
+  // 2026-12-28 は月曜。年をまたぐ
+  expectEqual(actual: weekdayDateText(text: "金曜まで休む", year: 2026, month: 12, day: 28), expected: "2027-01-01", name: "年末の月曜: 金曜は翌年")
+}
+
+// AIGuide.weekdayDate: 「来週」「再来週」は dateList と同じ日曜始まりの週で数える
+do {
+  expectEqual(actual: weekdayDateText(text: "来週の月曜から再開", year: 2026, month: 12, day: 16), expected: "2026-12-21", name: "水曜: 来週の月曜")
+  expectEqual(actual: weekdayDateText(text: "来週の月曜から再開", year: 2026, month: 12, day: 6), expected: "2026-12-14", name: "日曜: 来週の月曜は 8 日後")
+  expectEqual(actual: weekdayDateText(text: "来週の日曜まで休む", year: 2026, month: 12, day: 12), expected: "2026-12-13", name: "土曜: 来週の日曜は明日")
+  expectEqual(actual: weekdayDateText(text: "再来週の水曜から飲む", year: 2026, month: 12, day: 16), expected: "2026-12-30", name: "水曜: 再来週の水曜")
+  expectEqual(actual: weekdayDateText(text: "来週の月曜から再開", year: 2026, month: 12, day: 28), expected: "2027-01-04", name: "年末の月曜: 来週の月曜は翌年")
+}
+
+// AIGuide.weekdayDate: 曜日が無い・2 つ以上ある時は nil
+do {
+  expectEqual(actual: weekdayDateText(text: "明日まで休む", year: 2026, month: 12, day: 16) ?? "nil", expected: "nil", name: "曜日が無い")
+  expectEqual(actual: weekdayDateText(text: "月曜から金曜まで休む", year: 2026, month: 12, day: 16) ?? "nil", expected: "nil", name: "曜日が 2 つ")
+}
+
 if failureCount > 0 {
   print("\(failureCount) failure(s)")
   exit(1)

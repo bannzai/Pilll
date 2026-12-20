@@ -45,6 +45,27 @@ enum AIGuide {
         + ([0: " 今週", 1: " 来週", 2: " 再来週"][(todayOffsetFromSunday + offset) / 7] ?? "")
     }.joined(separator: "\n")
   }
+
+  /// [text] に曜日が 1 つだけ書かれている時に、その曜日の日を [today] から数えて返す。曜日が無い・2 つ以上ある時は nil。
+  /// 「来週」「再来週」が書かれていれば、[dateList] と同じ日曜始まりの週で数えた来週・再来週のその曜日の日。
+  /// 書かれていなければ、明日から 7 日後までのその曜日の日 (今日と同じ曜日なら 7 日後)。今日はお休みの終わりにならないため、今日を含めない。
+  /// 端末内のモデルに曜日の日を一覧から選ばせると、別の週の日を選んだため (macOS 27.0 の SystemLanguageModel で、
+  /// 2026-12-16 (水) に「金曜日まで休む」が 12-19 (土)、「土曜日まで休薬します」が 12-26、「月曜日まで休む」が 12-20 (日) になった)
+  static func weekdayDate(text: String, today: Date, calendar: Calendar) -> Date? {
+    // weekday は日曜が 1。Calendar の weekday の番号に合わせた順
+    let weekdays = ["日曜", "月曜", "火曜", "水曜", "木曜", "金曜", "土曜"]
+      .enumerated()
+      .filter { text.contains($0.element) }
+    guard weekdays.count == 1, let weekday = weekdays.first.map({ $0.offset + 1 }) else {
+      return nil
+    }
+    let todayWeekday = calendar.component(.weekday, from: today)
+    let weekOffset = text.contains("再来週") ? 2 : text.contains("来週") ? 1 : nil
+    guard let weekOffset else {
+      return calendar.date(byAdding: .day, value: (weekday - todayWeekday + 6) % 7 + 1, to: today)
+    }
+    return calendar.date(byAdding: .day, value: weekOffset * 7 + weekday - todayWeekday, to: today)
+  }
 }
 
 #if canImport(FoundationModels)
@@ -112,7 +133,7 @@ extension AIGuide {
   - changeTodayPillNumber: 今日飲むピルの番号を変える。例: 「今日は15番にして」「番号を7に変更」「今日飲むのは2枚目の3番」
   - beginRestDuration: 服用お休み (休薬) をこれから始める。例: 「今日から休薬したい」「5日間お休みします」「12月10日まで休む」「来週の月曜から再開するのでそれまでお休み」
   - endRestDuration: 服用お休みを終えて、服用を再開する。例: 「服用を再開する」「休薬おわり」「今日からまた飲みます」「お休みをやめる」
-  - unsupported: 上のどれでもない。例: 「生理を記録して」「通知の時間を変えて」「こんにちは」
+  - unsupported: 上のどれでもない。体調や気持ちを書いただけの文も含む。例: 「生理を記録して」「通知の時間を変えて」「こんにちは」「頭が痛い」
   """
 
   /// 文から今日飲むピルの番号を取り出させる指示文
@@ -126,9 +147,12 @@ extension AIGuide {
   private static func beginRestDurationInstructions(today: Date, calendar: Calendar) -> String {
     """
     利用者の文から、服用お休み (休薬) の終わりの書き方を取り出す。文に書かれていない値は null にする。日付は下の一覧から選ぶ。
+    dayCount は「◯日間」「◯週間」のように期間が書かれた時だけにする。「◯月◯日まで」「◯日まで」は日付なので lastRestDate にする。
     例: 「今日から休薬したい」→ endKind: notSpecified
     例: 「3日間お休み」→ endKind: dayCount, dayCount: 3
+    例: 「3週間休む」→ endKind: dayCount, dayCount: 21
     例: 「明日まで休む」→ endKind: lastRestDate, date: 明日の日付
+    例: 「◯月◯日まで休む」→ endKind: lastRestDate, date: 一覧の◯月◯日の日付
     例: 「明後日から再開」→ endKind: resumeDate, date: 明後日の日付
     日付の一覧:
     \(dateList(today: today, calendar: calendar))
@@ -150,7 +174,9 @@ extension AIGuide {
         .respond(to: text, generating: AIGuideTodayPillNumberAnswer.self, options: options)
         .content
       answer["pillNumberInPillSheet"] = todayPillNumber.pillNumberInPillSheet
-      if let pillSheetNumber = todayPillNumber.pillSheetNumber {
+      // 端末内のモデルは、文に「◯枚目」「◯シート目」が無くても pillSheetNumber を埋めることがあるため、文に書かれている時だけ使う
+      // (macOS 27.0 の SystemLanguageModel で「今日の番号を24にして」が pillSheetNumber: 2、「番号を26番にしてください」が 26 になった。指示文で null にするよう書いても減らなかった)
+      if let pillSheetNumber = todayPillNumber.pillSheetNumber, text.contains("枚目") || text.contains("シート") {
         answer["pillSheetNumber"] = pillSheetNumber
       }
     case .beginRestDuration:
@@ -163,6 +189,23 @@ extension AIGuide {
       }
       if let date = beginRestDuration.date {
         answer["date"] = date
+      }
+      if let weekdayDate = weekdayDate(text: text, today: today, calendar: calendar),
+        beginRestDuration.endKind == .lastRestDate || beginRestDuration.endKind == .resumeDate
+          || (beginRestDuration.endKind == .dayCount && !text.contains("間"))
+      {
+        // 「◯日間」「◯週間」の無い「土曜日まで休薬します」を、モデルが dayCount: 5 と答えたため (macOS 27.0 の SystemLanguageModel、2026-12-16 (水))、
+        // 期間が書かれていない曜日の文は最後に休む日として読む
+        if beginRestDuration.endKind == .dayCount {
+          answer["endKind"] = AIGuideRestDurationEndKind.lastRestDate.rawValue
+          answer["dayCount"] = nil
+        }
+        let formatter = DateFormatter()
+        // dateList と同じく、端末の暦法にかかわらず西暦で書く
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = calendar.timeZone
+        formatter.dateFormat = "yyyy-MM-dd"
+        answer["date"] = formatter.string(from: weekdayDate)
       }
     case .endRestDuration, .unsupported:
       break
