@@ -24,6 +24,7 @@ import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/utils/links.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class PremiumIntroductionSheet extends HookConsumerWidget {
   const PremiumIntroductionSheet({super.key, required this.source});
@@ -79,89 +80,92 @@ class PremiumIntroductionSheetBody extends HookConsumerWidget {
       builder: (context, scrollController) {
         return HUD(
           shown: isLoading.value,
-          child: Scaffold(
-            body: Container(
-              padding: const EdgeInsets.only(top: 20),
-              width: MediaQuery.of(context).size.width,
-              color: AppColors.white,
-              child: Stack(
-                children: [
-                  Container(
-                    decoration: const BoxDecoration(
-                      color: Colors.transparent,
-                      image: DecorationImage(
-                        image: AssetImage('images/premium_background.png'),
-                        fit: BoxFit.cover,
+          child: horizontalSafeAreaPage(
+            scaffold: Scaffold(
+              backgroundColor: AppColors.white,
+              body: Container(
+                padding: const EdgeInsets.only(top: 20),
+                width: MediaQuery.of(context).size.width,
+                color: AppColors.white,
+                child: Stack(
+                  children: [
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.transparent,
+                        image: DecorationImage(
+                          image: AssetImage('images/premium_background.png'),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      padding: const EdgeInsets.only(
+                        left: 40,
+                        right: 40,
+                        bottom: 40,
+                      ),
+                      width: MediaQuery.of(context).size.width,
+                    ),
+                    SingleChildScrollView(
+                      controller: scrollController,
+                      padding: const EdgeInsets.only(bottom: 100, top: 20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const PremiumIntroductionHeader(),
+                          if (user.isPremium) ...[
+                            const SizedBox(height: 32),
+                            const PremiumUserThanksRow(),
+                          ],
+                          if (!user.isPremium) ...[
+                            if (user.hasDiscountEntitlement)
+                              if (monthlyPremiumPackage != null)
+                                PremiumIntroductionDiscountRow(
+                                  monthlyPremiumPackage: monthlyPremiumPackage,
+                                  discountEntitlementDeadlineDate: user.discountEntitlementDeadlineDate,
+                                ),
+                            const SizedBox(height: 12),
+                            if (monthlyPremiumPackage != null && monthlyPackage != null && annualPackage != null)
+                              PurchaseButtons(
+                                source: source,
+                                offeringType: offeringType,
+                                monthlyPackage: monthlyPackage,
+                                annualPackage: annualPackage,
+                                lifetimePackage: lifetimePackage,
+                                monthlyPremiumPackage: monthlyPremiumPackage,
+                                isLoading: isLoading,
+                                lifetimeDiscountRate: lifetimeDiscountRate,
+                                lifetimePremiumPackage: lifetimePremiumPackage,
+                              ),
+                          ],
+                          const SizedBox(height: 24),
+                          AlertButton(
+                            onPressed: () async {
+                              analytics.logEvent(
+                                name: 'pressed_premium_functions_on_sheet',
+                              );
+                              await launchUrl(Uri.parse(preimumLink));
+                            },
+                            text: L.viewPremiumFeatures,
+                          ),
+
+                          // NOTE:  remoteconfigがうまく動いてない説があるので、一旦このifごと消す
+                          // if (isJaLocale && remoteConfigParameter.premiumIntroductionShowsAppStoreReviewCard) ...[
+                          const SizedBox(height: 24),
+                          const AppStoreReviewCards(),
+                          const SizedBox(height: 24),
+                          PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
+                        ],
                       ),
                     ),
-                    padding: const EdgeInsets.only(
-                      left: 40,
-                      right: 40,
-                      bottom: 40,
+                    Positioned(
+                      left: 7,
+                      top: 20,
+                      child: IconButton(
+                        icon: const Icon(Icons.close, color: Colors.black),
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
                     ),
-                    width: MediaQuery.of(context).size.width,
-                  ),
-                  SingleChildScrollView(
-                    controller: scrollController,
-                    padding: const EdgeInsets.only(bottom: 100, top: 20),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const PremiumIntroductionHeader(),
-                        if (user.isPremium) ...[
-                          const SizedBox(height: 32),
-                          const PremiumUserThanksRow(),
-                        ],
-                        if (!user.isPremium) ...[
-                          if (user.hasDiscountEntitlement)
-                            if (monthlyPremiumPackage != null)
-                              PremiumIntroductionDiscountRow(
-                                monthlyPremiumPackage: monthlyPremiumPackage,
-                                discountEntitlementDeadlineDate: user.discountEntitlementDeadlineDate,
-                              ),
-                          const SizedBox(height: 12),
-                          if (monthlyPremiumPackage != null && monthlyPackage != null && annualPackage != null)
-                            PurchaseButtons(
-                              source: source,
-                              offeringType: offeringType,
-                              monthlyPackage: monthlyPackage,
-                              annualPackage: annualPackage,
-                              lifetimePackage: lifetimePackage,
-                              monthlyPremiumPackage: monthlyPremiumPackage,
-                              isLoading: isLoading,
-                              lifetimeDiscountRate: lifetimeDiscountRate,
-                              lifetimePremiumPackage: lifetimePremiumPackage,
-                            ),
-                        ],
-                        const SizedBox(height: 24),
-                        AlertButton(
-                          onPressed: () async {
-                            analytics.logEvent(
-                              name: 'pressed_premium_functions_on_sheet',
-                            );
-                            await launchUrl(Uri.parse(preimumLink));
-                          },
-                          text: L.viewPremiumFeatures,
-                        ),
-
-                        // NOTE:  remoteconfigがうまく動いてない説があるので、一旦このifごと消す
-                        // if (isJaLocale && remoteConfigParameter.premiumIntroductionShowsAppStoreReviewCard) ...[
-                        const SizedBox(height: 24),
-                        const AppStoreReviewCards(),
-                        const SizedBox(height: 24),
-                        PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    left: 7,
-                    top: 20,
-                    child: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.black),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -17,34 +17,38 @@ class DateAndTimePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var selectedDateTime = initialDateTime;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        PickerToolbar(
-          done: (() {
-            done(selectedDateTime);
-          }),
-          cancel: (() => Navigator.pop(context)),
-        ),
-        SizedBox(
-          height: MediaQuery.of(context).size.height / 3,
-          child: GestureDetector(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            child: CupertinoDatePicker(
-              use24hFormat: true,
-              initialDateTime: selectedDateTime,
-              maximumDate: maximumDate ?? now(),
-              mode: CupertinoDatePickerMode.dateAndTime,
-              onDateTimeChanged: (DateTime value) {
-                selectedDateTime = value;
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          PickerToolbar(
+            done: (() {
+              done(selectedDateTime);
+            }),
+            cancel: (() => Navigator.pop(context)),
+          ),
+          SizedBox(
+            height: MediaQuery.of(context).size.height / 3,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pop(context);
               },
+              child: CupertinoDatePicker(
+                use24hFormat: true,
+                initialDateTime: selectedDateTime,
+                maximumDate: maximumDate ?? now(),
+                mode: CupertinoDatePickerMode.dateAndTime,
+                onDateTimeChanged: (DateTime value) {
+                  selectedDateTime = value;
+                },
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
