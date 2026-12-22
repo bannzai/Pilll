@@ -130,7 +130,7 @@ class AppStoreScreenshotFrameLayout extends StatelessWidget {
   /// コピーの行揃え。
   TextAlign get _textAlign => _isLandscapeStorePage ? TextAlign.left : TextAlign.center;
 
-  /// コピーを背景から浮かせる影。横長以外は付けない。
+  /// コピーを背景から浮かせる影。横長以外は付けない。値は、生成した画像で文字の縁がにじまない濃さを目で選んだもの。
   List<Shadow>? get _textShadows => _isLandscapeStorePage ? const [Shadow(color: Color(0x73101A30), offset: Offset(4, 8), blurRadius: 20)] : null;
 
   /// 論理サイズの [child] を、フレーム内側（画面表示領域）の実寸へ拡大する。

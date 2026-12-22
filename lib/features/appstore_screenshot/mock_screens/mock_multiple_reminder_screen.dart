@@ -3,6 +3,9 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_components.
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 import 'package:pilll/features/localizations/l.dart';
 
+/// ロック画面の背景の下端の紺。奥の通知バナーを画面になじませて暗くする色にも使う。
+const Color _screenBottomColor = Color(0xFF32476B);
+
 /// スクリーンショット #4（複数回リマインド）の Mock。論理サイズ 430×932。
 ///
 /// 服用通知が時刻を変えて何度も届く様子を、積み重なった通知バナーで表現する。
@@ -27,7 +30,7 @@ class MockMultipleReminderScreen extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFF4C6488), Color(0xFF32476B)],
+          colors: [Color(0xFF4C6488), _screenBottomColor],
         ),
       ),
       child: Column(
@@ -111,7 +114,7 @@ class MockReminderBannersPopOut extends StatelessWidget {
           boxShadow: const [BoxShadow(color: Color(0x66101A30), blurRadius: 24, offset: Offset(8, 12))],
         ),
         foregroundDecoration: BoxDecoration(
-          color: const Color(0xFF32476B).withValues(alpha: dimming),
+          color: _screenBottomColor.withValues(alpha: dimming),
           borderRadius: BorderRadius.circular(NotificationBanner.cornerRadius),
         ),
         child: banner,

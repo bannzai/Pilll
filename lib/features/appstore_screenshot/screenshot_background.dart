@@ -82,6 +82,8 @@ class ScreenshotLandscapeBackground extends StatelessWidget {
 }
 
 /// [ScreenshotLandscapeBackground] の地の濃淡・端末の背後の明るみ・影の付いた 3 つの円を描く。
+///
+/// 個別に出典を書いていない色・影・明るみの値は、生成した画像を単色だった時の画像と見比べ、奥行きが見えて見出しを邪魔しない強さになるよう目で選んだ値。
 class _LandscapeBackgroundPainter extends CustomPainter {
   const _LandscapeBackgroundPainter();
 

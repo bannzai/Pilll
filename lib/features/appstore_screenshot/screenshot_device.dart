@@ -190,7 +190,9 @@ class ScreenshotDevice {
   /// 寸法の出典: 以前の掲載画像（cpp/assets/ja-appstore-202607 の 4 枚）の実寸と、Apple
   /// 「Screenshot specifications」の iPhone 6.5" の横向き
   /// （ https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications ）。
-  /// キャッチコピー帯を左（x 150〜1470、全高で上下中央）、iPhone フレームを右（x 1600〜2360）に置く。フレーム下端は frameTop(80) + frameHeight(約1600) ≒ 1680 で、
+  /// キャッチコピー帯を左（x 150〜1470、全高で上下中央）、iPhone フレームを右（x 1600〜2360）に置く。
+  /// 帯の位置・文字の大きさ・フレームの左端は、生成した画像を以前の掲載画像と見比べ、見出しの最も長い行（ヤーズフレックスの）が端末に掛からない範囲で大きくなるように目で選んだ値。
+  /// フレーム下端は frameTop(80) + frameHeight(約1600) ≒ 1680 で、
   /// 画像の下端(1242)から約 440px はみ出す（以前の掲載画像と同じく端末の下側を切り、ヘッダーとピルシートを大きく見せる）。
   ///
   /// Simulator に載せて撮る寸法ではないため [all] には入れず、widget test のハーネス

@@ -108,13 +108,23 @@ void main() {
       );
     });
 
-    testWidgets('左下の円は、縁のすぐ外の影より明るい', (tester) async {
+    testWidgets('左下の円は、縁のすぐ外の地より明るい', (tester) async {
       final pixels = await renderBackground(tester, background: const ScreenshotLandscapeBackground());
 
       // x = 100 の円の上端は、中心 (-161, 1863)・半径 919 から y ≒ 982
       expect(
         pixelColor(pixels, x: 100, y: 1010).computeLuminance(),
         greaterThan(pixelColor(pixels, x: 100, y: 960).computeLuminance() * 1.1),
+      );
+    });
+
+    testWidgets('上の円の縁のすぐ下には影が落ち、影から離れた地より暗い', (tester) async {
+      final pixels = await renderBackground(tester, background: const ScreenshotLandscapeBackground());
+
+      // 上の円の下端は、中心 (1505, -559)・半径 894 から y ≒ 335
+      expect(
+        pixelColor(pixels, x: 1505, y: 345).computeLuminance(),
+        lessThan(pixelColor(pixels, x: 1505, y: 520).computeLuminance() * 0.9),
       );
     });
 

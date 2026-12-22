@@ -254,5 +254,61 @@ void main() {
       expect(find.ancestor(of: find.byKey(popOutKey), matching: find.byWidgetPredicate((widget) => widget is ClipRect || widget is ClipRRect)),
           findsNothing);
     });
+
+    group('見出しの強弱', () {
+      /// 横長だけに付ける見出しの体裁を、縦長と比べるために [device] で描き、見出しと補足文の [Text] を返す。
+      Future<({Text title, Text subtitle})> pumpCopy(WidgetTester tester, {required ScreenshotDevice device}) async {
+        tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        await tester.pumpWidget(
+          MaterialApp(
+            home: AppStoreScreenshotFrameLayout(
+              device: device,
+              background: const ColoredBox(color: Colors.black),
+              title: '1日2回飲むピルも\nこれで管理できる',
+              subtitle: '残りの回数がピルごとにわかる',
+              titleAccentWord: '1日2回',
+              child: const ColoredBox(color: Colors.white),
+            ),
+          ),
+        );
+        final texts = tester.widgetList<Text>(find.byType(Text)).toList();
+        return (title: texts.first, subtitle: texts.last);
+      }
+
+      /// 見出しのうち、訴求の語の字の大きさ。指定が無ければ見出しと同じ大きさ。
+      double accentFontSize({required Text title}) {
+        final span = title.textSpan! as TextSpan;
+        return span.children!.whereType<TextSpan>().singleWhere((child) => child.text == '1日2回').style!.fontSize ?? span.style!.fontSize!;
+      }
+
+      testWidgets('横長は見出しと補足文に影を付け、縦長は付けない', (tester) async {
+        final landscape = await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape);
+        expect(landscape.title.textSpan!.style!.shadows, isNotEmpty);
+        expect(landscape.subtitle.style!.shadows, isNotEmpty);
+
+        final portrait = await pumpCopy(tester, device: ScreenshotDevice.iPhone67);
+        expect(portrait.title.textSpan!.style!.shadows, isNull);
+        expect(portrait.subtitle.style!.shadows, isNull);
+      });
+
+      testWidgets('横長は訴求の語をほかの字より大きくし、縦長は同じ大きさにする', (tester) async {
+        expect(accentFontSize(title: (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape)).title),
+            greaterThan(ScreenshotDevice.iPhone65Landscape.titleFontSize));
+
+        expect(accentFontSize(title: (await pumpCopy(tester, device: ScreenshotDevice.iPhone67)).title), ScreenshotDevice.iPhone67.titleFontSize);
+      });
+
+      testWidgets('横長は見出しの行間を縦長より広く取る', (tester) async {
+        expect(
+          (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape)).title.textSpan!.style!.height,
+          greaterThan((await pumpCopy(tester, device: ScreenshotDevice.iPhone67)).title.textSpan!.style!.height!),
+        );
+      });
+    });
   });
 }

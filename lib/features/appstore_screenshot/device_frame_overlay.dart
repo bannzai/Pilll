@@ -54,6 +54,7 @@ class DeviceFrameOverlay extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           ClipRRect(
+            // 画面の角丸も iPhone 実機の比率に近づけた値。
             borderRadius: BorderRadius.circular(cornerRadius - bezel * 0.6),
             child: child,
           ),
@@ -99,6 +100,8 @@ class RaisedDeviceFrame extends StatelessWidget {
 }
 
 /// 端末の下に落ちる影と、側面のボタンを描く。
+///
+/// 影とボタンの寸法・色は実機の寸法の写しではなく、生成した画像を以前の掲載画像の端末と見比べて目で選んだ値。
 class _DeviceBodyPainter extends CustomPainter {
   const _DeviceBodyPainter({required this.cornerRadius});
 
@@ -123,7 +126,6 @@ class _DeviceBodyPainter extends CustomPainter {
     );
 
     // iPhone の左側面（アクションボタン・音量 2 つ）と右側面（サイドボタン）の、上端の位置と長さ（フレーム幅に対する比率）。
-    // 実機の寸法の写しではなく、生成した画像で iPhone のボタンに見えるかを目で見て選んだ値。
     // 色は左上からの光に合わせ、左側面を明るく、右側面を暗くする。
     for (final (:left, :top, :length) in const [
       (left: true, top: 0.36, length: 0.08),
@@ -145,7 +147,7 @@ class _DeviceBodyPainter extends CustomPainter {
   bool shouldRepaint(_DeviceBodyPainter oldDelegate) => oldDelegate.cornerRadius != cornerRadius;
 }
 
-/// 端末の外形に沿う、左上が明るく右下が暗い縁を描く。
+/// 端末の外形に沿う、左上が明るく右下が暗い縁を描く。線幅と色は、生成した画像を以前の掲載画像の白い端末と見比べて目で選んだ値。
 class _DeviceRimPainter extends CustomPainter {
   const _DeviceRimPainter({required this.cornerRadius});
 
