@@ -1,7 +1,8 @@
-• Si tomas YAZ Flex, ahora puedes configurar los días de toma en la configuración inicial a partir de tu último descanso y del número de inicio
-• Las pausas ya no pueden superponerse y corregimos el recuento de los días de pausa y de las píldoras olvidadas
-• Revisamos las traducciones y ahora las fechas, los números de píldora y las notificaciones se muestran en el formato de cada idioma
-• Corregimos un problema por el que la app podía cerrarse justo después de abrirla
-• Actualización de seguridad
+• Ahora puedes registrar tu píldora con Siri o la app Atajos sin abrir la app (Premium)
+• Ahora puedes configurar la semana para que empiece el lunes
+• Rediseñamos la pantalla para cambiar una pausa, y ahora es más fácil elegir las fechas
+• Corregimos errores relacionados con las pausas y con el cambio del número de píldora
+• Corregimos un error por el que la solicitud de reseña aparecía repetidamente
+• Corregimos problemas de visualización en algunos idiomas y dispositivos
 
 Si tienes otras solicitudes o comentarios, por favor contáctanos desde el “Formulario de contacto” en la pantalla de Ajustes.

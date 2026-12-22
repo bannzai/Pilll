@@ -1,7 +1,8 @@
-• Se você usa YAZ Flex, agora pode definir os dias de uso na configuração inicial a partir da última pausa e do número inicial
-• As interrupções não podem mais se sobrepor, e corrigimos a contagem dos dias de interrupção e das pílulas esquecidas
-• Revisamos as traduções, e datas, números das pílulas e notificações agora seguem o formato de cada idioma
-• Corrigimos um problema em que o app podia fechar logo após ser aberto
-• Atualização de segurança
+• Agora você pode registrar sua pílula com a Siri ou o app Atalhos sem abrir o app (Premium)
+• Agora você pode definir a semana para começar na segunda-feira
+• Redesenhamos a tela de alteração de uma interrupção para facilitar a escolha das datas
+• Corrigimos problemas relacionados às interrupções e à alteração do número da pílula
+• Corrigimos um problema em que o pedido de avaliação aparecia repetidamente
+• Corrigimos problemas de exibição em alguns idiomas e dispositivos
 
 Se tiver outras solicitações ou comentários, entre em contato pelo “Formulário de Contato” na tela de Configurações.

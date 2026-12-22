@@ -1,7 +1,8 @@
-• YAZ Flex kullananlar artık ilk kurulumda son ara dönemden ve başlangıç numarasından kullanım günlerini ayarlayabilir
-• Ara verme dönemleri artık çakışamaz; ara verilen günlerin ve unutulan hapların sayılma şekli düzeltildi
-• Çeviriler gözden geçirildi; tarihler, hap numaraları ve bildirimler artık her dilin biçiminde gösteriliyor
-• Uygulamanın açıldıktan hemen sonra kapanabilmesine neden olan sorun giderildi
-• Güvenlik güncellemesi
+• Artık uygulamayı açmadan Siri veya Kestirmeler uygulamasıyla hapınızı kaydedebilirsiniz (Premium)
+• Artık haftanın pazartesi günü başlamasını ayarlayabilirsiniz
+• Ara verme dönemini değiştirme ekranını yeniden tasarladık; tarihleri seçmek artık daha kolay
+• Ara verme ve hap numarasını değiştirme ile ilgili sorunlar düzeltildi
+• Değerlendirme isteğinin tekrar tekrar gösterilmesine neden olan sorun düzeltildi
+• Bazı dillerde ve cihazlarda görülen görüntüleme sorunları düzeltildi
 
 Başka istek veya görüşleriniz varsa, lütfen Ayarlar ekranındaki "İletişim Formu" üzerinden bizimle iletişime geçin.

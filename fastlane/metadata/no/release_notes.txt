@@ -1,7 +1,8 @@
-• Bruker du YAZ Flex, kan du nå stille inn antall inntaksdager i førstegangsoppsettet ut fra siste pillepause og startnummeret
-• Inntakspauser kan ikke lenger overlappe, og vi har rettet tellingen av pausedager og glemte piller
-• Vi har gått gjennom oversettelsene, og datoer, pillenumre og varsler vises nå i formatet til hvert språk
-• Rettet et problem der appen kunne lukkes rett etter oppstart
-• Sikkerhetsoppdatering
+• Du kan nå registrere pillen med Siri eller Snarveier-appen uten å åpne appen (Premium)
+• Du kan nå stille inn at uken starter på mandag
+• Vi har redesignet skjermen for å endre en inntakspause, slik at det er enklere å velge datoer
+• Vi har rettet feil knyttet til inntakspauser og endring av pillenummer
+• Vi har rettet en feil der forespørselen om vurdering ble vist gjentatte ganger
+• Vi har rettet visningsfeil på enkelte språk og enheter
 
 Hvis du har andre ønsker eller tilbakemeldinger, kan du kontakte oss via "Kontaktskjema" på innstillingsskjermen.

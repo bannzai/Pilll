@@ -1,7 +1,8 @@
-• YAZ Flex users can now set their day count during initial setup from their last pill break and starting pill number
-• Pauses can no longer overlap, and we fixed how pause days and missed pills are counted
-• We reviewed our translations, and dates, pill numbers, and notifications now follow each language's format
-• Fixed an issue where the app could close right after launch
-• Security update
+• You can now record your pill with Siri or the Shortcuts app without opening the app (Premium)
+• You can now set the week to start on Monday
+• We redesigned the screen for changing a pause so the dates are easier to choose
+• Fixed issues with pauses and with changing pill numbers
+• Fixed an issue where the review request appeared repeatedly
+• Fixed display issues in some languages and on some devices
 
 If you have any other requests or feedback, please contact us via the “Contact us” form in Settings.
