@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/features/appstore_screenshot/device_frame_overlay.dart';
 import 'package:pilll/features/appstore_screenshot/frame_layout.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_background.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
@@ -25,7 +26,7 @@ void main() {
       expect(ScreenshotDevice.iPhoneDuoInner.outputHeight, 2007);
     });
 
-    // 日本語のメイン商品ページに掲載中の横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ寸法
+    // 日本語のメイン商品ページに以前に掲載していた横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ寸法
     test('iPhone 6.5" 横の出力寸法は 2688×1242', () {
       expect(ScreenshotDevice.iPhone65Landscape.outputWidth, 2688);
       expect(ScreenshotDevice.iPhone65Landscape.outputHeight, 1242);
@@ -69,15 +70,22 @@ void main() {
 
     test('全デバイスで iPhone フレームが出力画像の横幅に収まる', () {
       for (final device in ScreenshotDevice.all) {
-        expect(device.frameLeft + device.frameWidth, lessThanOrEqualTo(device.outputWidth), reason: device.fastlaneLabel);
-        expect(device.frameLeft, greaterThanOrEqualTo(0), reason: device.fastlaneLabel);
+        expect(device.frameLeft + device.frameWidth,
+            lessThanOrEqualTo(device.outputWidth),
+            reason: device.fastlaneLabel);
+        expect(device.frameLeft, greaterThanOrEqualTo(0),
+            reason: device.fastlaneLabel);
       }
     });
 
     test('全デバイスでキャッチコピー帯が出力画像に収まる', () {
       for (final device in ScreenshotDevice.all) {
-        expect(device.textBandLeft + device.textBandWidth, lessThanOrEqualTo(device.outputWidth), reason: device.fastlaneLabel);
-        expect(device.textBandTop + device.textBandHeight, lessThanOrEqualTo(device.outputHeight), reason: device.fastlaneLabel);
+        expect(device.textBandLeft + device.textBandWidth,
+            lessThanOrEqualTo(device.outputWidth),
+            reason: device.fastlaneLabel);
+        expect(device.textBandTop + device.textBandHeight,
+            lessThanOrEqualTo(device.outputHeight),
+            reason: device.fastlaneLabel);
       }
     });
 
@@ -85,7 +93,8 @@ void main() {
       for (final device in ScreenshotDevice.all) {
         // 縦は帯の下端がフレームの上端より上、横は帯の右端がフレームの左端より左のどちらかを満たす
         expect(
-          device.textBandTop + device.textBandHeight <= device.frameTop || device.textBandLeft + device.textBandWidth <= device.frameLeft,
+          device.textBandTop + device.textBandHeight <= device.frameTop ||
+              device.textBandLeft + device.textBandWidth <= device.frameLeft,
           isTrue,
           reason: device.fastlaneLabel,
         );
@@ -94,32 +103,45 @@ void main() {
 
     test('Duo 外側は Mock 画面の主要部（下端の約 66px を除く）がフレーム内に見える', () {
       // frameTop + frameHeight が出力高さを超える量は、Mock のホームインジケータ相当の帯に収まる 100px 未満にする。
-      expect(ScreenshotDevice.iPhoneDuoOuter.frameTop + ScreenshotDevice.iPhoneDuoOuter.frameHeight - ScreenshotDevice.iPhoneDuoOuter.outputHeight,
+      expect(
+          ScreenshotDevice.iPhoneDuoOuter.frameTop +
+              ScreenshotDevice.iPhoneDuoOuter.frameHeight -
+              ScreenshotDevice.iPhoneDuoOuter.outputHeight,
           lessThan(100));
     });
 
     test('Duo 内側は Mock 画面の主要部（下端の約 57px を除く）がフレーム内に見える', () {
-      expect(ScreenshotDevice.iPhoneDuoInner.frameTop + ScreenshotDevice.iPhoneDuoInner.frameHeight - ScreenshotDevice.iPhoneDuoInner.outputHeight,
+      expect(
+          ScreenshotDevice.iPhoneDuoInner.frameTop +
+              ScreenshotDevice.iPhoneDuoInner.frameHeight -
+              ScreenshotDevice.iPhoneDuoInner.outputHeight,
           lessThan(100));
     });
   });
 
   group('#screenshotDeviceForScreen', () {
     test('iPhone 15 Pro Max の論理サイズ 430×932 なら iPhone 6.7"', () {
-      expect(screenshotDeviceForScreen(screenSize: const Size(430, 932)), ScreenshotDevice.iPhone67);
+      expect(screenshotDeviceForScreen(screenSize: const Size(430, 932)),
+          ScreenshotDevice.iPhone67);
     });
 
     test('iPhone Duo 外側の論理サイズ 466×678 なら Duo 外側', () {
-      expect(screenshotDeviceForScreen(screenSize: const Size(466, 678)), ScreenshotDevice.iPhoneDuoOuter);
+      expect(screenshotDeviceForScreen(screenSize: const Size(466, 678)),
+          ScreenshotDevice.iPhoneDuoOuter);
     });
 
     test('iPhone Duo 内側の論理サイズ 951×669（横）なら Duo 内側', () {
-      expect(screenshotDeviceForScreen(screenSize: const Size(951, 669)), ScreenshotDevice.iPhoneDuoInner);
+      expect(screenshotDeviceForScreen(screenSize: const Size(951, 669)),
+          ScreenshotDevice.iPhoneDuoInner);
     });
 
     test('出力寸法そのもの（ピクセル）を渡しても同じデバイスを選ぶ', () {
       for (final device in ScreenshotDevice.all) {
-        expect(screenshotDeviceForScreen(screenSize: Size(device.outputWidth, device.outputHeight)), device, reason: device.fastlaneLabel);
+        expect(
+            screenshotDeviceForScreen(
+                screenSize: Size(device.outputWidth, device.outputHeight)),
+            device,
+            reason: device.fastlaneLabel);
       }
     });
   });
@@ -130,8 +152,11 @@ void main() {
     // 単色の child で検証する。Mock 込みの見た目は generate_screenshots_test.dart（フォント取得後）と
     // Simulator 実撮影で確認する。
     for (final device in ScreenshotDevice.all) {
-      testWidgets('${device.fastlaneLabel} の ${device.outputWidth.toInt()}×${device.outputHeight.toInt()} で帯とフレームが例外なく描画される', (tester) async {
-        tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
+      testWidgets(
+          '${device.fastlaneLabel} の ${device.outputWidth.toInt()}×${device.outputHeight.toInt()} で帯とフレームが例外なく描画される',
+          (tester) async {
+        tester.view.physicalSize =
+            Size(device.outputWidth, device.outputHeight);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() {
           tester.view.resetPhysicalSize();
@@ -143,7 +168,8 @@ void main() {
             theme: ThemeData(useMaterial3: false),
             home: AppStoreScreenshotFrameLayout(
               device: device,
-              background: ScreenshotGradientBackground(background: ScreenshotBackground.of(page: 1)),
+              background: ScreenshotGradientBackground(
+                  background: ScreenshotBackground.of(page: 1)),
               title: 'ピルの服用を\nかんたん管理',
               subtitle: '飲み忘れを防ぐリマインダー',
               titleAccentWord: 'かんたん',
@@ -157,13 +183,19 @@ void main() {
         // フレーム内の Mock 領域（child）が出力画像の横幅に収まり、帯のテキストが描画されている。
         final childRect = tester.getRect(find.byType(ColoredBox).last);
         expect(childRect.left, greaterThanOrEqualTo(device.frameLeft));
-        expect(childRect.right, lessThanOrEqualTo(device.frameLeft + device.frameWidth));
+        expect(childRect.right,
+            lessThanOrEqualTo(device.frameLeft + device.frameWidth));
         expect(find.byType(Text), findsAtLeast(2));
+        // 立体の枠と左揃えは日本語の横長だけで、掲載中のほかの画像の見た目は変えない。
+        expect(find.byType(RaisedDeviceFrame), findsNothing);
+        for (final element in find.byType(Text).evaluate()) {
+          expect((element.widget as Text).textAlign, TextAlign.center);
+        }
       });
     }
 
     testWidgets(
-      'iPhone 6.5" 横の 2688×1242 で、掲載中の横長スクリーンショットと同じ背景の上に帯とフレームが例外なく描画される',
+      'iPhone 6.5" 横の 2688×1242 で、横長用の背景の上に左揃えの見出しと立体の枠が例外なく描画される',
       (tester) async {
         const device = ScreenshotDevice.iPhone65Landscape;
         tester.view.physicalSize = Size(
@@ -181,7 +213,7 @@ void main() {
             theme: ThemeData(useMaterial3: false),
             home: const AppStoreScreenshotFrameLayout(
               device: device,
-              background: ScreenshotLegacyLandscapeBackground(),
+              background: ScreenshotLandscapeBackground(),
               title: '1日2回飲むピルも\nこれで管理できる',
               subtitle: '残りの回数がピルごとにわかる',
               titleAccentWord: '1日2回',
@@ -199,10 +231,14 @@ void main() {
           lessThanOrEqualTo(device.frameLeft + device.frameWidth),
         );
         expect(
-          tester.getSize(find.byType(ScreenshotLegacyLandscapeBackground)),
+          tester.getSize(find.byType(ScreenshotLandscapeBackground)),
           Size(device.outputWidth, device.outputHeight),
         );
         expect(find.byType(Text), findsAtLeast(2));
+        expect(find.byType(RaisedDeviceFrame), findsOneWidget);
+        for (final element in find.byType(Text).evaluate()) {
+          expect((element.widget as Text).textAlign, TextAlign.left);
+        }
       },
     );
   });

@@ -68,71 +68,73 @@ class ScreenshotGradientBackground extends StatelessWidget {
   }
 }
 
-/// 日本語のメイン商品ページに掲載中の横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ見た目の背景。
+/// 日本語のメイン商品ページ用の横長スクリーンショットの背景。
 ///
-/// 掲載中の画像と新しく生成する画像を 1 つの並びに混ぜても背景が食い違わないよう、ページごとの
-/// グラデーションではなく、掲載中の画像の単色のネイビーと、少し明るい円（上中央・左下・右下）で描く。
-class ScreenshotLegacyLandscapeBackground extends StatelessWidget {
-  const ScreenshotLegacyLandscapeBackground({super.key});
-
-  /// 全面を塗る地の色。掲載中の画像（cpp/assets/ja-appstore-202607/4.png）の座標 (100,600) の画素 srgb(78,98,135) から採った。
-  static const Color _baseColor = Color(0xFF4E6287);
-
-  /// 円の色。同じ画像の座標 (1300,100) の画素 srgb(95,117,152) から採った。
-  static const Color _circleColor = Color(0xFF5F7598);
+/// 以前に掲載していた画像（cpp/assets/ja-appstore-202607）のネイビーと 3 つの円の構図を引き継ぎ、左上から光が当たる濃淡を付ける。
+/// 全ページで同じ背景にし、1 つの並びとして見せる。
+class ScreenshotLandscapeBackground extends StatelessWidget {
+  const ScreenshotLandscapeBackground({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ClipRect(
-      child: CustomPaint(
-        painter: _LegacyLandscapeCirclesPainter(
-          baseColor: _baseColor,
-          circleColor: _circleColor,
-        ),
-      ),
-    );
+    return const ClipRect(child: CustomPaint(painter: _LandscapeBackgroundPainter()));
   }
 }
 
-/// [ScreenshotLegacyLandscapeBackground] の地の色と 3 つの円を描く。
-///
-/// 円の中心と半径は、掲載中の画像（2688×1242）の円の縁の位置に合わせた比率で持ち、描画サイズに掛けて使う。
-class _LegacyLandscapeCirclesPainter extends CustomPainter {
-  const _LegacyLandscapeCirclesPainter({
-    required this.baseColor,
-    required this.circleColor,
-  });
-
-  /// 全面を塗る地の色。
-  final Color baseColor;
-
-  /// 円の色。
-  final Color circleColor;
+/// [ScreenshotLandscapeBackground] の地の濃淡・端末の背後の明るみ・影の付いた 3 つの円を描く。
+class _LandscapeBackgroundPainter extends CustomPainter {
+  const _LandscapeBackgroundPainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = baseColor);
-    final circlePaint = Paint()..color = circleColor;
-    // 上中央の円: 下の縁が画像の高さの約 27% まで見える。
-    canvas.drawCircle(
-      Offset(size.width * 0.56, -size.height * 0.45),
-      size.height * 0.72,
-      circlePaint,
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          // 中央は以前の掲載画像の地の色 srgb(78,98,135)。左上は白い見出しとのコントラスト比 4.5 以上を保てる明るさに留める。
+          colors: [Color(0xFF5D759F), Color(0xFF4E6287), Color(0xFF1F2B47)],
+          stops: [0, 0.4, 1],
+        ).createShader(Offset.zero & size),
     );
-    // 左下の円: 左下の角から画像の高さの約 24% まで見える。
-    canvas.drawCircle(
-      Offset(-size.width * 0.06, size.height * 1.50),
-      size.height * 0.74,
-      circlePaint,
+
+    // 円の中心と半径は、以前の掲載画像（2688×1242）の円の縁の位置に合わせた比率。
+    _paintCircle(canvas, size: size, center: Offset(size.width * 0.56, -size.height * 0.45), radius: size.height * 0.72);
+    _paintCircle(canvas, size: size, center: Offset(-size.width * 0.06, size.height * 1.50), radius: size.height * 0.74);
+    _paintCircle(canvas, size: size, center: Offset(size.width * 1.08, size.height * 1.42), radius: size.height * 0.66);
+
+    // 暗い画面のページでも端末の輪郭が背景に沈まないよう、端末の背後だけを明るくする。
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = const RadialGradient(
+          colors: [Color(0x8CA9C0E8), Color(0x00A9C0E8)],
+        ).createShader(Rect.fromCircle(center: Offset(size.width * 0.72, size.height * 0.40), radius: size.height * 0.85)),
     );
-    // 右下の円: 右端で画像の高さの下 22% ほどに掛かる。
+  }
+
+  /// 地から浮いて見えるよう、右下へ落ちる影と、左上ほど明るい面で円を 1 つ描く。
+  void _paintCircle(Canvas canvas, {required Size size, required Offset center, required double radius}) {
     canvas.drawCircle(
-      Offset(size.width * 1.08, size.height * 1.42),
-      size.height * 0.66,
-      circlePaint,
+      center + Offset(size.height * 0.012, size.height * 0.024),
+      radius,
+      Paint()
+        ..color = const Color(0x4D101A30)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, size.height * 0.03),
+    );
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF7F97BE), Color(0xFF465A80)],
+        ).createShader(Rect.fromCircle(center: center, radius: radius)),
     );
   }
 
   @override
-  bool shouldRepaint(_LegacyLandscapeCirclesPainter oldDelegate) => oldDelegate.baseColor != baseColor || oldDelegate.circleColor != circleColor;
+  bool shouldRepaint(_LandscapeBackgroundPainter oldDelegate) => false;
 }
