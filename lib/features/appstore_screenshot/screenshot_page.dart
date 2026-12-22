@@ -37,16 +37,18 @@ Widget screenshotPage({
   return AppStoreScreenshotFrameLayout(
     device: device,
     background: device == ScreenshotDevice.iPhone65Landscape
-        ? const ScreenshotLegacyLandscapeBackground()
+        ? const ScreenshotLandscapeBackground()
         : ScreenshotGradientBackground(background: ScreenshotBackground.of(page: page)),
     title: copy.title,
     subtitle: copy.subtitle,
     titleAccentWord: copy.titleAccentWord,
+    // 以前の掲載画像の 1 枚目と同じく、横長の複数回リマインドは通知バナーを端末の外へはみ出させる。
+    popOut: device == ScreenshotDevice.iPhone65Landscape && page == 4 ? const MockReminderBannersPopOut() : null,
     child: _mockScreen(lang: lang, page: page, device: device),
   );
 }
 
-/// ページ番号に対応する Mock 画面を返す。[device] は、写る範囲に合わせて配置を変える Mock（伏せた通知）に渡す。
+/// ページ番号に対応する Mock 画面を返す。[device] は、写る範囲に合わせて配置を変える Mock（伏せた通知・複数回リマインド）に渡す。
 Widget _mockScreen({required String lang, required int page, required ScreenshotDevice device}) {
   switch (page) {
     case 1:
@@ -56,7 +58,7 @@ Widget _mockScreen({required String lang, required int page, required Screenshot
     case 3:
       return MockLockScreen(lang: lang, device: device);
     case 4:
-      return MockMultipleReminderScreen(lang: lang);
+      return MockMultipleReminderScreen(lang: lang, device: device);
     case 5:
       return MockMenstruationScreen(lang: lang);
     case 6:
