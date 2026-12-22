@@ -6,12 +6,13 @@ import 'package:flutter/material.dart';
 /// 塗る色は scaffold.backgroundColor で、未指定の時は Scaffold 自身が使う Theme の scaffoldBackgroundColor に合わせる。
 /// 上下の inset は Scaffold (AppBar・本文) がそれぞれ扱うため、ここでは左右だけを避ける。
 /// 縦向きの iPhone では左右の inset が 0 のため見た目は変わらない。
-/// 本文が MediaQuery の画面幅から大きさを決める画面 (記録の画面のピルシート等) は、本文の幅が inset の分だけ狭まりはみ出すため包まない
+/// ピルシートの横スクロール (clipBehavior: Clip.none の PageView) の隣のページも列の部分に描かれないように、Scaffold の幅で切り取る。
+/// MediaQuery の size は画面全体のままのため、本文の幅から大きさを決める部品は LayoutBuilder の幅を使う
 Widget horizontalSafeAreaPage({required Scaffold scaffold}) {
   return Builder(
     builder: (context) => ColoredBox(
       color: scaffold.backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
-      child: SafeArea(top: false, bottom: false, child: scaffold),
+      child: SafeArea(top: false, bottom: false, child: ClipRect(child: scaffold)),
     ),
   );
 }

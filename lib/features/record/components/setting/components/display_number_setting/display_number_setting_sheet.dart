@@ -63,221 +63,225 @@ class DisplayNumberSettingSheet extends HookConsumerWidget {
             color: AppColors.white,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    L.changePillDaysForSheet,
-                    style: const TextStyle(
-                      color: TextColor.main,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
+          child: SafeArea(
+            top: false,
+            bottom: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      L.changePillDaysForSheet,
+                      style: const TextStyle(
+                        color: TextColor.main,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const Spacer(),
-                  RedTextButton(
-                    text: L.change,
-                    onPressed: () async {
-                      analytics.logEvent(
-                        name: 'sheet_change_display_number_setting',
-                      );
-                      await _submit(
-                        batchFactory: batchFactory,
-                        batchSetPillSheetGroup: batchSetPillSheetGroup,
-                        batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
-                        begin: begin,
-                        end: end,
-                      );
-                      await registerReminderLocalNotification();
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            duration: const Duration(seconds: 2),
-                            content: Text(L.changedStartAndEndNumbers),
-                          ),
+                    const Spacer(),
+                    RedTextButton(
+                      text: L.change,
+                      onPressed: () async {
+                        analytics.logEvent(
+                          name: 'sheet_change_display_number_setting',
                         );
-                        Navigator.of(
-                          context,
-                        ).popUntil((route) => route.isFirst);
-                      }
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            'images/begin_display_number_setting.svg',
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            L.startOfPillDays,
-                            style: const TextStyle(
-                              fontFamily: FontFamily.japanese,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: TextColor.main,
+                        await _submit(
+                          batchFactory: batchFactory,
+                          batchSetPillSheetGroup: batchSetPillSheetGroup,
+                          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+                          begin: begin,
+                          end: end,
+                        );
+                        await registerReminderLocalNotification();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              duration: const Duration(seconds: 2),
+                              content: Text(L.changedStartAndEndNumbers),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          Text(
-                            L.taking,
-                            style: const TextStyle(
-                              fontFamily: FontFamily.japanese,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: TextColor.main,
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          SizedBox(
-                            width: 42,
-                            height: 40,
-                            child: TextField(
-                              style: const TextStyle(
-                                color: TextColor.darkGray,
-                                fontSize: 15,
-                                fontFamily: FontFamily.number,
-                                fontWeight: FontWeight.w500,
-                              ),
-                              textAlign: TextAlign.center,
-                              controller: beginTextFieldController,
-                              keyboardType: TextInputType.number,
-                              inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly,
-                                AppTextFieldFormatter.greaterThanZero,
-                              ],
-                              decoration: const InputDecoration(
-                                fillColor: AppColors.mat,
-                                filled: true,
-                                border: UnderlineInputBorder(
-                                  borderSide: BorderSide(width: 1),
-                                ),
-                                contentPadding: EdgeInsets.only(bottom: 8),
-                              ),
-                              onChanged: (text) {
-                                try {
-                                  begin.value = int.parse(text);
-                                } catch (_) {}
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            L.startFromNumber,
-                            style: const TextStyle(
-                              fontFamily: FontFamily.japanese,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: TextColor.main,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (beforePillSheetGroup != null) ...[
-                        const SizedBox(height: 8),
+                          );
+                          Navigator.of(
+                            context,
+                          ).popUntil((route) => route.isFirst);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
                         Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
+                            SvgPicture.asset(
+                              'images/begin_display_number_setting.svg',
+                            ),
+                            const SizedBox(width: 4),
                             Text(
-                              L.estimatedEndPillNumber(
-                                beforePillSheetGroup.sequentialEstimatedEndPillNumber,
-                              ),
+                              L.startOfPillDays,
                               style: const TextStyle(
                                 fontFamily: FontFamily.japanese,
                                 fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: TextColor.main,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            Text(
+                              L.taking,
+                              style: const TextStyle(
+                                fontFamily: FontFamily.japanese,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w400,
+                                color: TextColor.main,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            SizedBox(
+                              width: 42,
+                              height: 40,
+                              child: TextField(
+                                style: const TextStyle(
+                                  color: TextColor.darkGray,
+                                  fontSize: 15,
+                                  fontFamily: FontFamily.number,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                textAlign: TextAlign.center,
+                                controller: beginTextFieldController,
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.digitsOnly,
+                                  AppTextFieldFormatter.greaterThanZero,
+                                ],
+                                decoration: const InputDecoration(
+                                  fillColor: AppColors.mat,
+                                  filled: true,
+                                  border: UnderlineInputBorder(
+                                    borderSide: BorderSide(width: 1),
+                                  ),
+                                  contentPadding: EdgeInsets.only(bottom: 8),
+                                ),
+                                onChanged: (text) {
+                                  try {
+                                    begin.value = int.parse(text);
+                                  } catch (_) {}
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              L.startFromNumber,
+                              style: const TextStyle(
+                                fontFamily: FontFamily.japanese,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w400,
                                 color: TextColor.main,
                               ),
                             ),
                           ],
                         ),
+                        if (beforePillSheetGroup != null) ...[
+                          const SizedBox(height: 8),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                L.estimatedEndPillNumber(
+                                  beforePillSheetGroup.sequentialEstimatedEndPillNumber,
+                                ),
+                                style: const TextStyle(
+                                  fontFamily: FontFamily.japanese,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  color: TextColor.main,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
-                    ],
-                  ),
-                  const SizedBox(height: 32),
-                  Row(
-                    children: [
-                      SvgPicture.asset('images/end_display_number_setting.svg'),
-                      const SizedBox(width: 4),
-                      Text(
-                        L.changeEndOfPillDays,
-                        style: const TextStyle(
-                          fontFamily: FontFamily.japanese,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: TextColor.main,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      const SizedBox(width: 5),
-                      SizedBox(
-                        width: 42,
-                        height: 40,
-                        child: TextField(
+                    ),
+                    const SizedBox(height: 32),
+                    Row(
+                      children: [
+                        SvgPicture.asset('images/end_display_number_setting.svg'),
+                        const SizedBox(width: 4),
+                        Text(
+                          L.changeEndOfPillDays,
                           style: const TextStyle(
-                            color: TextColor.darkGray,
-                            fontSize: 15,
-                            fontFamily: FontFamily.number,
-                            fontWeight: FontWeight.w500,
+                            fontFamily: FontFamily.japanese,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: TextColor.main,
                           ),
-                          textAlign: TextAlign.center,
-                          controller: endTextFieldController,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                            AppTextFieldFormatter.greaterThanZero,
-                          ],
-                          decoration: const InputDecoration(
-                            fillColor: AppColors.mat,
-                            filled: true,
-                            border: UnderlineInputBorder(
-                              borderSide: BorderSide(width: 1),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        const SizedBox(width: 5),
+                        SizedBox(
+                          width: 42,
+                          height: 40,
+                          child: TextField(
+                            style: const TextStyle(
+                              color: TextColor.darkGray,
+                              fontSize: 15,
+                              fontFamily: FontFamily.number,
+                              fontWeight: FontWeight.w500,
                             ),
-                            contentPadding: EdgeInsets.only(bottom: 8),
+                            textAlign: TextAlign.center,
+                            controller: endTextFieldController,
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [
+                              FilteringTextInputFormatter.digitsOnly,
+                              AppTextFieldFormatter.greaterThanZero,
+                            ],
+                            decoration: const InputDecoration(
+                              fillColor: AppColors.mat,
+                              filled: true,
+                              border: UnderlineInputBorder(
+                                borderSide: BorderSide(width: 1),
+                              ),
+                              contentPadding: EdgeInsets.only(bottom: 8),
+                            ),
+                            onChanged: (text) {
+                              try {
+                                end.value = int.parse(text);
+                              } catch (_) {}
+                            },
                           ),
-                          onChanged: (text) {
-                            try {
-                              end.value = int.parse(text);
-                            } catch (_) {}
-                          },
                         ),
-                      ),
-                      const SizedBox(width: 5),
-                      Text(
-                        L.changedToNumber,
-                        style: const TextStyle(
-                          fontFamily: FontFamily.japanese,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          color: TextColor.main,
+                        const SizedBox(width: 5),
+                        Text(
+                          L.changedToNumber,
+                          style: const TextStyle(
+                            fontFamily: FontFamily.japanese,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w400,
+                            color: TextColor.main,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ],
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         );
       },

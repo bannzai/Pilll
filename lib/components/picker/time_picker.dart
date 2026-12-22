@@ -20,34 +20,38 @@ class TimePicker extends StatelessWidget {
     if (Environment.isDevelopment) {
       minimumInterval = 1;
     }
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        PickerToolbar(
-          done: (() {
-            done(selectedDateTime);
-          }),
-          cancel: (() => Navigator.pop(context)),
-        ),
-        SizedBox(
-          height: MediaQuery.of(context).size.height / 3,
-          child: GestureDetector(
-            onTap: () {
-              Navigator.pop(context);
-            },
-            child: CupertinoDatePicker(
-              use24hFormat: true,
-              minuteInterval: minimumInterval,
-              initialDateTime: selectedDateTime,
-              mode: CupertinoDatePickerMode.time,
-              onDateTimeChanged: (DateTime value) {
-                selectedDateTime = value;
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          PickerToolbar(
+            done: (() {
+              done(selectedDateTime);
+            }),
+            cancel: (() => Navigator.pop(context)),
+          ),
+          SizedBox(
+            height: MediaQuery.of(context).size.height / 3,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.pop(context);
               },
+              child: CupertinoDatePicker(
+                use24hFormat: true,
+                minuteInterval: minimumInterval,
+                initialDateTime: selectedDateTime,
+                mode: CupertinoDatePickerMode.time,
+                onDateTimeChanged: (DateTime value) {
+                  selectedDateTime = value;
+                },
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

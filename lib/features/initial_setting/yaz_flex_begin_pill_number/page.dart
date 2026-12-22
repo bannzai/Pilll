@@ -155,36 +155,40 @@ class InitialSettingYazFlexBeginPillNumberPage extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            PickerToolbar(
-              done: () {
-                analytics.logEvent(
-                  name: 'yaz_flex_begin_pill_number_selected',
-                  parameters: {'begin_pill_number': selectedBeginPillNumber},
-                );
-                store.setYazFlexBeginPillNumber(yazFlexBeginPillNumber: selectedBeginPillNumber);
-                Navigator.pop(context);
-              },
-              cancel: () {
-                analytics.logEvent(name: 'yaz_flex_begin_pill_number_cancel');
-                Navigator.pop(context);
-              },
-            ),
-            SizedBox(
-              height: 200,
-              child: CupertinoPicker(
-                itemExtent: 40,
-                onSelectedItemChanged: (index) {
-                  selectedBeginPillNumber = index + 1;
+        return SafeArea(
+          top: false,
+          bottom: false,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              PickerToolbar(
+                done: () {
+                  analytics.logEvent(
+                    name: 'yaz_flex_begin_pill_number_selected',
+                    parameters: {'begin_pill_number': selectedBeginPillNumber},
+                  );
+                  store.setYazFlexBeginPillNumber(yazFlexBeginPillNumber: selectedBeginPillNumber);
+                  Navigator.pop(context);
                 },
-                scrollController: FixedExtentScrollController(initialItem: beginPillNumber - 1),
-                children: List.generate(_maxBeginPillNumber, (index) => Text(L.withDay('${index + 1}'))),
+                cancel: () {
+                  analytics.logEvent(name: 'yaz_flex_begin_pill_number_cancel');
+                  Navigator.pop(context);
+                },
               ),
-            ),
-          ],
+              SizedBox(
+                height: 200,
+                child: CupertinoPicker(
+                  itemExtent: 40,
+                  onSelectedItemChanged: (index) {
+                    selectedBeginPillNumber = index + 1;
+                  },
+                  scrollController: FixedExtentScrollController(initialItem: beginPillNumber - 1),
+                  children: List.generate(_maxBeginPillNumber, (index) => Text(L.withDay('${index + 1}'))),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );

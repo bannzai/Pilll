@@ -34,44 +34,48 @@ class PillSheetGroupSelectPillSheetTypePage extends StatelessWidget {
               topRight: Radius.circular(20.0),
             ),
           ),
-          child: ListView(
-            shrinkWrap: true,
-            controller: scrollController,
-            children: [
-              const SizedBox(height: 25),
-              // identifier: 翻訳の画面比較の撮影フロー (.maestro/flows/translation_screenshot/capture.yaml) が
-              // 言語に依存せずシートの表示を待つため
-              Semantics(
-                identifier: 'pill_sheet_type_select_sheet_title',
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    const SizedBox(width: 16),
-                    Text(
-                      L.selectPillType,
-                      style: const TextStyle(
-                        color: TextColor.main,
-                        fontSize: 20,
-                        fontFamily: FontFamily.japanese,
-                        fontWeight: FontWeight.w600,
+          child: SafeArea(
+            top: false,
+            bottom: false,
+            child: ListView(
+              shrinkWrap: true,
+              controller: scrollController,
+              children: [
+                const SizedBox(height: 25),
+                // identifier: 翻訳の画面比較の撮影フロー (.maestro/flows/translation_screenshot/capture.yaml) が
+                // 言語に依存せずシートの表示を待つため
+                Semantics(
+                  identifier: 'pill_sheet_type_select_sheet_title',
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      const SizedBox(width: 16),
+                      Text(
+                        L.selectPillType,
+                        style: const TextStyle(
+                          color: TextColor.main,
+                          fontSize: 20,
+                          fontFamily: FontFamily.japanese,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              PillSheetTypeSelectBodyTemplate(
-                onSelect: (e) {
-                  analytics.logEvent(
-                    name: 'initial_setting_selected_pill_sheet_type',
-                    parameters: {'pill_sheet_type': e.fullName},
-                  );
-                  Navigator.of(context).pop();
-                  onSelect(e);
-                },
-                selectedFirstPillSheetType: pillSheetType,
-              ),
-            ],
+                const SizedBox(height: 24),
+                PillSheetTypeSelectBodyTemplate(
+                  onSelect: (e) {
+                    analytics.logEvent(
+                      name: 'initial_setting_selected_pill_sheet_type',
+                      parameters: {'pill_sheet_type': e.fullName},
+                    );
+                    Navigator.of(context).pop();
+                    onSelect(e);
+                  },
+                  selectedFirstPillSheetType: pillSheetType,
+                ),
+              ],
+            ),
           ),
         );
       },
