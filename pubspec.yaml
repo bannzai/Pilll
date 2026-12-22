@@ -75,7 +75,7 @@ dependencies:
   gma_mediation_mintegral: ^2.2.0
   home_widget: ^0.10.0
   path_provider: ^2.1.6
-  flutter_timezone: ^4.1.0
+  flutter_timezone: ^5.1.0
   firebase_app_check: ^0.4.9
 
 dev_dependencies:
