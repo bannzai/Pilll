@@ -1,7 +1,8 @@
-• A YAZ Flex szedői mostantól a kezdeti beállításkor megadhatják a szedési napok számát az utolsó szünet és a kezdő szám alapján
-• A szedés szüneteltetésének időszakai már nem fedhetik egymást, és javítottuk a szüneteltetett napok és az elfelejtett tabletták számolását
-• Átnéztük a fordításokat; a dátumok, a tablettaszámok és az értesítések mostantól az adott nyelv formátumában jelennek meg
-• Kijavítottuk azt a hibát, amely miatt az alkalmazás közvetlenül indítás után bezáródhatott
-• Biztonsági frissítés
+• Mostantól a Sirivel vagy a Parancsok alkalmazással az app megnyitása nélkül is rögzítheti a tabletta bevételét (Premium)
+• Mostantól beállíthatja, hogy a hét hétfőn kezdődjön
+• Átalakítottuk a szedés szüneteltetésének módosítására szolgáló képernyőt, így könnyebb kiválasztani a dátumokat
+• Kijavítottuk a szedés szüneteltetésével és a tablettaszám módosításával kapcsolatos hibákat
+• Kijavítottunk egy hibát, amely miatt az értékelési kérés ismételten megjelent
+• Kijavítottuk a megjelenítési hibákat egyes nyelveken és eszközökön
 
 Ha további kérése vagy észrevétele van, kérjük, vegye fel velünk a kapcsolatot a Beállításokban található „Kapcsolatfelvételi űrlap” menüponton keresztül.

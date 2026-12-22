@@ -1,7 +1,8 @@
-• Hvis du tager YAZ Flex, kan du nu indstille antallet af indtagelsesdage ved den første opsætning ud fra din seneste pillepause og startnummeret
-• Indtagelsespauser kan ikke længere overlappe, og vi har rettet optællingen af pausedage og glemte piller
-• Vi har gennemgået oversættelserne, og datoer, pillenumre og notifikationer vises nu i hvert sprogs format
-• Rettet et problem, hvor appen kunne lukke lige efter start
-• Sikkerhedsopdatering
+• Du kan nu registrere din pille med Siri eller appen Genveje uden at åbne appen (Premium)
+• Du kan nu indstille ugen til at starte om mandagen
+• Vi har redesignet skærmen til ændring af en indtagelsespause, så det er nemmere at vælge datoer
+• Vi har rettet fejl i forbindelse med indtagelsespauser og ændring af pillenummer
+• Vi har rettet en fejl, hvor anmodningen om anmeldelse blev vist gentagne gange
+• Vi har rettet visningsfejl på nogle sprog og enheder
 
 Hvis du har andre ønsker eller kommentarer, kan du kontakte os via kontaktformularen i Indstillinger.

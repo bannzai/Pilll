@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/features/appstore_screenshot/device_frame_overlay.dart';
 import 'package:pilll/features/appstore_screenshot/frame_layout.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_background.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
@@ -25,7 +26,7 @@ void main() {
       expect(ScreenshotDevice.iPhoneDuoInner.outputHeight, 2007);
     });
 
-    // 日本語のメイン商品ページに掲載中の横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ寸法
+    // 日本語のメイン商品ページに以前に掲載していた横長スクリーンショット（cpp/assets/ja-appstore-202607）と同じ寸法
     test('iPhone 6.5" 横の出力寸法は 2688×1242', () {
       expect(ScreenshotDevice.iPhone65Landscape.outputWidth, 2688);
       expect(ScreenshotDevice.iPhone65Landscape.outputHeight, 1242);
@@ -61,8 +62,7 @@ void main() {
       const device = ScreenshotDevice.iPhone65Landscape;
       expect(device.frameTop, greaterThanOrEqualTo(0));
       expect(
-        (device.outputHeight - device.frameTop - device.frameBezel) /
-            device.screenScale,
+        (device.outputHeight - device.frameTop - device.frameBezel) / device.screenScale,
         greaterThanOrEqualTo(650),
       );
     });
@@ -159,11 +159,16 @@ void main() {
         expect(childRect.left, greaterThanOrEqualTo(device.frameLeft));
         expect(childRect.right, lessThanOrEqualTo(device.frameLeft + device.frameWidth));
         expect(find.byType(Text), findsAtLeast(2));
+        // 立体の枠と左揃えは日本語の横長だけで、掲載中のほかの画像の見た目は変えない。
+        expect(find.byType(RaisedDeviceFrame), findsNothing);
+        for (final element in find.byType(Text).evaluate()) {
+          expect((element.widget as Text).textAlign, TextAlign.center);
+        }
       });
     }
 
     testWidgets(
-      'iPhone 6.5" 横の 2688×1242 で、掲載中の横長スクリーンショットと同じ背景の上に帯とフレームが例外なく描画される',
+      'iPhone 6.5" 横の 2688×1242 で、横長用の背景の上に左揃えの見出しと立体の枠が例外なく描画される',
       (tester) async {
         const device = ScreenshotDevice.iPhone65Landscape;
         tester.view.physicalSize = Size(
@@ -181,7 +186,7 @@ void main() {
             theme: ThemeData(useMaterial3: false),
             home: const AppStoreScreenshotFrameLayout(
               device: device,
-              background: ScreenshotLegacyLandscapeBackground(),
+              background: ScreenshotLandscapeBackground(),
               title: '1日2回飲むピルも\nこれで管理できる',
               subtitle: '残りの回数がピルごとにわかる',
               titleAccentWord: '1日2回',
@@ -199,11 +204,146 @@ void main() {
           lessThanOrEqualTo(device.frameLeft + device.frameWidth),
         );
         expect(
-          tester.getSize(find.byType(ScreenshotLegacyLandscapeBackground)),
+          tester.getSize(find.byType(ScreenshotLandscapeBackground)),
           Size(device.outputWidth, device.outputHeight),
         );
         expect(find.byType(Text), findsAtLeast(2));
+        expect(find.byType(RaisedDeviceFrame), findsOneWidget);
+        for (final element in find.byType(Text).evaluate()) {
+          expect((element.widget as Text).textAlign, TextAlign.left);
+        }
       },
     );
+
+    testWidgets('popOut は画面と同じ座標でフレームより手前に重なり、フレームの外へはみ出しても切られない', (tester) async {
+      const device = ScreenshotDevice.iPhone65Landscape;
+      tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      const popOutKey = Key('popOut');
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: AppStoreScreenshotFrameLayout(
+            device: device,
+            background: ScreenshotLandscapeBackground(),
+            title: '飲み忘れても大丈夫\n通知は何度も届く',
+            subtitle: '服用するまでくり返しお知らせ',
+            titleAccentWord: '何度も',
+            popOut: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(left: -30, top: 100, width: 490, height: 80, child: ColoredBox(key: popOutKey, color: Colors.red)),
+              ],
+            ),
+            child: ColoredBox(color: Colors.white),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+
+      final rect = tester.getRect(find.byKey(popOutKey));
+      expect(rect.left, moreOrLessEquals(device.frameLeft + device.frameBezel - 30 * device.screenScale, epsilon: 0.5));
+      expect(rect.width, moreOrLessEquals(490 * device.screenScale, epsilon: 0.5));
+      // 中心で最初に当たるのが popOut なら、フレームより手前にある。
+      expect(find.byKey(popOutKey).hitTestable(), findsOneWidget);
+      // 祖先に切り抜く Widget があると、フレームの外の部分が描かれない。
+      expect(find.ancestor(of: find.byKey(popOutKey), matching: find.byWidgetPredicate((widget) => widget is ClipRect || widget is ClipRRect)),
+          findsNothing);
+    });
+
+    group('見出しの強弱', () {
+      /// 横長だけに付ける見出しの体裁を、縦長と比べるために [device] で描き、見出しと補足文の [Text] を返す。
+      Future<({Text title, Text subtitle})> pumpCopy(
+        WidgetTester tester, {
+        required ScreenshotDevice device,
+        String? titleAccentWord = '1日2回',
+      }) async {
+        tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+        });
+        await tester.pumpWidget(
+          MaterialApp(
+            home: AppStoreScreenshotFrameLayout(
+              device: device,
+              background: const ColoredBox(color: Colors.black),
+              title: '1日2回飲むピルも\nこれで管理できる',
+              subtitle: '残りの回数がピルごとにわかる',
+              titleAccentWord: titleAccentWord,
+              child: const ColoredBox(color: Colors.white),
+            ),
+          ),
+        );
+        final texts = tester.widgetList<Text>(find.byType(Text)).toList();
+        return (title: texts.first, subtitle: texts.last);
+      }
+
+      /// 見出しのうち、訴求の語の字の大きさ。指定が無ければ見出しと同じ大きさ。
+      double accentFontSize({required Text title}) {
+        final span = title.textSpan! as TextSpan;
+        return span.children!.whereType<TextSpan>().singleWhere((child) => child.text == '1日2回').style!.fontSize ?? span.style!.fontSize!;
+      }
+
+      for (final (:condition, :accentWord) in const [
+        (condition: '訴求の語が無い', accentWord: null),
+        (condition: '訴求の語が見出しに含まれない', accentWord: 'カレンダー'),
+      ]) {
+        testWidgets('$condition時も、見出しは横長で左揃え、縦長で中央揃えにする', (tester) async {
+          expect(
+            (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape, titleAccentWord: accentWord)).title.textAlign,
+            TextAlign.left,
+          );
+          expect(
+            (await pumpCopy(tester, device: ScreenshotDevice.iPhone67, titleAccentWord: accentWord)).title.textAlign,
+            TextAlign.center,
+          );
+        });
+      }
+
+      testWidgets('横長は見出しと補足文を帯の左端に揃え、縦長は帯の中央に揃える', (tester) async {
+        await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape);
+        for (final text in [find.byType(Text).first, find.byType(Text).last]) {
+          expect(tester.getRect(text).left, moreOrLessEquals(ScreenshotDevice.iPhone65Landscape.textBandLeft, epsilon: 0.5));
+        }
+
+        await pumpCopy(tester, device: ScreenshotDevice.iPhone67);
+        for (final text in [find.byType(Text).first, find.byType(Text).last]) {
+          expect(
+            tester.getRect(text).center.dx,
+            moreOrLessEquals(ScreenshotDevice.iPhone67.textBandLeft + ScreenshotDevice.iPhone67.textBandWidth / 2, epsilon: 0.5),
+          );
+        }
+      });
+
+      testWidgets('横長は見出しと補足文に影を付け、縦長は付けない', (tester) async {
+        final landscape = await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape);
+        expect(landscape.title.textSpan!.style!.shadows, isNotEmpty);
+        expect(landscape.subtitle.style!.shadows, isNotEmpty);
+
+        final portrait = await pumpCopy(tester, device: ScreenshotDevice.iPhone67);
+        expect(portrait.title.textSpan!.style!.shadows, isNull);
+        expect(portrait.subtitle.style!.shadows, isNull);
+      });
+
+      testWidgets('横長は訴求の語をほかの字より大きくし、縦長は同じ大きさにする', (tester) async {
+        expect(accentFontSize(title: (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape)).title),
+            greaterThan(ScreenshotDevice.iPhone65Landscape.titleFontSize));
+
+        expect(accentFontSize(title: (await pumpCopy(tester, device: ScreenshotDevice.iPhone67)).title), ScreenshotDevice.iPhone67.titleFontSize);
+      });
+
+      testWidgets('横長は見出しの行間を縦長より広く取る', (tester) async {
+        expect(
+          (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape)).title.textSpan!.style!.height,
+          greaterThan((await pumpCopy(tester, device: ScreenshotDevice.iPhone67)).title.textSpan!.style!.height!),
+        );
+      });
+    });
   });
 }

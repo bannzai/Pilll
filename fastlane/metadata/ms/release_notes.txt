@@ -1,7 +1,8 @@
-• Pengguna YAZ Flex kini boleh menetapkan bilangan hari pengambilan semasa tetapan awal berdasarkan rehat terakhir dan nombor permulaan
-• Tempoh jeda pengambilan pil tidak lagi boleh bertindih, dan cara mengira hari jeda serta pil yang terlupa telah dibetulkan
-• Terjemahan telah disemak semula, dan tarikh, nombor pil serta pemberitahuan kini dipaparkan mengikut format setiap bahasa
-• Membetulkan masalah yang boleh menyebabkan apl tertutup sejurus selepas dibuka
-• Kemas kini keselamatan
+• Anda kini boleh merekodkan pengambilan pil dengan Siri atau app Pintasan tanpa membuka aplikasi (Premium)
+• Anda kini boleh menetapkan minggu bermula pada hari Isnin
+• Skrin untuk menukar tempoh jeda pengambilan pil telah direka semula supaya tarikh lebih mudah dipilih
+• Membetulkan masalah berkaitan jeda pengambilan pil dan penukaran nombor pil
+• Membetulkan masalah yang menyebabkan permintaan ulasan dipaparkan berulang kali
+• Membetulkan masalah paparan dalam sesetengah bahasa dan peranti
 
 Jika anda mempunyai permintaan atau maklum balas lain, sila hubungi kami menerusi "Borang Hubungi Kami" pada skrin Tetapan.
