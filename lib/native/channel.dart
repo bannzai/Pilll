@@ -38,10 +38,9 @@ void definedChannel() {
 
           // errorLoggerに記録した後に実行する。これも失敗する可能性がある
           await localNotificationService.plugin.show(
-            fallbackNotificationIdentifier,
-            L.quickRecordTakePillFailed,
-            L.quickRecordTakePillFailedMessage,
-            null,
+            id: fallbackNotificationIdentifier,
+            title: L.quickRecordTakePillFailed,
+            body: L.quickRecordTakePillFailedMessage,
           );
         }
         return null;

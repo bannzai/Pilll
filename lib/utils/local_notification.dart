@@ -73,7 +73,7 @@ class LocalNotificationService {
 
   Future<void> initialize() async {
     await plugin.initialize(
-      InitializationSettings(
+      settings: InitializationSettings(
         android: const AndroidInitializationSettings('@mipmap/ic_notification'),
         iOS: DarwinInitializationSettings(
           notificationCategories: [iOSQuickRecordPillCategory()],
@@ -112,16 +112,16 @@ class LocalNotificationService {
   // iOSでは 以下の二つを実行しているだけなので今のところエラーは発生しない
   // center.removePendingNotificationRequests(withIdentifiers: ids), center.removeDeliveredNotifications(withIdentifiers: ids)
   Future<void> cancelNotification({required int localNotificationID}) async {
-    await plugin.cancel(localNotificationID);
+    await plugin.cancel(id: localNotificationID);
   }
 
   Future<void> test() async {
     await plugin.zonedSchedule(
-      Random().nextInt(1000000),
-      'test title',
-      'test body',
-      tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
-      NotificationDetails(
+      id: Random().nextInt(1000000),
+      title: 'test title',
+      body: 'test body',
+      scheduledDate: tz.TZDateTime.from(now().add(const Duration(minutes: 1)), tz.local),
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           androidReminderNotificationChannelID,
           L.takePillReminderChannelName,
@@ -144,11 +144,11 @@ class LocalNotificationService {
 
   Future<void> testCriticalAlert({required double volume}) async {
     await plugin.zonedSchedule(
-      Random().nextInt(1000000),
-      '通知のテスト',
-      'これは通知のテストです',
-      tz.TZDateTime.from(now().add(const Duration(seconds: 2)), tz.local),
-      NotificationDetails(
+      id: Random().nextInt(1000000),
+      title: '通知のテスト',
+      body: 'これは通知のテストです',
+      scheduledDate: tz.TZDateTime.from(now().add(const Duration(seconds: 2)), tz.local),
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           androidReminderNotificationChannelID,
           L.takePillReminderChannelName,
@@ -551,11 +551,11 @@ class RegisterReminderLocalNotification {
               try {
                 // 常に Local Notification を実行
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  title,
-                  message,
-                  reminderDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: title,
+                  body: message,
+                  scheduledDate: reminderDateTime,
+                  notificationDetails: NotificationDetails(
                     android: AndroidNotificationDetails(
                       androidReminderNotificationChannelID,
                       L.takePillReminderChannelName,
@@ -639,11 +639,11 @@ class RegisterReminderLocalNotification {
               try {
                 // 常に Local Notification を実行
                 await localNotificationService.plugin.zonedSchedule(
-                  notificationID,
-                  title,
-                  '',
-                  reminderDateTime,
-                  NotificationDetails(
+                  id: notificationID,
+                  title: title,
+                  body: '',
+                  scheduledDate: reminderDateTime,
+                  notificationDetails: NotificationDetails(
                     android: AndroidNotificationDetails(
                       androidReminderNotificationChannelID,
                       L.takePillReminderChannelName,
@@ -822,11 +822,11 @@ extension ScheduleLocalNotificationService on LocalNotificationService {
         tz.local,
       );
       await plugin.zonedSchedule(
-        localNotification.localNotificationID,
-        L.todaySchedule,
-        schedule.title,
-        remindDate,
-        NotificationDetails(
+        id: localNotification.localNotificationID,
+        title: L.todaySchedule,
+        body: schedule.title,
+        scheduledDate: remindDate,
+        notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
             androidCalendarScheduleNotificationChannelID,
             L.calendarSchedule,
@@ -885,11 +885,11 @@ class NewPillSheetNotification {
       debugPrint('NewPillSheetNotification register time: $reminderDateTime');
       try {
         await localNotificationService.plugin.zonedSchedule(
-          newPillSheetNotificationIdentifier,
-          L.newPillSheetNotificationTitle,
-          L.newPillSheetNotificationMessage,
-          reminderDateTime,
-          NotificationDetails(
+          id: newPillSheetNotificationIdentifier,
+          title: L.newPillSheetNotificationTitle,
+          body: L.newPillSheetNotificationMessage,
+          scheduledDate: reminderDateTime,
+          notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               androidReminderNotificationChannelID,
               L.takePillReminderChannelName,
