@@ -1,7 +1,8 @@
-• Korisnice YAZ Flex sada mogu pri početnom postavljanju postaviti broj dana uzimanja prema posljednjoj pauzi i početnom broju
-• Razdoblja prekida uzimanja više se ne mogu preklapati, a ispravljeno je brojanje dana prekida i zaboravljenih tableta
-• Pregledali smo prijevode, a datumi, brojevi tableta i obavijesti sada se prikazuju u formatu svakog jezika
-• Ispravljen je problem zbog kojeg se aplikacija mogla zatvoriti odmah nakon pokretanja
-• Sigurnosno ažuriranje
+• Sada možete zabilježiti uzimanje tablete putem Siri ili aplikacije Prečaci bez otvaranja aplikacije (Premium)
+• Sada možete postaviti da tjedan počinje u ponedjeljak
+• Preuredili smo zaslon za promjenu razdoblja prekida uzimanja kako bi odabir datuma bio lakši
+• Ispravili smo pogreške povezane s prekidom uzimanja i promjenom broja tablete
+• Ispravili smo pogrešku zbog koje se zahtjev za recenziju prikazivao više puta
+• Ispravili smo probleme s prikazom na nekim jezicima i uređajima
 
 Ako imate dodatne zahtjeve ili povratne informacije, molimo kontaktirajte nas putem "Obrasca za kontakt" u postavkama.

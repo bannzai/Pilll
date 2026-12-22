@@ -1,7 +1,8 @@
-• Uživatelky přípravku YAZ Flex nyní mohou při počátečním nastavení nastavit počet dnů užívání podle poslední pauzy a počátečního čísla
-• Období pozastavení užívání se již nemohou překrývat a opravili jsme počítání dnů pozastavení a zapomenutých tablet
-• Revidovali jsme překlady a data, čísla tablet i oznámení se nyní zobrazují ve formátu daného jazyka
-• Opravena chyba, kvůli které se aplikace mohla zavřít hned po spuštění
-• Bezpečnostní aktualizace
+• Užití tablety nyní můžete zaznamenat pomocí Siri nebo aplikace Zkratky, aniž byste aplikaci otevírali (Premium)
+• Nyní můžete nastavit, aby týden začínal v pondělí
+• Přepracovali jsme obrazovku pro změnu pozastavení užívání, aby se data vybírala snadněji
+• Opravili jsme chyby související s pozastavením užívání a se změnou čísla tablety
+• Opravili jsme chybu, kvůli které se opakovaně zobrazovala žádost o hodnocení
+• Opravili jsme problémy se zobrazením v některých jazycích a na některých zařízeních
 
 Máte-li další požadavky nebo připomínky, kontaktujte nás prosím prostřednictvím „Kontaktního formuláře“ v nastavení.

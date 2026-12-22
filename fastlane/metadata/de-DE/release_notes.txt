@@ -1,7 +1,8 @@
-• Wenn Sie YAZ Flex einnehmen, können Sie bei der Ersteinrichtung die Einnahmetage anhand Ihrer letzten Einnahmepause und der Startnummer festlegen
-• Pillenpausen können sich nicht mehr überschneiden, und die Zählung von Pausentagen und vergessenen Pillen wurde korrigiert
-• Die Übersetzungen wurden überarbeitet; Datumsangaben, Pillennummern und Benachrichtigungen werden jetzt im Format der jeweiligen Sprache angezeigt
-• Ein Fehler wurde behoben, durch den sich die App direkt nach dem Start schließen konnte
-• Sicherheitsupdate
+• Sie können die Einnahme jetzt mit Siri oder der Kurzbefehle-App erfassen, ohne die App zu öffnen (Premium)
+• Sie können jetzt einstellen, dass die Woche am Montag beginnt
+• Der Bildschirm zum Ändern einer Pillenpause wurde überarbeitet, sodass sich die Daten leichter auswählen lassen
+• Fehler bei Pillenpausen und beim Ändern der Pillennummer wurden behoben
+• Ein Fehler wurde behoben, durch den die Bitte um eine Bewertung wiederholt angezeigt wurde
+• Darstellungsfehler in einigen Sprachen und auf einigen Geräten wurden behoben
 
 Wenn Sie weitere Wünsche oder Rückmeldungen haben, kontaktieren Sie uns bitte über das ‚Kontaktformular‘ in den Einstellungen.

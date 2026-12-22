@@ -1,7 +1,8 @@
-• Utilizatoarele YAZ Flex pot seta acum numărul de zile de administrare la configurarea inițială, pe baza ultimei pauze și a numărului de început
-• Perioadele de întrerupere a administrării nu se mai pot suprapune și am corectat numărarea zilelor de întrerupere și a pastilelor uitate
-• Am revizuit traducerile, iar datele, numerele pastilelor și notificările sunt acum afișate în formatul fiecărei limbi
-• Am remediat o problemă din cauza căreia aplicația se putea închide imediat după pornire
-• Actualizare de securitate
+• Acum poți înregistra pastila cu Siri sau cu aplicația Scurtături fără să deschizi aplicația (Premium)
+• Acum poți seta ca săptămâna să înceapă lunea
+• Am reproiectat ecranul pentru modificarea unei perioade de întrerupere a administrării, astfel încât datele să fie mai ușor de ales
+• Am corectat probleme legate de întreruperea administrării și de modificarea numărului pastilei
+• Am corectat o problemă din cauza căreia solicitarea de recenzie apărea în mod repetat
+• Am corectat probleme de afișare în unele limbi și pe unele dispozitive
 
 Dacă aveți alte solicitări sau sugestii, vă rugăm să ne contactați prin „Formularul de contact” din ecranul de setări.

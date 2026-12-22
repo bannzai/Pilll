@@ -1,7 +1,8 @@
-• Osoby przyjmujące YAZ Flex mogą teraz podczas konfiguracji początkowej ustawić liczbę dni przyjmowania na podstawie ostatniej przerwy i numeru początkowego
-• Okresy wstrzymania przyjmowania nie mogą się już nakładać, a liczenie dni wstrzymania i pominiętych tabletek zostało poprawione
-• Przejrzeliśmy tłumaczenia — daty, numery tabletek i powiadomienia są teraz wyświetlane w formacie danego języka
-• Naprawiono problem, przez który aplikacja mogła się zamykać zaraz po uruchomieniu
-• Aktualizacja zabezpieczeń
+• Możesz teraz zapisać przyjęcie tabletki za pomocą Siri lub aplikacji Skróty bez otwierania aplikacji (Premium)
+• Możesz teraz ustawić poniedziałek jako początek tygodnia
+• Przeprojektowaliśmy ekran zmiany okresu wstrzymania przyjmowania, aby łatwiej było wybierać daty
+• Naprawiliśmy błędy związane ze wstrzymaniem przyjmowania i zmianą numeru tabletki
+• Naprawiliśmy błąd, przez który prośba o recenzję wyświetlała się wielokrotnie
+• Naprawiliśmy problemy z wyświetlaniem w niektórych językach i na niektórych urządzeniach
 
 Jeśli masz inne prośby lub uwagi, skontaktuj się z nami przez formularz kontaktowy w Ustawieniach.

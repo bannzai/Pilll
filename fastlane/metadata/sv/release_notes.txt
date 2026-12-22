@@ -1,7 +1,8 @@
-• Om du tar YAZ Flex kan du nu ställa in antalet intagsdagar vid den första inställningen utifrån ditt senaste uppehåll och startnumret
-• Pauser kan inte längre överlappa, och vi har rättat hur pausdagar och glömda piller räknas
-• Vi har sett över översättningarna, och datum, pillernummer och aviseringar visas nu i varje språks format
-• Åtgärdat ett problem där appen kunde stängas direkt efter start
-• Säkerhetsuppdatering
+• Du kan nu registrera ditt piller med Siri eller appen Genvägar utan att öppna appen (Premium)
+• Du kan nu ställa in att veckan börjar på måndag
+• Vi har gjort om skärmen för att ändra en paus så att det är enklare att välja datum
+• Vi har rättat fel som rör pauser och ändring av pillernummer
+• Vi har rättat ett fel där förfrågan om recension visades upprepade gånger
+• Vi har rättat visningsfel på vissa språk och enheter
 
 Har du andra önskemål eller synpunkter? Kontakta oss via formuläret "Kontakta oss" i inställningarna.
