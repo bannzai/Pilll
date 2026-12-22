@@ -199,7 +199,7 @@ class SaveUserLaunchInfo {
     final now = DateTime.now().toLocal();
     final timeZoneName = now.timeZoneName;
     final timeZoneOffset = now.timeZoneOffset;
-    final timeZoneDatabaseName = await FlutterTimezone.getLocalTimezone();
+    final timeZoneDatabaseName = (await FlutterTimezone.getLocalTimezone()).identifier;
 
     // Package
     final packageInfo = await PackageInfo.fromPlatform();
