@@ -119,8 +119,6 @@ void main() {
             fakeDiscountEntitlementDeadlineDate: null,
           );
 
-          const sheet =
-              PremiumIntroductionSheet(source: PaywallSource.appLaunch);
           await tester.pumpWidget(
             MaterialApp(
               home: ProviderScope(
@@ -151,7 +149,9 @@ void main() {
                     RemoteConfigParameter(),
                   ),
                 ],
-                child: const MaterialApp(home: sheet),
+                child: const MaterialApp(
+                    home: PremiumIntroductionSheet(
+                        source: PaywallSource.appLaunch)),
               ),
             ),
           );

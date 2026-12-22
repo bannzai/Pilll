@@ -1,17 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:mockito/mockito.dart';
-import 'package:pilll/entity/pill_sheet.codegen.dart';
-import 'package:pilll/entity/pill_sheet_group.codegen.dart';
-import 'package:pilll/entity/pill_sheet_type.dart';
-import 'package:pilll/entity/setting.codegen.dart';
-import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/provider/database.dart';
-import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
-import 'package:pilll/utils/environment.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/features/record/components/pill_sheet/record_page_pill_sheet.dart';
@@ -24,80 +16,48 @@ import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/user.dart';
 
-import '../../helper/fake.dart';
 import '../../helper/iphone_duo.dart';
 import '../../helper/mock.mocks.dart';
+import '../../helper/pill_sheet_page_fixture.dart';
 
 void main() {
-  // 2 枚のピルシートを持ち、1 枚目を服用中のグループ
-  final pillSheetGroup = PillSheetGroup(
-    id: 'group_id',
-    pillSheetIDs: ['sheet_1', 'sheet_2'],
-    pillSheets: [
-      for (final (index, beginDate)
-          in [DateTime(2022, 3, 1), DateTime(2022, 3, 29)].indexed)
-        PillSheet.v1(
-          id: 'sheet_${index + 1}',
-          groupIndex: index,
-          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-          beginDate: beginDate,
-          lastTakenDate: null,
-          createdAt: DateTime(2022, 3, 1),
-        ),
-    ],
-    createdAt: DateTime(2022, 3, 1),
-  );
-  const setting = Setting(
-    pillNumberForFromMenstruation: 24,
-    durationMenstruation: 4,
-    isOnReminder: false,
-    timezoneDatabaseName: null,
-  );
-  // 広告と課金の案内を出さないプレミアムの利用者
-  final user = User(
-      isPremium: true,
-      beginTrialDate: DateTime(2021, 1, 1),
-      trialDeadlineDate: DateTime(2021, 1, 31));
+  setUp(setUpPillSheetPageTest);
 
-  setUp(() async {
-    Environment.isTest = true;
-    analytics = FakeAnalytics();
-    await initializeDateFormatting('ja_JP');
-    SharedPreferences.setMockInitialValues({});
-    final mockTodayRepository = MockTodayService();
-    when(mockTodayRepository.now()).thenReturn(DateTime(2022, 3, 10));
-    todayRepository = mockTodayRepository;
-  });
+  // [twoPillSheetsGroup] を記録中のグループとして記録の画面を描く
+  Future<void> pumpRecordPageBody(WidgetTester tester) async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+          appIsReleasedProvider.overrideWith((ref) => true),
+          sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
+          remoteConfigParameterProvider
+              .overrideWithValue(RemoteConfigParameter()),
+          isLinkedProvider.overrideWithValue(true),
+          userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+          settingProvider
+              .overrideWith((ref) => Stream.value(settingWithoutReminder)),
+          latestPillSheetGroupProvider
+              .overrideWith((ref) => Stream.value(twoPillSheetsGroup)),
+        ],
+        child: MaterialApp(
+          home: RecordPageBody(
+              pillSheetGroup: twoPillSheetsGroup,
+              setting: settingWithoutReminder,
+              user: premiumUser,
+              isLinkedLoginProvider: true),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
 
   group('#RecordPageBody', () {
     testWidgets('iPhone Duo の外側の画面で、ヘッダーとピルシートの横スクロールは時刻・電波の列の手前で止まる',
         (tester) async {
       bindIPhoneDuoOuterView(tester);
-      final sharedPreferences = await SharedPreferences.getInstance();
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
-            appIsReleasedProvider.overrideWith((ref) => true),
-            sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
-            remoteConfigParameterProvider
-                .overrideWithValue(RemoteConfigParameter()),
-            isLinkedProvider.overrideWithValue(true),
-            userProvider.overrideWith((ref) => Stream.value(user)),
-            settingProvider.overrideWith((ref) => Stream.value(setting)),
-            latestPillSheetGroupProvider
-                .overrideWith((ref) => Stream.value(pillSheetGroup)),
-          ],
-          child: MaterialApp(
-            home: RecordPageBody(
-                pillSheetGroup: pillSheetGroup,
-                setting: setting,
-                user: user,
-                isLinkedLoginProvider: true),
-          ),
-        ),
-      );
-      await tester.pump();
+      await pumpRecordPageBody(tester);
 
       expect(tester.takeException(), isNull);
       expect(tester.getRect(find.byType(Scaffold)).right,
@@ -109,6 +69,39 @@ void main() {
           moreOrLessEquals(316, epsilon: 0.1));
       expect(tester.getCenter(find.byType(RecordPagePillSheet).first).dx,
           moreOrLessEquals(iPhoneDuoOuterSafeAreaRight / 2, epsilon: 0.1));
+    });
+
+    testWidgets('服用中のピルシートが最後の 1 枚の時は、そのピルシートを中央に表示する', (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      when(todayRepository.now()).thenReturn(DateTime(2022, 4, 5));
+      await pumpRecordPageBody(tester);
+
+      expect(
+          tester
+              .getCenter(find.byWidgetPredicate((widget) =>
+                  widget is RecordPagePillSheet &&
+                  widget.pillSheet.id == 'sheet_2'))
+              .dx,
+          moreOrLessEquals(iPhoneDuoOuterSafeAreaRight / 2, epsilon: 0.1));
+    });
+
+    testWidgets('服用中でない 2 枚目を表示している時に iPhone Duo を開いても、2 枚目が元の幅のまま中央に残る',
+        (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      await pumpRecordPageBody(tester);
+      tester.widget<PageView>(find.byType(PageView)).controller!.jumpToPage(1);
+      await tester.pump();
+
+      bindIPhoneDuoInnerView(tester);
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      final secondPillSheet = find.byWidgetPredicate((widget) =>
+          widget is RecordPagePillSheet && widget.pillSheet.id == 'sheet_2');
+      expect(tester.getSize(secondPillSheet).width,
+          moreOrLessEquals(316, epsilon: 0.1));
+      expect(tester.getCenter(secondPillSheet).dx,
+          moreOrLessEquals(iPhoneDuoInnerSafeAreaRight / 2, epsilon: 0.1));
     });
   });
 }

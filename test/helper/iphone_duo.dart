@@ -15,3 +15,18 @@ void bindIPhoneDuoOuterView(WidgetTester tester) {
       right: (iPhoneDuoOuterSize.width - iPhoneDuoOuterSafeAreaRight) * 3);
   addTearDown(tester.view.reset);
 }
+
+/// iPhone Duo を開いた時 (内側の画面、横向き) の論理解像度。出典は [iPhoneDuoOuterSize] と同じ
+const iPhoneDuoInnerSize = Size(951, 669);
+
+/// iPhone Duo の内側の画面で、中身を置いてよい範囲の右端の x 座標。Simulator の撮影で、中身の右端を測った値
+const iPhoneDuoInnerSafeAreaRight = 867.0;
+
+/// テストの画面を iPhone Duo の内側の画面にする。描画した後に呼ぶと、端末を開いた時の画面の変化になる。テストの終わりに元へ戻す
+void bindIPhoneDuoInnerView(WidgetTester tester) {
+  tester.view.devicePixelRatio = 3;
+  tester.view.physicalSize = iPhoneDuoInnerSize * 3;
+  tester.view.padding = FakeViewPadding(
+      right: (iPhoneDuoInnerSize.width - iPhoneDuoInnerSafeAreaRight) * 3);
+  addTearDown(tester.view.reset);
+}
