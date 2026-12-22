@@ -9,8 +9,7 @@ import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 /// テスト用フォント（Ahem）は字幅が広く、通知バナーの本文が数 px はみ出す
 /// （test/appstore_screenshot/generate_screenshots_test.dart の _loadFonts のコメント参照）。
 /// はみ出しの報告だけを無視し、それ以外の例外はそのまま失敗させる。
-Future<void> pumpReminderMock(WidgetTester tester,
-    {required Widget screen}) async {
+Future<void> pumpReminderMock(WidgetTester tester, {required Widget screen}) async {
   tester.view.physicalSize = const Size(430, 932);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(() {
@@ -33,17 +32,13 @@ Future<void> pumpReminderMock(WidgetTester tester,
 void main() {
   group("#MockMultipleReminderScreen", () {
     testWidgets("縦長の時は、画面の中に通知バナーが 3 枚並ぶ", (tester) async {
-      await pumpReminderMock(tester,
-          screen: const MockMultipleReminderScreen(
-              lang: 'ja', device: ScreenshotDevice.iPhone67));
+      await pumpReminderMock(tester, screen: const MockMultipleReminderScreen(lang: 'ja', device: ScreenshotDevice.iPhone67));
 
       expect(find.byType(NotificationBanner), findsNWidgets(3));
     });
 
     testWidgets("横長の時は、手前に重ねるバナーと二重にならないよう、画面の中に通知バナーを描かない", (tester) async {
-      await pumpReminderMock(tester,
-          screen: const MockMultipleReminderScreen(
-              lang: 'ja', device: ScreenshotDevice.iPhone65Landscape));
+      await pumpReminderMock(tester, screen: const MockMultipleReminderScreen(lang: 'ja', device: ScreenshotDevice.iPhone65Landscape));
 
       expect(find.byType(NotificationBanner), findsNothing);
     });
@@ -54,10 +49,7 @@ void main() {
       await pumpReminderMock(tester, screen: const MockReminderBannersPopOut());
 
       const device = ScreenshotDevice.iPhone65Landscape;
-      final widths = [
-        for (var index = 0; index < 3; index++)
-          tester.getRect(find.byType(NotificationBanner).at(index)).width
-      ];
+      final widths = [for (var index = 0; index < 3; index++) tester.getRect(find.byType(NotificationBanner).at(index)).width];
       expect(widths[1], greaterThan(widths[0]));
       expect(widths[2], greaterThan(widths[1]));
       expect(widths[2] * device.screenScale, greaterThan(device.frameWidth));
@@ -67,21 +59,12 @@ void main() {
       await pumpReminderMock(tester, screen: const MockReminderBannersPopOut());
 
       const device = ScreenshotDevice.iPhone65Landscape;
-      final rects = [
-        for (var index = 0; index < 3; index++)
-          tester.getRect(find.byType(NotificationBanner).at(index))
-      ];
+      final rects = [for (var index = 0; index < 3; index++) tester.getRect(find.byType(NotificationBanner).at(index))];
       expect(rects[0].bottom, lessThan(rects[1].top));
       expect(rects[1].bottom, lessThan(rects[2].top));
+      expect(device.frameTop + device.frameBezel + rects[2].bottom * device.screenScale, lessThan(device.outputHeight));
       expect(
-          device.frameTop +
-              device.frameBezel +
-              rects[2].bottom * device.screenScale,
-          lessThan(device.outputHeight));
-      expect(
-        device.frameLeft +
-            device.frameBezel +
-            rects[2].left * device.screenScale,
+        device.frameLeft + device.frameBezel + rects[2].left * device.screenScale,
         greaterThan(device.textBandLeft + device.textBandWidth),
       );
     });
