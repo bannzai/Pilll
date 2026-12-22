@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
+import '../../helper/iphone_duo.dart';
+
 void main() {
   group('#horizontalSafeAreaPage', () {
     /// 画面の大きさと上下左右の inset (論理 px) を与え、AppBar と区切り線の本文を持つ Scaffold を horizontalSafeAreaPage で包んで描く。
@@ -132,6 +134,38 @@ void main() {
 
       expect(tester.getRect(find.byType(AppBar)).top, 0);
       expect(tester.getRect(find.byType(Scaffold)).bottom, 956);
+    });
+
+    testWidgets(
+        '右に inset がある時、はみ出して描く設定 (Clip.none) の PageView の隣のページも右の inset の手前で切り取られる',
+        (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: horizontalSafeAreaPage(
+            scaffold: Scaffold(
+              body: PageView(
+                clipBehavior: Clip.none,
+                controller: PageController(viewportFraction: 0.9),
+                children: const [
+                  ColoredBox(color: Colors.red),
+                  ColoredBox(color: Colors.blue)
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester
+            .getRect(find
+                .ancestor(
+                    of: find.byType(Scaffold), matching: find.byType(ClipRect))
+                .first)
+            .right,
+        iPhoneDuoOuterSafeAreaRight,
+      );
     });
   });
 }

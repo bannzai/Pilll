@@ -6,6 +6,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:pilll/features/record/components/announcement_bar/components/admob_banner.dart';
 
 import '../../../../../helper/google_mobile_ads.dart';
+import '../../../../../helper/iphone_duo.dart';
 
 void main() {
   group('#AdMobBanner', () {
@@ -111,6 +112,21 @@ void main() {
       await tester.pump();
 
       expect(calledMethods, ['AdSize#getLargeAnchoredAdaptiveBannerAdSize']);
+    });
+
+    testWidgets(
+        'iPhone Duo の外側の画面では、祖先の SafeArea の内側に置かれても、時刻・電波の列を除いた幅で広告サイズを取得する',
+        (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      final adSizeWidths = <int>[];
+      mockGoogleMobileAdsChannel(tester,
+          adSizeHeight: Future.value(null), adSizeWidths: adSizeWidths);
+
+      await tester.pumpWidget(const MaterialApp(
+          home: SafeArea(child: Material(child: AdMobBanner()))));
+      await tester.pump();
+
+      expect(adSizeWidths, [iPhoneDuoOuterSafeAreaRight.toInt()]);
     });
   });
 }

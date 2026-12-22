@@ -1,0 +1,17 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// iPhone Duo を閉じた時 (外側の画面) の論理解像度。Simulator の撮影から求めた値 (https://github.com/bannzai/Pilll/issues/2278 )
+const iPhoneDuoOuterSize = Size(466, 678);
+
+/// iPhone Duo の外側の画面で、中身を置いてよい範囲の右端の x 座標。これより右の約 90pt は時刻・電波の列 (出典は [iPhoneDuoOuterSize] と同じ)
+const iPhoneDuoOuterSafeAreaRight = 466.0 - 90.0;
+
+/// テストの画面を iPhone Duo の外側の画面 (右に時刻・電波の列の inset がある) にする。テストの終わりに元へ戻す
+void bindIPhoneDuoOuterView(WidgetTester tester) {
+  tester.view.devicePixelRatio = 3;
+  tester.view.physicalSize = iPhoneDuoOuterSize * 3;
+  tester.view.padding = FakeViewPadding(
+      right: (iPhoneDuoOuterSize.width - iPhoneDuoOuterSafeAreaRight) * 3);
+  addTearDown(tester.view.reset);
+}
