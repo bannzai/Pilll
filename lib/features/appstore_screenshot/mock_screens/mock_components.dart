@@ -188,7 +188,7 @@ class NotificationBanner extends StatelessWidget {
     this.showCheck = false,
   });
 
-  /// カードの角丸の半径。
+  /// カードの角丸の半径。手前に重ねるバナーの影と重ね塗りも、この半径に揃える。
   static const double cornerRadius = 22;
 
   /// アプリ名の下に太字で出す本文。

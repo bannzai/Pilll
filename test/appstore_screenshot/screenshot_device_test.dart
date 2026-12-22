@@ -257,7 +257,11 @@ void main() {
 
     group('見出しの強弱', () {
       /// 横長だけに付ける見出しの体裁を、縦長と比べるために [device] で描き、見出しと補足文の [Text] を返す。
-      Future<({Text title, Text subtitle})> pumpCopy(WidgetTester tester, {required ScreenshotDevice device}) async {
+      Future<({Text title, Text subtitle})> pumpCopy(
+        WidgetTester tester, {
+        required ScreenshotDevice device,
+        String? titleAccentWord = '1日2回',
+      }) async {
         tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
         tester.view.devicePixelRatio = 1.0;
         addTearDown(() {
@@ -271,7 +275,7 @@ void main() {
               background: const ColoredBox(color: Colors.black),
               title: '1日2回飲むピルも\nこれで管理できる',
               subtitle: '残りの回数がピルごとにわかる',
-              titleAccentWord: '1日2回',
+              titleAccentWord: titleAccentWord,
               child: const ColoredBox(color: Colors.white),
             ),
           ),
@@ -284,6 +288,22 @@ void main() {
       double accentFontSize({required Text title}) {
         final span = title.textSpan! as TextSpan;
         return span.children!.whereType<TextSpan>().singleWhere((child) => child.text == '1日2回').style!.fontSize ?? span.style!.fontSize!;
+      }
+
+      for (final (:condition, :accentWord) in const [
+        (condition: '訴求の語が無い', accentWord: null),
+        (condition: '訴求の語が見出しに含まれない', accentWord: 'カレンダー'),
+      ]) {
+        testWidgets('$condition時も、見出しは横長で左揃え、縦長で中央揃えにする', (tester) async {
+          expect(
+            (await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape, titleAccentWord: accentWord)).title.textAlign,
+            TextAlign.left,
+          );
+          expect(
+            (await pumpCopy(tester, device: ScreenshotDevice.iPhone67, titleAccentWord: accentWord)).title.textAlign,
+            TextAlign.center,
+          );
+        });
       }
 
       testWidgets('横長は見出しと補足文に影を付け、縦長は付けない', (tester) async {

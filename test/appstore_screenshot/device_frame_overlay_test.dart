@@ -72,7 +72,9 @@ void main() {
     testWidgets('側面のボタンは左に 3 つ、右に 1 つ、外形の外へ出る', (tester) async {
       final pixels = await renderRaisedFrame(tester);
 
-      // 外形の線から 12px 外（縁の外側）を縦にたどり、ボタンの色が続く区間を数える。
+      /// 端末の側面を縦にたどり、明るさが [luminance] の区間が続く数（ボタンの数）を返す。
+      ///
+      /// [x] は外形の左上を原点とする横の位置で、縁に当たらない外側を渡す。
       int buttonCount({required int x, required double luminance}) {
         var count = 0;
         var isInButton = false;
