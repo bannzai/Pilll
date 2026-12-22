@@ -9,8 +9,9 @@ import 'dart:ui';
 /// [fastlaneLabel] は出力ファイル名の可読性のためだけに使う。
 ///
 /// iPhone 6.7"（縦）、iPhone Duo の外側（縦）・内側（横）、iPhone 6.5"（横）を定義する。縦横どちらも
-/// 「背景 + キャッチコピー帯 + iPhone フレーム」の同じレイヤ構造で、帯とフレームの
-/// 座標だけが変わる（縦は帯が上・フレームが下、横は帯が左・フレームが右）。
+/// 「背景 + キャッチコピー帯 + iPhone フレーム」のレイヤ構造で、帯とフレームの
+/// 座標が変わる（縦は帯が上・フレームが下、横は帯が左・フレームが右）。
+/// iPhone 6.5"（横）だけは座標に加えて、見出しの行揃えと強弱・端末の枠・フレームの手前に重ねる要素も変わる（[AppStoreScreenshotFrameLayout]）。
 class ScreenshotDevice {
   const ScreenshotDevice({
     required this.fastlaneLabel,

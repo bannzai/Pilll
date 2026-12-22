@@ -188,6 +188,9 @@ class NotificationBanner extends StatelessWidget {
     this.showCheck = false,
   });
 
+  /// カードの角丸の半径。
+  static const double cornerRadius = 22;
+
   /// アプリ名の下に太字で出す本文。
   final String message;
 
@@ -206,7 +209,7 @@ class NotificationBanner extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: opacity),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(cornerRadius),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 6))],
       ),
       child: Row(

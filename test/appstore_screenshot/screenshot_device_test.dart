@@ -214,5 +214,45 @@ void main() {
         }
       },
     );
+
+    testWidgets('popOut は画面と同じ座標でフレームより手前に重なり、フレームの外へはみ出しても切られない', (tester) async {
+      const device = ScreenshotDevice.iPhone65Landscape;
+      tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      const popOutKey = Key('popOut');
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: AppStoreScreenshotFrameLayout(
+            device: device,
+            background: ScreenshotLandscapeBackground(),
+            title: '飲み忘れても大丈夫\n通知は何度も届く',
+            subtitle: '服用するまでくり返しお知らせ',
+            titleAccentWord: '何度も',
+            popOut: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(left: -30, top: 100, width: 490, height: 80, child: ColoredBox(key: popOutKey, color: Colors.red)),
+              ],
+            ),
+            child: ColoredBox(color: Colors.white),
+          ),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+
+      final rect = tester.getRect(find.byKey(popOutKey));
+      expect(rect.left, moreOrLessEquals(device.frameLeft + device.frameBezel - 30 * device.screenScale, epsilon: 0.5));
+      expect(rect.width, moreOrLessEquals(490 * device.screenScale, epsilon: 0.5));
+      // 中心で最初に当たるのが popOut なら、フレームより手前にある。
+      expect(find.byKey(popOutKey).hitTestable(), findsOneWidget);
+      // 祖先に切り抜く Widget があると、フレームの外の部分が描かれない。
+      expect(find.ancestor(of: find.byKey(popOutKey), matching: find.byWidgetPredicate((widget) => widget is ClipRect || widget is ClipRRect)),
+          findsNothing);
+    });
   });
 }

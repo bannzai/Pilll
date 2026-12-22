@@ -123,6 +123,8 @@ class _DeviceBodyPainter extends CustomPainter {
     );
 
     // iPhone の左側面（アクションボタン・音量 2 つ）と右側面（サイドボタン）の、上端の位置と長さ（フレーム幅に対する比率）。
+    // 実機の寸法の写しではなく、生成した画像で iPhone のボタンに見えるかを目で見て選んだ値。
+    // 色は左上からの光に合わせ、左側面を明るく、右側面を暗くする。
     for (final (:left, :top, :length) in const [
       (left: true, top: 0.36, length: 0.08),
       (left: true, top: 0.51, length: 0.14),

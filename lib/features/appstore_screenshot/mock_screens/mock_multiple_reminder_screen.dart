@@ -79,6 +79,9 @@ String _takenMessage() {
 /// 横長の複数回リマインドで、端末の手前に重ねる 3 枚の通知バナー。論理サイズ 430×932 の画面と同じ座標に置く。
 ///
 /// 新しい通知ほど大きく明るくし、手前にあるように見せる。端末の縁が透けないよう、バナーは不透明にする。
+///
+/// 拡大率・濃さ・間隔・影は、生成した画像を以前の掲載画像の 1 枚目と見比べて目で選んだ値。
+/// 拡大率は、最も古い 1 枚が画面の中に収まり、最新の 1 枚だけが端末の外形からはっきりはみ出すように選んだ。
 class MockReminderBannersPopOut extends StatelessWidget {
   const MockReminderBannersPopOut({super.key});
 
@@ -104,13 +107,12 @@ class MockReminderBannersPopOut extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16),
         decoration: BoxDecoration(
-          // NotificationBanner の角丸と同じ半径。
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(NotificationBanner.cornerRadius),
           boxShadow: const [BoxShadow(color: Color(0x66101A30), blurRadius: 24, offset: Offset(8, 12))],
         ),
         foregroundDecoration: BoxDecoration(
           color: const Color(0xFF32476B).withValues(alpha: dimming),
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(NotificationBanner.cornerRadius),
         ),
         child: banner,
       ),
