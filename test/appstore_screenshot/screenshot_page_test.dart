@@ -5,29 +5,15 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_multiple_re
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_page.dart';
 
+import '../helper/pump_ignoring_overflow.dart';
+
 /// [page] を [device] の出力寸法で描画する。
-///
-/// テスト用フォント（Ahem）は字幅が広く、Mock 画面が数 px はみ出す
-/// （generate_screenshots_test.dart の _loadFonts のコメント参照）。
-/// はみ出しの報告だけを無視し、それ以外の例外はそのまま失敗させる。
-Future<void> pumpScreenshotPage(WidgetTester tester, {required int page, required ScreenshotDevice device}) async {
-  tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(() {
-    tester.view.resetPhysicalSize();
-    tester.view.resetDevicePixelRatio();
-  });
-  final originalOnError = FlutterError.onError;
-  FlutterError.onError = (details) {
-    if (!details.exceptionAsString().contains('overflowed')) {
-      originalOnError?.call(details);
-    }
-  };
-  try {
-    await tester.pumpWidget(MaterialApp(home: Material(child: screenshotPage(lang: 'ja', page: page, device: device))));
-  } finally {
-    FlutterError.onError = originalOnError;
-  }
+Future<void> pumpScreenshotPage(WidgetTester tester, {required int page, required ScreenshotDevice device}) {
+  return pumpIgnoringOverflow(
+    tester,
+    screen: screenshotPage(lang: 'ja', page: page, device: device),
+    size: Size(device.outputWidth, device.outputHeight),
+  );
 }
 
 void main() {

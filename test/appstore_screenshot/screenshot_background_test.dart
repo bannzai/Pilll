@@ -128,6 +128,16 @@ void main() {
       );
     });
 
+    testWidgets('右下の円は、縁のすぐ外の地より明るい', (tester) async {
+      final pixels = await renderBackground(tester, background: const ScreenshotLandscapeBackground());
+
+      // x = 2600 の円の上端は、中心 (2903, 1764)・半径 820 から y ≒ 1002
+      expect(
+        pixelColor(pixels, x: 2600, y: 1030).computeLuminance(),
+        greaterThan(pixelColor(pixels, x: 2600, y: 975).computeLuminance() * 1.5),
+      );
+    });
+
     testWidgets('見出しを置く範囲では、白い文字とのコントラスト比が 3 以上ある（WCAG の大きな文字の基準）', (tester) async {
       final pixels = await renderBackground(tester, background: const ScreenshotLandscapeBackground());
 

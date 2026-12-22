@@ -306,6 +306,21 @@ void main() {
         });
       }
 
+      testWidgets('横長は見出しと補足文を帯の左端に揃え、縦長は帯の中央に揃える', (tester) async {
+        await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape);
+        for (final text in [find.byType(Text).first, find.byType(Text).last]) {
+          expect(tester.getRect(text).left, moreOrLessEquals(ScreenshotDevice.iPhone65Landscape.textBandLeft, epsilon: 0.5));
+        }
+
+        await pumpCopy(tester, device: ScreenshotDevice.iPhone67);
+        for (final text in [find.byType(Text).first, find.byType(Text).last]) {
+          expect(
+            tester.getRect(text).center.dx,
+            moreOrLessEquals(ScreenshotDevice.iPhone67.textBandLeft + ScreenshotDevice.iPhone67.textBandWidth / 2, epsilon: 0.5),
+          );
+        }
+      });
+
       testWidgets('横長は見出しと補足文に影を付け、縦長は付けない', (tester) async {
         final landscape = await pumpCopy(tester, device: ScreenshotDevice.iPhone65Landscape);
         expect(landscape.title.textSpan!.style!.shadows, isNotEmpty);

@@ -4,29 +4,11 @@ import 'package:pilll/features/appstore_screenshot/mock_screens/mock_components.
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_multiple_reminder_screen.dart';
 import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 
+import '../../../helper/pump_ignoring_overflow.dart';
+
 /// [screen] を Mock の論理サイズ 430×932 で描画する。
-///
-/// テスト用フォント（Ahem）は字幅が広く、通知バナーの本文が数 px はみ出す
-/// （test/appstore_screenshot/generate_screenshots_test.dart の _loadFonts のコメント参照）。
-/// はみ出しの報告だけを無視し、それ以外の例外はそのまま失敗させる。
-Future<void> pumpReminderMock(WidgetTester tester, {required Widget screen}) async {
-  tester.view.physicalSize = const Size(430, 932);
-  tester.view.devicePixelRatio = 1.0;
-  addTearDown(() {
-    tester.view.resetPhysicalSize();
-    tester.view.resetDevicePixelRatio();
-  });
-  final originalOnError = FlutterError.onError;
-  FlutterError.onError = (details) {
-    if (!details.exceptionAsString().contains('overflowed')) {
-      originalOnError?.call(details);
-    }
-  };
-  try {
-    await tester.pumpWidget(MaterialApp(home: Material(child: screen)));
-  } finally {
-    FlutterError.onError = originalOnError;
-  }
+Future<void> pumpReminderMock(WidgetTester tester, {required Widget screen}) {
+  return pumpIgnoringOverflow(tester, screen: screen, size: const Size(430, 932));
 }
 
 void main() {
@@ -67,6 +49,21 @@ void main() {
         device.frameLeft + device.frameBezel + rects[2].left * device.screenScale,
         greaterThan(device.textBandLeft + device.textBandWidth),
       );
+    });
+
+    testWidgets("古い通知ほど暗く、最新の 1 枚は暗くせず、どのバナーにも影が付く", (tester) async {
+      await pumpReminderMock(tester, screen: const MockReminderBannersPopOut());
+
+      final cards =
+          tester.widgetList<Container>(find.byWidgetPredicate((widget) => widget is Container && widget.child is NotificationBanner)).toList();
+      final dimmings = [for (final card in cards) (card.foregroundDecoration! as BoxDecoration).color!.a];
+      expect(dimmings, hasLength(3));
+      expect(dimmings[0], greaterThan(dimmings[1]));
+      expect(dimmings[1], greaterThan(dimmings[2]));
+      expect(dimmings[2], 0);
+      for (final card in cards) {
+        expect((card.decoration! as BoxDecoration).boxShadow, isNotEmpty);
+      }
     });
   });
 }

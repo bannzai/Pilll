@@ -64,9 +64,9 @@ void main() {
       final pixels = await renderRaisedFrame(tester);
 
       // 縁は外形の線を中心に幅 15.2 なので、外形の内側 3px は縁、14px は黒い枠に当たる。
-      final right = luminanceAt(pixels, x: 757, y: 900);
-      expect(luminanceAt(pixels, x: 3, y: 250), greaterThan(right * 1.3));
-      expect(right, greaterThan(luminanceAt(pixels, x: 746, y: 900) * 3));
+      final rightRimLuminance = luminanceAt(pixels, x: 757, y: 900);
+      expect(luminanceAt(pixels, x: 3, y: 250), greaterThan(rightRimLuminance * 1.3));
+      expect(rightRimLuminance, greaterThan(luminanceAt(pixels, x: 746, y: 900) * 3));
     });
 
     testWidgets('側面のボタンは左に 3 つ、右に 1 つ、外形の外へ出る', (tester) async {
