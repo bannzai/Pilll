@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_layout.dart';
 import 'package:pilll/provider/database.dart';
 import 'package:pilll/features/before_pill_sheet_group_history/component/pill_sheet.dart';
 import 'package:pilll/features/before_pill_sheet_group_history/page.dart';
@@ -42,12 +43,12 @@ void main() {
           iPhoneDuoOuterSafeAreaRight);
       expect(tester.getRect(find.byType(PageView)).right,
           iPhoneDuoOuterSafeAreaRight);
-      // 画面幅ではなく使える幅からページ幅を決め、ピルシート (幅 316 と左右の余白 10 ずつ) が縮まず中央に出る
+      // 画面幅ではなく使える幅からページ幅を決め、ピルシートが縮まず中央に出る
       expect(
           tester
               .getSize(find.byType(HistoricalPillsheetGroupPagePillSheet).first)
               .width,
-          moreOrLessEquals(316, epsilon: 0.1));
+          moreOrLessEquals(PillSheetViewLayout.width, epsilon: 0.1));
       expect(
           tester
               .getCenter(
@@ -112,7 +113,7 @@ void main() {
           widget is HistoricalPillsheetGroupPagePillSheet &&
           widget.pillSheet.id == 'sheet_2');
       expect(tester.getSize(secondPillSheet).width,
-          moreOrLessEquals(316, epsilon: 0.1));
+          moreOrLessEquals(PillSheetViewLayout.width, epsilon: 0.1));
       expect(tester.getCenter(secondPillSheet).dx,
           moreOrLessEquals(iPhoneDuoOuterSafeAreaRight / 2, epsilon: 0.1));
       expect(find.text('2022/03/29 ~ 2022/04/25'), findsOneWidget);

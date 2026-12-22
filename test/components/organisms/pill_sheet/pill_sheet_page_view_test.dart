@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/molecules/dots_page_indicator.dart';
 import 'package:pilll/components/organisms/pill_sheet/pill_sheet_page_view.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_layout.dart';
 
 import '../../../helper/iphone_duo.dart';
 
@@ -64,7 +65,7 @@ void main() {
 
         final pillSheet = find.byKey(ValueKey('pill_sheet_$initialPage'));
         expect(tester.getSize(pillSheet).width,
-            moreOrLessEquals(316, epsilon: 0.1));
+            moreOrLessEquals(PillSheetViewLayout.width, epsilon: 0.1));
         expect(tester.getCenter(pillSheet).dx,
             moreOrLessEquals(iPhoneDuoOuterSafeAreaRight / 2, epsilon: 0.1));
         expect(selectedDots(tester), [initialPage]);
@@ -107,13 +108,36 @@ void main() {
           expect(tester.takeException(), isNull);
           final pillSheet = find.byKey(ValueKey('pill_sheet_$page'));
           expect(tester.getSize(pillSheet).width,
-              moreOrLessEquals(316, epsilon: 0.1));
+              moreOrLessEquals(PillSheetViewLayout.width, epsilon: 0.1));
           expect(tester.getCenter(pillSheet).dx,
               moreOrLessEquals(safeAreaRight / 2, epsilon: 0.1));
           expect(selectedDots(tester), [page]);
           expect(currentPage.value, page);
         });
       }
+    }
+
+    for (final (initialPage, tappedPage) in [(0, 2), (2, 0)]) {
+      testWidgets(
+          '${initialPage + 1} 枚目を表示している時に ${tappedPage + 1} 番目のドットを選ぶと、中央のピルシート・ドット・currentPage が ${tappedPage + 1} 枚目になる',
+          (tester) async {
+        bindIPhoneDuoOuterView(tester);
+        final currentPage = ValueNotifier(initialPage);
+        addTearDown(currentPage.dispose);
+        await pumpPillSheetPageView(tester,
+            currentPage: currentPage, pillSheetCount: 3);
+
+        tester
+            .widget<DotsIndicator>(find.byType(DotsIndicator))
+            .onDotTapped(tappedPage);
+        await tester.pumpAndSettle();
+
+        expect(
+            tester.getCenter(find.byKey(ValueKey('pill_sheet_$tappedPage'))).dx,
+            moreOrLessEquals(iPhoneDuoOuterSafeAreaRight / 2, epsilon: 0.1));
+        expect(selectedDots(tester), [tappedPage]);
+        expect(currentPage.value, tappedPage);
+      });
     }
   });
 }
