@@ -11,3 +11,4 @@ flows:
   - "feature_appeal/*"
   - "add_pill_sheet_group/*"
   - "first_weekday/*"
+  - "ai_guide/*"
