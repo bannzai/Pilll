@@ -368,6 +368,8 @@ PillSheetGroup changedRestDurationPillSheetGroup({
   );
 }
 
+/// [restDuration] が [pillSheet] に置かれる服用お休み期間かを返す。
+/// [pillSheet] が同じ id の期間を持つか、[restDuration] の開始日が [pillSheet] の開始日から服用終了予定日までに入る時に true
 bool _hasRestDuration(PillSheet pillSheet, RestDuration restDuration) {
   // restDuration.idが2024-03-28の実装時に追加されたものでnullableの可能性がある。
   // idチェックをしているが後述の期間をチェックする処理でもほぼ問題ない

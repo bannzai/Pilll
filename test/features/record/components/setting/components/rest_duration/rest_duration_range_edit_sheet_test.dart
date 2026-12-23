@@ -718,7 +718,7 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetTodayPillNumberLabel", () {
-    // 28 錠 (実薬のみ) のピルシートを作る。番号は日付から決まるため服用記録は持たせない
+    /// 28 錠 (実薬のみ) の v1 のピルシートを返す。番号は日付から決まるため服用記録は持たせない
     PillSheet v1PillSheet(
         {required int groupIndex,
         required DateTime beginDate,
@@ -875,12 +875,14 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetTodayPillNumberText", () {
+    /// テストの今日を [date] にする。副作用: todayRepository を差し替える
     void mockToday(DateTime date) {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(date);
     }
 
+    /// 28 錠 (実薬のみ) のピルシートの種類の情報を返す
     PillSheetTypeInfo typeInfo() {
       const sheetType = PillSheetType.pillsheet_28_0;
       return PillSheetTypeInfo(
@@ -996,7 +998,9 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             endDate: DateTime.parse("2026-12-11"),
             createdDate: DateTime.parse("2026-12-07"));
-        final pillSheetGroup = PillSheetGroup(
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: PillSheetGroup(
           pillSheetIDs: ["p"],
           pillSheets: [
             PillSheet.v1(
@@ -1018,10 +1022,7 @@ void main() {
           ],
           createdAt: DateTime.parse("2026-12-01"),
           pillSheetAppearanceMode: PillSheetAppearanceMode.number,
-        );
-        expect(
-          restDurationRangeEditSheetTodayPillNumberText(
-            pillSheetGroup: pillSheetGroup,
+        ),
             restDuration: restDuration,
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-13"),
@@ -1038,7 +1039,9 @@ void main() {
             beginDate: DateTime.parse("2026-12-30"),
             endDate: DateTime.parse("2027-01-01"),
             createdDate: DateTime.parse("2026-12-30"));
-        final pillSheetGroup = PillSheetGroup(
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: PillSheetGroup(
           pillSheetIDs: ["p"],
           pillSheets: [
             PillSheet.v1(
@@ -1053,10 +1056,7 @@ void main() {
           ],
           createdAt: DateTime.parse("2026-12-20"),
           pillSheetAppearanceMode: PillSheetAppearanceMode.number,
-        );
-        expect(
-          restDurationRangeEditSheetTodayPillNumberText(
-            pillSheetGroup: pillSheetGroup,
+        ),
             restDuration: restDuration,
             beginDate: DateTime.parse("2026-12-30"),
             lastPauseDate: DateTime.parse("2027-01-01"),
@@ -1066,8 +1066,57 @@ void main() {
         );
       });
 
+      test("変えた後の期間では今日がピルシートの最後の日より後になる時は、記録画面が「-」を出すため null を返す", () {
+        // 12/1 に始め 12/7〜12/10 の 4 日を休んだ 28 錠は 1/1 が 28 番。お休みを 1 日短くすると 12/31 で終わり、1/1 は今日に当たるピルシートが無い
+        final fixture = v1Fixture();
+        mockToday(DateTime.parse("2027-01-01"));
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: fixture.pillSheetGroup,
+            restDuration: fixture.restDuration,
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-09"),
+          ),
+          isNull,
+        );
+      });
+
+      test("変える前は今日がピルシートの最後の日より後で記録画面が「-」を出している時は、変えた後に番号が出る期間でも null を返す", () {
+        // 12/1 に始め 12/7〜12/10 の 4 日を休んだ 28 錠は 1/1 で終わり、1/2 は今日に当たるピルシートが無い。お休みを 1 日長くすると 1/2 が 28 番になる
+        final fixture = v1Fixture();
+        mockToday(DateTime.parse("2027-01-02"));
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: fixture.pillSheetGroup,
+            restDuration: fixture.restDuration,
+            beginDate: DateTime.parse("2026-12-07"),
+            lastPauseDate: DateTime.parse("2026-12-11"),
+          ),
+          isNull,
+        );
+      });
+
+      test("変える前の期間がどのピルシートにも当てはまらない時 (データの整合性が崩れている) は、例外を投げずに null を返す", () {
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: v1Fixture().pillSheetGroup,
+            // ピルシートの開始日 (12/1) より前に始まり、ピルシートグループに無い id の期間
+            restDuration: RestDuration(
+                id: "not_in_pill_sheet_group",
+                beginDate: DateTime.parse("2026-11-01"),
+                endDate: DateTime.parse("2026-11-03"),
+                createdDate: DateTime.parse("2026-11-01")),
+            // 登録済みの服用お休み (12/7〜12/10) と重ならない期間にする。重なると、当てはまるピルシートを探す前に重なりのエラーで null になる
+            beginDate: DateTime.parse("2026-12-12"),
+            lastPauseDate: DateTime.parse("2026-12-13"),
+          ),
+          isNull,
+        );
+      });
+
       group("1 枚目のピルシートの服用お休みを変え、今日は 2 枚目の時", () {
-        // 1 枚目は 11/3 に始め 11/10〜11/12 を休み 11/13 に服用再開 (3 日) したため 12/3 で終わり、2 枚目は 12/4 に始まる。今日 12/14 は 2 枚目の 11 番
+        /// 今日を 12/14 にし、28 錠のピルシート 2 枚のピルシートグループと 1 枚目の服用お休みを返す。
+        /// 1 枚目は 11/3 に始め 11/10〜11/12 を休み 11/13 に服用再開 (3 日) したため 12/3 で終わり、2 枚目は 12/4 に始まる。今日 12/14 は 2 枚目の 11 番
         ({RestDuration restDuration, PillSheetGroup pillSheetGroup})
             twoPillSheetsFixture(
                 {required PillSheetAppearanceMode pillSheetAppearanceMode,
@@ -1217,7 +1266,9 @@ void main() {
             beginDate: DateTime.parse("2026-12-07"),
             endDate: DateTime.parse("2026-12-11"),
             createdDate: DateTime.parse("2026-12-07"));
-        final pillSheetGroup = PillSheetGroup(
+        expect(
+          restDurationRangeEditSheetTodayPillNumberText(
+            pillSheetGroup: PillSheetGroup(
           pillSheetIDs: ["p"],
           pillSheets: [
             PillSheet.v2(
@@ -1237,10 +1288,7 @@ void main() {
           ],
           createdAt: DateTime.parse("2026-12-01"),
           pillSheetAppearanceMode: PillSheetAppearanceMode.number,
-        );
-        expect(
-          restDurationRangeEditSheetTodayPillNumberText(
-            pillSheetGroup: pillSheetGroup,
+        ),
             restDuration: restDuration,
             beginDate: DateTime.parse("2026-12-07"),
             lastPauseDate: DateTime.parse("2026-12-09"),
@@ -1389,6 +1437,38 @@ void main() {
         findsNWidgets(2),
       );
       expect(find.textContaining('→'), findsOneWidget);
+    });
+
+    testWidgets("服用お休み最終日がお休み開始日より前 (保存できない期間) の状態では、今日の番号が変わる期間でもエラーだけを出し、今日の番号の行は出さない", (tester) async {
+      final fixture = finishedRestDurationFixture(beginDate: DateTime.parse("2026-12-07"), endDate: DateTime.parse("2026-12-11"));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                restDurationID: fixture.restDuration.id,
+                initialBeginDate: DateTime.parse("2026-12-07"),
+                initialLastPauseDate: DateTime.parse("2026-12-06"),
+                isEditingLastPauseDateInitially: true,
+                firstDate: DateTime.parse("2026-12-01"),
+                beginDateLimit: DateTime.parse("2026-12-13"),
+                lastPauseDateLimit: DateTime.parse("2026-12-13"),
+                lastPauseDateLimitText: null,
+                todayPillNumberPillSheetGroup: fixture.pillSheetGroup,
+                todayPillNumberRestDuration: fixture.restDuration,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      // この期間で今日の番号が 10 番から 14 番に変わることは #restDurationRangeEditSheetTodayPillNumberText のテストが確かめている
+      expect(
+        find.text(L.restDurationRangeEditSheetTodayPillNumber(L.formattedPillNumber('10'), L.formattedPillNumber('14'))),
+        findsNothing,
+      );
+      expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed, isNull);
     });
 
     group("開いた時に編集する側", () {
