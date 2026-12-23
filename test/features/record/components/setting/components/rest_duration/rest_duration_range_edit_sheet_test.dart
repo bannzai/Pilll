@@ -1468,10 +1468,14 @@ void main() {
         ),
       );
 
-      // この期間で今日の番号が 10 番から 14 番に変わることは #restDurationRangeEditSheetTodayPillNumberText のテストが確かめている
+      // この期間で今日の番号が 10 番から 14 番に変わることは #restDurationRangeEditSheetTodayPillNumberText のテストが確かめている。
+      // 今日の番号の行も出ると Text が 2 件になるため、エラーの 1 件だけであることを確かめる
       expect(
-        find.text(L.restDurationRangeEditSheetTodayPillNumber(L.formattedPillNumber('10'), L.formattedPillNumber('14'))),
-        findsNothing,
+        find.descendant(
+          of: find.byWidgetPredicate((widget) => widget is Semantics && widget.properties.liveRegion == true),
+          matching: find.byType(Text),
+        ),
+        findsOneWidget,
       );
       expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed, isNull);
     });
