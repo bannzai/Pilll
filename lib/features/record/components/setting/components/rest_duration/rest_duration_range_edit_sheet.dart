@@ -10,11 +10,11 @@ import 'package:pilll/components/organisms/calendar/band/calendar_band.dart';
 import 'package:pilll/components/organisms/calendar/week/utility.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
-import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/features/record/components/header/today_taken_pill_number.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
 import 'package:pilll/features/record/weekday_badge.dart';
 import 'package:pilll/provider/first_weekday.dart';
@@ -769,15 +769,16 @@ String? restDurationRangeEditSheetTodayPillNumberText({
 }
 
 /// [pillSheetGroup] で、記録画面の上部 (TodayTakenPillNumber) が「今日飲むピル」として出す表示を文字列で返す。
-/// 確認の表示が保存後に記録画面で見る表示と一致するよう、TodayTakenPillNumber と同じ分岐で作る。
+/// 番号を出すかどうかと休薬・偽薬期間の表示は TodayTakenPillNumber と同じ関数で求める。
+/// 番号は TodayTakenPillNumber が数字と単位で文字の大きさを変えるため、文字列はここで作る。
 /// 記録画面が番号を出さず「-」にする時 (今日に当たるピルシートが無い・服用お休み中) は null を返す
 String? restDurationRangeEditSheetTodayPillNumberLabel({required PillSheetGroup pillSheetGroup}) {
-  final activePillSheet = pillSheetGroup.activePillSheet;
-  if (activePillSheet == null || pillSheetGroup.isDeactived || pillSheetGroup.lastActiveRestDuration != null) {
+  final activePillSheet = todayPillNumberPillSheet(pillSheetGroup: pillSheetGroup);
+  if (activePillSheet == null) {
     return null;
   }
   if (activePillSheet.inNotTakenDuration) {
-    return L.withDay('${activePillSheet.pillSheetType.notTakenWord}${activePillSheet.todayPillNumber - activePillSheet.typeInfo.dosingPeriod}');
+    return todayNotTakenDayLabel(pillSheet: activePillSheet);
   }
   return switch (pillSheetGroup.pillSheetAppearanceMode) {
     PillSheetAppearanceMode.number || PillSheetAppearanceMode.date => L.formattedPillNumber('${activePillSheet.todayPillNumber}'),
