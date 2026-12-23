@@ -1,8 +1,4 @@
-• Du kan nu registrera ditt piller med Siri eller appen Genvägar utan att öppna appen (Premium)
-• Du kan nu ställa in att veckan börjar på måndag
-• Vi har gjort om skärmen för att ändra en paus så att det är enklare att välja datum
-• Vi har rättat fel som rör pauser och ändring av pillernummer
-• Vi har rättat ett fel där förfrågan om recension visades upprepade gånger
-• Vi har rättat visningsfel på vissa språk och enheter
+• När du ändrar en paus kan du nu se hur dagens pillernummer ändras innan du sparar
+• Vi har rättat ett fel där innehåll överlappade på vissa enheter
 
 Har du andra önskemål eller synpunkter? Kontakta oss via formuläret "Kontakta oss" i inställningarna.

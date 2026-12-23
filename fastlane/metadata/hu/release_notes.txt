@@ -1,8 +1,4 @@
-• Mostantól a Sirivel vagy a Parancsok alkalmazással az app megnyitása nélkül is rögzítheti a tabletta bevételét (Premium)
-• Mostantól beállíthatja, hogy a hét hétfőn kezdődjön
-• Átalakítottuk a szedés szüneteltetésének módosítására szolgáló képernyőt, így könnyebb kiválasztani a dátumokat
-• Kijavítottuk a szedés szüneteltetésével és a tablettaszám módosításával kapcsolatos hibákat
-• Kijavítottunk egy hibát, amely miatt az értékelési kérés ismételten megjelent
-• Kijavítottuk a megjelenítési hibákat egyes nyelveken és eszközökön
+• A szedés szüneteltetésének módosításakor mostantól mentés előtt láthatja, hogyan változik a mai tabletta száma
+• Kijavítottunk egy hibát, amely miatt a tartalom egyes eszközökön átfedésbe került
 
 Ha további kérése vagy észrevétele van, kérjük, vegye fel velünk a kapcsolatot a Beállításokban található „Kapcsolatfelvételi űrlap” menüponton keresztül.

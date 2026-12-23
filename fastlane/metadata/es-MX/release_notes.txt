@@ -1,8 +1,4 @@
-• Ahora puedes registrar tu píldora con Siri o la app Atajos sin abrir la app (Premium)
-• Ahora puedes configurar la semana para que empiece el lunes
-• Rediseñamos la pantalla para cambiar una pausa, y ahora es más fácil elegir las fechas
-• Corregimos errores relacionados con las pausas y con el cambio del número de píldora
-• Corregimos un error por el que la solicitud de reseña aparecía repetidamente
-• Corregimos problemas de visualización en algunos idiomas y dispositivos
+• Al cambiar una pausa, ahora puedes ver cómo cambiará el número de la píldora de hoy antes de guardar
+• Corregimos un problema por el que el contenido se superponía en algunos dispositivos
 
 Si tienes otras solicitudes o comentarios, por favor contáctanos desde el “Formulario de contacto” en la pantalla de Ajustes.

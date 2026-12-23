@@ -1,8 +1,4 @@
-• Sada možete zabilježiti uzimanje tablete putem Siri ili aplikacije Prečaci bez otvaranja aplikacije (Premium)
-• Sada možete postaviti da tjedan počinje u ponedjeljak
-• Preuredili smo zaslon za promjenu razdoblja prekida uzimanja kako bi odabir datuma bio lakši
-• Ispravili smo pogreške povezane s prekidom uzimanja i promjenom broja tablete
-• Ispravili smo pogrešku zbog koje se zahtjev za recenziju prikazivao više puta
-• Ispravili smo probleme s prikazom na nekim jezicima i uređajima
+• Pri promjeni razdoblja prekida uzimanja sada prije spremanja možete vidjeti kako će se promijeniti broj današnje tablete
+• Ispravili smo pogrešku zbog koje se sadržaj preklapao na nekim uređajima
 
 Ako imate dodatne zahtjeve ili povratne informacije, molimo kontaktirajte nas putem "Obrasca za kontakt" u postavkama.

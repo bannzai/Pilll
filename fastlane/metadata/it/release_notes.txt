@@ -1,8 +1,4 @@
-• Ora puoi registrare la pillola con Siri o con l'app Comandi Rapidi senza aprire l'app (Premium)
-• Ora puoi impostare l'inizio della settimana di lunedì
-• Abbiamo ridisegnato la schermata per modificare una sospensione, così è più facile scegliere le date
-• Abbiamo corretto alcuni problemi relativi alle sospensioni e alla modifica del numero della pillola
-• Abbiamo corretto un problema per cui la richiesta di recensione veniva mostrata ripetutamente
-• Abbiamo corretto problemi di visualizzazione in alcune lingue e su alcuni dispositivi
+• Quando modifichi una sospensione, ora puoi vedere prima di salvare come cambierà il numero della pillola di oggi
+• Abbiamo corretto un problema per cui i contenuti si sovrapponevano su alcuni dispositivi
 
 Per altre richieste o suggerimenti, contattaci tramite il modulo di contatto nella schermata Impostazioni.

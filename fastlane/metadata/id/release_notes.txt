@@ -1,8 +1,4 @@
-• Kini Anda dapat mencatat minum pil dengan Siri atau app Pintasan tanpa membuka aplikasi (Premium)
-• Kini Anda dapat mengatur agar minggu dimulai pada hari Senin
-• Layar untuk mengubah periode jeda minum dirancang ulang agar tanggal lebih mudah dipilih
-• Memperbaiki masalah terkait jeda minum dan perubahan nomor pil
-• Memperbaiki masalah yang membuat permintaan ulasan muncul berulang kali
-• Memperbaiki masalah tampilan pada beberapa bahasa dan perangkat
+• Saat mengubah periode jeda minum, kini Anda dapat melihat bagaimana nomor pil hari ini akan berubah sebelum menyimpan
+• Memperbaiki masalah tampilan yang tumpang tindih pada beberapa perangkat
 
 Jika Anda memiliki permintaan atau saran lainnya, silakan hubungi kami melalui “Formulir Kontak” di menu Pengaturan.

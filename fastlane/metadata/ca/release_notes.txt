@@ -1,8 +1,4 @@
-• Ara pots registrar la píndola amb Siri o l'app Dreceres sense obrir l'app (Premium)
-• Ara pots configurar la setmana perquè comenci en dilluns
-• Hem redissenyat la pantalla per canviar una pausa perquè sigui més fàcil triar les dates
-• Hem corregit errors relacionats amb les pauses i amb el canvi del número de píndola
-• Hem corregit un error que feia que la sol·licitud de ressenya aparegués repetidament
-• Hem corregit problemes de visualització en alguns idiomes i dispositius
+• Quan canvies una pausa, ara pots veure com canviarà el número de la píndola d'avui abans de desar
+• Hem corregit un problema que feia que el contingut se superposés en alguns dispositius
 
 Si teniu altres peticions o comentaris, poseu-vos en contacte amb nosaltres mitjançant el formulari de contacte a la pantalla de Configuració.
