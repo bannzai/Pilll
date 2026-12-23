@@ -1224,6 +1224,7 @@ void main() {
         });
 
         group("周期の連番表示で、変更後の今日が 11/11 から数えて 34 日目になる時", () {
+          /// 周期の連番表示の終了の番号を [endPillNumber] にし、1 枚目の服用お休みを 11/10 の 1 日に変えた時の、今日の番号の変わり方の文を返す
           String? todayPillNumberText({required int endPillNumber}) {
             // 開始の番号はピルシートグループの最初だけに使い、終了の番号を超えた後は 1 に戻る。10 にして、10 に戻らないことも確かめる
             final fixture = twoPillSheetsFixture(
@@ -1436,7 +1437,11 @@ void main() {
         ),
         findsNWidgets(2),
       );
-      expect(find.textContaining('→'), findsOneWidget);
+      // 4 日間のお休みを 3 日間にすると、今日 12/14 の番号は 10 番から 11 番に進む
+      expect(
+        find.text(L.restDurationRangeEditSheetTodayPillNumber(L.formattedPillNumber('10'), L.formattedPillNumber('11'))),
+        findsOneWidget,
+      );
     });
 
     testWidgets("服用お休み最終日がお休み開始日より前 (保存できない期間) の状態では、今日の番号が変わる期間でもエラーだけを出し、今日の番号の行は出さない", (tester) async {
