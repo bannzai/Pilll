@@ -157,6 +157,15 @@ class AnnouncementBar extends HookConsumerWidget {
     }
 
     if (!user.isPremium) {
+      // 運営が付与した買い切りオファーの期限内は、トライアル中でも、トライアルの案内・トライアル終了後の割引の期限表示 (DiscountPriceDeadline)・ピルシート終了・純広告より先に出す。
+      // 付与はオファーを出し直すために運営がその利用者を選んだもので、期限が短く、起動時の自動モーダルも出さないため、ほかのバーに隠れると利用者が買い切りの画面に進めない (owner の決定: https://github.com/bannzai/Pilll/issues/2259#issuecomment-7894973784)
+      if (ref.watch(isLifetimeOfferGrantedProvider) && shouldShowLifetimeOffer) {
+        return LifetimeOfferAnnouncementBar(
+          copyVariant: LifetimeOfferCopyVariant.fromString(remoteConfigParameter.lifetimeOfferCopyVariant),
+          isMonthly300Offer: isMonthly300Offer!,
+        );
+      }
+
       if (user.hasDiscountEntitlement) {
         if (!user.isTrial) {
           if (discountEntitlementDeadlineDate != null) {
@@ -258,6 +267,8 @@ class AnnouncementBar extends HookConsumerWidget {
             lifetimePurchaseStatus.valueOrNull != true &&
             (_isWaitingFirstValue(lifetimePurchaseStatus) ||
                 _isWaitingFirstValue(ref.watch(purchaseOfferingsProvider)) ||
+                // 運営が付与した買い切りオファー (isLifetimeOfferGrantedProvider) の期限内は、利用日数によらずオファーを出す
+                _isWaitingFirstValue(ref.watch(lifetimeOfferEntitlementExpirationDateProvider)) ||
                 // 月額 300 円オファーの判定 (isMonthly300OfferProvider) は、利用日数が分かっていて null の時だけ購入履歴の読み込みを待っている。
                 // それ以外で購入履歴を読むと、オファーの対象外のユーザーにも RevenueCat への問い合わせが増える。
                 // 割引の Offering にオファーのパッケージが無ければ、購入履歴によらずオファーを出さないため待たない
