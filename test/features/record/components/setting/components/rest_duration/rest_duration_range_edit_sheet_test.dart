@@ -1070,7 +1070,8 @@ void main() {
         // 1 枚目は 11/3 に始め 11/10〜11/12 を休み 11/13 に服用再開 (3 日) したため 12/3 で終わり、2 枚目は 12/4 に始まる。今日 12/14 は 2 枚目の 11 番
         ({RestDuration restDuration, PillSheetGroup pillSheetGroup})
             twoPillSheetsFixture(
-                {required PillSheetAppearanceMode pillSheetAppearanceMode}) {
+                {required PillSheetAppearanceMode pillSheetAppearanceMode,
+                PillSheetGroupDisplayNumberSetting? displayNumberSetting}) {
           mockToday(DateTime.parse("2026-12-14"));
           final restDuration = RestDuration(
               id: "r",
@@ -1103,6 +1104,7 @@ void main() {
               ],
               createdAt: DateTime.parse("2026-11-03"),
               pillSheetAppearanceMode: pillSheetAppearanceMode,
+              displayNumberSetting: displayNumberSetting,
             ),
           );
         }
@@ -1155,6 +1157,54 @@ void main() {
             L.restDurationRangeEditSheetTodayPillNumber(
                 '32${L.dayNumber}', '34${L.dayNumber}'),
           );
+        });
+
+        test("日付表示では、記録画面と同じくピルシート内の番号で出す", () {
+          final fixture = twoPillSheetsFixture(
+              pillSheetAppearanceMode: PillSheetAppearanceMode.date);
+          expect(
+            restDurationRangeEditSheetTodayPillNumberText(
+              pillSheetGroup: fixture.pillSheetGroup,
+              restDuration: fixture.restDuration,
+              beginDate: DateTime.parse("2026-11-10"),
+              lastPauseDate: DateTime.parse("2026-11-10"),
+            ),
+            L.restDurationRangeEditSheetTodayPillNumber(
+                L.formattedPillNumber('11'), L.formattedPillNumber('13')),
+          );
+        });
+
+        group("周期の連番表示で、変更後の今日が 11/11 から数えて 34 日目になる時", () {
+          String? todayPillNumberText({required int endPillNumber}) {
+            // 開始の番号はピルシートグループの最初だけに使い、終了の番号を超えた後は 1 に戻る。10 にして、10 に戻らないことも確かめる
+            final fixture = twoPillSheetsFixture(
+                pillSheetAppearanceMode:
+                    PillSheetAppearanceMode.cyclicSequential,
+                displayNumberSetting: PillSheetGroupDisplayNumberSetting(
+                    beginPillNumber: 10, endPillNumber: endPillNumber));
+            return restDurationRangeEditSheetTodayPillNumberText(
+              pillSheetGroup: fixture.pillSheetGroup,
+              restDuration: fixture.restDuration,
+              beginDate: DateTime.parse("2026-11-10"),
+              lastPauseDate: DateTime.parse("2026-11-10"),
+            );
+          }
+
+          test("終了の番号が 34 なら、34 日目のまま出す", () {
+            expect(
+              todayPillNumberText(endPillNumber: 34),
+              L.restDurationRangeEditSheetTodayPillNumber(
+                  '32${L.dayNumber}', '34${L.dayNumber}'),
+            );
+          });
+
+          test("終了の番号が 33 なら、超えた日にあたるため 1 日目に戻る", () {
+            expect(
+              todayPillNumberText(endPillNumber: 33),
+              L.restDurationRangeEditSheetTodayPillNumber(
+                  '32${L.dayNumber}', '1${L.dayNumber}'),
+            );
+          });
         });
       });
     });
@@ -1300,6 +1350,45 @@ void main() {
       expect(tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
           isNull);
       expect(find.textContaining('→'), findsNothing);
+    });
+
+    testWidgets("選んでいる期間が登録済みの期間と違い今日の番号が変わる時は、要約の下に番号の変わり方の行を出す",
+        (tester) async {
+      // 登録済みは 12/7〜12/10 の 4 日間。最後に休む日に 12/9 を選んだ状態で描画する
+      final fixture = finishedRestDurationFixture(
+          beginDate: DateTime.parse("2026-12-07"),
+          endDate: DateTime.parse("2026-12-11"));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: MaterialApp(
+            home: Scaffold(
+              body: RestDurationRangeEditSheet(
+                restDurationID: fixture.restDuration.id,
+                initialBeginDate: DateTime.parse("2026-12-07"),
+                initialLastPauseDate: DateTime.parse("2026-12-09"),
+                isEditingLastPauseDateInitially: true,
+                firstDate: DateTime.parse("2026-12-01"),
+                beginDateLimit: DateTime.parse("2026-12-13"),
+                lastPauseDateLimit: DateTime.parse("2026-12-13"),
+                lastPauseDateLimitText: null,
+                todayPillNumberPillSheetGroup: fixture.pillSheetGroup,
+                todayPillNumberRestDuration: fixture.restDuration,
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        find.descendant(
+          of: find.byWidgetPredicate((widget) =>
+              widget is Semantics && widget.properties.liveRegion == true),
+          matching: find.byType(Text),
+        ),
+        findsNWidgets(2),
+      );
+      expect(find.textContaining('→'), findsOneWidget);
     });
 
     group("開いた時に編集する側", () {
