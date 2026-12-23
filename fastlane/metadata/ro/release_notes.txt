@@ -1,8 +1,4 @@
-• Acum poți înregistra pastila cu Siri sau cu aplicația Scurtături fără să deschizi aplicația (Premium)
-• Acum poți seta ca săptămâna să înceapă lunea
-• Am reproiectat ecranul pentru modificarea unei perioade de întrerupere a administrării, astfel încât datele să fie mai ușor de ales
-• Am corectat probleme legate de întreruperea administrării și de modificarea numărului pastilei
-• Am corectat o problemă din cauza căreia solicitarea de recenzie apărea în mod repetat
-• Am corectat probleme de afișare în unele limbi și pe unele dispozitive
+• Când modifici o perioadă de întrerupere a administrării, acum poți vedea înainte de salvare cum se va schimba numărul pastilei de azi
+• Am corectat o problemă din cauza căreia conținutul se suprapunea pe unele dispozitive
 
 Dacă aveți alte solicitări sau sugestii, vă rugăm să ne contactați prin „Formularul de contact” din ecranul de setări.
