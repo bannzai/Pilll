@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Innameonderbreking: {days} dae · hervat op {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Laaste dag: tot gister",
   "pauseLastDateLimitBeforeNextPause": "Laaste dag: voor {date} (innameonderbreking)",
+  "restDurationRangeEditSheetTodayPillNumber": "Vandag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Jou innameonderbrekings sal uitgevee word",
   "changePillNumberRemovesPauseDialogBody": "As jy die pilnommer verander, word alle geregistreerde innameonderbrekings uitgevee, en die pille voor die gekose nommer word as ingeneem gemerk.",
   "changePillNumberRemovesPauseDialogConfirm": "Vee uit en verander"

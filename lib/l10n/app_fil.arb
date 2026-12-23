@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Pause: {days} araw · balik-inom sa {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Huling araw: hanggang kahapon",
   "pauseLastDateLimitBeforeNextPause": "Huling araw: bago ang {date} (pause)",
+  "restDurationRangeEditSheetTodayPillNumber": "Ngayon: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga record ng pause",
   "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng tableta, mabubura ang lahat ng naka-register na pause, at mamarkahang nainom ang mga tableta bago ang napiling numero.",
   "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"

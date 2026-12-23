@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ: {days} ਦਿਨ · {resumeDate} ਤੋਂ ਮੁੜ",
   "pauseLastDateLimitIsYesterday": "ਆਖਰੀ ਦਿਨ: ਕੱਲ੍ਹ ਤੱਕ",
   "pauseLastDateLimitBeforeNextPause": "ਆਖਰੀ ਦਿਨ: {date} ਤੋਂ ਪਹਿਲਾਂ (ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ)",
+  "restDurationRangeEditSheetTodayPillNumber": "ਅੱਜ: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦੇ ਰਿਕਾਰਡ ਮਿਟ ਜਾਣਗੇ",
   "changePillNumberRemovesPauseDialogBody": "ਗੋਲੀ ਨੰਬਰ ਬਦਲਣ 'ਤੇ, ਦਰਜ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਛੁੱਟੀਆਂ ਮਿਟ ਜਾਣਗੀਆਂ ਅਤੇ ਚੁਣੇ ਗਏ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਗੋਲੀਆਂ ਲਈਆਂ ਗਈਆਂ ਵਜੋਂ ਦਰਜ ਹੋਣਗੀਆਂ।",
   "changePillNumberRemovesPauseDialogConfirm": "ਮਿਟਾਓ ਅਤੇ ਬਦਲੋ"
