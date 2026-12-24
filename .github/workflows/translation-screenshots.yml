@@ -1,10 +1,11 @@
 # 翻訳の画面比較 (castle の translate-app-screenshot-check skill) の入力として、主要画面を言語別に撮る workflow。
 # dev の Simulator 用 .app を 1 回ビルドし、言語グループごとの matrix で .maestro/flows/translation_screenshot/capture.yaml を回して、
 # 全 job の png を artifact translation-screenshots (<画面>/<言語>.png) にまとめる。
+# 入力 devices で端末を渡した時は「言語グループ × 端末」の matrix で回し、<端末の名前>/<画面>/<言語>.png にまとめる。
 # 画面同士の比較 (LLM) は agent がローカルで行うため、この workflow には置かない。
 # 起動と artifact の取得は scripts/translation_screenshots/README.md を参照。
 name: translation-screenshots
-run-name: "translation-screenshots langs=${{ inputs.langs || 'default' }}"
+run-name: "translation-screenshots langs=${{ inputs.langs || 'default' }} devices=${{ inputs.devices || 'default' }}"
 
 permissions:
   contents: read
@@ -18,9 +19,13 @@ on:
         default: ""
       group_count:
         # 既定の 4: Free プランの macOS 同時実行上限 5 から、PR の ci の build-ios-debug が同時に使う 1 枠を残した数
-        description: "並列 Runner 数 (言語をこの数に分割。Free プランの macOS 同時実行上限は 5)"
+        description: "言語を分けるグループの数の上限 (グループ × 端末ごとに撮影の job を 1 つ動かす。同時に動く数は max-parallel まで)"
         required: false
         default: "4"
+      devices:
+        description: "撮影する端末の名前 (カンマ区切り。例: iPhone SE (3rd generation),iPhone 17)。空なら iPhone 17 だけで撮り、artifact に端末のディレクトリを作らない"
+        required: false
+        default: ""
   # workflow_dispatch は workflow ファイルが default ブランチに載るまで登録されないため、
   # main へ merge されるまでの起動経路として、この workflow と撮影の経路の push でも起動する (appstore-screenshots.yml と同じ)。
   # langs は ja,en,de で実行される
@@ -48,6 +53,7 @@ jobs:
       contents: read # checkout のみ
     outputs:
       lang_groups: ${{ steps.plan.outputs.lang_groups }}
+      devices: ${{ steps.devices.outputs.devices }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -83,6 +89,17 @@ jobs:
             }')"
           echo "lang_groups=$lang_groups"
           echo "lang_groups=$lang_groups" >> "$GITHUB_OUTPUT"
+      - name: Split devices
+        id: devices
+        env:
+          INPUT_DEVICES: ${{ inputs.devices }}
+        # 端末の指定が無い時は空文字 1 件にして、capture の matrix を 1 台分にする
+        run: |
+          devices="$(jq -cn --arg devices "$INPUT_DEVICES" '
+            $devices | split(",") | map(gsub("^\\s+|\\s+$"; "") | select(. != "")) | unique
+            | if length == 0 then [""] else . end')"
+          echo "devices=$devices"
+          echo "devices=$devices" >> "$GITHUB_OUTPUT"
       - name: Prepare firebase config
         run: make secret
         env:
@@ -103,9 +120,10 @@ jobs:
         with:
           name: translation-screenshots-app
           path: simulator-app.tar
+          overwrite: true # 全 job を流し直した時に古い .app で撮らないため。理由は capture の png の overwrite と同じ
           retention-days: 1 # 同じ run の capture job が使うだけのため。maestro-e2e.yml の .app と同じ
 
-  # 言語グループごとに Simulator を起動して Maestro で撮影し、<画面>/<言語>.png を artifact に上げる
+  # 言語グループと端末ごとに Simulator を起動して Maestro で撮影し、png を artifact に上げる
   capture:
     needs: build
     runs-on: macos-26
@@ -116,8 +134,11 @@ jobs:
       contents: read # checkout のみ
     strategy:
       fail-fast: false # 1 グループの失敗で他グループの撮影を止めない
+      # 端末を足して job が増えても、入力 group_count の既定と同じ理由で build-ios-debug の 1 枠を残す
+      max-parallel: 4
       matrix:
         langs: ${{ fromJSON(needs.build.outputs.lang_groups) }}
+        device: ${{ fromJSON(needs.build.outputs.devices) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -139,10 +160,11 @@ jobs:
           echo "$RUNNER_TEMP/maestro-cli/maestro/bin" >> "$GITHUB_PATH"
       - name: Boot simulator and install app
         id: sim
-        # flow の座標タップ (タブ) は maestro-e2e.yml と同じ iPhone 17 で確かめている
+        env:
+          # 既定の iPhone 17 は maestro-e2e.yml と同じ端末
+          DEVICE: ${{ matrix.device || 'iPhone 17' }}
         run: |
-          udid="$(xcrun simctl list devices available -j | jq -r '.devices | to_entries[] | .value[] | select(.name == "iPhone 17") | .udid' | head -1)"
-          [ -n "$udid" ] || { echo "::error::iPhone 17 の Simulator が無い"; exit 1; }
+          udid="$(bash .github/scripts/translation-screenshots-simulator.sh "$DEVICE")"
           xcrun simctl boot "$udid" || true
           xcrun simctl bootstatus "$udid" -b
           tar -xf build-app/simulator-app.tar -C build-app
@@ -154,6 +176,17 @@ jobs:
           MAESTRO_CLI_NO_ANALYTICS: 1
           MAESTRO_DRIVER_STARTUP_TIMEOUT: 120000
         run: sh scripts/translation_screenshots/capture_langs.sh --udid "${{ steps.sim.outputs.udid }}" -l "$CAPTURE_LANGS"
+      # 一部言語が失敗しても撮影済み言語を回収できるよう、下のアップロードと同じく失敗時も行う
+      - name: Put screenshots under device name
+        if: ${{ !cancelled() }}
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          if [ -z "$DEVICE" ]; then exit 0; fi
+          cd scripts/translation_screenshots
+          mv artifacts device_artifacts
+          mkdir artifacts
+          mv device_artifacts "artifacts/$DEVICE"
       # 一部言語が失敗しても撮影済み言語の成果物は回収できるよう、失敗時もアップロードする。
       # public repo の artifact は誰でもダウンロードできる。初期設定から作るダミーのデータだけが映る (flow は clearState で始める)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -162,7 +195,10 @@ jobs:
           name: translation-screenshots-part-${{ strategy.job-index }}
           path: scripts/translation_screenshots/artifacts
           if-no-files-found: error
-          retention-days: 1 # 同じ run の merge job が 1 つにまとめて消すため
+          # 流し直した時に同じ名前の artifact が 2 つ残ると、download-artifact は ID の大きい方を選ぶ。
+          # ID は作った順に並ばず (run 51526263081 で古い方が選ばれた)、流し直す前の png が使われることがあるため上書きする
+          overwrite: true
+          retention-days: 1 # 失敗した job だけを流し直した時に、成功済みの job の png も merge job がまとめ直せるようにするため、まとめた後も消さずに期限で消す
       # 失敗原因調査用に Maestro のデバッグ出力 (スクリーンショット・ログ) を上げる
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ failure() }}
@@ -172,7 +208,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3 # 失敗の調査用。maestro-e2e.yml のデバッグ出力と同じ
 
-  # 言語グループごとの artifact を 1 つにまとめ、<画面>/<言語>.png の形にする
+  # 言語グループと端末ごとの artifact を 1 つにまとめる (中の形は先頭のコメント)
   merge:
     needs: capture
     if: ${{ !cancelled() }}
@@ -181,9 +217,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: translation-screenshots-part-*
+          path: screenshots
+          merge-multiple: true
+      # upload-artifact/merge は同じ名前の artifact を上書きできないため使わない
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: translation-screenshots
-          pattern: translation-screenshots-part-*
-          delete-merged: true
+          path: screenshots
+          if-no-files-found: error
+          overwrite: true
           retention-days: 7 # 起動した人が gh run download で取りにいき、translate-app-screenshot-check skill に渡すまでの余裕
