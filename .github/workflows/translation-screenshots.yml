@@ -193,6 +193,9 @@ jobs:
           name: translation-screenshots-part-${{ strategy.job-index }}
           path: scripts/translation_screenshots/artifacts
           if-no-files-found: error
+          # 流し直した時に同じ名前の artifact が 2 つ残ると、download-artifact は ID の大きい方を選ぶ。
+          # ID は作った順に並ばず (run 51526263081 で古い方が選ばれた)、流し直す前の png が使われることがあるため上書きする
+          overwrite: true
           retention-days: 1 # 失敗した job だけを流し直した時に、成功済みの job の png も merge job がまとめ直せるようにするため、まとめた後も消さずに期限で消す
       # 失敗原因調査用に Maestro のデバッグ出力 (スクリーンショット・ログ) を上げる
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -212,8 +215,16 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/upload-artifact/merge@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: translation-screenshots-part-*
+          path: screenshots
+          merge-multiple: true
+      # upload-artifact/merge は同じ名前の artifact を上書きできないため使わない
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: translation-screenshots
-          pattern: translation-screenshots-part-*
+          path: screenshots
+          if-no-files-found: error
+          overwrite: true
           retention-days: 7 # 起動した人が gh run download で取りにいき、translate-app-screenshot-check skill に渡すまでの余裕
