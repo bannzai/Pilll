@@ -87,6 +87,7 @@ expect "どの runtime にも無い端末は作らずに失敗する" \
   "1||" "$(run_simulator_script 0 "iPhone 0")"
 expect "空の名前は引数の誤り" "2||" "$(run_simulator_script 0 "")"
 expect "引数なしは引数の誤り" "2||" "$(run_simulator_script 0)"
+expect "引用符を忘れて 2 つに分かれた名前は引数の誤り" "2||" "$(run_simulator_script 0 "iPhone" "17")"
 
 # workflow の step の run をファイルに取り出す。引数: job の ID、step の名前、書き出すファイル
 extract_run() {

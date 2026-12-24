@@ -43,7 +43,7 @@ castle の translate-app-screenshot-check skill に渡す入力として、実�
 ## workflow を起動して artifact を取る
 
 ```sh
-# langs を省くと比較の主要 7 言語 (en,ko,zh,es,pt,de,fr) と基準の ja を撮る。group_count は並列 Runner 数
+# langs を省くと比較の主要 7 言語 (en,ko,zh,es,pt,de,fr) と基準の ja を撮る。group_count は言語を分けるグループの数の上限
 gh workflow run translation-screenshots.yml -f langs=ja,en,de -f group_count=3
 
 # 起動した run を待つ
