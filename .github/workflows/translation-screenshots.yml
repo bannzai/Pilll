@@ -120,6 +120,7 @@ jobs:
         with:
           name: translation-screenshots-app
           path: simulator-app.tar
+          overwrite: true # 全 job を流し直した時に古い .app で撮らないため。理由は capture の png の overwrite と同じ
           retention-days: 1 # 同じ run の capture job が使うだけのため。maestro-e2e.yml の .app と同じ
 
   # 言語グループと端末ごとに Simulator を起動して Maestro で撮影し、png を artifact に上げる
@@ -177,10 +178,11 @@ jobs:
         run: sh scripts/translation_screenshots/capture_langs.sh --udid "${{ steps.sim.outputs.udid }}" -l "$CAPTURE_LANGS"
       # 一部言語が失敗しても撮影済み言語を回収できるよう、下のアップロードと同じく失敗時も行う
       - name: Put screenshots under device name
-        if: ${{ !cancelled() && matrix.device != '' }}
+        if: ${{ !cancelled() }}
         env:
           DEVICE: ${{ matrix.device }}
         run: |
+          if [ -z "$DEVICE" ]; then exit 0; fi
           cd scripts/translation_screenshots
           mv artifacts device_artifacts
           mkdir artifacts

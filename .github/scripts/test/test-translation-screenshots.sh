@@ -110,14 +110,21 @@ expect "名前の中の空白・括弧を残し、前後の空白・空の要素
   "$(split_devices "iPhone SE (3rd generation), iPhone 17,,iPhone 17")"
 
 extract_run capture "Put screenshots under device name" "$work_dir/move.sh"
-mkdir -p "$work_dir/repo/scripts/translation_screenshots/artifacts/record"
-touch "$work_dir/repo/scripts/translation_screenshots/artifacts/record/ja.png"
-(cd "$work_dir/repo" && DEVICE="iPhone SE (3rd generation)" bash -e "$work_dir/move.sh")
+# 撮影した png を 1 枚置いて置き場所の step を実行し、artifacts の中のファイルを標準出力に出す。引数: 端末の名前
+put_screenshots() {
+  local artifacts
+  artifacts="$(mktemp -d "$work_dir/repo.XXXXXX")/scripts/translation_screenshots/artifacts"
+  mkdir -p "$artifacts/record"
+  touch "$artifacts/record/ja.png"
+  (cd "$artifacts/../../.." && DEVICE="$1" bash -e "$work_dir/move.sh")
+  (cd "$artifacts" && find . -type f)
+}
 expect "png を <端末の名前>/<画面>/<言語>.png に置く" \
-  "./iPhone SE (3rd generation)/record/ja.png" \
-  "$(cd "$work_dir/repo/scripts/translation_screenshots/artifacts" && find . -type f)"
-expect "端末を渡さない時は png を移さない" "\${{ !cancelled() && matrix.device != '' }}" \
+  "./iPhone SE (3rd generation)/record/ja.png" "$(put_screenshots "iPhone SE (3rd generation)")"
+expect "端末を渡さない時は png を移さない" "./record/ja.png" "$(put_screenshots "")"
+expect "撮影が失敗しても、撮れた png を端末の名前の下に置く" "\${{ !cancelled() }}" \
   "$(yq '.jobs.capture.steps[] | select(.name == "Put screenshots under device name") | .if' "$workflow")"
+expect "同時に動く撮影の job は 4 まで" "4" "$(yq '.jobs.capture.strategy["max-parallel"]' "$workflow")"
 expect "端末を渡さない時は iPhone 17 で撮る" "\${{ matrix.device || 'iPhone 17' }}" \
   "$(yq '.jobs.capture.steps[] | select(.id == "sim") | .env.DEVICE' "$workflow")"
 
