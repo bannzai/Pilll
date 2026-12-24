@@ -55,6 +55,18 @@ gh run download <run ID> -n translation-screenshots -D screenshots
 
 artifact の保持期間は 7 日。
 
+### 端末を指定して撮る
+
+`devices` に端末の名前をカンマ区切りで渡すと、言語グループごとに渡した端末すべてで同じ画面を撮る。省くと iPhone 17 の 1 台で撮る。
+
+```sh
+gh workflow run translation-screenshots.yml -f langs=ja -f group_count=1 -f "devices=iPhone SE (3rd generation),iPhone 17,iPhone 17 Pro Max"
+```
+
+- artifact の中は `<端末の名前>/<画面>/<言語>.png` になる。`devices` に 1 台だけ渡した時も同じ形で、`<画面>/<言語>.png` になるのは `devices` を省いた時だけ
+- 端末の名前は `xcrun simctl list devicetypes` に出る名前。Runner にその名前の Simulator が無ければ作り、作れない端末の job だけが失敗する (ほかの端末の png は artifact に入る)
+- 撮影の job の数は「`group_count` × 端末の数」になる。Free プランの macOS 同時実行上限 (5) を超えた分は、空きを待ってから始まる
+
 ## ローカルで撮る
 
 dev の debug ビルドを install した起動中の Simulator (iPhone 17) を用意して実行する。
