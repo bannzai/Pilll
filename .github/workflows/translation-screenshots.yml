@@ -133,6 +133,8 @@ jobs:
       contents: read # checkout のみ
     strategy:
       fail-fast: false # 1 グループの失敗で他グループの撮影を止めない
+      # 端末を足して job が増えても、入力 group_count の既定と同じ理由で build-ios-debug の 1 枠を残す
+      max-parallel: 4
       matrix:
         langs: ${{ fromJSON(needs.build.outputs.lang_groups) }}
         device: ${{ fromJSON(needs.build.outputs.devices) }}

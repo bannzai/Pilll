@@ -65,7 +65,7 @@ gh workflow run translation-screenshots.yml -f langs=ja -f group_count=1 -f "dev
 
 - artifact の中は `<端末の名前>/<画面>/<言語>.png` になる。`devices` に 1 台だけ渡した時も同じ形で、`<画面>/<言語>.png` になるのは `devices` を省いた時だけ
 - 端末の名前は `xcrun simctl list devicetypes` に出る名前。Runner にその名前の Simulator が無ければ作り、作れない端末の job だけが失敗する (ほかの端末の png は artifact に入る)
-- 撮影の job の数は「`group_count` × 端末の数」になる。Free プランの macOS 同時実行上限 (5) を超えた分は、空きを待ってから始まる
+- 撮影の job の数は「言語グループの数 × 端末の数 (重複を除く)」になる。言語グループの数は `group_count` が上限で、`langs` の言語の数より多くはならない。同時に動く job の数は workflow の `max-parallel` までで、残りは空きを待ってから始まる
 
 ## ローカルで撮る
 
