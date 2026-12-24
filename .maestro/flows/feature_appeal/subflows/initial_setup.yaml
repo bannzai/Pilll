@@ -75,6 +75,14 @@ appId: com.mizuki.Ohashi.Pilll.dev
 - waitForAnimationToEnd
 
 # Screen 2 (2/3): 今日の服用番号 → スキップ
+# iPhone SE (3rd generation) では「まだ分からない」がスクロールしないと画面に出ず、tapOn が Element not found で落ちる
+# (translation-screenshots run 51486431894 の失敗時の画面で確認)。
+# timeout 60000・waitToSettleTimeoutMs 500 は translation_screenshot/capture.yaml のスクロールと同じ値
+- scrollUntilVisible:
+    element: "まだ分からない"
+    direction: DOWN
+    timeout: 60000
+    waitToSettleTimeoutMs: 500
 - tapOn: "まだ分からない"
 - waitForAnimationToEnd
 # CI の Simulator ではページ遷移中のタップが効かず 2/3 に留まることがある (maestro-e2e run 39915603040 の失敗時の画面で確認) ため、
