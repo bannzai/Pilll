@@ -193,7 +193,7 @@ jobs:
           name: translation-screenshots-part-${{ strategy.job-index }}
           path: scripts/translation_screenshots/artifacts
           if-no-files-found: error
-          retention-days: 1 # 同じ run の merge job が 1 つにまとめて消すため
+          retention-days: 1 # 失敗した job だけを流し直した時に、成功済みの job の png も merge job がまとめ直せるようにするため、まとめた後も消さずに期限で消す
       # 失敗原因調査用に Maestro のデバッグ出力 (スクリーンショット・ログ) を上げる
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ failure() }}
@@ -216,5 +216,4 @@ jobs:
         with:
           name: translation-screenshots
           pattern: translation-screenshots-part-*
-          delete-merged: true
           retention-days: 7 # 起動した人が gh run download で取りにいき、translate-app-screenshot-check skill に渡すまでの余裕
