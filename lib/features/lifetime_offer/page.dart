@@ -87,8 +87,16 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
     final isLifetimePurchased = ref.watch(isLifetimePurchasedProvider).valueOrNull == true;
     // 買い切り購入後もサブスクリプションの自動更新は止まらないため、月額・年額で課金中のユーザーには事前の解約を促す
     final isActiveSubscriber = user.isPremium && !isLifetimePurchased;
-    // ページを開いたまま表示期限を迎えた場合に購入導線を無効化するための判定。false→trueの変化時のみ再ビルドされる
-    final isOverLifetimeOfferDeadline = ref.watch(isOverLifetimeOfferDeadlineProvider);
+    // 運営が付与した買い切りオファーで開いたページは、付与の期限で終える。
+    // 付与の期限を過ぎると表示期限は通常の表示条件のもの（その周期の初回表示前は未確定）に戻り、
+    // isOverLifetimeOfferDeadlineProvider だけでは終了を判定できないため、付与の期限内に表示していたことを覚えておく
+    final wasLifetimeOfferGranted = useRef(false);
+    final isLifetimeOfferGranted = ref.watch(isLifetimeOfferGrantedProvider);
+    if (isLifetimeOfferGranted) {
+      wasLifetimeOfferGranted.value = true;
+    }
+    // ページを開いたまま期限を迎えた場合に購入導線を無効化するための判定。依存するProviderの値が変わった時だけ再ビルドされる
+    final isLifetimeOfferEnded = ref.watch(isOverLifetimeOfferDeadlineProvider) || (wasLifetimeOfferGranted.value && !isLifetimeOfferGranted);
 
     final offerPackage = isMonthly300Offer ? monthlyDiscountPackage : lifetimeDiscountPackage;
     if (offerPackage == null) {
@@ -202,7 +210,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const LifetimeOfferCountdownText(),
+                  LifetimeOfferCountdownText(isLifetimeOfferEnded: isLifetimeOfferEnded),
                   const SizedBox(height: 28),
                   if (!isMonthly300Offer && isActiveSubscriber) ...[
                     const LifetimeOfferSubscriptionCancelNotice(),
@@ -224,7 +232,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                       child: PrimaryButton(
                         text: '期間限定の価格で購入する',
                         // 表示期限切れ・購入済みの場合は割引価格での(再)購入導線を無効化する
-                        onPressed: isOverLifetimeOfferDeadline || isLifetimePurchased
+                        onPressed: isLifetimeOfferEnded || isLifetimePurchased
                             ? null
                             : () async {
                                 analytics.logEvent(
@@ -300,12 +308,15 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
 ///
 /// ページ全体の毎秒再ビルドを避けるため、tick由来のProviderはこのWidget内でのみwatchする。
 class LifetimeOfferCountdownText extends ConsumerWidget {
-  const LifetimeOfferCountdownText({super.key});
+  /// ページを開いたまま運営が付与した買い切りオファーの期限を過ぎたなど、残り時間によらずオファーが終わっているかどうか
+  final bool isLifetimeOfferEnded;
+
+  const LifetimeOfferCountdownText({super.key, required this.isLifetimeOfferEnded});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final remainingDuration = ref.watch(lifetimeOfferRemainingDurationProvider);
-    if (remainingDuration.inSeconds <= 0) {
+    if (isLifetimeOfferEnded || remainingDuration.inSeconds <= 0) {
       // ページを開いたまま期限を迎えた場合、購入ボタンが無効化された理由をユーザーに伝える
       return const Text(
         'このオファーは終了しました',
