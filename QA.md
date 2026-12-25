@@ -26,6 +26,7 @@ last_verified_at: 2026-10-16
    ```
    - `-t lib/main.dev.dart`: dev flavor のエントリーポイント
    - `--dart-define-from-file=environment/dev.json`: dev 用の dart-define 一式（`environment/dev.json` は secret 化されており repo には実体が無い。`Makefile` の `make secret` ターゲット、または各自の手元の値を使う）
+   - 課金の画面を確認する時は、ビルドの前に `op run --env-file .env.1password -- ./scripts/secret.sh` を実行する（`lib/secret/secret.dart` だけを作り直し、開発用の RevenueCat の公開キーが入る。空のままだと「Invalid API Key」で商品を読めない）
    - CI (`.github/workflows/ci.yml`) の `build-ios-debug` / `build-android-debug` と同じ target/dart-define を使用しており、この組み合わせが dev 環境向けの正規のビルド方法
    - シミュレータ向けにビルドだけ先に済ませて `xcrun simctl install` で入れる場合は `flutter build ios --simulator --debug -t lib/main.dev.dart --dart-define-from-file=environment/dev.json`（成果物は `build/ios/iphonesimulator/Runner.app`）
 
