@@ -40,9 +40,9 @@ const settingWithoutReminder = Setting(
   timezoneDatabaseName: null,
 );
 
-/// 広告と課金の案内を出さないプレミアムの利用者
+/// 広告と課金の案内を出さないプレミアムの利用者。課金状態の正は RevenueCat の CustomerInfo のため、
+/// プレミアムの状態は、この利用者と合わせて customerInfoProviderOverride(premiumCustomerInfo) で作る
 final premiumUser = User(
-    isPremium: true,
     beginTrialDate: DateTime(2021, 1, 1),
     trialDeadlineDate: DateTime(2021, 1, 31));
 

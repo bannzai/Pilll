@@ -87,94 +87,94 @@ class PremiumIntroductionSheetBody extends HookConsumerWidget {
           child: horizontalSafeAreaPage(
             scaffold: Scaffold(
               backgroundColor: AppColors.white,
-            body: Container(
-              padding: const EdgeInsets.only(top: 20),
-              width: MediaQuery.of(context).size.width,
-              color: AppColors.white,
-              child: Stack(
-                children: [
-                  Container(
-                    decoration: const BoxDecoration(
-                      color: Colors.transparent,
-                      image: DecorationImage(
-                        image: AssetImage('images/premium_background.png'),
-                        fit: BoxFit.cover,
+              body: Container(
+                padding: const EdgeInsets.only(top: 20),
+                width: MediaQuery.of(context).size.width,
+                color: AppColors.white,
+                child: Stack(
+                  children: [
+                    Container(
+                      decoration: const BoxDecoration(
+                        color: Colors.transparent,
+                        image: DecorationImage(
+                          image: AssetImage('images/premium_background.png'),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      padding: const EdgeInsets.only(
+                        left: 40,
+                        right: 40,
+                        bottom: 40,
+                      ),
+                      width: MediaQuery.of(context).size.width,
+                    ),
+                    SingleChildScrollView(
+                      controller: scrollController,
+                      padding: const EdgeInsets.only(bottom: 100, top: 20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const PremiumIntroductionHeader(),
+                          if (customerInfo.isPremium) ...[
+                            const SizedBox(height: 32),
+                            const PremiumUserThanksRow(),
+                          ],
+                          if (!customerInfo.isPremium) ...[
+                            if (customerInfo.hasDiscountEntitlement(user: user, discountEntitlementOffsetDay: discountEntitlementOffsetDay))
+                              if (monthlyPremiumPackage != null)
+                                PremiumIntroductionDiscountRow(
+                                  monthlyPremiumPackage: monthlyPremiumPackage,
+                                  discountEntitlementDeadlineDate: customerInfo.discountEntitlementDeadlineDate(
+                                    user: user,
+                                    discountEntitlementOffsetDay: discountEntitlementOffsetDay,
+                                  ),
+                                ),
+                            const SizedBox(height: 12),
+                            if (monthlyPremiumPackage != null && monthlyPackage != null && annualPackage != null)
+                              PurchaseButtons(
+                                source: source,
+                                offeringType: offeringType,
+                                monthlyPackage: monthlyPackage,
+                                annualPackage: annualPackage,
+                                lifetimePackage: lifetimePackage,
+                                monthlyPremiumPackage: monthlyPremiumPackage,
+                                isLoading: isLoading,
+                                lifetimeDiscountRate: lifetimeDiscountRate,
+                                lifetimePremiumPackage: lifetimePremiumPackage,
+                              ),
+                          ],
+                          const SizedBox(height: 24),
+                          AlertButton(
+                            onPressed: () async {
+                              analytics.logEvent(
+                                name: 'pressed_premium_functions_on_sheet',
+                              );
+                              await launchUrl(Uri.parse(preimumLink));
+                            },
+                            text: L.viewPremiumFeatures,
+                          ),
+
+                          // NOTE:  remoteconfigがうまく動いてない説があるので、一旦このifごと消す
+                          // if (isJaLocale && remoteConfigParameter.premiumIntroductionShowsAppStoreReviewCard) ...[
+                          const SizedBox(height: 24),
+                          const AppStoreReviewCards(),
+                          const SizedBox(height: 24),
+                          PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
+                        ],
                       ),
                     ),
-                    padding: const EdgeInsets.only(
-                      left: 40,
-                      right: 40,
-                      bottom: 40,
+                    Positioned(
+                      left: 7,
+                      top: 20,
+                      child: IconButton(
+                        icon: const Icon(Icons.close, color: Colors.black),
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
                     ),
-                    width: MediaQuery.of(context).size.width,
-                  ),
-                  SingleChildScrollView(
-                    controller: scrollController,
-                    padding: const EdgeInsets.only(bottom: 100, top: 20),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const PremiumIntroductionHeader(),
-                        if (customerInfo.isPremium) ...[
-                          const SizedBox(height: 32),
-                          const PremiumUserThanksRow(),
-                        ],
-                        if (!customerInfo.isPremium) ...[
-                          if (customerInfo.hasDiscountEntitlement(user: user, discountEntitlementOffsetDay: discountEntitlementOffsetDay))
-                            if (monthlyPremiumPackage != null)
-                              PremiumIntroductionDiscountRow(
-                                monthlyPremiumPackage: monthlyPremiumPackage,
-                                discountEntitlementDeadlineDate: customerInfo.discountEntitlementDeadlineDate(
-                                  user: user,
-                                  discountEntitlementOffsetDay: discountEntitlementOffsetDay,
-                                ),
-                              ),
-                          const SizedBox(height: 12),
-                          if (monthlyPremiumPackage != null && monthlyPackage != null && annualPackage != null)
-                            PurchaseButtons(
-                              source: source,
-                              offeringType: offeringType,
-                              monthlyPackage: monthlyPackage,
-                              annualPackage: annualPackage,
-                              lifetimePackage: lifetimePackage,
-                              monthlyPremiumPackage: monthlyPremiumPackage,
-                              isLoading: isLoading,
-                              lifetimeDiscountRate: lifetimeDiscountRate,
-                              lifetimePremiumPackage: lifetimePremiumPackage,
-                            ),
-                        ],
-                        const SizedBox(height: 24),
-                        AlertButton(
-                          onPressed: () async {
-                            analytics.logEvent(
-                              name: 'pressed_premium_functions_on_sheet',
-                            );
-                            await launchUrl(Uri.parse(preimumLink));
-                          },
-                          text: L.viewPremiumFeatures,
-                        ),
-
-                        // NOTE:  remoteconfigがうまく動いてない説があるので、一旦このifごと消す
-                        // if (isJaLocale && remoteConfigParameter.premiumIntroductionShowsAppStoreReviewCard) ...[
-                        const SizedBox(height: 24),
-                        const AppStoreReviewCards(),
-                        const SizedBox(height: 24),
-                        PremiumIntroductionFooter(isLoading: isLoading, backgroundColor: AppColors.white),
-                      ],
-                    ),
-                  ),
-                  Positioned(
-                    left: 7,
-                    top: 20,
-                    child: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.black),
-                      onPressed: () => Navigator.of(context).pop(),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
           ),
         );
       },

@@ -71,18 +71,18 @@ class _Page extends HookConsumerWidget {
     if (pillSheetGroup == null) {
       return horizontalSafeAreaPage(
         scaffold: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          titleSpacing: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.black),
-            onPressed: () => Navigator.of(context).pop(),
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            titleSpacing: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back, color: Colors.black),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            backgroundColor: AppColors.white,
+            title: Text(L.previousPillSheetGroup),
+            foregroundColor: TextColor.main,
           ),
-          backgroundColor: AppColors.white,
-          title: Text(L.previousPillSheetGroup),
-          foregroundColor: TextColor.main,
-        ),
-        body: Center(child: Text(L.previousPillSheetGroupNotFound)),
+          body: Center(child: Text(L.previousPillSheetGroupNotFound)),
         ),
       );
     }
@@ -99,63 +99,63 @@ class _Page extends HookConsumerWidget {
 
     return horizontalSafeAreaPage(
       scaffold: Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        titleSpacing: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          titleSpacing: 0,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          backgroundColor: AppColors.white,
+          title: Text(L.previousPillSheetGroup),
+          foregroundColor: TextColor.main,
         ),
-        backgroundColor: AppColors.white,
-        title: Text(L.previousPillSheetGroup),
-        foregroundColor: TextColor.main,
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.max,
-          children: [
-            const SizedBox(height: 40),
-            Text(
-              '$begin ~ $end',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontFamily: FontFamily.japanese,
-                fontSize: 17,
-                fontWeight: FontWeight.w600,
-                color: TextColor.main,
+        body: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.max,
+            children: [
+              const SizedBox(height: 40),
+              Text(
+                '$begin ~ $end',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: FontFamily.japanese,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  color: TextColor.main,
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
               PillSheetPageView(
                 currentPage: currentPage,
-              height: PillSheetViewLayout.calcHeight(
+                height: PillSheetViewLayout.calcHeight(
                     PillSheetViewLayout.mostLargePillSheetType(pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList())
                         .numberOfLineInPillSheet,
                     false),
                 pillSheets: [
                   for (final pillSheet in pillSheetGroup.pillSheets)
                     HistoricalPillsheetGroupPagePillSheet(
-                        pillSheetGroup: pillSheetGroup,
-                        pillSheet: pillSheet,
-                        setting: setting,
-                      ),
+                      pillSheetGroup: pillSheetGroup,
+                      pillSheet: pillSheet,
+                      setting: setting,
+                    ),
                 ],
               ),
-            // 破棄したピルシートグループの服用お休みは編集できない
-            if (pillSheetGroup.deletedAt == null) ...[
-              const SizedBox(height: 16),
-              BeforePillSheetGroupRestDurationSection(pillSheetGroup: pillSheetGroup),
-            ],
-            Padding(
-              padding: const EdgeInsets.only(left: 24, right: 24),
-              child: BeforePillSheetGroupHistoryPagePillSheetModifiedHistoryList(
-                pillSheet: currentPillSheet,
-                premiumOrTrial: premiumOrTrial,
+              // 破棄したピルシートグループの服用お休みは編集できない
+              if (pillSheetGroup.deletedAt == null) ...[
+                const SizedBox(height: 16),
+                BeforePillSheetGroupRestDurationSection(pillSheetGroup: pillSheetGroup),
+              ],
+              Padding(
+                padding: const EdgeInsets.only(left: 24, right: 24),
+                child: BeforePillSheetGroupHistoryPagePillSheetModifiedHistoryList(
+                  pillSheet: currentPillSheet,
+                  premiumOrTrial: premiumOrTrial,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
       ),
     );
   }
