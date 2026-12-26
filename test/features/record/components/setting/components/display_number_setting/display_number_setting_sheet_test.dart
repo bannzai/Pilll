@@ -1,6 +1,14 @@
+import 'package:pilll/provider/pill_sheet_group.dart';
+import 'package:pilll/provider/database.dart';
+import 'package:pilll/entity/pill_sheet_type.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/features/record/components/setting/components/display_number_setting/display_number_setting_sheet.dart';
+import '../../../../../../helper/iphone_duo.dart';
+import '../../../../../../helper/mock.mocks.dart';
 
 void main() {
   group('#displayNumberSettingSheetUpdatedDisplayNumberSetting', () {
@@ -79,6 +87,50 @@ void main() {
           beginPillNumber: 1,
           endPillNumber: 30,
         ),
+      );
+    });
+  });
+
+  group('#DisplayNumberSettingSheet', () {
+    testWidgets('iPhone Duo の外側の画面で、入力欄とボタンは時刻・電波の列の手前で止まる', (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            beforePillSheetGroupProvider.overrideWith((ref) async => null),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: DisplayNumberSettingSheet(
+                pillSheetGroup: PillSheetGroup(
+                  pillSheetIDs: ['pill_sheet_id'],
+                  pillSheets: [
+                    PillSheet.v1(
+                      id: 'pill_sheet_id',
+                      typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                      beginDate: DateTime(2022, 3, 1),
+                      lastTakenDate: null,
+                      createdAt: DateTime(2022, 3, 1),
+                    ),
+                  ],
+                  createdAt: DateTime(2022, 3, 1),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester
+            .getRect(find
+                .descendant(
+                    of: find.byType(DisplayNumberSettingSheet),
+                    matching: find.byType(Column))
+                .first)
+            .right,
+        lessThanOrEqualTo(iPhoneDuoOuterSafeAreaRight),
       );
     });
   });

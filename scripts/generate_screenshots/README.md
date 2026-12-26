@@ -41,8 +41,8 @@ apply_variant.sh NAME
 
 ### ja の横長ページ（2688×1242）
 
-1 枚目からの全ページを、以前に掲載していた横長の画像（`cpp/assets/ja-appstore-202607/`）と同じ寸法・同じ背景
-（単色のネイビーと円）で生成する。並べるページは
+1 枚目からの全ページを、以前に掲載していた横長の画像（`cpp/assets/ja-appstore-202607/`）と同じ寸法で、
+同じ構図（ネイビーの地と 3 つの円・左揃えの見出し・右の端末）に濃淡と影を付けて生成する。並べるページは
 `lib/features/appstore_screenshot/screenshot_variant.dart` の `japaneseLandscapePages` が SSOT。
 この寸法（iPhone 6.5" の横向き）の Simulator は無いため、Simulator 実撮影ではなく widget test のハーネス
 （`test/appstore_screenshot/generate_screenshots_test.dart`）で描く。出力は

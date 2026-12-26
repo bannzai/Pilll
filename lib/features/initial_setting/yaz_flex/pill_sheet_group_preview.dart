@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:pilll/components/molecules/dots_page_indicator.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_page_view.dart';
 import 'package:pilll/components/organisms/pill_mark/pill_mark.dart';
 import 'package:pilll/components/organisms/pill_mark/pill_mark_line.dart';
 import 'package:pilll/components/organisms/pill_mark/pill_mark_with_number_layout.dart';
@@ -36,64 +36,24 @@ class YazFlexPillSheetGroupPreview extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // iPhone Duo の外側ディスプレイでは OS が画面右端の列を占有して SafeArea の右 inset になり、
-    // MediaQuery の幅 (画面全体) より使える幅が狭い。画面幅ではなく PageView 自身の幅からページ幅を決める
-    return LayoutBuilder(
-      builder: (context, constraints) => HookBuilder(
-        builder: (context) {
-          final pageController = usePageController(
-            initialPage: initialPageIndex,
-            viewportFraction: (PillSheetViewLayout.width + 20) / constraints.maxWidth,
-            keys: [constraints.maxWidth, initialPageIndex],
-          );
-          return Column(
-            children: [
-              SizedBox(
-                height: PillSheetViewLayout.calcHeight(
-                  PillSheetViewLayout.mostLargePillSheetType(pillSheetGroup.pillSheetTypes).numberOfLineInPillSheet,
-                  true,
-                ),
-                child: PageView(
-                  clipBehavior: Clip.none,
-                  controller: pageController,
-                  scrollDirection: Axis.horizontal,
-                  children: pillSheetGroup.pillSheets.map((pillSheet) {
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: PillSheetViewLayout(
-                            weekdayLines: null,
-                            pillMarkLines: List.generate(pillSheet.pillSheetType.numberOfLineInPillSheet, (lineIndex) {
-                              return PillMarkLine(pillMarks: _pillMarks(pageIndex: pillSheet.groupIndex, lineIndex: lineIndex));
-                            }),
-                          ),
-                        ),
-                        const Spacer(),
-                      ],
-                    );
-                  }).toList(),
-                ),
-              ),
-              if (pillSheetGroup.pillSheets.length > 1) ...[
-                const SizedBox(height: 16),
-                DotsIndicator(
-                  controller: pageController,
-                  itemCount: pillSheetGroup.pillSheets.length,
-                  onDotTapped: (page) {
-                    pageController.animateToPage(
-                      page,
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                    );
-                  },
-                ),
-              ],
-            ],
-          );
-        },
-      ),
+    return PillSheetPageView(
+      key: ValueKey(initialPageIndex),
+      currentPage: useValueNotifier(initialPageIndex, [initialPageIndex]),
+      height: PillSheetViewLayout.calcHeight(PillSheetViewLayout.mostLargePillSheetType(pillSheetGroup.pillSheetTypes).numberOfLineInPillSheet, true),
+      pillSheets: pillSheetGroup.pillSheets.map((pillSheet) {
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            PillSheetViewLayout(
+              weekdayLines: null,
+              pillMarkLines: List.generate(pillSheet.pillSheetType.numberOfLineInPillSheet, (lineIndex) {
+                return PillMarkLine(pillMarks: _pillMarks(pageIndex: pillSheet.groupIndex, lineIndex: lineIndex));
+              }),
+            ),
+            const Spacer(),
+          ],
+        );
+      }).toList(),
     );
   }
 

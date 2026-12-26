@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Прекин: {days} дена · повторно од {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последен ден: до вчера",
   "pauseLastDateLimitBeforeNextPause": "Последен ден: пред {date} (прекин)",
+  "restDurationRangeEditSheetTodayPillNumber": "Денес: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
   "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а таблетите пред избраниот број ќе бидат означени како земени.",
   "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"

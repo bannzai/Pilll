@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Приостановка: {days} дн. · возобновление {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последний день: до вчера",
   "pauseLastDateLimitBeforeNextPause": "Последний день: до {date} (приостановка)",
+  "restDurationRangeEditSheetTodayPillNumber": "Сегодня: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записи о приостановке приёма будут удалены",
   "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а таблетки до выбранного номера будут отмечены как принятые.",
   "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить"

@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "सेवन विराम: {days} दिन · {resumeDate} देखि फेरि",
   "pauseLastDateLimitIsYesterday": "अन्तिम दिन: हिजोसम्म",
   "pauseLastDateLimitBeforeNextPause": "अन्तिम दिन: {date} अघि (सेवन विराम)",
+  "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "सेवन विरामका रेकर्डहरू मेटिनेछन्",
   "changePillNumberRemovesPauseDialogBody": "चक्की नम्बर परिवर्तन गर्नुभयो भने, दर्ता गरिएका सबै विरामहरू मेटिनेछन् र छानिएको नम्बरभन्दा अघिका चक्कीहरू सेवन गरिएको भनी रेकर्ड हुनेछन्।",
   "changePillNumberRemovesPauseDialogConfirm": "मेटाएर परिवर्तन गर्नुहोस्"

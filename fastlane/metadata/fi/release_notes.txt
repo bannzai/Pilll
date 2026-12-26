@@ -1,7 +1,4 @@
-• YAZ Flexin käyttäjät voivat nyt asettaa ottopäivien määrän alkuasetuksissa viimeisimmän taukojakson ja aloitusnumeron perusteella
-• Taukojaksot eivät voi enää mennä päällekkäin, ja korjasimme taukopäivien ja unohtuneiden pillereiden laskemisen
-• Kävimme käännökset läpi, ja päivämäärät, pillerinumerot ja ilmoitukset näytetään nyt kunkin kielen muodossa
-• Korjattu ongelma, jonka vuoksi sovellus saattoi sulkeutua heti käynnistyksen jälkeen
-• Tietoturvapäivitys
+• Kun muutat taukojaksoa, näet nyt ennen tallentamista, miten tämän päivän pillerin numero muuttuu
+• Korjasimme virheen, jonka vuoksi sisältö meni päällekkäin joillakin laitteilla
 
 Jos sinulla on muita toiveita tai palautetta, ota yhteyttä Asetukset-valikon "Ota yhteyttä" -lomakkeen kautta.

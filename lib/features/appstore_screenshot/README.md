@@ -13,7 +13,7 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 
 1 枚のスクリーンショットは次のレイヤ構造で構成する。
 
-1. 背景（ページごとの 2 色のグラデーション。日本語のメイン商品ページ用の横長だけは、掲載中の画像と同じ単色と円） … `screenshot_background.dart`
+1. 背景（ページごとの 2 色のグラデーション。日本語のメイン商品ページ用の横長だけは、左上から光が当たる濃淡の付いたネイビーと円） … `screenshot_background.dart`
 2. 上部にキャッチコピー（タイトル＋サブタイトル） … `screenshot_text.dart`
 3. コード描画の iPhone フレーム（角丸・ベゼル・Dynamic Island・影） … `device_frame_overlay.dart`
 4. フレーム内に論理サイズ 430×932 で描いた Mock 画面を実寸へ拡大 … `mock_screens/`
@@ -48,9 +48,9 @@ Maestroから1290×2796のPNGとして撮影する。widget test
 | `screenshot_autoplay.dart` | ホスト側スクリプト（`capture_duo_screenshots.sh`）と Documents ディレクトリ経由で同期する無人操作の手順 |
 | `screenshot_locale.dart` | arb 言語コード → ASC（fastlane）ロケール名の対応表 SSOT |
 | `screenshot_variant.dart` | バリアント（CPP 別のページ並び順）の対応表 SSOT と、日本語のメイン商品ページの横長に並べるページの並び |
-| `screenshot_background.dart` | ページ番号 → 背景グラデーション（2色）と、掲載中の日本語の横長スクリーンショットと同じ背景（単色と円） |
+| `screenshot_background.dart` | ページ番号 → 背景グラデーション（2色）と、日本語のメイン商品ページ用の横長の背景（濃淡の付いたネイビーと円） |
 | `screenshot_text.dart` | 言語×ページ → キャッチコピー（未定義言語はenフォールバック） |
-| `device_frame_overlay.dart` | コード描画の iPhone フレーム |
+| `device_frame_overlay.dart` | コード描画の iPhone フレームと、横長で使う立体の枠（縁・ボタン・影） |
 | `frame_layout.dart` | 1 枚のレイヤ構造を組む共通コンテナ |
 | `mock_screens/mock_components.dart` | Mock 共通部品（アプリアイコン・通知バナー・描画ヘルパー） |
 | `mock_screens/mock_record_page_body.dart` | 渡されたピルシートグループで記録ページを再現する本体（#8・#9 が使う） |

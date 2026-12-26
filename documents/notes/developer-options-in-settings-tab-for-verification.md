@@ -17,4 +17,4 @@ recorded: 2026-11-10
 
 - 新しいページは作りかけでも開発者向けの一覧 (HelpPage なら `feature_appeal_help_page_list_page.dart` の `pages`) に足し、1 機能を実装するたびに開いてスクリーンショットで文言・レイアウト・他機能との食い違いを見る。最後にまとめて確認しない
 - 初期設定からやり直す時は、`DebugRow` をダブルタップしてサインアウトし、アプリを起動し直す。日本語以外の表示は `lib/l10n/app_<言語コード>.arb` の `copyDebugInfo` で確かめる
-- 確認に使う Simulator は `AGENTS.md`「プログラムテスト方針」の指定 (simtunnel) に従う
+- 確認に使う Simulator は `AGENTS.md`「プログラムテスト方針」に従う

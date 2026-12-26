@@ -84,25 +84,33 @@ void main() {
       Intl.defaultLocale = originalDefaultLocale;
     });
 
-    for (final lang in langs) {
-      L = lookupAppLocalizations(Locale(lang));
-      Intl.defaultLocale = lang;
-      for (var position = 0; position < order.length; position++) {
-        final page = order[position];
-        if (pageFilter != null && !pageFilter.contains(page)) {
-          continue;
+    // flutter_test は BoxShadow のぼかしを既定で切り、影をくっきりした塗りで描く（flutter_test の binding の disableShadows）。
+    // 横長は影で奥行きを見せるため、実機と同じぼけた影で描く。ほかの端末の画像は見た目を変えないため既定のままにする。
+    // flutter_test はテスト本体の終了時に既定値へ戻っているかを検査するため、addTearDown ではなく本体の中で戻す。
+    debugDisableShadows = device != ScreenshotDevice.iPhone65Landscape;
+    try {
+      for (final lang in langs) {
+        L = lookupAppLocalizations(Locale(lang));
+        Intl.defaultLocale = lang;
+        for (var position = 0; position < order.length; position++) {
+          final page = order[position];
+          if (pageFilter != null && !pageFilter.contains(page)) {
+            continue;
+          }
+          await _renderAndCapture(
+            tester,
+            lang: lang,
+            page: page,
+            index: position,
+            variant: variant,
+            device: device,
+            fontFamily: _primaryFamily(lang),
+            fontFamilyFallback: loadedFamilies,
+          );
         }
-        await _renderAndCapture(
-          tester,
-          lang: lang,
-          page: page,
-          index: position,
-          variant: variant,
-          device: device,
-          fontFamily: _primaryFamily(lang),
-          fontFamilyFallback: loadedFamilies,
-        );
       }
+    } finally {
+      debugDisableShadows = true;
     }
   });
 }

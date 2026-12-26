@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -16,6 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helper/mock.mocks.dart';
 import '../../../helper/supported_device.dart';
+import '../../../helper/iphone_duo.dart';
 
 void main() {
   setUp(() {
@@ -133,6 +135,28 @@ void main() {
         tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
         isNull,
       );
+    });
+
+    testWidgets('iPhone Duo の外側の画面でピッカーを出した時、ピッカーは時刻・電波の列の手前で止まる',
+        (WidgetTester tester) async {
+      await pumpPage(
+        tester,
+        input: (store) {
+          store.selectYazFlex();
+          store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 10);
+        },
+      );
+      bindIPhoneDuoOuterView(tester);
+      await tester.pumpAndSettle();
+      // 開始番号の欄は「1日目」のような文字で、同じ文字はほかに無い
+      final field = find.text('1日目');
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+
+      expect(tester.getRect(find.byType(CupertinoPicker)).right,
+          iPhoneDuoOuterSafeAreaRight);
     });
   });
 }

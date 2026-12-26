@@ -22,6 +22,7 @@ import 'package:pilll/provider/root.dart';
 import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/auth.dart';
 import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class RecordPage extends HookConsumerWidget {
   const RecordPage({super.key});
@@ -81,7 +82,8 @@ class RecordPageBody extends ConsumerWidget {
     final pillSheetGroup = this.pillSheetGroup;
     final activePillSheet = pillSheetGroup?.activePillSheet;
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         titleSpacing: 0,
@@ -164,6 +166,7 @@ class RecordPageBody extends ConsumerWidget {
             );
           }
         },
+      ),
       ),
     );
   }

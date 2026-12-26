@@ -26,6 +26,7 @@ import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/utils/links.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class PremiumIntroductionSheet extends HookConsumerWidget {
   const PremiumIntroductionSheet({super.key, required this.source});
@@ -83,7 +84,9 @@ class PremiumIntroductionSheetBody extends HookConsumerWidget {
       builder: (context, scrollController) {
         return HUD(
           shown: isLoading.value,
-          child: Scaffold(
+          child: horizontalSafeAreaPage(
+            scaffold: Scaffold(
+              backgroundColor: AppColors.white,
             body: Container(
               padding: const EdgeInsets.only(top: 20),
               width: MediaQuery.of(context).size.width,
@@ -171,6 +174,7 @@ class PremiumIntroductionSheetBody extends HookConsumerWidget {
                 ],
               ),
             ),
+          ),
           ),
         );
       },

@@ -5,7 +5,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/provider/customer_info.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
-import 'package:pilll/components/molecules/dots_page_indicator.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_page_view.dart';
 import 'package:pilll/components/molecules/indicator.dart';
 import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_layout.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -22,6 +22,7 @@ import 'package:pilll/provider/root.dart';
 import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class BeforePillSheetGroupHistoryPage extends HookConsumerWidget {
   const BeforePillSheetGroupHistoryPage({super.key});
@@ -68,7 +69,8 @@ class _Page extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final pillSheetGroup = this.pillSheetGroup;
     if (pillSheetGroup == null) {
-      return Scaffold(
+      return horizontalSafeAreaPage(
+        scaffold: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
           titleSpacing: 0,
@@ -81,23 +83,13 @@ class _Page extends HookConsumerWidget {
           foregroundColor: TextColor.main,
         ),
         body: Center(child: Text(L.previousPillSheetGroupNotFound)),
+        ),
       );
     }
 
     // 服用お休み期間の追加・変更でピルシートグループが再取得されても表示中のページを維持できるように、ピルシートではなくページ番号を状態に持つ
     final currentPage = useState(0);
     final currentPillSheet = pillSheetGroup.pillSheets[currentPage.value];
-    final pageController = usePageController(
-      initialPage: 0,
-      viewportFraction: (PillSheetViewLayout.width + 20) / MediaQuery.of(context).size.width,
-    );
-    pageController.addListener(() {
-      final page = pageController.page?.toInt();
-      if (page == null) {
-        return;
-      }
-      currentPage.value = page;
-    });
     final begin = DateTimeFormatter.slashYearAndMonthAndDay(
       currentPillSheet.beginDate,
     );
@@ -105,7 +97,8 @@ class _Page extends HookConsumerWidget {
       currentPillSheet.estimatedEndTakenDate,
     );
 
-    return Scaffold(
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         titleSpacing: 0,
@@ -133,44 +126,21 @@ class _Page extends HookConsumerWidget {
               ),
             ),
             const SizedBox(height: 20),
-            SizedBox(
+              PillSheetPageView(
+                currentPage: currentPage,
               height: PillSheetViewLayout.calcHeight(
-                PillSheetViewLayout.mostLargePillSheetType(
-                  pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList(),
-                ).numberOfLineInPillSheet,
-                false,
-              ),
-              child: PageView(
-                clipBehavior: Clip.none,
-                controller: pageController,
-                scrollDirection: Axis.horizontal,
-                children: [
+                    PillSheetViewLayout.mostLargePillSheetType(pillSheetGroup.pillSheets.map((e) => e.pillSheetType).toList())
+                        .numberOfLineInPillSheet,
+                    false),
+                pillSheets: [
                   for (final pillSheet in pillSheetGroup.pillSheets)
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: HistoricalPillsheetGroupPagePillSheet(
+                    HistoricalPillsheetGroupPagePillSheet(
                         pillSheetGroup: pillSheetGroup,
                         pillSheet: pillSheet,
                         setting: setting,
                       ),
-                    ),
                 ],
               ),
-            ),
-            if (pillSheetGroup.pillSheets.length > 1) ...[
-              const SizedBox(height: 16),
-              DotsIndicator(
-                controller: pageController,
-                itemCount: pillSheetGroup.pillSheets.length,
-                onDotTapped: (page) {
-                  pageController.animateToPage(
-                    page,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                  );
-                },
-              ),
-            ],
             // 破棄したピルシートグループの服用お休みは編集できない
             if (pillSheetGroup.deletedAt == null) ...[
               const SizedBox(height: 16),
@@ -185,6 +155,7 @@ class _Page extends HookConsumerWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
