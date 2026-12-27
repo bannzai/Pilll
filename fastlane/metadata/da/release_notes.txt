@@ -1,8 +1,4 @@
-• Du kan nu registrere din pille med Siri eller appen Genveje uden at åbne appen (Premium)
-• Du kan nu indstille ugen til at starte om mandagen
-• Vi har redesignet skærmen til ændring af en indtagelsespause, så det er nemmere at vælge datoer
-• Vi har rettet fejl i forbindelse med indtagelsespauser og ændring af pillenummer
-• Vi har rettet en fejl, hvor anmodningen om anmeldelse blev vist gentagne gange
-• Vi har rettet visningsfejl på nogle sprog og enheder
+• Når du ændrer en indtagelsespause, kan du nu se, hvordan dagens pillenummer ændres, før du gemmer
+• Vi har rettet en fejl, hvor indhold overlappede på nogle enheder
 
 Hvis du har andre ønsker eller kommentarer, kan du kontakte os via kontaktformularen i Indstillinger.

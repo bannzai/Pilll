@@ -83,6 +83,8 @@ RestDurationRangeEditSheet beforePillSheetGroupRestDurationRangeEditSheet({
     beginDateLimit: beginDateLimit,
     lastPauseDateLimit: lastPauseDateLimit,
     lastPauseDateLimitText: isSameDay(lastPauseDateLimit, today().addDays(-1)) ? L.pauseLastDateLimitIsYesterday : null,
+    todayPillNumberPillSheetGroup: null,
+    todayPillNumberRestDuration: null,
   );
 }
 

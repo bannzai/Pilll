@@ -1,8 +1,4 @@
-• Możesz teraz zapisać przyjęcie tabletki za pomocą Siri lub aplikacji Skróty bez otwierania aplikacji (Premium)
-• Możesz teraz ustawić poniedziałek jako początek tygodnia
-• Przeprojektowaliśmy ekran zmiany okresu wstrzymania przyjmowania, aby łatwiej było wybierać daty
-• Naprawiliśmy błędy związane ze wstrzymaniem przyjmowania i zmianą numeru tabletki
-• Naprawiliśmy błąd, przez który prośba o recenzję wyświetlała się wielokrotnie
-• Naprawiliśmy problemy z wyświetlaniem w niektórych językach i na niektórych urządzeniach
+• Przy zmianie okresu wstrzymania przyjmowania możesz teraz przed zapisaniem zobaczyć, jak zmieni się numer dzisiejszej tabletki
+• Naprawiliśmy błąd, przez który treści nakładały się na siebie na niektórych urządzeniach
 
 Jeśli masz inne prośby lub uwagi, skontaktuj się z nami przez formularz kontaktowy w Ustawieniach.

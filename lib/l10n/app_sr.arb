@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Прекид: {days} дана · наставак {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Последњи дан: до јуче",
   "pauseLastDateLimitBeforeNextPause": "Последњи дан: пре {date} (прекид)",
+  "restDurationRangeEditSheetTodayPillNumber": "Данас: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записи о прекиду узимања биће избрисани",
   "changePillNumberRemovesPauseDialogBody": "Ако промените број пилуле, сви забележени прекиди биће избрисани, а пилуле пре изабраног броја биће означене као узете.",
   "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"

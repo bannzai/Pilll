@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Кідіріс: {days} күн · қайта қабылдау {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Соңғы күн: кешеге дейін",
   "pauseLastDateLimitBeforeNextPause": "Соңғы күн: {date} алдында (кідіріс)",
+  "restDurationRangeEditSheetTodayPillNumber": "Бүгін: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Кідіріс жазбалары жойылады",
   "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал таңдалған нөмірге дейінгі таблеткалар қабылданған деп белгіленеді.",
   "changePillNumberRemovesPauseDialogConfirm": "Жойып, өзгерту"

@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Παύση: {days} ημέρες · επανέναρξη στις {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Τελευταία ημέρα: έως χθες",
   "pauseLastDateLimitBeforeNextPause": "Τελευταία ημέρα: πριν από {date} (παύση)",
+  "restDurationRangeEditSheetTodayPillNumber": "Σήμερα: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
   "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και τα χάπια πριν από τον επιλεγμένο αριθμό θα σημειωθούν ως ληφθέντα.",
   "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"

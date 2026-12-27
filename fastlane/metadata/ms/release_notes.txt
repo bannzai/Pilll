@@ -1,8 +1,4 @@
-• Anda kini boleh merekodkan pengambilan pil dengan Siri atau app Pintasan tanpa membuka aplikasi (Premium)
-• Anda kini boleh menetapkan minggu bermula pada hari Isnin
-• Skrin untuk menukar tempoh jeda pengambilan pil telah direka semula supaya tarikh lebih mudah dipilih
-• Membetulkan masalah berkaitan jeda pengambilan pil dan penukaran nombor pil
-• Membetulkan masalah yang menyebabkan permintaan ulasan dipaparkan berulang kali
-• Membetulkan masalah paparan dalam sesetengah bahasa dan peranti
+• Apabila menukar tempoh jeda pengambilan pil, anda kini boleh melihat bagaimana nombor pil hari ini akan berubah sebelum menyimpan
+• Membetulkan masalah paparan bertindih pada sesetengah peranti
 
 Jika anda mempunyai permintaan atau maklum balas lain, sila hubungi kami menerusi "Borang Hubungi Kami" pada skrin Tetapan.

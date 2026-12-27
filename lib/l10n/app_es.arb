@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Pausa: {days} días · reanudación el {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Último día: hasta ayer",
   "pauseLastDateLimitBeforeNextPause": "Último día: antes del {date} (pausa)",
+  "restDurationRangeEditSheetTodayPillNumber": "Hoy: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Se eliminarán tus pausas registradas",
   "changePillNumberRemovesPauseDialogBody": "Si cambias el número de píldora, se eliminarán todas las pausas registradas y las píldoras anteriores al número elegido se marcarán como tomadas.",
   "changePillNumberRemovesPauseDialogConfirm": "Eliminar y cambiar"

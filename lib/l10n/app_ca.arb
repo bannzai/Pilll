@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Pausa: {days} dies · represa el {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Últim dia: fins ahir",
   "pauseLastDateLimitBeforeNextPause": "Últim dia: abans del {date} (pausa)",
+  "restDurationRangeEditSheetTodayPillNumber": "Avui: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
   "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
   "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"

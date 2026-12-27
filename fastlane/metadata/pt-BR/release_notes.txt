@@ -1,8 +1,4 @@
-• Agora você pode registrar sua pílula com a Siri ou o app Atalhos sem abrir o app (Premium)
-• Agora você pode definir a semana para começar na segunda-feira
-• Redesenhamos a tela de alteração de uma interrupção para facilitar a escolha das datas
-• Corrigimos problemas relacionados às interrupções e à alteração do número da pílula
-• Corrigimos um problema em que o pedido de avaliação aparecia repetidamente
-• Corrigimos problemas de exibição em alguns idiomas e dispositivos
+• Ao alterar uma interrupção, agora você pode ver antes de salvar como o número da pílula de hoje vai mudar
+• Corrigimos um problema em que o conteúdo ficava sobreposto em alguns dispositivos
 
 Se tiver outras solicitações ou comentários, entre em contato pelo “Formulário de Contato” na tela de Configurações.

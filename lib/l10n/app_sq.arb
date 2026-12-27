@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Pauzë: {days} ditë · rifillim më {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Dita e fundit: deri dje",
   "pauseLastDateLimitBeforeNextPause": "Dita e fundit: para {date} (pauzë)",
+  "restDurationRangeEditSheetTodayPillNumber": "Sot: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Regjistrimet e pauzës do të fshihen",
   "changePillNumberRemovesPauseDialogBody": "Nëse ndryshoni numrin e pilulës, të gjitha pauzat e regjistruara do të fshihen dhe pilulat para numrit të zgjedhur do të shënohen si të marra.",
   "changePillNumberRemovesPauseDialogConfirm": "Fshi dhe ndrysho"

@@ -1,8 +1,4 @@
-• Užitie tablety teraz môžete zaznamenať pomocou Siri alebo aplikácie Skratky bez otvorenia aplikácie (Premium)
-• Teraz môžete nastaviť, aby sa týždeň začínal v pondelok
-• Prepracovali sme obrazovku na zmenu obdobia pozastavenia užívania, aby sa dátumy vyberali jednoduchšie
-• Opravili sme chyby súvisiace s pozastavením užívania a so zmenou čísla tablety
-• Opravili sme chybu, pre ktorú sa opakovane zobrazovala žiadosť o hodnotenie
-• Opravili sme problémy so zobrazením v niektorých jazykoch a na niektorých zariadeniach
+• Pri zmene obdobia pozastavenia užívania teraz pred uložením uvidíte, ako sa zmení číslo dnešnej tablety
+• Opravili sme chybu, pre ktorú sa na niektorých zariadeniach prekrýval obsah
 
 Ak máte ďalšie požiadavky alebo pripomienky, kontaktujte nás prosím cez „Formulár kontaktu“ v nastaveniach.

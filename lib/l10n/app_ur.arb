@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "توقف: {days} دن · {resumeDate} سے دوبارہ",
   "pauseLastDateLimitIsYesterday": "آخری دن: گزشتہ کل تک",
   "pauseLastDateLimitBeforeNextPause": "آخری دن: {date} سے پہلے (توقف)",
+  "restDurationRangeEditSheetTodayPillNumber": "آج: {before} ← {after}",
   "changePillNumberRemovesPauseDialogTitle": "توقف کے ریکارڈ حذف ہو جائیں گے",
   "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",
   "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں"

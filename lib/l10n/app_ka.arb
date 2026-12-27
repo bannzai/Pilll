@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "მიღების პაუზა: {days} დღე · განახლება {resumeDate}",
   "pauseLastDateLimitIsYesterday": "ბოლო დღე: გუშინდლამდე",
   "pauseLastDateLimitBeforeNextPause": "ბოლო დღე: {date}-მდე (მიღების პაუზა)",
+  "restDurationRangeEditSheetTodayPillNumber": "დღეს: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "მიღების პაუზის ჩანაწერები წაიშლება",
   "changePillNumberRemovesPauseDialogBody": "თუ აბის ნომერს შეცვლით, ყველა რეგისტრირებული პაუზა წაიშლება, ხოლო არჩეულ ნომრამდე არსებული აბები მიღებულად მოინიშნება.",
   "changePillNumberRemovesPauseDialogConfirm": "წაშლა და შეცვლა"

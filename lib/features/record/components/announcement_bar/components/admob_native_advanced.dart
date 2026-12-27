@@ -30,13 +30,14 @@ class AdMobNativeAdvanceState extends State<AdMobNativeAdvance> {
     // NOTE: 90 is a minimum recommended height: https://developers.google.com/admob/flutter/native/templates
     // Ref: https://github.com/googleads/googleads-mobile-flutter/blob/4218712f5d06b972a9e2b65a44fd2889ae1d1390/samples/admob/native_template_example/lib/main.dart#L26
     const double adAspectRatioSmall = (91 / 355);
-    final width = MediaQuery.of(context).size.width;
-    final height = width * adAspectRatioSmall;
     if (_nativeAdIsLoaded && _nativeAd != null) {
-      return SizedBox(
-        height: height,
-        width: width,
-        child: AdWidget(ad: _nativeAd!),
+      // iPhone Duo では時刻・電波の列の分だけ使える幅が画面幅より狭いため、画面幅ではなく置かれた場所の幅から大きさを決める
+      return LayoutBuilder(
+        builder: (context, constraints) => SizedBox(
+          height: constraints.maxWidth * adAspectRatioSmall,
+          width: constraints.maxWidth,
+          child: AdWidget(ad: _nativeAd!),
+        ),
       );
     } else {
       return Container();

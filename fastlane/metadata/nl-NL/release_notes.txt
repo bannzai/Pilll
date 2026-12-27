@@ -1,8 +1,4 @@
-• Je kunt je pil nu registreren met Siri of de Opdrachten-app zonder de app te openen (Premium)
-• Je kunt nu instellen dat de week op maandag begint
-• Het scherm om een innamepauze te wijzigen is vernieuwd, zodat je de datums makkelijker kiest
-• Problemen met innamepauzes en het wijzigen van het pilnummer zijn opgelost
-• Een probleem opgelost waarbij het verzoek om een recensie herhaaldelijk werd getoond
-• Weergaveproblemen in sommige talen en op sommige apparaten zijn opgelost
+• Als je een innamepauze wijzigt, zie je nu vóór het opslaan hoe het pilnummer van vandaag verandert
+• Een probleem opgelost waarbij inhoud op sommige apparaten overlapte
 
 Als u verder nog wensen of opmerkingen heeft, neem dan contact met ons op via het 'Contactformulier' in het instellingenmenu.

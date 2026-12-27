@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Szüneteltetés: {days} nap · folytatás: {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Utolsó nap: legkésőbb tegnap",
   "pauseLastDateLimitBeforeNextPause": "Utolsó nap: {date} előtt (szüneteltet)",
+  "restDurationRangeEditSheetTodayPillNumber": "Ma: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "A szüneteltetések törlődnek",
   "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a kiválasztott szám előtti tabletták pedig bevettként lesznek jelölve.",
   "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás"

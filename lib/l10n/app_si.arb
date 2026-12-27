@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "පෙති ගැනීමේ විරාමය: දින {days} · {resumeDate} සිට නැවත",
   "pauseLastDateLimitIsYesterday": "අවසන් දිනය: ඊයේ දක්වා",
   "pauseLastDateLimitBeforeNextPause": "අවසන් දිනය: {date}ට පෙර (පෙති ගැනීමේ විරාමය)",
+  "restDurationRangeEditSheetTodayPillNumber": "අද: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "පෙති ගැනීමේ විරාම වාර්තා මැකී යනු ඇත",
   "changePillNumberRemovesPauseDialogBody": "පෙති අංකය වෙනස් කළහොත්, ලියාපදිංචි කළ සියලුම විරාම මැකී යන අතර තෝරාගත් අංකයට පෙර පෙති ගත් ලෙස සලකුණු වේ.",
   "changePillNumberRemovesPauseDialogConfirm": "මකා වෙනස් කරන්න"

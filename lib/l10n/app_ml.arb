@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "താൽക്കാലികമായി നിർത്തൽ: {days} ദിവസം · {resumeDate} മുതൽ വീണ്ടും",
   "pauseLastDateLimitIsYesterday": "അവസാന ദിവസം: ഇന്നലെ വരെ",
   "pauseLastDateLimitBeforeNextPause": "അവസാന ദിവസം: {date}ന് മുമ്പ് (താൽക്കാലികമായി നിർത്തൽ)",
+  "restDurationRangeEditSheetTodayPillNumber": "ഇന്ന്: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "താൽക്കാലികമായി നിർത്തിയതിന്റെ രേഖകൾ ഇല്ലാതാകും",
   "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, തിരഞ്ഞെടുത്ത നമ്പറിന് മുമ്പുള്ള ഗുളികകൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
   "changePillNumberRemovesPauseDialogConfirm": "ഇല്ലാതാക്കി മാറ്റുക"

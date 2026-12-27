@@ -1,8 +1,4 @@
-• Voit nyt kirjata pillerin Sirillä tai Pikakomennot-apilla avaamatta sovellusta (Premium)
-• Voit nyt asettaa viikon alkamaan maanantaista
-• Uudistimme taukojakson muuttamisen näkymän, jotta päivien valitseminen on helpompaa
-• Korjasimme taukojaksoihin ja pillerin numeron muuttamiseen liittyviä virheitä
-• Korjasimme virheen, jonka vuoksi arvostelupyyntö näytettiin toistuvasti
-• Korjasimme näyttöongelmia joillakin kielillä ja laitteilla
+• Kun muutat taukojaksoa, näet nyt ennen tallentamista, miten tämän päivän pillerin numero muuttuu
+• Korjasimme virheen, jonka vuoksi sisältö meni päällekkäin joillakin laitteilla
 
 Jos sinulla on muita toiveita tai palautetta, ota yhteyttä Asetukset-valikon "Ota yhteyttä" -lomakkeen kautta.

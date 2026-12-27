@@ -4,9 +4,24 @@ import 'package:pilll/features/localizations/formatted_pill_number_text_span.dar
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:flutter/material.dart';
+
+/// 記録画面の上部で「今日飲むピル」の番号を出すピルシートを返す。
+/// 番号を出さず「-」にする時 (今日に当たるピルシートが無い・ピルシートグループが終わっている・服用お休み中) は null を返す
+PillSheet? todayPillNumberPillSheet({required PillSheetGroup? pillSheetGroup}) {
+  if (pillSheetGroup == null || pillSheetGroup.isDeactived || pillSheetGroup.lastActiveRestDuration != null) {
+    return null;
+  }
+  return pillSheetGroup.activePillSheet;
+}
+
+/// 今日が休薬・偽薬期間の日の時に、番号の代わりに出す「休薬◯日目」「偽薬◯日目」の表示を返す
+String todayNotTakenDayLabel({required PillSheet pillSheet}) {
+  return L.withDay('${pillSheet.pillSheetType.notTakenWord}${pillSheet.todayPillNumber - pillSheet.typeInfo.dosingPeriod}');
+}
 
 class TodayTakenPillNumber extends StatelessWidget {
   final PillSheetGroup? pillSheetGroup;
@@ -62,8 +77,8 @@ class TodayTakenPillNumber extends StatelessWidget {
 
   Widget _content() {
     final pillSheetGroup = this.pillSheetGroup;
-    final activePillSheet = this.pillSheetGroup?.activePillSheet;
-    if (pillSheetGroup == null || activePillSheet == null || pillSheetGroup.isDeactived || pillSheetGroup.lastActiveRestDuration != null) {
+    final activePillSheet = todayPillNumberPillSheet(pillSheetGroup: pillSheetGroup);
+    if (pillSheetGroup == null || activePillSheet == null) {
       return const Padding(
         padding: EdgeInsets.only(top: 8),
         child: Text(
@@ -79,9 +94,7 @@ class TodayTakenPillNumber extends StatelessWidget {
     }
     if (activePillSheet.inNotTakenDuration) {
       return Text(
-        L.withDay(
-          '${activePillSheet.pillSheetType.notTakenWord}${activePillSheet.todayPillNumber - activePillSheet.typeInfo.dosingPeriod}',
-        ),
+        todayNotTakenDayLabel(pillSheet: activePillSheet),
         style: const TextStyle(
           fontFamily: FontFamily.japanese,
           fontWeight: FontWeight.w600,

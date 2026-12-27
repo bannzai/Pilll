@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "暂停服药 {days} 天· {resumeDate} 起恢复服药",
   "pauseLastDateLimitIsYesterday": "最后一天：最晚昨天",
   "pauseLastDateLimitBeforeNextPause": "最后一天：{date}之前（暂停服药）",
+  "restDurationRangeEditSheetTodayPillNumber": "今天：{before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "暂停服药的记录将被删除",
   "changePillNumberRemovesPauseDialogBody": "更改药片编号后，已登记的所有暂停服药记录都会被删除，所选编号之前的药片将记录为已服药。",
   "changePillNumberRemovesPauseDialogConfirm": "删除并更改"

@@ -1,8 +1,4 @@
-• Vous pouvez désormais enregistrer votre prise avec Siri ou l'app Raccourcis sans ouvrir l'app (Premium)
-• Vous pouvez désormais faire commencer la semaine le lundi
-• L'écran de modification d'une pause de prise a été repensé pour faciliter le choix des dates
-• Correction de problèmes liés aux pauses de prise et au changement du numéro de pilule
-• Correction d'un problème qui faisait apparaître la demande d'avis de façon répétée
-• Correction de problèmes d'affichage dans certaines langues et sur certains appareils
+• Lorsque vous modifiez une pause de prise, vous pouvez désormais voir avant d'enregistrer comment le numéro de la pilule du jour va changer
+• Correction d'un problème de superposition de l'affichage sur certains appareils
 
 Si vous avez d'autres demandes ou commentaires, contactez-nous via le formulaire « Nous contacter » dans les Réglages.

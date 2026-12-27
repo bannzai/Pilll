@@ -1,6 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/page/horizontal_safe_area_page.dart';
+
+import '../../helper/iphone_duo.dart';
 
 void main() {
   group('#horizontalSafeAreaPage', () {
@@ -132,6 +137,62 @@ void main() {
 
       expect(tester.getRect(find.byType(AppBar)).top, 0);
       expect(tester.getRect(find.byType(Scaffold)).bottom, 956);
+    });
+
+    testWidgets(
+        '右に inset がある時、はみ出して描く設定 (Clip.none) の PageView の隣のページも右の inset の手前で切り取られる',
+        (tester) async {
+      bindIPhoneDuoOuterView(tester);
+      final pageController = PageController(viewportFraction: 0.8);
+      addTearDown(pageController.dispose);
+      await tester.pumpWidget(
+        RepaintBoundary(
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: horizontalSafeAreaPage(
+              scaffold: Scaffold(
+                backgroundColor: const Color(0xFF00FF00),
+                body: PageView(
+                  clipBehavior: Clip.none,
+                  controller: pageController,
+                  children: const [
+                    ColoredBox(color: Color(0xFFFF0000)),
+                    ColoredBox(color: Color(0xFF0000FF))
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final pixels = (await tester.runAsync(() async {
+        final image = await tester
+            .renderObject<RenderRepaintBoundary>(
+                find.byType(RepaintBoundary).first)
+            .toImage();
+        final bytes = await image.toByteData(format: ImageByteFormat.rawRgba);
+        image.dispose();
+        return bytes;
+      }))!;
+      // 画面の縦の中央の高さで、x 座標の位置に描かれた色
+      Color colorAt({required double x}) {
+        final offset = ((iPhoneDuoOuterSize.height ~/ 2) *
+                    iPhoneDuoOuterSize.width.toInt() +
+                x.toInt()) *
+            4;
+        return Color.fromARGB(
+            pixels.getUint8(offset + 3),
+            pixels.getUint8(offset),
+            pixels.getUint8(offset + 1),
+            pixels.getUint8(offset + 2));
+      }
+
+      expect(
+          colorAt(x: iPhoneDuoOuterSafeAreaRight - 2), const Color(0xFF0000FF));
+      expect(
+          colorAt(x: iPhoneDuoOuterSafeAreaRight + 2), const Color(0xFF00FF00));
+      expect(colorAt(x: iPhoneDuoOuterSize.width - 2), const Color(0xFF00FF00));
     });
   });
 }

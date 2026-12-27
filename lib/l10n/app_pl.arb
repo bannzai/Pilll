@@ -598,6 +598,7 @@
   "restDurationRangeEditSheetSummary": "Wstrzymanie: {days} dni · wznowienie {resumeDate}",
   "pauseLastDateLimitIsYesterday": "Ostatni dzień: do wczoraj",
   "pauseLastDateLimitBeforeNextPause": "Ostatni dzień: przed {date} (wstrzymanie)",
+  "restDurationRangeEditSheetTodayPillNumber": "Dzisiaj: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Zapisy wstrzymania przyjmowania zostaną usunięte",
   "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a tabletki przed wybranym numerem zostaną oznaczone jako przyjęte.",
   "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień"

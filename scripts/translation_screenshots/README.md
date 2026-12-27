@@ -43,7 +43,7 @@ castle の translate-app-screenshot-check skill に渡す入力として、実�
 ## workflow を起動して artifact を取る
 
 ```sh
-# langs を省くと比較の主要 7 言語 (en,ko,zh,es,pt,de,fr) と基準の ja を撮る。group_count は並列 Runner 数
+# langs を省くと比較の主要 7 言語 (en,ko,zh,es,pt,de,fr) と基準の ja を撮る。group_count は言語を分けるグループの数の上限
 gh workflow run translation-screenshots.yml -f langs=ja,en,de -f group_count=3
 
 # 起動した run を待つ
@@ -54,6 +54,18 @@ gh run download <run ID> -n translation-screenshots -D screenshots
 ```
 
 artifact の保持期間は 7 日。
+
+### 端末を指定して撮る
+
+`devices` に端末の名前をカンマ区切りで渡すと、言語グループごとに渡した端末すべてで同じ画面を撮る。省くと iPhone 17 の 1 台で撮る。
+
+```sh
+gh workflow run translation-screenshots.yml -f langs=ja -f group_count=1 -f "devices=iPhone SE (3rd generation),iPhone 17,iPhone 17 Pro Max"
+```
+
+- artifact の中は `<端末の名前>/<画面>/<言語>.png` になる。`devices` に 1 台だけ渡した時も同じ形で、`<画面>/<言語>.png` になるのは `devices` を省いた時だけ
+- 端末の名前は `xcrun simctl list devicetypes` に出る名前。Runner にその名前の Simulator が無ければ作り、作れない端末の job だけが失敗する (ほかの端末の png は artifact に入る)
+- 撮影の job の数は「言語グループの数 × 端末の数 (重複を除く)」になる。言語グループの数は `group_count` が上限で、`langs` の言語の数より多くはならない。同時に動く job の数は workflow の `max-parallel` までで、残りは空きを待ってから始まる
 
 ## ローカルで撮る
 
