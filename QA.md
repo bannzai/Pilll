@@ -26,7 +26,17 @@ last_verified_at: 2026-10-16
    ```
    - `-t lib/main.dev.dart`: dev flavor のエントリーポイント
    - `--dart-define-from-file=environment/dev.json`: dev 用の dart-define 一式（`environment/dev.json` は secret 化されており repo には実体が無い。`Makefile` の `make secret` ターゲット、または各自の手元の値を使う）
-   - 課金の画面を確認する時は、ビルドの前に `op run --env-file .env.1password -- ./scripts/secret.sh` を実行する（`lib/secret/secret.dart` だけを作り直し、開発用の RevenueCat の公開キーが入る。空のままだと「Invalid API Key」で商品を読めない）
+   - 課金の画面を確認する時は、ビルドの前に、`lib/secret/secret.dart` に RevenueCat の公開キーが入っているかを次のコマンドで確かめる（キーの値は出ない。空のままだと「Invalid API Key」で商品を読めない）
+     ```
+     [ "$(grep -cE 'revenueCatPublicAPIKey(IOS|Android) = "[^"[]' lib/secret/secret.dart)" = 2 ] && echo 入っている || echo 入っていない
+     ```
+     - 「入っている」: そのままビルドへ進む。自動の動作確認の worktree には元の checkout の `lib/secret/secret.dart` が写されるため、元の checkout に入っていればここで済む
+     - 「入っていない」: 次のコマンドで `lib/secret/secret.dart` だけを作り直し、上のコマンドでもう一度確かめる。direnv が渡す `_DEV` の値を使うため、1Password の承認は要らない。値がどちらか空なら、ファイルを変えずにエラーで終わる
+       ```
+       direnv exec . sh -c 'REVENUECAT_PUBLIC_API_KEY_IOS="${REVENUECAT_PUBLIC_API_KEY_IOS_DEV:?}" REVENUECAT_PUBLIC_API_KEY_ANDROID="${REVENUECAT_PUBLIC_API_KEY_ANDROID_DEV:?}" ./scripts/secret.sh'
+       ```
+     - 作り直しても「入っていない」（direnv に `_DEV` の値が無い環境）: `op run --env-file .env.1password -- ./scripts/secret.sh` を実行する。1Password の承認が要るため、無人の動作確認では実行しない
+     - 無人の動作確認で、作り直しが拒否された時と、作り直しても「入っていない」時: 課金の項目だけを保留にし、理由に「`lib/secret/secret.dart` の公開キーが空」と書いて、ほかの項目を続ける。ファイル自体が無い時は、ビルドできるように `./scripts/secret.sh` でキーが空のまま作る
    - CI (`.github/workflows/ci.yml`) の `build-ios-debug` / `build-android-debug` と同じ target/dart-define を使用しており、この組み合わせが dev 環境向けの正規のビルド方法
    - シミュレータ向けにビルドだけ先に済ませて `xcrun simctl install` で入れる場合は `flutter build ios --simulator --debug -t lib/main.dev.dart --dart-define-from-file=environment/dev.json`（成果物は `build/ios/iphonesimulator/Runner.app`）
 
