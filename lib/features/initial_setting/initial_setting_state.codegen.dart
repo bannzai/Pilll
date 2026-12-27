@@ -154,7 +154,7 @@ class InitialSettingState with _$InitialSettingState {
       pillSheetTypes: pillSheetTypes,
       reminderTimes: reminderTimes,
       isOnReminder: isOnReminder,
-      timezoneDatabaseName: await FlutterTimezone.getLocalTimezone(),
+      timezoneDatabaseName: (await FlutterTimezone.getLocalTimezone()).identifier,
       // BEGIN: Release function for trial user
       isAutomaticallyCreatePillSheet: true,
       // END: Release function for trial user

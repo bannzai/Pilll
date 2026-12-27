@@ -65,7 +65,7 @@ android {
     println "DEBUG NAMESPACE: com.mizuki.Ohashi.Pilll (fixed)"
     println "DEBUG APPLICATION_ID: ${dartDefines.ANDROID_APPLICATION_ID}"
 
-    compileSdkVersion 36
+    compileSdkVersion 37
 
     compileOptions {
         coreLibraryDesugaringEnabled true
@@ -129,6 +129,7 @@ android {
     ndkVersion '27.0.12077973'
     buildFeatures {
         viewBinding true
+        resValues true
     }
 }
 
