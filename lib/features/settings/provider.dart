@@ -6,5 +6,5 @@ final isHealthDataAvailableProvider = FutureProvider(
   (ref) => isHealthDataAvailable(),
 );
 final deviceTimezoneNameProvider = FutureProvider(
-  (ref) => FlutterTimezone.getLocalTimezone(),
+  (ref) async => (await FlutterTimezone.getLocalTimezone()).identifier,
 );
