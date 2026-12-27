@@ -31,12 +31,12 @@ last_verified_at: 2026-10-16
      [ "$(grep -cE 'revenueCatPublicAPIKey(IOS|Android) = "[^"[]' lib/secret/secret.dart)" = 2 ] && echo 入っている || echo 入っていない
      ```
      - 「入っている」: そのままビルドへ進む。自動の動作確認の worktree には元の checkout の `lib/secret/secret.dart` が写されるため、元の checkout に入っていればここで済む
-     - 「入っていない」（無人の動作確認のセッション）: 作り直さず、課金の項目を保留にして、理由に「`lib/secret/secret.dart` の公開キーが空」と書く
-     - 「入っていない」（人が手元で実行する時）: 元の checkout で次のコマンドを実行して `lib/secret/secret.dart` だけを作り直し、上のコマンドでもう一度確かめる。1Password の承認は要らない
+     - 「入っていない」: 次のコマンドで `lib/secret/secret.dart` だけを作り直し、上のコマンドでもう一度確かめる。direnv が渡す `_DEV` の値を使うため、1Password の承認は要らない
        ```
        direnv exec . sh -c 'REVENUECAT_PUBLIC_API_KEY_IOS="$REVENUECAT_PUBLIC_API_KEY_IOS_DEV" REVENUECAT_PUBLIC_API_KEY_ANDROID="$REVENUECAT_PUBLIC_API_KEY_ANDROID_DEV" ./scripts/secret.sh'
        ```
-       direnv に `_DEV` の値が無い環境では「入っていない」のままになるので、代わりに `op run --env-file .env.1password -- ./scripts/secret.sh` を実行する（1Password の承認が要る）
+     - 作り直しても「入っていない」（direnv に `_DEV` の値が無い環境）: `op run --env-file .env.1password -- ./scripts/secret.sh` を実行する。1Password の承認が要るため、無人の動作確認では実行しない
+     - 無人の動作確認で、作り直しが拒否された時と、作り直しても「入っていない」時: 課金の項目だけを保留にし、理由に「`lib/secret/secret.dart` の公開キーが空」と書いて、ほかの項目を続ける
    - CI (`.github/workflows/ci.yml`) の `build-ios-debug` / `build-android-debug` と同じ target/dart-define を使用しており、この組み合わせが dev 環境向けの正規のビルド方法
    - シミュレータ向けにビルドだけ先に済ませて `xcrun simctl install` で入れる場合は `flutter build ios --simulator --debug -t lib/main.dev.dart --dart-define-from-file=environment/dev.json`（成果物は `build/ios/iphonesimulator/Runner.app`）
 
