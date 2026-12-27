@@ -2752,6 +2752,11 @@ void main() {
       WidgetTester tester, {
       required User user,
       Map<String, Object> initialSharedPreferencesValues = const {},
+      DateTime? lifetimeOfferEntitlementExpirationDate,
+      FakeTick? fakeTick,
+      int? usageDays,
+      DateTime? pillSheetBeginDate,
+      PilllAds? pilllAds,
     }) async {
       final mockTodayRepository = MockTodayService();
       final mockToday = DateTime(2026, 7, 3);
@@ -2762,7 +2767,9 @@ void main() {
       var pillSheet = PillSheet.create(
         PillSheetType.pillsheet_21,
         lastTakenDate: mockToday,
-        beginDate: mockToday.subtract(const Duration(days: 10)),
+        // 10日前に始めた21錠のシートは今日を含み、ピルシート終了の表示 (EndedPillSheet) にならないため
+        beginDate:
+            pillSheetBeginDate ?? mockToday.subtract(const Duration(days: 10)),
         pillTakenCount: 1,
       );
       final pillSheetGroup = PillSheetGroup(
@@ -2789,11 +2796,13 @@ void main() {
             userProvider.overrideWith((ref) => Stream.value(user)),
             isLinkedProvider.overrideWithValue(true),
             isJaLocaleProvider.overrideWithValue(true),
+            pilllAdsProvider.overrideWith((ref) => Stream.value(pilllAds)),
             sharedPreferencesProvider.overrideWith(
               (ref) => sharedPreferences,
             ),
             // 本物のTickはTimer.periodicを作りpending timerでテストが失敗するためFakeに差し替える
-            tickProvider.overrideWith(() => FakeTick(fakeDateTime: mockToday)),
+            tickProvider.overrideWith(
+                () => fakeTick ?? FakeTick(fakeDateTime: mockToday)),
             remoteConfigParameterProvider.overrideWithValue(
               RemoteConfigParameter(lifetimeOfferEnabled: true),
             ),
@@ -2803,11 +2812,15 @@ void main() {
             lifetimeDiscountPackageProvider.overrideWith(
               (ref) => FakeRevenueCatPackage(),
             ),
+            lifetimeOfferEntitlementExpirationDateProvider.overrideWith(
+              (ref) => Future.value(lifetimeOfferEntitlementExpirationDate),
+            ),
             firebaseUserStateProvider.overrideWith(
               (ref) => Stream.value(
                 FakeFirebaseAuthUser(
+                  // 340日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間内になる利用日数
                   fakeCreationTime:
-                      mockToday.subtract(const Duration(days: 340)),
+                      mockToday.subtract(Duration(days: usageDays ?? 340)),
                 ),
               ),
             ),
@@ -2844,6 +2857,193 @@ void main() {
       );
     });
 
+    group('トライアル終了後の割引の期限内の利用者', () {
+      // トライアルは 2026-07-01 に終わり、割引の期限は 2026-07-05 (今日 2026-07-03 より後) のため、DiscountPriceDeadline の表示条件を満たす。
+      // 利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final userInDiscountDeadline = User(
+        isPremium: false,
+        trialDeadlineDate: DateTime(2026, 7, 1),
+        beginTrialDate: DateTime(2026, 6, 1),
+        discountEntitlementDeadlineDate: DateTime(2026, 7, 5),
+      );
+
+      testWidgets('運営が付与した買い切りオファーの期限内は、割引の期限表示より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsNothing,
+        );
+      });
+
+      testWidgets('運営の付与が無い時は、これまでどおり割引の期限表示を出す', (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          usageDays: 100,
+        );
+
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsNothing,
+        );
+      });
+
+      testWidgets('付与の期限を過ぎると、割引の期限表示に戻る', (WidgetTester tester) async {
+        final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+        await pumpAnnouncementBar(
+          tester,
+          user: userInDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          fakeTick: fakeTick,
+          usageDays: 100,
+        );
+
+        fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+        await tester.pump();
+        await tester.pump();
+
+        expect(
+          find.byWidgetPredicate((widget) => widget is DiscountPriceDeadline),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsNothing,
+        );
+      });
+    });
+
+    group('運営が付与した買い切りオファーの期限内で、ほかのバーの表示条件も満たす利用者', () {
+      // トライアルも割引の期限も終わった利用者。利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final userAfterDiscountDeadline = User(
+        isPremium: false,
+        trialDeadlineDate: DateTime(2026, 5, 1),
+        beginTrialDate: DateTime(2026, 4, 1),
+        discountEntitlementDeadlineDate: DateTime(2026, 5, 5),
+      );
+
+      testWidgets('ピルシートが終了していても、ピルシート終了の表示より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userAfterDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+          // 40日前に始めた21錠のシートは今日を含まず、activePillSheet が null になる
+          pillSheetBeginDate:
+              DateTime(2026, 7, 3).subtract(const Duration(days: 40)),
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is EndedPillSheet),
+          findsNothing,
+        );
+      });
+
+      testWidgets('純広告の配信中でも、純広告より先に買い切りオファーのバーを表示する',
+          (WidgetTester tester) async {
+        await pumpAnnouncementBar(
+          tester,
+          user: userAfterDiscountDeadline,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          usageDays: 100,
+          pilllAds: PilllAds(
+            pilllAdID: null,
+            description: 'これは広告用のテキスト',
+            destinationURL: 'https://github.com/bannzai',
+            // 今日 2026-07-03 を含む配信期間
+            startDateTime: DateTime(2026, 7, 1),
+            endDateTime: DateTime(2026, 7, 10, 23, 59, 59),
+            hexColor: '#111111',
+            imageURL: null,
+          ),
+        );
+
+        expect(
+          find.byWidgetPredicate(
+              (widget) => widget is LifetimeOfferAnnouncementBar),
+          findsOneWidget,
+        );
+        expect(
+          find.byWidgetPredicate((widget) => widget is PilllAdsAnnouncementBar),
+          findsNothing,
+        );
+      });
+
+      group('トライアル中の利用者', () {
+        // トライアルの期限 2026-07-08 が今日 2026-07-03 の 5 日後で、残り 10 日以内のトライアルの案内 (PremiumTrialLimitAnnouncementBar) の対象
+        final userInTrial = User(
+          isPremium: false,
+          trialDeadlineDate: DateTime(2026, 7, 8),
+          beginTrialDate: DateTime(2026, 6, 8),
+        );
+
+        testWidgets('付与の期限内は、トライアルの案内より先に買い切りオファーのバーを表示する',
+            (WidgetTester tester) async {
+          await pumpAnnouncementBar(
+            tester,
+            user: userInTrial,
+            lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+            usageDays: 100,
+          );
+
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is LifetimeOfferAnnouncementBar),
+            findsOneWidget,
+          );
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is PremiumTrialLimitAnnouncementBar),
+            findsNothing,
+          );
+        });
+
+        testWidgets('運営の付与が無い時は、これまでどおりトライアルの案内を表示する',
+            (WidgetTester tester) async {
+          await pumpAnnouncementBar(
+            tester,
+            user: userInTrial,
+            usageDays: 100,
+          );
+
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is PremiumTrialLimitAnnouncementBar),
+            findsOneWidget,
+          );
+          expect(
+            find.byWidgetPredicate(
+                (widget) => widget is LifetimeOfferAnnouncementBar),
+            findsNothing,
+          );
+        });
+      });
+    });
+
     testWidgets('プレミアム（買い切り未購入）ユーザーでも表示される', (WidgetTester tester) async {
       await pumpAnnouncementBar(
         tester,
@@ -2877,6 +3077,86 @@ void main() {
         sharedPreferences
             .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
         DateTime(2026, 7, 3).toIso8601String(),
+      );
+    });
+
+    testWidgets(
+        '運営が付与した買い切りオファーの表示中は初回表示時刻を記録せず、バーを表示したまま付与の期限を過ぎて通常のオファーに切り替わった時に記録する',
+        (WidgetTester tester) async {
+      // 付与の期限: 2026-07-03 12:00。表示した時の現在時刻(tick)は2026-07-03 00:00で、その後13:00へ進める。
+      // 利用日数340日は通常のオファーの表示期間内のため、付与の期限を過ぎてもバーは表示されたまま
+      final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+      final sharedPreferences = await pumpAnnouncementBar(
+        tester,
+        user: const User(
+          isPremium: false,
+          trialDeadlineDate: null,
+          beginTrialDate: null,
+          discountEntitlementDeadlineDate: null,
+        ),
+        lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+        fakeTick: fakeTick,
+      );
+
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        isNull,
+      );
+
+      fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsOneWidget,
+      );
+      // 初回表示時刻は now()（todayRepositoryのモックで2026-07-03 00:00）で記録される
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        DateTime(2026, 7, 3).toIso8601String(),
+      );
+    });
+
+    testWidgets('通常のオファーの表示期間外の利用者では、付与の期限を過ぎるとバーが消え、初回表示時刻を記録しない',
+        (WidgetTester tester) async {
+      // 利用日数100日は既定のRemote Config（335 < n < 355）で通常のオファーの表示期間外
+      final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+      final sharedPreferences = await pumpAnnouncementBar(
+        tester,
+        user: const User(
+          isPremium: false,
+          trialDeadlineDate: null,
+          beginTrialDate: null,
+          discountEntitlementDeadlineDate: null,
+        ),
+        lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+        fakeTick: fakeTick,
+        usageDays: 100,
+      );
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsOneWidget,
+      );
+
+      fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+      await tester.pump();
+      await tester.pump();
+
+      expect(
+        find.byWidgetPredicate(
+            (widget) => widget is LifetimeOfferAnnouncementBar),
+        findsNothing,
+      );
+      expect(
+        sharedPreferences
+            .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+        isNull,
       );
     });
 
@@ -2936,7 +3216,7 @@ void main() {
     /// AnnouncementBar を表示し、google_mobile_ads のプラットフォームチャネルで呼ばれたメソッド名を返す。
     /// AdMob より先に判定する値 ([appIsReleased]・[pilllAds]・[pillSheetModifiedHistories]) を引数で差し替える。
     /// [firebaseUserCreationDaysAgo] は利用開始から今日までの日数で、null なら利用開始日を取得できていない状態にする。
-    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings] と、
+    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings]・[lifetimeOfferEntitlementExpirationDate] と、
     /// 利用 3 年以上の無料ユーザーでは [hasPurchasedAnyProduct] を AdMob の前に待つ
     Future<List<String>> pumpAnnouncementBar(
       WidgetTester tester, {
@@ -2957,6 +3237,8 @@ void main() {
       Future<bool>? hasPurchasedAnyProduct,
       // null なら割引の Offering に月額のパッケージが無い状態 (purchaseOfferings の既定の、Offering が 1 つも無い状態と同じ) にする
       Package? monthlyDiscountPackage,
+      // null なら運営が買い切りオファーを付与していない状態 (ほとんどの利用者の状態) にする
+      Future<DateTime?>? lifetimeOfferEntitlementExpirationDate,
       // 自社広告は日本語のロケールで出すため、既定は自社広告の待ちが効く日本語にする
       bool isJaLocale = true,
     }) async {
@@ -3018,6 +3300,8 @@ void main() {
                 (ref) => hasPurchasedAnyProduct ?? Future.value(false)),
             monthlyDiscountPackageProvider
                 .overrideWith((ref) => monthlyDiscountPackage),
+            lifetimeOfferEntitlementExpirationDateProvider.overrideWith((ref) =>
+                lifetimeOfferEntitlementExpirationDate ?? Future.value(null)),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             remoteConfigParameterProvider.overrideWithValue(
                 RemoteConfigParameter(
@@ -3292,6 +3576,44 @@ void main() {
         );
         expect(
             find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('運営が付与した買い切りオファーの期限を読み込んでいる間は AdMob を出さない', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            lifetimeOfferEntitlementExpirationDate:
+                Completer<DateTime?>().future,
+          ),
+          isEmpty,
+        );
+        expect(
+            find.byWidgetPredicate((widget) => widget is AdMob), findsNothing);
+      });
+
+      testWidgets('運営が付与した買い切りオファーの期限を取得できなかったら、付与なしとして待たずに AdMob を出す',
+          (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value([]),
+            lifetimeOfferEnabled: true,
+            // pumpAnnouncementBar は provider が購読する前に await するため、受け手の無い失敗としてテストが落ちないよう ignore で受け手を付けておく
+            lifetimeOfferEntitlementExpirationDate:
+                Future<DateTime?>.error(Exception('付与の期限の取得に失敗'))..ignore(),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byWidgetPredicate((widget) => widget is AdMob),
+            findsOneWidget);
       });
 
       testWidgets('どちらも読み込んだ後、買い切りオファーの対象でなければ AdMob を出す', (tester) async {

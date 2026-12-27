@@ -337,9 +337,47 @@ final isLifetimePurchasedProvider = FutureProvider.autoDispose<bool>((
 final hasPurchasedAnyProductProvider = FutureProvider.autoDispose<bool>((ref) async {
   try {
     final customerInfo = await Purchases.getCustomerInfo();
-    return customerInfo.allPurchasedProductIdentifiers.isNotEmpty;
+    return hasPurchasedAnyStoreProduct(
+      productIdentifiers: customerInfo.allPurchasedProductIdentifiers,
+    );
   } catch (e, stack) {
     errorLogger.recordError(e, stack);
     rethrow;
   }
 });
+
+/// ストアで購入した商品が1件以上あるかを返す。
+///
+/// RevenueCatが運営の付与（promotional entitlement）を表す商品IDは `rc_promo` で始まり、購入履歴と同じ一覧に入る。
+/// 付与は利用者の購入ではないため、購入履歴から除く。
+bool hasPurchasedAnyStoreProduct({required List<String> productIdentifiers}) {
+  return productIdentifiers.any((productIdentifier) => !productIdentifier.startsWith('rc_promo'));
+}
+
+/// 運営が利用者ごとに期限付きで付与する、買い切りオファーの対象であることを表すRevenueCatのentitlement
+///
+/// 付与は秘密のAPIキーが要るRevenueCatのAPIからだけ行え、アプリ（公開SDKキー）からは付与できない。付与の手順は lib/features/lifetime_offer/README.md
+const lifetimeOfferEntitlements = 'LifetimeOffer';
+
+/// 運営が付与した買い切りオファーのentitlementの期限を返すProvider
+///
+/// 付与されていない場合はnullを返す。期限を過ぎたかどうかは参照側で現在時刻と比べる。
+/// 取得に失敗した場合はAsyncErrorになり、参照側では付与なしとして通常の表示条件に戻す。
+final lifetimeOfferEntitlementExpirationDateProvider = FutureProvider.autoDispose<DateTime?>((ref) async {
+  try {
+    return lifetimeOfferEntitlementExpirationDate(entitlementInfos: (await Purchases.getCustomerInfo()).entitlements);
+  } catch (e, stack) {
+    errorLogger.recordError(e, stack);
+    rethrow;
+  }
+});
+
+/// RevenueCatのentitlementの一覧から、運営が付与した買い切りオファー（lifetimeOfferEntitlements）の期限を端末のタイムゾーンで返す。
+/// 付与されていない場合はnullを返す。
+DateTime? lifetimeOfferEntitlementExpirationDate({required EntitlementInfos entitlementInfos}) {
+  final expirationDate = entitlementInfos.all[lifetimeOfferEntitlements]?.expirationDate;
+  if (expirationDate == null) {
+    return null;
+  }
+  return DateTime.parse(expirationDate).toLocal();
+}
