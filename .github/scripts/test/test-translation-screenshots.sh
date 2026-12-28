@@ -56,12 +56,14 @@ cat > "$work_dir/devices.json" << 'JSON'
   "iOS-27-1": []
 }}
 JSON
-# 27.1 は SE に対応しない。26.10 は文字列の比較だと 26.9 より古い扱いになる。26.11 は使えない runtime
+# 27.1 は SE に対応しない。26.10 は文字列の比較だと 26.9 より古い扱いになる。26.11 は使えない runtime。
+# SE に対応する使える runtime の中で一番新しい 26.10 は、並びの先頭や末尾を選ぶ実装が通らないように間に置く
 cat > "$work_dir/runtimes.json" << 'JSON'
 {"runtimes": [
-  {"identifier": "iOS-26-10", "version": "26.10", "isAvailable": true, "supportedDeviceTypes": [{"name": "iPhone SE (3rd generation)", "identifier": "type-SE-3"}]},
   {"identifier": "iOS-26-9", "version": "26.9", "isAvailable": true, "supportedDeviceTypes": [{"name": "iPhone SE (3rd generation)", "identifier": "type-SE-3"}]},
+  {"identifier": "iOS-26-10", "version": "26.10", "isAvailable": true, "supportedDeviceTypes": [{"name": "iPhone SE (3rd generation)", "identifier": "type-SE-3"}]},
   {"identifier": "iOS-26-11", "version": "26.11", "isAvailable": false, "supportedDeviceTypes": [{"name": "iPhone SE (3rd generation)", "identifier": "type-SE-3"}]},
+  {"identifier": "iOS-26-8", "version": "26.8", "isAvailable": true, "supportedDeviceTypes": [{"name": "iPhone SE (3rd generation)", "identifier": "type-SE-3"}]},
   {"identifier": "iOS-27-1", "version": "27.1", "isAvailable": true, "supportedDeviceTypes": [{"name": "iPhone Duo", "identifier": "type-Duo"}]},
   {"identifier": "iOS-27-2", "version": "27.2", "isAvailable": true}
 ]}
