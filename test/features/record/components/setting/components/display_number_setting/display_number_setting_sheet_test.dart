@@ -9,6 +9,7 @@ import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/features/record/components/setting/components/display_number_setting/display_number_setting_sheet.dart';
 import '../../../../../../helper/iphone_duo.dart';
 import '../../../../../../helper/mock.mocks.dart';
+import '../../../../../../helper/pill_sheet_page_fixture.dart';
 
 void main() {
   group('#displayNumberSettingSheetUpdatedDisplayNumberSetting', () {
@@ -132,6 +133,60 @@ void main() {
             .right,
         lessThanOrEqualTo(iPhoneDuoOuterSafeAreaRight),
       );
+    });
+
+    testWidgets('ピルシートグループが使用中の 1 件だけの場合は「前回のシートの最後」が出ない', (tester) async {
+      final pillSheetGroup = twoPillSheetsGroup.copyWith(
+        id: 'latest_group_id',
+        pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            beforePillSheetGroupProvider.overrideWith(
+              (ref) async => pillSheetGroup,
+            ),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: DisplayNumberSettingSheet(pillSheetGroup: pillSheetGroup),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.textContaining('前回のシートの最後'), findsNothing);
+    });
+
+    testWidgets('前回のピルシートグループがある場合は「前回のシートの最後」に前回の最後の番号が出る', (tester) async {
+      final pillSheetGroup = twoPillSheetsGroup.copyWith(
+        id: 'latest_group_id',
+        pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            beforePillSheetGroupProvider.overrideWith(
+              (ref) async => pillSheetGroup.copyWith(
+                id: 'before_group_id',
+                pillSheetIDs: ['sheet_1'],
+                pillSheets: [pillSheetGroup.pillSheets.first],
+              ),
+            ),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: DisplayNumberSettingSheet(pillSheetGroup: pillSheetGroup),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('前回のシートの最後：28番'), findsOneWidget);
     });
   });
 }
