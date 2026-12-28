@@ -33,7 +33,7 @@ void main() {
     await _step('接続先が dev であることの確認', () async {
       await Firebase.initializeApp();
       expect(Firebase.app().options.projectId, _developmentProjectID, reason: 'dev 以外のプロジェクトには書き込まない');
-      // Simulator に残っているログイン状態を使うと、最後の削除でその利用者のデータを消してしまう
+      // Simulator に残っているログイン状態を使うと、最後の削除でそのユーザーを消してしまう
       // authStateChanges の最初の値は、端末に保存されたログイン状態の復元が終わった後に流れる
       expect(await FirebaseAuth.instance.authStateChanges().first, isNull, reason: 'ログイン済みの Simulator では実行しない');
     });
@@ -52,7 +52,9 @@ void main() {
     final uid = await _step('匿名ログイン', () async {
       final firebaseUser = await container.read(firebaseSignInOrCurrentUserProvider.future);
       // 途中の段階で失敗しても、このシナリオが作ったユーザーを残さない
-      addTearDown(() => _step('作ったユーザーとデータの削除', () => _deleteScenarioUser(uid: firebaseUser.uid)));
+      addTearDown(() => _step('作ったユーザーの削除', () => _deleteScenarioUser(uid: firebaseUser.uid)));
+      // dev に残ったデータを後から特定できるようにする
+      debugPrint('[DB_SCENARIO] uid: ${firebaseUser.uid}');
       expect(firebaseUser.isAnonymous, isTrue);
       // databaseProvider はログイン状態の変化で作り直される。最初の通知を待ってから使う
       expect((await container.read(firebaseUserStateProvider.future))?.uid, firebaseUser.uid);
@@ -164,19 +166,10 @@ Future<void> _expectHistoryActionTypes({
   );
 }
 
-/// このシナリオが作った匿名ユーザーと、そのユーザーのデータを消す。
-/// dev の Firebase Extension (delete-user-data) はユーザーの削除時に users/{uid} だけを消し、下位のコレクションを残すため、先に消す
+/// このシナリオが作った匿名ユーザーを、アプリの退会と同じく Firebase Auth から消す。
+/// users/{uid} は dev の Firebase Extension (delete-user-data) が Auth の削除を受けて消す。
+/// 下位の pill_sheet_groups と pill_sheet_modified_histories は、セキュリティルールがクライアントからの削除を許可していないため dev に残る
 Future<void> _deleteScenarioUser({required String uid}) async {
-  final database = DatabaseConnection(uid);
-  for (final collection in [database.pillSheetGroupsReference(), database.pillSheetModifiedHistoriesReference()]) {
-    for (final doc in (await collection.get()).docs) {
-      await doc.reference.delete();
-    }
-    expect((await collection.get()).docs, isEmpty);
-  }
-  await database.userRawReference().delete();
-  expect((await database.userRawReference().get()).exists, isFalse);
-
   final firebaseUser = FirebaseAuth.instance.currentUser!;
   expect(firebaseUser.uid, uid);
   await firebaseUser.delete();

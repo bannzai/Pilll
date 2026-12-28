@@ -57,7 +57,7 @@ issue はこのリポジトリ (bannzai/Pilll) で管理する。issue 機能を
 - 動作確認 (画面の目視・スクリーンショット) は、極力あなたが行うこと
 - simtunnel (GitHub Actions の macOS Runner 上の iOS Simulator) を使う時: caller workflow は `.github/workflows/simulator-session.yml`。起動方法は ios-simulator skill に従う
 - 自動化できる確認 (繰り返し確認する導線) は Maestro のフロー (`.maestro/flows/`) に落とし込む。CI で回す時: `.github/workflows/maestro-e2e.yml` (PR では起動せず、必要と判断した時に `workflow_dispatch` で起動する。手順は `documents/maestro-e2e.md`)。`flows=all` で実行するフローは `.maestro/flows/config.yaml` で指定する
-- DB への書き込み (`lib/provider/`・`lib/features/` の Firestore への書き込み) か保存するデータの形 (`lib/entity/`) を変える PR は、マージの前に `make db-scenario` を流し、結果を PR 本文に書く。画面を操作せずに、匿名ログインから服用記録の取り消しまでを dev の Firebase に書いて読み戻すシナリオ (`integration_test/db_scenario_test.dart`) で、作ったユーザーとデータは最後に消す。実際の DB に書くため PR ごとの CI には足さない
+- DB への書き込み (`lib/provider/`・`lib/features/` の Firestore への書き込み) か保存するデータの形 (`lib/entity/`) を変える PR は、マージの前に `make db-scenario` を流し、結果を PR 本文に書く。画面を操作せずに、匿名ログインから服用記録の取り消しまでを dev の Firebase に書いて読み戻すシナリオ (`integration_test/db_scenario_test.dart`) で、作ったユーザーは最後に消す。実際の DB に書くため PR ごとの CI には足さない
 
 
 ## コーディング規約・ルール
