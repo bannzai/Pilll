@@ -25,12 +25,18 @@ import '../../../helper/fake.dart';
 import '../../../helper/mock.mocks.dart';
 import '../../../helper/supported_device.dart';
 
-/// ピル番号の変更が呼ばれた回数を記録する ChangePillNumber
+/// ピル番号の変更が呼ばれた回数と、渡された選択値を記録する ChangePillNumber
 class _FakeChangePillNumber extends Fake implements ChangePillNumber {
   /// ピル番号の変更が呼ばれた回数
   int callCount = 0;
 
-  /// ピルシートグループを保存せず、呼ばれた回数だけを数える
+  /// 最後の呼び出しで渡された、選択中のピルシートの位置 (0 始まり)。呼ばれていなければ null
+  int? pillSheetPageIndex;
+
+  /// 最後の呼び出しで渡された、選択中のピルの番号。呼ばれていなければ null
+  int? pillNumberInPillSheet;
+
+  /// ピルシートグループを保存せず、呼ばれた回数と渡された選択値だけを記録する
   @override
   Future<void> call({
     required PillSheetGroup pillSheetGroup,
@@ -39,6 +45,8 @@ class _FakeChangePillNumber extends Fake implements ChangePillNumber {
     required int pillNumberInPillSheet,
   }) async {
     callCount += 1;
+    this.pillSheetPageIndex = pillSheetPageIndex;
+    this.pillNumberInPillSheet = pillNumberInPillSheet;
   }
 }
 
@@ -276,6 +284,8 @@ void main() {
         expect(find.byType(ChangePillNumberRemovesRestDurationsDialog), findsNothing);
         expect(find.byType(SettingTodayPillNumberPage), findsNothing);
         expect(changePillNumber.callCount, 1);
+        expect(changePillNumber.pillSheetPageIndex, 0);
+        expect(changePillNumber.pillNumberInPillSheet, 5);
         expect(registerReminderLocalNotification.callCount, 1);
       });
 
@@ -317,6 +327,9 @@ void main() {
         expect(find.byType(ChangePillNumberRemovesRestDurationsDialog), findsNothing);
         expect(find.byType(SettingTodayPillNumberPage), findsNothing);
         expect(changePillNumber.callCount, 1);
+        expect(changePillNumber.pillSheetPageIndex, 0);
+        // 2020-09-02 から 1 日分のお休みがあるため、今日 (2020-09-05) のピルは 5 番ではなく 4 番
+        expect(changePillNumber.pillNumberInPillSheet, 4);
         expect(registerReminderLocalNotification.callCount, 1);
       });
 
