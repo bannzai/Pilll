@@ -95,8 +95,13 @@ prepare_case ""
 run_script "" 0 ""
 expect_status "成功" 0
 expect_call "機種の既定" "iPhone 17"
-expect_call "成功" "-d FAKE-UDID"
-expect_call "成功" "simctl delete FAKE-UDID"
+diff - <(grep -v 'simctl create' "$case_dir/calls.log") >&2 << 'EXPECTED_CALLS' || fail "成功: 呼び出しの内容か順序が違う"
+xcrun simctl boot FAKE-UDID
+xcrun simctl bootstatus FAKE-UDID -b
+flutter test integration_test/db_scenario_test.dart --dart-define-from-file=environment/dev.json -d FAKE-UDID
+xcrun simctl shutdown FAKE-UDID
+xcrun simctl delete FAKE-UDID
+EXPECTED_CALLS
 
 prepare_case ""
 run_script "" 0 "iPhone 16"
