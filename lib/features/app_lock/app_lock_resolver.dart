@@ -1,0 +1,123 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/components/atoms/color.dart';
+import 'package:pilll/features/app_lock/app_lock_screen.dart';
+import 'package:pilll/features/app_lock/authenticate_app_lock.dart';
+import 'package:pilll/features/error/alert_error.dart';
+import 'package:pilll/provider/typed_shared_preferences.dart';
+import 'package:pilll/utils/error_log.dart';
+import 'package:pilll/utils/shared_preference/keys.dart';
+
+/// アプリのロックが有効な端末で、本人確認が通るまで [child] を見せずに [AppLockScreen] を出す。
+/// ダイアログや、ロック中に後から開いた画面も隠すために、Navigator の外側 (MaterialApp の builder) に置く。
+///
+/// - 開いた時: 本人確認が通るまで [child] を作らない
+/// - ほかのアプリから戻った時: 開いていた画面や入力の途中の内容を失わないように、[child] を残したまま隠す
+/// - 前面にあって操作を受け付けていない時 (アプリの切り替えの一覧等): 中身が写らないように無地で覆う。本人確認は求めない
+class AppLockResolver extends HookConsumerWidget {
+  /// 今ロックしているかどうか。Navigator より先に戻るボタンを受け取る AppLockPopRouteBlocker と共有する
+  final ValueNotifier<bool> isLocked;
+
+  /// 本人確認が通った時に見せる本来の画面 (Navigator)
+  final Widget child;
+
+  const AppLockResolver({super.key, required this.isLocked, required this.child});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isAppLockEnabled = ref.watch(boolSharedPreferencesProvider(BoolKey.isAppLockEnabled)).value == true;
+    final authenticateAppLock = ref.watch(authenticateAppLockProvider);
+    final isCurrentlyLocked = useValueListenable(isLocked);
+    final lifecycleState = useAppLifecycleState();
+    final errorMessage = useState<String?>(null);
+    // 一度でも本来の画面を見せたかどうか
+    final hasShownChild = useRef(false);
+    final isAuthenticating = useRef(false);
+    // 次に操作を受け付ける状態になった時に、本人確認を自動で始めるかどうか。
+    // 本人確認の画面が出ると、アプリは一度操作を受け付けない状態になってから戻る。戻るたびに始めると、キャンセルしても繰り返し求め続けるため、
+    // 開いた時と、ほかのアプリから戻った時の 1 回ずつに限る
+    final shouldAuthenticateOnResume = useRef(true);
+    // Navigator が最後に知らせた、戻る操作で閉じる画面があるかどうか
+    final canNavigatorHandlePop = useRef(false);
+
+    /// 端末の本人確認を求め、通ったらロックを解除する。できなかった理由は [errorMessage] に入れる。既に求めている間は何もしない
+    Future<void> authenticate() async {
+      if (isAuthenticating.value) return;
+      isAuthenticating.value = true;
+      errorMessage.value = null;
+      try {
+        if (await authenticateAppLock() && context.mounted) {
+          isLocked.value = false;
+          await SystemNavigator.setFrameworkHandlesBack(canNavigatorHandlePop.value);
+        }
+      } catch (error, stackTrace) {
+        // AlertError は端末の設定が足りないという案内で、不具合ではないため記録しない
+        if (error is! AlertError) errorLogger.recordError(error, stackTrace);
+        if (context.mounted) errorMessage.value = error.toString();
+      } finally {
+        isAuthenticating.value = false;
+      }
+    }
+
+    /// ロック中で、まだ自動で求めていない時だけ、本人確認を始める
+    void authenticateAutomatically() {
+      if (!isLocked.value || !shouldAuthenticateOnResume.value) return;
+      shouldAuthenticateOnResume.value = false;
+      authenticate();
+    }
+
+    // 作られた時点で既に操作を受け付ける状態だと、下の useOnAppLifecycleStateChange には変化が届かないため、最初の 1 回だけここで始める
+    useEffect(() {
+      if (lifecycleState == AppLifecycleState.resumed) authenticateAutomatically();
+      return null;
+    }, const []);
+
+    useOnAppLifecycleStateChange((previous, current) {
+      // 前面に戻る途中でも hidden を通る (paused → hidden → inactive → resumed) ため、後ろに回る向きの時だけロックする。
+      // 端末のパスコードの画面が別の画面として開く Android では、本人確認が通った後に、戻る途中の hidden が届く
+      if (previous == AppLifecycleState.inactive && current == AppLifecycleState.hidden && isAppLockEnabled) {
+        shouldAuthenticateOnResume.value = !isAuthenticating.value;
+        if (!isLocked.value) {
+          errorMessage.value = null;
+          isLocked.value = true;
+          // Android の戻るジェスチャーは、画面の遷移の途中の表示のために WidgetsBindingObserver の全員に届き、AppLockPopRouteBlocker では止められない。
+          // ロック中は OS に処理させ、隠れている画面を閉じさせない
+          SystemNavigator.setFrameworkHandlesBack(false);
+        }
+      }
+      if (current == AppLifecycleState.resumed) authenticateAutomatically();
+    });
+
+    if (!isCurrentlyLocked) hasShownChild.value = true;
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (hasShownChild.value)
+          ExcludeFocus(
+            excluding: isCurrentlyLocked,
+            child: TickerMode(
+              enabled: !isCurrentlyLocked,
+              child: Offstage(
+                offstage: isCurrentlyLocked,
+                child: NotificationListener<NavigationNotification>(
+                  onNotification: (notification) {
+                    canNavigatorHandlePop.value = notification.canHandlePop;
+                    // ロック中は MaterialApp に届けず、戻る操作を OS に任せたままにする
+                    return isLocked.value;
+                  },
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        if (isCurrentlyLocked)
+          AppLockScreen(errorMessage: errorMessage.value, onAuthenticate: authenticate)
+        else if (isAppLockEnabled && lifecycleState != null && lifecycleState != AppLifecycleState.resumed)
+          const ColoredBox(color: AppColors.background),
+      ],
+    );
+  }
+}

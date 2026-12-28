@@ -11,13 +11,14 @@ import android.os.Bundle
 import android.util.Log
 import com.mizuki.Ohashi.Pilll.Const
 import com.jakewharton.threetenabp.AndroidThreeTen
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
-class MainActivity: FlutterActivity() {
+// local_auth の本人確認のダイアログ (BiometricPrompt) が FragmentActivity を必要とするため、FlutterActivity ではなく FlutterFragmentActivity にする
+class MainActivity: FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d("android message: ", "onCreate")
