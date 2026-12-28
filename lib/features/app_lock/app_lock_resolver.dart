@@ -9,8 +9,14 @@ import 'package:pilll/features/app_lock/app_lock_screen.dart';
 import 'package:pilll/features/app_lock/authenticate_app_lock.dart';
 import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
+import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
+
+/// アプリが後ろにいる間に本人確認が終わった時、その結果を使ってよい、前面に戻るまでの時間の上限。
+/// 端末のパスコードの画面が別の画面として開く Android では、結果が届いた直後に前面に戻る。それより長く後ろにいたなら、
+/// 別の人が開いた可能性がある。3 秒は、遅い端末で画面が切り替わる時間に余裕を持たせた仮の値で、実測していない
+const _backgroundAuthenticationResultLifetime = Duration(seconds: 3);
 
 /// アプリのロックが有効な端末で、本人確認が通るまで [child] を見せずに [AppLockScreen] を出す。
 /// ダイアログや、ロック中に後から開いた画面も隠すために、Navigator の外側 (MaterialApp の builder) に置く。
@@ -41,6 +47,8 @@ class AppLockResolver extends HookConsumerWidget {
     // 本人確認の画面が出ると、アプリは一度操作を受け付けない状態になってから戻る。戻るたびに始めると、キャンセルしても繰り返し求め続けるため、
     // 開いた時と、ほかのアプリから戻った時の 1 回ずつに限る
     final shouldAuthenticateOnResume = useRef(true);
+    // アプリが後ろにいる間に本人確認が終わった時刻。前面に戻った時に、その結果を使ってよいかを決める
+    final finishedInBackgroundAt = useRef<DateTime?>(null);
     // Navigator が最後に知らせた、戻る操作で閉じる画面があるかどうか
     final canNavigatorHandlePop = useRef(false);
 
@@ -61,7 +69,22 @@ class AppLockResolver extends HookConsumerWidget {
         if (context.mounted) errorMessage.value = error.toString();
       } finally {
         isAuthenticating.value = false;
+        if (const [AppLifecycleState.hidden, AppLifecycleState.paused].contains(WidgetsBinding.instance.lifecycleState)) {
+          finishedInBackgroundAt.value = now();
+        }
       }
+    }
+
+    /// ロックし、前の本人確認の失敗の理由を消す。既にロック中なら理由を残したまま何もしない
+    void lock() {
+      if (isLocked.value) return;
+      errorMessage.value = null;
+      isLocked.value = true;
+      // Android の戻るジェスチャーは、画面の遷移の途中の表示のために WidgetsBindingObserver の全員に届き
+      // (WidgetsBinding._handleStartBackGesture)、AppLockPopRouteBlocker では止められない。
+      // false にすると Android 側の FlutterFragment が戻る操作の受け取りをやめて OS に任せる
+      // (FlutterFragment.java の onBackPressedCallback) ため、隠れている画面は閉じない
+      SystemNavigator.setFrameworkHandlesBack(false);
     }
 
     /// ロック中で、まだ自動で求めていない時だけ、本人確認を始める
@@ -82,17 +105,17 @@ class AppLockResolver extends HookConsumerWidget {
       // 端末のパスコードの画面が別の画面として開く Android では、本人確認が通った後に、戻る途中の hidden が届く
       if (previous == AppLifecycleState.inactive && current == AppLifecycleState.hidden && isAppLockEnabled) {
         shouldAuthenticateOnResume.value = !isAuthenticating.value;
-        if (!isLocked.value) {
-          errorMessage.value = null;
-          isLocked.value = true;
-          // Android の戻るジェスチャーは、画面の遷移の途中の表示のために WidgetsBindingObserver の全員に届き
-          // (WidgetsBinding._handleStartBackGesture)、AppLockPopRouteBlocker では止められない。
-          // false にすると Android 側の FlutterFragment が戻る操作の受け取りをやめて OS に任せる
-          // (FlutterFragment.java の onBackPressedCallback) ため、隠れている画面は閉じない
-          SystemNavigator.setFrameworkHandlesBack(false);
-        }
+        lock();
       }
-      if (current == AppLifecycleState.resumed) authenticateAutomatically();
+      if (current == AppLifecycleState.resumed) {
+        final finishedAt = finishedInBackgroundAt.value;
+        finishedInBackgroundAt.value = null;
+        if (finishedAt != null && now().difference(finishedAt) > _backgroundAuthenticationResultLifetime) {
+          lock();
+          shouldAuthenticateOnResume.value = true;
+        }
+        authenticateAutomatically();
+      }
     });
 
     if (!isCurrentlyLocked) hasShownChild.value = true;

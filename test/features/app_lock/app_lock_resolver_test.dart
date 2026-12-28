@@ -5,16 +5,19 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
+import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/features/app_lock/app_lock_resolver.dart';
 import 'package:pilll/features/app_lock/app_lock_screen.dart';
 import 'package:pilll/features/app_lock/authenticate_app_lock.dart';
 import 'package:pilll/provider/shared_preferences.dart';
+import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helper/fake.dart';
+import '../../helper/mock.mocks.dart';
 import 'fake_local_authentication.dart';
 
 /// AppLockResolver を MaterialApp の builder に置いたアプリを組む。本来の画面には「服用の記録」の文を出す。
@@ -346,6 +349,47 @@ void main() {
       expect(localAuthentication.authenticateCallCount, 1);
       expect(find.byType(AppLockScreen), findsOneWidget);
     });
+
+    // 上限の 3 秒ちょうどまでは結果を使い、超えたら使わない
+    for (final (isAuthenticated, elapsed, isLockedAfterReturn, callCount) in [
+      (true, const Duration(seconds: 3), false, 1),
+      (true, const Duration(seconds: 3, milliseconds: 1), true, 2),
+      (false, const Duration(seconds: 3), true, 1),
+      (false, const Duration(seconds: 3, milliseconds: 1), true, 2),
+    ]) {
+      testWidgets(
+          '後ろにいる間に本人確認が${isAuthenticated ? '通り' : 'キャンセルされ'}、${elapsed.inMilliseconds} ミリ秒後に戻ると、${isLockedAfterReturn ? 'ロックの画面を出し' : 'ロックを解除し'}、本人確認は合わせて $callCount 回求める',
+          (tester) async {
+        final originalTodayRepository = todayRepository;
+        addTearDown(() => todayRepository = originalTodayRepository);
+        final mockTodayService = MockTodayService();
+        todayRepository = mockTodayService;
+        final finishedAt = DateTime(2026, 12, 28, 12);
+        when(mockTodayService.now()).thenReturn(finishedAt);
+        final authentication = Completer<bool>();
+        final localAuthentication =
+            FakeLocalAuthentication(() => authentication.future);
+        await pumpApp(tester,
+            isAppLockEnabled: true,
+            localAuthentication: localAuthentication,
+            navigatorKey: GlobalKey<NavigatorState>());
+
+        sendToBackground(tester);
+        authentication.complete(isAuthenticated);
+        await tester.idle();
+        // 戻った後の本人確認は、結果を返さずに待たせる
+        localAuthentication.onAuthenticate = () => Completer<bool>().future;
+        when(mockTodayService.now()).thenReturn(finishedAt.add(elapsed));
+        returnToForeground(tester);
+        await tester.pumpAndSettle();
+
+        expect(localAuthentication.authenticateCallCount, callCount);
+        expect(find.byType(AppLockScreen),
+            isLockedAfterReturn ? findsOneWidget : findsNothing);
+        expect(find.text('服用の記録'),
+            isLockedAfterReturn ? findsNothing : findsOneWidget);
+      });
+    }
 
     for (final (isAppLockEnabled, scenario) in [
       (true, 'ロックが有効の時、アプリの切り替えの一覧を開いている間は中身を覆い、戻ったら本人確認なしで元に戻す'),
