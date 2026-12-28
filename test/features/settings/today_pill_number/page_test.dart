@@ -86,7 +86,7 @@ void main() {
   /// ピル番号の変更と通知の再登録は、受け取った [changePillNumber] と [registerReminderLocalNotification] に差し替える。
   /// ページのピルシートは決まった高さ (PillSheetViewLayout.calcHeight) で、中の番号とピルの並びがその高さからはみ出したと報告される。
   /// はみ出しは表示番号の設定が無い時も同じで、この変更の前からある (snapshot の NotoSansJP の描画で 9px。はみ出した分はピルシートの下の余白 24px の中に描かれる)。
-  /// このテストが確かめるのは番号の文字のため、描画の間だけ「A RenderFlex overflowed」の報告を除き、ほかの報告はそのまま失敗にする
+  /// このファイルのテストが確かめるのは番号の文字と「変更」を押した後の動きで、はみ出しは対象にしないため、描画の間だけ「A RenderFlex overflowed」の報告を除き、ほかの報告はそのまま失敗にする
   Future<void> pumpPage(WidgetTester tester,
       {required PillSheetGroup pillSheetGroup,
       required _FakeChangePillNumber changePillNumber,
