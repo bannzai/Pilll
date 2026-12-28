@@ -228,9 +228,8 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# iOS 27.1 の iPhone Duo は、アプリがステータスバーを隠しても外側ディスプレイの右端の列と内側ディスプレイの
-# 右上に時刻・Wi-Fi の表示を描き続ける（実測。bannzai/Pilll PR #1900 の「右端の余白は OS の配置によるもの」と同じ）。
-# 画像から消せないため、全ページで同じ見た目になるよう 9:41・Wi-Fi 接続・満充電（充電中の稲妻を出さない）に固定する。
+# OS の時刻・Wi-Fi の表示が写った時も（写る条件は README）、全ページで同じ見た目になるよう
+# 9:41・Wi-Fi 接続・満充電（充電中の稲妻を出さない）に固定する。
 xcrun simctl status_bar "$DEVICE_UDID" override --time 9:41 --wifiMode active --wifiBars 3 --cellularMode notSupported --batteryState discharging --batteryLevel 100
 
 # 3. 姿勢ごとに全言語を撮る（姿勢の切り替え回数を最小にするため、姿勢を外側のループにする）。

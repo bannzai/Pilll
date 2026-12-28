@@ -140,15 +140,11 @@ dart run scripts/generate_screenshots/organize_duo_screenshots.dart
   アクセシビリティ API で操作するためローカルの Mac 限定で、GitHub Actions では撮れない）
 - `magick`（ImageMagick）: `xcrun simctl io screenshot` の PNG は alpha 付き（`sips -g hasAlpha` が yes）で、
   Apple の Screenshot specifications は「Images can't include alpha channels or transparencies.」としているため除去する
-- OS が描く時刻・Wi-Fi の表示は消せない。iOS 27.1 の iPhone Duo Simulator は、アプリがステータスバーを隠しても
-  （`Info.plist` の `UIViewControllerBasedStatusBarAppearance` = false で全画面表示）、外側ディスプレイの右端の列と
-  内側ディスプレイの右上に時刻・Wi-Fi を描き続けた（ja の 14 枚で実測。`simctl status_bar override` を手で打っても
-  表示自体は残った）。そのためスクリプトが `simctl status_bar override --time 9:41 --wifiMode active --wifiBars 3
-  --cellularMode notSupported --batteryState discharging --batteryLevel 100` で全ページ同じ見た目に固定し、終了時に
-  `status_bar clear` で戻す。`ScreenshotDevice` の文言の帯・フレームの座標はこの表示に掛からない位置にしてある
-  （`lib/features/appstore_screenshot/screenshot_device.dart` のコメント）。OS の表示が無い画像が要る時は
-  widget test レンダラ（下の「高速プレビュー経路」の `SCREENSHOT_DEVICE=duo-outer|duo-inner`）で描けるが、
-  フォントは Simulator 撮影と異なる
+- OS が描く時刻・Wi-Fi の表示は、`Info.plist` の `UIViewControllerBasedStatusBarAppearance` = true のアプリでは
+  外側・内側のどちらのディスプレイでも写らない（Xcode 27.1 でビルドし、iOS 27.1 の Simulator で ja の 1 枚目を実測）。
+  false だった時は外側ディスプレイの右端の列と内側ディスプレイの右上に描かれ続けたため、`ScreenshotDevice` の文言の帯・
+  フレームの座標はその位置を避けてある（`lib/features/appstore_screenshot/screenshot_device.dart` のコメント）。スクリプトの
+  `simctl status_bar override` は、表示が写った時も全ページ同じ見た目にするために残している（終了時に `status_bar clear` で戻す）
 - Maestro の `capture.yaml` は使わない。Maestro の `takeScreenshot` は XCTest 経由で、XCTest の API では開いた姿勢の内側ディスプレイを
   仕様の寸法で撮れない（`XCUIScreen.main` は外側の 1398×2034、`screens[1]` は 90 度回った 2006×2852 を返す。
   appstore-screenshot-builder skill `references/iphone-duo.md` の実測）ため、ホスト側の `simctl io screenshot` で撮る
