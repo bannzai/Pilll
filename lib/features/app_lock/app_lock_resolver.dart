@@ -85,8 +85,10 @@ class AppLockResolver extends HookConsumerWidget {
         if (!isLocked.value) {
           errorMessage.value = null;
           isLocked.value = true;
-          // Android の戻るジェスチャーは、画面の遷移の途中の表示のために WidgetsBindingObserver の全員に届き、AppLockPopRouteBlocker では止められない。
-          // ロック中は OS に処理させ、隠れている画面を閉じさせない
+          // Android の戻るジェスチャーは、画面の遷移の途中の表示のために WidgetsBindingObserver の全員に届き
+          // (WidgetsBinding._handleStartBackGesture)、AppLockPopRouteBlocker では止められない。
+          // false にすると Android 側の FlutterFragment が戻る操作の受け取りをやめて OS に任せる
+          // (FlutterFragment.java の onBackPressedCallback) ため、隠れている画面は閉じない
           SystemNavigator.setFrameworkHandlesBack(false);
         }
       }

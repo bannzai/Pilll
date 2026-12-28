@@ -59,11 +59,15 @@ class FakeAnalytics extends Fake implements Analytics {
 }
 
 class FakeErrorLogger extends Fake implements ErrorLogger {
+  /// 記録された例外 (記録された順)
+  final recordedErrors = <Object?>[];
+
   @override
   void log(String message) {}
 
   @override
-  void recordError(exception, StackTrace? stack) {}
+  void recordError(exception, StackTrace? stack) =>
+      recordedErrors.add(exception);
 }
 
 class FakeRevenueCatPackage extends Fake implements Package {
@@ -112,7 +116,8 @@ class FakeTick extends Tick {
 
 /// InAppReview の Fake。端末のストアのレビュー依頼を出さずに、requestReview が呼ばれた回数を数える
 class FakeInAppReview extends Fake implements InAppReview {
-  FakeInAppReview({required this.fakeIsAvailable, required this.fakeRequestReviewError});
+  FakeInAppReview(
+      {required this.fakeIsAvailable, required this.fakeRequestReviewError});
 
   /// isAvailable が返す値。端末でストアのレビュー依頼を出せるかどうか
   final bool fakeIsAvailable;

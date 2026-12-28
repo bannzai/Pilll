@@ -173,7 +173,10 @@ void main() {
       expect(find.text('服用の記録', skipOffstage: false), findsNothing);
     });
 
-    testWidgets('端末の本人確認の方法が消されていたら、設定の仕方をロックの画面に出す', (tester) async {
+    testWidgets('端末の本人確認の方法が消されていたら、設定の仕方をロックの画面に出し、不具合として記録しない',
+        (tester) async {
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
       await pumpApp(
         tester,
         isAppLockEnabled: true,
@@ -189,10 +192,12 @@ void main() {
           find.text(
               '端末に画面ロックが設定されていません。端末の設定で顔認証・指紋認証またはパスコードを設定してから、もう一度お試しください'),
           findsOneWidget);
+      expect(fakeErrorLogger.recordedErrors, isEmpty);
     });
 
-    testWidgets('想定外の理由で本人確認ができなかった時は、理由をロックの画面に出す', (tester) async {
-      errorLogger = FakeErrorLogger();
+    testWidgets('想定外の理由で本人確認ができなかった時は、理由をロックの画面に出し、不具合として記録する', (tester) async {
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
       await pumpApp(
         tester,
         isAppLockEnabled: true,
@@ -203,6 +208,47 @@ void main() {
 
       expect(find.byType(AppLockScreen), findsOneWidget);
       expect(find.text('Exception: device error'), findsOneWidget);
+      expect(fakeErrorLogger.recordedErrors.map((error) => error.toString()),
+          ['Exception: device error']);
+    });
+
+    testWidgets('本人確認を求めている間にボタンを押しても、重ねて求めない', (tester) async {
+      final authentication = Completer<bool>();
+      final localAuthentication =
+          FakeLocalAuthentication(() => authentication.future);
+      await pumpApp(tester,
+          isAppLockEnabled: true,
+          localAuthentication: localAuthentication,
+          navigatorKey: GlobalKey<NavigatorState>());
+
+      await tester
+          .widget<PrimaryButton>(find.byType(PrimaryButton))
+          .onPressed!();
+      expect(localAuthentication.authenticateCallCount, 1);
+
+      authentication.complete(true);
+      await tester.pumpAndSettle();
+      expect(find.byType(AppLockScreen), findsNothing);
+    });
+
+    testWidgets('本人確認を求めている間に画面が破棄されたら、通っても何もしない', (tester) async {
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
+      final authentication = Completer<bool>();
+      await pumpApp(tester,
+          isAppLockEnabled: true,
+          localAuthentication:
+              FakeLocalAuthentication(() => authentication.future),
+          navigatorKey: GlobalKey<NavigatorState>());
+      final isLocked =
+          tester.widget<AppLockResolver>(find.byType(AppLockResolver)).isLocked;
+      await tester.pumpWidget(const SizedBox());
+
+      authentication.complete(true);
+      await tester.pumpAndSettle();
+
+      expect(isLocked.value, isTrue);
+      expect(fakeErrorLogger.recordedErrors, isEmpty);
     });
 
     testWidgets('ほかのアプリから戻ると本人確認を求め、通ったら入力の途中の内容を残して元の画面に戻る', (tester) async {

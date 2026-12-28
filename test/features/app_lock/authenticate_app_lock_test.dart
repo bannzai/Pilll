@@ -6,12 +6,12 @@ import 'package:pilll/features/error/alert_error.dart';
 import 'fake_local_authentication.dart';
 
 void main() {
-  group('#AuthenticateAppLock', () {
+  group('#authenticateAppLock', () {
     test('本人確認が通ったら true を返す', () async {
       final localAuthentication = FakeLocalAuthentication(() async => true);
 
       expect(
-          await AuthenticateAppLock(localAuthentication: localAuthentication)(),
+          await authenticateAppLock(localAuthentication: localAuthentication),
           isTrue);
       expect(localAuthentication.localizedReason, '利用者ご本人であることを確認します');
       expect(localAuthentication.androidAuthMessages?.signInTitle, '本人確認');
@@ -21,9 +21,8 @@ void main() {
 
     test('本人でないと判定されたら false を返す', () async {
       expect(
-          await AuthenticateAppLock(
-              localAuthentication:
-                  FakeLocalAuthentication(() async => false))(),
+          await authenticateAppLock(
+              localAuthentication: FakeLocalAuthentication(() async => false)),
           isFalse);
     });
 
@@ -35,10 +34,10 @@ void main() {
     ]) {
       test('${code.name} で終わったら例外にせず false を返す', () async {
         expect(
-          await AuthenticateAppLock(
+          await authenticateAppLock(
             localAuthentication: FakeLocalAuthentication(
                 () async => throw LocalAuthException(code: code)),
-          )(),
+          ),
           isFalse,
         );
       });
@@ -46,12 +45,12 @@ void main() {
 
     test('端末に本人確認の方法が設定されていない時は、設定の仕方を案内する例外を投げる', () async {
       await expectLater(
-        AuthenticateAppLock(
+        authenticateAppLock(
           localAuthentication: FakeLocalAuthentication(
             () async => throw const LocalAuthException(
                 code: LocalAuthExceptionCode.noCredentialsSet),
           ),
-        )(),
+        ),
         throwsA(isA<AlertError>().having(
           (error) => error.displayedMessage,
           'displayedMessage',
@@ -62,12 +61,12 @@ void main() {
 
     test('ほかの理由で本人確認ができなかった時は、その例外をそのまま投げる', () async {
       await expectLater(
-        AuthenticateAppLock(
+        authenticateAppLock(
           localAuthentication: FakeLocalAuthentication(
             () async => throw const LocalAuthException(
                 code: LocalAuthExceptionCode.temporaryLockout),
           ),
-        )(),
+        ),
         throwsA(isA<LocalAuthException>()),
       );
     });
