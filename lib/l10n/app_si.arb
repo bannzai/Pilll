@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll අගුළු දමා ඇත",
   "appLockUnlock": "අගුල අරින්න",
   "appLockAuthenticationTitle": "අනන්‍යතාව තහවුරු කිරීම",
-  "appLockAuthenticationReason": "යෙදුමේ අගුල සඳහා කරුණාකර උපාංගයේ ඔබේ අනන්‍යතාව තහවුරු කරන්න",
+  "appLockAuthenticationReason": "මේ ඔබම බව අපි තහවුරු කරමු",
   "appLockUnavailable": "ඔබේ උපාංගයේ තිර අගුල සකසා නැත. කරුණාකර උපාංගයේ සැකසීම් තුළ මුහුණු හඳුනාගැනීම, ඇඟිලි සලකුණු හඳුනාගැනීම හෝ මුරකේතයක් සකසා නැවත උත්සාහ කරන්න.",
   "shareWithFriends": "මිතුරන්ට කියන්න",
   "termsOfService": "භාවිත නියමයන්",

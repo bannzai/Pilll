@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ir bloķēta",
   "appLockUnlock": "Atbloķēt",
   "appLockAuthenticationTitle": "Identitātes apstiprināšana",
-  "appLockAuthenticationReason": "Apstipriniet savu identitāti ierīcē lietotnes bloķēšanai",
+  "appLockAuthenticationReason": "Pārbaudīsim, vai tas tiešām esat jūs",
   "appLockUnavailable": "Jūsu ierīcē nav iestatīta ekrāna bloķēšana. Ierīces iestatījumos iestatiet sejas vai pirksta nospieduma atpazīšanu vai piekļuves kodu un mēģiniet vēlreiz.",
   "shareWithFriends": "Ieteikt draugiem",
   "termsOfService": "Lietošanas noteikumi",

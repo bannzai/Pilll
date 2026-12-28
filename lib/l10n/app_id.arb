@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll terkunci",
   "appLockUnlock": "Buka kunci",
   "appLockAuthenticationTitle": "Verifikasi identitas",
-  "appLockAuthenticationReason": "Konfirmasi identitas Anda di perangkat untuk mengunci aplikasi",
+  "appLockAuthenticationReason": "Kami akan memastikan bahwa ini benar Anda",
   "appLockUnavailable": "Kunci layar belum diatur di perangkat Anda. Atur pengenalan wajah, sidik jari, atau kode sandi di pengaturan perangkat, lalu coba lagi.",
   "shareWithFriends": "Bagikan kepada teman",
   "termsOfService": "Ketentuan penggunaan",

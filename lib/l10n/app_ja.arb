@@ -2258,9 +2258,9 @@
   "@appLockAuthenticationTitle": {
     "description": "Android の本人確認のダイアログ (OS が出す指紋認証等の画面) の題です。"
   },
-  "appLockAuthenticationReason": "アプリのロックのために、端末の本人確認をします",
+  "appLockAuthenticationReason": "利用者ご本人であることを確認します",
   "@appLockAuthenticationReason": {
-    "description": "OS の本人確認のダイアログに出す理由の文です。ロックを有効にする時と、ロックを解除する時の両方で使います。"
+    "description": "OS の本人確認のダイアログに出す理由の文です。ロックを有効にする時と、ロックを解除する時の両方で使うため、「ロックするため」「解除するため」のような目的は書きません。"
   },
   "appLockUnavailable": "端末に画面ロックが設定されていません。端末の設定で顔認証・指紋認証またはパスコードを設定してから、もう一度お試しください",
   "@appLockUnavailable": {

@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll on lukustatud",
   "appLockUnlock": "Ava lukustus",
   "appLockAuthenticationTitle": "Kinnita oma isik",
-  "appLockAuthenticationReason": "Kinnita oma isik seadmes rakenduse lukustamiseks",
+  "appLockAuthenticationReason": "Kontrollime, et see oled sina",
   "appLockUnavailable": "Sinu seadmes pole ekraanilukku seadistatud. Seadista seadme seadetes näotuvastus, sõrmejäljetuvastus või pääsukood ja proovi uuesti.",
   "shareWithFriends": "Jaga sõpradega",
   "termsOfService": "Kasutustingimused",

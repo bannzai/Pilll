@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll लक गरिएको छ",
   "appLockUnlock": "लक खोल्नुहोस्",
   "appLockAuthenticationTitle": "पहिचान पुष्टि",
-  "appLockAuthenticationReason": "एप लकका लागि कृपया आफ्नो उपकरणमा आफ्नो पहिचान पुष्टि गर्नुहोस्",
+  "appLockAuthenticationReason": "तपाईं नै हुनुहुन्छ भन्ने पुष्टि गर्नेछौँ",
   "appLockUnavailable": "तपाईंको डिभाइसमा स्क्रिन लक सेट गरिएको छैन। डिभाइसको सेटिङमा अनुहार पहिचान, औँठाछाप पहिचान वा पासकोड सेट गरेर फेरि प्रयास गर्नुहोस्।",
   "shareWithFriends": "साथीहरूलाई भन्नुहोस्",
   "termsOfService": "प्रयोगका सर्तहरू",

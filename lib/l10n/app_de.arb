@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ist gesperrt",
   "appLockUnlock": "Entsperren",
   "appLockAuthenticationTitle": "Identität bestätigen",
-  "appLockAuthenticationReason": "Bestätige deine Identität auf deinem Gerät für die App-Sperre",
+  "appLockAuthenticationReason": "Wir bestätigen, dass du es bist",
   "appLockUnavailable": "Auf deinem Gerät ist keine Bildschirmsperre eingerichtet. Richte in den Geräteeinstellungen Gesichtserkennung, Fingerabdruck oder einen Gerätecode ein und versuche es erneut.",
   "shareWithFriends": "Mit Freunden teilen",
   "termsOfService": "Nutzungsbedingungen",

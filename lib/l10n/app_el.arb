@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Το Pilll είναι κλειδωμένο",
   "appLockUnlock": "Ξεκλείδωμα",
   "appLockAuthenticationTitle": "Επαλήθευση ταυτότητας",
-  "appLockAuthenticationReason": "Επιβεβαιώστε την ταυτότητά σας στη συσκευή για το κλείδωμα της εφαρμογής",
+  "appLockAuthenticationReason": "Θα επιβεβαιώσουμε ότι είστε εσείς",
   "appLockUnavailable": "Δεν έχει οριστεί κλείδωμα οθόνης στη συσκευή σας. Ορίστε αναγνώριση προσώπου, δακτυλικό αποτύπωμα ή κωδικό πρόσβασης στις ρυθμίσεις της συσκευής και δοκιμάστε ξανά.",
   "shareWithFriends": "Μοιραστείτε το με φίλους",
   "termsOfService": "Όροι χρήσης",

@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll لاک ہے",
   "appLockUnlock": "لاک کھولیں",
   "appLockAuthenticationTitle": "شناخت کی تصدیق",
-  "appLockAuthenticationReason": "ایپ لاک کے لیے براہِ کرم اپنے آلے پر اپنی شناخت کی تصدیق کریں",
+  "appLockAuthenticationReason": "ہم تصدیق کریں گے کہ یہ آپ ہی ہیں",
   "appLockUnavailable": "آپ کے آلے پر اسکرین لاک سیٹ نہیں ہے۔ آلے کی ترتیبات میں چہرے کی شناخت، فنگر پرنٹ یا پاس کوڈ سیٹ کریں، پھر دوبارہ کوشش کریں۔",
   "shareWithFriends": "دوستوں کو بتائیں",
   "termsOfService": "استعمال کی شرائط",

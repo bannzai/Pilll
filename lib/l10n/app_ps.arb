@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll قلف شوی دی",
   "appLockUnlock": "قلف خلاص کړئ",
   "appLockAuthenticationTitle": "د هویت تایید",
-  "appLockAuthenticationReason": "د اپ د قلف لپاره، مهرباني وکړئ په خپل وسیله کې خپل هویت تایید کړئ",
+  "appLockAuthenticationReason": "موږ به تایید کړو چې دا تاسو یاست",
   "appLockUnavailable": "ستاسو په وسیله کې د سکرین قلف نه دی تنظیم شوی. مهرباني وکړئ د وسیلې په امستنو کې د مخ پېژندنه، د ګوتې نښې پېژندنه یا د لاسرسي کوډ تنظیم کړئ او بیا هڅه وکړئ.",
   "shareWithFriends": "له ملګرو سره یې شریک کړئ",
   "termsOfService": "د کارونې شرایط",

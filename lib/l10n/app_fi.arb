@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll on lukittu",
   "appLockUnlock": "Avaa lukitus",
   "appLockAuthenticationTitle": "Vahvista henkilöllisyytesi",
-  "appLockAuthenticationReason": "Vahvista henkilöllisyytesi laitteella sovelluslukkoa varten",
+  "appLockAuthenticationReason": "Varmistamme, että olet sinä",
   "appLockUnavailable": "Laitteessasi ei ole näytön lukitusta. Ota kasvojentunnistus, sormenjälkitunnistus tai pääsykoodi käyttöön laitteen asetuksissa ja yritä uudelleen.",
   "shareWithFriends": "Kerro ystäville",
   "termsOfService": "Käyttöehdot",

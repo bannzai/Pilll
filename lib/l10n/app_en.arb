@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll is locked",
   "appLockUnlock": "Unlock",
   "appLockAuthenticationTitle": "Verify your identity",
-  "appLockAuthenticationReason": "Verify your identity on this device for the app lock",
+  "appLockAuthenticationReason": "We’ll verify it’s you",
   "appLockUnavailable": "Screen lock isn’t set up on your device. Set up face recognition, fingerprint recognition, or a passcode in your device settings, then try again.",
   "shareWithFriends": "Share with friends",
   "termsOfService": "Terms of service",

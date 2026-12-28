@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Aplikace Pilll je uzamčená",
   "appLockUnlock": "Odemknout",
   "appLockAuthenticationTitle": "Ověření totožnosti",
-  "appLockAuthenticationReason": "Potvrďte svou totožnost na zařízení kvůli zámku aplikace",
+  "appLockAuthenticationReason": "Ověříme, že jste to vy",
   "appLockUnavailable": "Na vašem zařízení není nastaven zámek obrazovky. V nastavení zařízení nastavte rozpoznávání obličeje, otisk prstu nebo přístupový kód a zkuste to znovu.",
   "shareWithFriends": "Doporučit přátelům",
   "termsOfService": "Podmínky používání",

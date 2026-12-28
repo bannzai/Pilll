@@ -13,7 +13,7 @@ void main() {
       expect(
           await AuthenticateAppLock(localAuthentication: localAuthentication)(),
           isTrue);
-      expect(localAuthentication.localizedReason, 'アプリのロックのために、端末の本人確認をします');
+      expect(localAuthentication.localizedReason, '利用者ご本人であることを確認します');
       expect(localAuthentication.androidAuthMessages?.signInTitle, '本人確認');
       // 生体認証を設定していない端末でも、端末のパスコードで通れるようにする
       expect(localAuthentication.biometricOnly, isFalse);

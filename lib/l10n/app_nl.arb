@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll is vergrendeld",
   "appLockUnlock": "Ontgrendelen",
   "appLockAuthenticationTitle": "Bevestig je identiteit",
-  "appLockAuthenticationReason": "Bevestig je identiteit op je apparaat voor de appvergrendeling",
+  "appLockAuthenticationReason": "We controleren of jij het bent",
   "appLockUnavailable": "Er is geen schermvergrendeling ingesteld op je apparaat. Stel gezichtsherkenning, vingerafdrukherkenning of een toegangscode in via de apparaatinstellingen en probeer het opnieuw.",
   "shareWithFriends": "Deel met vrienden",
   "termsOfService": "Gebruiksvoorwaarden",

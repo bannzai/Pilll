@@ -417,7 +417,7 @@
   "appLockScreenMessage": "I-Pilll ikhiyiwe",
   "appLockUnlock": "Sicela uvule ukukhiya",
   "appLockAuthenticationTitle": "Ukuqinisekisa ubuwena",
-  "appLockAuthenticationReason": "Sicela uqinisekise ubuwena kudivayisi yakho ukuze kukhiywe uhlelo lokusebenza",
+  "appLockAuthenticationReason": "Sizoqinisekisa ukuthi nguwe ngempela",
   "appLockUnavailable": "Ukukhiya isikrini akukasethiwe kudivayisi yakho. Sicela usethe ukubonwa kobuso, izigxivizo zeminwe noma ikhodi yokungena kuzilungiselelo zedivayisi, bese uzama futhi.",
   "shareWithFriends": "Sicela wabelane nabangane",
   "termsOfService": "Imigomo yokusebenzisa",

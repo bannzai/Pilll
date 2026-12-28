@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll લૉક છે",
   "appLockUnlock": "લૉક ખોલો",
   "appLockAuthenticationTitle": "ઓળખની પુષ્ટિ",
-  "appLockAuthenticationReason": "એપ લૉક માટે કૃપા કરીને તમારા ઉપકરણ પર તમારી ઓળખની પુષ્ટિ કરો",
+  "appLockAuthenticationReason": "તમે જ છો તેની અમે ખાતરી કરીશું",
   "appLockUnavailable": "તમારા ઉપકરણમાં સ્ક્રીન લૉક સેટ કરેલું નથી. ઉપકરણના સેટિંગમાં ચહેરાની ઓળખ, ફિંગરપ્રિન્ટ અથવા પાસકોડ સેટ કરીને ફરી પ્રયાસ કરો.",
   "shareWithFriends": "મિત્રોને જણાવો",
   "termsOfService": "ઉપયોગની શરતો",

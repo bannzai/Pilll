@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll är låst",
   "appLockUnlock": "Lås upp",
   "appLockAuthenticationTitle": "Bekräfta din identitet",
-  "appLockAuthenticationReason": "Bekräfta din identitet på enheten för applåset",
+  "appLockAuthenticationReason": "Vi bekräftar att det är du",
   "appLockUnavailable": "Skärmlås har inte ställts in på din enhet. Ställ in ansiktsigenkänning, fingeravtryck eller en lösenkod i enhetens inställningar och försök igen.",
   "shareWithFriends": "Dela med vänner",
   "termsOfService": "Användarvillkor",

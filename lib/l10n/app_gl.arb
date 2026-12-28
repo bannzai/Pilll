@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll está bloqueada",
   "appLockUnlock": "Desbloquear",
   "appLockAuthenticationTitle": "Verifica a túa identidade",
-  "appLockAuthenticationReason": "Confirma a túa identidade no dispositivo para o bloqueo da aplicación",
+  "appLockAuthenticationReason": "Comprobaremos que es ti",
   "appLockUnavailable": "Non tes configurado o bloqueo de pantalla no dispositivo. Configura o recoñecemento facial, a pegada dixital ou un código de acceso nos axustes do dispositivo e volve intentalo.",
   "shareWithFriends": "Compárteo coas túas amizades",
   "termsOfService": "Condicións de uso",

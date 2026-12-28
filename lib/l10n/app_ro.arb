@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll este blocată",
   "appLockUnlock": "Deblochează",
   "appLockAuthenticationTitle": "Confirmă identitatea",
-  "appLockAuthenticationReason": "Confirmă-ți identitatea pe dispozitiv pentru blocarea aplicației",
+  "appLockAuthenticationReason": "Vom verifica dacă ești tu",
   "appLockUnavailable": "Blocarea ecranului nu este configurată pe dispozitivul tău. Configurează recunoașterea facială, amprenta digitală sau un cod de acces în setările dispozitivului, apoi încearcă din nou.",
   "shareWithFriends": "Recomandă prietenilor",
   "termsOfService": "Termeni de utilizare",

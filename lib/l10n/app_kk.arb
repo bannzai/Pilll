@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll құлыпталған",
   "appLockUnlock": "Құлыпты ашу",
   "appLockAuthenticationTitle": "Жеке басты растау",
-  "appLockAuthenticationReason": "Қолданбаны құлыптау үшін құрылғыда жеке басыңызды растаңыз",
+  "appLockAuthenticationReason": "Бұл шынымен сіз екеніңізді тексереміз",
   "appLockUnavailable": "Құрылғыңызда экран құлпы орнатылмаған. Құрылғы параметрлерінде бетті немесе саусақ ізін тануды не кіру кодын орнатып, қайта көріңіз.",
   "shareWithFriends": "Достарыңызға ұсыныңыз",
   "termsOfService": "Пайдалану шарттары",

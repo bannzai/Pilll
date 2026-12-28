@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll is gesluit",
   "appLockUnlock": "Ontsluit",
   "appLockAuthenticationTitle": "Bevestig jou identiteit",
-  "appLockAuthenticationReason": "Bevestig asseblief jou identiteit op jou toestel vir die toepassingslot",
+  "appLockAuthenticationReason": "Ons bevestig dat dit jy is",
   "appLockUnavailable": "Geen skermslot is op jou toestel ingestel nie. Stel asseblief gesigsherkenning, vingerafdrukherkenning of ’n toegangskode in jou toestel se instellings op en probeer weer.",
   "shareWithFriends": "Vertel jou vriende",
   "termsOfService": "Gebruiksvoorwaardes",

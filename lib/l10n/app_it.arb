@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll è bloccata",
   "appLockUnlock": "Sblocca",
   "appLockAuthenticationTitle": "Verifica la tua identità",
-  "appLockAuthenticationReason": "Conferma la tua identità sul dispositivo per il blocco dell’app",
+  "appLockAuthenticationReason": "Verificheremo che sia tu",
   "appLockUnavailable": "Il blocco schermo non è configurato sul tuo dispositivo. Configura il riconoscimento del volto, l’impronta digitale o un codice di accesso nelle impostazioni del dispositivo, poi riprova.",
   "shareWithFriends": "Condividi con gli amici",
   "termsOfService": "Termini di utilizzo",

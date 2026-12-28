@@ -417,7 +417,7 @@
   "appLockScreenMessage": "A Pilll zárolva van",
   "appLockUnlock": "Feloldás",
   "appLockAuthenticationTitle": "Személyazonosság ellenőrzése",
-  "appLockAuthenticationReason": "Erősítsd meg a személyazonosságodat a készülékeden az alkalmazászárhoz",
+  "appLockAuthenticationReason": "Ellenőrizzük, hogy valóban te vagy az",
   "appLockUnavailable": "Nincs beállítva képernyőzár a készülékeden. Állíts be arcfelismerést, ujjlenyomat-felismerést vagy jelkódot a készülék beállításaiban, majd próbáld újra.",
   "shareWithFriends": "Ajánld barátaidnak",
   "termsOfService": "Felhasználási feltételek",

@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ຖືກລັອກ",
   "appLockUnlock": "ປົດລັອກ",
   "appLockAuthenticationTitle": "ຢືນຢັນຕົວຕົນ",
-  "appLockAuthenticationReason": "ກະລຸນາຢືນຢັນຕົວຕົນໃນອຸປະກອນ ເພື່ອລັອກແອັບ",
+  "appLockAuthenticationReason": "ພວກເຮົາຈະຢືນຢັນວ່າເປັນທ່ານແທ້",
   "appLockUnavailable": "ຍັງບໍ່ໄດ້ຕັ້ງການລັອກໜ້າຈໍໃນອຸປະກອນ. ກະລຸນາຕັ້ງການຈົດຈຳໃບໜ້າ, ລາຍນິ້ວມື ຫຼືລະຫັດຜ່ານໃນການຕັ້ງຄ່າອຸປະກອນ ແລ້ວລອງໃໝ່.",
   "shareWithFriends": "ແບ່ງປັນກັບໝູ່",
   "termsOfService": "ເງື່ອນໄຂການນຳໃຊ້",

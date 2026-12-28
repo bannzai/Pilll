@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll დაბლოკილია",
   "appLockUnlock": "განბლოკვა",
   "appLockAuthenticationTitle": "ვინაობის დადასტურება",
-  "appLockAuthenticationReason": "აპის დაბლოკვისთვის დაადასტურეთ თქვენი ვინაობა მოწყობილობაზე",
+  "appLockAuthenticationReason": "დავადასტურებთ, რომ ეს ნამდვილად თქვენ ხართ",
   "appLockUnavailable": "თქვენს მოწყობილობაზე ეკრანის დაბლოკვა დაყენებული არ არის. მოწყობილობის პარამეტრებში დააყენეთ სახის ან თითის ანაბეჭდის ამოცნობა, ან წვდომის კოდი, შემდეგ კი ხელახლა სცადეთ.",
   "shareWithFriends": "გაუზიარეთ მეგობრებს",
   "termsOfService": "გამოყენების პირობები",

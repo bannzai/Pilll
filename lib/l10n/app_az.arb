@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll kilidlənib",
   "appLockUnlock": "Kilidi açın",
   "appLockAuthenticationTitle": "Şəxsiyyətin təsdiqi",
-  "appLockAuthenticationReason": "Tətbiq kilidi üçün cihazınızda şəxsiyyətinizi təsdiqləyin",
+  "appLockAuthenticationReason": "Şəxsiyyətinizi təsdiqləyəcəyik",
   "appLockUnavailable": "Cihazınızda ekran kilidi qurulmayıb. Cihazın ayarlarında üz tanıma, barmaq izi tanıma və ya giriş kodu qurduqdan sonra yenidən cəhd edin.",
   "shareWithFriends": "Dostlarınıza tövsiyə edin",
   "termsOfService": "İstifadə şərtləri",

@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll заблакіраваны",
   "appLockUnlock": "Разблакіраваць",
   "appLockAuthenticationTitle": "Пацвярджэнне асобы",
-  "appLockAuthenticationReason": "Пацвердзіце сваю асобу на прыладзе для блакіроўкі праграмы",
+  "appLockAuthenticationReason": "Праверым, што гэта сапраўды вы",
   "appLockUnavailable": "На вашай прыладзе не наладжана блакіроўка экрана. Наладзьце распазнаванне твару, адбітка пальца або код доступу ў наладах прылады і паспрабуйце яшчэ раз.",
   "shareWithFriends": "Раскажыце сябрам",
   "termsOfService": "Умовы карыстання",

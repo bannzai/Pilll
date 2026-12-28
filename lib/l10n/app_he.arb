@@ -417,7 +417,7 @@
   "appLockScreenMessage": "האפליקציה Pilll נעולה",
   "appLockUnlock": "ביטול הנעילה",
   "appLockAuthenticationTitle": "אימות זהות",
-  "appLockAuthenticationReason": "יש לאמת את הזהות במכשיר לצורך נעילת האפליקציה",
+  "appLockAuthenticationReason": "נוודא את זהותך",
   "appLockUnavailable": "נעילת מסך לא הוגדרה במכשיר. יש להגדיר זיהוי פנים, טביעת אצבע או קוד גישה בהגדרות המכשיר, ולאחר מכן לנסות שוב.",
   "shareWithFriends": "לשתף עם חברים",
   "termsOfService": "תנאי שימוש",

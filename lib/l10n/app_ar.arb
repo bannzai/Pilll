@@ -417,7 +417,7 @@
   "appLockScreenMessage": "تطبيق Pilll مقفل",
   "appLockUnlock": "إلغاء القفل",
   "appLockAuthenticationTitle": "التحقق من الهوية",
-  "appLockAuthenticationReason": "يرجى تأكيد هويتكِ على الجهاز لقفل التطبيق",
+  "appLockAuthenticationReason": "سنتحقق من هويتكِ",
   "appLockUnavailable": "لم يُضبط قفل الشاشة على جهازكِ. يُرجى ضبط التعرف على الوجه أو بصمة الإصبع أو رمز المرور من إعدادات الجهاز، ثم المحاولة مرة أخرى.",
   "shareWithFriends": "شاركيه مع صديقاتكِ",
   "termsOfService": "شروط الاستخدام",

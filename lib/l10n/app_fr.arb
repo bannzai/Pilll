@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll est verrouillée",
   "appLockUnlock": "Déverrouiller",
   "appLockAuthenticationTitle": "Vérification de votre identité",
-  "appLockAuthenticationReason": "Confirmez votre identité sur l’appareil pour le verrouillage de l’application",
+  "appLockAuthenticationReason": "Nous vérifierons qu’il s’agit bien de vous",
   "appLockUnavailable": "Aucun verrouillage de l’écran n’est configuré sur votre appareil. Configurez la reconnaissance faciale, l’empreinte digitale ou un code d’accès dans les réglages de l’appareil, puis réessayez.",
   "shareWithFriends": "Partager avec vos amis",
   "termsOfService": "Conditions d’utilisation",

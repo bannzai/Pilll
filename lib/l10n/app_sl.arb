@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Aplikacija Pilll je zaklenjena",
   "appLockUnlock": "Odklenite",
   "appLockAuthenticationTitle": "Potrditev identitete",
-  "appLockAuthenticationReason": "Potrdite svojo identiteto v napravi za zaklep aplikacije",
+  "appLockAuthenticationReason": "Preverili bomo, ali ste to res vi",
   "appLockUnavailable": "V vaši napravi zaklepanje zaslona ni nastavljeno. V nastavitvah naprave nastavite prepoznavanje obraza, prstni odtis ali kodo za dostop, nato poskusite znova.",
   "shareWithFriends": "Priporočite prijateljem",
   "termsOfService": "Pogoji uporabe",

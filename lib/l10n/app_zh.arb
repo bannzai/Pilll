@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll 已锁定",
   "appLockUnlock": "解锁",
   "appLockAuthenticationTitle": "验证身份",
-  "appLockAuthenticationReason": "请在设备上验证身份，以使用应用锁",
+  "appLockAuthenticationReason": "我们将确认是你本人",
   "appLockUnavailable": "你的设备尚未设置屏幕锁定。请在设备设置中启用面容识别、指纹识别或设置密码，然后重试。",
   "shareWithFriends": "推荐给朋友",
   "termsOfService": "使用条款",

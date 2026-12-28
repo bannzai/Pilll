@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll er læst",
   "appLockUnlock": "Aflæsa",
   "appLockAuthenticationTitle": "Staðfestu hver þú ert",
-  "appLockAuthenticationReason": "Staðfestu auðkenni þitt í tækinu fyrir forritslásinn",
+  "appLockAuthenticationReason": "Við staðfestum að þetta sért þú",
   "appLockUnavailable": "Skjálás er ekki stilltur í tækinu þínu. Stilltu andlitsgreiningu, fingrafar eða aðgangskóða í stillingum tækisins og reyndu aftur.",
   "shareWithFriends": "Deila með vinum",
   "termsOfService": "Notkunarskilmálar",

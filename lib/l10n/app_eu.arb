@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll blokeatuta dago",
   "appLockUnlock": "Desblokeatu",
   "appLockAuthenticationTitle": "Berretsi zure nortasuna",
-  "appLockAuthenticationReason": "Berretsi zure nortasuna gailuan aplikazioaren blokeorako",
+  "appLockAuthenticationReason": "Zu zarela egiaztatuko dugu",
   "appLockUnavailable": "Ez duzu pantaila-blokeoa ezarri gailuan. Ezarri aurpegiaren edo hatz-markaren bidezko ezagutza edo sarbide-kode bat gailuaren ezarpenetan, eta saiatu berriro.",
   "shareWithFriends": "Partekatu lagunekin",
   "termsOfService": "Erabilera-baldintzak",

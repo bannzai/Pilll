@@ -417,7 +417,7 @@
   "appLockScreenMessage": "„Pilll“ užrakinta",
   "appLockUnlock": "Atrakinkite",
   "appLockAuthenticationTitle": "Tapatybės patvirtinimas",
-  "appLockAuthenticationReason": "Patvirtinkite savo tapatybę įrenginyje dėl programėlės užrakto",
+  "appLockAuthenticationReason": "Patvirtinsime, kad tai tikrai jūs",
   "appLockUnavailable": "Jūsų įrenginyje nenustatytas ekrano užraktas. Įrenginio nustatymuose nustatykite veido ar piršto atspaudo atpažinimą arba prieigos kodą ir bandykite dar kartą.",
   "shareWithFriends": "Pasidalykite su draugais",
   "termsOfService": "Naudojimo sąlygos",

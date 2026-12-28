@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ಲಾಕ್ ಆಗಿದೆ",
   "appLockUnlock": "ಲಾಕ್ ತೆರೆಯಿರಿ",
   "appLockAuthenticationTitle": "ಗುರುತಿನ ಪರಿಶೀಲನೆ",
-  "appLockAuthenticationReason": "ಆ್ಯಪ್ ಲಾಕ್‌ಗಾಗಿ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ನಿಮ್ಮ ಗುರುತನ್ನು ದಯವಿಟ್ಟು ದೃಢೀಕರಿಸಿ",
+  "appLockAuthenticationReason": "ಇದು ನೀವೇ ಎಂದು ನಾವು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳುತ್ತೇವೆ",
   "appLockUnavailable": "ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಹೊಂದಿಸಲಾಗಿಲ್ಲ. ಸಾಧನದ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಮುಖ ಗುರುತಿಸುವಿಕೆ, ಬೆರಳಚ್ಚು ಗುರುತಿಸುವಿಕೆ ಅಥವಾ ಪಾಸ್‌ಕೋಡ್ ಹೊಂದಿಸಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "shareWithFriends": "ಸ್ನೇಹಿತರಿಗೆ ತಿಳಿಸಿ",
   "termsOfService": "ಬಳಕೆಯ ನಿಯಮಗಳು",

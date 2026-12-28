@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll লক হৈ আছে",
   "appLockUnlock": "লক খোলক",
   "appLockAuthenticationTitle": "পৰিচয় নিশ্চিতকৰণ",
-  "appLockAuthenticationReason": "এপৰ লকৰ বাবে অনুগ্ৰহ কৰি আপোনাৰ ডিভাইচত পৰিচয় নিশ্চিত কৰক",
+  "appLockAuthenticationReason": "আপুনিয়েই ব্যৱহাৰকাৰী হয় নে নহয়, সেয়া নিশ্চিত কৰিম",
   "appLockUnavailable": "আপোনাৰ ডিভাইচত স্ক্ৰীন লক ছেট কৰা নাই। অনুগ্ৰহ কৰি ডিভাইচৰ ছেটিংছত মুখমণ্ডল চিনাক্তকৰণ, আঙুলিৰ ছাপ চিনাক্তকৰণ বা পাছকোড ছেট কৰি পুনৰ চেষ্টা কৰক।",
   "shareWithFriends": "বন্ধুসকলক জনাওক",
   "termsOfService": "সেৱাৰ চৰ্তাৱলী",

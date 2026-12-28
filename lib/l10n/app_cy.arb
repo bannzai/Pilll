@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Mae Pilll wedi'i gloi",
   "appLockUnlock": "Datgloi",
   "appLockAuthenticationTitle": "Cadarnhau pwy ydych chi",
-  "appLockAuthenticationReason": "Cadarnhewch pwy ydych ar eich dyfais ar gyfer clo’r ap",
+  "appLockAuthenticationReason": "Byddwn yn cadarnhau mai chi sydd yma",
   "appLockUnavailable": "Nid oes clo sgrin wedi'i osod ar eich dyfais. Gosodwch adnabyddiaeth wyneb, adnabyddiaeth olion bysedd neu god mynediad yng ngosodiadau'r ddyfais, yna rhowch gynnig arall arni.",
   "shareWithFriends": "Rhannu â ffrindiau",
   "termsOfService": "Telerau defnyddio",

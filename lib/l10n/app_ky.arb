@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll кулпуланган",
   "appLockUnlock": "Кулпуну ачуу",
   "appLockAuthenticationTitle": "Өздүгүн тастыктоо",
-  "appLockAuthenticationReason": "Колдонмону кулпулоо үчүн түзмөгүңүздө өзүңүздү ырастап коюңуз",
+  "appLockAuthenticationReason": "Бул чын эле сиз экениңизди текшеребиз",
   "appLockUnavailable": "Түзмөгүңүздө экран кулпусу коюлган эмес. Түзмөктүн жөндөөлөрүнөн жүздү таанууну, манжа изин таанууну же кирүү кодун коюп, кайра аракет кылыңыз.",
   "shareWithFriends": "Досторуңузга сунуштаңыз",
   "termsOfService": "Колдонуу шарттары",

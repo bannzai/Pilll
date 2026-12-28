@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll लॉक आहे",
   "appLockUnlock": "लॉक उघडा",
   "appLockAuthenticationTitle": "ओळख पडताळणी",
-  "appLockAuthenticationReason": "अ‍ॅप लॉकसाठी कृपया तुमच्या डिव्हाइसवर तुमची ओळख पटवा",
+  "appLockAuthenticationReason": "हे तुम्हीच आहात याची आम्ही खात्री करू",
   "appLockUnavailable": "तुमच्या डिव्हाइसवर स्क्रीन लॉक सेट केलेले नाही. डिव्हाइसच्या सेटिंग्जमध्ये चेहरा ओळख, बोटांच्या ठशाची ओळख किंवा पासकोड सेट करून पुन्हा प्रयत्न करा.",
   "shareWithFriends": "मित्रांना सांगा",
   "termsOfService": "वापराच्या अटी",

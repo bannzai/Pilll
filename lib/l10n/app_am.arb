@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ተቆልፏል",
   "appLockUnlock": "ቁልፉን ይክፈቱ",
   "appLockAuthenticationTitle": "ማንነትዎን ያረጋግጡ",
-  "appLockAuthenticationReason": "ለመተግበሪያው መቆለፊያ በመሣሪያዎ ላይ ማንነትዎን ያረጋግጡ",
+  "appLockAuthenticationReason": "ማንነትዎን እናረጋግጣለን",
   "appLockUnavailable": "በመሣሪያዎ ላይ የማያ ገጽ መቆለፊያ አልተዘጋጀም። በመሣሪያዎ ቅንብሮች ውስጥ የፊት ወይም የጣት አሻራ መለያ ወይም የይለፍ ኮድ አዘጋጅተው እንደገና ይሞክሩ።",
   "shareWithFriends": "ለጓደኞችዎ ያሳውቁ",
   "termsOfService": "የአገልግሎት ውል",

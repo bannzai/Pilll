@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll është i kyçur",
   "appLockUnlock": "Zhbllokoni",
   "appLockAuthenticationTitle": "Verifikimi i identitetit",
-  "appLockAuthenticationReason": "Ju lutemi, verifikoni identitetin në pajisjen tuaj për kyçjen e aplikacionit",
+  "appLockAuthenticationReason": "Do të verifikojmë që jeni ju",
   "appLockUnavailable": "Në pajisjen tuaj nuk është caktuar kyçja e ekranit. Caktoni njohjen e fytyrës, gjurmën e gishtit ose një kod hyrjeje te cilësimet e pajisjes, pastaj provoni përsëri.",
   "shareWithFriends": "Ndajeni me miqtë",
   "termsOfService": "Kushtet e përdorimit",

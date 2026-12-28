@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll je zaključan",
   "appLockUnlock": "Otključajte",
   "appLockAuthenticationTitle": "Potvrda identiteta",
-  "appLockAuthenticationReason": "Potvrdite svoj identitet na uređaju radi zaključavanja aplikacije",
+  "appLockAuthenticationReason": "Potvrdit ćemo da ste to Vi",
   "appLockUnavailable": "Na Vašem uređaju nije postavljeno zaključavanje ekrana. U postavkama uređaja postavite prepoznavanje lica, otiska prsta ili pristupni kod, pa pokušajte ponovo.",
   "shareWithFriends": "Preporučite prijateljima",
   "termsOfService": "Uslovi korištenja",

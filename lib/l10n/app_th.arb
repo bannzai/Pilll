@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll ถูกล็อกอยู่ค่ะ",
   "appLockUnlock": "ปลดล็อก",
   "appLockAuthenticationTitle": "ยืนยันตัวตน",
-  "appLockAuthenticationReason": "โปรดยืนยันตัวตนบนอุปกรณ์เพื่อใช้การล็อกแอปค่ะ",
+  "appLockAuthenticationReason": "เราจะยืนยันว่าเป็นคุณจริง ๆ ค่ะ",
   "appLockUnavailable": "อุปกรณ์ยังไม่ได้ตั้งค่าการล็อกหน้าจอค่ะ โปรดตั้งค่าการจดจำใบหน้า ลายนิ้วมือ หรือรหัสผ่านในการตั้งค่าอุปกรณ์ แล้วลองอีกครั้งค่ะ",
   "shareWithFriends": "แนะนำให้เพื่อน",
   "termsOfService": "ข้อกำหนดการใช้งาน",

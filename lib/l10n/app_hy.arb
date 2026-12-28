@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll-ը կողպված է",
   "appLockUnlock": "Ապակողպել",
   "appLockAuthenticationTitle": "Ինքնության հաստատում",
-  "appLockAuthenticationReason": "Հավելվածի կողպման համար հաստատեք Ձեր ինքնությունը սարքում",
+  "appLockAuthenticationReason": "Մենք կհաստատենք Ձեր ինքնությունը",
   "appLockUnavailable": "Ձեր սարքում էկրանի կողպում կարգավորված չէ։ Սարքի կարգավորումներում կարգավորեք դեմքի ճանաչումը, մատնահետքի ճանաչումը կամ մուտքի կոդը, ապա կրկին փորձեք։",
   "shareWithFriends": "Կիսվեք ընկերների հետ",
   "termsOfService": "Օգտագործման պայմաններ",

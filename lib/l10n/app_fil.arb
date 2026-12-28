@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Naka-lock ang Pilll",
   "appLockUnlock": "I-unlock",
   "appLockAuthenticationTitle": "Kumpirmahin ang inyong pagkakakilanlan",
-  "appLockAuthenticationReason": "Pakikumpirma po ang inyong pagkakakilanlan sa device para sa lock ng app",
+  "appLockAuthenticationReason": "Kukumpirmahin namin na kayo ito",
   "appLockUnavailable": "Wala pang naka-set na screen lock sa device ninyo. Paki-set po ang pagkilala sa mukha, fingerprint, o passcode sa mga setting ng device, saka subukan ulit.",
   "shareWithFriends": "Ibahagi sa mga kaibigan ninyo",
   "termsOfService": "Mga tuntunin ng paggamit",

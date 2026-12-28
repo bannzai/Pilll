@@ -417,7 +417,7 @@
   "appLockScreenMessage": "Pilll заблокировано",
   "appLockUnlock": "Разблокировать",
   "appLockAuthenticationTitle": "Подтверждение личности",
-  "appLockAuthenticationReason": "Подтвердите свою личность на устройстве для блокировки приложения",
+  "appLockAuthenticationReason": "Подтвердим, что это действительно вы",
   "appLockUnavailable": "На вашем устройстве не настроена блокировка экрана. Настройте распознавание лица, отпечатка пальца или код-пароль в настройках устройства и попробуйте ещё раз.",
   "shareWithFriends": "Поделиться с друзьями",
   "termsOfService": "Условия использования",
