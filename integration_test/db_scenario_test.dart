@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -11,7 +12,6 @@ import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state_notifier.dart';
 import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/database.dart';
-import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/revert_take_pill.dart';
 import 'package:pilll/provider/take_pill.dart';
 import 'package:pilll/provider/user.dart';
@@ -23,6 +23,9 @@ import 'package:riverpod/riverpod.dart';
 
 /// シナリオが書き込んでよい Firebase のプロジェクト (dev)
 const _developmentProjectID = 'pilll-dev';
+
+/// 読み戻しの取得元。既定の取得元はサーバーに届かない時に端末のキャッシュを返し、DB に書けたことの確認にならない
+const _serverGetOptions = GetOptions(source: Source.server);
 
 /// 画面を操作せずに、アプリの書き込みのコードを利用者の操作の順に呼び、dev の Firebase から読み戻して確かめるシナリオ。
 /// 実行は `make db-scenario`。実際の DB に書くため、PR ごとの CI では動かさない
@@ -38,6 +41,8 @@ void main() {
       expect(await FirebaseAuth.instance.authStateChanges().first, isNull, reason: 'ログイン済みの Simulator では実行しない');
     });
     Environment.flavor = Flavor.DEVELOP;
+    // 実行中に日付が変わっても、初期設定と服用の記録が同じ日を今日として扱うようにする
+    todayRepository = _FixedTodayService(now());
     await initializeFirebase(isDebugMode: kDebugMode);
 
     final container = ProviderContainer(
@@ -50,9 +55,9 @@ void main() {
     addTearDown(container.dispose);
 
     final uid = await _step('匿名ログイン', () async {
+      // ログインの途中や後の段階で失敗しても、このシナリオが作ったユーザーを残さない
+      addTearDown(() => _step('作ったユーザーの削除', _deleteScenarioUser));
       final firebaseUser = await container.read(firebaseSignInOrCurrentUserProvider.future);
-      // 途中の段階で失敗しても、このシナリオが作ったユーザーを残さない
-      addTearDown(() => _step('作ったユーザーの削除', () => _deleteScenarioUser(uid: firebaseUser.uid)));
       // dev に残ったデータを後から特定できるようにする
       debugPrint('[DB_SCENARIO] uid: ${firebaseUser.uid}');
       expect(firebaseUser.isAnonymous, isTrue);
@@ -64,7 +69,7 @@ void main() {
 
     final createdUser = await _step('ユーザーの作成', () async {
       await container.read(fetchOrCreateUserProvider)(uid);
-      final user = (await container.read(databaseProvider).userReference().get()).data()!;
+      final user = (await container.read(databaseProvider).userReference().get(_serverGetOptions)).data()!;
       expect(user.id, uid);
       expect(user.userIDWhenCreateUser, uid);
       expect(user.setting, isNull);
@@ -79,7 +84,7 @@ void main() {
       store.setReminderTime(index: 0, hour: 21, minute: 30);
       await store.register(user: createdUser);
 
-      final user = (await container.read(databaseProvider).userReference().get()).data()!;
+      final user = (await container.read(databaseProvider).userReference().get(_serverGetOptions)).data()!;
       expect(user.setting?.pillSheetTypes, List.filled(3, PillSheetType.pillsheet_28_7));
       expect(user.setting?.reminderTimes.first, const ReminderTime(hour: 21, minute: 30));
       expect(user.isTrial, isTrue);
@@ -150,9 +155,9 @@ Future<T> _step<T>(String name, Future<T> Function() body) async {
   }
 }
 
-/// 接続中のユーザーの最新のピルシートグループを Firestore から読む。1 件も無ければ例外になる
+/// 接続中のユーザーのピルシートグループを Firestore から読む。シナリオが作るのは 1 件だけで、1 件でなければ例外になる
 Future<PillSheetGroup> _fetchPillSheetGroup({required ProviderContainer container}) async {
-  return (await fetchLatestPillSheetGroup(container.read(databaseProvider)))!;
+  return (await container.read(databaseProvider).pillSheetGroupsReference().get(_serverGetOptions)).docs.single.data();
 }
 
 /// 服用履歴に残った操作の種類を、順序を問わずに確かめる
@@ -161,19 +166,30 @@ Future<void> _expectHistoryActionTypes({
   required List<PillSheetModifiedActionType> actionTypes,
 }) async {
   expect(
-    (await container.read(databaseProvider).pillSheetModifiedHistoriesReference().get()).docs.map((doc) => doc.data().enumActionType),
+    (await container.read(databaseProvider).pillSheetModifiedHistoriesReference().get(_serverGetOptions))
+        .docs
+        .map((doc) => doc.data().enumActionType),
     unorderedEquals(actionTypes),
   );
 }
 
-/// このシナリオが作った匿名ユーザーを、アプリの退会と同じく Firebase Auth から消す。
+/// このシナリオが作った匿名ユーザーを、アプリの退会と同じく Firebase Auth から消す。ログインの前に失敗していれば何もしない。
 /// users/{uid} は dev の Firebase Extension (delete-user-data) が Auth の削除を受けて消す。
 /// 下位の pill_sheet_groups と pill_sheet_modified_histories は、セキュリティルールがクライアントからの削除を許可していないため dev に残る
-Future<void> _deleteScenarioUser({required String uid}) async {
-  final firebaseUser = FirebaseAuth.instance.currentUser!;
-  expect(firebaseUser.uid, uid);
-  await firebaseUser.delete();
+Future<void> _deleteScenarioUser() async {
+  await FirebaseAuth.instance.currentUser?.delete();
   expect(FirebaseAuth.instance.currentUser, isNull);
+}
+
+/// 常に同じ時刻を返す [TodayService]
+class _FixedTodayService extends TodayService {
+  _FixedTodayService(this.fixedNow);
+
+  /// [now] が返す時刻
+  final DateTime fixedNow;
+
+  @override
+  DateTime now() => fixedNow;
 }
 
 /// 端末へのローカル通知の登録を行わない [RegisterReminderLocalNotificationRunner]
