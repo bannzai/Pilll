@@ -62,7 +62,7 @@ class MockSocialProofScreen extends StatelessWidget {
               // 縮まない時の文字の上端は円の中心から約 size * 0.25 上 (行の高さをフォントサイズの 1.2 倍として、2 行と間隔の合計の半分) にあり、
               // 半径 size * 0.36 の円のその高さでの幅は約 size * 0.52 になる。文字が縮むと上端が中心に近づき、円の幅は広がる。
               SizedBox(
-                width: size * 0.52,
+                width: size * 0.72,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
