@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -50,7 +52,8 @@ class AppLockResolver extends HookConsumerWidget {
       try {
         if (await authenticateAppLock() && context.mounted) {
           isLocked.value = false;
-          await SystemNavigator.setFrameworkHandlesBack(canNavigatorHandlePop.value);
+          // OS の応答を待つと、応答が無い間は次の本人確認を始められないため待たない
+          unawaited(SystemNavigator.setFrameworkHandlesBack(canNavigatorHandlePop.value));
         }
       } catch (error, stackTrace) {
         // AlertError は端末の設定が足りないという案内で、不具合ではないため記録しない
