@@ -1,7 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_components.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_social_proof_screen.dart';
+
+import '../../../helper/pump_ignoring_overflow.dart';
 
 void main() {
   group("#socialProofUserCountText", () {
@@ -38,5 +43,49 @@ void main() {
         1.0,
       );
     });
+  });
+
+  group("#MockSocialProofScreen 利用者数のバッジ", () {
+    // テスト既定のフォント (全グリフが正方形で、行の高さがフォントサイズと同じ) では文字の幅と高さの比が実機と大きく違うため、
+    // Flutter SDK が同梱する Roboto で描く。Roboto に無い字形 (日本語・アラビア文字・デーヴァナーガリー) はテスト既定のフォントになる
+    setUpAll(() async {
+      await (FontLoader('Roboto')
+            ..addFont(Future.value(ByteData.sublistView(
+                File('${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/Roboto-Black.ttf').readAsBytesSync()))))
+          .load();
+    });
+
+    for (final lang in ['ja', 'en', 'de', 'pl', 'ru', 'el', 'cs', 'ar', 'hi', 'es']) {
+      testWidgets("lang が $lang の時、利用者数の文字の描画範囲の四隅が内側の円の中にある", (tester) async {
+        await pumpIgnoringOverflow(
+          tester,
+          // 撮影するカタログアプリ (ScreenshotCatalogApp) と同じテーマにする。Material 3 のテーマは行の高さが変わる
+          screen: Theme(
+            data: ThemeData(useMaterial3: false),
+            child: Material(child: MockSocialProofScreen(lang: lang)),
+          ),
+          size: const Size(430, 932),
+        );
+
+        final countText = find.text(socialProofUserCountText(lang: lang));
+        final badgePaint = find.descendant(
+          of: find.ancestor(of: countText, matching: find.byType(Stack)).first,
+          matching: find.byType(CustomPaint),
+        );
+        final badgeBox = tester.renderObject<RenderBox>(badgePaint);
+        // 内側の円は花びらと外側の円の上に、最後に描かれる
+        final canvas = TestRecordingCanvas();
+        tester.widget<CustomPaint>(badgePaint).painter!.paint(canvas, badgeBox.size);
+        final innerCircle = canvas.invocations.lastWhere((recorded) => recorded.invocation.memberName == #drawCircle).invocation;
+        final innerCircleCenter = badgeBox.localToGlobal(innerCircle.positionalArguments[0] as Offset);
+        final innerCircleRadius = innerCircle.positionalArguments[1] as double;
+
+        final countTextBox = tester.renderObject<RenderBox>(countText);
+        final countTextRect = Offset.zero & countTextBox.size;
+        for (final corner in [countTextRect.topLeft, countTextRect.topRight, countTextRect.bottomLeft, countTextRect.bottomRight]) {
+          expect((countTextBox.localToGlobal(corner) - innerCircleCenter).distance, lessThanOrEqualTo(innerCircleRadius));
+        }
+      });
+    }
   });
 }

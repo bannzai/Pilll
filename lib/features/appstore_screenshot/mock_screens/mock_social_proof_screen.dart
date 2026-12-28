@@ -58,9 +58,11 @@ class MockSocialProofScreen extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // 言語によって短縮表記の長さが違い (ja の「14万」から pl の「140 tys.」まで)、長い言語では
-              // バッジの外へはみ出す・折り返すため、内側の円 (直径 size * 0.72) の幅で縮める。
+              // 内側の円の外へはみ出す・折り返すため、文字が置かれる高さでの円の幅で縮める。
+              // 縮まない時の文字の上端は円の中心から約 size * 0.25 上 (行の高さをフォントサイズの 1.2 倍として、2 行と間隔の合計の半分) にあり、
+              // 半径 size * 0.36 の円のその高さでの幅は約 size * 0.52 になる。文字が縮むと上端が中心に近づき、円の幅は広がる。
               SizedBox(
-                width: size * 0.72,
+                width: size * 0.52,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   child: Text(
