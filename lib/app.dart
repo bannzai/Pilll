@@ -5,12 +5,17 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
+import 'package:pilll/features/app_lock/app_lock_pop_route_blocker.dart';
+import 'package:pilll/features/app_lock/app_lock_resolver.dart';
 import 'package:pilll/features/localizations/resolver.dart';
 import 'package:pilll/features/maintenance/maintenance_resolver.dart';
 import 'package:pilll/features/root/page.dart';
+import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/utils/environment.dart';
+import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:pilll/l10n/app_localizations.dart';
@@ -129,21 +134,30 @@ Widget maintenanceResolverBuilder(BuildContext context, Widget? child, {http.Cli
   );
 }
 
-class App extends StatelessWidget {
+class App extends HookConsumerWidget {
   const App({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: navigatorKey,
-      navigatorObservers: [
-        FirebaseAnalyticsObserver(analytics: firebaseAnalytics),
-      ],
-      theme: appThemeData,
-      builder: maintenanceResolverBuilder,
-      home: const ProviderScope(child: RootPage()),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: appSupportedLocales,
+  Widget build(BuildContext context, WidgetRef ref) {
+    // 今ロックしているかどうか。設定を ON にした直後は使っている本人なのでロックせず、次に後ろに回った時から [AppLockResolver] がロックする
+    final isLocked = useState(ref.watch(boolSharedPreferencesProvider(BoolKey.isAppLockEnabled)).value == true);
+
+    return AppLockPopRouteBlocker(
+      isLocked: isLocked,
+      child: MaterialApp(
+        navigatorKey: navigatorKey,
+        navigatorObservers: [
+          FirebaseAnalyticsObserver(analytics: firebaseAnalytics),
+        ],
+        theme: appThemeData,
+        builder: (context, child) => AppLockResolver(
+          isLocked: isLocked,
+          child: maintenanceResolverBuilder(context, child),
+        ),
+        home: const ProviderScope(child: RootPage()),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: appSupportedLocales,
+      ),
     );
   }
 }
