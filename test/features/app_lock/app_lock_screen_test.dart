@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/features/app_lock/app_lock_screen.dart';
+import 'package:pilll/utils/analytics.dart';
+
+import '../../helper/fake.dart';
 
 void main() {
   group('#AppLockScreen', () {
     testWidgets('ロックしていることと、ロックを解除するボタンを出す', (tester) async {
+      analytics = FakeAnalytics();
       var authenticateCallCount = 0;
       await tester.pumpWidget(
         MaterialApp(

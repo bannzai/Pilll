@@ -7,10 +7,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
+import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/features/app_lock/app_lock_resolver.dart';
 import 'package:pilll/features/app_lock/app_lock_screen.dart';
 import 'package:pilll/features/app_lock/authenticate_app_lock.dart';
 import 'package:pilll/provider/shared_preferences.dart';
+import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
@@ -30,6 +32,7 @@ Future<void> pumpApp(
   required GlobalKey<NavigatorState> navigatorKey,
   AppLifecycleState initialLifecycleState = AppLifecycleState.resumed,
 }) async {
+  analytics = FakeAnalytics();
   SharedPreferences.setMockInitialValues({
     if (isAppLockEnabled != null) BoolKey.isAppLockEnabled: isAppLockEnabled
   });
@@ -350,8 +353,10 @@ void main() {
       expect(find.byType(AppLockScreen), findsOneWidget);
     });
 
-    // 上限の 3 秒ちょうどまでは結果を使い、超えたら使わない
+    // 上限の 3 秒ちょうどまでは結果を使い、超えた時と、端末の時計が戻された時 (負) は使わない
     for (final (isAuthenticated, elapsed, isLockedAfterReturn, callCount) in [
+      (true, const Duration(milliseconds: -1), true, 2),
+      (true, Duration.zero, false, 1),
       (true, const Duration(seconds: 3), false, 1),
       (true, const Duration(seconds: 3, milliseconds: 1), true, 2),
       (false, const Duration(seconds: 3), true, 1),
@@ -409,6 +414,15 @@ void main() {
         // hitTestable は、一番手前にあって押せるものだけを返す
         expect(find.text('服用の記録').hitTestable(),
             isAppLockEnabled ? findsNothing : findsOneWidget);
+        // 透明な覆いでも押せなくなるため、画面の全体を不透明な色で覆っていることも確かめる
+        final cover = find.byWidgetPredicate((widget) =>
+            widget is ColoredBox && widget.color == AppColors.background);
+        expect(cover, isAppLockEnabled ? findsOneWidget : findsNothing);
+        if (isAppLockEnabled) {
+          expect(AppColors.background.a, 1);
+          expect(tester.getSize(cover),
+              tester.getSize(find.byType(AppLockResolver)));
+        }
         expect(find.byType(AppLockScreen), findsNothing);
 
         tester.binding

@@ -110,7 +110,8 @@ class AppLockResolver extends HookConsumerWidget {
       if (current == AppLifecycleState.resumed) {
         final finishedAt = finishedInBackgroundAt.value;
         finishedInBackgroundAt.value = null;
-        if (finishedAt != null && now().difference(finishedAt) > _backgroundAuthenticationResultLifetime) {
+        // 端末の時計が戻されると、経った時間が分からない (負になる) ため、上限を超えた時と同じに扱う
+        if (finishedAt != null && (now().isBefore(finishedAt) || now().difference(finishedAt) > _backgroundAuthenticationResultLifetime)) {
           lock();
           shouldAuthenticateOnResume.value = true;
         }

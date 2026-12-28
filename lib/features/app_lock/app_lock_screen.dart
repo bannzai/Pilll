@@ -4,6 +4,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/utils/analytics.dart';
 
 /// 本人確認が通るまで、記録や設定の代わりに出す画面。
 class AppLockScreen extends StatelessWidget {
@@ -54,7 +55,13 @@ class AppLockScreen extends StatelessWidget {
                   ),
                 ],
                 const SizedBox(height: 24),
-                PrimaryButton(onPressed: onAuthenticate, text: L.appLockUnlock),
+                PrimaryButton(
+                  onPressed: () async {
+                    analytics.logEvent(name: 'app_lock_unlock_button_tapped');
+                    await onAuthenticate();
+                  },
+                  text: L.appLockUnlock,
+                ),
               ],
             ),
           ),
