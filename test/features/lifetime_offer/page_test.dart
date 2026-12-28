@@ -65,6 +65,8 @@ void main() {
       LifetimeOfferCopyVariant copyVariant =
           LifetimeOfferCopyVariant.defaultVariant,
       bool isMonthly300Offer = false,
+      DateTime? lifetimeOfferEntitlementExpirationDate,
+      FakeTick? fakeTick,
     }) async {
       final mockTodayRepository = MockTodayService();
       when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
@@ -78,8 +80,12 @@ void main() {
           overrides: [
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             // 本物のTickはTimer.periodicを作りpending timerでテストが失敗するためFakeに差し替える
+            // 時刻を進めないテストは、利用日数340日の利用者が通常のオファーの表示期間内になる2026-07-03で固定する
             tickProvider.overrideWith(
-                () => FakeTick(fakeDateTime: DateTime(2026, 7, 3))),
+                () => fakeTick ?? FakeTick(fakeDateTime: DateTime(2026, 7, 3))),
+            lifetimeOfferEntitlementExpirationDateProvider.overrideWith(
+              (ref) => Future.value(lifetimeOfferEntitlementExpirationDate),
+            ),
             remoteConfigParameterProvider
                 .overrideWithValue(RemoteConfigParameter()),
             lifetimeDiscountPackageProvider.overrideWith(
@@ -352,6 +358,77 @@ void main() {
           tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
           isNull,
         );
+      });
+
+      testWidgets('運営が付与した買い切りオファーの期限内は購入ボタンが有効で、付与の期限までの残り時間が表示される',
+          (WidgetTester tester) async {
+        // 付与の期限: 2026-07-03 12:00、現在時刻(tick): 2026-07-03 00:00 → 残り12時間
+        await pumpLifetimeOfferPageBody(
+          tester,
+          user: const User(
+            isPremium: false,
+            trialDeadlineDate: null,
+            beginTrialDate: null,
+            discountEntitlementDeadlineDate: null,
+          ),
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+        );
+
+        expect(
+          tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
+          isNotNull,
+        );
+        expect(find.text('残り 12:00:00'), findsOneWidget);
+      });
+
+      testWidgets(
+          '運営が付与した買い切りオファーの期限内に開いたページで付与の期限を過ぎると、通常のオファーの初回表示前でも購入ボタンが無効化され、終了メッセージが表示される',
+          (WidgetTester tester) async {
+        // 付与の期限: 2026-07-03 12:00。開いた時の現在時刻(tick)は2026-07-03 00:00で、その後13:00へ進める。
+        // 通常のオファーの初回表示時刻は未記録のため、付与の期限を過ぎると通常の表示期限は未確定になる
+        final fakeTick = FakeTick(fakeDateTime: DateTime(2026, 7, 3));
+        await pumpLifetimeOfferPageBody(
+          tester,
+          user: const User(
+            isPremium: false,
+            trialDeadlineDate: null,
+            beginTrialDate: null,
+            discountEntitlementDeadlineDate: null,
+          ),
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 3, 12),
+          fakeTick: fakeTick,
+        );
+
+        fakeTick.setFakeDateTime(dateTime: DateTime(2026, 7, 3, 13));
+        await tester.pump();
+        await tester.pump();
+
+        expect(
+          tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
+          isNull,
+        );
+        expect(find.text('このオファーは終了しました'), findsOneWidget);
+      });
+
+      testWidgets('付与の期限を過ぎた後に開いたページは、通常のオファーの表示期限内なら購入ボタンが有効',
+          (WidgetTester tester) async {
+        // 付与の期限: 2026-07-02 12:00（開く前に終了済み）、現在時刻(tick): 2026-07-03 00:00。通常のオファーの初回表示時刻は未記録
+        await pumpLifetimeOfferPageBody(
+          tester,
+          user: const User(
+            isPremium: false,
+            trialDeadlineDate: null,
+            beginTrialDate: null,
+            discountEntitlementDeadlineDate: null,
+          ),
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 2, 12),
+        );
+
+        expect(
+          tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
+          isNotNull,
+        );
+        expect(find.text('残り 24:00:00'), findsOneWidget);
       });
 
       testWidgets('期限内かつ未購入の場合は購入ボタンが有効', (WidgetTester tester) async {
