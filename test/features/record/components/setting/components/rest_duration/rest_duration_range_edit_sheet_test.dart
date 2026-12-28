@@ -1322,16 +1322,26 @@ void main() {
       analytics = FakeAnalytics();
     });
 
-    test("今のピルシートグループの期間を編集するシートは、今日の番号の変わり方を求めるピルシートグループと変える前の期間に、渡した値を持つ", () {
-      final fixture = finishedRestDurationFixture(
-          beginDate: DateTime.parse("2026-12-07"),
-          endDate: DateTime.parse("2026-12-11"));
-      final sheet = RestDurationRangeEditSheet.currentPillSheetGroup(
+    test("今のピルシートグループの期間を編集するシートは、渡したピルシートグループを、今日の番号の変わり方を求めるピルシートグループとして持つ", () {
+      final fixture = finishedRestDurationFixture(beginDate: DateTime.parse("2026-12-07"), endDate: DateTime.parse("2026-12-11"));
+      expect(
+        RestDurationRangeEditSheet.currentPillSheetGroup(
           restDuration: fixture.restDuration,
-          pillSheetGroup: fixture.pillSheetGroup);
+          pillSheetGroup: fixture.pillSheetGroup,
+        ).todayPillNumberPillSheetGroup,
+        fixture.pillSheetGroup,
+      );
+    });
 
-      expect(sheet.todayPillNumberPillSheetGroup, fixture.pillSheetGroup);
-      expect(sheet.todayPillNumberRestDuration, fixture.restDuration);
+    test("今のピルシートグループの期間を編集するシートは、渡した服用お休み期間を、今日の番号の変わり方を求める時の変える前の期間として持つ", () {
+      final fixture = finishedRestDurationFixture(beginDate: DateTime.parse("2026-12-07"), endDate: DateTime.parse("2026-12-11"));
+      expect(
+        RestDurationRangeEditSheet.currentPillSheetGroup(
+          restDuration: fixture.restDuration,
+          pillSheetGroup: fixture.pillSheetGroup,
+        ).todayPillNumberRestDuration,
+        fixture.restDuration,
+      );
     });
 
     testWidgets("登録済みの期間を開くと、カレンダーと保存ボタンが表示されてそのまま保存でき、今日の番号は変わらないため矢印つきの行は出ない",
