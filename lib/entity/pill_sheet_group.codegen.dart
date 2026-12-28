@@ -819,7 +819,7 @@ extension PillSheetGroupRestDurationDomain on PillSheetGroup {
   /// 上限は [restDuration] を変更する時の [availableRestDurationBeginDateExcluding]
   String availableRestDurationBeginDateHelpText({required RestDuration restDuration}) {
     final beginDate = availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration);
-    return L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDate)}(${DateTimeFormatter.shortWeekday(beginDate)})');
+    return L.pauseStartDateLimit(DateTimeFormatter.monthAndDayWithShortWeekday(beginDate));
   }
 }
 

@@ -1671,6 +1671,48 @@ void main() {
     }
   });
 
+  group("#showRestDurationRangeEditSheet", () {
+    testWidgets("渡したシートを、背景が透明で高さの制限が無いモーダルとして開き、シートを閉じる時に渡した期間を返す", (tester) async {
+      analytics = FakeAnalytics();
+      final mockTodayRepository = MockTodayService();
+      todayRepository = mockTodayRepository;
+      when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-12-14"));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: const MaterialApp(home: Scaffold()),
+        ),
+      );
+      final restDurationRangeEditSheet = RestDurationRangeEditSheet(
+        restDurationID: null,
+        initialBeginDate: DateTime.parse("2026-12-07"),
+        initialLastPauseDate: DateTime.parse("2026-12-10"),
+        isEditingLastPauseDateInitially: true,
+        firstDate: DateTime.parse("2026-12-01"),
+        beginDateLimit: DateTime.parse("2026-12-13"),
+        lastPauseDateLimit: DateTime.parse("2026-12-13"),
+        lastPauseDateLimitText: null,
+        todayPillNumberPillSheetGroup: null,
+        todayPillNumberRestDuration: null,
+      );
+      final selectedRange = showRestDurationRangeEditSheet(
+        tester.element(find.byType(Scaffold)),
+        restDurationRangeEditSheet: restDurationRangeEditSheet,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byWidget(restDurationRangeEditSheet), findsOneWidget);
+      final sheetContext = tester.element(find.byWidget(restDurationRangeEditSheet));
+      final route = ModalRoute.of(sheetContext)! as ModalBottomSheetRoute<DateTimeRange>;
+      expect(route.backgroundColor, Colors.transparent);
+      expect(route.isScrollControlled, isTrue);
+
+      Navigator.of(sheetContext).pop(DateTimeRange(start: DateTime.parse("2026-12-07"), end: DateTime.parse("2026-12-11")));
+      await tester.pumpAndSettle();
+      expect(await selectedRange, DateTimeRange(start: DateTime.parse("2026-12-07"), end: DateTime.parse("2026-12-11")));
+    });
+  });
+
   group("#RestDurationRangeEditSheetCalendar", () {
     /// [displayMonth] の月を表示し、[firstDate] の月まで前へ、[lastDate] の月まで次へ移動できるカレンダーを表示する
     Future<void> pumpCalendar(

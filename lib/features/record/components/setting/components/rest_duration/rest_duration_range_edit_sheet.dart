@@ -118,7 +118,8 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
           ? DateTime(lastPauseDate.value.year, lastPauseDate.value.month)
           : DateTime(beginDate.value.year, beginDate.value.month),
     );
-    // お休み開始日は最後に休む日より後にできないため、最後に休む日の上限でも打ち切る
+    // お休み開始日は最後に休む日より後にできないため、最後に休む日の上限でも打ち切る。
+    // 後に次の服用お休みがあると beginDateLimit が lastPauseDateLimit より後になり、その間の日を開始日にすると選べる服用お休み最終日が無くなる
     final beginDateLimit = [this.beginDateLimit.date(), lastPauseDateLimit.date()].reduce((a, b) => a.isBefore(b) ? a : b);
     final errorText = restDurationRangeEditSheetErrorText(
       beginDate: beginDate.value,
@@ -301,15 +302,14 @@ class RestDurationRangeEditSheet extends HookConsumerWidget {
   }
 }
 
-/// 今のピルシートグループの [RestDurationRangeEditSheet] を開き、選ばれた期間 (start: お休み開始日, end: 服用再開日) を返す。閉じた時は null
+/// [restDurationRangeEditSheet] を開き、選ばれた期間 (start: お休み開始日, end: 服用再開日) を返す。閉じた時は null
 Future<DateTimeRange?> showRestDurationRangeEditSheet(
   BuildContext context, {
-  required RestDuration restDuration,
-  required PillSheetGroup pillSheetGroup,
+  required RestDurationRangeEditSheet restDurationRangeEditSheet,
 }) {
   return showModalBottomSheet<DateTimeRange>(
     context: context,
-    builder: (context) => RestDurationRangeEditSheet.currentPillSheetGroup(restDuration: restDuration, pillSheetGroup: pillSheetGroup),
+    builder: (context) => restDurationRangeEditSheet,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
   );
@@ -354,7 +354,7 @@ class _DateField extends StatelessWidget {
                   style: const TextStyle(fontFamily: FontFamily.japanese, fontSize: 11, color: TextColor.main)),
               const SizedBox(height: 2),
               Text(
-                '${DateTimeFormatter.monthAndDay(date)}(${DateTimeFormatter.shortWeekday(date)})',
+                DateTimeFormatter.monthAndDayWithShortWeekday(date),
                 style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w700, fontSize: 16, color: TextColor.main),
               ),
             ],
@@ -636,8 +636,7 @@ DateTime restDurationLastPauseDate({required DateTime beginDate, required DateTi
 /// カレンダーで [date] を選べるかどうかを返す。編集している日付欄で選べる範囲が変わる。
 /// お休み開始日は [firstDate] から [beginDateLimit] まで。[beginDateLimit] より後に始めると、
 /// 最後の服用日との間に服用記録も服用お休みも無い日ができるため。
-/// お休み開始日は [lastPauseDateLimit] より後にもできない。後に次の服用お休みがあると [beginDateLimit] が [lastPauseDateLimit] より後になり、
-/// その間の日を開始日にすると、選べる服用お休み最終日が無くなるため。
+/// [beginDateLimit] には、[lastPauseDateLimit] より後にならないように打ち切った上限を渡す。
 /// 服用お休み最終日は [beginDate] から [lastPauseDateLimit] まで。お休み開始日より前は期間が成り立たない。
 /// お休み開始日と同じ日は1日のお休みになる。0日のお休みはこのシートでは作れない
 bool restDurationRangeEditSheetIsSelectable({
@@ -651,7 +650,7 @@ bool restDurationRangeEditSheetIsSelectable({
   if (isEditingLastPauseDate) {
     return !date.date().isBefore(beginDate.date()) && !date.date().isAfter(lastPauseDateLimit.date());
   }
-  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date()) && !date.date().isAfter(lastPauseDateLimit.date());
+  return !date.date().isBefore(firstDate.date()) && !date.date().isAfter(beginDateLimit.date());
 }
 
 /// 選んだお休み開始日と服用お休み最終日を保存できない理由を返す。保存できる時は null。
@@ -663,7 +662,7 @@ String? restDurationRangeEditSheetErrorText({
   required DateTime beginDateLimit,
 }) {
   if (beginDate.date().isAfter(beginDateLimit.date())) {
-    return L.pauseStartDateMustBeOnOrBefore('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})');
+    return L.pauseStartDateMustBeOnOrBefore(DateTimeFormatter.monthAndDayWithShortWeekday(beginDateLimit));
   }
   if (lastPauseDate.date().isBefore(beginDate.date())) {
     return L.restDurationRangeEditSheetLastPauseDateBeforeBeginDate;
@@ -687,7 +686,7 @@ String? restDurationRangeEditSheetLimitText({
   }
   return beginDate.date().isBefore(beginDateLimit.date())
       ? null
-      : L.pauseStartDateLimit('${DateTimeFormatter.monthAndDay(beginDateLimit)}(${DateTimeFormatter.shortWeekday(beginDateLimit)})');
+      : L.pauseStartDateLimit(DateTimeFormatter.monthAndDayWithShortWeekday(beginDateLimit));
 }
 
 /// 選んだお休み開始日と服用お休み最終日を、保存する形の期間 (start: お休み開始日, end: 服用再開日) にして返す。

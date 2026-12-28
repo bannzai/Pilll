@@ -53,7 +53,7 @@ extension BeforePillSheetGroupRestDurationDomain on PillSheetGroup {
     final latestSelectableBeginDate = latestSelectableRestDurationBeginDateForBeforePillSheetGroup;
     if (dateTimeRange.start.date().isAfter(latestSelectableBeginDate)) {
       return L.pauseStartDateMustBeOnOrBefore(
-        '${DateTimeFormatter.monthAndDay(latestSelectableBeginDate)}(${DateTimeFormatter.shortWeekday(latestSelectableBeginDate)})',
+        DateTimeFormatter.monthAndDayWithShortWeekday(latestSelectableBeginDate),
       );
     }
     if (overlapsOtherRestDurationForBeforePillSheetGroup(dateTimeRange: dateTimeRange, excludingRestDuration: excludingRestDuration)) {

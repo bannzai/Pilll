@@ -205,6 +205,22 @@ void main() {
     });
   });
 
+  group('#monthAndDayWithShortWeekday', () {
+    test('ja は月日の後ろに曜日を括弧で添える', () {
+      useDefaultLocale('ja');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(date), '10/5(月)');
+    });
+    test('de は月日の並びも曜日もドイツ語の書式にする', () {
+      useDefaultLocale('de');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(date), '5.10.(Mo)');
+    });
+    test('年の最後の日と次の年の最初の日で、月日と曜日の両方が変わる', () {
+      useDefaultLocale('ja');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(DateTime(2026, 12, 31)), '12/31(木)');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(DateTime(2027, 1, 1)), '1/1(金)');
+    });
+  });
+
   group('アプリの対応言語', () {
     // AppLocalizationResolver は Intl.defaultLocale に languageCode だけを設定するため、全対応言語の languageCode で例外にならないことを確かめる
     test('全対応言語の languageCode を Intl.defaultLocale にしても表示用のフォーマッタが例外にならない', () {
