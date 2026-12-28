@@ -221,9 +221,11 @@ void main() {
           localAuthentication: localAuthentication,
           navigatorKey: GlobalKey<NavigatorState>());
 
-      await tester
+      // 重ねて求める不具合があると authentication の完了を待ち続けるため、終わりを待たずに回数を確かめる
+      unawaited(tester
           .widget<PrimaryButton>(find.byType(PrimaryButton))
-          .onPressed!();
+          .onPressed!());
+      await tester.pump();
       expect(localAuthentication.authenticateCallCount, 1);
 
       authentication.complete(true);
