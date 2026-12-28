@@ -159,7 +159,6 @@ void showRecordPageRestDurationDialog(
   BuildContext context, {
   required PillSheetAppearanceMode appearanceMode,
   required PillSheetGroup pillSheetGroup,
-  required DateTime? initialEndDate,
   required void Function(DateTime? endDate) onDone,
 }) {
   showDialog(
@@ -171,7 +170,7 @@ void showRecordPageRestDurationDialog(
       ),
       appearanceMode: appearanceMode,
       pillSheetGroup: pillSheetGroup,
-      initialEndDate: initialEndDate,
+      initialEndDate: null,
       onDone: onDone,
     ),
   );

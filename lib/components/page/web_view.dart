@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class WebViewPage extends StatefulWidget {
   final String title;
@@ -24,19 +25,21 @@ class _WebViewPageState extends State<WebViewPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          widget.title,
-          style: const TextStyle(color: Colors.black, fontSize: 14),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            widget.title,
+            style: const TextStyle(color: Colors.black, fontSize: 14),
+          ),
+          elevation: 2,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back, color: Colors.black),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
         ),
-        elevation: 2,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        body: WebViewWidget(controller: webViewController),
       ),
-      body: WebViewWidget(controller: webViewController),
     );
   }
 }

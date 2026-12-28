@@ -21,6 +21,7 @@ import 'package:pilll/provider/root.dart';
 import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/auth.dart';
 import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class RecordPage extends HookConsumerWidget {
   const RecordPage({super.key});
@@ -80,89 +81,91 @@ class RecordPageBody extends ConsumerWidget {
     final pillSheetGroup = this.pillSheetGroup;
     final activePillSheet = pillSheetGroup?.activePillSheet;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        titleSpacing: 0,
-        backgroundColor: AppColors.white,
-        toolbarHeight: RecordPageInformationHeaderConst.height,
-        title: RecordPageInformationHeader(
-          today: now(),
-          pillSheetGroup: pillSheetGroup,
-          user: user,
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
+        backgroundColor: AppColors.background,
+        appBar: AppBar(
+          titleSpacing: 0,
+          backgroundColor: AppColors.white,
+          toolbarHeight: RecordPageInformationHeaderConst.height,
+          title: RecordPageInformationHeader(
+            today: now(),
+            pillSheetGroup: pillSheetGroup,
+            user: user,
+          ),
         ),
-      ),
-      body: Builder(
-        builder: (context) {
-          if (activePillSheet == null || pillSheetGroup == null || pillSheetGroup.isDeactived) {
-            return Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    children: [
-                      const AnnouncementBar(),
-                      const SizedBox(height: 37),
-                      AddPillSheetGroupEmptyFrame(
-                        context: context,
-                        pillSheetGroup: pillSheetGroup,
-                        setting: setting,
-                      ),
-                      const SizedBox(height: 20),
-                    ],
+        body: Builder(
+          builder: (context) {
+            if (activePillSheet == null || pillSheetGroup == null || pillSheetGroup.isDeactived) {
+              return Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        const AnnouncementBar(),
+                        const SizedBox(height: 37),
+                        AddPillSheetGroupEmptyFrame(
+                          context: context,
+                          pillSheetGroup: pillSheetGroup,
+                          setting: setting,
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            );
-          } else {
-            return Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    children: [
-                      const AnnouncementBar(),
-                      const SizedBox(height: 37),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: PillSheetViewLayout.width,
-                            child: Row(
-                              children: [
-                                const Spacer(),
-                                RecordPagePillSheetSettingButton(
-                                  pillSheetGroup: pillSheetGroup,
-                                  activePillSheet: activePillSheet,
-                                  setting: setting,
-                                  user: user,
-                                ),
-                              ],
+                ],
+              );
+            } else {
+              return Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        const AnnouncementBar(),
+                        const SizedBox(height: 37),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: PillSheetViewLayout.width,
+                              child: Row(
+                                children: [
+                                  const Spacer(),
+                                  RecordPagePillSheetSettingButton(
+                                    pillSheetGroup: pillSheetGroup,
+                                    activePillSheet: activePillSheet,
+                                    setting: setting,
+                                    user: user,
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 16),
-                          RecordPagePillSheetList(
-                            pillSheetGroup: pillSheetGroup,
-                            activePillSheet: activePillSheet,
-                            setting: setting,
-                            user: user,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
-                    ],
+                            const SizedBox(height: 16),
+                            RecordPagePillSheetList(
+                              pillSheetGroup: pillSheetGroup,
+                              activePillSheet: activePillSheet,
+                              setting: setting,
+                              user: user,
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
                   ),
-                ),
-                RecordPageButton(
-                  pillSheetGroup: pillSheetGroup,
-                  currentPillSheet: activePillSheet,
-                  userIsPremiumOtTrial: user.premiumOrTrial,
-                  user: user,
-                  setting: setting,
-                ),
-                const SizedBox(height: 40),
-              ],
-            );
-          }
-        },
+                  RecordPageButton(
+                    pillSheetGroup: pillSheetGroup,
+                    currentPillSheet: activePillSheet,
+                    userIsPremiumOtTrial: user.premiumOrTrial,
+                    user: user,
+                    setting: setting,
+                  ),
+                  const SizedBox(height: 40),
+                ],
+              );
+            }
+          },
+        ),
       ),
     );
   }

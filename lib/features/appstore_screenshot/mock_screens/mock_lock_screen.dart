@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pilll/features/appstore_screenshot/mock_screens/mock_components.dart';
+import 'package:pilll/features/appstore_screenshot/screenshot_device.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
 
@@ -9,10 +10,16 @@ import 'package:pilll/utils/formatter/date_time_formatter.dart';
 /// バナー本文は「中身がわからない」中立的な文言にして、伏せた通知の価値を表現する。
 /// 文言は [lang] で切り替える（ロック画面はアプリ外なので [L] ではなく専用文言）。
 class MockLockScreen extends StatelessWidget {
-  const MockLockScreen({super.key, required this.lang});
+  const MockLockScreen({super.key, required this.lang, required this.device});
 
   /// 文言の言語切替に使う arb 言語コード。
   final String lang;
+
+  /// 描くスクリーンショットの出力先の端末。
+  ///
+  /// 横長（[ScreenshotDevice.iPhone65Landscape]）は端末の画面の上半分しか写らないため、通知バナーを画面下ではなく時計のすぐ下に置く
+  /// （iOS も通知が少ない時は時計の下に通知を出す）。
+  final ScreenshotDevice device;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +40,8 @@ class MockLockScreen extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           const Text('9:41', style: TextStyle(fontSize: 88, fontWeight: FontWeight.w300, color: Colors.white, height: 1.05)),
-          const Spacer(),
+          // 横長で写る範囲（時計の下）に収まる高さ。
+          if (device == ScreenshotDevice.iPhone65Landscape) const SizedBox(height: 40) else const Spacer(),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
             child: NotificationBanner(
@@ -42,6 +50,7 @@ class MockLockScreen extends StatelessWidget {
               opacity: 0.86,
             ),
           ),
+          if (device == ScreenshotDevice.iPhone65Landscape) const Spacer(),
           const SizedBox(height: 40),
           _bottomAffordances(),
           const SizedBox(height: 40),

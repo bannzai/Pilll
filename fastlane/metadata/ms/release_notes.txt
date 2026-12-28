@@ -1,7 +1,4 @@
-• Pengguna YAZ Flex kini boleh menetapkan bilangan hari pengambilan semasa tetapan awal berdasarkan rehat terakhir dan nombor permulaan
-• Tempoh jeda pengambilan pil tidak lagi boleh bertindih, dan cara mengira hari jeda serta pil yang terlupa telah dibetulkan
-• Terjemahan telah disemak semula, dan tarikh, nombor pil serta pemberitahuan kini dipaparkan mengikut format setiap bahasa
-• Membetulkan masalah yang boleh menyebabkan apl tertutup sejurus selepas dibuka
-• Kemas kini keselamatan
+• Apabila menukar tempoh jeda pengambilan pil, anda kini boleh melihat bagaimana nombor pil hari ini akan berubah sebelum menyimpan
+• Membetulkan masalah paparan bertindih pada sesetengah peranti
 
 Jika anda mempunyai permintaan atau maklum balas lain, sila hubungi kami menerusi "Borang Hubungi Kami" pada skrin Tetapan.

@@ -10,7 +10,7 @@ class MaintenanceButton {
   /// ボタンに出す文
   final String label;
 
-  /// ボタンを押した時に開く URL (http・https だけ)
+  /// ボタンを押した時に開く URL。受け付ける scheme は [tryParse] が決める
   final Uri url;
 
   /// JSON から読んだ値のうち、ボタンとして使えるものだけを返す。形が違う・開けない URL の時は null (ボタンを出さない)
@@ -45,7 +45,7 @@ class MaintenanceState {
   /// メンテナンス中の画面に出すボタン。null ならボタンを出さない
   final MaintenanceButton? button;
 
-  /// 何が切り替えたか ("owner"・"cost"・"usage")
+  /// 何が切り替えたか。取りうる値は [tryParse] が受け付ける値
   final String source;
 
   /// 最後に切り替わった時刻 (ISO 8601)

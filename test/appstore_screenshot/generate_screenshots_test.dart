@@ -28,8 +28,8 @@ import 'package:pilll/utils/environment.dart';
 ///   外側・内側のレイアウトをプレビューする。Duo の正式な生成経路は Simulator 実撮影の
 ///   capture_duo_screenshots.sh で、ここは organize_screenshots.dart の対象外の _preview-{device} へ出す。
 ///   iphone65-landscape は日本語のメイン商品ページ用の横長 2688×1242 で、この寸法の Simulator が無いため
-///   このハーネスが正式な生成経路。ページの並びは SCREENSHOT_VARIANT ではなく japaneseLandscapeExtraPages で決まり、
-///   掲載中の 4 枚の続きの番号（5.png〜）で artifacts/ja-landscape へ出す。言語は SCREENSHOT_LANGS に関わらず ja だけを描く）
+///   このハーネスが正式な生成経路。ページの並びは SCREENSHOT_VARIANT ではなく japaneseLandscapePages で決まり、
+///   1 枚目からの番号（1.png〜）で artifacts/ja-landscape へ出す。言語は SCREENSHOT_LANGS に関わらず ja だけを描く）
 ///
 /// バリアントごとにページの表示順が異なる（CPP 対応）。出力ファイル名の index は
 /// バリアントの並び順における位置（0 始まり）にする。
@@ -41,7 +41,7 @@ void main() {
 
   final device = _deviceFromEnv();
   final variant = (Platform.environment['SCREENSHOT_VARIANT'] ?? '').trim().isEmpty ? 'main' : Platform.environment['SCREENSHOT_VARIANT']!.trim();
-  final order = device == ScreenshotDevice.iPhone65Landscape ? japaneseLandscapeExtraPages : screenshotVariantOrder(variant: variant);
+  final order = device == ScreenshotDevice.iPhone65Landscape ? japaneseLandscapePages : screenshotVariantOrder(variant: variant);
   // 横長は日本語のメイン商品ページ専用で、出力先のパスに言語を含まない。ほかの言語を描くと同じファイルを上書きするため ja に固定する。
   final langs = device == ScreenshotDevice.iPhone65Landscape ? const ['ja'] : _langsFromEnv();
   final pageFilter = _pageFilterFromEnv();
@@ -84,25 +84,33 @@ void main() {
       Intl.defaultLocale = originalDefaultLocale;
     });
 
-    for (final lang in langs) {
-      L = lookupAppLocalizations(Locale(lang));
-      Intl.defaultLocale = lang;
-      for (var position = 0; position < order.length; position++) {
-        final page = order[position];
-        if (pageFilter != null && !pageFilter.contains(page)) {
-          continue;
+    // flutter_test は BoxShadow のぼかしを既定で切り、影をくっきりした塗りで描く（flutter_test の binding の disableShadows）。
+    // 横長は影で奥行きを見せるため、実機と同じぼけた影で描く。ほかの端末の画像は見た目を変えないため既定のままにする。
+    // flutter_test はテスト本体の終了時に既定値へ戻っているかを検査するため、addTearDown ではなく本体の中で戻す。
+    debugDisableShadows = device != ScreenshotDevice.iPhone65Landscape;
+    try {
+      for (final lang in langs) {
+        L = lookupAppLocalizations(Locale(lang));
+        Intl.defaultLocale = lang;
+        for (var position = 0; position < order.length; position++) {
+          final page = order[position];
+          if (pageFilter != null && !pageFilter.contains(page)) {
+            continue;
+          }
+          await _renderAndCapture(
+            tester,
+            lang: lang,
+            page: page,
+            index: position,
+            variant: variant,
+            device: device,
+            fontFamily: _primaryFamily(lang),
+            fontFamilyFallback: loadedFamilies,
+          );
         }
-        await _renderAndCapture(
-          tester,
-          lang: lang,
-          page: page,
-          index: position,
-          variant: variant,
-          device: device,
-          fontFamily: _primaryFamily(lang),
-          fontFamilyFallback: loadedFamilies,
-        );
       }
+    } finally {
+      debugDisableShadows = true;
     }
   });
 }
@@ -284,8 +292,8 @@ Future<void> _renderAndCapture(
 /// iPhone 6.7" 以外（iPhone Duo のプレビュー）は deliver が受け付けないため、
 /// organize_screenshots.dart / apply_variant.sh が拾わない _preview-{label} 配下へ出す。
 ///
-/// 日本語のメイン商品ページ用の横長（iPhone 6.5"）は、掲載中の画像（1.png〜4.png）と同じディレクトリへ
-/// そのまま置けるよう、続きの番号で scripts/generate_screenshots/artifacts/ja-landscape/{番号}.png へ出す。
+/// 日本語のメイン商品ページ用の横長（iPhone 6.5"）は、並びの 1 枚目からの番号で
+/// scripts/generate_screenshots/artifacts/ja-landscape/{番号}.png へ出す。
 String _outputPath({
   required String variant,
   required String lang,
@@ -293,7 +301,7 @@ String _outputPath({
   required ScreenshotDevice device,
 }) {
   if (device == ScreenshotDevice.iPhone65Landscape) {
-    return 'scripts/generate_screenshots/artifacts/ja-landscape/${index + japaneseLandscapeLiveScreenshotCount + 1}.png';
+    return 'scripts/generate_screenshots/artifacts/ja-landscape/${index + 1}.png';
   }
   if (device != ScreenshotDevice.iPhone67) {
     return 'scripts/generate_screenshots/artifacts/_preview-${device.fastlaneLabel}/${fastlaneLocaleOf(lang: lang)}/${index}_${device.fastlaneLabel}_$index.png';

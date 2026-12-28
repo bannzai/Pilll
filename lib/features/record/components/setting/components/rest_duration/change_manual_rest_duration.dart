@@ -4,10 +4,10 @@ import 'package:pilll/components/theme/date_range_picker.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
-import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/rest_duration_range_edit_sheet.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/formatter/date_time_formatter.dart';
@@ -20,13 +20,9 @@ import 'package:pilll/utils/local_notification.dart';
 /// 今飲んでいるシートの今日の番号が変わる。その時に服用記録を残すと飲んでいないピルが服用済みの表示になり、
 /// 消すと服用記録そのものが失われるため、どちらに倒しても当人の記録と食い違う。
 /// この判断は owner が https://github.com/bannzai/Pilll/pull/2038 で行った。
-/// ユーザーから問い合わせがあり、どうしても取り除きたい時は、この行の変更で開始日と終了日を同じ日にして
-/// 期間を 0 日にする操作を案内する (DateRangePicker は同じ日を開始日と終了日に選べる)。
-/// 案内できるのは、現在のピルシートグループにある終了日が決まった期間だけ。
-/// 服用お休み中 (終了日が無い) の期間は単一日付の DatePicker で開始日しか変えられず、
-/// 前回のピルシートグループの期間は同じ日の範囲を保存時のエラーにしている
-/// (restDurationRangeErrorMessageForBeforePillSheetGroup) ため、0 日にできない。
-/// 0 日にした時も後続のピルシートの開始日は同じ理由でずれるので、その点も合わせて伝える。
+/// 以前は取り除きたい時の案内として、開始日と終了日を同じ日にして期間を 0 日にする操作を使っていたが、
+/// 終了済みの期間は RestDurationRangeEditSheet で最後に休む日を選ぶ形にしたため、0 日にはできなくなった
+/// (問い合わせで多い「最後に休んだ日を終了日に選ぶ」選び間違いを防ぐことを優先した。2026-12 オーナー判断)。
 class ChangeManualRestDuration extends HookConsumerWidget {
   final RestDuration restDuration;
   final PillSheetGroup pillSheetGroup;
@@ -52,7 +48,9 @@ class ChangeManualRestDuration extends HookConsumerWidget {
     }
 
     final begin = format(restDuration.beginDate);
-    final end = restDuration.endDate != null ? format(restDuration.endDate!) : null;
+    // RestDurationRangeEditSheet が服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
+    final end =
+        restDuration.endDate != null ? format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: restDuration.endDate!)) : null;
 
     void onChanged() {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -132,37 +130,15 @@ class ChangeManualRestDuration extends HookConsumerWidget {
             parameters: {'rest_duration_id': restDuration.id},
           );
 
-          // NOTE: 選択できる日付の上限の考え方はavailableRestDurationEndDateのドキュメントコメントを参照
-          final dateTimeRange = await showDateRangePicker(
-            context: context,
-            initialEntryMode: DatePickerEntryMode.calendarOnly,
-            initialDateRange: restDuration.dateTimeRange,
-            firstDate: pillSheetGroup.pillSheets.first.beginDate,
-            lastDate: pillSheetGroup.availableRestDurationEndDate(restDuration: restDuration),
-            helpText: pillSheetGroup.availableRestDurationEndDateHelpText(restDuration: restDuration),
-            fieldStartHintText: L.pauseStartDate,
-            fieldEndLabelText: L.pauseEndDate,
-            builder: (context, child) {
-              return DateRangePickerTheme(child: child!);
-            },
+          // 標準の DateRangePicker は服用再開日 (終了日) までを休む日と同じ塗りで出すため、開始日と服用再開日を分けた専用のシートで選ぶ
+          // 選べる日付の上限と開始日の検証はシートが行う
+          final dateTimeRange = await showRestDurationRangeEditSheet(
+            context,
+            restDuration: restDuration,
+            pillSheetGroup: pillSheetGroup,
           );
 
           if (dateTimeRange == null) {
-            return;
-          }
-
-          // DateRangePickerでは開始日と終了日で別々の上限を設定できず、終了日のために広げたlastDateが開始日にも適用される
-          // 開始日は従来通り「最終服用日の翌日」までしか選べないように、選択後に検証する
-          if (dateTimeRange.start.isAfter(pillSheetGroup.availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration).date())) {
-            analytics.logEvent(
-              name: 'change_rest_duration_invalid_begin',
-              parameters: {'rest_duration_id': restDuration.id},
-            );
-            onError(
-              AlertError(
-                L.pauseStartDateMustBeOnOrBefore(format(pillSheetGroup.availableRestDurationBeginDateExcluding(excludingRestDuration: restDuration))),
-              ),
-            );
             return;
           }
 

@@ -48,12 +48,15 @@ issue はこのリポジトリ (bannzai/Pilll) で管理する。issue 機能を
 # プログラムテストについて
 
 ## プログラムテスト方針
+ビルド・テスト・Simulator をどのマシンで動かすかは、このリポジトリでは決めず、ユーザー設定 (`~/.claude/CLAUDE.md` と、verify skill `~/.claude/skills/verify/SKILL.md` の「実行場所の判定」、ios-simulator skill `~/.claude/skills/ios-simulator/SKILL.md` の Phase 1) に従う。
+
 - いわゆるロジックを検証するUnit Test と Widget Test を中心に書いていく
 - Widget Test では Button をタップすると言った操作を行うものは書かない。状態を用意して、どういうWidgetの状態になるかを検証する
 - Pilllでは日付を扱うテストが多く、境界値テストが多い。端末での動作確認が大変なので、日付部分で境界値がある場合は積極的に・網羅的にテストを書く
 - 実装後は手動テスト前に必ず、ユニットテストを実行する。該当するものがなければテストを新規作成する。作成・実行が難しい場合はユーザーに報告する
-- 動作確認は、極力あなたが行うこと。手動の動作確認 (画面の目視・スクリーンショット) は simtunnel (GitHub Actions の macOS Runner 上の iOS Simulator。起動方法は ios-simulator skill) を先に使う。ローカルの /sim-manager skill (sim-boot) を既定の手段にしない
-- 自動化できる確認 (繰り返し確認する導線) は Maestro のフロー (`.maestro/flows/`) に落とし込み、CI (`.github/workflows/maestro-e2e.yml`。PR では起動せず、必要と判断した時に `workflow_dispatch` で起動する。手順は `documents/maestro-e2e.md`) で実行する。ローカルで Maestro を回すことは必須にしない。`flows=all` で実行するフローは `.maestro/flows/config.yaml` で指定する
+- 動作確認 (画面の目視・スクリーンショット) は、極力あなたが行うこと
+- simtunnel (GitHub Actions の macOS Runner 上の iOS Simulator) を使う時: caller workflow は `.github/workflows/simulator-session.yml`。起動方法は ios-simulator skill に従う
+- 自動化できる確認 (繰り返し確認する導線) は Maestro のフロー (`.maestro/flows/`) に落とし込む。CI で回す時: `.github/workflows/maestro-e2e.yml` (PR では起動せず、必要と判断した時に `workflow_dispatch` で起動する。手順は `documents/maestro-e2e.md`)。`flows=all` で実行するフローは `.maestro/flows/config.yaml` で指定する
 
 
 ## コーディング規約・ルール

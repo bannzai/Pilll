@@ -15,7 +15,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 # In iOS, build-name is used as CFBundleShortVersionString while build-number used as CFBundleVersion.
 # Read more about iOS versioning at
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
-version: 202611.08.104454
+version: 202612.23.145512
 
 environment:
   sdk: ">=3.0.0 <4.0.0"
@@ -114,6 +114,9 @@ flutter:
   generate: true
   assets:
     - images/
+    # App Store スクリーンショットのロック画面のウィジェットの Mock（lib/features/appstore_screenshot/mock_screens/mock_lock_screen_widget_screen.dart）が、
+    # iOS のウィジェットと同じアイコンを描くために読む
+    - ios/Widget/Assets.xcassets/pilll-widget-icon.imageset/pilll-widget-icon.svg
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

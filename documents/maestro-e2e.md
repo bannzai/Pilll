@@ -1,6 +1,6 @@
 # Maestro E2E を GitHub Actions で回す
 
-`.maestro/flows/` 配下の Maestro flow は、simtunnel (`simulator-session.yml`) の remote Simulator に対してローカルから実行できない (Maestro のドライバと WebDriverAgent が同じ XCUITest runner を使うため)。agent が PR の検証で E2E を回す時は、`.github/workflows/maestro-e2e.yml` を `workflow_dispatch` で起動し、GitHub Actions の macOS Runner 上でビルドから flow 実行までを行う。
+`.maestro/flows/` 配下の Maestro flow は、simtunnel (`simulator-session.yml`) の remote Simulator に対してローカルから実行できない (Maestro のドライバと WebDriverAgent が同じ XCUITest runner を使うため)。GitHub Actions で E2E を回す時は、`.github/workflows/maestro-e2e.yml` を `workflow_dispatch` で起動し、macOS Runner 上でビルドから flow 実行までを行う。
 
 workflow と `.github/scripts/maestro-e2e-run.sh` は maestro-e2e-actions skill (`~/.claude/skills/maestro-e2e-actions/SKILL.md`) の `setup-workflow.sh` で生成したもので、Pilll 固有の追加は workflow 側にだけ入れている (dev 環境の secret 復元と `--dart-define-from-file`、Simulator の日本語ロケール化)。
 

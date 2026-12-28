@@ -69,7 +69,6 @@ class RecordPageInformationHeader extends StatelessWidget {
                                 SettingTodayPillNumberPageRoute.route(
                                   pillSheetGroup: pillSheetGroup,
                                   activePillSheet: activePillSheet,
-                                  initialSelectedPill: null,
                                 ),
                               );
                             }

@@ -10,6 +10,7 @@ import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/pill_sheet/components/rest_duration_explain_image.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// 服用おやすみ (無料機能) の説明と「実際に試す」導線を持つヘルプページ。
 /// 「実際に試す」ではピル記録タブへ案内する (ピルシート右上の歯車から「服用をお休みする」を開く動線)。
@@ -18,105 +19,107 @@ class RestDurationHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.restDurationFeatureAppealTitle),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.restDurationFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              // SvgPicture.asset に width・height の 80 を渡していた時と同じく、図の縦横比のまま 80x80 に収める
-              child: const SizedBox(
-                width: 80,
-                height: 80,
-                child: RestDurationExplainImage(appearanceMode: PillSheetAppearanceMode.date),
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.restDurationFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                // SvgPicture.asset に width・height の 80 を渡していた時と同じく、図の縦横比のまま 80x80 に収める
+                child: const SizedBox(
+                  width: 80,
+                  height: 80,
+                  child: RestDurationExplainImage(appearanceMode: PillSheetAppearanceMode.date),
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.dark_mode_outlined, text: L.restDurationFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.settings, text: L.restDurationFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.event_repeat, text: L.restDurationFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
-              ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 0),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.primary, width: 1.5),
-              ),
-              child: IgnorePointer(
-                child: ListTile(
-                  leading: const Icon(Icons.settings, color: AppColors.primary),
-                  title: Text(
-                    L.startPauseTaking,
-                    style: const TextStyle(
-                      fontFamily: FontFamily.japanese,
-                      fontWeight: FontWeight.w300,
-                      fontSize: 16,
-                    ),
+              const SizedBox(height: 32),
+              Center(
+                child: Text(
+                  L.restDurationFeatureAppealHeadline,
+                  style: const TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
+                    color: TextColor.main,
                   ),
-                  trailing: const Icon(Icons.chevron_right),
                 ),
               ),
-            ),
-          ],
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.dark_mode_outlined, text: L.restDurationFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.settings, text: L.restDurationFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.event_repeat, text: L.restDurationFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
+              ),
+              const SizedBox(height: 8),
+              _mockTabBar(selectedIndex: 0),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              Container(
+                decoration: BoxDecoration(
+                  color: AppColors.white,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.primary, width: 1.5),
+                ),
+                child: IgnorePointer(
+                  child: ListTile(
+                    leading: const Icon(Icons.settings, color: AppColors.primary),
+                    title: Text(
+                      L.startPauseTaking,
+                      style: const TextStyle(
+                        fontFamily: FontFamily.japanese,
+                        fontWeight: FontWeight.w300,
+                        fontSize: 16,
+                      ),
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: PrimaryButton(
-            text: L.featureAppealTryFeature,
-            onPressed: () async {
-              analytics.logEvent(
-                name: 'feature_appeal_try_tapped',
-                parameters: {
-                  'feature_key': 'rest_duration',
-                  'feature_type': 'free',
-                  'is_paywall_shown': 0,
-                },
-              );
-              final tabController = ref.read(homeTabControllerProvider);
-              Navigator.of(context).popUntil((r) => r.isFirst);
-              tabController?.animateTo(HomePageTabType.record.index);
-            },
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: PrimaryButton(
+              text: L.featureAppealTryFeature,
+              onPressed: () async {
+                analytics.logEvent(
+                  name: 'feature_appeal_try_tapped',
+                  parameters: {
+                    'feature_key': 'rest_duration',
+                    'feature_type': 'free',
+                    'is_paywall_shown': 0,
+                  },
+                );
+                final tabController = ref.read(homeTabControllerProvider);
+                Navigator.of(context).popUntil((r) => r.isFirst);
+                tabController?.animateTo(HomePageTabType.record.index);
+              },
+            ),
           ),
         ),
       ),

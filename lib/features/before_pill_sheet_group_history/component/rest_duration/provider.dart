@@ -45,7 +45,8 @@ extension BeforePillSheetGroupRestDurationDomain on PillSheetGroup {
     required DateTimeRange dateTimeRange,
     required RestDuration? excludingRestDuration,
   }) {
-    // 終了日は服用再開日でお休み期間に含まれないため、開始日と同じ日を選ぶとお休み期間が0日の記録ができてしまう
+    // 終了日は服用再開日でお休み期間に含まれないため、開始日と同じ日だとお休み期間が0日の記録ができてしまう。
+    // 画面の RestDurationRangeEditSheet は服用お休み最終日の翌日を終了日にするため、この組み合わせを返さない
     if (!dateTimeRange.start.date().isBefore(dateTimeRange.end.date())) {
       return L.pauseEndDateMustBeAfterStartDate;
     }

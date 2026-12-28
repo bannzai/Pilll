@@ -21,6 +21,7 @@ import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/link_account_type.dart';
 import 'package:pilll/features/sign_in/sign_in_sheet.dart';
 import 'package:pilll/provider/auth.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 class InitialSettingPillSheetGroupPage extends HookConsumerWidget {
   const InitialSettingPillSheetGroupPage({super.key});
@@ -76,90 +77,92 @@ class InitialSettingPillSheetGroupPage extends HookConsumerWidget {
 
     return HUD(
       shown: state.isLoading,
-      child: Scaffold(
-        backgroundColor: AppColors.background,
-        appBar: AppBar(
-          title: const Text('1/3', style: TextStyle(color: TextColor.black)),
-          backgroundColor: AppColors.white,
-        ),
-        body: SafeArea(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 40),
-            child: Stack(
-              children: [
-                SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 24),
-                      Text(
-                        L.tellAboutPrescribedSheet,
-                        style: const TextStyle(
-                          fontFamily: FontFamily.japanese,
-                          fontWeight: FontWeight.w500,
-                          fontSize: 20,
-                          color: TextColor.main,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      InitialSettingPillSheetGroupPageBody(
-                        state: state,
-                        store: store,
-                      ),
-                      const SizedBox(height: 200),
-                    ],
-                  ),
-                ),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    width: MediaQuery.of(context).size.width,
-                    color: AppColors.background,
+      child: horizontalSafeAreaPage(
+        scaffold: Scaffold(
+          backgroundColor: AppColors.background,
+          appBar: AppBar(
+            title: const Text('1/3', style: TextStyle(color: TextColor.black)),
+            backgroundColor: AppColors.white,
+          ),
+          body: SafeArea(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Stack(
+                children: [
+                  SingleChildScrollView(
                     child: Column(
-                      mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (state.pillSheetTypes.isNotEmpty) ...[
-                          // [Pill:TwoTaken] 2錠飲み機能 - 現在一部ユーザーにテスト解放中。初期設定では非表示
-                          // PillTakenCountInput(pillTakenCount: pillTakenCount),
-                          // const SizedBox(height: 16),
-                          SizedBox(
-                            width: 180,
-                            child: PrimaryButton(
-                              text: L.next,
-                              onPressed: () async {
-                                analytics.logEvent(
-                                  name: 'next_to_today_pill_number',
-                                );
-                                Navigator.of(context).push(
-                                  InitialSettingSelectTodayPillNumberPageRoute.route(),
-                                );
-                              },
-                            ),
+                        const SizedBox(height: 24),
+                        Text(
+                          L.tellAboutPrescribedSheet,
+                          style: const TextStyle(
+                            fontFamily: FontFamily.japanese,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 20,
+                            color: TextColor.main,
                           ),
-                        ],
-                        const SizedBox(height: 16),
-                        AlertButton(
-                          text: L.existingAccountUsers,
-                          onPressed: () async {
-                            analytics.logEvent(
-                              name: 'pressed_initial_setting_signin',
-                            );
-                            showSignInSheet(
-                              context,
-                              SignInSheetStateContext.initialSetting,
-                              (accountType) async {
-                                store.showHUD();
-                                // このページは「ヤーズフレックスの方ですか？」のページから push されるため、
-                                // ログイン後にホームへ切り替わるルートの上に残らないよう最初のページまで戻す
-                                Navigator.of(context).popUntil((route) => route.isFirst);
-                              },
-                            );
-                          },
+                          textAlign: TextAlign.center,
                         ),
+                        InitialSettingPillSheetGroupPageBody(
+                          state: state,
+                          store: store,
+                        ),
+                        const SizedBox(height: 200),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      width: MediaQuery.of(context).size.width,
+                      color: AppColors.background,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (state.pillSheetTypes.isNotEmpty) ...[
+                            // [Pill:TwoTaken] 2錠飲み機能 - 現在一部ユーザーにテスト解放中。初期設定では非表示
+                            // PillTakenCountInput(pillTakenCount: pillTakenCount),
+                            // const SizedBox(height: 16),
+                            SizedBox(
+                              width: 180,
+                              child: PrimaryButton(
+                                text: L.next,
+                                onPressed: () async {
+                                  analytics.logEvent(
+                                    name: 'next_to_today_pill_number',
+                                  );
+                                  Navigator.of(context).push(
+                                    InitialSettingSelectTodayPillNumberPageRoute.route(),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          AlertButton(
+                            text: L.existingAccountUsers,
+                            onPressed: () async {
+                              analytics.logEvent(
+                                name: 'pressed_initial_setting_signin',
+                              );
+                              showSignInSheet(
+                                context,
+                                SignInSheetStateContext.initialSetting,
+                                (accountType) async {
+                                  store.showHUD();
+                                  // このページは「ヤーズフレックスの方ですか？」のページから push されるため、
+                                  // ログイン後にホームへ切り替わるルートの上に残らないよう最初のページまで戻す
+                                  Navigator.of(context).popUntil((route) => route.isFirst);
+                                },
+                              );
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

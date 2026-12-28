@@ -35,18 +35,22 @@ class DiaryConfirmationSheet extends HookConsumerWidget {
         color: AppColors.white,
       ),
       padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _title(context, deleteDiary, diary),
-          ...[
-            if (diary.hasPhysicalConditionStatus) _physicalCondition(diary),
-            _physicalConditionDetails(diary),
-            if (diary.hasSex) _sex(diary),
-            _memo(diary),
-          ].map((e) => _withContentSpacer(e)),
-        ],
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _title(context, deleteDiary, diary),
+            ...[
+              if (diary.hasPhysicalConditionStatus) _physicalCondition(diary),
+              _physicalConditionDetails(diary),
+              if (diary.hasSex) _sex(diary),
+              _memo(diary),
+            ].map((e) => _withContentSpacer(e)),
+          ],
+        ),
       ),
     );
   }

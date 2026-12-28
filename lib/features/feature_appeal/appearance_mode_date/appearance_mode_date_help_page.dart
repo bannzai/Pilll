@@ -12,6 +12,7 @@ import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/premium_introduction_sheet.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/components/page/horizontal_safe_area_page.dart';
 
 /// ピルシート外観モード(date) (有料機能) の説明と「実際に試す」導線を持つヘルプページ。
 class AppearanceModeDateHelpPage extends ConsumerWidget {
@@ -19,119 +20,121 @@ class AppearanceModeDateHelpPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: AppBar(
-        title: Text(L.appearanceModeDateFeatureAppealTitle),
+    return horizontalSafeAreaPage(
+      scaffold: Scaffold(
         backgroundColor: AppColors.background,
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back),
+        appBar: AppBar(
+          title: Text(L.appearanceModeDateFeatureAppealTitle),
+          backgroundColor: AppColors.background,
+          leading: IconButton(
+            onPressed: () => Navigator.of(context).pop(),
+            icon: const Icon(Icons.arrow_back),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: SvgPicture.asset(
-                'images/switching_appearance_mode.svg',
-                width: 120,
-                height: 80,
-              ),
-            ),
-            const SizedBox(height: 32),
-            Center(
-              child: Text(
-                L.appearanceModeDateFeatureAppealHeadline,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                  fontFamily: FontFamily.japanese,
-                  color: TextColor.main,
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: SvgPicture.asset(
+                  'images/switching_appearance_mode.svg',
+                  width: 120,
+                  height: 80,
                 ),
               ),
-            ),
-            const SizedBox(height: 20),
-            _featureCard(icon: Icons.calendar_today, text: L.appearanceModeDateFeatureAppealPoint1),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.visibility, text: L.appearanceModeDateFeatureAppealPoint2),
-            const SizedBox(height: 8),
-            _featureCard(icon: Icons.settings, text: L.appearanceModeDateFeatureAppealPoint3),
-            const SizedBox(height: 28),
-            Text(
-              L.featureAppealLocationLabel,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                fontFamily: FontFamily.japanese,
-                color: TextColor.darkGray,
-              ),
-            ),
-            const SizedBox(height: 8),
-            _mockTabBar(selectedIndex: 0),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 6),
-              child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
-            ),
-            Center(
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                decoration: BoxDecoration(
-                  color: TextColor.white,
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppColors.primary, width: 1),
-                ),
+              const SizedBox(height: 32),
+              Center(
                 child: Text(
-                  L.pillSheetSettings,
+                  L.appearanceModeDateFeatureAppealHeadline,
                   style: const TextStyle(
-                    fontFamily: FontFamily.japanese,
-                    fontSize: 12,
+                    fontSize: 22,
                     fontWeight: FontWeight.w700,
+                    fontFamily: FontFamily.japanese,
                     color: TextColor.main,
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              PrimaryButton(
-                text: L.featureAppealTryFeature,
-                onPressed: () async {
-                  final user = ref.read(userProvider).requireValue;
-                  analytics.logEvent(
-                    name: 'feature_appeal_try_tapped',
-                    parameters: {
-                      'feature_key': 'appearance_mode_date',
-                      'feature_type': 'premium',
-                      'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
-                    },
-                  );
-                  if (!user.premiumOrTrial) {
-                    analytics.logEvent(
-                      name: 'feature_appeal_paywall_shown',
-                      parameters: {'feature_key': 'appearance_mode_date', 'trigger': 'try'},
-                    );
-                    await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealAppearanceMode);
-                    return;
-                  }
-                  final tabController = ref.read(homeTabControllerProvider);
-                  Navigator.of(context).popUntil((r) => r.isFirst);
-                  tabController?.animateTo(HomePageTabType.record.index);
-                },
+              const SizedBox(height: 20),
+              _featureCard(icon: Icons.calendar_today, text: L.appearanceModeDateFeatureAppealPoint1),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.visibility, text: L.appearanceModeDateFeatureAppealPoint2),
+              const SizedBox(height: 8),
+              _featureCard(icon: Icons.settings, text: L.appearanceModeDateFeatureAppealPoint3),
+              const SizedBox(height: 28),
+              Text(
+                L.featureAppealLocationLabel,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  fontFamily: FontFamily.japanese,
+                  color: TextColor.darkGray,
+                ),
               ),
               const SizedBox(height: 8),
-              const FeatureAppealPremiumPlanButton(featureKey: 'appearance_mode_date', paywallSource: PaywallSource.featureAppealAppearanceMode),
+              _mockTabBar(selectedIndex: 0),
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 6),
+                child: Center(child: Icon(Icons.arrow_downward, size: 28, color: AppColors.primary)),
+              ),
+              Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: TextColor.white,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: AppColors.primary, width: 1),
+                  ),
+                  child: Text(
+                    L.pillSheetSettings,
+                    style: const TextStyle(
+                      fontFamily: FontFamily.japanese,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: TextColor.main,
+                    ),
+                  ),
+                ),
+              ),
             ],
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PrimaryButton(
+                  text: L.featureAppealTryFeature,
+                  onPressed: () async {
+                    final user = ref.read(userProvider).requireValue;
+                    analytics.logEvent(
+                      name: 'feature_appeal_try_tapped',
+                      parameters: {
+                        'feature_key': 'appearance_mode_date',
+                        'feature_type': 'premium',
+                        'is_paywall_shown': !user.premiumOrTrial ? 1 : 0,
+                      },
+                    );
+                    if (!user.premiumOrTrial) {
+                      analytics.logEvent(
+                        name: 'feature_appeal_paywall_shown',
+                        parameters: {'feature_key': 'appearance_mode_date', 'trigger': 'try'},
+                      );
+                      await showPremiumIntroductionSheet(context, source: PaywallSource.featureAppealAppearanceMode);
+                      return;
+                    }
+                    final tabController = ref.read(homeTabControllerProvider);
+                    Navigator.of(context).popUntil((r) => r.isFirst);
+                    tabController?.animateTo(HomePageTabType.record.index);
+                  },
+                ),
+                const SizedBox(height: 8),
+                const FeatureAppealPremiumPlanButton(featureKey: 'appearance_mode_date', paywallSource: PaywallSource.featureAppealAppearanceMode),
+              ],
+            ),
           ),
         ),
       ),

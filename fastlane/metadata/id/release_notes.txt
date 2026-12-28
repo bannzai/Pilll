@@ -1,7 +1,4 @@
-• Pengguna YAZ Flex kini dapat mengatur jumlah hari minum pil saat pengaturan awal berdasarkan jeda terakhir dan nomor awal
-• Periode jeda minum tidak bisa lagi tumpang tindih, dan cara menghitung hari jeda serta pil yang terlupa telah diperbaiki
-• Terjemahan telah ditinjau ulang, dan tanggal, nomor pil, serta notifikasi kini ditampilkan sesuai format setiap bahasa
-• Memperbaiki masalah yang dapat menyebabkan aplikasi tertutup tepat setelah dibuka
-• Pembaruan keamanan
+• Saat mengubah periode jeda minum, kini Anda dapat melihat bagaimana nomor pil hari ini akan berubah sebelum menyimpan
+• Memperbaiki masalah tampilan yang tumpang tindih pada beberapa perangkat
 
 Jika Anda memiliki permintaan atau saran lainnya, silakan hubungi kami melalui “Formulir Kontak” di menu Pengaturan.

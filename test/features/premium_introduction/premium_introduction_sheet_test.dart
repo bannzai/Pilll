@@ -20,6 +20,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:pilll/provider/app_is_released.dart';
 import 'package:purchases_flutter/object_wrappers.dart';
 
+import '../../helper/iphone_duo.dart';
 import '../../helper/mock.mocks.dart';
 
 class _FakeOfferings extends Fake implements Offerings {}
@@ -108,6 +109,58 @@ void main() {
     todayRepository = mockTodayRepository;
 
     group('user is premium', () {
+      testWidgets(
+        'iPhone Duo の外側の画面で、シートは時刻・電波の列の手前で止まる',
+        (WidgetTester tester) async {
+          bindIPhoneDuoOuterView(tester);
+          final user = _FakeUser(
+            fakeIsPremium: true,
+            fakeHasDiscountEntitlement: true, // NOTE: Nasty data
+            fakeDiscountEntitlementDeadlineDate: null,
+          );
+
+          await tester.pumpWidget(
+            MaterialApp(
+              home: ProviderScope(
+                overrides: [
+                  purchaseOfferingsProvider.overrideWith(
+                    (ref) => _FakeOfferings(),
+                  ),
+                  currentOfferingPackagesProvider.overrideWith(
+                    (ref, arg) => [_MonthlyFakePackage(), _AnnualFakePackage()],
+                  ),
+                  monthlyPremiumPackageProvider.overrideWith(
+                    (ref) => _MonthlyFakePackage(),
+                  ),
+                  lifetimePremiumPackageProvider.overrideWith(
+                    (ref) => _LifetimeFakePackage(),
+                  ),
+                  userProvider.overrideWith((ref) => Stream.value(user)),
+                  isOverDiscountDeadlineProvider(
+                    discountEntitlementDeadlineDate:
+                        discountEntitlementDeadlineDate,
+                  ).overrideWithValue(true),
+                  durationToDiscountPriceDeadlineProvider(
+                    discountEntitlementDeadlineDate:
+                        discountEntitlementDeadlineDate,
+                  ).overrideWithValue(const Duration(seconds: 1000)),
+                  isJaLocaleProvider.overrideWithValue(false),
+                  remoteConfigParameterProvider.overrideWithValue(
+                    RemoteConfigParameter(),
+                  ),
+                ],
+                child: const MaterialApp(
+                    home: PremiumIntroductionSheet(
+                        source: PaywallSource.appLaunch)),
+              ),
+            ),
+          );
+          await tester.pump();
+
+          expect(tester.getRect(find.byType(Scaffold)).right,
+              iPhoneDuoOuterSafeAreaRight);
+        },
+      );
       testWidgets(
         '#PremiumIntroductionDiscountRow is not found and #PremiumUserThanksRow is found',
         (WidgetTester tester) async {

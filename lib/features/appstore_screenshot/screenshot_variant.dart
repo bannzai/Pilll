@@ -26,17 +26,21 @@ const Map<String, List<int>> screenshotVariants = {
 /// バリアントの表示順（ページ番号リスト）を返す。未知のバリアントは null。
 List<int>? screenshotVariantOrder({required String variant}) => screenshotVariants[variant];
 
-/// 日本語のメイン商品ページで、掲載中の横長 4 枚（cpp/assets/ja-appstore-202607）の後ろに続ける横長のページ番号の並び。
+/// 日本語のメイン商品ページに 1 枚目から並べる横長のページ番号の並び。
 ///
-/// 掲載中の 4 枚（複数回リマインド・ロック画面・伏せた通知・生理管理）と内容が重ならないページだけを、
-/// 服用の仕方が違う利用者への対応（8 1日2回服用 / 9 ヤーズフレックス）→ 機能訴求（6 カレンダー / 7 服用履歴）の順に並べる。
+/// 先頭の 4 ページ（4 複数回リマインド / 10 ロック画面のウィジェット / 3 伏せた通知 / 5 生理管理）は、
+/// 2026-12 時点で掲載していた画像（cpp/assets/ja-appstore-202607 の 1.png〜4.png）と同じ訴求を同じ順に並べる。
+/// その後ろに服用の仕方が違う利用者への対応（8 1日2回服用 / 9 ヤーズフレックス）→ 機能訴求（6 カレンダー / 7 服用履歴）を続ける。
 /// Simulator で撮った縦の画像を並べ替える [screenshotVariants] とは生成の経路が違う（widget test のハーネスが
 /// iphone65-landscape の寸法で直接描く）ため、同じ対応表には入れない。
-const List<int> japaneseLandscapeExtraPages = [8, 9, 6, 7];
+const List<int> japaneseLandscapePages = [4, lockScreenWidgetPage, 3, 5, 8, 9, 6, 7];
 
-/// 掲載中の横長スクリーンショットの枚数。[japaneseLandscapeExtraPages] の出力ファイルの番号をこの次から振るために使う。
-/// 枚数は cpp/assets/ja-appstore-202607 のファイル数（1.png〜4.png）。
-const int japaneseLandscapeLiveScreenshotCount = 4;
+/// ロック画面のウィジェットのページ番号。日本語のメイン商品ページの横長だけに並べる。
+///
+/// iOS のウィジェットは今日の番号を「18番」の形で、端末の言語に関わらず日本語で表示する
+/// （ios/Widget/Global.swift の displayTodayPillNumber）。ほかの言語のストアに並べると表示と言語が食い違うため、
+/// [screenshotVariants] には入れず、番号を縦長のページ（1〜allScreenshotPageCount）の後ろにする。
+const int lockScreenWidgetPage = 10;
 
 /// iPhone Duo のスクリーンショットに並べるページ番号の並び。
 ///

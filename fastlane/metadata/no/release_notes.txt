@@ -1,7 +1,4 @@
-• Bruker du YAZ Flex, kan du nå stille inn antall inntaksdager i førstegangsoppsettet ut fra siste pillepause og startnummeret
-• Inntakspauser kan ikke lenger overlappe, og vi har rettet tellingen av pausedager og glemte piller
-• Vi har gått gjennom oversettelsene, og datoer, pillenumre og varsler vises nå i formatet til hvert språk
-• Rettet et problem der appen kunne lukkes rett etter oppstart
-• Sikkerhetsoppdatering
+• Når du endrer en inntakspause, kan du nå se hvordan dagens pillenummer endres før du lagrer
+• Vi har rettet en feil der innhold overlappet på enkelte enheter
 
 Hvis du har andre ønsker eller tilbakemeldinger, kan du kontakte oss via "Kontaktskjema" på innstillingsskjermen.

@@ -1,7 +1,4 @@
-• YAZ Flex users can now set their day count during initial setup from their last pill break and starting pill number
-• Pauses can no longer overlap, and we fixed how pause days and missed pills are counted
-• We reviewed our translations, and dates, pill numbers, and notifications now follow each language's format
-• Fixed an issue where the app could close right after launch
-• Security update
+• When you change a pause, you can now see how today's pill number will change before saving
+• Fixed an issue where content overlapped on some devices
 
 If you have any requests or feedback, please contact us via the “Contact us” form in Settings.

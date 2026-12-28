@@ -1,7 +1,4 @@
-• Používateľky YAZ Flex si teraz môžu pri počiatočnom nastavení nastaviť počet dní užívania podľa poslednej prestávky a počiatočného čísla
-• Obdobia pozastavenia užívania sa už nemôžu prekrývať a opravili sme počítanie dní pozastavenia a zabudnutých tabliet
-• Prekontrolovali sme preklady a dátumy, čísla tabliet aj upozornenia sa teraz zobrazujú vo formáte daného jazyka
-• Opravená chyba, pri ktorej sa aplikácia mohla zavrieť hneď po spustení
-• Bezpečnostná aktualizácia
+• Pri zmene obdobia pozastavenia užívania teraz pred uložením uvidíte, ako sa zmení číslo dnešnej tablety
+• Opravili sme chybu, pre ktorú sa na niektorých zariadeniach prekrýval obsah
 
 Ak máte ďalšie požiadavky alebo pripomienky, kontaktujte nás prosím cez „Formulár kontaktu“ v nastaveniach.

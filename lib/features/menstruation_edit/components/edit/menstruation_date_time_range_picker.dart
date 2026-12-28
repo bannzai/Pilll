@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/theme/date_range_picker.dart';
 import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/localizations/l.dart';
@@ -49,7 +50,11 @@ void _showMenstruationDateRangePicker(
     fieldStartHintText: L.menstruationStartDate,
     fieldEndLabelText: L.menstruationEndDate,
     builder: (context, child) {
-      return DateRangePickerTheme(child: child!);
+      // showDateRangePicker の全画面の Dialog は左右の inset を避けないため、カレンダーが iPhone Duo の時刻・電波の列に重ならないようにここで避ける
+      return ColoredBox(
+        color: AppColors.white,
+        child: SafeArea(top: false, bottom: false, child: DateRangePickerTheme(child: child!)),
+      );
     },
   );
 

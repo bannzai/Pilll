@@ -159,43 +159,47 @@ class SettingMenstruationDynamicDescription extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            PickerToolbar(
-              done: (() {
-                fromMenstructionDidDecide(keepSelectedFromMenstruation);
-                Navigator.pop(context);
-              }),
-              cancel: (() {
-                Navigator.pop(context);
-              }),
-            ),
-            SizedBox(
-              height: 200,
-              child: GestureDetector(
-                onTap: () {
+        return SafeArea(
+          top: false,
+          bottom: false,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              PickerToolbar(
+                done: (() {
+                  fromMenstructionDidDecide(keepSelectedFromMenstruation);
                   Navigator.pop(context);
-                },
-                child: CupertinoPicker(
-                  itemExtent: 40,
-                  onSelectedItemChanged: (index) {
-                    keepSelectedFromMenstruation = index;
+                }),
+                cancel: (() {
+                  Navigator.pop(context);
+                }),
+              ),
+              SizedBox(
+                height: 200,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.pop(context);
                   },
-                  scrollController: FixedExtentScrollController(
-                    initialItem: keepSelectedFromMenstruation,
+                  child: CupertinoPicker(
+                    itemExtent: 40,
+                    onSelectedItemChanged: (index) {
+                      keepSelectedFromMenstruation = index;
+                    },
+                    scrollController: FixedExtentScrollController(
+                      initialItem: keepSelectedFromMenstruation,
+                    ),
+                    children: List.generate(maximumCount + 1, (index) {
+                      if (index == 0) {
+                        return '-';
+                      }
+                      return '$index';
+                    }).map(_pickerItem).toList(),
                   ),
-                  children: List.generate(maximumCount + 1, (index) {
-                    if (index == 0) {
-                      return '-';
-                    }
-                    return '$index';
-                  }).map(_pickerItem).toList(),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );
@@ -206,38 +210,42 @@ class SettingMenstruationDynamicDescription extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            PickerToolbar(
-              done: (() {
-                durationMenstructionDidDecide(keepSelectedDurationMenstruation);
-                Navigator.pop(context);
-              }),
-              cancel: (() {
-                Navigator.pop(context);
-              }),
-            ),
-            SizedBox(
-              height: MediaQuery.of(context).size.height / 3,
-              child: GestureDetector(
-                onTap: () {
+        return SafeArea(
+          top: false,
+          bottom: false,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              PickerToolbar(
+                done: (() {
+                  durationMenstructionDidDecide(keepSelectedDurationMenstruation);
                   Navigator.pop(context);
-                },
-                child: CupertinoPicker(
-                  itemExtent: 40,
-                  onSelectedItemChanged: (index) {
-                    keepSelectedDurationMenstruation = index;
+                }),
+                cancel: (() {
+                  Navigator.pop(context);
+                }),
+              ),
+              SizedBox(
+                height: MediaQuery.of(context).size.height / 3,
+                child: GestureDetector(
+                  onTap: () {
+                    Navigator.pop(context);
                   },
-                  scrollController: FixedExtentScrollController(
-                    initialItem: keepSelectedDurationMenstruation,
+                  child: CupertinoPicker(
+                    itemExtent: 40,
+                    onSelectedItemChanged: (index) {
+                      keepSelectedDurationMenstruation = index;
+                    },
+                    scrollController: FixedExtentScrollController(
+                      initialItem: keepSelectedDurationMenstruation,
+                    ),
+                    children: SettingMenstruationDynamicDescriptionConstants.durationList.map(_pickerItem).toList(),
                   ),
-                  children: SettingMenstruationDynamicDescriptionConstants.durationList.map(_pickerItem).toList(),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
       },
     );

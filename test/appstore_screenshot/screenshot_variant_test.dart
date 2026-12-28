@@ -115,32 +115,51 @@ void main() {
     });
   });
 
-  group('#japaneseLandscapeExtraPages', () {
-    test('1日2回服用（8）・ヤーズフレックス（9）・カレンダー（6）・服用履歴（7）の順に並ぶ', () {
-      expect(japaneseLandscapeExtraPages, [8, 9, 6, 7]);
+  group('#japaneseLandscapePages', () {
+    // 先頭の 4 ページは、2026-12 時点で掲載していた横長の画像（cpp/assets/ja-appstore-202607 の 1.png〜4.png）と同じ訴求の順
+    test(
+        '複数回リマインド（4）・ロック画面のウィジェット・伏せた通知（3）・生理管理（5）の後に、1日2回服用（8）・ヤーズフレックス（9）・カレンダー（6）・服用履歴（7）を並べる',
+        () {
+      expect(japaneseLandscapePages, [
+        4,
+        lockScreenWidgetPage,
+        3,
+        5,
+        8,
+        9,
+        6,
+        7,
+      ]);
     });
 
     test('同じページを 2 回並べていない', () {
       expect(
-        japaneseLandscapeExtraPages.toSet().length,
-        japaneseLandscapeExtraPages.length,
+        japaneseLandscapePages.toSet().length,
+        japaneseLandscapePages.length,
       );
     });
 
-    // 掲載中の 4 枚は 複数回リマインド（4）・ロック画面・伏せた通知（3）・生理管理（5）にあたる
-    test('掲載中の横長 4 枚と内容が重なるページ（3・4・5）を含まない', () {
-      expect(
-        japaneseLandscapeExtraPages.toSet().intersection({3, 4, 5}),
-        isEmpty,
-      );
+    // App Store の 1 つの枠に登録できるスクリーンショットは最大 10 枚
+    // https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+    test('10 枚以内に収まる', () {
+      expect(japaneseLandscapePages.length, lessThanOrEqualTo(10));
+    });
+  });
+
+  group('#lockScreenWidgetPage', () {
+    // iOS のウィジェットは番号を端末の言語に関わらず日本語で出すため、ほかの言語のストアに並べない
+    test('縦長のどのバリアントにも並べていない', () {
+      for (final entry in screenshotVariants.entries) {
+        expect(
+          entry.value.contains(lockScreenWidgetPage),
+          isFalse,
+          reason: entry.key,
+        );
+      }
     });
 
-    test('掲載中の 4 枚と合わせて 10 枚以内に収まる', () {
-      expect(
-        japaneseLandscapeLiveScreenshotCount +
-            japaneseLandscapeExtraPages.length,
-        lessThanOrEqualTo(10),
-      );
+    test('縦長のページ番号（1〜allScreenshotPageCount）と重ならない', () {
+      expect(lockScreenWidgetPage, greaterThan(allScreenshotPageCount));
     });
   });
 }
