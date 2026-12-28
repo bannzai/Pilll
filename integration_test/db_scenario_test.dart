@@ -37,7 +37,8 @@ void main() {
       await Firebase.initializeApp();
       expect(Firebase.app().options.projectId, _developmentProjectID, reason: 'dev 以外のプロジェクトには書き込まない');
       // Simulator に残っているログイン状態を使うと、最後の削除でそのユーザーを消してしまう
-      // authStateChanges の最初の値は、端末に保存されたログイン状態の復元が終わった後に流れる
+      // authStateChanges の最初の値は、iOS SDK がキーチェーンの読み込みを待って返す currentUser になる
+      // 出典: https://github.com/firebase/firebase-ios-sdk/blob/12.19.3/FirebaseAuth/Sources/Swift/Auth/Auth.swift の currentUser と protectedDataInitialization
       expect(await FirebaseAuth.instance.authStateChanges().first, isNull, reason: 'ログイン済みの Simulator では実行しない');
     });
     Environment.flavor = Flavor.DEVELOP;
@@ -139,6 +140,7 @@ void main() {
         ],
       );
     });
+    // 実測は約 5 秒 (Devin の Simulator)。遅い回線の余裕を取りつつ、サーバーに届かない書き込みを待ち続けないための上限
   }, timeout: const Timeout(Duration(minutes: 5)));
 }
 

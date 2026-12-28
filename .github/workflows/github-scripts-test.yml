@@ -1,11 +1,12 @@
 name: github-scripts-test
 
 # .github/scripts/test/ のシェルのテスト (workflow の step のシェルを含む) を実行する。
-# 対象は .github/ 配下のファイルだけなので、PR の push ではその配下が変わった時だけ動かす。
+# PR の push では、テストの対象のファイルが変わった時だけ動かす。
 on:
   pull_request:
     paths:
       - '.github/**'
+      - 'scripts/db-scenario.sh'
   workflow_dispatch:
 
 permissions:
