@@ -8,8 +8,11 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
+import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/change_manual_rest_duration.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/rest_duration_range_edit_sheet.dart';
+import 'package:pilll/provider/first_weekday.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 
@@ -36,6 +39,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            firstWeekdayProvider.overrideWithValue(Weekday.Sunday),
             changeRestDurationBeginDateProvider.overrideWith(
               (ref) => ChangeRestDuration(
                 actionType:
@@ -157,6 +161,25 @@ void main() {
       );
 
       expect(find.text("12/14(月)"), findsOneWidget);
+    });
+
+    testWidgets("終了済みの期間の行の onTap は、その期間と今のピルシートグループを、今日の番号の変わり方を求める値に持つシートを開く", (tester) async {
+      final restDuration = RestDuration(
+        id: "rest_duration_id",
+        beginDate: DateTime.parse("2026-12-07"),
+        endDate: DateTime.parse("2026-12-11"),
+        createdDate: DateTime.parse("2026-12-07"),
+      );
+      await pumpChangeManualRestDuration(tester, restDuration: restDuration);
+
+      tester.widget<ListTile>(find.byType(ListTile)).onTap!();
+      await tester.pumpAndSettle();
+
+      final sheet = tester.widget<RestDurationRangeEditSheet>(find.byType(RestDurationRangeEditSheet));
+      expect(sheet.restDurationID, "rest_duration_id");
+      expect(sheet.todayPillNumberRestDuration, restDuration);
+      expect(sheet.todayPillNumberPillSheetGroup,
+          tester.widget<ChangeManualRestDuration>(find.byType(ChangeManualRestDuration, skipOffstage: false)).pillSheetGroup);
     });
   });
 }
