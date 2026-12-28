@@ -9,7 +9,7 @@ void main() {
     await initializeDateFormatting();
   });
 
-  // Intl.defaultLocale はグローバルなので、各テストの後に元へ戻す
+  /// 書式の言語を [locale] にする。Intl.defaultLocale はグローバルなので、各テストの後に元へ戻す
   void useDefaultLocale(String locale) {
     final originalDefaultLocale = Intl.defaultLocale;
     addTearDown(() => Intl.defaultLocale = originalDefaultLocale);
