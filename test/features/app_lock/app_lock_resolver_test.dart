@@ -18,16 +18,19 @@ import '../../helper/fake.dart';
 import 'fake_local_authentication.dart';
 
 /// AppLockResolver を MaterialApp の builder に置いたアプリを組む。本来の画面には「服用の記録」の文を出す。
-/// [isAppLockEnabled] は保存されている設定で、null は一度も切り替えていない端末
+/// [isAppLockEnabled] は保存されている設定で、null は一度も切り替えていない端末。
+/// [initialLifecycleState] は組む時点のアプリの状態。テストの初期値は未定 (null) で本人確認が始まらないため、必ず指定する
 Future<void> pumpApp(
   WidgetTester tester, {
   required bool? isAppLockEnabled,
   required FakeLocalAuthentication localAuthentication,
   required GlobalKey<NavigatorState> navigatorKey,
+  AppLifecycleState initialLifecycleState = AppLifecycleState.resumed,
 }) async {
   SharedPreferences.setMockInitialValues({
     if (isAppLockEnabled != null) BoolKey.isAppLockEnabled: isAppLockEnabled
   });
+  tester.binding.handleAppLifecycleStateChanged(initialLifecycleState);
   final isLocked = ValueNotifier(isAppLockEnabled == true);
   addTearDown(isLocked.dispose);
   await tester.pumpWidget(
@@ -112,6 +115,23 @@ void main() {
 
       expect(find.byType(AppLockScreen), findsNothing);
       expect(find.text('服用の記録'), findsOneWidget);
+    });
+
+    testWidgets('操作を受け付ける前に作られた時は、受け付けるようになってから 1 回だけ本人確認を求める', (tester) async {
+      final localAuthentication = FakeLocalAuthentication(() async => false);
+      await pumpApp(
+        tester,
+        isAppLockEnabled: true,
+        localAuthentication: localAuthentication,
+        navigatorKey: GlobalKey<NavigatorState>(),
+        initialLifecycleState: AppLifecycleState.inactive,
+      );
+      expect(localAuthentication.authenticateCallCount, 0);
+      expect(find.byType(AppLockScreen), findsOneWidget);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(localAuthentication.authenticateCallCount, 1);
     });
 
     testWidgets('本人確認をキャンセルするとロックの画面のまま繰り返し求めず、ボタンでもう一度始められる', (tester) async {
