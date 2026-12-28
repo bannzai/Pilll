@@ -192,7 +192,8 @@ class DisplayNumberSettingSheet extends HookConsumerWidget {
                             ),
                           ],
                         ),
-                        if (beforePillSheetGroup != null) ...[
+                        // ピルシートグループが1件しか無い時 beforePillSheetGroupProvider はその1件を返すため、変更中のピルシートグループ自身は前回のものとして扱わない
+                        if (beforePillSheetGroup != null && beforePillSheetGroup.id != pillSheetGroup.id) ...[
                           const SizedBox(height: 8),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
