@@ -140,7 +140,7 @@ class ScreenshotDevice {
     logicalWidth: 430,
     logicalHeight: 932,
     safeAreaTop: 59,
-    // 帯の右端 1180px は、OS が外側ディスプレイの右端の列（約 84pt = 252px）に描く時刻・Wi-Fi の
+    // 帯の右端 1180px は、OS が外側ディスプレイの右端の列（約 84pt = 252px）に描くことがある時刻・Wi-Fi の
     // 表示（1200px 付近から）に文言が掛からない幅。左右対称にして画像の中央に置く。
     textBandTop: 110,
     textBandLeft: 218,
@@ -177,7 +177,7 @@ class ScreenshotDevice {
     titleFontSize: 108,
     subtitleFontSize: 56,
     titleSubtitleGap: 28,
-    // フレームの右端 2600px は、OS が内側ディスプレイの右上（2640px 付近から）に描く時刻・Wi-Fi の
+    // フレームの右端 2600px は、OS が内側ディスプレイの右上（2640px 付近から）に描くことがある時刻・Wi-Fi の
     // 表示にフレームが掛からない位置。
     frameTop: 160,
     frameLeft: 1700,
