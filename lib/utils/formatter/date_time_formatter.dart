@@ -38,6 +38,11 @@ class DateTimeFormatter {
     return DateFormat(DateFormat.NUM_MONTH_DAY).format(dateTime);
   }
 
+  /// 月日の後ろに曜日の省略形を括弧で添えて返す (ja では「12/7(月)」)
+  static String monthAndDayWithShortWeekday(DateTime dateTime) {
+    return '${monthAndDay(dateTime)}(${shortWeekday(dateTime)})';
+  }
+
   // 2022/01/08
   static String slashYearAndMonthAndDay(DateTime dateTime) {
     return DateFormat('yyyy/MM/dd').format(dateTime);

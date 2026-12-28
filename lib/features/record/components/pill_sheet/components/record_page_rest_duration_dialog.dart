@@ -89,9 +89,7 @@ class RecordPageRestDurationDialog extends HookConsumerWidget {
                 ),
               ),
               subtitle: Text(
-                endDate.value == null
-                    ? L.plannedResumeDateNotSet
-                    : '${DateTimeFormatter.monthAndDay(endDate.value!)}(${DateTimeFormatter.shortWeekday(endDate.value!)})',
+                endDate.value == null ? L.plannedResumeDateNotSet : DateTimeFormatter.monthAndDayWithShortWeekday(endDate.value!),
                 style: const TextStyle(
                   color: TextColor.main,
                   fontFamily: FontFamily.japanese,

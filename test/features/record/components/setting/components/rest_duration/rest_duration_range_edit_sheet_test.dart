@@ -25,7 +25,7 @@ import '../../../../../../helper/mock.mocks.dart';
 
 void main() {
   group("#restDurationRangeEditSheetIsRestDay", () {
-    // 12/7 から 12/10 まで休む
+    /// 12/7 から 12/10 まで休む期間で、[date] が休む日かどうかを返す
     bool isRestDay({required DateTime date}) =>
         restDurationRangeEditSheetIsRestDay(
           date: date,
@@ -191,7 +191,7 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetIsSelectable", () {
-    // お休み開始日 12/7、選べる最初の日 12/1、お休み開始日の上限 12/13、服用お休み最終日の上限 12/14
+    /// お休み開始日 12/7、選べる最初の日 12/1、お休み開始日の上限 12/13、服用お休み最終日の上限 12/14 の時に、[date] を選べるかどうかを返す
     bool isSelectable(
             {required DateTime date, required bool isEditingLastPauseDate}) =>
         restDurationRangeEditSheetIsSelectable(
@@ -270,37 +270,6 @@ void main() {
                 isEditingLastPauseDate: false),
             isFalse);
       });
-      group("後に次の服用お休みがあり、お休み開始日の上限が服用お休み最終日の上限より後になる時", () {
-        // 次の服用お休みが 12/15 から始まり服用お休み最終日の上限は 12/15、お休み開始日の上限は 12/21
-        bool isSelectableWithNextRestDuration({required DateTime date}) =>
-            restDurationRangeEditSheetIsSelectable(
-              date: date,
-              isEditingLastPauseDate: false,
-              beginDate: DateTime.parse("2026-12-07"),
-              firstDate: DateTime.parse("2026-12-01"),
-              beginDateLimit: DateTime.parse("2026-12-21"),
-              lastPauseDateLimit: DateTime.parse("2026-12-15"),
-            );
-
-        test("服用お休み最終日の上限の日は、1日のお休みにできるため選べる", () {
-          expect(
-              isSelectableWithNextRestDuration(
-                  date: DateTime.parse("2026-12-15")),
-              isTrue);
-        });
-        test("服用お休み最終日の上限の翌日は、選べる服用お休み最終日が無くなるため選べない", () {
-          expect(
-              isSelectableWithNextRestDuration(
-                  date: DateTime.parse("2026-12-16")),
-              isFalse);
-        });
-        test("お休み開始日の上限の日でも、服用お休み最終日の上限より後なら選べない", () {
-          expect(
-              isSelectableWithNextRestDuration(
-                  date: DateTime.parse("2026-12-21")),
-              isFalse);
-        });
-      });
       test("服用お休み最終日より後の日も、上限までなら選べる (選んだ後に保存できない理由を出す)", () {
         expect(
             isSelectable(
@@ -312,7 +281,7 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetRestBandColumns", () {
-    // 2026年12月は火曜日に始まる。日曜始まりの1行目は 11/29〜12/5、2行目は 12/6〜12/12
+    /// 日曜始まりの 2026年12月のカレンダーの [line] 行目 (1 から数える) の期間を返す。12月は火曜日に始まるため、1行目は 11/29〜12/5、2行目は 12/6〜12/12
     DateRange sundayFirstLine(int line) =>
         WeekCalendarDateRangeCalculator(DateTime(2026, 12),
                 firstWeekday: Weekday.Sunday)
@@ -388,12 +357,12 @@ void main() {
     });
 
     test("次の月へ続くお休みは、表示している月の末日までに帯を引く", () {
-      final lastLine = WeekCalendarDateRangeCalculator(DateTime(2026, 12),
+      final calculator = WeekCalendarDateRangeCalculator(DateTime(2026, 12),
           firstWeekday: Weekday.Sunday);
       expect(
         restDurationRangeEditSheetRestBandColumns(
           month: DateTime(2026, 12),
-          weekDateRange: lastLine.dateRangeOfLine(lastLine.weeklineCount()),
+          weekDateRange: calculator.dateRangeOfLine(calculator.weeklineCount()),
           beginDate: DateTime.parse("2026-12-30"),
           lastPauseDate: DateTime.parse("2027-01-02"),
         ),
@@ -472,7 +441,7 @@ void main() {
   });
 
   group("#restDurationRangeEditSheetLimitText", () {
-    // お休み開始日の上限は 12/13、服用お休み最終日の上限は 12/13 (昨日)
+    /// お休み開始日の上限が 12/13、服用お休み最終日の上限が 12/13 (昨日) の時に、編集している日付欄に出す上限の文言を返す。出さない時は null
     String? limitText({
       required bool isEditingLastPauseDate,
       required DateTime beginDate,
@@ -1353,6 +1322,28 @@ void main() {
       analytics = FakeAnalytics();
     });
 
+    test("今のピルシートグループの期間を編集するシートは、渡したピルシートグループを、今日の番号の変わり方を求めるピルシートグループとして持つ", () {
+      final fixture = finishedRestDurationFixture(beginDate: DateTime.parse("2026-12-07"), endDate: DateTime.parse("2026-12-11"));
+      expect(
+        RestDurationRangeEditSheet.currentPillSheetGroup(
+          restDuration: fixture.restDuration,
+          pillSheetGroup: fixture.pillSheetGroup,
+        ).todayPillNumberPillSheetGroup,
+        fixture.pillSheetGroup,
+      );
+    });
+
+    test("今のピルシートグループの期間を編集するシートは、渡した服用お休み期間を、今日の番号の変わり方を求める時の変える前の期間として持つ", () {
+      final fixture = finishedRestDurationFixture(beginDate: DateTime.parse("2026-12-07"), endDate: DateTime.parse("2026-12-11"));
+      expect(
+        RestDurationRangeEditSheet.currentPillSheetGroup(
+          restDuration: fixture.restDuration,
+          pillSheetGroup: fixture.pillSheetGroup,
+        ).todayPillNumberRestDuration,
+        fixture.restDuration,
+      );
+    });
+
     testWidgets("登録済みの期間を開くと、カレンダーと保存ボタンが表示されてそのまま保存でき、今日の番号は変わらないため矢印つきの行は出ない",
         (tester) async {
       final fixture = finishedRestDurationFixture(
@@ -1541,6 +1532,60 @@ void main() {
       });
     });
 
+    group("後に次の服用お休みがあり、お休み開始日の上限が服用お休み最終日の上限より後になる時", () {
+      /// 次の服用お休みが 12/16 から始まり服用お休み最終日の上限が 12/15、お休み開始日の上限が 12/21 のシートをお休み開始日の側から開き、
+      /// カレンダーで [date] を選べるかどうかを返す
+      Future<bool> isSelectableWithNextRestDuration(WidgetTester tester,
+          {required DateTime date}) async {
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+            child: MaterialApp(
+              home: Scaffold(
+                body: RestDurationRangeEditSheet(
+                  restDurationID: null,
+                  initialBeginDate: DateTime.parse("2026-12-07"),
+                  initialLastPauseDate: DateTime.parse("2026-12-10"),
+                  isEditingLastPauseDateInitially: false,
+                  firstDate: DateTime.parse("2026-12-01"),
+                  beginDateLimit: DateTime.parse("2026-12-21"),
+                  lastPauseDateLimit: DateTime.parse("2026-12-15"),
+                  lastPauseDateLimitText: null,
+                  todayPillNumberPillSheetGroup: null,
+                  todayPillNumberRestDuration: null,
+                ),
+              ),
+            ),
+          ),
+        );
+        return tester
+            .widget<RestDurationRangeEditSheetCalendar>(
+                find.byType(RestDurationRangeEditSheetCalendar))
+            .isSelectable(date);
+      }
+
+      testWidgets("服用お休み最終日の上限の日は、1日のお休みにできるためお休み開始日に選べる", (tester) async {
+        expect(
+            await isSelectableWithNextRestDuration(tester,
+                date: DateTime.parse("2026-12-15")),
+            isTrue);
+      });
+      testWidgets("服用お休み最終日の上限の翌日は、選べる服用お休み最終日が無くなるためお休み開始日に選べない",
+          (tester) async {
+        expect(
+            await isSelectableWithNextRestDuration(tester,
+                date: DateTime.parse("2026-12-16")),
+            isFalse);
+      });
+      testWidgets("お休み開始日の上限の日でも、服用お休み最終日の上限より後ならお休み開始日に選べない",
+          (tester) async {
+        expect(
+            await isSelectableWithNextRestDuration(tester,
+                date: DateTime.parse("2026-12-21")),
+            isFalse);
+      });
+    });
+
     testWidgets("週の初めが月曜日の設定でも、レイアウトが溢れずに表示される", (tester) async {
       final fixture = finishedRestDurationFixture(
           beginDate: DateTime.parse("2026-12-07"),
@@ -1634,6 +1679,48 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group("#showRestDurationRangeEditSheet", () {
+    testWidgets("渡したシートを、背景が透明で高さの制限が無いモーダルとして開き、シートを閉じる時に渡した期間を返す", (tester) async {
+      analytics = FakeAnalytics();
+      final mockTodayRepository = MockTodayService();
+      todayRepository = mockTodayRepository;
+      when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-12-14"));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [firstWeekdayProvider.overrideWithValue(Weekday.Sunday)],
+          child: const MaterialApp(home: Scaffold()),
+        ),
+      );
+      final restDurationRangeEditSheet = RestDurationRangeEditSheet(
+        restDurationID: null,
+        initialBeginDate: DateTime.parse("2026-12-07"),
+        initialLastPauseDate: DateTime.parse("2026-12-10"),
+        isEditingLastPauseDateInitially: true,
+        firstDate: DateTime.parse("2026-12-01"),
+        beginDateLimit: DateTime.parse("2026-12-13"),
+        lastPauseDateLimit: DateTime.parse("2026-12-13"),
+        lastPauseDateLimitText: null,
+        todayPillNumberPillSheetGroup: null,
+        todayPillNumberRestDuration: null,
+      );
+      final selectedRange = showRestDurationRangeEditSheet(
+        tester.element(find.byType(Scaffold)),
+        restDurationRangeEditSheet: restDurationRangeEditSheet,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byWidget(restDurationRangeEditSheet), findsOneWidget);
+      final sheetContext = tester.element(find.byWidget(restDurationRangeEditSheet));
+      final route = ModalRoute.of(sheetContext)! as ModalBottomSheetRoute<DateTimeRange>;
+      expect(route.backgroundColor, Colors.transparent);
+      expect(route.isScrollControlled, isTrue);
+
+      Navigator.of(sheetContext).pop(DateTimeRange(start: DateTime.parse("2026-12-07"), end: DateTime.parse("2026-12-11")));
+      await tester.pumpAndSettle();
+      expect(await selectedRange, DateTimeRange(start: DateTime.parse("2026-12-07"), end: DateTime.parse("2026-12-11")));
+    });
   });
 
   group("#RestDurationRangeEditSheetCalendar", () {
