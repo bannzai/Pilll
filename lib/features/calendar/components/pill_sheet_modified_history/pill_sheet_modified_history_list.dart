@@ -65,9 +65,10 @@ class PillSheetModifiedHistoryList extends HookConsumerWidget {
         var isNecessaryDots = false;
         if (dirtyIndex != 0) {
           final previousHistory = model.pillSheetModifiedHistories[dirtyIndex - 1];
+          // 一覧は estimatedEventCausingDate の新しい順に並ぶため、この行の日付から 1 つ上の行の日付までを数える
           final diff = daysBetween(
-            previousHistory.estimatedEventCausingDate,
             history.estimatedEventCausingDate,
+            previousHistory.estimatedEventCausingDate,
           );
           if (diff > 1) {
             isNecessaryDots = true;
