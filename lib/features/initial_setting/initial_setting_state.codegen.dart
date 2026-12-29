@@ -424,7 +424,8 @@ class InitialSettingState with _$InitialSettingState {
       return null;
     } else if (todayPillNumber.pageIndex > pageIndex) {
       // Left side PillSheet
-      return beginDate.addDays(pillSheetType.totalCount - 1 + summarizedRestDuration(restDurations: restDurations, lowerDate: beginDate, upperDate: today()));
+      return beginDate
+          .addDays(pillSheetType.totalCount - 1 + summarizedRestDuration(restDurations: restDurations, lowerDate: beginDate, upperDate: today()));
     } else if (todayPillNumber.pillNumberInPillSheet == 1) {
       // Current PillSheet で今日が1番の時は、前のピルシートの最後のピルを飲んだ日 (beginDateの前日) になる
       return beginDate.addDays(-1);
