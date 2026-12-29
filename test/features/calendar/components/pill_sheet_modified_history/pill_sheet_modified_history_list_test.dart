@@ -216,6 +216,45 @@ void main() {
         );
         expect(find.byType(SvgPicture), findsNothing);
       });
+      testWidgets('表示しない種類の履歴が間に挟まっても、表示される 1 日違いの 2 行の間には点線が出ない',
+          (tester) async {
+        await pumpList(tester, histories: [
+          // 新しい版のアプリが書いた、今のアプリが知らない種類の履歴は一覧に出ない
+          PillSheetModifiedHistory(
+            id: 'unknown_action_history_id',
+            actionType: 'unknownActionTypeOfNewerApp',
+            estimatedEventCausingDate: DateTime(2026, 12, 28, 10),
+            createdAt: DateTime(2026, 12, 28, 10),
+            value: const PillSheetModifiedHistoryValue(),
+            beforePillSheetGroup: null,
+            afterPillSheetGroup: null,
+          ),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 10)),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 24, 10)),
+        ]);
+        expect(find.byType(SvgPicture), findsNothing);
+      });
+      testWidgets('表示しない種類の履歴を挟んで 2 日空いた、表示される 2 行の間には点線が出る',
+          (tester) async {
+        await pumpList(tester, histories: [
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 28, 10)),
+          PillSheetModifiedHistory(
+            id: 'unknown_action_history_id',
+            actionType: 'unknownActionTypeOfNewerApp',
+            estimatedEventCausingDate: DateTime(2026, 12, 27, 10),
+            createdAt: DateTime(2026, 12, 27, 10),
+            value: const PillSheetModifiedHistoryValue(),
+            beforePillSheetGroup: null,
+            afterPillSheetGroup: null,
+          ),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 26, 10)),
+        ]);
+        expect(find.byType(SvgPicture), findsOneWidget);
+      });
       testWidgets('月をまたいで日付が空いた 2 行は月の見出しで分かれ、点線は出ない', (tester) async {
         await pumpList(
           tester,
