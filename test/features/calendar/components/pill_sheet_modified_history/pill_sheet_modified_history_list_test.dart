@@ -19,9 +19,8 @@ import '../../../../helper/mock.mocks.dart';
 
 void main() {
   group('#PillSheetModifiedHistoryList', () {
-    testWidgets('描画に失敗する履歴が1件あっても、その履歴だけが fallback の表示になり、同じ一覧の他の履歴は表示される', (
-      tester,
-    ) async {
+    testWidgets('描画に失敗する履歴が1件あっても、その履歴だけが fallback の表示になり、同じ一覧の他の履歴は表示される',
+        (tester) async {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse('2020-09-29'));
@@ -34,12 +33,12 @@ void main() {
             createdAt: DateTime(2020, 9, 1),
           );
       PillSheet pillSheet({required DateTime lastTakenDate}) => PillSheet.v1(
-        id: 'pill_sheet_id_1',
-        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-        beginDate: DateTime(2020, 9, 1),
-        lastTakenDate: lastTakenDate,
-        createdAt: DateTime(2020, 9, 1),
-      );
+            id: 'pill_sheet_id_1',
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime(2020, 9, 1),
+            lastTakenDate: lastTakenDate,
+            createdAt: DateTime(2020, 9, 1),
+          );
       final displayableHistory = PillSheetModifiedHistory(
         id: 'displayable_history_id',
         actionType: PillSheetModifiedActionType.takenPill.name,
@@ -47,11 +46,9 @@ void main() {
         createdAt: DateTime(2020, 9, 11, 10),
         value: const PillSheetModifiedHistoryValue(takenPill: TakenPillValue()),
         beforePillSheetGroup: pillSheetGroup(
-          pillSheets: [pillSheet(lastTakenDate: DateTime(2020, 9, 10))],
-        ),
+            pillSheets: [pillSheet(lastTakenDate: DateTime(2020, 9, 10))]),
         afterPillSheetGroup: pillSheetGroup(
-          pillSheets: [pillSheet(lastTakenDate: DateTime(2020, 9, 11))],
-        ),
+            pillSheets: [pillSheet(lastTakenDate: DateTime(2020, 9, 11))]),
       );
       // ピルシートが空のスナップショットは lastTakenPillSheetOrFirstPillSheet の pillSheets[0] で RangeError になり、行の build が失敗する
       final undisplayableHistory = PillSheetModifiedHistory(
@@ -67,8 +64,8 @@ void main() {
       final originalErrorWidgetBuilder = ErrorWidget.builder;
       // テスト環境では ForceUpdate が ErrorWidget.builder を設定しないため、本番と同じ builder をこのテストの間だけ設定する。
       // flutter_test はテストの終了時に ErrorWidget.builder が元に戻っていることを検査するため、テストの本体の中で戻す
-      ErrorWidget.builder = (details) =>
-          buildErrorWidget(details: details, reload: () {});
+      ErrorWidget.builder =
+          (details) => buildErrorWidget(details: details, reload: () {});
       try {
         await tester.pumpWidget(
           ProviderScope(
@@ -81,7 +78,7 @@ void main() {
                   child: PillSheetModifiedHistoryList(
                     pillSheetModifiedHistories: [
                       displayableHistory,
-                      undisplayableHistory,
+                      undisplayableHistory
                     ],
                     premiumOrTrial: true,
                   ),
@@ -98,24 +95,20 @@ void main() {
         // 描画できる履歴は通常の行として表示される
         expect(
           find.descendant(
-            of: find.byType(ErrorBoundary).first,
-            matching: find.byType(RowLayout),
-          ),
+              of: find.byType(ErrorBoundary).first,
+              matching: find.byType(RowLayout)),
           findsOneWidget,
         );
         // 描画に失敗した履歴は通常の行の代わりに fallback の Text だけが表示される
         expect(
           find.descendant(
-            of: find.byType(ErrorBoundary).last,
-            matching: find.byType(RowLayout),
-          ),
+              of: find.byType(ErrorBoundary).last,
+              matching: find.byType(RowLayout)),
           findsNothing,
         );
         expect(
           find.descendant(
-            of: find.byType(ErrorBoundary).last,
-            matching: find.byType(Text),
-          ),
+              of: find.byType(ErrorBoundary).last, matching: find.byType(Text)),
           findsOneWidget,
         );
       } finally {
