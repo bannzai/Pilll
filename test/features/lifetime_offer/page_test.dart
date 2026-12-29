@@ -508,9 +508,11 @@ void main() {
           ).computeLuminance();
         }
 
+        // Icon の既定の大きさ 24px の半分 (https://api.flutter.dev/flutter/widgets/Icon/size.html )
         for (var dy = -12; dy < 12; dy++) {
           for (var dx = -12; dx < 12; dx++) {
-            // ×の線は中心を通る 2 本の対角線で、線の縁は背景と混ざった色になるため、縁から 1px 以上離れた画素だけを見る
+            // ×の線は中心を通る太さ 2px の 2 本の対角線で、線の縁は背景と混ざった色になるため、縁から 1px 以上離れた画素だけを見る。
+            // 対角線からの距離 2px (太さの半分 1px + 1px) は、dx と dy の差では 2 * √2 = 2.8px に当たる
             if ((dx.abs() - dy.abs()).abs() <= 3) {
               continue;
             }
