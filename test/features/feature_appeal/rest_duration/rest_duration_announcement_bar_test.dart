@@ -45,5 +45,35 @@ void main() {
 
       expect(find.byType(SvgPicture), findsOneWidget);
     });
+
+    testWidgets('余白を含むバー全体が、文字の無い所も含めて押したことを受ける', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RestDurationAnnouncementBar(isClosed: ValueNotifier<bool>(false)),
+          ),
+        ),
+      );
+
+      // 2 つ目以降の GestureDetector は × ボタンの内部のもの
+      final barGestureDetector = find
+          .descendant(
+            of: find.byType(RestDurationAnnouncementBar),
+            matching: find.byType(GestureDetector),
+          )
+          .first;
+      expect(
+        tester.getRect(barGestureDetector),
+        tester.getRect(find.byType(RestDurationAnnouncementBar)),
+      );
+      expect(
+        tester.widget<GestureDetector>(barGestureDetector).behavior,
+        HitTestBehavior.opaque,
+      );
+      expect(
+        tester.widget<GestureDetector>(barGestureDetector).onTap,
+        isNotNull,
+      );
+    });
   });
 }
