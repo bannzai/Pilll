@@ -439,6 +439,7 @@ sealed class PillSheet with _$PillSheet {
       .addDays(
         summarizedRestDuration(
           restDurations: restDurations,
+          lowerDate: beginDate,
           upperDate: upperDate,
         ),
       )
@@ -491,6 +492,7 @@ sealed class PillSheet with _$PillSheet {
       daysBetween(beginDate.date(), targetDate) -
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: beginDate,
             upperDate: targetDate,
           ) +
           1,
@@ -619,28 +621,32 @@ extension PillSheetV2Extension on PillSheetV2 {
   }
 }
 
-/// 指定日までの総休薬日数を計算
+/// [lowerDate] から [upperDate] までの総休薬日数を計算
+/// [lowerDate] より前の日は数えない。ピルシートの日数調整に使う時はピルシートの開始日を渡す。服用お休みは、ピルシートの開始日より前に始まることがあるため
 /// lastTakenDateやtodayなどの基準日までの累積休薬期間を集計
 /// ピル番号計算時の日数調整に使用される
 int summarizedRestDuration({
   required List<RestDuration> restDurations,
+  required DateTime lowerDate,
   required DateTime upperDate,
 }) {
   if (restDurations.isEmpty) {
     return 0;
   }
   return restDurations.map((e) {
-    // upperDate よりも後の休薬期間の場合は無視する。同一日は無視しないので、!upperDate.isAfter(e.beginDate)では無い
-    if (!e.beginDate.isBefore(upperDate)) {
+    final beginDate = e.beginDate.date().isBefore(lowerDate.date()) ? lowerDate.date() : e.beginDate;
+    // upperDate よりも後の休薬期間の場合は無視する。同一日は無視しないので、!upperDate.isAfter(beginDate)では無い
+    if (!beginDate.isBefore(upperDate)) {
       return 0;
     }
 
     final endDate = e.endDate;
     // upperDateより後のendDateはupperDateで打ち切る。endDateがnullの服用お休みと同じ扱いにするため
     if (endDate == null || endDate.date().isAfter(upperDate.date())) {
-      return daysBetween(e.beginDate, upperDate);
+      return daysBetween(beginDate, upperDate);
     }
 
-    return daysBetween(e.beginDate, endDate);
+    // lowerDateより前に終わった服用お休みは負の日数になる
+    return max(daysBetween(beginDate, endDate), 0);
   }).reduce((value, element) => value + element);
 }

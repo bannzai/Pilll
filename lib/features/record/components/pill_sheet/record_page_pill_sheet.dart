@@ -51,6 +51,7 @@ class RecordPagePillSheet extends ConsumerWidget {
     final weekdayDate = pillSheet.beginDate.addDays(
       summarizedRestDuration(
         restDurations: pillSheet.restDurations,
+        lowerDate: pillSheet.beginDate,
         upperDate: today(),
       ),
     );

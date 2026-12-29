@@ -382,7 +382,7 @@ class InitialSettingState with _$InitialSettingState {
 
       // 服用お休み期間を含むピルシートとそれより前のピルシートは、服用お休みの日数ぶん開始日が前になる
       final restDurationDays = restDuration != null && restDurationPageIndex != null && pageIndex <= restDurationPageIndex
-          ? summarizedRestDuration(restDurations: [restDuration], upperDate: today())
+          ? summarizedRestDuration(restDurations: [restDuration], lowerDate: restDuration.beginDate, upperDate: today())
           : 0;
 
       return today().subtract(
@@ -402,7 +402,7 @@ class InitialSettingState with _$InitialSettingState {
       final beforePillSheetType = pillSheetTypes[pageIndex - 1];
       // 1つ前のピルシートが服用お休み期間を含む場合は、その日数ぶん開始日が後ろになる
       final beforePillSheetRestDurationDays = restDuration != null && pageIndex - 1 == restDurationPageIndex
-          ? summarizedRestDuration(restDurations: [restDuration], upperDate: today())
+          ? summarizedRestDuration(restDurations: [restDuration], lowerDate: restDuration.beginDate, upperDate: today())
           : 0;
       return beforePillSheetBeginDate.addDays(beforePillSheetType.totalCount + beforePillSheetRestDurationDays);
     }
@@ -424,7 +424,7 @@ class InitialSettingState with _$InitialSettingState {
       return null;
     } else if (todayPillNumber.pageIndex > pageIndex) {
       // Left side PillSheet
-      return beginDate.addDays(pillSheetType.totalCount - 1 + summarizedRestDuration(restDurations: restDurations, upperDate: today()));
+      return beginDate.addDays(pillSheetType.totalCount - 1 + summarizedRestDuration(restDurations: restDurations, lowerDate: beginDate, upperDate: today()));
     } else if (todayPillNumber.pillNumberInPillSheet == 1) {
       // Current PillSheet で今日が1番の時は、前のピルシートの最後のピルを飲んだ日 (beginDateの前日) になる
       return beginDate.addDays(-1);
