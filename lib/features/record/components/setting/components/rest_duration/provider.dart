@@ -266,7 +266,6 @@ PillSheetGroup changedRestDurationPillSheetGroup({
     restDurations: [...fromRestDurationPillSheet.restDurations]..remove(fromRestDuration),
   );
 
-  // 開始日を変えない時に期間で探すと、服用済みの前のピルシートへ移り、元のピルシートの服用記録が消える https://github.com/bannzai/Pilll/issues/2345
   final toRestDurationPillSheetIndex = isSameDay(fromRestDuration.beginDate, toRestDuration.beginDate)
       ? pillSheetGroup.pillSheets.indexOf(fromRestDurationPillSheet)
       : pillSheetGroup.pillSheets.indexWhere(
