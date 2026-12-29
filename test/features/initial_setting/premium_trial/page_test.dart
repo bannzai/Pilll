@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
+import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/initial_setting/premium_trial/page.dart';
@@ -18,8 +19,8 @@ import '../../../helper/mock.mocks.dart';
 
 void main() {
   group('#IntiialSettingPremiumTrialStartPage', () {
-    /// 表示言語を [languageCode] にして、初期設定の最後の画面を iPhone 13 の大きさで描く。変えた表示言語はテストの後に戻す。
-    Future<void> pumpPage(WidgetTester tester, {required String languageCode}) async {
+    /// 表示言語を [languageCode] にして、初期設定の最後の画面を [size] の画面に描く。変えた表示言語はテストの後に戻す。
+    Future<void> pumpPage(WidgetTester tester, {required String languageCode, required Size size}) async {
       await initializeDateFormatting();
       L = lookupAppLocalizations(Locale(languageCode));
       Intl.defaultLocale = languageCode;
@@ -27,7 +28,7 @@ void main() {
         L = lookupAppLocalizations(const Locale('ja'));
         Intl.defaultLocale = null;
       });
-      tester.view.physicalSize = const Size(390, 844);
+      tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues({});
@@ -57,7 +58,7 @@ void main() {
         tester.widgetList<Image>(find.byType(Image)).map((image) => (image.image as AssetImage).assetName);
 
     testWidgets('英語では画面に日本語の文字が無く、通知の見本が英語で出て、日本語の写った GIF は出ない', (tester) async {
-      await pumpPage(tester, languageCode: 'en');
+      await pumpPage(tester, languageCode: 'en', size: const Size(390, 844));
 
       expect(tester.widgetList<Text>(find.byType(Text)).map((text) => text.data!).where((text) => text.contains(RegExp('[ぁ-んァ-ヶ一-龠]'))), isEmpty);
       expect(assetNames(tester), isNot(contains(endsWith('-quick-record.gif'))));
@@ -65,10 +66,18 @@ void main() {
     });
 
     testWidgets('日本語では端末を録画した GIF が、角を切り抜かれずに出る', (tester) async {
-      await pumpPage(tester, languageCode: 'ja');
+      await pumpPage(tester, languageCode: 'ja', size: const Size(390, 844));
 
       expect(assetNames(tester), contains(endsWith('-quick-record.gif')));
       expect(find.byType(ClipRRect), findsNothing);
+    });
+
+    testWidgets('説明が収まらない低い画面 (iPhone SE 第 1 世代) のドイツ語でも、はみ出さず、開始のボタンが画面の中に出る', (tester) async {
+      await pumpPage(tester, languageCode: 'de', size: const Size(320, 568));
+
+      expect(tester.takeException(), isNull);
+      expect(tester.state<ScrollableState>(find.byType(Scrollable)).position.maxScrollExtent, greaterThan(0));
+      expect(tester.getRect(find.byType(AppOutlinedButton)).bottom, lessThanOrEqualTo(568));
     });
   });
 }

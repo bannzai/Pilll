@@ -109,6 +109,12 @@ Widget snapshotApp({required String lang, required List<Override> overrides, req
   );
 }
 
+/// 通知の見本に出るアプリのアイコンを画像のキャッシュに載せる。載せずに撮ると、読み込みが撮影に間に合わない時に、アイコンの抜けた画像が撮れる。
+Future<void> loadAppIcon(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.runAsync(() => precacheImage(const AssetImage('images/pilll_icon.png'), tester.element(find.byType(SizedBox))));
+}
+
 /// 画面の大きさを [snapshotLogicalSize] にして [widget] を描き、[goldenName] の基準画像と比べる。
 Future<void> expectSnapshot(WidgetTester tester, {required String goldenName, required Widget widget}) async {
   tester.view.physicalSize = snapshotLogicalSize * 2;

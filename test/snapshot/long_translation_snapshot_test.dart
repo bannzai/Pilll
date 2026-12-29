@@ -52,8 +52,8 @@ void main() {
   group('#IntiialSettingPremiumTrialStartPage', () {
     for (final lang in ['ja', 'en', 'ru', 'kk']) {
       testWidgets('表示言語が $lang の場合の、初期設定の開始画面', (tester) async {
-        // 日本語以外の画面には GIF が出ない
-        if (lang == 'ja') await _loadQuickRecordImage(tester);
+        // 日本語の画面には GIF が、それ以外の画面にはアプリのアイコンの付いた見本が出る
+        await (lang == 'ja' ? _loadQuickRecordImage(tester) : loadAppIcon(tester));
         await expectSnapshot(
           tester,
           goldenName: 'initial_setting_premium_trial_$lang',
