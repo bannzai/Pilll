@@ -16,6 +16,7 @@ import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/initial_setting/premium_trial/page.dart';
 import 'package:pilll/features/initial_setting/reminder_times/page.dart';
 import 'package:pilll/features/record/components/pill_sheet/record_page_pill_sheet.dart';
+import 'package:pilll/features/settings/components/rows/critical_alert.dart';
 import 'package:pilll/features/settings/components/rows/reminder_notification_customize_word.dart';
 import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
@@ -98,6 +99,26 @@ void main() {
                   setting: _setting,
                   user: _user,
                 ),
+              ),
+            ),
+          ),
+        );
+      });
+    }
+  });
+
+  group('#CriticalAlert', () {
+    for (final lang in ['ja', 'de', 'ru']) {
+      testWidgets('表示言語が $lang で無料ユーザーの場合の、マナーモードでも通知設定の行', (tester) async {
+        await expectSnapshot(
+          tester,
+          goldenName: 'settings_critical_alert_row_$lang',
+          widget: snapshotApp(
+            lang: lang,
+            overrides: await _overrides(),
+            child: const Scaffold(
+              body: Center(
+                child: CriticalAlert(setting: _setting, isTrial: false, isPremium: false),
               ),
             ),
           ),
