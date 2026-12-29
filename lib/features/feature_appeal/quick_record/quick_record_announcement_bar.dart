@@ -14,17 +14,19 @@ class QuickRecordAnnouncementBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.primary,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      child: GestureDetector(
-        onTap: () {
-          analytics.logEvent(
-            name: 'feature_appeal_bar_tapped',
-            parameters: {'feature_key': 'quick_record', 'feature_type': 'premium'},
-          );
-          Navigator.of(context).push(QuickRecordHelpPageRoute.route());
-        },
+    return GestureDetector(
+      // 余白と文字の無い所を含むバー全域をタップ可能にする
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        analytics.logEvent(
+          name: 'feature_appeal_bar_tapped',
+          parameters: {'feature_key': 'quick_record', 'feature_type': 'premium'},
+        );
+        Navigator.of(context).push(QuickRecordHelpPageRoute.route());
+      },
+      child: Container(
+        color: AppColors.primary,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
