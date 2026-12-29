@@ -24,6 +24,8 @@ void main() {
       durationMenstruation: 0,
       isOnReminder: true,
       timezoneDatabaseName: 'Asia/Tokyo',
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
       pillSheetTypes: [PillSheetType.pillsheet_28_7],
     );
 

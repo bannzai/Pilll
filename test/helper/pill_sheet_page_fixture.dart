@@ -38,6 +38,8 @@ const settingWithoutReminder = Setting(
   durationMenstruation: 4,
   isOnReminder: false,
   timezoneDatabaseName: null,
+  partnerNotificationTime: null,
+  partnerNotificationMessage: null,
 );
 
 /// 広告と課金の案内を出さないプレミアムの利用者

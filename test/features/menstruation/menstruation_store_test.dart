@@ -134,6 +134,8 @@ void main() {
           durationMenstruation: 4,
           reminderTimes: [],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           isOnReminder: true,
         );
 
@@ -220,6 +222,8 @@ void main() {
           durationMenstruation: 3,
           reminderTimes: [],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           isOnReminder: true,
         );
         final menstruations = [
@@ -288,6 +292,8 @@ void main() {
           durationMenstruation: 3,
           reminderTimes: [],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           isOnReminder: true,
         );
         final menstruations = [
@@ -352,6 +358,8 @@ void main() {
           durationMenstruation: 3,
           reminderTimes: [],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           isOnReminder: true,
         );
         final calendarScheduledMenstruationBandModels =
@@ -410,6 +418,8 @@ void main() {
           durationMenstruation: 3,
           reminderTimes: [],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
           isOnReminder: true,
         );
         final menstruations = [

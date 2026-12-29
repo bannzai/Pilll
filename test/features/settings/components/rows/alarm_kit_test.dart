@@ -76,6 +76,8 @@ void main() {
       durationMenstruation: 0,
       isOnReminder: true,
       timezoneDatabaseName: 'Asia/Tokyo',
+      partnerNotificationTime: null,
+      partnerNotificationMessage: null,
       useAlarmKit: false,
     );
 

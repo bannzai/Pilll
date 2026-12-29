@@ -15,6 +15,8 @@ void main() {
       expect(PaywallSource.settingsPremiumIntroductionRow.value,
           'settings_premium_introduction_row');
       expect(PaywallSource.settingsAlarmKitRow.value, 'settings_alarm_kit_row');
+      expect(PaywallSource.settingsPartnerLineNotificationRow.value,
+          'settings_partner_line_notification_row');
       expect(PaywallSource.featureAppealAlarmKit.value,
           'feature_appeal_alarm_kit');
       expect(PaywallSource.specialOfferingBar2.value, 'special_offering_bar2');

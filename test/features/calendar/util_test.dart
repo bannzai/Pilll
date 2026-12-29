@@ -67,6 +67,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(
             scheduledMenstruationDateRanges(pillSheetGroup, setting, [], 2),
@@ -130,6 +132,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           expect(
             scheduledMenstruationDateRanges(pillSheetGroup, setting, [], 2),
@@ -191,6 +195,8 @@ void main() {
           isOnReminder: false,
           reminderTimes: [ReminderTime(hour: 1, minute: 1)],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(
           scheduledMenstruationDateRanges(pillSheetGroup, setting, [], 4),
@@ -272,6 +278,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           assert(
             pillSheetType.dosingPeriod == 21,
@@ -329,6 +337,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           assert(
             pillSheetType.dosingPeriod == 21,
@@ -389,6 +399,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           assert(
             pillSheetType.dosingPeriod == 21,
@@ -448,6 +460,8 @@ void main() {
           isOnReminder: false,
           reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         assert(
           pillSheetType.dosingPeriod == 21,
@@ -528,6 +542,8 @@ void main() {
             isOnReminder: false,
             reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
             timezoneDatabaseName: null,
+            partnerNotificationTime: null,
+            partnerNotificationMessage: null,
           );
           assert(
             pillSheetType.dosingPeriod == 28,
@@ -580,6 +596,8 @@ void main() {
           isOnReminder: false,
           reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         expect(
           scheduledMenstruationDateRanges(pillSheetGroup, setting, [], 3),
@@ -636,6 +654,8 @@ void main() {
           isOnReminder: false,
           reminderTimes: [const ReminderTime(hour: 1, minute: 1)],
           timezoneDatabaseName: null,
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         );
         assert(
           pillSheetType.dosingPeriod == 28,

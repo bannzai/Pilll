@@ -22,6 +22,8 @@ Setting buildSetting({
     durationMenstruation: 4,
     reminderTimes: reminderTimes,
     timezoneDatabaseName: null,
+    partnerNotificationTime: null,
+    partnerNotificationMessage: null,
     isOnReminder: isOnReminder,
     isOnNotifyInNotTakenDuration: isOnNotifyInNotTakenDuration,
   );

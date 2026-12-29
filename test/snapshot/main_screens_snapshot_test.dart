@@ -124,6 +124,8 @@ Future<List<Override>> _overrides() async {
           isOnReminder: true,
           reminderTimes: [ReminderTime(hour: 21, minute: 0)],
           timezoneDatabaseName: 'Asia/Tokyo',
+          partnerNotificationTime: null,
+          partnerNotificationMessage: null,
         ),
       ),
     ),

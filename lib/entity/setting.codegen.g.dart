@@ -31,6 +31,9 @@ _$SettingImpl _$$SettingImplFromJson(Map<String, dynamic> json) => _$SettingImpl
       criticalAlertVolume: (json['criticalAlertVolume'] as num?)?.toDouble() ?? 0.5,
       useAlarmKit: json['useAlarmKit'] as bool? ?? false,
       timezoneDatabaseName: json['timezoneDatabaseName'] as String?,
+      partnerNotificationTime:
+          json['partnerNotificationTime'] == null ? null : ReminderTime.fromJson(json['partnerNotificationTime'] as Map<String, dynamic>),
+      partnerNotificationMessage: json['partnerNotificationMessage'] as String?,
     );
 
 Map<String, dynamic> _$$SettingImplToJson(_$SettingImpl instance) => <String, dynamic>{
@@ -46,6 +49,8 @@ Map<String, dynamic> _$$SettingImplToJson(_$SettingImpl instance) => <String, dy
       'criticalAlertVolume': instance.criticalAlertVolume,
       'useAlarmKit': instance.useAlarmKit,
       'timezoneDatabaseName': instance.timezoneDatabaseName,
+      'partnerNotificationTime': instance.partnerNotificationTime?.toJson(),
+      'partnerNotificationMessage': instance.partnerNotificationMessage,
     };
 
 const _$PillSheetTypeEnumMap = {
