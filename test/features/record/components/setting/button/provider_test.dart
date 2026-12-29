@@ -2930,7 +2930,7 @@ void main() {
                 .thenReturn(DateTime.parse("2027-01-07"));
             final fromRestDuration = RestDuration(
               id: "rest_duration_id",
-              // 「服用をお休みする」で始めたお休みの開始日には時刻が入り、期間の編集画面が返す開始日は0時になる
+              // 開始日が最後の服用日の翌日の時は服用した時刻が入り、期間の編集画面が返す開始日は0時になる
               beginDate: DateTime.parse("2026-12-29 20:52"),
               endDate: DateTime.parse("2027-01-05"),
               createdDate: DateTime.parse("2026-12-29"),
