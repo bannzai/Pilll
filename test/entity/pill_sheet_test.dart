@@ -7731,7 +7731,7 @@ void main() {
       todayRepository = mockTodayRepository;
       when(mockTodayRepository.now()).thenReturn(DateTime.parse("2022-05-10"));
 
-      expect(summarizedRestDuration(restDurations: [], upperDate: today()), 0);
+      expect(summarizedRestDuration(restDurations: [], lowerDate: today(), upperDate: today()), 0);
     });
     test("last restDuration is not ended", () {
       final mockTodayRepository = MockTodayService();
@@ -7748,6 +7748,7 @@ void main() {
       expect(
         summarizedRestDuration(
           restDurations: restDurations,
+          lowerDate: DateTime.parse("2022-05-01"),
           upperDate: today(),
         ),
         3,
@@ -7769,6 +7770,7 @@ void main() {
       expect(
         summarizedRestDuration(
           restDurations: restDurations,
+          lowerDate: DateTime.parse("2022-05-01"),
           upperDate: today(),
         ),
         1,
@@ -7792,6 +7794,7 @@ void main() {
         expect(
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: DateTime.parse("2022-05-01"),
             upperDate: today(),
           ),
           3,
@@ -7813,6 +7816,7 @@ void main() {
         expect(
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: DateTime.parse("2022-05-01"),
             upperDate: today(),
           ),
           3,
@@ -7834,6 +7838,7 @@ void main() {
         expect(
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: DateTime.parse("2022-05-01"),
             upperDate: today(),
           ),
           3,
@@ -7851,6 +7856,7 @@ void main() {
         expect(
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: DateTime.parse("2022-05-01"),
             upperDate: DateTime(2022, 5, 10, 23, 59, 59),
           ),
           3,
@@ -7875,12 +7881,154 @@ void main() {
         expect(
           summarizedRestDuration(
             restDurations: restDurations,
+            lowerDate: DateTime.parse("2022-05-01"),
             upperDate: DateTime.parse("2022-05-10"),
           ),
           5,
         );
       });
     });
+    group("服用お休みの開始日がlowerDateの前後の場合", () {
+      for (final (restDurationBeginDate, expected) in [
+        ("2022-05-06", 3),
+        ("2022-05-07", 3),
+        ("2022-05-08", 2),
+      ]) {
+        for (final endDate in [DateTime.parse("2022-05-10"), null]) {
+          test("境界値テスト：lowerDateが5/7、お休みの開始日が$restDurationBeginDate、終了日が$endDateの時は$expected日を返す", () {
+            expect(
+              summarizedRestDuration(
+                restDurations: [
+                  RestDuration(
+                    id: "rest_duration_id",
+                    beginDate: DateTime.parse(restDurationBeginDate),
+                    createdDate: DateTime.parse(restDurationBeginDate),
+                    endDate: endDate,
+                  ),
+                ],
+                lowerDate: DateTime.parse("2022-05-07"),
+                upperDate: DateTime.parse("2022-05-10"),
+              ),
+              expected,
+            );
+          });
+        }
+      }
+      for (final (endDate, expected) in [
+        ("2022-05-06", 0),
+        ("2022-05-07", 0),
+        ("2022-05-08", 1),
+      ]) {
+        test("境界値テスト：lowerDateが5/7、お休みの開始日が5/4、終了日が$endDateの時は$expected日を返す", () {
+          expect(
+            summarizedRestDuration(
+              restDurations: [
+                RestDuration(
+                  id: "rest_duration_id",
+                  beginDate: DateTime.parse("2022-05-04"),
+                  createdDate: DateTime.parse("2022-05-04"),
+                  endDate: DateTime.parse(endDate),
+                ),
+              ],
+              lowerDate: DateTime.parse("2022-05-07"),
+              upperDate: DateTime.parse("2022-05-10"),
+            ),
+            expected,
+          );
+        });
+      }
+      test("境界値テスト：お休み中でupperDateがlowerDateより前の場合は0日を返す", () {
+        expect(
+          summarizedRestDuration(
+            restDurations: [
+              RestDuration(
+                id: "rest_duration_id",
+                beginDate: DateTime.parse("2022-05-04"),
+                createdDate: DateTime.parse("2022-05-04"),
+              ),
+            ],
+            lowerDate: DateTime.parse("2022-05-07"),
+            upperDate: DateTime.parse("2022-05-06"),
+          ),
+          0,
+        );
+      });
+    });
+  });
+
+  group("服用お休みの開始日がピルシートの開始日の前後の場合", () {
+    /// 2026-12-30に始まる28錠のピルシートを返す。[restDurationBeginDate] から2027-01-02までの服用お休みを1件持つ。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
+    PillSheet pillSheetOf({
+      required String restDurationBeginDate,
+      required bool isV2,
+    }) {
+      final restDurations = [
+        RestDuration(
+          id: "rest_duration_id",
+          beginDate: DateTime.parse(restDurationBeginDate),
+          endDate: DateTime.parse("2027-01-02"),
+          createdDate: DateTime.parse(restDurationBeginDate),
+        ),
+      ];
+      return isV2
+          ? PillSheet.v2(
+              id: "pill_sheet_id",
+              groupIndex: 0,
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: DateTime.parse("2026-12-30"),
+              createdAt: DateTime.parse("2026-12-30"),
+              restDurations: restDurations,
+              pills: Pill.testGenerateAndIterateTo(
+                pillSheetType: PillSheetType.pillsheet_28_0,
+                fromDate: DateTime.parse("2026-12-30"),
+                lastTakenDate: null,
+                pillTakenCount: 2,
+              ),
+            )
+          : PillSheet.v1(
+              id: "pill_sheet_id",
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: DateTime.parse("2026-12-30"),
+              lastTakenDate: null,
+              createdAt: DateTime.parse("2026-12-30"),
+              restDurations: restDurations,
+            );
+    }
+
+    for (final isV2 in [false, true]) {
+      group(isV2 ? "v2" : "v1", () {
+        // resumedPillNumber は、お休みの前に飲む日があった錠の数 + 1
+        for (final (label, restDurationBeginDate, resumedPillNumber, lastPillDate) in [
+          ("前日", "2026-12-29", 1, "2027-01-29"),
+          ("同じ日", "2026-12-30", 1, "2027-01-29"),
+          ("次の日", "2026-12-31", 2, "2027-01-28"),
+        ]) {
+          test("境界値テスト：開始日の$labelに始まったお休みの時、最後の錠の日とestimatedEndTakenDateが同じ日になる", () {
+            final mockTodayRepository = MockTodayService();
+            todayRepository = mockTodayRepository;
+            when(mockTodayRepository.now()).thenReturn(DateTime.parse("2027-01-02"));
+
+            final pillSheet = pillSheetOf(restDurationBeginDate: restDurationBeginDate, isV2: isV2);
+
+            expect(pillSheet.dates.last, DateTime.parse(lastPillDate));
+            expect(pillSheet.estimatedEndTakenDate.date(), DateTime.parse(lastPillDate));
+          });
+
+          test("境界値テスト：開始日の$labelに始まったお休みの時、再開した日と次の日のpillNumberForがdatesの錠の番号と同じになる", () {
+            final mockTodayRepository = MockTodayService();
+            todayRepository = mockTodayRepository;
+            when(mockTodayRepository.now()).thenReturn(DateTime.parse("2027-01-02"));
+
+            final pillSheet = pillSheetOf(restDurationBeginDate: restDurationBeginDate, isV2: isV2);
+
+            expect(pillSheet.dates[resumedPillNumber - 1], DateTime.parse("2027-01-02"));
+            expect(pillSheet.pillNumberFor(targetDate: DateTime.parse("2027-01-02")), resumedPillNumber);
+            expect(pillSheet.dates[resumedPillNumber], DateTime.parse("2027-01-03"));
+            expect(pillSheet.pillNumberFor(targetDate: DateTime.parse("2027-01-03")), resumedPillNumber + 1);
+          });
+        }
+      });
+    }
   });
 
   group("#PillSheetV2", () {
