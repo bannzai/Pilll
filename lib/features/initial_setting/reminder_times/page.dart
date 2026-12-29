@@ -64,7 +64,7 @@ class InitialSettingReminderTimesPage extends HookConsumerWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: List.generate(3, (index) {
-                          return _form(context, store, state, index);
+                          return Flexible(child: _form(context, store, state, index));
                         }),
                       ),
                     ),
@@ -235,20 +235,24 @@ class InitialSettingReminderTimesPage extends HookConsumerWidget {
       padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
       child: Column(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SvgPicture.asset('images/alerm.svg'),
-              Text(
-                L.notificationNumber(index + 1),
-                style: const TextStyle(
-                  fontFamily: FontFamily.japanese,
-                  fontWeight: FontWeight.w300,
-                  fontSize: 14,
-                  color: TextColor.main,
+          // ru・kk 等は「通知」にあたる語が長い。折り返すと 1 語の途中で切れるため、縮めて 1 行に収める
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SvgPicture.asset('images/alerm.svg'),
+                Text(
+                  L.notificationNumber(index + 1),
+                  style: const TextStyle(
+                    fontFamily: FontFamily.japanese,
+                    fontWeight: FontWeight.w300,
+                    fontSize: 14,
+                    color: TextColor.main,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(height: 8),
           GestureDetector(

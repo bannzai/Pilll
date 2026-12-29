@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+import 'package:pilll/components/organisms/pill_mark/pill_mark.dart';
+import 'package:pilll/components/organisms/pill_mark/pill_mark_line.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_layout.dart';
 import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_weekday_line.dart';
 import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/provider/database.dart';
@@ -85,8 +89,7 @@ void main() {
               findsWidgets,
               reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
             );
-          } else if (pillNumberInPillSheet <
-              pillNumberForFromMenstruation + durationMenstruation) {
+          } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
             expect(
               find.byWidgetPredicate(
                 (widget) => widget is MenstruationPillNumber,
@@ -159,8 +162,7 @@ void main() {
               findsWidgets,
               reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
             );
-          } else if (pillNumberInPillSheet <
-              pillNumberForFromMenstruation + durationMenstruation) {
+          } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
             expect(
               find.byWidgetPredicate((widget) => widget is PlainPillNumber),
               findsWidgets,
@@ -230,8 +232,7 @@ void main() {
                 findsWidgets,
                 reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
               );
-            } else if (pillNumberInPillSheet <
-                pillNumberForFromMenstruation + durationMenstruation) {
+            } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
               expect(
                 find.byWidgetPredicate((widget) => widget is PlainPillNumber),
                 findsWidgets,
@@ -303,8 +304,7 @@ void main() {
               findsWidgets,
               reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
             );
-          } else if (pillNumberInPillSheet <
-              pillNumberForFromMenstruation + durationMenstruation) {
+          } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
             expect(
               find.byWidgetPredicate(
                 (widget) => widget is MenstruationPillNumber,
@@ -376,8 +376,7 @@ void main() {
                 findsWidgets,
                 reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
               );
-            } else if (pillNumberInPillSheet <
-                pillNumberForFromMenstruation + durationMenstruation) {
+            } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
               expect(
                 find.byWidgetPredicate((widget) => widget is PlainPillNumber),
                 findsWidgets,
@@ -448,8 +447,7 @@ void main() {
                 findsWidgets,
                 reason: "pillNumberInPillSheet: $pillNumberInPillSheet",
               );
-            } else if (pillNumberInPillSheet <
-                pillNumberForFromMenstruation + durationMenstruation) {
+            } else if (pillNumberInPillSheet < pillNumberForFromMenstruation + durationMenstruation) {
               expect(
                 find.byWidgetPredicate((widget) => widget is PlainPillNumber),
                 findsWidgets,
@@ -920,8 +918,7 @@ void main() {
       ("前日", DateTime(2022, 3, 7)),
       ("同じ日", DateTime(2022, 3, 8)),
     ]) {
-      testWidgets("境界値テスト：ピルシートの開始日の$labelに始まったお休みがある時、曜日の行は開始日からのお休みの日数だけずれた木曜日から始まる",
-          (tester) async {
+      testWidgets("境界値テスト：ピルシートの開始日の$labelに始まったお休みがある時、曜日の行は開始日からのお休みの日数だけずれた木曜日から始まる", (tester) async {
         final pillSheet = PillSheet.v1(
           id: "pill_sheet_id",
           typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
@@ -966,13 +963,79 @@ void main() {
         await tester.pump();
 
         expect(
-          tester
-              .widget<PillSheetViewWeekdayLine>(
-                  find.byType(PillSheetViewWeekdayLine))
-              .firstWeekday,
+          tester.widget<PillSheetViewWeekdayLine>(find.byType(PillSheetViewWeekdayLine)).firstWeekday,
           Weekday.Thursday,
         );
       });
     }
+
+    testWidgets("表示言語が hu で日付表示の場合、月日が 1 行に収まり、同じ段のピルの丸の高さが揃う", (tester) async {
+      // 今日を含むピルシートでないと、記録画面のピルシートは描けない
+      final mockTodayRepository = MockTodayService();
+      when(mockTodayRepository.now()).thenReturn(DateTime(2021, 12, 20));
+      todayRepository = mockTodayRepository;
+      await initializeDateFormatting('hu');
+      final originalLocale = Intl.defaultLocale;
+      addTearDown(() => Intl.defaultLocale = originalLocale);
+      Intl.defaultLocale = 'hu';
+      tester.view.physicalSize = const Size(402, 874);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      // 1 桁と 2 桁の日 (12/31 と 1/1 等) が同じ段に並ぶ期間
+      final pillSheet = PillSheet.v1(
+        id: "sheet_id",
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: DateTime(2021, 12, 10),
+        lastTakenDate: null,
+        createdAt: DateTime(2021, 12, 10),
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+          ],
+          child: MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: RecordPagePillSheet(
+                  pillSheetGroup: PillSheetGroup(
+                    id: "group_id",
+                    pillSheetIDs: ["sheet_id"],
+                    pillSheets: [pillSheet],
+                    createdAt: DateTime(2021, 12, 10),
+                    pillSheetAppearanceMode: PillSheetAppearanceMode.date,
+                  ),
+                  pillSheet: pillSheet,
+                  setting: settingWithoutReminder,
+                  user: premiumUser,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text("12. 29."), findsOneWidget);
+      for (final pillNumberType in [PlainPillNumber, MenstruationPillNumber]) {
+        final dateTexts = find.descendant(of: find.byType(pillNumberType), matching: find.byType(Text));
+        expect(dateTexts, findsWidgets);
+        for (final dateText in dateTexts.evaluate()) {
+          // 文字の大きさは 12 で、2 行に折り返すと 24 以上になる
+          expect(tester.getSize(find.byWidget(dateText.widget)).height, lessThan(24));
+        }
+      }
+      final sheet = tester.getRect(find.byType(PillSheetViewLayout));
+      for (final line in find.byType(PillMarkLine).evaluate()) {
+        final pillMarkRects = tester.widgetList(find.descendant(of: find.byWidget(line.widget), matching: find.byType(PillMark))).map(
+              (pillMark) => tester.getRect(find.byWidget(pillMark)),
+            );
+        expect(pillMarkRects.map((rect) => rect.bottom).toSet(), hasLength(1));
+        expect(pillMarkRects.first.bottom, lessThanOrEqualTo(sheet.bottom));
+      }
+    });
   });
 }
