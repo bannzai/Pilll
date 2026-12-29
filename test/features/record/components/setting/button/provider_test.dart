@@ -589,7 +589,6 @@ void main() {
         batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
       );
       await endRestDuration.call(
-        activePillSheet: pillSheet,
         pillSheetGroup: pillSheetGroup,
         restDuration: notYetEndRestDuration,
       );
@@ -707,7 +706,6 @@ void main() {
         batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
       );
       await endRestDuration.call(
-        activePillSheet: pillSheets[0],
         pillSheetGroup: pillSheetGroup,
         restDuration: notYetEndRestDuration,
       );
@@ -803,7 +801,6 @@ void main() {
         batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
       );
       await endRestDuration.call(
-        activePillSheet: pillSheets[0],
         pillSheetGroup: pillSheetGroup,
         restDuration: plannedRestDuration,
       );
@@ -900,7 +897,6 @@ void main() {
           batchSetPillSheetGroup: batchSetPillSheetGroup,
           batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
         ).call(
-          activePillSheet: pillSheetGroup.activePillSheet!,
           pillSheetGroup: pillSheetGroup,
           restDuration: restDuration,
         );
@@ -998,6 +994,59 @@ void main() {
           });
         });
       }
+    });
+
+    test("渡した服用お休みがどのピルシートにも無い時は、保存せずにエラーになる", () async {
+      final mockTodayRepository = MockTodayService();
+      todayRepository = mockTodayRepository;
+      when(mockTodayRepository.now()).thenReturn(DateTime.parse("2026-12-29"));
+
+      final batchFactory = MockBatchFactory();
+      final batch = MockWriteBatch();
+      when(batchFactory.batch()).thenReturn(batch);
+      final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+      final batchSetPillSheetModifiedHistory =
+          MockBatchSetPillSheetModifiedHistory();
+      final finishedRestDuration = RestDuration(
+        id: "finished_rest_duration_id",
+        beginDate: DateTime.parse("2026-12-26"),
+        endDate: DateTime.parse("2026-12-28"),
+        createdDate: DateTime.parse("2026-12-26"),
+      );
+
+      await expectLater(
+        EndRestDuration(
+          batchFactory: batchFactory,
+          batchSetPillSheetGroup: batchSetPillSheetGroup,
+          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+        ).call(
+          pillSheetGroup: PillSheetGroup(
+            id: "group_id",
+            pillSheetIDs: ["pill_sheet_id_1"],
+            pillSheets: [
+              PillSheet.v1(
+                id: "pill_sheet_id_1",
+                typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                beginDate: DateTime.parse("2026-12-20"),
+                lastTakenDate: DateTime.parse("2026-12-25"),
+                createdAt: DateTime.parse("2026-12-20"),
+                restDurations: [finishedRestDuration],
+              ),
+            ],
+            createdAt: DateTime.parse("2026-12-20"),
+          ),
+          restDuration: RestDuration(
+            id: "rest_duration_id",
+            beginDate: DateTime.parse("2026-12-28"),
+            endDate: null,
+            createdDate: DateTime.parse("2026-12-28"),
+          ),
+        ),
+        throwsA(isA<AssertionError>()),
+      );
+      verifyNever(batchSetPillSheetGroup(any, any));
+      verifyNever(batchSetPillSheetModifiedHistory(any, any));
+      verifyNever(batch.commit());
     });
   });
 

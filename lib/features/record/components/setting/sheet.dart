@@ -71,7 +71,6 @@ class PillSheetSettingSheet extends HookConsumerWidget {
             else
               EndManualRestDuration(
                 restDuration: restDuration,
-                activePillSheet: activePillSheet,
                 pillSheetGroup: pillSheetGroup,
                 setting: setting,
               ),

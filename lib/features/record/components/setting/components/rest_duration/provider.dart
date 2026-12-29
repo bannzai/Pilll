@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
@@ -115,26 +116,33 @@ class EndRestDuration {
     required this.batchSetPillSheetModifiedHistory,
   });
 
+  /// [pillSheetGroup] が持つ服用お休み [restDuration] を今日で終了して保存し、保存後のピルシートグループを返す
+  /// [restDuration] を持つピルシートより後のピルシートの beginDate は、終了後の日程に合わせて詰め直す
+  /// [restDuration] を持つピルシートが無い時は、何も保存せず [AssertionError] を投げる
   Future<PillSheetGroup> call({
     required RestDuration restDuration,
-    required PillSheet activePillSheet,
     required PillSheetGroup pillSheetGroup,
   }) async {
+    // 今日を含むピルシートと、終了する服用お休みを持つピルシートは別になり得る https://github.com/bannzai/Pilll/issues/2327
+    final restDurationPillSheet = pillSheetGroup.pillSheets.firstWhereOrNull(
+      (pillSheet) => pillSheet.restDurations.contains(restDuration),
+    );
+    if (restDurationPillSheet == null) {
+      throw AssertionError('restDurationPillSheet is not found');
+    }
+
     final batch = batchFactory.batch();
     final updatedRestDuration = restDuration.copyWith(endDate: now());
-    final updatedPillSheet = activePillSheet.copyWith(
-      restDurations: [...activePillSheet.restDurations]..replaceRange(
-          activePillSheet.restDurations.length - 1,
-          activePillSheet.restDurations.length,
-          [updatedRestDuration],
-        ),
-    );
     final updatedPillSheets = <PillSheet>[];
     for (final pillSheet in pillSheetGroup.pillSheets) {
-      if (pillSheet.id == activePillSheet.id) {
-        updatedPillSheets.add(updatedPillSheet);
-      } else if (pillSheet.groupIndex > activePillSheet.groupIndex) {
-        // activePillSheetよりも後のピルシートで、前のピルシートのbeginDateが更新され、estimatedEndTakenDateが変わっている場合も考慮する必要があるのでupdatedPillSheetsから1つ前のピルシートにアクセスする
+      if (pillSheet.id == restDurationPillSheet.id) {
+        updatedPillSheets.add(
+          pillSheet.copyWith(
+            restDurations: pillSheet.restDurations.map((e) => e == restDuration ? updatedRestDuration : e).toList(),
+          ),
+        );
+      } else if (pillSheet.groupIndex > restDurationPillSheet.groupIndex) {
+        // restDurationPillSheetよりも後のピルシートで、前のピルシートのbeginDateが更新され、estimatedEndTakenDateが変わっている場合も考慮する必要があるのでupdatedPillSheetsから1つ前のピルシートにアクセスする
         final beforeUpdatedPillSheet = updatedPillSheets[pillSheet.groupIndex - 1];
         updatedPillSheets.add(
           pillSheet.copyWith(
