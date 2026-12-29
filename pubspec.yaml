@@ -77,6 +77,9 @@ dependencies:
   path_provider: ^2.1.4
   flutter_timezone: ^4.1.0
   firebase_app_check: ^0.4.9
+  local_auth: ^3.0.4
+  local_auth_android: ^2.4.0
+  local_auth_darwin: ^2.2.0
 
 dev_dependencies:
   firebase_core_platform_interface: ^8.1.1

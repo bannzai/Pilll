@@ -2238,6 +2238,34 @@
   "@startWeekOnMonday": {
     "description": "設定画面の「その他」にあるスイッチのラベルです。ON にすると、カレンダーと生理タブの週の行が日曜日ではなく月曜日から始まります。"
   },
+  "appLock": "アプリをロックする",
+  "@appLock": {
+    "description": "設定画面の「その他」にあるスイッチのラベルです。ON にすると、Pilll を開く時とほかのアプリから戻った時に、端末の本人確認 (顔認証・指紋認証・パスコード等) を求めます。"
+  },
+  "appLockDescription": "Pilllを開くときに、端末の顔認証・指紋認証やパスコードで本人確認をします",
+  "@appLockDescription": {
+    "description": "設定画面の「アプリをロックする」スイッチの下に出す説明文です。パスコードは端末 (スマートフォン) 自体のもので、Pilll 専用のものではありません。"
+  },
+  "appLockScreenMessage": "Pilllはロックされています",
+  "@appLockScreenMessage": {
+    "description": "アプリのロックが有効な時に、本人確認が通るまで記録の代わりに出す画面の文です。"
+  },
+  "appLockUnlock": "ロックを解除",
+  "@appLockUnlock": {
+    "description": "アプリのロックの画面で、端末の本人確認を始めるボタンの文言です。"
+  },
+  "appLockAuthenticationTitle": "本人確認",
+  "@appLockAuthenticationTitle": {
+    "description": "Android の本人確認のダイアログ (OS が出す指紋認証等の画面) の題です。"
+  },
+  "appLockAuthenticationReason": "利用者ご本人であることを確認します",
+  "@appLockAuthenticationReason": {
+    "description": "OS の本人確認のダイアログに出す理由の文です。ロックを有効にする時と、ロックを解除する時の両方で使うため、「ロックするため」「解除するため」のような目的は書きません。"
+  },
+  "appLockUnavailable": "端末に画面ロックが設定されていません。端末の設定で顔認証・指紋認証またはパスコードを設定してから、もう一度お試しください",
+  "@appLockUnavailable": {
+    "description": "端末に本人確認の方法が 1 つも設定されていないため、アプリのロックを有効にする操作やロックの解除ができない時に出す文です。"
+  },
   "shareWithFriends": "友達に教える",
   "@shareWithFriends": {
     "description": "アプリを友達に紹介・推薦する機能で使用されるテキストです。ユーザーがPilllアプリを他の人に勧める際のボタンやメニュー項目として表示されます。"

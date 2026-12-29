@@ -59,11 +59,15 @@ class FakeAnalytics extends Fake implements Analytics {
 }
 
 class FakeErrorLogger extends Fake implements ErrorLogger {
+  /// 記録された例外 (記録された順)
+  final recordedErrors = <Object?>[];
+
   @override
   void log(String message) {}
 
   @override
-  void recordError(exception, StackTrace? stack) {}
+  void recordError(exception, StackTrace? stack) =>
+      recordedErrors.add(exception);
 }
 
 /// RevenueCat の Package のうち、商品だけを差し替えた Fake

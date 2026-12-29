@@ -5,6 +5,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/settings/components/rows/alarm_kit.dart';
+import 'package:pilll/features/settings/components/rows/app_lock.dart';
 import 'package:pilll/features/settings/components/rows/critical_alert.dart';
 import 'package:pilll/features/settings/components/rows/debug_row.dart';
 import 'package:pilll/features/settings/components/rows/end_trial_for_debug.dart';
@@ -271,6 +272,8 @@ class SettingPageBody extends StatelessWidget {
                           text: L.others,
                           children: [
                             const FirstWeekdayRow(),
+                            _separator(),
+                            const AppLockRow(),
                             _separator(),
                             ListTile(
                               title: Text(
