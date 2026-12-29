@@ -252,7 +252,7 @@ class ChangeRestDuration {
 
 /// 服用お休み期間 [fromRestDuration] を [toRestDuration] に変えた時の、保存後のピルシートグループを返す。
 /// [ChangeRestDuration] が保存する内容と、保存する前に見せる確認の表示 (RestDurationRangeEditSheet) が同じ計算になるよう、保存処理から分けている。
-/// 他の服用お休み期間と重なる時は [AlertError]、変更前後の期間が当てはまるピルシートが無い時は [AssertionError] を投げる
+/// 他の服用お休み期間と重なる時は [AlertError]、[fromRestDuration] を持つピルシートか、[toRestDuration] が当てはまるピルシートが無い時は [AssertionError] を投げる
 PillSheetGroup changedRestDurationPillSheetGroup({
   required RestDuration fromRestDuration,
   required RestDuration toRestDuration,
@@ -266,22 +266,15 @@ PillSheetGroup changedRestDurationPillSheetGroup({
   )) {
     throw AlertError(L.pausePeriodOverlapsOther);
   }
-  final fromRestDurationPillSheetIndex = pillSheetGroup.pillSheets.indexWhere(
-    (e) => _hasRestDuration(e, fromRestDuration),
+  // 変更元の服用お休みの開始日が期間に入るピルシートと、変更元の服用お休みを持つピルシートは別になり得る https://github.com/bannzai/Pilll/issues/2336
+  final fromRestDurationPillSheet = pillSheetGroup.pillSheets.firstWhereOrNull(
+    (pillSheet) => pillSheet.restDurations.contains(fromRestDuration),
   );
-  if (fromRestDurationPillSheetIndex == -1) {
-    throw AssertionError('fromRestDurationPillSheetIndex is not found');
-  }
-  final fromRestDurationPillSheet = pillSheetGroup.pillSheets[fromRestDurationPillSheetIndex];
-  if (fromRestDurationPillSheet.restDurations.isEmpty) {
-    throw AssertionError('fromRestDurationPillSheet.restDurations is empty');
-  }
-  final fromRestDurationIndex = fromRestDurationPillSheet.restDurations.indexOf(fromRestDuration);
-  if (fromRestDurationIndex == -1) {
-    throw AssertionError('fromRestDurationIndex is not found');
+  if (fromRestDurationPillSheet == null) {
+    throw AssertionError('fromRestDurationPillSheet is not found');
   }
   final updatedFromRestDurationPillSheet = fromRestDurationPillSheet.copyWith(
-    restDurations: [...fromRestDurationPillSheet.restDurations]..removeAt(fromRestDurationIndex),
+    restDurations: [...fromRestDurationPillSheet.restDurations]..remove(fromRestDuration),
   );
 
   final toRestDurationPillSheetIndex = pillSheetGroup.pillSheets.indexWhere(
