@@ -5,6 +5,7 @@ import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
+import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -109,7 +110,6 @@ class FutureScheduleHelpPage extends ConsumerWidget {
     final weekStart = today.subtract(Duration(days: todayWeekday));
     // 明日が同じ週内に収まる場合のみ表示 (土曜日の場合 tomorrowWeekday=7 となり範囲外)。
     final tomorrowWeekday = todayWeekday + 1;
-    const dayLabels = ['日', '月', '火', '水', '木', '金', '土'];
 
     return Container(
       clipBehavior: Clip.none,
@@ -128,13 +128,17 @@ class FutureScheduleHelpPage extends ConsumerWidget {
                 SizedBox(
                   width: 36,
                   child: Center(
-                    child: Text(
-                      dayLabels[i],
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontFamily: FontFamily.japanese,
-                        fontWeight: FontWeight.w600,
-                        color: i == 0 ? Colors.red.shade300 : (i == 6 ? Colors.blue.shade300 : TextColor.darkGray),
+                    // 曜日の略記が幅に収まらない言語でも 1 行のまま出すため、縮小する
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        Weekday.values[i].weekdayString(),
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontFamily: FontFamily.japanese,
+                          fontWeight: FontWeight.w600,
+                          color: i == 0 ? Colors.red.shade300 : (i == 6 ? Colors.blue.shade300 : TextColor.darkGray),
+                        ),
                       ),
                     ),
                   ),
