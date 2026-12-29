@@ -10,14 +10,12 @@ import 'package:pilll/utils/local_notification.dart';
 
 class EndManualRestDuration extends HookConsumerWidget {
   final RestDuration restDuration;
-  final PillSheet activePillSheet;
   final PillSheetGroup pillSheetGroup;
   final Setting setting;
 
   const EndManualRestDuration({
     super.key,
     required this.restDuration,
-    required this.activePillSheet,
     required this.pillSheetGroup,
     required this.setting,
   });
@@ -48,7 +46,6 @@ class EndManualRestDuration extends HookConsumerWidget {
         try {
           final endedRestDurationPillSheetGroup = await endRestDuration(
             restDuration: restDuration,
-            activePillSheet: activePillSheet,
             pillSheetGroup: pillSheetGroup,
           );
           await registerReminderLocalNotification();
