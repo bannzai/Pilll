@@ -71,6 +71,10 @@ void main() {
         tester.widget<GestureDetector>(barGestureDetector).behavior,
         HitTestBehavior.opaque,
       );
+      expect(
+        tester.widget<GestureDetector>(barGestureDetector).onTap,
+        isNotNull,
+      );
     });
   });
 }
