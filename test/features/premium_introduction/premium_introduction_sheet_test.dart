@@ -30,6 +30,8 @@ class _MonthlyFakeProduct extends Fake implements StoreProduct {
   String get priceString => "";
   @override
   double get price => 300;
+  @override
+  String get currencyCode => 'JPY';
 }
 
 class _MonthlyFakePackage extends Fake implements Package {
@@ -44,6 +46,8 @@ class _AnnualFakeProduct extends Fake implements StoreProduct {
   String get priceString => "";
   @override
   double get price => 3600;
+  @override
+  String get currencyCode => 'JPY';
 }
 
 class _AnnualFakePackage extends Fake implements Package {
