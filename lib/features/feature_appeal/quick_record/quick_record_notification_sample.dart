@@ -18,11 +18,8 @@ class QuickRecordNotificationSample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (L.localeName == 'ja') {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.asset(
-          Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif',
-        ),
+      return Image.asset(
+        Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif',
       );
     }
 

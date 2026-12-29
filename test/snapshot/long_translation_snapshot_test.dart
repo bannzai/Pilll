@@ -50,9 +50,10 @@ void main() {
   });
 
   group('#IntiialSettingPremiumTrialStartPage', () {
-    for (final lang in ['ja', 'ru', 'kk']) {
+    for (final lang in ['ja', 'en', 'ru', 'kk']) {
       testWidgets('表示言語が $lang の場合の、初期設定の開始画面', (tester) async {
-        await _loadQuickRecordImage(tester);
+        // 日本語以外の画面には GIF が出ない
+        if (lang == 'ja') await _loadQuickRecordImage(tester);
         await expectSnapshot(
           tester,
           goldenName: 'initial_setting_premium_trial_$lang',
@@ -150,7 +151,7 @@ Future<List<Override>> _overrides() async {
   ];
 }
 
-/// 開始画面の紹介画像 (GIF) を画像のキャッシュに載せる。載せずに撮ると、最初のテストでは読み込みが撮影に間に合わず、高さ 0 で撮れる。
+/// 日本語の開始画面の紹介画像 (GIF) を画像のキャッシュに載せる。載せずに撮ると、最初のテストでは読み込みが撮影に間に合わず、高さ 0 で撮れる。
 ///
 /// GIF の最初のコマは pump した時に渡されるため、precacheImage を runAsync の中で待つと終わらない。読み込みと pump を交互に行う
 Future<void> _loadQuickRecordImage(WidgetTester tester) async {

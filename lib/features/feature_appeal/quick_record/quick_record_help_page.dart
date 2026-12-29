@@ -67,7 +67,10 @@ class QuickRecordHelpPage extends ConsumerWidget {
               const SizedBox(height: 8),
               _featureCard(icon: Icons.workspace_premium, text: L.quickRecordFeatureAppealPoint3),
               const SizedBox(height: 24),
-              const QuickRecordNotificationSample(),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: const QuickRecordNotificationSample(),
+              ),
               const SizedBox(height: 28),
               Text(
                 L.featureAppealLocationLabel,

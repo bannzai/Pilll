@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/features/feature_appeal/quick_record/quick_record_notification_sample.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
@@ -88,9 +87,7 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
                               clipBehavior: Clip.none,
                               alignment: AlignmentDirectional.topEnd,
                               children: [
-                                Image.asset(
-                                  Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif',
-                                ),
+                                const QuickRecordNotificationSample(),
                                 const Positioned(
                                   right: -27,
                                   top: -27,

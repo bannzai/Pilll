@@ -92,5 +92,29 @@ void main() {
         isNot(contains(endsWith('-quick-record.gif'))),
       );
     });
+
+    testWidgets('日本語では GIF が角を丸く切り抜かれて出る', (tester) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: helpPageProviderOverrides(),
+          child: const MaterialApp(home: QuickRecordHelpPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<ClipRRect>(
+              find.ancestor(
+                of: find.byWidgetPredicate(
+                  (widget) => widget is Image && (widget.image as AssetImage).assetName.endsWith('-quick-record.gif'),
+                ),
+                matching: find.byType(ClipRRect),
+              ),
+            )
+            .borderRadius,
+        BorderRadius.circular(12),
+      );
+    });
   });
 }
