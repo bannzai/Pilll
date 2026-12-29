@@ -970,7 +970,10 @@ void main() {
     }
 
     testWidgets("表示言語が hu で日付表示の場合、月日が 1 行に収まり、同じ段のピルの丸の高さが揃う", (tester) async {
-      await setUpPillSheetPageTest();
+      // 今日を含むピルシートでないと、記録画面のピルシートは描けない
+      final mockTodayRepository = MockTodayService();
+      when(mockTodayRepository.now()).thenReturn(DateTime(2021, 12, 20));
+      todayRepository = mockTodayRepository;
       await initializeDateFormatting('hu');
       final originalLocale = Intl.defaultLocale;
       addTearDown(() => Intl.defaultLocale = originalLocale);

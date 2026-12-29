@@ -52,14 +52,7 @@ void main() {
   group('#IntiialSettingPremiumTrialStartPage', () {
     for (final lang in ['ja', 'ru', 'kk']) {
       testWidgets('表示言語が $lang の場合の、初期設定の開始画面', (tester) async {
-        // 紹介画像 (GIF) は最初のテストで読み込みが撮影に間に合わず、高さ 0 で撮れるため、先に読み込んでおく
-        await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(
-          () => precacheImage(
-            AssetImage(Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif'),
-            tester.element(find.byType(SizedBox)),
-          ),
-        );
+        await _loadQuickRecordImage(tester);
         await expectSnapshot(
           tester,
           goldenName: 'initial_setting_premium_trial_$lang',
@@ -155,4 +148,17 @@ Future<List<Override>> _overrides() async {
     remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
     userProvider.overrideWith((ref) => Stream.value(_user)),
   ];
+}
+
+/// 開始画面の紹介画像 (GIF) を画像のキャッシュに載せる。載せずに撮ると、最初のテストでは読み込みが撮影に間に合わず、高さ 0 で撮れる。
+///
+/// GIF の最初のコマは pump した時に渡されるため、precacheImage を runAsync の中で待つと終わらない。読み込みと pump を交互に行う
+Future<void> _loadQuickRecordImage(WidgetTester tester) async {
+  await tester.pumpWidget(Image.asset(Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif'));
+  // 100 回 (実時間で 5 秒) は、読み込めない時にテストを止めないための上限。expectSnapshot が画像を待つ 100ms より十分に長い
+  for (var i = 0; i < 100 && tester.widget<RawImage>(find.byType(RawImage)).image == null; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+  }
+  expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
 }
