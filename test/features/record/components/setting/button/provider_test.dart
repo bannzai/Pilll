@@ -996,6 +996,85 @@ void main() {
       }
     });
 
+    for (final isV2 in [false, true]) {
+      test("${isV2 ? "v2" : "v1"}: 同じピルシートに終了済みの服用お休みもある時、渡した服用お休みだけに終了日が入る",
+          () async {
+        final mockTodayRepository = MockTodayService();
+        todayRepository = mockTodayRepository;
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2026-12-29"));
+
+        final batchFactory = MockBatchFactory();
+        when(batchFactory.batch()).thenReturn(MockWriteBatch());
+        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+        when(batchSetPillSheetGroup(any, any)).thenAnswer((invocation) =>
+            invocation.positionalArguments[1] as PillSheetGroup);
+        final batchSetPillSheetModifiedHistory =
+            MockBatchSetPillSheetModifiedHistory();
+        when(batchSetPillSheetModifiedHistory(any, any)).thenReturn(null);
+
+        final beginDate = DateTime.parse("2026-12-10");
+        final lastTakenDate = DateTime.parse("2026-12-26");
+        final restDurations = [
+          RestDuration(
+            id: "finished_rest_duration_id",
+            beginDate: DateTime.parse("2026-12-15"),
+            endDate: DateTime.parse("2026-12-17"),
+            createdDate: DateTime.parse("2026-12-15"),
+          ),
+          RestDuration(
+            id: "rest_duration_id",
+            beginDate: DateTime.parse("2026-12-27"),
+            endDate: null,
+            createdDate: DateTime.parse("2026-12-27"),
+          ),
+        ];
+
+        final updatedPillSheetGroup = await EndRestDuration(
+          batchFactory: batchFactory,
+          batchSetPillSheetGroup: batchSetPillSheetGroup,
+          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+        ).call(
+          pillSheetGroup: PillSheetGroup(
+            id: "group_id",
+            pillSheetIDs: ["pill_sheet_id_1"],
+            pillSheets: [
+              if (isV2)
+                PillSheet.v2(
+                  id: "pill_sheet_id_1",
+                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                  beginDate: beginDate,
+                  createdAt: beginDate,
+                  restDurations: restDurations,
+                  pills: Pill.testGenerateAndIterateTo(
+                    pillSheetType: PillSheetType.pillsheet_28_0,
+                    fromDate: beginDate,
+                    lastTakenDate: lastTakenDate,
+                    pillTakenCount: 2,
+                  ),
+                )
+              else
+                PillSheet.v1(
+                  id: "pill_sheet_id_1",
+                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                  beginDate: beginDate,
+                  lastTakenDate: lastTakenDate,
+                  createdAt: beginDate,
+                  restDurations: restDurations,
+                ),
+            ],
+            createdAt: beginDate,
+          ),
+          restDuration: restDurations[1],
+        );
+
+        expect(updatedPillSheetGroup.pillSheets.single.restDurations, [
+          restDurations[0],
+          restDurations[1].copyWith(endDate: DateTime.parse("2026-12-29")),
+        ]);
+      });
+    }
+
     test("渡した服用お休みがどのピルシートにも無い時は、保存せずにエラーになる", () async {
       final mockTodayRepository = MockTodayService();
       todayRepository = mockTodayRepository;
@@ -1007,12 +1086,6 @@ void main() {
       final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
       final batchSetPillSheetModifiedHistory =
           MockBatchSetPillSheetModifiedHistory();
-      final finishedRestDuration = RestDuration(
-        id: "finished_rest_duration_id",
-        beginDate: DateTime.parse("2026-12-26"),
-        endDate: DateTime.parse("2026-12-28"),
-        createdDate: DateTime.parse("2026-12-26"),
-      );
 
       await expectLater(
         EndRestDuration(
@@ -1030,7 +1103,14 @@ void main() {
                 beginDate: DateTime.parse("2026-12-20"),
                 lastTakenDate: DateTime.parse("2026-12-25"),
                 createdAt: DateTime.parse("2026-12-20"),
-                restDurations: [finishedRestDuration],
+                restDurations: [
+                  RestDuration(
+                    id: "finished_rest_duration_id",
+                    beginDate: DateTime.parse("2026-12-26"),
+                    endDate: DateTime.parse("2026-12-28"),
+                    createdDate: DateTime.parse("2026-12-26"),
+                  ),
+                ],
               ),
             ],
             createdAt: DateTime.parse("2026-12-20"),
