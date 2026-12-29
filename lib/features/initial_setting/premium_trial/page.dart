@@ -59,7 +59,7 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
                           color: AppColors.mat,
                           alignment: Alignment.center,
                           // 紹介画像は幅いっぱいに広がるため、iPhone Duo の内側ディスプレイ (約 950pt 幅) では
-                          // 画像が縦に伸びて下のボタンが画面外へ押し出される。既存の iPhone で最も広い幅 (iPhone 17 Pro Max の 440pt) を
+                          // 画像が縦に伸びて説明が画面に収まらなくなる。既存の iPhone で最も広い幅 (iPhone 17 Pro Max の 440pt) を
                           // 上限にして、既存の iPhone の表示を変えずに広い画面では中央に収める
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 440),
