@@ -79,6 +79,8 @@ class FakeRevenueCatPackage extends Fake implements Package {
 
 /// ストアの商品のうち、価格と通貨だけを差し替えた Fake
 class FakeStoreProduct extends Fake implements StoreProduct {
+  /// 既定値は、価格の表示を検証しないテストのための値。
+  /// fakePriceString は画面に余計な文字を出さないための空文字、fakeCurrencyCode は、テストの表示言語の多くが日本語なのでそれに合う円にしている
   FakeStoreProduct({this.fakePrice, this.fakePriceString = '', this.fakeCurrencyCode = 'JPY'});
 
   /// 商品の価格の数値。省略すると読むたびに変わる乱数を返す
