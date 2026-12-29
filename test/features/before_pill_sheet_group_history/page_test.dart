@@ -11,6 +11,7 @@ import 'package:pilll/provider/user.dart';
 
 import '../../helper/iphone_duo.dart';
 import '../../helper/mock.mocks.dart';
+import '../../helper/fake.dart';
 import '../../helper/pill_sheet_page_fixture.dart';
 
 void main() {
@@ -25,6 +26,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
             userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+            customerInfoProviderOverride(premiumCustomerInfo),
             settingProvider
                 .overrideWith((ref) => Stream.value(settingWithoutReminder)),
             beforePillSheetGroupProvider
@@ -63,6 +65,7 @@ void main() {
         ProviderScope(
           overrides: [
             userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+            customerInfoProviderOverride(premiumCustomerInfo),
             settingProvider
                 .overrideWith((ref) => Stream.value(settingWithoutReminder)),
             beforePillSheetGroupProvider.overrideWith((ref) async => null),
@@ -87,6 +90,7 @@ void main() {
           overrides: [
             databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
             userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+            customerInfoProviderOverride(premiumCustomerInfo),
             settingProvider
                 .overrideWith((ref) => Stream.value(settingWithoutReminder)),
             beforePillSheetGroupProvider
