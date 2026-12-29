@@ -127,6 +127,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
+      // 見出しの文字サイズは 20 で、2 行以上に折り返すと高さが 40 以上になる
+      expect(tester.getSize(find.text(L.medicationHistory)).height,
+          greaterThanOrEqualTo(40));
       // 16 はカードの中身の右の余白
       expect(
         tester.getRect(find.byType(PremiumBadge)).right,
