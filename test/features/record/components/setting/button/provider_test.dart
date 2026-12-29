@@ -21,6 +21,70 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     SharedPreferences.setMockInitialValues({});
   });
+
+  /// 1枚目に終了済みの服用お休み (12/26 - 12/29)、2枚目に [restDuration] を持つ、28錠3枚のピルシートグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
+  PillSheetGroup pillSheetGroupOf({
+    required RestDuration restDuration,
+    required String? finishedRestDurationID,
+    required DateTime thirdPillSheetBeginDate,
+    required bool isV2,
+  }) {
+    final beginDates = [
+      DateTime.parse("2026-11-29"),
+      DateTime.parse("2026-12-30"),
+      thirdPillSheetBeginDate,
+    ];
+    final restDurationsByPillSheet = [
+      [
+        RestDuration(
+          id: finishedRestDurationID,
+          beginDate: DateTime.parse("2026-12-26"),
+          endDate: DateTime.parse("2026-12-29"),
+          createdDate: DateTime.parse("2026-12-29"),
+        ),
+      ],
+      [restDuration],
+      <RestDuration>[],
+    ];
+    // 1枚目だけ最後の錠 (12/26) まで服用済み
+    final lastTakenDates = [DateTime.parse("2026-12-26"), null, null];
+    return PillSheetGroup(
+      id: "group_id",
+      pillSheetIDs: [
+        for (var i = 0; i < 3; i++) "pill_sheet_id_${i + 1}",
+      ],
+      pillSheets: [
+        for (var i = 0; i < 3; i++)
+          if (isV2)
+            PillSheet.v2(
+              id: "pill_sheet_id_${i + 1}",
+              groupIndex: i,
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: beginDates[i],
+              createdAt: DateTime.parse("2026-11-29"),
+              restDurations: restDurationsByPillSheet[i],
+              pills: Pill.testGenerateAndIterateTo(
+                pillSheetType: PillSheetType.pillsheet_28_0,
+                fromDate: beginDates[i],
+                lastTakenDate: lastTakenDates[i],
+                pillTakenCount: 2,
+              ),
+            )
+          else
+            PillSheet.v1(
+              id: "pill_sheet_id_${i + 1}",
+              groupIndex: i,
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: beginDates[i],
+              lastTakenDate: lastTakenDates[i],
+              createdAt: DateTime.parse("2026-11-29"),
+              restDurations: restDurationsByPillSheet[i],
+            ),
+      ],
+      createdAt: DateTime.parse("2026-11-29"),
+    );
+  }
+
   group("#beginRestDuration", () {
     test("ピルシートが1枚の時。未服用の場合は当日から服用お休み開始", () async {
       var mockTodayRepository = MockTodayService();
@@ -843,69 +907,6 @@ void main() {
     // 服用お休みの開始日を1枚目の最後の錠の日へ変えて再開した後に、もう一度お休みを始めた状態。
     // 1枚目は終了済みのお休みの日数だけ延びて今日を含み、新しいお休みは2枚目に入る https://github.com/bannzai/Pilll/issues/2327
     group("終了する服用お休みが、今日を含むピルシートとは別のピルシートにある場合", () {
-      /// 1枚目に終了済みの服用お休み (12/26 - 12/29)、2枚目に [restDuration] を持つ、28錠3枚のピルシートグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
-      PillSheetGroup pillSheetGroupOf({
-        required RestDuration restDuration,
-        required String? finishedRestDurationID,
-        required DateTime thirdPillSheetBeginDate,
-        required bool isV2,
-      }) {
-        final beginDates = [
-          DateTime.parse("2026-11-29"),
-          DateTime.parse("2026-12-30"),
-          thirdPillSheetBeginDate,
-        ];
-        final restDurationsByPillSheet = [
-          [
-            RestDuration(
-              id: finishedRestDurationID,
-              beginDate: DateTime.parse("2026-12-26"),
-              endDate: DateTime.parse("2026-12-29"),
-              createdDate: DateTime.parse("2026-12-29"),
-            ),
-          ],
-          [restDuration],
-          <RestDuration>[],
-        ];
-        // 1枚目だけ最後の錠 (12/26) まで服用済み
-        final lastTakenDates = [DateTime.parse("2026-12-26"), null, null];
-        return PillSheetGroup(
-          id: "group_id",
-          pillSheetIDs: [
-            for (var i = 0; i < 3; i++) "pill_sheet_id_${i + 1}",
-          ],
-          pillSheets: [
-            for (var i = 0; i < 3; i++)
-              if (isV2)
-                PillSheet.v2(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                  pills: Pill.testGenerateAndIterateTo(
-                    pillSheetType: PillSheetType.pillsheet_28_0,
-                    fromDate: beginDates[i],
-                    lastTakenDate: lastTakenDates[i],
-                    pillTakenCount: 2,
-                  ),
-                )
-              else
-                PillSheet.v1(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  lastTakenDate: lastTakenDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                ),
-          ],
-          createdAt: DateTime.parse("2026-11-29"),
-        );
-      }
-
       for (final isV2 in [false, true]) {
         group(isV2 ? "v2" : "v1", () {
           setUp(() {
@@ -2798,68 +2799,6 @@ void main() {
 
   group("#changedRestDurationPillSheetGroup", () {
     group("変更元の服用お休みが、今日を含むピルシートの次のピルシートにある場合", () {
-      /// 1枚目に終了済みの服用お休み (12/26 - 12/29)、2枚目に [restDuration] を持つ、28錠3枚のピルシートグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
-      PillSheetGroup pillSheetGroupOf({
-        required RestDuration restDuration,
-        required String? finishedRestDurationID,
-        required bool isV2,
-      }) {
-        final beginDates = [
-          DateTime.parse("2026-11-29"),
-          DateTime.parse("2026-12-30"),
-          DateTime.parse("2027-01-27"),
-        ];
-        final restDurationsByPillSheet = [
-          [
-            RestDuration(
-              id: finishedRestDurationID,
-              beginDate: DateTime.parse("2026-12-26"),
-              endDate: DateTime.parse("2026-12-29"),
-              createdDate: DateTime.parse("2026-12-29"),
-            ),
-          ],
-          [restDuration],
-          <RestDuration>[],
-        ];
-        // 1枚目だけ最後の錠 (12/26) まで服用済み
-        final lastTakenDates = [DateTime.parse("2026-12-26"), null, null];
-        return PillSheetGroup(
-          id: "group_id",
-          pillSheetIDs: [
-            for (var i = 0; i < 3; i++) "pill_sheet_id_${i + 1}",
-          ],
-          pillSheets: [
-            for (var i = 0; i < 3; i++)
-              if (isV2)
-                PillSheet.v2(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                  pills: Pill.testGenerateAndIterateTo(
-                    pillSheetType: PillSheetType.pillsheet_28_0,
-                    fromDate: beginDates[i],
-                    lastTakenDate: lastTakenDates[i],
-                    pillTakenCount: 2,
-                  ),
-                )
-              else
-                PillSheet.v1(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  lastTakenDate: lastTakenDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                ),
-          ],
-          createdAt: DateTime.parse("2026-11-29"),
-        );
-      }
-
       for (final isV2 in [false, true]) {
         group(isV2 ? "v2" : "v1", () {
           setUp(() {
@@ -2890,6 +2829,7 @@ void main() {
                 restDuration: fromRestDuration,
                 finishedRestDurationID:
                     hasID ? "finished_rest_duration_id" : null,
+                thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
                 isV2: isV2,
               );
               expect(pillSheetGroup.activePillSheet?.id, "pill_sheet_id_1");
@@ -2934,6 +2874,7 @@ void main() {
             final pillSheetGroup = pillSheetGroupOf(
               restDuration: fromRestDuration,
               finishedRestDurationID: "finished_rest_duration_id",
+              thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
               isV2: isV2,
             );
 
@@ -2973,6 +2914,7 @@ void main() {
                     createdDate: DateTime.parse("2026-12-29"),
                   ),
                   finishedRestDurationID: "finished_rest_duration_id",
+                  thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
                   isV2: isV2,
                 ),
               ),
