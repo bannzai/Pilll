@@ -128,6 +128,18 @@ void main() {
         beforePillSheetGroup: null,
         afterPillSheetGroup: null,
       );
+      // estimatedEventCausingDate の日時に起きた、新しい版のアプリが書いた今のアプリが知らない種類の履歴を返す。この履歴は一覧に出ない
+      PillSheetModifiedHistory unknownActionHistory(
+              {required DateTime estimatedEventCausingDate}) =>
+          PillSheetModifiedHistory(
+            id: 'unknown_action_history_id',
+            actionType: 'unknownActionTypeOfNewerApp',
+            estimatedEventCausingDate: estimatedEventCausingDate,
+            createdAt: estimatedEventCausingDate,
+            value: const PillSheetModifiedHistoryValue(),
+            beforePillSheetGroup: null,
+            afterPillSheetGroup: null,
+          );
       // histories を渡した PillSheetModifiedHistoryList を描画する。today() が読む todayRepository を差し替える副作用がある
       Future<void> pumpList(
         WidgetTester tester, {
@@ -219,16 +231,8 @@ void main() {
       testWidgets('表示しない種類の履歴が間に挟まっても、表示される 1 日違いの 2 行の間には点線が出ない',
           (tester) async {
         await pumpList(tester, histories: [
-          // 新しい版のアプリが書いた、今のアプリが知らない種類の履歴は一覧に出ない
-          PillSheetModifiedHistory(
-            id: 'unknown_action_history_id',
-            actionType: 'unknownActionTypeOfNewerApp',
-            estimatedEventCausingDate: DateTime(2026, 12, 28, 10),
-            createdAt: DateTime(2026, 12, 28, 10),
-            value: const PillSheetModifiedHistoryValue(),
-            beforePillSheetGroup: null,
-            afterPillSheetGroup: null,
-          ),
+          unknownActionHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 28, 10)),
           createdPillSheetHistory(
               estimatedEventCausingDate: DateTime(2026, 12, 25, 10)),
           createdPillSheetHistory(
@@ -241,15 +245,8 @@ void main() {
         await pumpList(tester, histories: [
           createdPillSheetHistory(
               estimatedEventCausingDate: DateTime(2026, 12, 28, 10)),
-          PillSheetModifiedHistory(
-            id: 'unknown_action_history_id',
-            actionType: 'unknownActionTypeOfNewerApp',
-            estimatedEventCausingDate: DateTime(2026, 12, 27, 10),
-            createdAt: DateTime(2026, 12, 27, 10),
-            value: const PillSheetModifiedHistoryValue(),
-            beforePillSheetGroup: null,
-            afterPillSheetGroup: null,
-          ),
+          unknownActionHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 27, 10)),
           createdPillSheetHistory(
               estimatedEventCausingDate: DateTime(2026, 12, 26, 10)),
         ]);
