@@ -29,6 +29,7 @@ class AnnualPurchaseButton extends StatelessWidget {
     // final monthlyPriceString = NumberFormat.simpleCurrency(locale: locale.toString(), decimalDigits: 0).format(monthlyPrice);
     final String dailyPriceString = NumberFormat.simpleCurrency(
       locale: locale.toString(),
+      name: annualPackage.storeProduct.currencyCode,
       decimalDigits: 2,
     ).format(annualPackage.storeProduct.price / 365);
 
