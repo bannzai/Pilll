@@ -85,6 +85,9 @@ void main() {
 
         // 文字の大きさは 11 のため、2 行に折り返すと高さは 22 以上になる
         expect(tester.getSize(find.text('dom.')).height, lessThan(22));
+        // getSize は縮小前、getRect は縮小後の大きさを返す。省略されずに全文が枠の幅 36 に縮んで収まることを確かめる
+        expect(tester.getSize(find.text('dom.')).width, greaterThan(36));
+        expect(tester.getRect(find.text('dom.')).width, lessThanOrEqualTo(36));
       });
     });
   });
