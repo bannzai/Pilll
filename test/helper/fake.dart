@@ -66,17 +66,38 @@ class FakeErrorLogger extends Fake implements ErrorLogger {
   void recordError(exception, StackTrace? stack) {}
 }
 
+/// RevenueCat の Package のうち、商品だけを差し替えた Fake
 class FakeRevenueCatPackage extends Fake implements Package {
+  FakeRevenueCatPackage({this.fakeStoreProduct});
+
+  /// この Package が売る商品。価格を検証しないテストでは省略する
+  final StoreProduct? fakeStoreProduct;
+
   @override
-  StoreProduct get storeProduct => FakeStoreProduct();
+  StoreProduct get storeProduct => fakeStoreProduct ?? FakeStoreProduct();
 }
 
+/// ストアの商品のうち、価格と通貨だけを差し替えた Fake
 class FakeStoreProduct extends Fake implements StoreProduct {
-  @override
-  double get price => Random().nextDouble();
+  FakeStoreProduct({this.fakePrice, this.fakePriceString = '', this.fakeCurrencyCode = 'JPY'});
+
+  /// 商品の価格の数値。省略すると読むたびに変わる乱数を返す
+  final double? fakePrice;
+
+  /// ストアが返す、通貨の記号が付いた価格の文字列
+  final String fakePriceString;
+
+  /// 商品の通貨の ISO 4217 コード (例: USD)
+  final String fakeCurrencyCode;
 
   @override
-  String get priceString => '';
+  double get price => fakePrice ?? Random().nextDouble();
+
+  @override
+  String get priceString => fakePriceString;
+
+  @override
+  String get currencyCode => fakeCurrencyCode;
 }
 
 /// firebaseAuthUser.metadata.creationTime（利用開始日）を差し替えるためのFake
