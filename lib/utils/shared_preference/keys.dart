@@ -65,6 +65,9 @@ extension BoolKey on String {
   /// 設定の「週の始まりを月曜日にする」が ON かどうか。カレンダーと生理タブの週の行の左端に置く曜日を決める。
   static const isFirstWeekdayMonday = 'isFirstWeekdayMonday';
 
+  /// 設定の「アプリをロックする」が ON かどうか。ON の端末では、開いた時とほかのアプリから戻った時に端末の本人確認を求める。
+  static const isAppLockEnabled = 'isAppLockEnabled';
+
   /// ピルシート終了ダイアログを当該グループで表示済みかどうか。
   /// pillSheetGroupID をサフィックスに付与し、終了グループごとに1回だけ表示する。
   static String endedPillSheetDialogShown(String pillSheetGroupID) => 'endedPillSheetDialogShown_$pillSheetGroupID';
