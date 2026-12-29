@@ -21,6 +21,7 @@ class MonthlyPurchaseButton extends StatelessWidget {
     // NOTE: [DailyPrice] 日額を表示してみる。since: 2025-05-21。効果がなかったら dailyPriceString を表示しないようにする
     final dailyPriceString = NumberFormat.simpleCurrency(
       locale: locale.toString(),
+      name: monthlyPackage.storeProduct.currencyCode,
       decimalDigits: 2,
     ).format(monthlyPackage.storeProduct.price / 30);
 

@@ -43,14 +43,11 @@ class ChangeManualRestDuration extends HookConsumerWidget {
       registerReminderLocalNotificationProvider,
     );
 
-    String format(DateTime dateTime) {
-      return '${DateTimeFormatter.monthAndDay(dateTime)}(${DateTimeFormatter.shortWeekday(dateTime)})';
-    }
-
-    final begin = format(restDuration.beginDate);
+    final begin = DateTimeFormatter.monthAndDayWithShortWeekday(restDuration.beginDate);
     // RestDurationRangeEditSheet が服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
-    final end =
-        restDuration.endDate != null ? format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: restDuration.endDate!)) : null;
+    final end = restDuration.endDate != null
+        ? DateTimeFormatter.monthAndDayWithShortWeekday(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: restDuration.endDate!))
+        : null;
 
     void onChanged() {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -134,8 +131,10 @@ class ChangeManualRestDuration extends HookConsumerWidget {
           // 選べる日付の上限と開始日の検証はシートが行う
           final dateTimeRange = await showRestDurationRangeEditSheet(
             context,
-            restDuration: restDuration,
-            pillSheetGroup: pillSheetGroup,
+            restDurationRangeEditSheet: RestDurationRangeEditSheet.currentPillSheetGroup(
+              restDuration: restDuration,
+              pillSheetGroup: pillSheetGroup,
+            ),
           );
 
           if (dateTimeRange == null) {

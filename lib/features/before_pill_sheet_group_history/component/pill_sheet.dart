@@ -39,6 +39,7 @@ class HistoricalPillsheetGroupPagePillSheet extends HookConsumerWidget {
     final weekdayDate = pillSheet.beginDate.addDays(
       summarizedRestDuration(
         restDurations: pillSheet.restDurations,
+        lowerDate: pillSheet.beginDate,
         upperDate: today(),
       ),
     );

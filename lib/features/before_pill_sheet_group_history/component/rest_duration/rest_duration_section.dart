@@ -53,8 +53,6 @@ class BeforePillSheetGroupRestDurationSection extends HookConsumerWidget {
   }
 }
 
-String _format(DateTime dateTime) => '${DateTimeFormatter.monthAndDay(dateTime)}(${DateTimeFormatter.shortWeekday(dateTime)})';
-
 /// 前回のピルシートグループの服用お休み期間を編集する [RestDurationRangeEditSheet] を作る。
 /// [restDuration] は変更する期間で、期間を追加する時は null。
 /// 選べる日の範囲は、前回のピルシートグループの期間内で完結する期間だけを扱う ([BeforePillSheetGroupRestDurationDomain]) ため、
@@ -88,20 +86,6 @@ RestDurationRangeEditSheet beforePillSheetGroupRestDurationRangeEditSheet({
   );
 }
 
-/// 前回のピルシートグループの服用お休み期間を編集するシートを開き、選ばれた期間 (start: お休み開始日, end: 服用再開日) を返す。閉じた時は null
-Future<DateTimeRange?> _showRestDurationRangeEditSheet(
-  BuildContext context, {
-  required PillSheetGroup pillSheetGroup,
-  required RestDuration? restDuration,
-}) {
-  return showModalBottomSheet<DateTimeRange>(
-    context: context,
-    builder: (context) => beforePillSheetGroupRestDurationRangeEditSheet(pillSheetGroup: pillSheetGroup, restDuration: restDuration),
-    backgroundColor: Colors.transparent,
-    isScrollControlled: true,
-  );
-}
-
 /// 前回のピルシートグループの服用お休み期間の開始日・服用お休み最終日を変更する行。
 /// 服用お休み期間の削除を提供しない理由と問い合わせ時の案内は `ChangeManualRestDuration` の document コメントに書いてある。
 class _ChangeRestDuration extends HookConsumerWidget {
@@ -120,7 +104,7 @@ class _ChangeRestDuration extends HookConsumerWidget {
       title: Text(L.changePausePeriod),
       // 編集するシートが服用お休み最終日を選ばせるため、行にも服用再開日ではなく服用お休み最終日を出す
       subtitle: Text(
-          '${_format(restDuration.beginDate)} - ${endDate != null ? _format(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: endDate)) : L.duringPauseTaking}'),
+          '${DateTimeFormatter.monthAndDayWithShortWeekday(restDuration.beginDate)} - ${endDate != null ? DateTimeFormatter.monthAndDayWithShortWeekday(restDurationLastPauseDate(beginDate: restDuration.beginDate, endDate: endDate)) : L.duringPauseTaking}'),
       onTap: () async {
         analytics.logEvent(
           name: 'change_rest_duration_in_before_group',
@@ -128,7 +112,10 @@ class _ChangeRestDuration extends HookConsumerWidget {
         );
 
         // 継続中 (終了日なし) の服用お休みも、終了日つきの期間として変更してもらう
-        final dateTimeRange = await _showRestDurationRangeEditSheet(context, pillSheetGroup: pillSheetGroup, restDuration: restDuration);
+        final dateTimeRange = await showRestDurationRangeEditSheet(
+          context,
+          restDurationRangeEditSheet: beforePillSheetGroupRestDurationRangeEditSheet(pillSheetGroup: pillSheetGroup, restDuration: restDuration),
+        );
         if (dateTimeRange == null || !context.mounted) {
           return;
         }
@@ -186,7 +173,10 @@ class _AddRestDuration extends HookConsumerWidget {
       onTap: () async {
         analytics.logEvent(name: 'add_rest_duration_to_before_group');
 
-        final dateTimeRange = await _showRestDurationRangeEditSheet(context, pillSheetGroup: pillSheetGroup, restDuration: null);
+        final dateTimeRange = await showRestDurationRangeEditSheet(
+          context,
+          restDurationRangeEditSheet: beforePillSheetGroupRestDurationRangeEditSheet(pillSheetGroup: pillSheetGroup, restDuration: null),
+        );
         if (dateTimeRange == null || !context.mounted) {
           return;
         }

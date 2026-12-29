@@ -256,11 +256,15 @@ void main() {
     });
 
     group('見出しの強弱', () {
+      /// [pumpCopy] が描く見出しに含まれる訴求の語。実際のストア画像に近い字数と文字種で体裁を比べるため、ja の 8 ページ目 (1日2回服用) のコピーの語にする。
+      const accentWordInTitle = '1日2回';
+
       /// 横長だけに付ける見出しの体裁を、縦長と比べるために [device] で描き、見出しと補足文の [Text] を返す。
       Future<({Text title, Text subtitle})> pumpCopy(
         WidgetTester tester, {
         required ScreenshotDevice device,
-        String? titleAccentWord = '1日2回',
+        // 見出しに含まれない語では強弱が付かないため、体裁を比べるテストが指定を省けるように、見出しに含まれる語を既定にする。
+        String? titleAccentWord = accentWordInTitle,
       }) async {
         tester.view.physicalSize = Size(device.outputWidth, device.outputHeight);
         tester.view.devicePixelRatio = 1.0;
@@ -273,7 +277,7 @@ void main() {
             home: AppStoreScreenshotFrameLayout(
               device: device,
               background: const ColoredBox(color: Colors.black),
-              title: '1日2回飲むピルも\nこれで管理できる',
+              title: '$accentWordInTitle飲むピルも\nこれで管理できる',
               subtitle: '残りの回数がピルごとにわかる',
               titleAccentWord: titleAccentWord,
               child: const ColoredBox(color: Colors.white),
@@ -287,7 +291,7 @@ void main() {
       /// 見出しのうち、訴求の語の字の大きさ。指定が無ければ見出しと同じ大きさ。
       double accentFontSize({required Text title}) {
         final span = title.textSpan! as TextSpan;
-        return span.children!.whereType<TextSpan>().singleWhere((child) => child.text == '1日2回').style!.fontSize ?? span.style!.fontSize!;
+        return span.children!.whereType<TextSpan>().singleWhere((child) => child.text == accentWordInTitle).style!.fontSize ?? span.style!.fontSize!;
       }
 
       for (final (:condition, :accentWord) in const [

@@ -55,6 +55,19 @@ void main() {
       expect(find.byType(DotsIndicator), findsNothing);
     });
 
+    testWidgets('ピルシートが 2 枚の時は、ドットを 2 つ出して 1 つ目を選択中にする', (tester) async {
+      final currentPage = ValueNotifier(0);
+      addTearDown(currentPage.dispose);
+      await pumpPillSheetPageView(tester,
+          currentPage: currentPage, pillSheetCount: 2);
+
+      expect(
+          find.descendant(
+              of: find.byType(DotsIndicator), matching: find.byType(Material)),
+          findsNWidgets(2));
+      expect(selectedDots(tester), [0]);
+    });
+
     for (final initialPage in [0, 1, 2]) {
       testWidgets('currentPage が $initialPage の時は、そのページから表示する', (tester) async {
         bindIPhoneDuoOuterView(tester);

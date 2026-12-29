@@ -35,6 +35,11 @@ verify:
 	flutter analyze --no-pub --no-fatal-infos --fatal-warnings
 	flutter test
 
+# dev の Firebase に実際に書き込むため、CI の push・pull_request では動かさない
+.PHONY: db-scenario
+db-scenario:
+	./scripts/db-scenario.sh
+
 .PHONY: ios
 ios:
 	@set -e; \

@@ -14,6 +14,7 @@ import 'package:pilll/features/before_pill_sheet_group_history/component/rest_du
 import 'package:pilll/features/before_pill_sheet_group_history/component/rest_duration/rest_duration_section.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/record/components/setting/components/rest_duration/provider.dart';
+import 'package:pilll/features/record/components/setting/components/rest_duration/rest_duration_range_edit_sheet.dart';
 import 'package:pilll/provider/first_weekday.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
@@ -70,6 +71,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
+            firstWeekdayProvider.overrideWithValue(Weekday.Sunday),
             changeRestDurationProvider.overrideWith(
               (ref) => ChangeRestDuration(
                 actionType: PillSheetModifiedActionType.changedRestDuration,
@@ -173,6 +175,49 @@ void main() {
       );
 
       expect(find.text("12/8(火) - 服用お休み中"), findsOneWidget);
+    });
+
+    testWidgets("期間を変更する行の onTap は、その期間を編集する、今日の番号の変わり方を出さないシートを開く", (tester) async {
+      await pumpSection(
+        tester,
+        restDuration: RestDuration(
+          id: "rest_duration_id",
+          beginDate: DateTime.parse("2026-12-08"),
+          endDate: DateTime.parse("2026-12-12"),
+          createdDate: DateTime.parse("2026-12-08"),
+        ),
+      );
+
+      tester.widget<ListTile>(find.widgetWithIcon(ListTile, Icons.date_range_outlined)).onTap!();
+      await tester.pumpAndSettle();
+
+      final sheet = tester.widget<RestDurationRangeEditSheet>(find.byType(RestDurationRangeEditSheet));
+      expect(sheet.restDurationID, "rest_duration_id");
+      expect(sheet.initialBeginDate, DateTime.parse("2026-12-08"));
+      expect(sheet.initialLastPauseDate, DateTime.parse("2026-12-11"));
+      expect(sheet.todayPillNumberPillSheetGroup, isNull);
+      expect(sheet.todayPillNumberRestDuration, isNull);
+    });
+
+    testWidgets("期間を追加する行の onTap は、既にある期間を引き継がず、お休み開始日の側を編集するシートを開く", (tester) async {
+      await pumpSection(
+        tester,
+        restDuration: RestDuration(
+          id: "rest_duration_id",
+          beginDate: DateTime.parse("2026-12-08"),
+          endDate: DateTime.parse("2026-12-12"),
+          createdDate: DateTime.parse("2026-12-08"),
+        ),
+      );
+
+      tester.widget<ListTile>(find.widgetWithIcon(ListTile, Icons.dark_mode_outlined)).onTap!();
+      await tester.pumpAndSettle();
+
+      final sheet = tester.widget<RestDurationRangeEditSheet>(find.byType(RestDurationRangeEditSheet));
+      expect(sheet.restDurationID, isNull);
+      expect(sheet.isEditingLastPauseDateInitially, isFalse);
+      expect(sheet.todayPillNumberPillSheetGroup, isNull);
+      expect(sheet.todayPillNumberRestDuration, isNull);
     });
   });
 

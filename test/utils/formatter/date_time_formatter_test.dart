@@ -9,7 +9,7 @@ void main() {
     await initializeDateFormatting();
   });
 
-  // Intl.defaultLocale はグローバルなので、各テストの後に元へ戻す
+  /// 書式の言語を [locale] にする。Intl.defaultLocale はグローバルなので、各テストの後に元へ戻す
   void useDefaultLocale(String locale) {
     final originalDefaultLocale = Intl.defaultLocale;
     addTearDown(() => Intl.defaultLocale = originalDefaultLocale);
@@ -202,6 +202,22 @@ void main() {
     test('1 桁の月日でも ja は M/d', () {
       useDefaultLocale('ja');
       expect(DateTimeFormatter.monthAndDay(DateTime(2026, 1, 5)), '1/5');
+    });
+  });
+
+  group('#monthAndDayWithShortWeekday', () {
+    test('ja は月日の後ろに曜日を括弧で添える', () {
+      useDefaultLocale('ja');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(date), '10/5(月)');
+    });
+    test('de は月日の並びも曜日もドイツ語の書式にする', () {
+      useDefaultLocale('de');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(date), '5.10.(Mo)');
+    });
+    test('年の最後の日と次の年の最初の日で、月日と曜日の両方が変わる', () {
+      useDefaultLocale('ja');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(DateTime(2026, 12, 31)), '12/31(木)');
+      expect(DateTimeFormatter.monthAndDayWithShortWeekday(DateTime(2027, 1, 1)), '1/1(金)');
     });
   });
 
