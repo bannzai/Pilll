@@ -962,6 +962,40 @@ void main() {
             });
           }
 
+          test("2枚目の開始日の前日に始めた服用お休みを2枚目の期間に終了すると、3枚目のbeginDateが2枚目の最後の錠の次の日になる",
+              () async {
+            when(todayRepository.now())
+                .thenReturn(DateTime.parse("2027-01-02"));
+            final notYetEndRestDuration = RestDuration(
+              id: "rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: null,
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final updatedPillSheetGroup = await endRestDuration(
+              pillSheetGroup: pillSheetGroupOf(
+                restDuration: notYetEndRestDuration,
+                finishedRestDurationID: "finished_rest_duration_id",
+                thirdPillSheetBeginDate: DateTime.parse("2027-01-31"),
+                isV2: isV2,
+              ),
+              restDuration: notYetEndRestDuration,
+            );
+
+            expect(updatedPillSheetGroup.pillSheets[1].dates.last,
+                DateTime.parse("2027-01-29"));
+            expect(
+              updatedPillSheetGroup.pillSheets
+                  .map((e) => e.beginDate.date())
+                  .toList(),
+              [
+                DateTime.parse("2026-11-29"),
+                DateTime.parse("2026-12-30"),
+                DateTime.parse("2027-01-30"),
+              ],
+            );
+          });
+
           test("服用再開予定日より前に終了すると、3枚目のbeginDateだけが予定日までのお休みを除いた日に戻る", () async {
             final plannedRestDuration = RestDuration(
               id: "rest_duration_id",

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:pilll/components/organisms/pill_sheet/pill_sheet_view_weekday_line.dart';
+import 'package:pilll/entity/weekday.dart';
+import 'package:pilll/provider/database.dart';
+import 'package:pilll/provider/user.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
 import 'package:pilll/features/record/components/pill_sheet/components/pill_number.dart';
@@ -15,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helper/fake.dart';
 import '../../../helper/mock.mocks.dart';
+import '../../../helper/pill_sheet_page_fixture.dart';
 import '../../../helper/supported_device.dart';
 
 void main() {
@@ -906,5 +912,67 @@ void main() {
         expect(pillSheet.displayPillTakeDate(20), DateTime.parse("2023-02-11"));
       },
     );
+  });
+  group("#RecordPagePillSheet", () {
+    setUp(setUpPillSheetPageTest);
+
+    for (final (label, restDurationBeginDate) in [
+      ("前日", DateTime(2022, 3, 7)),
+      ("同じ日", DateTime(2022, 3, 8)),
+    ]) {
+      testWidgets("境界値テスト：ピルシートの開始日の$labelに始まったお休みがある時、曜日の行は開始日からのお休みの日数だけずれた木曜日から始まる",
+          (tester) async {
+        final pillSheet = PillSheet.v1(
+          id: "pill_sheet_id",
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          // 火曜日
+          beginDate: DateTime(2022, 3, 8),
+          lastTakenDate: null,
+          createdAt: DateTime(2022, 3, 8),
+          restDurations: [
+            RestDuration(
+              id: "rest_duration_id",
+              beginDate: restDurationBeginDate,
+              endDate: DateTime(2022, 3, 10),
+              createdDate: restDurationBeginDate,
+            ),
+          ],
+        );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+              userProvider.overrideWith((ref) => Stream.value(premiumUser)),
+            ],
+            child: MaterialApp(
+              home: Scaffold(
+                body: SingleChildScrollView(
+                  child: RecordPagePillSheet(
+                    pillSheetGroup: PillSheetGroup(
+                      id: "group_id",
+                      pillSheetIDs: ["pill_sheet_id"],
+                      pillSheets: [pillSheet],
+                      createdAt: DateTime(2022, 3, 8),
+                    ),
+                    pillSheet: pillSheet,
+                    setting: settingWithoutReminder,
+                    user: premiumUser,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(
+          tester
+              .widget<PillSheetViewWeekdayLine>(
+                  find.byType(PillSheetViewWeekdayLine))
+              .firstWeekday,
+          Weekday.Thursday,
+        );
+      });
+    }
   });
 }
