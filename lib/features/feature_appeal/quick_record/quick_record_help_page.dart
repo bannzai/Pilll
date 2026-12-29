@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -9,6 +7,7 @@ import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/components/molecules/premium_badge.dart';
 import 'package:pilll/features/feature_appeal/feature_appeal_premium_plan_button.dart';
+import 'package:pilll/features/feature_appeal/quick_record/quick_record_notification_sample.dart';
 import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
@@ -68,12 +67,7 @@ class QuickRecordHelpPage extends ConsumerWidget {
               const SizedBox(height: 8),
               _featureCard(icon: Icons.workspace_premium, text: L.quickRecordFeatureAppealPoint3),
               const SizedBox(height: 24),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif',
-                ),
-              ),
+              const QuickRecordNotificationSample(),
               const SizedBox(height: 28),
               Text(
                 L.featureAppealLocationLabel,

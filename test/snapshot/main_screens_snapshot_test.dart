@@ -17,6 +17,7 @@ import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/calendar/components/pill_sheet_modified_history/pill_sheet_modified_history_card.dart';
 import 'package:pilll/features/calendar/page.dart';
+import 'package:pilll/features/feature_appeal/quick_record/quick_record_help_page.dart';
 import 'package:pilll/features/menstruation/page.dart';
 import 'package:pilll/features/record/page.dart';
 import 'package:pilll/features/settings/page.dart';
@@ -38,7 +39,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helper/mock.mocks.dart';
 import 'snapshot_harness.dart';
 
-/// 主要 5 画面 (記録・カレンダー・生理・設定・ピルシートの種類の選択シート) の見た目を、言語ごとの基準画像 (goldens/) と比べる。
+/// 主要な画面の見た目を、言語ごとの基準画像 (goldens/) と比べる。
 ///
 /// 文言・色・余白・翻訳の変更を、simulator を動かす QA ではなく画像の比較で検出するためのテスト。
 /// 基準画像は CI (.github/workflows/snapshot-testing.yml) の runner で撮ったものだけを使う (OS でフォントの描画が変わるため)。
@@ -91,9 +92,18 @@ void main() {
       });
     });
   }
+
+  // 日本語の表示の通知の見本は GIF で、撮る時点のコマが決まらないため、日本語以外だけを撮る
+  testWidgets('クイックレコードの機能紹介の画面 (en)', (tester) async {
+    await expectSnapshot(
+      tester,
+      goldenName: 'quick_record_help_en',
+      widget: snapshotApp(lang: 'en', overrides: await _overrides(), child: const QuickRecordHelpPage()),
+    );
+  });
 }
 
-/// 5 画面が読む provider を、Firestore を使わない固定のデータに差し替える。
+/// 各画面が読む provider を、Firestore を使わない固定のデータに差し替える。
 ///
 /// プレミアムのユーザーにして、無料プランの案内・広告・ペイウォールの重ね表示を出さない (画面そのものの見た目を比べるため)。
 Future<List<Override>> _overrides() async {

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
 import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/feature_appeal/quick_record/quick_record_help_page.dart';
+import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/l10n/app_localizations.dart';
 import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/user.dart';
 
@@ -61,6 +65,32 @@ void main() {
 
       expect(find.byType(AppBar), findsOneWidget);
       expect(find.byIcon(Icons.arrow_back), findsOneWidget);
+    });
+
+    testWidgets('英語では画面に日本語の文字が無く、日本語の写った GIF も出ない', (tester) async {
+      await initializeDateFormatting();
+      L = lookupAppLocalizations(const Locale('en'));
+      Intl.defaultLocale = 'en';
+      addTearDown(() {
+        L = lookupAppLocalizations(const Locale('ja'));
+        Intl.defaultLocale = null;
+      });
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: helpPageProviderOverrides(),
+          child: const MaterialApp(home: QuickRecordHelpPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widgetList<Text>(find.byType(Text)).map((text) => text.data!).where((text) => text.contains(RegExp('[ぁ-んァ-ヶ一-龠]'))),
+        isEmpty,
+      );
+      expect(
+        tester.widgetList<Image>(find.byType(Image)).map((image) => (image.image as AssetImage).assetName),
+        isNot(contains(endsWith('-quick-record.gif'))),
+      );
     });
   });
 }
