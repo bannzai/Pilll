@@ -1,9 +1,13 @@
+import 'dart:ui' show ImageByteFormat;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
+import 'package:pilll/app.dart';
 import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/components/molecules/indicator.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
@@ -24,6 +28,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helper/fake.dart';
+import '../../helper/iphone_duo.dart';
 import '../../helper/mock.mocks.dart';
 
 class _LifetimeFakeProduct extends Fake implements StoreProduct {
@@ -67,6 +72,7 @@ void main() {
       bool isMonthly300Offer = false,
       DateTime? lifetimeOfferEntitlementExpirationDate,
       FakeTick? fakeTick,
+      ThemeData? theme,
     }) async {
       final mockTodayRepository = MockTodayService();
       when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
@@ -112,6 +118,7 @@ void main() {
             ),
           ],
           child: MaterialApp(
+            theme: theme,
             home: Material(
               child: LifetimeOfferPageBody(
                 user: user,
@@ -447,6 +454,100 @@ void main() {
           isNotNull,
         );
       });
+    });
+
+    group('閉じるボタンの×と背景の絵', () {
+      /// 画面を本番と同じテーマ・アイコンのフォント・背景の絵で描き、×の形が周りの色と見分けられることを確かめる。
+      /// 画面の大きさと inset は、呼ぶ前に tester.view に設定しておく
+      Future<void> expectCloseIconDistinguishable(WidgetTester tester) async {
+        await tester.runAsync(
+          (FontLoader('MaterialIcons')
+                ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf')))
+              .load,
+        );
+        // 絵の読み込みが描画に間に合わないと、絵の無い画面を確かめてしまうため、先に画像のキャッシュに載せる
+        await tester.pumpWidget(const SizedBox());
+        await tester.runAsync(
+          () => precacheImage(
+            const AssetImage('images/lifetime_offer_background.jpg'),
+            tester.element(find.byType(SizedBox)),
+          ),
+        );
+        await pumpLifetimeOfferPageBody(
+          tester,
+          user: const User(
+            isPremium: false,
+            trialDeadlineDate: null,
+            beginTrialDate: null,
+            discountEntitlementDeadlineDate: null,
+          ),
+          theme: appThemeData,
+        );
+
+        final boundary = tester.renderObject<RenderRepaintBoundary>(
+            find.byType(RepaintBoundary).first);
+        final pixels = (await tester.runAsync(() async {
+          final image = await boundary.toImage();
+          final bytes = await image.toByteData(format: ImageByteFormat.rawRgba);
+          image.dispose();
+          return bytes;
+        }))!;
+        final center = tester.getCenter(find.byIcon(Icons.close));
+        // ×の中心から dx, dy だけ離れた画素の明るさ
+        double luminanceAt({required int dx, required int dy}) {
+          final offset =
+              ((center.dy.toInt() + dy) * boundary.size.width.toInt() +
+                      center.dx.toInt() +
+                      dx) *
+                  4;
+          return Color.fromARGB(
+            pixels.getUint8(offset + 3),
+            pixels.getUint8(offset),
+            pixels.getUint8(offset + 1),
+            pixels.getUint8(offset + 2),
+          ).computeLuminance();
+        }
+
+        for (var dy = -12; dy < 12; dy++) {
+          for (var dx = -12; dx < 12; dx++) {
+            // ×の線は中心を通る 2 本の対角線で、線の縁は背景と混ざった色になるため、縁から 1px 以上離れた画素だけを見る
+            if ((dx.abs() - dy.abs()).abs() <= 3) {
+              continue;
+            }
+            // 操作部品の形と隣り合う色に求められるコントラスト比 (WCAG 2.2 の 1.4.11)
+            expect(
+              (luminanceAt(dx: dx, dy: dy) + 0.05) /
+                  (luminanceAt(dx: 0, dy: 0) + 0.05),
+              greaterThanOrEqualTo(3),
+              reason: '×の中心から ($dx, $dy) の画素',
+            );
+          }
+        }
+      }
+
+      testWidgets('iPhone Duo を閉じた画面で、×の周りに濃い色の絵が重ならない', (tester) async {
+        bindIPhoneDuoOuterView(tester);
+        await expectCloseIconDistinguishable(tester);
+      });
+
+      testWidgets('iPhone Duo を開いた画面で、×の周りに濃い色の絵が重ならない', (tester) async {
+        bindIPhoneDuoInnerView(tester);
+        await expectCloseIconDistinguishable(tester);
+      });
+
+      // 縦長の iPhone と、対応する中で最も小さい iPhone の論理解像度と上の inset
+      for (final (name, size, topInset) in const [
+        ('iPhone 17', Size(402, 874), 62.0),
+        ('iPhone SE', Size(375, 667), 20.0),
+      ]) {
+        testWidgets('$name の画面で、×の周りに濃い色の絵が重ならない', (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = size;
+          tester.view.padding = FakeViewPadding(top: topInset);
+          addTearDown(tester.view.reset);
+          await expectCloseIconDistinguishable(tester);
+        });
+      }
     });
   });
 }
