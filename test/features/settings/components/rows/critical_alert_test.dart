@@ -9,12 +9,12 @@ import 'package:pilll/l10n/app_localizations.dart';
 
 void main() {
   group('#CriticalAlert', () {
-    /// 表示言語を [lang] にして、幅 390 の画面に行を描く
-    Future<void> pumpRow(WidgetTester tester, {required String lang, required bool isPremium}) async {
+    /// 表示言語を [lang] にして、幅 [width] の画面に行を描く
+    Future<void> pumpRow(WidgetTester tester, {required String lang, required bool isPremium, double width = 390}) async {
       final originalL = L;
       addTearDown(() => L = originalL);
       L = lookupAppLocalizations(Locale(lang));
-      tester.view.physicalSize = const Size(390, 844);
+      tester.view.physicalSize = Size(width, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
@@ -46,6 +46,15 @@ void main() {
         expect(tester.getSize(find.text(name)).height, greaterThan(16 * 1.5));
         // 行の右の余白は 6
         expect(tester.getRect(find.byType(PremiumBadge)).right, lessThanOrEqualTo(390 - 6));
+      });
+    }
+
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('表示言語が $locale で無料ユーザーの場合、iPhone で最も狭い幅 320 の画面でも Premium バッジが行の中に収まる', (tester) async {
+        await pumpRow(tester, lang: locale.languageCode, isPremium: false, width: 320);
+
+        expect(tester.takeException(), isNull);
+        expect(tester.getRect(find.byType(PremiumBadge)).right, lessThanOrEqualTo(320 - 6));
       });
     }
 
