@@ -1042,6 +1042,7 @@ void main() {
               if (isV2)
                 PillSheet.v2(
                   id: "pill_sheet_id_1",
+                  groupIndex: 0,
                   typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
                   beginDate: beginDate,
                   createdAt: beginDate,
