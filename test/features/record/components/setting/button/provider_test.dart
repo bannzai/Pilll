@@ -524,6 +524,35 @@ void main() {
     });
   });
   group("#endRestDuration", () {
+    /// [restDuration] を終了し、保存されたピルシートグループを返す
+    Future<PillSheetGroup> endRestDuration({
+      required PillSheetGroup pillSheetGroup,
+      required RestDuration restDuration,
+    }) async {
+      final batchFactory = MockBatchFactory();
+      final batch = MockWriteBatch();
+      when(batchFactory.batch()).thenReturn(batch);
+      final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+      when(batchSetPillSheetGroup(any, any)).thenAnswer(
+          (invocation) => invocation.positionalArguments[1] as PillSheetGroup);
+      final batchSetPillSheetModifiedHistory =
+          MockBatchSetPillSheetModifiedHistory();
+      when(batchSetPillSheetModifiedHistory(any, any)).thenReturn(null);
+
+      await EndRestDuration(
+        batchFactory: batchFactory,
+        batchSetPillSheetGroup: batchSetPillSheetGroup,
+        batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+      ).call(
+        pillSheetGroup: pillSheetGroup,
+        restDuration: restDuration,
+      );
+
+      verify(batch.commit()).called(1);
+      return verify(batchSetPillSheetGroup(batch, captureAny)).captured.single
+          as PillSheetGroup;
+    }
+
     test("group has only one pill sheet", () async {
       var mockTodayRepository = MockTodayService();
       final mockToday = DateTime.parse("2020-09-19");
@@ -877,35 +906,6 @@ void main() {
         );
       }
 
-      /// [restDuration] を終了し、保存されたピルシートグループを返す
-      Future<PillSheetGroup> endRestDuration({
-        required PillSheetGroup pillSheetGroup,
-        required RestDuration restDuration,
-      }) async {
-        final batchFactory = MockBatchFactory();
-        final batch = MockWriteBatch();
-        when(batchFactory.batch()).thenReturn(batch);
-        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
-        when(batchSetPillSheetGroup(any, any)).thenAnswer((invocation) =>
-            invocation.positionalArguments[1] as PillSheetGroup);
-        final batchSetPillSheetModifiedHistory =
-            MockBatchSetPillSheetModifiedHistory();
-        when(batchSetPillSheetModifiedHistory(any, any)).thenReturn(null);
-
-        await EndRestDuration(
-          batchFactory: batchFactory,
-          batchSetPillSheetGroup: batchSetPillSheetGroup,
-          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
-        ).call(
-          pillSheetGroup: pillSheetGroup,
-          restDuration: restDuration,
-        );
-
-        verify(batch.commit()).called(1);
-        return verify(batchSetPillSheetGroup(batch, captureAny)).captured.single
-            as PillSheetGroup;
-      }
-
       for (final isV2 in [false, true]) {
         group(isV2 ? "v2" : "v1", () {
           setUp(() {
@@ -1004,15 +1004,6 @@ void main() {
         when(mockTodayRepository.now())
             .thenReturn(DateTime.parse("2026-12-29"));
 
-        final batchFactory = MockBatchFactory();
-        when(batchFactory.batch()).thenReturn(MockWriteBatch());
-        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
-        when(batchSetPillSheetGroup(any, any)).thenAnswer((invocation) =>
-            invocation.positionalArguments[1] as PillSheetGroup);
-        final batchSetPillSheetModifiedHistory =
-            MockBatchSetPillSheetModifiedHistory();
-        when(batchSetPillSheetModifiedHistory(any, any)).thenReturn(null);
-
         final beginDate = DateTime.parse("2026-12-10");
         final lastTakenDate = DateTime.parse("2026-12-26");
         final restDurations = [
@@ -1030,49 +1021,48 @@ void main() {
           ),
         ];
 
-        final updatedPillSheetGroup = await EndRestDuration(
-          batchFactory: batchFactory,
-          batchSetPillSheetGroup: batchSetPillSheetGroup,
-          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
-        ).call(
-          pillSheetGroup: PillSheetGroup(
-            id: "group_id",
-            pillSheetIDs: ["pill_sheet_id_1"],
-            pillSheets: [
-              if (isV2)
-                PillSheet.v2(
-                  id: "pill_sheet_id_1",
-                  groupIndex: 0,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDate,
-                  createdAt: beginDate,
-                  restDurations: restDurations,
-                  pills: Pill.testGenerateAndIterateTo(
-                    pillSheetType: PillSheetType.pillsheet_28_0,
-                    fromDate: beginDate,
-                    lastTakenDate: lastTakenDate,
-                    pillTakenCount: 2,
-                  ),
-                )
-              else
-                PillSheet.v1(
-                  id: "pill_sheet_id_1",
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDate,
-                  lastTakenDate: lastTakenDate,
-                  createdAt: beginDate,
-                  restDurations: restDurations,
-                ),
-            ],
-            createdAt: beginDate,
-          ),
-          restDuration: restDurations[1],
-        );
-
-        expect(updatedPillSheetGroup.pillSheets.single.restDurations, [
-          restDurations[0],
-          restDurations[1].copyWith(endDate: DateTime.parse("2026-12-29")),
-        ]);
+        expect(
+            (await endRestDuration(
+              pillSheetGroup: PillSheetGroup(
+                id: "group_id",
+                pillSheetIDs: ["pill_sheet_id_1"],
+                pillSheets: [
+                  if (isV2)
+                    PillSheet.v2(
+                      id: "pill_sheet_id_1",
+                      groupIndex: 0,
+                      typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                      beginDate: beginDate,
+                      createdAt: beginDate,
+                      restDurations: restDurations,
+                      pills: Pill.testGenerateAndIterateTo(
+                        pillSheetType: PillSheetType.pillsheet_28_0,
+                        fromDate: beginDate,
+                        lastTakenDate: lastTakenDate,
+                        pillTakenCount: 2,
+                      ),
+                    )
+                  else
+                    PillSheet.v1(
+                      id: "pill_sheet_id_1",
+                      typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                      beginDate: beginDate,
+                      lastTakenDate: lastTakenDate,
+                      createdAt: beginDate,
+                      restDurations: restDurations,
+                    ),
+                ],
+                createdAt: beginDate,
+              ),
+              restDuration: restDurations[1],
+            ))
+                .pillSheets
+                .single
+                .restDurations,
+            [
+              restDurations[0],
+              restDurations[1].copyWith(endDate: DateTime.parse("2026-12-29")),
+            ]);
       });
     }
 
