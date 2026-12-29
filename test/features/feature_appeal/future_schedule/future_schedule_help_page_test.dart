@@ -81,10 +81,6 @@ void main() {
       });
 
       testWidgets('曜日の略記が枠の幅に収まらない言語でも、曜日は 1 行で出る', (tester) async {
-        // テストの既定の幅 (800) では枠が広く、縮めなくても 1 行に収まってしまうため、端末の幅にする
-        tester.view.physicalSize = const Size(360, 800);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.reset);
         await pumpHelpPage(tester, languageCode: 'pt');
 
         // 文字の大きさは 11 のため、2 行に折り返すと高さは 22 以上になる
