@@ -2891,6 +2891,85 @@ void main() {
             );
           });
 
+          test("開始日を変えずに終了日を延ばすと、服用お休みは2枚目に残り、終了日に2枚目の1番が今日のピルになる", () {
+            when(todayRepository.now())
+                .thenReturn(DateTime.parse("2027-01-07"));
+            final fromRestDuration = RestDuration(
+              id: "rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-05"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final toRestDuration = RestDuration(
+              id: "changed_rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-07"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+
+            final changedPillSheetGroup = changedRestDurationPillSheetGroup(
+              fromRestDuration: fromRestDuration,
+              toRestDuration: toRestDuration,
+              pillSheetGroup: pillSheetGroupOf(
+                restDuration: fromRestDuration,
+                finishedRestDurationID: "finished_rest_duration_id",
+                thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+                isV2: isV2,
+              ),
+            );
+
+            expect(changedPillSheetGroup.pillSheets[1].restDurations,
+                [toRestDuration]);
+            expect(
+                changedPillSheetGroup.activePillSheet?.id, "pill_sheet_id_2");
+            expect(changedPillSheetGroup.activePillSheet?.todayPillNumber, 1);
+          });
+
+          test("2枚目を飲み始めた後に、開始日を変えずに終了日を変えても、2枚目の服用記録は消えない", () {
+            when(todayRepository.now())
+                .thenReturn(DateTime.parse("2027-01-07"));
+            final fromRestDuration = RestDuration(
+              id: "rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-05"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final notTakenPillSheetGroup = pillSheetGroupOf(
+              restDuration: fromRestDuration,
+              finishedRestDurationID: "finished_rest_duration_id",
+              thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+              isV2: isV2,
+            );
+            expect(
+              changedRestDurationPillSheetGroup(
+                fromRestDuration: fromRestDuration,
+                toRestDuration: RestDuration(
+                  id: "changed_rest_duration_id",
+                  beginDate: DateTime.parse("2026-12-29"),
+                  endDate: DateTime.parse("2027-01-04"),
+                  createdDate: DateTime.parse("2026-12-29"),
+                ),
+                // 2枚目の1番と2番を1/5と1/6に服用済み
+                pillSheetGroup: notTakenPillSheetGroup.replaced(
+                  switch (notTakenPillSheetGroup.pillSheets[1]) {
+                    final PillSheetV1 pillSheet => pillSheet.copyWith(
+                        lastTakenDate: DateTime.parse("2027-01-06"),
+                      ),
+                    final PillSheetV2 pillSheet => pillSheet.copyWith(
+                        pills: Pill.testGenerateAndIterateTo(
+                          pillSheetType: PillSheetType.pillsheet_28_0,
+                          fromDate: DateTime.parse("2027-01-05"),
+                          lastTakenDate: DateTime.parse("2027-01-06"),
+                          pillTakenCount: 2,
+                        ),
+                      ),
+                  },
+                ),
+              ).pillSheets[1].lastTakenDate,
+              DateTime.parse("2027-01-06"),
+            );
+          });
+
           test("変更元の服用お休みがどのピルシートにも無い時は、エラーになる", () {
             expect(
               () => changedRestDurationPillSheetGroup(

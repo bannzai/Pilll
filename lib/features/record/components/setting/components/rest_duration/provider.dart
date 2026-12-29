@@ -11,6 +11,7 @@ import 'package:pilll/provider/batch.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
+import 'package:pilll/utils/datetime/date_compare.dart';
 import 'package:pilll/utils/datetime/day.dart';
 
 final beginRestDurationProvider = Provider.autoDispose(
@@ -123,13 +124,7 @@ class EndRestDuration {
     required RestDuration restDuration,
     required PillSheetGroup pillSheetGroup,
   }) async {
-    // 今日を含むピルシートと、終了する服用お休みを持つピルシートは別になり得る https://github.com/bannzai/Pilll/issues/2327
-    final restDurationPillSheet = pillSheetGroup.pillSheets.firstWhereOrNull(
-      (pillSheet) => pillSheet.restDurations.contains(restDuration),
-    );
-    if (restDurationPillSheet == null) {
-      throw AssertionError('restDurationPillSheet is not found');
-    }
+    final restDurationPillSheet = _pillSheetHoldingRestDuration(pillSheetGroup: pillSheetGroup, restDuration: restDuration);
 
     final batch = batchFactory.batch();
     final updatedRestDuration = restDuration.copyWith(endDate: now());
@@ -266,20 +261,17 @@ PillSheetGroup changedRestDurationPillSheetGroup({
   )) {
     throw AlertError(L.pausePeriodOverlapsOther);
   }
-  // 変更元の服用お休みの開始日が期間に入るピルシートと、変更元の服用お休みを持つピルシートは別になり得る https://github.com/bannzai/Pilll/issues/2336
-  final fromRestDurationPillSheet = pillSheetGroup.pillSheets.firstWhereOrNull(
-    (pillSheet) => pillSheet.restDurations.contains(fromRestDuration),
-  );
-  if (fromRestDurationPillSheet == null) {
-    throw AssertionError('fromRestDurationPillSheet is not found');
-  }
+  final fromRestDurationPillSheet = _pillSheetHoldingRestDuration(pillSheetGroup: pillSheetGroup, restDuration: fromRestDuration);
   final updatedFromRestDurationPillSheet = fromRestDurationPillSheet.copyWith(
     restDurations: [...fromRestDurationPillSheet.restDurations]..remove(fromRestDuration),
   );
 
-  final toRestDurationPillSheetIndex = pillSheetGroup.pillSheets.indexWhere(
-    (e) => _hasRestDuration(e, toRestDuration),
-  );
+  // 開始日を変えない時に期間で探すと、服用済みの前のピルシートへ移り、元のピルシートの服用記録が消える https://github.com/bannzai/Pilll/issues/2345
+  final toRestDurationPillSheetIndex = isSameDay(fromRestDuration.beginDate, toRestDuration.beginDate)
+      ? pillSheetGroup.pillSheets.indexOf(fromRestDurationPillSheet)
+      : pillSheetGroup.pillSheets.indexWhere(
+          (e) => _hasRestDuration(e, toRestDuration),
+        );
   if (toRestDurationPillSheetIndex == -1) {
     throw AssertionError('toRestDurationPillSheetIndex is not found');
   }
@@ -367,6 +359,16 @@ PillSheetGroup changedRestDurationPillSheetGroup({
   return pillSheetGroup.copyWith(
     pillSheets: updatedPillSheets.map((pillSheet) => _clampLastTakenDate(pillSheet: pillSheet)).toList(),
   );
+}
+
+/// [pillSheetGroup] のうち、[restDuration] を持つピルシートを返す。無い時は [AssertionError] を投げる。
+/// 今日を含むピルシートや [restDuration] の開始日が期間に入るピルシートとは、別のピルシートになり得る https://github.com/bannzai/Pilll/issues/2327 https://github.com/bannzai/Pilll/issues/2336
+PillSheet _pillSheetHoldingRestDuration({required PillSheetGroup pillSheetGroup, required RestDuration restDuration}) {
+  final pillSheet = pillSheetGroup.pillSheets.firstWhereOrNull((pillSheet) => pillSheet.restDurations.contains(restDuration));
+  if (pillSheet == null) {
+    throw AssertionError('pillSheet holding restDuration is not found');
+  }
+  return pillSheet;
 }
 
 /// [restDuration] が [pillSheet] に置かれる服用お休み期間かを返す。
