@@ -29,6 +29,7 @@ final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<In
     ref.watch(batchSetPillSheetGroupProvider),
     ref.watch(remoteConfigParameterProvider),
     ref.watch(registerReminderLocalNotificationRunnerProvider),
+    ref.watch(fetchLatestPillSheetGroupProvider),
     ref.watch(setYazFlexInitialSettingAttributeProvider),
     now(),
   ),
@@ -43,6 +44,9 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
   final RemoteConfigParameter remoteConfigParameter;
   final RegisterReminderLocalNotificationRunner registerReminderLocalNotificationRunner;
 
+  /// 今日飲む番号を選ばずに登録した時に、保存済みの最新のピルシートグループを取得する
+  final Future<PillSheetGroup?> Function() fetchLatestPillSheetGroup;
+
   /// 登録時に、ヤーズフレックス向けの導線を通ったかを Firebase Analytics と RevenueCat に載せる
   final Future<void> Function({required bool isYazFlex}) setYazFlexInitialSettingAttribute;
 
@@ -54,6 +58,7 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
     this.batchSetPillSheetGroup,
     this.remoteConfigParameter,
     this.registerReminderLocalNotificationRunner,
+    this.fetchLatestPillSheetGroup,
     this.setYazFlexInitialSettingAttribute,
     DateTime _now,
   ) : super(
@@ -210,7 +215,9 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
   }
 
   /// 初期設定の内容を保存し、トライアルを開始する。
-  /// トライアルは 1 アカウント 1 回のため、[user] が既にトライアルを開始している時は開始しない
+  /// トライアルは 1 アカウント 1 回のため、[user] が既にトライアルを開始している時は開始しない。
+  /// 服用の通知は、開始していない時はこれから始まるトライアルの内容で、開始済みの時は [user] の今の状態の内容で登録する。
+  /// 開始済みの [user] が今日飲む番号を選ばなかった時は、保存済みの最新のピルシートグループの通知を登録する
   Future<void> register({required User user}) async {
     // 保存の待機中に前のページへ戻って答えを選び直せるため、保存する内容を作る前の値を属性に使う (待機の後に state を読むと、保存した内容と属性が食い違う)
     final registeringIsYazFlex = state.isYazFlex;
@@ -236,12 +243,13 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
     // 初期設定の完了のイベント (end_initial_setting) とトライアルの開始より前に載せ、以降のイベントと購入に属性が付くようにする
     await setYazFlexInitialSettingAttribute(isYazFlex: registeringIsYazFlex);
 
-    final activePillSheet = createdPillSheetGroup?.activePillSheet;
-    if (createdPillSheetGroup != null && activePillSheet != null) {
+    final pillSheetGroup = createdPillSheetGroup ?? (user.trialIsAlreadyBegin ? await fetchLatestPillSheetGroup() : null);
+    final activePillSheet = pillSheetGroup?.activePillSheet;
+    if (pillSheetGroup != null && activePillSheet != null) {
       await registerReminderLocalNotificationRunner(
-        createdPillSheetGroup: createdPillSheetGroup,
+        pillSheetGroup: pillSheetGroup,
         activePillSheet: activePillSheet,
-        premiumOrTrial: true,
+        premiumOrTrial: !user.trialIsAlreadyBegin || user.premiumOrTrial,
         setting: setting,
       );
     }
@@ -267,7 +275,7 @@ final registerReminderLocalNotificationRunnerProvider = Provider(
 // MockができないのでWrapperを作る
 class RegisterReminderLocalNotificationRunner {
   Future<void> call({
-    required PillSheetGroup createdPillSheetGroup,
+    required PillSheetGroup pillSheetGroup,
     required PillSheet activePillSheet,
     required bool premiumOrTrial,
     required Setting setting,
@@ -275,9 +283,9 @@ class RegisterReminderLocalNotificationRunner {
     // 通知 ID は時刻と番号から決まり上書きされないため、初期設定をやり直した時に前回登録した通知が残らないよう全て解除してから登録する
     await CancelReminderLocalNotification()();
     await RegisterReminderLocalNotification.run(
-      pillSheetGroup: createdPillSheetGroup,
+      pillSheetGroup: pillSheetGroup,
       activePillSheet: activePillSheet,
-      premiumOrTrial: true,
+      premiumOrTrial: premiumOrTrial,
       setting: setting,
     );
   }

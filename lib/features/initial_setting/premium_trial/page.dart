@@ -13,7 +13,6 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state_notifier.dart';
 import 'package:pilll/features/initial_setting/premium_trial/popular_features_badge.dart';
 import 'package:pilll/features/error/error_alert.dart';
-import 'package:pilll/utils/local_notification.dart';
 import 'package:pilll/utils/router.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:pilll/components/page/horizontal_safe_area_page.dart';
@@ -24,9 +23,6 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(initialSettingStateNotifierProvider.notifier);
-    final registerReminderLocalNotification = ref.watch(
-      registerReminderLocalNotificationProvider,
-    );
     final didEndInitialSettingNotifier = ref.watch(
       boolSharedPreferencesProvider(BoolKey.didEndInitialSetting).notifier,
     );
@@ -141,13 +137,6 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
                     try {
                       final navigator = Navigator.of(context);
                       await store.register(user: user);
-                      // トライアルを新しく開始した時は、register が premiumOrTrial: true で通知を登録済み。
-                      // EndInitialSetting が書いたトライアル状態は userProvider に遅れて届くため、
-                      // ここで再登録すると古い premiumOrTrial: false で上書きしてしまう。
-                      // トライアルを開始済みのユーザーは register の登録が今の状態と合わないため、userProvider の状態で登録し直す
-                      if (user.trialIsAlreadyBegin) {
-                        await registerReminderLocalNotification();
-                      }
                       await AppRouter.endInitialSetting(
                         navigator,
                         didEndInitialSettingNotifier,

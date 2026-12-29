@@ -24,6 +24,11 @@ Future<PillSheetGroup?> fetchLatestPillSheetGroup(
       ?.data();
 }
 
+/// ログイン中のユーザーの [fetchLatestPillSheetGroup] を呼ぶ関数を提供する。テストでは Firestore を読まない関数に差し替える
+final fetchLatestPillSheetGroupProvider = Provider(
+  (ref) => () => fetchLatestPillSheetGroup(ref.read(databaseProvider)),
+);
+
 // 最新のピルシートグループの.activePillSheetを取得する。
 @Riverpod(dependencies: [latestPillSheetGroup])
 AsyncValue<PillSheet?> activePillSheet(ActivePillSheetRef ref) {

@@ -723,11 +723,17 @@ void main() {
     });
 
     /// 保存を Mock にし、トライアルの開始を [endInitialSetting] に差し替えた container を返す
+    /// 保存済みの最新のピルシートグループは [latestPillSheetGroup] にする
     ProviderContainer buildContainer({
       required EndInitialSetting endInitialSetting,
+      PillSheetGroup? latestPillSheetGroup,
     }) {
       final batchFactory = MockBatchFactory();
       when(batchFactory.batch()).thenReturn(MockWriteBatch());
+      final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+      when(batchSetPillSheetGroup(any, any)).thenAnswer(
+        (invocation) => invocation.positionalArguments[1] as PillSheetGroup,
+      );
       return ProviderContainer(
         overrides: [
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
@@ -737,7 +743,10 @@ void main() {
             (ref) => MockBatchSetPillSheetModifiedHistory(),
           ),
           batchSetPillSheetGroupProvider.overrideWith(
-            (ref) => MockBatchSetPillSheetGroup(),
+            (ref) => batchSetPillSheetGroup,
+          ),
+          fetchLatestPillSheetGroupProvider.overrideWithValue(
+            () async => latestPillSheetGroup,
           ),
           remoteConfigParameterProvider.overrideWithValue(
             RemoteConfigParameter(),
@@ -776,6 +785,121 @@ void main() {
             .register(user: User(beginTrialDate: DateTime.parse("2020-09-01")));
 
         verifyNever(endInitialSetting(any));
+      });
+    });
+
+    group("服用の通知の登録", () {
+      for (final (userState, user, premiumOrTrial) in [
+        ("トライアルを開始していないユーザー", const User(), true),
+        (
+          "トライアル中のユーザー",
+          User(
+            beginTrialDate: now().subtract(const Duration(days: 1)),
+            trialDeadlineDate: now().add(const Duration(days: 1)),
+          ),
+          true,
+        ),
+        (
+          "トライアルが終わった無料のユーザー",
+          User(
+            beginTrialDate: now().subtract(const Duration(days: 46)),
+            trialDeadlineDate: now().subtract(const Duration(days: 1)),
+          ),
+          false,
+        ),
+        (
+          "トライアルが終わったプレミアムのユーザー",
+          User(
+            isPremium: true,
+            beginTrialDate: now().subtract(const Duration(days: 46)),
+            trialDeadlineDate: now().subtract(const Duration(days: 1)),
+          ),
+          true,
+        ),
+      ]) {
+        test("$userStateは premiumOrTrial が $premiumOrTrial の通知を1回登録する", () async {
+          final endInitialSetting = MockEndInitialSetting();
+          when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+          final store = buildContainer(endInitialSetting: endInitialSetting)
+              .read(initialSettingStateNotifierProvider.notifier);
+          store.selectedFirstPillSheetType(PillSheetType.pillsheet_28_0);
+          store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 1);
+
+          await store.register(user: user);
+
+          verify(registerReminderLocalNotificationRunner(
+            pillSheetGroup: anyNamed("pillSheetGroup"),
+            activePillSheet: anyNamed("activePillSheet"),
+            premiumOrTrial: premiumOrTrial,
+            setting: anyNamed("setting"),
+          )).called(1);
+          verifyNoMoreInteractions(registerReminderLocalNotificationRunner);
+        });
+      }
+
+      group("今日飲む番号を選ばなかった場合", () {
+        /// 今日が [beginDaysAgo] + 1 番目の、28錠1枚のピルシートグループ
+        PillSheetGroup savedPillSheetGroup({required int beginDaysAgo}) {
+          final pillSheet = PillSheet.v1(
+            id: "saved_pill_sheet_id",
+            groupIndex: 0,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: today().subtract(Duration(days: beginDaysAgo)),
+            lastTakenDate: null,
+            createdAt: now(),
+          );
+          return PillSheetGroup(
+            pillSheetIDs: [pillSheet.id!],
+            pillSheets: [pillSheet],
+            createdAt: now(),
+          );
+        }
+
+        test("トライアルを開始済みで、使用中のピルシートが保存されていれば、そのピルシートの通知を登録する", () async {
+          final pillSheetGroup = savedPillSheetGroup(beginDaysAgo: 3);
+
+          await buildContainer(
+            endInitialSetting: MockEndInitialSetting(),
+            latestPillSheetGroup: pillSheetGroup,
+          )
+              .read(initialSettingStateNotifierProvider.notifier)
+              .register(user: User(beginTrialDate: DateTime.parse("2020-09-01")));
+
+          verify(registerReminderLocalNotificationRunner(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.pillSheets.single,
+            premiumOrTrial: false,
+            setting: anyNamed("setting"),
+          )).called(1);
+        });
+
+        for (final (savedState, user, latestPillSheetGroup) in [
+          (
+            "トライアルを開始済みで、ピルシートが保存されていなければ",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            null,
+          ),
+          (
+            "トライアルを開始済みで、保存されたピルシートの期間が終わっていれば",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            savedPillSheetGroup(beginDaysAgo: 29),
+          ),
+          ("トライアルを開始していなければ", const User(), null),
+        ]) {
+          test("$savedState、通知を登録しない", () async {
+            final endInitialSetting = MockEndInitialSetting();
+            when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+
+            await buildContainer(
+              endInitialSetting: endInitialSetting,
+              latestPillSheetGroup: latestPillSheetGroup,
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(user: user);
+
+            verifyZeroInteractions(registerReminderLocalNotificationRunner);
+          });
+        }
       });
     });
 
