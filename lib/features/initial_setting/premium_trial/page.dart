@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
@@ -13,6 +12,7 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state_notifier.dart';
+import 'package:pilll/features/initial_setting/premium_trial/popular_features_badge.dart';
 import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/utils/local_notification.dart';
 import 'package:pilll/utils/router.dart';
@@ -91,25 +91,10 @@ class IntiialSettingPremiumTrialStartPage extends HookConsumerWidget {
                                 Image.asset(
                                   Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif',
                                 ),
-                                Positioned(
+                                const Positioned(
                                   right: -27,
                                   top: -27,
-                                  child: Stack(
-                                    alignment: AlignmentDirectional.center,
-                                    children: [
-                                      SvgPicture.asset('images/yellow_spike.svg'),
-                                      Text(
-                                        L.popularFeatures,
-                                        style: const TextStyle(
-                                          color: TextColor.primaryDarkBlue,
-                                          fontSize: 10,
-                                          fontFamily: FontFamily.japanese,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                    ],
-                                  ),
+                                  child: PopularFeaturesBadge(),
                                 ),
                               ],
                             ),
