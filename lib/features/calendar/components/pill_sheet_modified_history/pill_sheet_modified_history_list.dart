@@ -54,7 +54,8 @@ class PillSheetModifiedHistoryList extends HookConsumerWidget {
     WidgetRef ref,
     PillSheetModifiedHistoryListModel model,
   ) {
-    var dirtyIndex = 0;
+    // where で除いた履歴は表示されないため、点線の要否は表示した 1 つ上の行と比べる
+    PillSheetModifiedHistory? previousDisplayedHistory;
 
     return [
       PillSheetModifiedHistoryMonthlyHeader(
@@ -63,8 +64,8 @@ class PillSheetModifiedHistoryList extends HookConsumerWidget {
       const SizedBox(height: 16),
       ...model.pillSheetModifiedHistories.where((history) => history.enumActionType != null).map((history) {
         var isNecessaryDots = false;
-        if (dirtyIndex != 0) {
-          final previousHistory = model.pillSheetModifiedHistories[dirtyIndex - 1];
+        final previousHistory = previousDisplayedHistory;
+        if (previousHistory != null) {
           // 一覧は estimatedEventCausingDate の新しい順に並ぶため、この行の日付から 1 つ上の行の日付までを数える
           final diff = daysBetween(
             history.estimatedEventCausingDate,
@@ -75,7 +76,7 @@ class PillSheetModifiedHistoryList extends HookConsumerWidget {
           }
         }
 
-        dirtyIndex += 1;
+        previousDisplayedHistory = history;
         final content = switch (history.enumActionType) {
           PillSheetModifiedActionType.createdPillSheet => PillSheetModifiedHistoryCreatePillSheetAction(
               estimatedEventCausingDate: history.estimatedEventCausingDate,
