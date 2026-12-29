@@ -110,16 +110,30 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          leading: IconButton(
-            icon: const Icon(Icons.close, color: TextColor.main),
-            onPressed: () {
-              analytics.logEvent(
-                name: 'lifetime_offer_close_button_tapped',
-                parameters: {'copy_variant': copyVariant.value},
-              );
-              // オファーは表示期限まで有効でバーから再度開けるため、確認なしで閉じる
-              Navigator.of(context).pop();
-            },
+          leading: Stack(
+            fit: StackFit.expand,
+            children: [
+              // 背景の絵のどこが×の後ろに来るかは画面の大きさで変わるため、絵の位置によらず×が見分けられるように無地の面を敷く
+              Center(
+                child: Ink(
+                  // Material 3 の IconButton の面の大きさ (https://m3.material.io/components/icon-buttons/specs )
+                  width: 40,
+                  height: 40,
+                  decoration: const BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close, color: TextColor.main),
+                onPressed: () {
+                  analytics.logEvent(
+                    name: 'lifetime_offer_close_button_tapped',
+                    parameters: {'copy_variant': copyVariant.value},
+                  );
+                  // オファーは表示期限まで有効でバーから再度開けるため、確認なしで閉じる
+                  Navigator.of(context).pop();
+                },
+              ),
+            ],
           ),
         ),
         body: Container(
