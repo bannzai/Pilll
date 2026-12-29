@@ -18,7 +18,7 @@ void main() {
       );
     }
 
-    // my は全言語で訳文が最も長い
+    // my は全言語で訳文の 1 行の文字数が最も多い (テストのフォントは 1 文字の幅が同じため、最も幅を取る)
     for (final lang in ['ja', 'ru', 'kk', 'my']) {
       testWidgets('表示言語が $lang の場合、文字の四隅がバッジの円の中に収まる', (tester) async {
         await pumpBadge(tester, lang: lang);
@@ -37,7 +37,7 @@ void main() {
       expect(tester.getSize(find.byType(PopularFeaturesBadge)), const Size(60, 59));
     });
 
-    testWidgets('文字が最も長い my の場合、バッジの幅は紹介画像の文面に重ならない 96 で止まる', (tester) async {
+    testWidgets('1 行の文字数が最も多い my の場合、バッジの幅は上限の 96 で止まる', (tester) async {
       await pumpBadge(tester, lang: 'my');
 
       expect(tester.getSize(find.byType(PopularFeaturesBadge)).width, 96);
