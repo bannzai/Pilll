@@ -26,10 +26,14 @@ class LifetimeOfferAnnouncementBar extends HookConsumerWidget {
           name: 'lifetime_offer_announcement_bar_viewed',
           parameters: {'copy_variant': copyVariant.value, 'offer_plan': isMonthly300Offer ? 'monthly_300' : 'lifetime'});
       analytics.setUserProperties('lifetime_offer_variant', copyVariant.value);
-      // 表示期限の起点となる初回表示時刻を記録する
-      setLifetimeOfferFirstDisplayedDateTimeIfAbsent(ref);
       return null;
     }, []);
+    // 表示期限の起点となる初回表示時刻を記録する。運営が付与した買い切りオファーの表示中は記録しないため、
+    // バーを表示したまま付与の期限を過ぎて通常のオファーに切り替わった時に記録し直す
+    useEffect(() {
+      setLifetimeOfferFirstDisplayedDateTimeIfAbsent(ref);
+      return null;
+    }, [ref.watch(isLifetimeOfferGrantedProvider)]);
 
     final remainingDuration = ref.watch(lifetimeOfferRemainingDurationProvider);
     if (remainingDuration.inSeconds <= 0) {
