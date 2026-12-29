@@ -51,11 +51,10 @@ void main() {
     });
 
     testWidgets('余白を含むバー全体が、文字の無い所も含めて押したことを受ける', (tester) async {
-      final isClosed = ValueNotifier<bool>(false);
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            body: ReminderNotificationCustomizeWordAnnouncementBar(isClosed: isClosed),
+            body: ReminderNotificationCustomizeWordAnnouncementBar(isClosed: ValueNotifier<bool>(false)),
           ),
         ),
       );
