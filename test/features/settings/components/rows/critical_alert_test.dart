@@ -10,6 +10,8 @@ import 'package:pilll/l10n/app_localizations.dart';
 void main() {
   group('#CriticalAlert', () {
     /// 表示言語を [lang] にして、幅 [width] の画面に行を描く
+    ///
+    /// [width] の既定値 390 と高さ 844 は、iPhone 14 の画面の大きさ。はみ出しが見つかった幅で、基準画像を撮る画面とも同じ
     Future<void> pumpRow(WidgetTester tester, {required String lang, required bool isPremium, double width = 390}) async {
       final originalL = L;
       addTearDown(() => L = originalL);
