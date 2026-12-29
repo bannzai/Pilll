@@ -21,6 +21,70 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
     SharedPreferences.setMockInitialValues({});
   });
+
+  /// 1枚目に終了済みの服用お休み (12/26 - 12/29)、2枚目に [restDuration] を持つ、28錠3枚のピルシートグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
+  PillSheetGroup pillSheetGroupOf({
+    required RestDuration restDuration,
+    required String? finishedRestDurationID,
+    required DateTime thirdPillSheetBeginDate,
+    required bool isV2,
+  }) {
+    final beginDates = [
+      DateTime.parse("2026-11-29"),
+      DateTime.parse("2026-12-30"),
+      thirdPillSheetBeginDate,
+    ];
+    final restDurationsByPillSheet = [
+      [
+        RestDuration(
+          id: finishedRestDurationID,
+          beginDate: DateTime.parse("2026-12-26"),
+          endDate: DateTime.parse("2026-12-29"),
+          createdDate: DateTime.parse("2026-12-29"),
+        ),
+      ],
+      [restDuration],
+      <RestDuration>[],
+    ];
+    // 1枚目だけ最後の錠 (12/26) まで服用済み
+    final lastTakenDates = [DateTime.parse("2026-12-26"), null, null];
+    return PillSheetGroup(
+      id: "group_id",
+      pillSheetIDs: [
+        for (var i = 0; i < 3; i++) "pill_sheet_id_${i + 1}",
+      ],
+      pillSheets: [
+        for (var i = 0; i < 3; i++)
+          if (isV2)
+            PillSheet.v2(
+              id: "pill_sheet_id_${i + 1}",
+              groupIndex: i,
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: beginDates[i],
+              createdAt: DateTime.parse("2026-11-29"),
+              restDurations: restDurationsByPillSheet[i],
+              pills: Pill.testGenerateAndIterateTo(
+                pillSheetType: PillSheetType.pillsheet_28_0,
+                fromDate: beginDates[i],
+                lastTakenDate: lastTakenDates[i],
+                pillTakenCount: 2,
+              ),
+            )
+          else
+            PillSheet.v1(
+              id: "pill_sheet_id_${i + 1}",
+              groupIndex: i,
+              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+              beginDate: beginDates[i],
+              lastTakenDate: lastTakenDates[i],
+              createdAt: DateTime.parse("2026-11-29"),
+              restDurations: restDurationsByPillSheet[i],
+            ),
+      ],
+      createdAt: DateTime.parse("2026-11-29"),
+    );
+  }
+
   group("#beginRestDuration", () {
     test("ピルシートが1枚の時。未服用の場合は当日から服用お休み開始", () async {
       var mockTodayRepository = MockTodayService();
@@ -843,69 +907,6 @@ void main() {
     // 服用お休みの開始日を1枚目の最後の錠の日へ変えて再開した後に、もう一度お休みを始めた状態。
     // 1枚目は終了済みのお休みの日数だけ延びて今日を含み、新しいお休みは2枚目に入る https://github.com/bannzai/Pilll/issues/2327
     group("終了する服用お休みが、今日を含むピルシートとは別のピルシートにある場合", () {
-      /// 1枚目に終了済みの服用お休み (12/26 - 12/29)、2枚目に [restDuration] を持つ、28錠3枚のピルシートグループを返す。[isV2] が true なら PillSheet.v2 (2錠飲み) で作る
-      PillSheetGroup pillSheetGroupOf({
-        required RestDuration restDuration,
-        required String? finishedRestDurationID,
-        required DateTime thirdPillSheetBeginDate,
-        required bool isV2,
-      }) {
-        final beginDates = [
-          DateTime.parse("2026-11-29"),
-          DateTime.parse("2026-12-30"),
-          thirdPillSheetBeginDate,
-        ];
-        final restDurationsByPillSheet = [
-          [
-            RestDuration(
-              id: finishedRestDurationID,
-              beginDate: DateTime.parse("2026-12-26"),
-              endDate: DateTime.parse("2026-12-29"),
-              createdDate: DateTime.parse("2026-12-29"),
-            ),
-          ],
-          [restDuration],
-          <RestDuration>[],
-        ];
-        // 1枚目だけ最後の錠 (12/26) まで服用済み
-        final lastTakenDates = [DateTime.parse("2026-12-26"), null, null];
-        return PillSheetGroup(
-          id: "group_id",
-          pillSheetIDs: [
-            for (var i = 0; i < 3; i++) "pill_sheet_id_${i + 1}",
-          ],
-          pillSheets: [
-            for (var i = 0; i < 3; i++)
-              if (isV2)
-                PillSheet.v2(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                  pills: Pill.testGenerateAndIterateTo(
-                    pillSheetType: PillSheetType.pillsheet_28_0,
-                    fromDate: beginDates[i],
-                    lastTakenDate: lastTakenDates[i],
-                    pillTakenCount: 2,
-                  ),
-                )
-              else
-                PillSheet.v1(
-                  id: "pill_sheet_id_${i + 1}",
-                  groupIndex: i,
-                  typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-                  beginDate: beginDates[i],
-                  lastTakenDate: lastTakenDates[i],
-                  createdAt: DateTime.parse("2026-11-29"),
-                  restDurations: restDurationsByPillSheet[i],
-                ),
-          ],
-          createdAt: DateTime.parse("2026-11-29"),
-        );
-      }
-
       for (final isV2 in [false, true]) {
         group(isV2 ? "v2" : "v1", () {
           setUp(() {
@@ -2791,6 +2792,215 @@ void main() {
                   DateTime.parse("2026-12-09"));
             },
           );
+        });
+      }
+    });
+  });
+
+  group("#changedRestDurationPillSheetGroup", () {
+    group("変更元の服用お休みが、今日を含むピルシートの次のピルシートにある場合", () {
+      for (final isV2 in [false, true]) {
+        group(isV2 ? "v2" : "v1", () {
+          setUp(() {
+            final mockTodayRepository = MockTodayService();
+            todayRepository = mockTodayRepository;
+            when(mockTodayRepository.now())
+                .thenReturn(DateTime.parse("2026-12-29"));
+          });
+
+          // 2024-03-28 より前に作られた服用お休みには id が無い
+          for (final hasID in [true, false]) {
+            test(
+                "${hasID ? "idがある" : "idが無い"}時、開始日を2枚目の開始日に変えると2枚目の服用お休みだけが変わり、1枚目の終了済みの服用お休みは変わらない",
+                () {
+              final fromRestDuration = RestDuration(
+                id: hasID ? "rest_duration_id" : null,
+                beginDate: DateTime.parse("2026-12-29"),
+                endDate: null,
+                createdDate: DateTime.parse("2026-12-29"),
+              );
+              final toRestDuration = RestDuration(
+                id: "changed_rest_duration_id",
+                beginDate: DateTime.parse("2026-12-30"),
+                endDate: null,
+                createdDate: DateTime.parse("2026-12-29"),
+              );
+              final pillSheetGroup = pillSheetGroupOf(
+                restDuration: fromRestDuration,
+                finishedRestDurationID:
+                    hasID ? "finished_rest_duration_id" : null,
+                thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+                isV2: isV2,
+              );
+              expect(pillSheetGroup.activePillSheet?.id, "pill_sheet_id_1");
+
+              final changedPillSheetGroup = changedRestDurationPillSheetGroup(
+                fromRestDuration: fromRestDuration,
+                toRestDuration: toRestDuration,
+                pillSheetGroup: pillSheetGroup,
+              );
+
+              expect(changedPillSheetGroup.pillSheets[0],
+                  pillSheetGroup.pillSheets[0]);
+              expect(changedPillSheetGroup.pillSheets[1].restDurations,
+                  [toRestDuration]);
+              expect(changedPillSheetGroup.pillSheets[2].restDurations, []);
+              expect(
+                changedPillSheetGroup.pillSheets
+                    .map((e) => e.beginDate.date())
+                    .toList(),
+                [
+                  DateTime.parse("2026-11-29"),
+                  DateTime.parse("2026-12-30"),
+                  DateTime.parse("2027-01-27"),
+                ],
+              );
+            });
+          }
+
+          test("開始日を1枚目の期間のまま終了日を変えると、変更元の服用お休みは残らず、変更後の服用お休みが1件だけになる", () {
+            final fromRestDuration = RestDuration(
+              id: "rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-05"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final toRestDuration = RestDuration(
+              id: "changed_rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-07"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final pillSheetGroup = pillSheetGroupOf(
+              restDuration: fromRestDuration,
+              finishedRestDurationID: "finished_rest_duration_id",
+              thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+              isV2: isV2,
+            );
+
+            expect(
+              changedRestDurationPillSheetGroup(
+                fromRestDuration: fromRestDuration,
+                toRestDuration: toRestDuration,
+                pillSheetGroup: pillSheetGroup,
+              ).restDurations,
+              [
+                pillSheetGroup.pillSheets[0].restDurations.single,
+                toRestDuration,
+              ],
+            );
+          });
+
+          test("開始日を変えずに終了日を延ばすと、服用お休みは2枚目に残り、終了日に2枚目の1番が今日のピルになる", () {
+            when(todayRepository.now())
+                .thenReturn(DateTime.parse("2027-01-07"));
+            final fromRestDuration = RestDuration(
+              id: "rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-05"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final toRestDuration = RestDuration(
+              id: "changed_rest_duration_id",
+              beginDate: DateTime.parse("2026-12-29"),
+              endDate: DateTime.parse("2027-01-07"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+
+            final changedPillSheetGroup = changedRestDurationPillSheetGroup(
+              fromRestDuration: fromRestDuration,
+              toRestDuration: toRestDuration,
+              pillSheetGroup: pillSheetGroupOf(
+                restDuration: fromRestDuration,
+                finishedRestDurationID: "finished_rest_duration_id",
+                thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+                isV2: isV2,
+              ),
+            );
+
+            expect(changedPillSheetGroup.pillSheets[1].restDurations,
+                [toRestDuration]);
+            expect(
+                changedPillSheetGroup.activePillSheet?.id, "pill_sheet_id_2");
+            expect(changedPillSheetGroup.activePillSheet?.todayPillNumber, 1);
+          });
+
+          test("2枚目を飲み始めた後に、開始日を変えずに終了日を変えても、2枚目の服用記録は消えない", () {
+            when(todayRepository.now())
+                .thenReturn(DateTime.parse("2027-01-07"));
+            final fromRestDuration = RestDuration(
+              id: "rest_duration_id",
+              // 開始日が最後の服用日の翌日の時は服用した時刻が入り、期間の編集画面が返す開始日は0時になる
+              beginDate: DateTime.parse("2026-12-29 20:52"),
+              endDate: DateTime.parse("2027-01-05"),
+              createdDate: DateTime.parse("2026-12-29"),
+            );
+            final notTakenPillSheetGroup = pillSheetGroupOf(
+              restDuration: fromRestDuration,
+              finishedRestDurationID: "finished_rest_duration_id",
+              thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+              isV2: isV2,
+            );
+            expect(
+              changedRestDurationPillSheetGroup(
+                fromRestDuration: fromRestDuration,
+                toRestDuration: RestDuration(
+                  id: "changed_rest_duration_id",
+                  beginDate: DateTime.parse("2026-12-29"),
+                  endDate: DateTime.parse("2027-01-04"),
+                  createdDate: DateTime.parse("2026-12-29"),
+                ),
+                // 2枚目の1番と2番を1/5と1/6に服用済み
+                pillSheetGroup: notTakenPillSheetGroup.replaced(
+                  switch (notTakenPillSheetGroup.pillSheets[1]) {
+                    final PillSheetV1 pillSheet => pillSheet.copyWith(
+                        lastTakenDate: DateTime.parse("2027-01-06"),
+                      ),
+                    final PillSheetV2 pillSheet => pillSheet.copyWith(
+                        pills: Pill.testGenerateAndIterateTo(
+                          pillSheetType: PillSheetType.pillsheet_28_0,
+                          fromDate: DateTime.parse("2027-01-05"),
+                          lastTakenDate: DateTime.parse("2027-01-06"),
+                          pillTakenCount: 2,
+                        ),
+                      ),
+                  },
+                ),
+              ).pillSheets[1].lastTakenDate,
+              DateTime.parse("2027-01-06"),
+            );
+          });
+
+          test("変更元の服用お休みがどのピルシートにも無い時は、エラーになる", () {
+            expect(
+              () => changedRestDurationPillSheetGroup(
+                fromRestDuration: RestDuration(
+                  id: "unknown_rest_duration_id",
+                  beginDate: DateTime.parse("2026-12-30"),
+                  endDate: null,
+                  createdDate: DateTime.parse("2026-12-29"),
+                ),
+                toRestDuration: RestDuration(
+                  id: "changed_rest_duration_id",
+                  beginDate: DateTime.parse("2027-01-08"),
+                  endDate: DateTime.parse("2027-01-10"),
+                  createdDate: DateTime.parse("2026-12-29"),
+                ),
+                pillSheetGroup: pillSheetGroupOf(
+                  restDuration: RestDuration(
+                    id: "rest_duration_id",
+                    beginDate: DateTime.parse("2026-12-29"),
+                    endDate: DateTime.parse("2027-01-05"),
+                    createdDate: DateTime.parse("2026-12-29"),
+                  ),
+                  finishedRestDurationID: "finished_rest_duration_id",
+                  thirdPillSheetBeginDate: DateTime.parse("2027-01-27"),
+                  isV2: isV2,
+                ),
+              ),
+              throwsA(isA<AssertionError>()),
+            );
+          });
         });
       }
     });
