@@ -71,13 +71,15 @@ class CalendarPillSheetModifiedHistoryCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                Text(
-                  L.medicationHistory,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontFamily: FontFamily.japanese,
-                    fontSize: 20,
-                    color: TextColor.main,
+                Flexible(
+                  child: Text(
+                    L.medicationHistory,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontFamily: FontFamily.japanese,
+                      fontSize: 20,
+                      color: TextColor.main,
+                    ),
                   ),
                 ),
                 if (!user.isPremium) ...[
