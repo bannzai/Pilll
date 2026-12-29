@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
@@ -113,6 +114,158 @@ void main() {
       } finally {
         ErrorWidget.builder = originalErrorWidgetBuilder;
       }
+    });
+    group('日付が空いた行の間の点線', () {
+      // estimatedEventCausingDate の日時に起きた、ピルシートの追加の履歴を返す。行の描画にピルシートの中身を要らない種類の履歴を選んでいる
+      PillSheetModifiedHistory createdPillSheetHistory({
+        required DateTime estimatedEventCausingDate,
+      }) => PillSheetModifiedHistory(
+        id: 'history_id_${estimatedEventCausingDate.toIso8601String()}',
+        actionType: PillSheetModifiedActionType.createdPillSheet.name,
+        estimatedEventCausingDate: estimatedEventCausingDate,
+        createdAt: estimatedEventCausingDate,
+        value: const PillSheetModifiedHistoryValue(),
+        beforePillSheetGroup: null,
+        afterPillSheetGroup: null,
+      );
+      // estimatedEventCausingDate の日時に起きた、新しい版のアプリが書いた今のアプリが知らない種類の履歴を返す。この履歴は一覧に出ない
+      PillSheetModifiedHistory unknownActionHistory(
+              {required DateTime estimatedEventCausingDate}) =>
+          PillSheetModifiedHistory(
+            id: 'unknown_action_history_id',
+            actionType: 'unknownActionTypeOfNewerApp',
+            estimatedEventCausingDate: estimatedEventCausingDate,
+            createdAt: estimatedEventCausingDate,
+            value: const PillSheetModifiedHistoryValue(),
+            beforePillSheetGroup: null,
+            afterPillSheetGroup: null,
+          );
+      // histories を渡した PillSheetModifiedHistoryList を描画する。today() が読む todayRepository を差し替える副作用がある
+      Future<void> pumpList(
+        WidgetTester tester, {
+        required List<PillSheetModifiedHistory> histories,
+      }) async {
+        final mockTodayRepository = MockTodayService();
+        todayRepository = mockTodayRepository;
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse('2026-12-29'));
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            ],
+            child: MaterialApp(
+              home: Material(
+                child: SingleChildScrollView(
+                  child: PillSheetModifiedHistoryList(
+                    pillSheetModifiedHistories: histories,
+                    premiumOrTrial: true,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      testWidgets('新しい順に 2 日空いた 2 行の間に点線が出る', (tester) async {
+        await pumpList(
+          tester,
+          histories: [
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 27, 10),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 10),
+            ),
+          ],
+        );
+        expect(find.byType(SvgPicture), findsOneWidget);
+      });
+      testWidgets('12/28・12/25・12/2 の 3 行では、行の間の 2 か所に点線が出る', (tester) async {
+        await pumpList(
+          tester,
+          histories: [
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 28, 10),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 10),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 2, 10),
+            ),
+          ],
+        );
+        expect(find.byType(SvgPicture), findsNWidgets(2));
+      });
+      testWidgets('新しい順に 1 日違いの 2 行の間には点線が出ない', (tester) async {
+        await pumpList(
+          tester,
+          histories: [
+            // 時刻の差が 24 時間未満でも日付が 1 日違う境界
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 26, 0, 1),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 23, 59),
+            ),
+          ],
+        );
+        expect(find.byType(SvgPicture), findsNothing);
+      });
+      testWidgets('同じ日の 2 行の間には点線が出ない', (tester) async {
+        await pumpList(
+          tester,
+          histories: [
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 23, 59),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 0, 1),
+            ),
+          ],
+        );
+        expect(find.byType(SvgPicture), findsNothing);
+      });
+      testWidgets('表示しない種類の履歴が間に挟まっても、表示される 1 日違いの 2 行の間には点線が出ない',
+          (tester) async {
+        await pumpList(tester, histories: [
+          unknownActionHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 28, 10)),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 25, 10)),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 24, 10)),
+        ]);
+        expect(find.byType(SvgPicture), findsNothing);
+      });
+      testWidgets('表示しない種類の履歴を挟んで 2 日空いた、表示される 2 行の間には点線が出る',
+          (tester) async {
+        await pumpList(tester, histories: [
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 28, 10)),
+          unknownActionHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 27, 10)),
+          createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 26, 10)),
+        ]);
+        expect(find.byType(SvgPicture), findsOneWidget);
+      });
+      testWidgets('月をまたいで日付が空いた 2 行は月の見出しで分かれ、点線は出ない', (tester) async {
+        await pumpList(
+          tester,
+          histories: [
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 12, 3, 10),
+            ),
+            createdPillSheetHistory(
+              estimatedEventCausingDate: DateTime(2026, 11, 28, 10),
+            ),
+          ],
+        );
+        expect(find.byType(SvgPicture), findsNothing);
+      });
     });
   });
 }
