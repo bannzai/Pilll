@@ -1,6 +1,8 @@
 @Tags(['snapshot'])
 library;
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -50,6 +52,14 @@ void main() {
   group('#IntiialSettingPremiumTrialStartPage', () {
     for (final lang in ['ja', 'ru', 'kk']) {
       testWidgets('表示言語が $lang の場合の、初期設定の開始画面', (tester) async {
+        // 紹介画像 (GIF) は最初のテストで読み込みが撮影に間に合わず、高さ 0 で撮れるため、先に読み込んでおく
+        await tester.pumpWidget(const SizedBox());
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage(Platform.isIOS ? 'images/ios-quick-record.gif' : 'images/android-quick-record.gif'),
+            tester.element(find.byType(SizedBox)),
+          ),
+        );
         await expectSnapshot(
           tester,
           goldenName: 'initial_setting_premium_trial_$lang',
