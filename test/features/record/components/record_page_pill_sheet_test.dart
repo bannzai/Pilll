@@ -1020,8 +1020,14 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text("12. 29."), findsOneWidget);
-      expect(tester.getSize(find.text("12. 29.")).height, lessThan(24));
-      expect(find.byType(MenstruationPillNumber), findsWidgets);
+      for (final pillNumberType in [PlainPillNumber, MenstruationPillNumber]) {
+        final dateTexts = find.descendant(of: find.byType(pillNumberType), matching: find.byType(Text));
+        expect(dateTexts, findsWidgets);
+        for (final dateText in dateTexts.evaluate()) {
+          // 文字の大きさは 12 で、2 行に折り返すと 24 以上になる
+          expect(tester.getSize(find.byWidget(dateText.widget)).height, lessThan(24));
+        }
+      }
       final sheet = tester.getRect(find.byType(PillSheetViewLayout));
       for (final line in find.byType(PillMarkLine).evaluate()) {
         final pillMarkRects = tester.widgetList(find.descendant(of: find.byWidget(line.widget), matching: find.byType(PillMark))).map(
