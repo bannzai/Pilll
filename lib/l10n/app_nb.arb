@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Prisen føltes for høy",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan også velge årsabonnement",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan også velge månedsplanen",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kjøp dette abonnementet"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kjøp dette abonnementet",
+  "unsubscribeReasonNotUsing": "Jeg brukte premiumfunksjonene lite"
 }

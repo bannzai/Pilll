@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Hinta tuntui liian korkealta",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Voit valita myös vuositilauksen",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta tämä tilaus"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta tämä tilaus",
+  "unsubscribeReasonNotUsing": "En käyttänyt Premium-ominaisuuksia kovin paljon"
 }

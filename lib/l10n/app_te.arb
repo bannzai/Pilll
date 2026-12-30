@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ధర చాలా ఎక్కువగా అనిపించింది",
   "purchaseCancelSurveyAnnualPlanSuggestion": "మీరు వార్షిక ప్లాన్‌ను కూడా ఎంచుకోవచ్చు",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "మీరు నెలవారీ ప్లాన్‌ను కూడా ఎంచుకోవచ్చు",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ఈ ప్లాన్‌ను కొనుగోలు చేయండి"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ఈ ప్లాన్‌ను కొనుగోలు చేయండి",
+  "unsubscribeReasonNotUsing": "ప్రీమియం ఫీచర్లను ఎక్కువగా ఉపయోగించలేదు"
 }

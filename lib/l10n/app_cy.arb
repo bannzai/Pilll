@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Roedd y pris yn teimlo’n rhy uchel",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Gallwch chi hefyd ddewis y cynllun blynyddol",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Gallwch hefyd ddewis y cynllun misol",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Prynu'r cynllun hwn"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Prynu'r cynllun hwn",
+  "unsubscribeReasonNotUsing": "Doeddwn i ddim yn defnyddio nodweddion premiwm yn aml"
 }

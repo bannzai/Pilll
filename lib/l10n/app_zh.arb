@@ -617,5 +617,6 @@
   "surveyReasonPrice": "觉得价格太高",
   "purchaseCancelSurveyAnnualPlanSuggestion": "也可以选择年付方案哦",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "也可以选择月度方案",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "购买此套餐"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "购买此套餐",
+  "unsubscribeReasonNotUsing": "不太常用高级功能"
 }

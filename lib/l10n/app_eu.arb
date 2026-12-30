@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Prezioa garestiegia iruditu zait",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Urteko plana ere aukera dezakezu",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Hileko plana ere aukera dezakezu",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Erosi plan hau"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Erosi plan hau",
+  "unsubscribeReasonNotUsing": "Ez ditut Premium eginbideak askorik erabili"
 }

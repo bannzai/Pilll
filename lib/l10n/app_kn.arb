@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ಬೆಲೆ ತುಂಬಾ ಹೆಚ್ಚೆನಿಸಿತು",
   "purchaseCancelSurveyAnnualPlanSuggestion": "ನೀವು ವಾರ್ಷಿಕ ಯೋಜನೆಯನ್ನೂ ಆಯ್ಕೆ ಮಾಡಬಹುದು",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ನೀವು ಮಾಸಿಕ ಯೋಜನೆಯನ್ನೂ ಆಯ್ಕೆ ಮಾಡಬಹುದು",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ಈ ಯೋಜನೆಯನ್ನು ಖರೀದಿಸಿ"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ಈ ಯೋಜನೆಯನ್ನು ಖರೀದಿಸಿ",
+  "unsubscribeReasonNotUsing": "ಪ್ರೀಮಿಯಂ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಹೆಚ್ಚು ಬಳಸಲಿಲ್ಲ"
 }

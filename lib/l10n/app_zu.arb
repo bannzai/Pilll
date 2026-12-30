@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Intengo ibonakale iphezulu kakhulu",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Ungakhetha nohlelo lonyaka",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo",
+  "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-i-Premium"
 }

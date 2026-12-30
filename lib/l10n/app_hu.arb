@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Túl magasnak éreztem az árat",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Az éves csomagot is választhatod",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "A havi csomagot is választhatod",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Vásárold meg ezt a csomagot"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Vásárold meg ezt a csomagot",
+  "unsubscribeReasonNotUsing": "Nem sokat használtam a prémium funkciókat"
 }

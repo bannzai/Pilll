@@ -617,5 +617,6 @@
   "surveyReasonPrice": "किंमत जास्त वाटली",
   "purchaseCancelSurveyAnnualPlanSuggestion": "तुम्ही वार्षिक प्लॅनही निवडू शकता",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "तुम्ही मासिक प्लॅनही निवडू शकता",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "हा प्लॅन खरेदी करा"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "हा प्लॅन खरेदी करा",
+  "unsubscribeReasonNotUsing": "प्रीमियम सुविधा फारशा वापरल्या नाहीत"
 }

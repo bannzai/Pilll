@@ -617,5 +617,6 @@
   "surveyReasonPrice": "รู้สึกว่าราคาสูงเกินไป",
   "purchaseCancelSurveyAnnualPlanSuggestion": "เลือกแพ็กเกจรายปีได้เช่นกันค่ะ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "เลือกแพ็กเกจรายเดือนได้เช่นกันค่ะ",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ซื้อแพ็กเกจนี้"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ซื้อแพ็กเกจนี้",
+  "unsubscribeReasonNotUsing": "ไม่ค่อยได้ใช้ฟีเจอร์พรีเมียม"
 }

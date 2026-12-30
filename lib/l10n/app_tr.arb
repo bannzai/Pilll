@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Fiyatı fazla yüksek buldum",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Yıllık planı da seçebilirsiniz",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Aylık planı da seçebilirsiniz",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı satın alın"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı satın alın",
+  "unsubscribeReasonNotUsing": "Premium özelliklerini pek kullanmadım"
 }

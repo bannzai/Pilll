@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Η τιμή μού φάνηκε υψηλή",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Μπορείτε επίσης να επιλέξετε το ετήσιο πρόγραμμα",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Μπορείτε επίσης να επιλέξετε το μηνιαίο πρόγραμμα",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Αγοράστε αυτό το πλάνο"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Αγοράστε αυτό το πλάνο",
+  "unsubscribeReasonNotUsing": "Δεν χρησιμοποίησα πολύ τις λειτουργίες Premium"
 }

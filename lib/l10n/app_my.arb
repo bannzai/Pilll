@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ဈေးနှုန်းက မြင့်လွန်းတယ်လို့ ခံစားရပါတယ်",
   "purchaseCancelSurveyAnnualPlanSuggestion": "နှစ်စဉ်အစီအစဉ်ကိုလည်း ရွေးချယ်နိုင်ပါတယ်",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "လစဉ်အစီအစဉ်ကိုလည်း ရွေးချယ်နိုင်ပါတယ်",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ဤအစီအစဉ်ကို ဝယ်ယူပါ"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ဤအစီအစဉ်ကို ဝယ်ယူပါ",
+  "unsubscribeReasonNotUsing": "ပရီမီယံ လုပ်ဆောင်ချက်တွေကို သိပ်မသုံးဖြစ်ခဲ့ပါ"
 }

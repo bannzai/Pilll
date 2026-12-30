@@ -617,5 +617,6 @@
   "surveyReasonPrice": "El preu m’ha semblat massa alt",
   "purchaseCancelSurveyAnnualPlanSuggestion": "També pots triar el pla anual",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "També pots triar el pla mensual",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Compra aquest pla"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Compra aquest pla",
+  "unsubscribeReasonNotUsing": "No he fet gaire servir les funcions Premium"
 }

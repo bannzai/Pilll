@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Cijena mi se činila previsokom",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Možete odabrati i godišnji plan",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Možete odabrati i mjesečni plan",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ovaj plan"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ovaj plan",
+  "unsubscribeReasonNotUsing": "Nisam često koristila Premium značajke"
 }

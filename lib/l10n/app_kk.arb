@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Бағасы тым жоғары болып көрінді",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдық жоспарды да таңдай аласыз",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлық жоспарды да таңдай аласыз",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Осы жоспарды сатып алыңыз"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Осы жоспарды сатып алыңыз",
+  "unsubscribeReasonNotUsing": "премиум мүмкіндіктерін көп пайдаланбадым"
 }

@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Narxi juda yuqori tuyuldi",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Yillik rejani ham tanlashingiz mumkin",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Oylik tarifni ham tanlashingiz mumkin",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu rejani sotib oling"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu rejani sotib oling",
+  "unsubscribeReasonNotUsing": "Premium imkoniyatlaridan ko‘p foydalanmadim"
 }

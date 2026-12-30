@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Cena sa zdala príliš vysoká",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Môžete si vybrať aj ročný plán",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Môžete si vybrať aj mesačný plán",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kúpte si tento plán"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kúpte si tento plán",
+  "unsubscribeReasonNotUsing": "Funkcie Premium som veľmi nevyužívala"
 }

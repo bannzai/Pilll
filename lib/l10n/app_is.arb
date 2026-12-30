@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Verðið virtist of hátt",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Þú getur líka valið ársáskrift",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Þú getur líka valið mánaðaráætlunina",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kaupa þessa áskrift"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kaupa þessa áskrift",
+  "unsubscribeReasonNotUsing": "Ég notaði Premium-eiginleikana lítið"
 }

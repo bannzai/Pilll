@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Үнэ нь хэт өндөр санагдсан",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Та жилийн төлөвлөгөөг мөн сонгож болно",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Та сарын төлөвлөгөөг мөн сонгож болно",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Энэ багцыг худалдаж авна уу"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Энэ багцыг худалдаж авна уу",
+  "unsubscribeReasonNotUsing": "премиум боломжуудыг төдийлөн ашиглаагүй"
 }

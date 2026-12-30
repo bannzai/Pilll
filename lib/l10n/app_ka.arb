@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ფასი ზედმეტად მაღალი მომეჩვენა",
   "purchaseCancelSurveyAnnualPlanSuggestion": "შეგიძლიათ წლიური გეგმიც აირჩიოთ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა",
+  "unsubscribeReasonNotUsing": "პრემიუმ ფუნქციებს ხშირად არ ვიყენებდი"
 }

@@ -617,5 +617,6 @@
   "surveyReasonPrice": "The price felt too high",
   "purchaseCancelSurveyAnnualPlanSuggestion": "You can also choose the annual plan",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "You can also choose the monthly plan",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Buy this plan"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Buy this plan",
+  "unsubscribeReasonNotUsing": "I didn't use Premium features much"
 }

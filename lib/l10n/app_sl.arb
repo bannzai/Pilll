@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Cena se mi je zdela previsoka",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ta paket"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ta paket",
+  "unsubscribeReasonNotUsing": "Funkcij Premium nisem veliko uporabljala"
 }

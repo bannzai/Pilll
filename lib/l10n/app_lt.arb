@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Kaina pasirodė per didelė",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Taip pat galite pasirinkti metinį planą",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Taip pat galite rinktis mėnesio planą",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Įsigykite šį planą"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Įsigykite šį planą",
+  "unsubscribeReasonNotUsing": "Premium funkcijomis naudojau nedaug"
 }

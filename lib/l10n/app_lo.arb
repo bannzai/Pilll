@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ລາຄາຮູ້ສຶກວ່າສູງເກີນໄປ",
   "purchaseCancelSurveyAnnualPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍປີໄດ້ເຊັ່ນກັນ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍເດືອນໄດ້ເຊັ່ນກັນ",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ຊື້ແຜນນີ້"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ຊື້ແຜນນີ້",
+  "unsubscribeReasonNotUsing": "ບໍ່ຄ່ອຍໄດ້ໃຊ້ຟີເຈີ Premium"
 }

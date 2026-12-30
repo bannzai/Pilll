@@ -617,5 +617,6 @@
   "surveyReasonPrice": "ਕੀਮਤ ਬਹੁਤ ਜ਼ਿਆਦਾ ਲੱਗੀ",
   "purchaseCancelSurveyAnnualPlanSuggestion": "ਤੁਸੀਂ ਸਾਲਾਨਾ ਪਲਾਨ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ਤੁਸੀਂ ਮਹੀਨਾਵਾਰ ਪਲਾਨ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "ਇਹ ਪਲਾਨ ਖਰੀਦੋ"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ਇਹ ਪਲਾਨ ਖਰੀਦੋ",
+  "unsubscribeReasonNotUsing": "ਪ੍ਰੀਮੀਅਮ ਸਹੂਲਤਾਂ ਦੀ ਜ਼ਿਆਦਾ ਵਰਤੋਂ ਨਹੀਂ ਕੀਤੀ"
 }

@@ -617,5 +617,6 @@
   "surveyReasonPrice": "قیمت به نظرم زیاد بود",
   "purchaseCancelSurveyAnnualPlanSuggestion": "می‌توانید طرح سالانه را هم انتخاب کنید",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "می‌توانید طرح ماهانه را هم انتخاب کنید",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "خرید این طرح"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "خرید این طرح",
+  "unsubscribeReasonNotUsing": "از قابلیت‌های پریمیوم زیاد استفاده نکردم"
 }

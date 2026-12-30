@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Ціна здалася надто високою",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Ви також можете обрати річний план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ви також можете вибрати місячний план",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Придбати цей план"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Придбати цей план",
+  "unsubscribeReasonNotUsing": "Мало користувалися функціями преміум"
 }

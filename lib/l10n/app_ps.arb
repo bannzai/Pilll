@@ -617,5 +617,6 @@
   "surveyReasonPrice": "بیه راته ډېره لوړه ښکاره شوه",
   "purchaseCancelSurveyAnnualPlanSuggestion": "تاسو کلنی پلان هم ټاکلی شئ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "تاسو میاشتنی پلان هم ټاکلی شئ",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "دا پلان واخلئ"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "دا پلان واخلئ",
+  "unsubscribeReasonNotUsing": "د پریمیم ځانګړنې مې ډېرې نه دي کارولې"
 }

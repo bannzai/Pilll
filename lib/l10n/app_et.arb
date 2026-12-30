@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Hind tundus liiga kõrge",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Saad valida ka aastaplaani",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Saad valida ka kuuplaani",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta see pakett"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta see pakett",
+  "unsubscribeReasonNotUsing": "Ma ei kasutanud premium-funktsioone eriti palju"
 }

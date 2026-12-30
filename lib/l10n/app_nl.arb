@@ -617,5 +617,6 @@
   "surveyReasonPrice": "De prijs voelde te hoog",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Je kunt ook het jaarabonnement kiezen",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Je kunt ook het maandabonnement kiezen",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Koop dit abonnement"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Koop dit abonnement",
+  "unsubscribeReasonNotUsing": "Ik gebruikte de premiumfuncties weinig"
 }

@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Le prix m’a semblé trop élevé",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Vous pouvez aussi choisir l’abonnement annuel",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Vous pouvez aussi choisir le forfait mensuel",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Acheter cette formule"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Acheter cette formule",
+  "unsubscribeReasonNotUsing": "Je n’ai pas beaucoup utilisé les fonctionnalités Premium"
 }

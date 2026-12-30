@@ -617,5 +617,6 @@
   "surveyReasonPrice": "Цената ми изгледаше превисока",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изберете и годишен план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечен план",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете го овој план"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете го овој план",
+  "unsubscribeReasonNotUsing": "Не ги користев многу премиум функциите"
 }

@@ -617,5 +617,6 @@
   "surveyReasonPrice": "விலை அதிகமாகத் தோன்றியது",
   "purchaseCancelSurveyAnnualPlanSuggestion": "ஆண்டு திட்டத்தையும் தேர்வு செய்யலாம்",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "நீங்கள் மாதாந்திரத் திட்டத்தையும் தேர்வு செய்யலாம்",
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "இந்தத் திட்டத்தை வாங்குங்கள்"
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "இந்தத் திட்டத்தை வாங்குங்கள்",
+  "unsubscribeReasonNotUsing": "பிரீமியம் அம்சங்களை அதிகம் பயன்படுத்தவில்லை"
 }
