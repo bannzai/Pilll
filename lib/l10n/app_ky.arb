@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдык планды да тандай аласыз",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Бул планды сатып алыңыз",
+  "unsubscribeSurveyTitle": "Автоматтык узартууну эмне үчүн өчүрдүңүз?",
   "unsubscribeReasonNotUsing": "премиум мүмкүнчүлүктөрүн көп колдонгон жокмун",
   "unsubscribeReasonMissingFeature": "Мага керектүү функция жок болчу",
   "unsubscribeReasonHardToUse": "Колдонмону кантип колдонуу керектигин түшүнүү кыйын болду",

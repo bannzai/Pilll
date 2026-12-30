@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan också välja årsplanen",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan också välja månadsplanen",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Köp det här abonnemanget",
+  "unsubscribeSurveyTitle": "Varför stängde du av automatisk förnyelse?",
   "unsubscribeReasonNotUsing": "Jag använde inte premiumfunktionerna så mycket",
   "unsubscribeReasonMissingFeature": "Funktionen jag ville ha saknades",
   "unsubscribeReasonHardToUse": "Det var svårt att förstå hur appen fungerar",

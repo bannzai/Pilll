@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ta paket",
+  "unsubscribeSurveyTitle": "Zakaj ste izklopili samodejno podaljševanje?",
   "unsubscribeReasonNotUsing": "Funkcij Premium nisem veliko uporabljala",
   "unsubscribeReasonMissingFeature": "Ni bilo funkcije, ki sem jo želela",
   "unsubscribeReasonHardToUse": "Težko je bilo razumeti, kako uporabljati aplikacijo",

@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة السنوية",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة الشهرية",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "شراء هذه الخطة",
+  "unsubscribeSurveyTitle": "ما سبب إيقاف التجديد التلقائي؟",
   "unsubscribeReasonNotUsing": "لم أستخدم ميزات بريميوم كثيرًا",
   "unsubscribeReasonMissingFeature": "لم أجد الميزة التي أردتها",
   "unsubscribeReasonHardToUse": "كان من الصعب فهم طريقة الاستخدام",

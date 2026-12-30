@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Та жилийн төлөвлөгөөг мөн сонгож болно",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Та сарын төлөвлөгөөг мөн сонгож болно",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Энэ багцыг худалдаж авна уу",
+  "unsubscribeSurveyTitle": "Автоматаар сунгахыг яагаад зогсоосноо хэлж өгнө үү",
   "unsubscribeReasonNotUsing": "премиум боломжуудыг төдийлөн ашиглаагүй",
   "unsubscribeReasonMissingFeature": "Миний хүссэн боломж байгаагүй",
   "unsubscribeReasonHardToUse": "Аппыг хэрхэн ашиглахыг ойлгоход хэцүү байсан",

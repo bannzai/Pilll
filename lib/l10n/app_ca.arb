@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "També pots triar el pla anual",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "També pots triar el pla mensual",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Compra aquest pla",
+  "unsubscribeSurveyTitle": "Per què has desactivat la renovació automàtica?",
   "unsubscribeReasonNotUsing": "No he fet gaire servir les funcions Premium",
   "unsubscribeReasonMissingFeature": "No hi havia la funció que volia",
   "unsubscribeReasonHardToUse": "Costava entendre com es feia servir",

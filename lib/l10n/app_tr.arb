@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Yıllık planı da seçebilirsiniz",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Aylık planı da seçebilirsiniz",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı satın alın",
+  "unsubscribeSurveyTitle": "Otomatik yenilemeyi neden kapattığınızı paylaşır mısınız?",
   "unsubscribeReasonNotUsing": "Premium özelliklerini pek kullanmadım",
   "unsubscribeReasonMissingFeature": "İstediğim özellik yoktu",
   "unsubscribeReasonHardToUse": "Uygulamanın nasıl kullanılacağını anlamak zordu",

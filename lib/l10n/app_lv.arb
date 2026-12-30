@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Varat izvēlēties arī gada plānu",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Varat izvēlēties arī mēneša plānu",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Iegādājieties šo plānu",
+  "unsubscribeSurveyTitle": "Kāpēc izslēdzāt automātisko atjaunošanu?",
   "unsubscribeReasonNotUsing": "Premium funkcijas izmantoju reti",
   "unsubscribeReasonMissingFeature": "Nebija man vajadzīgās funkcijas",
   "unsubscribeReasonHardToUse": "Bija grūti saprast, kā lietot lietotni",

@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Voit valita myös vuositilauksen",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta tämä tilaus",
+  "unsubscribeSurveyTitle": "Miksi poistit automaattisen uusimisen käytöstä?",
   "unsubscribeReasonNotUsing": "En käyttänyt Premium-ominaisuuksia kovin paljon",
   "unsubscribeReasonMissingFeature": "Haluamani ominaisuus puuttui",
   "unsubscribeReasonHardToUse": "Sovelluksen käyttöä oli vaikea ymmärtää",

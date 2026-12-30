@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "می‌توانید طرح سالانه را هم انتخاب کنید",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "می‌توانید طرح ماهانه را هم انتخاب کنید",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "خرید این طرح",
+  "unsubscribeSurveyTitle": "لطفاً دلیل غیرفعال کردن تمدید خودکار را بگویید",
   "unsubscribeReasonNotUsing": "از قابلیت‌های پریمیوم زیاد استفاده نکردم",
   "unsubscribeReasonMissingFeature": "قابلیتی که می‌خواستم وجود نداشت",
   "unsubscribeReasonHardToUse": "فهمیدن روش استفاده از برنامه سخت بود",

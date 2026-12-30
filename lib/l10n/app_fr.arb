@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Vous pouvez aussi choisir l’abonnement annuel",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Vous pouvez aussi choisir le forfait mensuel",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Acheter cette formule",
+  "unsubscribeSurveyTitle": "Pourquoi avez-vous désactivé le renouvellement automatique ?",
   "unsubscribeReasonNotUsing": "Je n’ai pas beaucoup utilisé les fonctionnalités Premium",
   "unsubscribeReasonMissingFeature": "La fonctionnalité que je souhaitais manquait",
   "unsubscribeReasonHardToUse": "Il était difficile de comprendre comment utiliser l’application",

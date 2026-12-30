@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Gallwch chi hefyd ddewis y cynllun blynyddol",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Gallwch hefyd ddewis y cynllun misol",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Prynu'r cynllun hwn",
+  "unsubscribeSurveyTitle": "Pam gwnaethoch chi ddiffodd adnewyddu awtomatig?",
   "unsubscribeReasonNotUsing": "Doeddwn i ddim yn defnyddio nodweddion premiwm yn aml",
   "unsubscribeReasonMissingFeature": "Doedd y nodwedd roeddwn i ei heisiau ddim ar gael",
   "unsubscribeReasonHardToUse": "Roedd hi'n anodd deall sut i'w ddefnyddio",

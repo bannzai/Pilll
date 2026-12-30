@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Můžete si vybrat také roční plán",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Můžete si vybrat také měsíční plán",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Koupit tento plán",
+  "unsubscribeSurveyTitle": "Proč jste vypnuli automatické obnovení?",
   "unsubscribeReasonNotUsing": "Funkce Premium jsem příliš nevyužívala",
   "unsubscribeReasonMissingFeature": "Chyběla mi požadovaná funkce",
   "unsubscribeReasonHardToUse": "Bylo těžké pochopit, jak aplikaci používat",

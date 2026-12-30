@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Вы таксама можаце выбраць гадавы план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Вы таксама можаце выбраць штомесячны план",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Купіць гэты план",
+  "unsubscribeSurveyTitle": "Чаму вы адключылі аўтаматычнае падаўжэнне?",
   "unsubscribeReasonNotUsing": "Рэдка карысталіся функцыямі прэміум",
   "unsubscribeReasonMissingFeature": "Не было патрэбнай мне функцыі",
   "unsubscribeReasonHardToUse": "Было цяжка зразумець, як карыстацца",

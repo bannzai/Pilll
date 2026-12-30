@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изаберете и годишњи план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете изабрати и месечни план",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Купите овај план",
+  "unsubscribeSurveyTitle": "Зашто сте искључили аутоматско обнављање?",
   "unsubscribeReasonNotUsing": "Нисам много користила премијум функције",
   "unsubscribeReasonMissingFeature": "Није било функције коју сам желела",
   "unsubscribeReasonHardToUse": "Било је тешко разумети како се користи апликација",

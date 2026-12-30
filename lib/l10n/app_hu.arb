@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Az éves csomagot is választhatod",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "A havi csomagot is választhatod",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Vásárold meg ezt a csomagot",
+  "unsubscribeSurveyTitle": "Miért kapcsoltad ki az automatikus megújítást?",
   "unsubscribeReasonNotUsing": "Nem sokat használtam a prémium funkciókat",
   "unsubscribeReasonMissingFeature": "Hiányzott a kívánt funkció",
   "unsubscribeReasonHardToUse": "Nehéz volt megérteni az alkalmazás használatát",

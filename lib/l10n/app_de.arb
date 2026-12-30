@@ -618,6 +618,7 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kannst auch den Jahresplan wählen",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kannst auch den Monatsplan wählen",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Diesen Plan kaufen",
+  "unsubscribeSurveyTitle": "Warum hast du die automatische Verlängerung deaktiviert?",
   "unsubscribeReasonNotUsing": "Ich habe die Premium-Funktionen kaum genutzt",
   "unsubscribeReasonMissingFeature": "Die gewünschte Funktion fehlte",
   "unsubscribeReasonHardToUse": "Es war schwer zu verstehen, wie die App funktioniert",
