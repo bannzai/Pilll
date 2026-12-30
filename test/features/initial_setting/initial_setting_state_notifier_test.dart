@@ -723,10 +723,11 @@ void main() {
     });
 
     /// 保存を Mock にし、トライアルの開始を [endInitialSetting] に差し替えた container を返す
-    /// 保存済みの最新のピルシートグループは [latestPillSheetGroup] にする
+    /// 保存済みの最新のピルシートグループは [latestPillSheetGroup] にする。[fetchLatestPillSheetGroupError] を渡すと取得が失敗する
     ProviderContainer buildContainer({
       required EndInitialSetting endInitialSetting,
       PillSheetGroup? latestPillSheetGroup,
+      Exception? fetchLatestPillSheetGroupError,
     }) {
       final batchFactory = MockBatchFactory();
       when(batchFactory.batch()).thenReturn(MockWriteBatch());
@@ -746,7 +747,9 @@ void main() {
             (ref) => batchSetPillSheetGroup,
           ),
           fetchLatestPillSheetGroupProvider.overrideWithValue(
-            () async => latestPillSheetGroup,
+            () async => fetchLatestPillSheetGroupError == null
+                ? latestPillSheetGroup
+                : throw fetchLatestPillSheetGroupError,
           ),
           remoteConfigParameterProvider.overrideWithValue(
             RemoteConfigParameter(),
@@ -894,7 +897,11 @@ void main() {
             User(beginTrialDate: DateTime.parse("2020-09-01")),
             savedPillSheetGroup(beginDate: DateTime.parse("2020-08-22")),
           ),
-          ("トライアルを開始していなければ", const User(), null),
+          (
+            "トライアルを開始していなければ、期間中のピルシートが保存されていても",
+            const User(),
+            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23")),
+          ),
         ]) {
           test("$savedState、通知を登録しない", () async {
             final endInitialSetting = MockEndInitialSetting();
@@ -910,6 +917,21 @@ void main() {
             verifyZeroInteractions(registerReminderLocalNotificationRunner);
           });
         }
+
+        test("保存済みのピルシートの取得に失敗したら、通知を登録せずに失敗を呼び出し元へ伝える", () async {
+          await expectLater(
+            buildContainer(
+              endInitialSetting: MockEndInitialSetting(),
+              fetchLatestPillSheetGroupError: const FormatException("取得に失敗"),
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(
+                    user: User(beginTrialDate: DateTime.parse("2020-09-01"))),
+            throwsFormatException,
+          );
+
+          verifyZeroInteractions(registerReminderLocalNotificationRunner);
+        });
       });
     });
 
