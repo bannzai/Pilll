@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "删除并更改",
   "purchaseCancelSurveyTitle": "可以告诉我们你决定不购买的原因吗？",
   "purchaseCancelReasonPlan": "还在考虑其他套餐",
-  "purchaseCancelReasonUndecided": "还没决定是否需要"
+  "purchaseCancelReasonUndecided": "还没决定是否需要",
+  "purchaseCancelReasonPayment": "没有我想用的支付方式"
 }

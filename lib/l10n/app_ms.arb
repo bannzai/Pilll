@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar",
   "purchaseCancelSurveyTitle": "Mengapa anda memilih untuk tidak membeli?",
   "purchaseCancelReasonPlan": "Masih mempertimbangkan pelan lain",
-  "purchaseCancelReasonUndecided": "Belum memutuskan sama ada saya memerlukannya"
+  "purchaseCancelReasonUndecided": "Belum memutuskan sama ada saya memerlukannya",
+  "purchaseCancelReasonPayment": "Kaedah pembayaran yang saya mahu tidak tersedia"
 }

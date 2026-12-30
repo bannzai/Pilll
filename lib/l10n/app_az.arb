@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin",
   "purchaseCancelSurveyTitle": "Satın almamaq qərarınızın səbəbini bildirə bilərsiniz?",
   "purchaseCancelReasonPlan": "Başqa planı da nəzərdən keçirirəm",
-  "purchaseCancelReasonUndecided": "Buna ehtiyacım olub-olmadığına hələ qərar verməmişəm"
+  "purchaseCancelReasonUndecided": "Buna ehtiyacım olub-olmadığına hələ qərar verməmişəm",
+  "purchaseCancelReasonPayment": "İstədiyim ödəniş üsulu mövcud deyildi"
 }

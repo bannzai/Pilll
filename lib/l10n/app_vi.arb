@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Xóa và đổi",
   "purchaseCancelSurveyTitle": "Vì sao bạn quyết định không mua?",
   "purchaseCancelReasonPlan": "Vẫn đang cân nhắc giữa các gói",
-  "purchaseCancelReasonUndecided": "Mình vẫn chưa quyết định có cần gói này không"
+  "purchaseCancelReasonUndecided": "Mình vẫn chưa quyết định có cần gói này không",
+  "purchaseCancelReasonPayment": "Không có phương thức thanh toán tôi muốn dùng"
 }

@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں",
   "purchaseCancelSurveyTitle": "خریداری نہ کرنے کی کیا وجہ ہے؟",
   "purchaseCancelReasonPlan": "ابھی دوسرے پلانز پر بھی غور جاری ہے",
-  "purchaseCancelReasonUndecided": "ابھی فیصلہ نہیں کیا کہ مجھے اس کی ضرورت ہے یا نہیں"
+  "purchaseCancelReasonUndecided": "ابھی فیصلہ نہیں کیا کہ مجھے اس کی ضرورت ہے یا نہیں",
+  "purchaseCancelReasonPayment": "میرا پسندیدہ ادائیگی کا طریقہ دستیاب نہیں تھا"
 }

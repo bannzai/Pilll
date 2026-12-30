@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Delete and change",
   "purchaseCancelSurveyTitle": "What made you decide not to buy?",
   "purchaseCancelReasonPlan": "Still deciding between plans",
-  "purchaseCancelReasonUndecided": "I haven't decided if I need it yet"
+  "purchaseCancelReasonUndecided": "I haven't decided if I need it yet",
+  "purchaseCancelReasonPayment": "My preferred payment method wasn't available"
 }

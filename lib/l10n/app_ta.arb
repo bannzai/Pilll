@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "நீக்கி மாற்றுங்கள்",
   "purchaseCancelSurveyTitle": "வாங்க வேண்டாம் என்று ஏன் முடிவு செய்தீர்கள்?",
   "purchaseCancelReasonPlan": "வேறு திட்டங்களையும் இன்னும் பரிசீலிக்கிறேன்",
-  "purchaseCancelReasonUndecided": "இது எனக்குத் தேவையா என்று இன்னும் முடிவு செய்யவில்லை"
+  "purchaseCancelReasonUndecided": "இது எனக்குத் தேவையா என்று இன்னும் முடிவு செய்யவில்லை",
+  "purchaseCancelReasonPayment": "நான் விரும்பிய கட்டண முறை கிடைக்கவில்லை"
 }

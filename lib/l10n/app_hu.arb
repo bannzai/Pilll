@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás",
   "purchaseCancelSurveyTitle": "Miért döntöttél úgy, hogy nem vásárolsz?",
   "purchaseCancelReasonPlan": "Még választok a csomagok között",
-  "purchaseCancelReasonUndecided": "Még nem döntöttem el, hogy szükségem van-e rá"
+  "purchaseCancelReasonUndecided": "Még nem döntöttem el, hogy szükségem van-e rá",
+  "purchaseCancelReasonPayment": "Nem volt elérhető a kívánt fizetési mód"
 }

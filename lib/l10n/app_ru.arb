@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить",
   "purchaseCancelSurveyTitle": "Почему вы решили не покупать?",
   "purchaseCancelReasonPlan": "Ещё выбираю между планами",
-  "purchaseCancelReasonUndecided": "Пока не решила, нужен ли мне этот план"
+  "purchaseCancelReasonUndecided": "Пока не решила, нужен ли мне этот план",
+  "purchaseCancelReasonPayment": "Нужный мне способ оплаты был недоступен"
 }

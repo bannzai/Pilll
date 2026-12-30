@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia",
   "purchaseCancelSurveyTitle": "Per què has decidit no comprar?",
   "purchaseCancelReasonPlan": "Encara dubto entre diversos plans",
-  "purchaseCancelReasonUndecided": "Encara no he decidit si el necessito"
+  "purchaseCancelReasonUndecided": "Encara no he decidit si el necessito",
+  "purchaseCancelReasonPayment": "No hi havia el mètode de pagament que volia"
 }

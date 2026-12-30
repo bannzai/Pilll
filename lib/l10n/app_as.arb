@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক",
   "purchaseCancelSurveyTitle": "ক্ৰয় নকৰাৰ কাৰণটো জনাবনে?",
   "purchaseCancelReasonPlan": "আন এটা প্লেনৰ সৈতে তুলনা কৰি চাই আছোঁ",
-  "purchaseCancelReasonUndecided": "মোৰ প্ৰয়োজন হয় নে নাই, এতিয়াও সিদ্ধান্ত লোৱা নাই"
+  "purchaseCancelReasonUndecided": "মোৰ প্ৰয়োজন হয় নে নাই, এতিয়াও সিদ্ধান্ত লোৱা নাই",
+  "purchaseCancelReasonPayment": "মই বিচৰা পৰিশোধৰ পদ্ধতিটো উপলব্ধ নাছিল"
 }

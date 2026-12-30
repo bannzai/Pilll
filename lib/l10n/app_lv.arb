@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt",
   "purchaseCancelSurveyTitle": "Kāpēc nolēmāt nepirkt?",
   "purchaseCancelReasonPlan": "Vēl izvēlos starp plāniem",
-  "purchaseCancelReasonUndecided": "Vēl neesmu izlēmusi, vai man tas ir vajadzīgs"
+  "purchaseCancelReasonUndecided": "Vēl neesmu izlēmusi, vai man tas ir vajadzīgs",
+  "purchaseCancelReasonPayment": "Man vēlamais maksāšanas veids nebija pieejams"
 }

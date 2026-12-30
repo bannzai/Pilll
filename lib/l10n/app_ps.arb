@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ",
   "purchaseCancelSurveyTitle": "تاسو ولې د نه پېرودلو پرېکړه وکړه؟",
   "purchaseCancelReasonPlan": "لا هم د بېلابېلو پلانونو ترمنځ پرېکړه کوم",
-  "purchaseCancelReasonUndecided": "لا مې پرېکړه نه ده کړې چې ورته اړتیا لرم که نه"
+  "purchaseCancelReasonUndecided": "لا مې پرېکړه نه ده کړې چې ورته اړتیا لرم که نه",
+  "purchaseCancelReasonPayment": "زما د خوښې د پیسو ورکولو طریقه شتون نه درلود"
 }

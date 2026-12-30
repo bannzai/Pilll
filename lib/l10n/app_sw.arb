@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe",
   "purchaseCancelSurveyTitle": "Kwa nini umeamua kutonunua?",
   "purchaseCancelReasonPlan": "Bado ninachagua kati ya mipango",
-  "purchaseCancelReasonUndecided": "Bado sijaamua kama ninauhitaji"
+  "purchaseCancelReasonUndecided": "Bado sijaamua kama ninauhitaji",
+  "purchaseCancelReasonPayment": "Njia ya malipo niliyotaka haikupatikana"
 }

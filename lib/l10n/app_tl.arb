@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan",
   "purchaseCancelSurveyTitle": "Bakit po ninyo piniling huwag munang bumili?",
   "purchaseCancelReasonPlan": "Pinag-iisipan ko pa kung aling plano ang pipiliin",
-  "purchaseCancelReasonUndecided": "Hindi ko pa napagpapasyahan kung kailangan ko ito"
+  "purchaseCancelReasonUndecided": "Hindi ko pa napagpapasyahan kung kailangan ko ito",
+  "purchaseCancelReasonPayment": "Hindi available ang gusto kong paraan ng pagbabayad"
 }

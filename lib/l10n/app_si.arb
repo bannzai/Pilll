@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "මකා වෙනස් කරන්න",
   "purchaseCancelSurveyTitle": "ඔබ මිලදී නොගැනීමට තීරණය කළේ ඇයි?",
   "purchaseCancelReasonPlan": "තවමත් වෙනත් සැලසුම් අතරින් තෝරා ගනිමින් සිටිනවා",
-  "purchaseCancelReasonUndecided": "මෙය අවශ්‍යදැයි තවම තීරණය කර නැහැ"
+  "purchaseCancelReasonUndecided": "මෙය අවශ්‍යදැයි තවම තීරණය කර නැහැ",
+  "purchaseCancelReasonPayment": "මට අවශ්‍ය ගෙවීම් ක්‍රමය නොතිබුණා"
 }

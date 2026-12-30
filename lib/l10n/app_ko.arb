@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "삭제하고 변경",
   "purchaseCancelSurveyTitle": "구매하지 않기로 하신 이유를 알려주세요",
   "purchaseCancelReasonPlan": "다른 요금제와 고민 중이에요",
-  "purchaseCancelReasonUndecided": "필요한지 아직 결정하지 않았어요"
+  "purchaseCancelReasonUndecided": "필요한지 아직 결정하지 않았어요",
+  "purchaseCancelReasonPayment": "원하는 결제 수단을 사용할 수 없었어요"
 }

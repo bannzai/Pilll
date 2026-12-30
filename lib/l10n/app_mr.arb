@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला",
   "purchaseCancelSurveyTitle": "तुम्ही खरेदी न करण्याचा निर्णय का घेतला?",
   "purchaseCancelReasonPlan": "अजून इतर प्लॅनचाही विचार करत आहे",
-  "purchaseCancelReasonUndecided": "याची गरज आहे की नाही, हे अजून ठरवलेले नाही"
+  "purchaseCancelReasonUndecided": "याची गरज आहे की नाही, हे अजून ठरवलेले नाही",
+  "purchaseCancelReasonPayment": "मला हवा असलेला पेमेंट पर्याय उपलब्ध नव्हता"
 }

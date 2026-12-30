@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير",
   "purchaseCancelSurveyTitle": "ما سبب عدولكِ عن الشراء؟",
   "purchaseCancelReasonPlan": "ما زلتِ محتارة بين الخطط",
-  "purchaseCancelReasonUndecided": "لم أقرر بعد إن كنت بحاجة إليها"
+  "purchaseCancelReasonUndecided": "لم أقرر بعد إن كنت بحاجة إليها",
+  "purchaseCancelReasonPayment": "طريقة الدفع التي أردتها لم تكن متاحة"
 }

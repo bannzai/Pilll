@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă",
   "purchaseCancelSurveyTitle": "De ce ai decis să nu cumperi?",
   "purchaseCancelReasonPlan": "Încă aleg între planuri",
-  "purchaseCancelReasonUndecided": "Încă nu am decis dacă am nevoie de el"
+  "purchaseCancelReasonUndecided": "Încă nu am decis dacă am nevoie de el",
+  "purchaseCancelReasonPayment": "Metoda de plată dorită nu era disponibilă"
 }

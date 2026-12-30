@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Fshi dhe ndrysho",
   "purchaseCancelSurveyTitle": "Pse vendosët të mos blini?",
   "purchaseCancelReasonPlan": "Ende po zgjedh mes planeve",
-  "purchaseCancelReasonUndecided": "Ende nuk kam vendosur nëse më duhet"
+  "purchaseCancelReasonUndecided": "Ende nuk kam vendosur nëse më duhet",
+  "purchaseCancelReasonPayment": "Mënyra e pagesës që dëshiroja nuk ishte e disponueshme"
 }

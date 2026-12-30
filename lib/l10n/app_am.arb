@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ",
   "purchaseCancelSurveyTitle": "ለምን ላለመግዛት እንደወሰኑ ይንገሩን",
   "purchaseCancelReasonPlan": "በሌላ እቅድ እና በዚህ መካከል እያመነታሁ ነው",
-  "purchaseCancelReasonUndecided": "እንደሚያስፈልገኝ ገና አልወሰንኩም"
+  "purchaseCancelReasonUndecided": "እንደሚያስፈልገኝ ገና አልወሰንኩም",
+  "purchaseCancelReasonPayment": "የፈለግሁት የክፍያ ዘዴ አልነበረም"
 }

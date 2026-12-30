@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu",
   "purchaseCancelSurveyTitle": "Zergatik erabaki duzu ez erostea?",
   "purchaseCancelReasonPlan": "Oraindik planen artean erabakitzen ari naiz",
-  "purchaseCancelReasonUndecided": "Oraindik ez dut erabaki behar dudan ala ez"
+  "purchaseCancelReasonUndecided": "Oraindik ez dut erabaki behar dudan ala ez",
+  "purchaseCancelReasonPayment": "Nahi nuen ordainketa modua ez zegoen erabilgarri"
 }

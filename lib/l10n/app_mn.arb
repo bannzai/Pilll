@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх",
   "purchaseCancelSurveyTitle": "Та яагаад худалдан авахгүй байхаар шийдсэн бэ?",
   "purchaseCancelReasonPlan": "Өөр багцуудыг ч бас харьцуулж байна",
-  "purchaseCancelReasonUndecided": "Надад хэрэгтэй эсэхийг хараахан шийдээгүй"
+  "purchaseCancelReasonUndecided": "Надад хэрэгтэй эсэхийг хараахан шийдээгүй",
+  "purchaseCancelReasonPayment": "Миний хүссэн төлбөрийн арга боломжгүй байсан"
 }

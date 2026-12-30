@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni",
   "purchaseCancelSurveyTitle": "Zakaj ste se odločili, da ne boste kupili?",
   "purchaseCancelReasonPlan": "Še izbiram med paketi",
-  "purchaseCancelReasonUndecided": "Še se nisem odločila, ali ga potrebujem"
+  "purchaseCancelReasonUndecided": "Še se nisem odločila, ali ga potrebujem",
+  "purchaseCancelReasonPayment": "Želeni način plačila ni bil na voljo"
 }

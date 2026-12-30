@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Ištrinti ir keisti",
   "purchaseCancelSurveyTitle": "Kodėl nusprendėte nepirkti?",
   "purchaseCancelReasonPlan": "Dar renkuosi iš kelių planų",
-  "purchaseCancelReasonUndecided": "Dar nenusprendžiau, ar man to reikia"
+  "purchaseCancelReasonUndecided": "Dar nenusprendžiau, ar man to reikia",
+  "purchaseCancelReasonPayment": "Norimas mokėjimo būdas buvo neprieinamas"
 }

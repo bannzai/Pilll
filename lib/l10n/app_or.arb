@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ",
   "purchaseCancelSurveyTitle": "ଆପଣ କାହିଁକି କିଣିବାକୁ ନ ନିଷ୍ପତ୍ତି ନେଲେ?",
   "purchaseCancelReasonPlan": "ଏବେ ବି ଅନ୍ୟ ପ୍ଲାନ୍‌ଗୁଡ଼ିକ ବିଷୟରେ ଭାବୁଛି",
-  "purchaseCancelReasonUndecided": "ଏହା ମୋ ପାଇଁ ଦରକାର କି ନାହିଁ, ଏପର୍ଯ୍ୟନ୍ତ ନିଷ୍ପତ୍ତି ନେଇନାହିଁ"
+  "purchaseCancelReasonUndecided": "ଏହା ମୋ ପାଇଁ ଦରକାର କି ନାହିଁ, ଏପର୍ଯ୍ୟନ୍ତ ନିଷ୍ପତ୍ତି ନେଇନାହିଁ",
+  "purchaseCancelReasonPayment": "ମୁଁ ଚାହୁଁଥିବା ଦେୟ ପଦ୍ଧତି ଉପଲବ୍ଧ ନଥିଲା"
 }

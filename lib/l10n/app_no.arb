@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Slett og endre",
   "purchaseCancelSurveyTitle": "Hvorfor valgte du å ikke kjøpe?",
   "purchaseCancelReasonPlan": "Vurderer fortsatt ulike abonnementer",
-  "purchaseCancelReasonUndecided": "Jeg har ikke bestemt meg for om jeg trenger det ennå"
+  "purchaseCancelReasonUndecided": "Jeg har ikke bestemt meg for om jeg trenger det ennå",
+  "purchaseCancelReasonPayment": "Betalingsmåten jeg ønsket, var ikke tilgjengelig"
 }

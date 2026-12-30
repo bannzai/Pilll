@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ",
   "purchaseCancelSurveyTitle": "តើហេតុអ្វីបានជាអ្នកសម្រេចចិត្តមិនទិញ?",
   "purchaseCancelReasonPlan": "ខ្ញុំនៅកំពុងពិចារណារវាងគម្រោងផ្សេងៗ",
-  "purchaseCancelReasonUndecided": "ខ្ញុំមិនទាន់សម្រេចថាត្រូវការវាឬអត់ទេ"
+  "purchaseCancelReasonUndecided": "ខ្ញុំមិនទាន់សម្រេចថាត្រូវការវាឬអត់ទេ",
+  "purchaseCancelReasonPayment": "វិធីបង់ប្រាក់ដែលខ្ញុំចង់ប្រើមិនមានទេ"
 }

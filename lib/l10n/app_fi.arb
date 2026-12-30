@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda",
   "purchaseCancelSurveyTitle": "Miksi päätit olla ostamatta?",
   "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja",
-  "purchaseCancelReasonUndecided": "En ole vielä päättänyt, tarvitsenko sitä"
+  "purchaseCancelReasonUndecided": "En ole vielä päättänyt, tarvitsenko sitä",
+  "purchaseCancelReasonPayment": "Haluaamani maksutapa ei ollut käytettävissä"
 }

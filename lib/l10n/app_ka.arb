@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "წაშლა და შეცვლა",
   "purchaseCancelSurveyTitle": "რატომ გადაწყვიტეთ, არ შეიძინოთ?",
   "purchaseCancelReasonPlan": "ჯერ კიდევ ვარჩევ სხვადასხვა გეგმას",
-  "purchaseCancelReasonUndecided": "ჯერ არ გადამიწყვეტია, მჭირდება თუ არა"
+  "purchaseCancelReasonUndecided": "ჯერ არ გადამიწყვეტია, მჭირდება თუ არა",
+  "purchaseCancelReasonPayment": "ჩემთვის სასურველი გადახდის მეთოდი ხელმისაწვდომი არ იყო"
 }

@@ -611,5 +611,6 @@
   "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish",
   "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?",
   "purchaseCancelReasonPlan": "Hali boshqa tariflarni ham koʻrib chiqyapman",
-  "purchaseCancelReasonUndecided": "Bu menga kerakmi yoki yoʻqmi, hali qaror qilmaganman"
+  "purchaseCancelReasonUndecided": "Bu menga kerakmi yoki yoʻqmi, hali qaror qilmaganman",
+  "purchaseCancelReasonPayment": "Men xohlagan toʻlov usuli mavjud emas edi"
 }
