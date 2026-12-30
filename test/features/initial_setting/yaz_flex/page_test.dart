@@ -114,7 +114,18 @@ void main() {
             .onSignIn!(LinkAccountType.apple);
         await tester.pump();
 
-        expect(tester.widget<HUD>(find.byType(HUD)).shown, isWaiting);
+        // ログインのシートも自分の HUD を持つため、ページの HUD に絞る
+        expect(
+          tester
+              .widget<HUD>(
+                find.descendant(
+                  of: find.byType(InitialSettingYazFlexPage),
+                  matching: find.byType(HUD),
+                ),
+              )
+              .shown,
+          isWaiting,
+        );
       });
     }
   });

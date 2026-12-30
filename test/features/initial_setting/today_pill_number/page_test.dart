@@ -9,6 +9,7 @@ import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state_notifier.dart';
 import 'package:pilll/features/initial_setting/today_pill_number/page.dart';
 import 'package:pilll/provider/auth.dart';
+import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/yaz_flex_initial_setting_attribute.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -42,6 +43,8 @@ void main() {
       userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
       await tester.pump();
       container.listen(initialSettingStateNotifierProvider, (_, __) {});
+      // Riverpod は待ち中のタイマーがある間は次の更新を予約しない。read した autoDispose の Provider を片付けるタイマーを先に終わらせ、次の通知が画面に届くようにする
+      await tester.pump(Duration.zero);
       final store = container.read(initialSettingStateNotifierProvider.notifier);
       store.addPillSheetType(PillSheetType.pillsheet_28_0);
       store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 3);
@@ -51,12 +54,14 @@ void main() {
         screen: UncontrolledProviderScope(container: container, child: const InitialSettingSelectTodayPillNumberPage()),
       );
 
+      final databaseBeforeNotification = container.read(databaseProvider);
       userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
       // 1 回目で通知を Provider に届け、2 回目で作り直しがあれば画面に反映する
       await tester.pump();
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+      expect(container.read(databaseProvider), isNot(same(databaseBeforeNotification)));
       expect(settingPillSheetPillNumberTexts(tester, pageIndex: 0), [for (var number = 1; number <= 28; number++) '$number']);
       expect(settingPillSheetSelectedPillNumbers(tester, pageIndex: 0), [3]);
     });
