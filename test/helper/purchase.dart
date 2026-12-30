@@ -36,7 +36,7 @@ const lifetimePackage = Package(
 class FakePurchase extends Fake implements Purchase {
   FakePurchase({required this.results});
 
-  /// 購入 1 回ごとの結果。bool なら購入の結果として返し、それ以外なら例外として投げる
+  /// 購入 1 回ごとの結果。bool なら購入の結果として返し、Future なら完了を待って返し、それ以外なら例外として投げる
   final List<Object> results;
 
   /// 購入を始めたプラン (始めた順)
@@ -47,6 +47,9 @@ class FakePurchase extends Fake implements Purchase {
     purchasedPackages.add(package);
     final result = results[purchasedPackages.length - 1];
     if (result is bool) {
+      return result;
+    }
+    if (result is Future<bool>) {
       return result;
     }
     throw result;
@@ -67,8 +70,8 @@ Map<String, dynamic> customerInfoJSON({required Map<String, dynamic> entitlement
       'managementURL': managementURL,
     };
 
-/// RevenueCat への getCustomerInfo の応答を、テストの間だけ [handler] の結果に差し替える
-void mockGetCustomerInfo(Future<Map<String, dynamic>> Function() handler) {
+/// RevenueCat の SDK がネイティブに送る呼び出しの応答を、テストの間だけ [handler] の結果に差し替える
+void mockPurchasesMethodChannel(Future<Object?> Function() handler) {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel('purchases_flutter');
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

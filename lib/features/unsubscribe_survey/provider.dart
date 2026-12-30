@@ -4,7 +4,6 @@ import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
-import 'package:pilll/utils/platform/platform.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
@@ -35,14 +34,19 @@ final premiumEntitlementInfoProvider = FutureProvider.autoDispose<EntitlementInf
 /// 契約したストアの、定期購入の管理画面の URL を返す。別の OS で契約した人にも、契約した側のストアの画面を返す
 /// (出典: purchases_flutter の CustomerInfo.managementURL の説明
 /// https://github.com/RevenueCat/purchases-flutter/blob/main/lib/models/customer_info_wrapper.dart )。
-/// 取得できない時は、今の端末のストアの管理画面を返す。
+/// 取得できない時は例外を投げる。今の端末のストアが契約したストアとは限らないため、別の URL では代わりにしない。
 Future<String> fetchSubscriptionManagementURL() async {
-  try {
-    return (await Purchases.getCustomerInfo()).managementURL ?? subscriptionManagementURL;
-  } catch (e, stack) {
-    errorLogger.recordError(e, stack);
-    return subscriptionManagementURL;
+  final managementURL = (await Purchases.getCustomerInfo()).managementURL;
+  if (managementURL == null) {
+    throw const FormatException('managementURL is null');
   }
+  return managementURL;
+}
+
+/// [entitlementInfo] の自動更新の停止を検知した日時を、端末に保存する形 (ミリ秒) で返す。停止を検知していない時は null
+int? unsubscribeDetectedAtMilliseconds({required EntitlementInfo entitlementInfo}) {
+  final unsubscribeDetectedAt = entitlementInfo.unsubscribeDetectedAt;
+  return unsubscribeDetectedAt == null ? null : DateTime.parse(unsubscribeDetectedAt).millisecondsSinceEpoch;
 }
 
 /// 自動更新を止めた理由を聞く対象の entitlement を返す。聞かない時は null。
@@ -57,7 +61,7 @@ final unsubscribeSurveyEntitlementInfoProvider = Provider.autoDispose<Entitlemen
     return null;
   }
   if (ref.watch(intSharedPreferencesProvider(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt)).value ==
-      DateTime.parse(entitlementInfo.unsubscribeDetectedAt!).millisecondsSinceEpoch) {
+      unsubscribeDetectedAtMilliseconds(entitlementInfo: entitlementInfo)) {
     return null;
   }
   return entitlementInfo;

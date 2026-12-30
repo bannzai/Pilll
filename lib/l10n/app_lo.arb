@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "ດ້ວຍການບັນທຶກດ່ວນ ທ່ານສາມາດບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນໄດ້ ໂດຍບໍ່ຕ້ອງເປີດແອັບ.",
   "unsubscribeSurveyGuidanceMissingFeature": "ໃນ Premium ທ່ານຍັງສາມາດປ່ຽນຂໍ້ຄວາມແຈ້ງເຕືອນ ແລະ ເບິ່ງວັນທີໃນແຜງຢາຄຸມໄດ້.",
   "unsubscribeSurveyGuidanceHardToUse": "ຖ້າເປີດການເພີ່ມກຸ່ມແຜງຢາຄຸມອັດຕະໂນມັດ ແຜງຢາຄຸມໃໝ່ຈະຖືກເພີ່ມອັດຕະໂນມັດຫຼັງຈາກແຜງປັດຈຸບັນໝົດ.",
-  "unsubscribeSurveyResumeGuide": "ສາມາດເປີດການຕໍ່ອາຍຸອັດຕະໂນມັດຄືນໄດ້ທີ່ໜ້າຈັດການການສະໝັກໃຊ້ໃນຮ້ານແອັບ.",
   "unsubscribeSurveyOpenManagement": "ເປີດການຈັດການການສະໝັກໃຊ້"
 }

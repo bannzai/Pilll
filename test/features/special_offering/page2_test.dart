@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -62,6 +64,16 @@ void main() {
       final sheet = tester.widget<PurchaseCancelSurveySheet>(find.byType(PurchaseCancelSurveySheet));
       expect(sheet.cancelledPackage, monthlyPackage);
       expect(sheet.suggestedPackage, isNull);
+    });
+
+    testWidgets('購入の結果が返る前に画面が破棄された時は、理由を聞かない', (tester) async {
+      final purchaseResult = Completer<bool>();
+      await purchaseWithResult(tester, result: purchaseResult.future);
+      await tester.pumpWidget(const SizedBox());
+      purchaseResult.complete(false);
+      await tester.pump();
+
+      expect((analytics as FakeAnalytics).loggedEvents.where((event) => event.name == 'purchase_cancel_survey_viewed'), isEmpty);
     });
 
     testWidgets('購入した時は、完了を表示して理由は聞かない', (tester) async {

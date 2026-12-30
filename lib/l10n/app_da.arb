@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Med hurtigregistrering kan du registrere, at du har taget din p-pille, direkte fra notifikationen uden at åbne appen.",
   "unsubscribeSurveyGuidanceMissingFeature": "Med Premium kan du også ændre teksten i påmindelsesnotifikationer og se datoer på dit pillekort.",
   "unsubscribeSurveyGuidanceHardToUse": "Når du slår automatisk tilføjelse af pillekortgrupper til, tilføjes et nyt pillekort automatisk, når det nuværende er færdigt.",
-  "unsubscribeSurveyResumeGuide": "Du kan slå automatisk fornyelse til igen under administration af abonnementer i butikken.",
   "unsubscribeSurveyOpenManagement": "Åbn abonnementsstyring"
 }

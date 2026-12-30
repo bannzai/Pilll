@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Con el registro rápido, puedes registrar la toma de la píldora desde la notificación sin abrir la aplicación.",
   "unsubscribeSurveyGuidanceMissingFeature": "Con Premium también puedes cambiar el texto de las notificaciones del recordatorio y ver las fechas en el blíster.",
   "unsubscribeSurveyGuidanceHardToUse": "Si activas la adición automática de grupos de blísters, se añadirá un blíster nuevo cuando termine el actual.",
-  "unsubscribeSurveyResumeGuide": "Puedes volver a activar la renovación automática desde la página de gestión de suscripciones de la tienda.",
   "unsubscribeSurveyOpenManagement": "Abrir gestión de suscripción"
 }

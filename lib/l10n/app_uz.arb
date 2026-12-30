@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Tezkor qayd orqali ilovani ochmasdan, bildirishnomadan tabletka qabul qilganingizni qayd etishingiz mumkin.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premium bilan eslatma bildirishnomalari matnini oʻzgartirishingiz va tabletka blister ustidagi sanalarni ham koʻrishingiz mumkin.",
   "unsubscribeSurveyGuidanceHardToUse": "Tabletka blister guruhlarini avtomatik qoʻshishni yoqsangiz, joriy blister tugagach, yangi tabletka blister avtomatik qoʻshiladi.",
-  "unsubscribeSurveyResumeGuide": "Avtomatik yangilanishni doʻkondagi obunalarni boshqarish sahifasidan qayta yoqishingiz mumkin.",
   "unsubscribeSurveyOpenManagement": "Obunani boshqarishni oching"
 }

@@ -43,18 +43,10 @@ class RootPage extends HookConsumerWidget {
                           initialSettingPageBuilder: (_) => ShowPaywallOnAppLaunch(
                             builder: (_) => SkipInitialSetting(
                               initialSettingPageBuilder: (context) => InitialSettingYazFlexPageRoute.screen(),
-                              homePageBuilder: (_) => ShowLifetimeOfferOnAppLaunch(
-                                builder: (_) => ShowUnsubscribeSurveyOnAppLaunch(
-                                  builder: (_) => const HomePage(),
-                                ),
-                              ),
+                              homePageBuilder: _homePage,
                             ),
                           ),
-                          homePageBuilder: (_) => ShowLifetimeOfferOnAppLaunch(
-                            builder: (_) => ShowUnsubscribeSurveyOnAppLaunch(
-                              builder: (_) => const HomePage(),
-                            ),
-                          ),
+                          homePageBuilder: _homePage,
                         ),
                       ],
                     );
@@ -67,4 +59,11 @@ class RootPage extends HookConsumerWidget {
       },
     );
   }
+
+  /// 起動時に自動で出る画面を組み込んだホーム画面
+  Widget _homePage(BuildContext context) => ShowLifetimeOfferOnAppLaunch(
+        builder: (_) => ShowUnsubscribeSurveyOnAppLaunch(
+          builder: (_) => const HomePage(),
+        ),
+      );
 }

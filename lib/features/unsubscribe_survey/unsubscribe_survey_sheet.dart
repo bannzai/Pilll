@@ -5,10 +5,12 @@ import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/components/sheet/sheet_close_button.dart';
+import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/provider.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/utils/error_log.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// 自動更新を止めた理由を聞くシートを開く。[productIdentifier] は止めたプランの商品 ID で、記録にだけ使う
@@ -122,11 +124,6 @@ class UnsubscribeSurveyGuidance extends StatelessWidget {
           reason.guidance,
           style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w400, fontSize: 14, color: TextColor.main),
         ),
-        const SizedBox(height: 8),
-        Text(
-          L.unsubscribeSurveyResumeGuide,
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w400, fontSize: 14, color: TextColor.main),
-        ),
         const SizedBox(height: 24),
         PrimaryButton(
           text: L.unsubscribeSurveyOpenManagement,
@@ -135,7 +132,12 @@ class UnsubscribeSurveyGuidance extends StatelessWidget {
               name: 'unsubscribe_survey_manage_pressed',
               parameters: {'reason': reason.value, 'product_identifier': productIdentifier},
             );
-            await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication);
+            try {
+              await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication);
+            } catch (error, stack) {
+              errorLogger.recordError(error, stack);
+              if (context.mounted) showErrorAlert(context, L.unexpectedErrorOccurred);
+            }
           },
         ),
       ],

@@ -9,7 +9,6 @@ import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
-import 'package:pilll/utils/platform/platform.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -134,7 +133,7 @@ void main() {
     test('RevenueCat から契約の状態を取れない時は、エラーを記録して、理由を聞く対象にしない', () async {
       final fakeErrorLogger = FakeErrorLogger();
       errorLogger = fakeErrorLogger;
-      mockGetCustomerInfo(() async => throw PlatformException(code: 'network'));
+      mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
       SharedPreferences.setMockInitialValues({});
       final sharedPreferences = await SharedPreferences.getInstance();
       final container = ProviderContainer(
@@ -153,7 +152,7 @@ void main() {
 
     /// RevenueCat が [entitlements] を返す時の、Premium の契約を返す
     Future<EntitlementInfo?> readPremium({required Map<String, dynamic> entitlements}) {
-      mockGetCustomerInfo(() async => customerInfoJSON(entitlements: entitlements, managementURL: null));
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: entitlements, managementURL: null));
       final container = ProviderContainer();
       addTearDown(container.dispose);
       container.listen(premiumEntitlementInfoProvider, (_, __) {});
@@ -193,21 +192,18 @@ void main() {
 
   group('#fetchSubscriptionManagementURL', () {
     test('契約したストアの管理画面の URL を返す', () async {
-      mockGetCustomerInfo(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/other-store'));
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/other-store'));
       expect(await fetchSubscriptionManagementURL(), 'https://example.com/other-store');
     });
 
-    test('RevenueCat が URL を返さない時は、今の端末のストアの管理画面の URL を返す', () async {
-      mockGetCustomerInfo(() async => customerInfoJSON(entitlements: {}, managementURL: null));
-      expect(await fetchSubscriptionManagementURL(), subscriptionManagementURL);
+    test('RevenueCat が URL を返さない時は、別の URL で代わりにせず例外を投げる', () async {
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: null));
+      await expectLater(fetchSubscriptionManagementURL(), throwsA(isA<FormatException>()));
     });
 
-    test('契約の状態を取れない時は、エラーを記録して、今の端末のストアの管理画面の URL を返す', () async {
-      final fakeErrorLogger = FakeErrorLogger();
-      errorLogger = fakeErrorLogger;
-      mockGetCustomerInfo(() async => throw PlatformException(code: 'network'));
-      expect(await fetchSubscriptionManagementURL(), subscriptionManagementURL);
-      expect(fakeErrorLogger.recordedErrors, [isA<PlatformException>()]);
+    test('契約の状態を取れない時は例外を投げる', () async {
+      mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
+      await expectLater(fetchSubscriptionManagementURL(), throwsA(isA<PlatformException>()));
     });
   });
 }

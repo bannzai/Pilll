@@ -613,7 +613,7 @@
   "purchaseCancelReasonPlan": "Masih mempertimbangkan pelan lain",
   "purchaseCancelReasonUndecided": "Belum memutuskan sama ada saya memerlukannya",
   "purchaseCancelReasonPayment": "Kaedah pembayaran yang saya mahu tidak tersedia",
-  "purchaseCancelReasonMistake": "Terkelepuk tekan",
+  "purchaseCancelReasonMistake": "Tersilap tekan",
   "surveyReasonPrice": "Harga terasa terlalu tinggi",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga boleh memilih pelan tahunan",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga boleh memilih pelan bulanan",
@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Dengan Catatan Pantas, anda boleh merekodkan pengambilan pil terus daripada pemberitahuan tanpa membuka aplikasi.",
   "unsubscribeSurveyGuidanceMissingFeature": "Dengan premium, anda juga boleh mengubah teks pemberitahuan peringatan dan melihat tarikh pada pek pil.",
   "unsubscribeSurveyGuidanceHardToUse": "Jika anda menghidupkan penambahan automatik kumpulan pek pil, pek pil baharu akan ditambah secara automatik selepas pek semasa habis.",
-  "unsubscribeSurveyResumeGuide": "Anda boleh menghidupkan semula pembaharuan automatik pada halaman pengurusan langganan di gedung aplikasi.",
   "unsubscribeSurveyOpenManagement": "Buka pengurusan langganan"
 }

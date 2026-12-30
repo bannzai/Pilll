@@ -2,12 +2,15 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/atoms/button.dart';
+import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_survey_sheet.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/utils/error_log.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
@@ -44,14 +47,13 @@ void main() {
       expect(find.byType(TextField), findsNothing);
     });
 
-    testWidgets('理由を選んだ後は、その理由に合わせた案内と再開の方法を出す', (tester) async {
+    testWidgets('理由を選んだ後は、その理由に合わせた案内と管理画面を開くボタンを出す', (tester) async {
       await tester.pumpWidget(const MaterialApp(home: Scaffold(body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
       tester.widget<AppOutlinedButton>(find.widgetWithText(AppOutlinedButton, UnsubscribeReason.notUsing.label)).onPressed!();
       await tester.pump();
 
       expect(find.byType(UnsubscribeReasonList), findsNothing);
       expect(find.text(L.unsubscribeSurveyGuidanceNotUsing), findsOneWidget);
-      expect(find.text(L.unsubscribeSurveyResumeGuide), findsOneWidget);
       expect(find.text(L.unsubscribeSurveyOpenManagement), findsOneWidget);
       final event = (analytics as FakeAnalytics).loggedEvents.single;
       expect(event.name, 'unsubscribe_survey_reason_selected');
@@ -61,7 +63,7 @@ void main() {
 
   group('#UnsubscribeSurveyGuidance', () {
     testWidgets('管理画面を開くボタンは、契約したストアの定期購入の管理画面を開いて記録する', (tester) async {
-      mockGetCustomerInfo(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
       final urlLauncher = _FakeURLLauncher();
       final originalURLLauncher = UrlLauncherPlatform.instance;
       UrlLauncherPlatform.instance = urlLauncher;
@@ -77,6 +79,22 @@ void main() {
       final event = (analytics as FakeAnalytics).loggedEvents.single;
       expect(event.name, 'unsubscribe_survey_manage_pressed');
       expect(event.parameters, {'reason': 'price', 'product_identifier': 'annual_id'});
+    });
+
+    testWidgets('管理画面の URL を取れない時は、別のストアを開かずにエラーを表示して記録する', (tester) async {
+      mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: UnsubscribeSurveyGuidance(productIdentifier: 'annual_id', reason: UnsubscribeReason.price)),
+        ),
+      );
+      await tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed!();
+      await tester.pump();
+
+      expect(find.byType(ErrorAlert), findsOneWidget);
+      expect(fakeErrorLogger.recordedErrors, [isA<PlatformException>()]);
     });
   });
 }

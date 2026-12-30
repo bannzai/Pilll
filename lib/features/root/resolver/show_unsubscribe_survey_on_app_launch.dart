@@ -25,7 +25,7 @@ class ShowUnsubscribeSurveyOnAppLaunch extends HookConsumerWidget {
     useEffect(() {
       if (entitlementInfo != null) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (!context.mounted || ref.read(shownPaywallOnThisAppLaunchProvider)) {
+          if (ref.read(shownPaywallOnThisAppLaunchProvider)) {
             return;
           }
           // 共有フラグを立てない画面 (ストアのレビュー前の質問・解約後のアンケート等) が先に開いている時も重ねない
@@ -36,7 +36,7 @@ class ShowUnsubscribeSurveyOnAppLaunch extends HookConsumerWidget {
           unawaited(
             ref
                 .read(intSharedPreferencesProvider(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt).notifier)
-                .set(DateTime.parse(entitlementInfo.unsubscribeDetectedAt!).millisecondsSinceEpoch),
+                .set(unsubscribeDetectedAtMilliseconds(entitlementInfo: entitlementInfo)!),
           );
           showUnsubscribeSurveySheet(context, productIdentifier: entitlementInfo.productIdentifier);
         });

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -157,6 +159,38 @@ void main() {
       await purchaseSuggestedPlan(tester);
 
       expect(purchase.purchasedPackages, [monthlyPackage]);
+    });
+
+    testWidgets('購入の結果が返る前に課金画面が破棄された時は、完了も理由を聞くシートも出さない', (tester) async {
+      for (final isPurchased in [true, false]) {
+        final purchaseResult = Completer<bool>();
+        final isPaywallShown = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [purchaseResult.future]));
+        tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
+        await tester.pump();
+        isPaywallShown.value = false;
+        await tester.pump();
+        purchaseResult.complete(isPurchased);
+        await tester.pumpAndSettle();
+
+        expect(find.byType(PremiumCompleteDialog), findsNothing);
+        expect(find.byType(PurchaseCancelSurveySheet), findsNothing);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('案内したプランの購入の結果が返る前に課金画面が破棄されても、案内からの購入を記録する', (tester) async {
+      final purchaseResult = Completer<bool>();
+      final isPaywallShown = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [false, purchaseResult.future]));
+      tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
+      await tester.pumpAndSettle();
+      await purchaseSuggestedPlan(tester);
+      isPaywallShown.value = false;
+      await tester.pump();
+      purchaseResult.complete(true);
+      await tester.pumpAndSettle();
+
+      expect(suggestedPlanPurchasedParameters(), hasLength(1));
+      expect(find.byType(PremiumCompleteDialog), findsNothing);
     });
 
     testWidgets('案内したプランを購入した時は、案内からの購入を記録して完了を表示する', (tester) async {

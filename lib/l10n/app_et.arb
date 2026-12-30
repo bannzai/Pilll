@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Kiirkirjega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premiumiga saad muuta ka meeldetuletuse teavituste teksti ja näha kuupäevi pillilehel.",
   "unsubscribeSurveyGuidanceHardToUse": "Kui lülitad pillilehe rühmade automaatse lisamise sisse, lisatakse praeguse pillilehe lõppedes automaatselt uus pillileh.",
-  "unsubscribeSurveyResumeGuide": "Saad automaatse uuendamise poe tellimuste haldamise lehel uuesti sisse lülitada.",
   "unsubscribeSurveyOpenManagement": "Ava tellimuse haldus"
 }

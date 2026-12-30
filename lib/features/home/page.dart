@@ -121,6 +121,10 @@ class HomePageBody extends HookConsumerWidget {
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((timestamp) async {
+        // 起動時に自動で出る別の画面が先に開いている時は重ねない。どれも表示済みにしていないため、次の起動で判定し直す
+        if (ref.read(shownPaywallOnThisAppLaunchProvider)) {
+          return;
+        }
         if (shouldAskCancelReason) {
           await Navigator.of(context).push(
             WebViewPageRoute.route(

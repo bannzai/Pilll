@@ -13,15 +13,9 @@ void main() {
   group('#Purchase', () {
     /// ストアの確認画面が [code] のエラーで閉じた時の購入の結果
     Future<bool> purchaseWithStoreError({required PurchasesErrorCode code}) {
-      TestWidgetsFlutterBinding.ensureInitialized();
       analytics = FakeAnalytics();
       errorLogger = FakeErrorLogger();
-      const channel = MethodChannel('purchases_flutter');
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      messenger.setMockMethodCallHandler(
-          channel, (_) async => throw PlatformException(code: '${code.index}'));
-      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      mockPurchasesMethodChannel(() async => throw PlatformException(code: '${code.index}'));
       return Purchase()(
         monthlyPackage,
         source: PaywallSource.appLaunch,

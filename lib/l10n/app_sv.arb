@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Med snabbregistrering kan du registrera att du tagit p-pillret direkt från aviseringen, utan att öppna appen.",
   "unsubscribeSurveyGuidanceMissingFeature": "Med premium kan du också ändra texten i påminnelseaviseringar och se datum på din p-pillerkarta.",
   "unsubscribeSurveyGuidanceHardToUse": "Om du aktiverar automatisk tilläggning av grupper med p-pillerkartor läggs en ny p-pillerkarta till automatiskt när den nuvarande tar slut.",
-  "unsubscribeSurveyResumeGuide": "Du kan slå på automatisk förnyelse igen på butikens sida för prenumerationshantering.",
   "unsubscribeSurveyOpenManagement": "Öppna prenumerationshantering"
 }

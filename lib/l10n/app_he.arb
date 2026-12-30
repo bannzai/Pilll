@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "בעזרת רישום מהיר אפשר לתעד את נטילת הגלולה ישירות מההתראה, בלי לפתוח את האפליקציה.",
   "unsubscribeSurveyGuidanceMissingFeature": "עם פרימיום אפשר גם לשנות את נוסח ההתראות של התזכור ולהציג תאריכים על חפיסת הגלולות.",
   "unsubscribeSurveyGuidanceHardToUse": "עם הפעלת הוספה אוטומטית של קבוצות חפיסת גלולות, תתווסף חפיסת גלולות חדשה באופן אוטומטי כשהחפיסה הנוכחית תסתיים.",
-  "unsubscribeSurveyResumeGuide": "אפשר להפעיל מחדש את החידוש האוטומטי בדף ניהול המינויים בחנות.",
   "unsubscribeSurveyOpenManagement": "פתיחת ניהול המינוי"
 }

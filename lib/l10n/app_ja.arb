@@ -3071,10 +3071,6 @@
   "@unsubscribeSurveyGuidanceHardToUse": {
     "description": "自動更新を止めた理由に「使い方がわかりにくかった」を選んだ人に出す、機能の説明です。ピルシートグループの自動追加は autoAddPillSheetGroup と同じ訳語にします。"
   },
-  "unsubscribeSurveyResumeGuide": "自動更新は、ストアの定期購入の管理画面から再開できます。",
-  "@unsubscribeSurveyResumeGuide": {
-    "description": "自動更新を止めた理由を選んだ後に出す、自動更新を再開する方法の説明です。ストアは App Store か Google Play を指します。"
-  },
   "unsubscribeSurveyOpenManagement": "定期購入の管理画面を開く",
   "@unsubscribeSurveyOpenManagement": {
     "description": "App Store か Google Play の定期購入の管理画面を開くボタンのラベルです。原文と同程度の長さの短い語句にします。"

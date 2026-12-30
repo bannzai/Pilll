@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "Avec l'enregistrement rapide, vous pouvez noter la prise de votre pilule depuis la notification, sans ouvrir l'application.",
   "unsubscribeSurveyGuidanceMissingFeature": "Avec Premium, vous pouvez aussi modifier le texte des notifications de rappel et afficher les dates sur la plaquette.",
   "unsubscribeSurveyGuidanceHardToUse": "Si vous activez l'ajout automatique des groupes de plaquettes, une nouvelle plaquette sera ajoutée automatiquement à la fin de la plaquette actuelle.",
-  "unsubscribeSurveyResumeGuide": "Vous pouvez réactiver le renouvellement automatique depuis la page de gestion des abonnements de la boutique.",
   "unsubscribeSurveyOpenManagement": "Ouvrir la gestion de l’abonnement"
 }

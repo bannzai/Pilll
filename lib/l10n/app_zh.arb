@@ -627,6 +627,5 @@
   "unsubscribeSurveyGuidanceNotUsing": "使用快速记录，无需打开应用，就能直接从通知中记录服药情况。",
   "unsubscribeSurveyGuidanceMissingFeature": "使用高级版，还可以修改提醒通知的文字，并在药板上查看日期。",
   "unsubscribeSurveyGuidanceHardToUse": "开启药板组自动添加后，当前药板用完时，系统会自动添加一块新药板。",
-  "unsubscribeSurveyResumeGuide": "你可以在应用商店的订阅管理页面重新开启自动续订。",
   "unsubscribeSurveyOpenManagement": "打开订阅管理页面"
 }

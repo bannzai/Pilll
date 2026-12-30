@@ -292,7 +292,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                                     showErrorAlert(context, error);
                                   }
                                 } finally {
-                                  isLoading.value = false;
+                                  if (context.mounted) isLoading.value = false;
                                 }
                               },
                       ),
