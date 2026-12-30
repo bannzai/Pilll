@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Taukotilan merkinnät poistetaan",
   "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja valittua numeroa edeltävät pillerit merkitään otetuiksi.",
   "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda",
-  "purchaseCancelSurveyTitle": "Miksi päätit olla ostamatta?"
+  "purchaseCancelSurveyTitle": "Miksi päätit olla ostamatta?",
+  "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja"
 }

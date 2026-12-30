@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
   "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og pillurnar á undan valda númerinu merktar sem teknar.",
   "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta",
-  "purchaseCancelSurveyTitle": "Hvers vegna ákvaðst þú að kaupa ekki?"
+  "purchaseCancelSurveyTitle": "Hvers vegna ákvaðst þú að kaupa ekki?",
+  "purchaseCancelReasonPlan": "Ég er enn að velja á milli áskriftarleiða"
 }

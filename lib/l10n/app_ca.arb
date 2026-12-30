@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
   "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
   "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia",
-  "purchaseCancelSurveyTitle": "Per què has decidit no comprar?"
+  "purchaseCancelSurveyTitle": "Per què has decidit no comprar?",
+  "purchaseCancelReasonPlan": "Encara dubto entre diversos plans"
 }

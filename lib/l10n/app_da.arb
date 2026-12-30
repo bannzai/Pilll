@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Dine registrerede indtagelsespauser bliver slettet",
   "changePillNumberRemovesPauseDialogBody": "Hvis du skifter pillenummer, bliver alle registrerede pauser slettet, og pillerne før det valgte nummer bliver markeret som indtaget.",
   "changePillNumberRemovesPauseDialogConfirm": "Slet og skift",
-  "purchaseCancelSurveyTitle": "Hvorfor valgte du ikke at købe?"
+  "purchaseCancelSurveyTitle": "Hvorfor valgte du ikke at købe?",
+  "purchaseCancelReasonPlan": "Jeg overvejer stadig, hvilken plan jeg skal vælge"
 }

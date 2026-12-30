@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
   "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
   "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern",
-  "purchaseCancelSurveyTitle": "Warum hast du dich gegen den Kauf entschieden?"
+  "purchaseCancelSurveyTitle": "Warum hast du dich gegen den Kauf entschieden?",
+  "purchaseCancelReasonPlan": "Ich überlege noch, welcher Plan passt"
 }

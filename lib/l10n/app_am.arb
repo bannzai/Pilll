@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "የማቆሚያ መዝገቦችዎ ይሰረዛሉ",
   "changePillNumberRemovesPauseDialogBody": "የክኒን ቁጥሩን ከቀየሩ፣ የተመዘገቡ ሁሉም የማቆሚያ ጊዜያት ይሰረዛሉ፣ ከመረጡት ቁጥር በፊት ያሉት ክኒኖችም እንደተወሰዱ ይመዘገባሉ።",
   "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ",
-  "purchaseCancelSurveyTitle": "ለምን ላለመግዛት እንደወሰኑ ይንገሩን"
+  "purchaseCancelSurveyTitle": "ለምን ላለመግዛት እንደወሰኑ ይንገሩን",
+  "purchaseCancelReasonPlan": "በሌላ እቅድ እና በዚህ መካከል እያመነታሁ ነው"
 }

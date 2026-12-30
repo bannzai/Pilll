@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
   "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
   "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել",
-  "purchaseCancelSurveyTitle": "Ինչո՞ւ որոշեցիք չգնել"
+  "purchaseCancelSurveyTitle": "Ինչո՞ւ որոշեցիք չգնել",
+  "purchaseCancelReasonPlan": "Դեռ ընտրում եմ տարբեր պլանների միջև"
 }

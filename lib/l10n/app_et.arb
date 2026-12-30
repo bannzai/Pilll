@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Võtmise pausid kustutatakse",
   "changePillNumberRemovesPauseDialogBody": "Kui muudad pillinumbrit, kustutatakse kõik registreeritud pausid ja valitud numbrist eelnevad pillid märgitakse võetuks.",
   "changePillNumberRemovesPauseDialogConfirm": "Kustuta ja muuda",
-  "purchaseCancelSurveyTitle": "Miks otsustasid ostust loobuda?"
+  "purchaseCancelSurveyTitle": "Miks otsustasid ostust loobuda?",
+  "purchaseCancelReasonPlan": "Kaalun veel erinevaid pakette"
 }

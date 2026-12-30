@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Inntakspausene dine blir slettet",
   "changePillNumberRemovesPauseDialogBody": "Hvis du endrer pillenummeret, blir alle registrerte pauser slettet, og pillene før det valgte nummeret markeres som tatt.",
   "changePillNumberRemovesPauseDialogConfirm": "Slett og endre",
-  "purchaseCancelSurveyTitle": "Hvorfor valgte du å ikke kjøpe?"
+  "purchaseCancelSurveyTitle": "Hvorfor valgte du å ikke kjøpe?",
+  "purchaseCancelReasonPlan": "Vurderer fortsatt ulike abonnementer"
 }

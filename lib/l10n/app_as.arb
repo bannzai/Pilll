@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
   "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বাছনি কৰা নম্বৰৰ আগৰ বড়িবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
   "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক",
-  "purchaseCancelSurveyTitle": "ক্ৰয় নকৰাৰ কাৰণটো জনাবনে?"
+  "purchaseCancelSurveyTitle": "ক্ৰয় নকৰাৰ কাৰণটো জনাবনে?",
+  "purchaseCancelReasonPlan": "আন এটা প্লেনৰ সৈতে তুলনা কৰি চাই আছোঁ"
 }

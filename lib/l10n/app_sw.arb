@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Rekodi za kusitisha kumeza vidonge zitafutwa",
   "changePillNumberRemovesPauseDialogBody": "Ukibadilisha nambari ya kidonge, vipindi vyote vya kusitisha vilivyosajiliwa vitafutwa, na vidonge vilivyo kabla ya nambari uliyochagua vitawekwa alama kuwa vimemezwa.",
   "changePillNumberRemovesPauseDialogConfirm": "Futa na ubadilishe",
-  "purchaseCancelSurveyTitle": "Kwa nini umeamua kutonunua?"
+  "purchaseCancelSurveyTitle": "Kwa nini umeamua kutonunua?",
+  "purchaseCancelReasonPlan": "Bado ninachagua kati ya mipango"
 }

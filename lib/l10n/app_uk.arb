@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Записи про призупинення прийому буде видалено",
   "changePillNumberRemovesPauseDialogBody": "Якщо змінити номер пігулки, усі зареєстровані призупинення буде видалено, а пігулки до вибраного номера буде позначено як прийняті.",
   "changePillNumberRemovesPauseDialogConfirm": "Видалити й змінити",
-  "purchaseCancelSurveyTitle": "Чому ви вирішили не купувати?"
+  "purchaseCancelSurveyTitle": "Чому ви вирішили не купувати?",
+  "purchaseCancelReasonPlan": "Ще обираю між планами"
 }

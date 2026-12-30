@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Înregistrările întreruperii administrării vor fi șterse",
   "changePillNumberRemovesPauseDialogBody": "Dacă schimbi numărul pilulei, toate întreruperile înregistrate vor fi șterse, iar pilulele dinaintea numărului ales vor fi marcate ca luate.",
   "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă",
-  "purchaseCancelSurveyTitle": "De ce ai decis să nu cumperi?"
+  "purchaseCancelSurveyTitle": "De ce ai decis să nu cumperi?",
+  "purchaseCancelReasonPlan": "Încă aleg între planuri"
 }

@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
   "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va tanlangan raqamdan oldingi tabletkalar ichilgan deb belgilanadi.",
   "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish",
-  "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?"
+  "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?",
+  "purchaseCancelReasonPlan": "Hali boshqa tariflarni ham koʻrib chiqyapman"
 }

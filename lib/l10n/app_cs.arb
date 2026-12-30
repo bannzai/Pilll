@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívání budou smazány",
   "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a tablety před zvoleným číslem budou označeny jako užité.",
   "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit",
-  "purchaseCancelSurveyTitle": "Proč jste se rozhodli nákup nedokončit?"
+  "purchaseCancelSurveyTitle": "Proč jste se rozhodli nákup nedokončit?",
+  "purchaseCancelReasonPlan": "Ještě se rozhoduji mezi plány"
 }

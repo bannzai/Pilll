@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "ಮಾತ್ರೆ ವಿರಾಮದ ದಾಖಲೆಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ",
   "changePillNumberRemovesPauseDialogBody": "ಮಾತ್ರೆ ಸಂಖ್ಯೆಯನ್ನು ಬದಲಾಯಿಸಿದರೆ, ನೋಂದಾಯಿಸಿದ ಎಲ್ಲಾ ವಿರಾಮಗಳು ಅಳಿಸಲ್ಪಡುತ್ತವೆ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಿದ ಸಂಖ್ಯೆಯ ಹಿಂದಿನ ಮಾತ್ರೆಗಳನ್ನು ತೆಗೆದುಕೊಂಡಂತೆ ಗುರುತಿಸಲಾಗುತ್ತದೆ.",
   "changePillNumberRemovesPauseDialogConfirm": "ಅಳಿಸಿ ಬದಲಾಯಿಸಿ",
-  "purchaseCancelSurveyTitle": "ನೀವು ಖರೀದಿಸದಿರಲು ಏಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?"
+  "purchaseCancelSurveyTitle": "ನೀವು ಖರೀದಿಸದಿರಲು ಏಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?",
+  "purchaseCancelReasonPlan": "ಬೇರೆ ಪ್ಲ್ಯಾನ್‌ಗಳ ನಡುವೆ ಇನ್ನೂ ಆಯ್ಕೆ ಮಾಡುತ್ತಿದ್ದೇನೆ"
 }

@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Записи о приостановке приёма будут удалены",
   "changePillNumberRemovesPauseDialogBody": "Если изменить номер таблетки, все зарегистрированные приостановки будут удалены, а таблетки до выбранного номера будут отмечены как принятые.",
   "changePillNumberRemovesPauseDialogConfirm": "Удалить и изменить",
-  "purchaseCancelSurveyTitle": "Почему вы решили не покупать?"
+  "purchaseCancelSurveyTitle": "Почему вы решили не покупать?",
+  "purchaseCancelReasonPlan": "Ещё выбираю между планами"
 }

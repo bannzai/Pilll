@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "সেবন স্থগিতের রেকর্ড মুছে যাবে",
   "changePillNumberRemovesPauseDialogBody": "পিল নম্বর পরিবর্তন করলে, নিবন্ধিত সব স্থগিতের রেকর্ড মুছে যাবে এবং বেছে নেওয়া নম্বরের আগের পিলগুলো সেবন করা হয়েছে বলে রেকর্ড হবে।",
   "changePillNumberRemovesPauseDialogConfirm": "মুছে পরিবর্তন করুন",
-  "purchaseCancelSurveyTitle": "কেন কেনার সিদ্ধান্ত বদলালেন?"
+  "purchaseCancelSurveyTitle": "কেন কেনার সিদ্ধান্ত বদলালেন?",
+  "purchaseCancelReasonPlan": "অন্য একটি প্ল্যানও বিবেচনা করছি"
 }

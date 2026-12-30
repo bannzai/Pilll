@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Le sospensioni registrate verranno eliminate",
   "changePillNumberRemovesPauseDialogBody": "Se modifichi il numero della pillola, tutte le sospensioni registrate verranno eliminate e le pillole prima del numero scelto verranno segnate come assunte.",
   "changePillNumberRemovesPauseDialogConfirm": "Elimina e modifica",
-  "purchaseCancelSurveyTitle": "Perché hai deciso di non acquistare?"
+  "purchaseCancelSurveyTitle": "Perché hai deciso di non acquistare?",
+  "purchaseCancelReasonPlan": "Sto ancora scegliendo tra i piani"
 }

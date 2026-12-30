@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "سيتم حذف سجلات إيقاف تناول الحبوب",
   "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الحبوب التي تسبق الرقم المختار على أنها تم تناولها.",
   "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير",
-  "purchaseCancelSurveyTitle": "ما سبب عدولكِ عن الشراء؟"
+  "purchaseCancelSurveyTitle": "ما سبب عدولكِ عن الشراء؟",
+  "purchaseCancelReasonPlan": "ما زلتِ محتارة بين الخطط"
 }

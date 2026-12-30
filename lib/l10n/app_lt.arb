@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Vartojimo pristabdymo įrašai bus ištrinti",
   "changePillNumberRemovesPauseDialogBody": "Jei pakeisite tabletės numerį, visi užregistruoti pristabdymai bus ištrinti, o tabletės prieš pasirinktą numerį bus pažymėtos kaip išgertos.",
   "changePillNumberRemovesPauseDialogConfirm": "Ištrinti ir keisti",
-  "purchaseCancelSurveyTitle": "Kodėl nusprendėte nepirkti?"
+  "purchaseCancelSurveyTitle": "Kodėl nusprendėte nepirkti?",
+  "purchaseCancelReasonPlan": "Dar renkuosi iš kelių planų"
 }

@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "سوابق توقف موقت مصرف حذف می‌شود",
   "changePillNumberRemovesPauseDialogBody": "اگر شماره قرص را تغییر دهید، همه توقف‌های ثبت‌شده حذف می‌شوند و قرص‌های قبل از شماره انتخاب‌شده به‌عنوان مصرف‌شده ثبت می‌شوند.",
   "changePillNumberRemovesPauseDialogConfirm": "حذف و تغییر",
-  "purchaseCancelSurveyTitle": "چرا از خرید منصرف شدید؟"
+  "purchaseCancelSurveyTitle": "چرا از خرید منصرف شدید؟",
+  "purchaseCancelReasonPlan": "هنوز بین طرح‌ها تصمیم نگرفته‌ام"
 }

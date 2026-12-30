@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
   "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
   "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere",
-  "purchaseCancelSurveyTitle": "Wieso hesch di entschide, nöd z chaufe?"
+  "purchaseCancelSurveyTitle": "Wieso hesch di entschide, nöd z chaufe?",
+  "purchaseCancelReasonPlan": "Ich bi no am Überlege, welä Plan ich näh"
 }

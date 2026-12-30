@@ -609,5 +609,6 @@
   "changePillNumberRemovesPauseDialogTitle": "მიღების პაუზის ჩანაწერები წაიშლება",
   "changePillNumberRemovesPauseDialogBody": "თუ აბის ნომერს შეცვლით, ყველა რეგისტრირებული პაუზა წაიშლება, ხოლო არჩეულ ნომრამდე არსებული აბები მიღებულად მოინიშნება.",
   "changePillNumberRemovesPauseDialogConfirm": "წაშლა და შეცვლა",
-  "purchaseCancelSurveyTitle": "რატომ გადაწყვიტეთ, არ შეიძინოთ?"
+  "purchaseCancelSurveyTitle": "რატომ გადაწყვიტეთ, არ შეიძინოთ?",
+  "purchaseCancelReasonPlan": "ჯერ კიდევ ვარჩევ სხვადასხვა გეგმას"
 }
