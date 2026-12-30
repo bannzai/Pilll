@@ -32,7 +32,7 @@ import '../../helper/mock.mocks.dart';
 
 void main() {
   const MethodChannel timezoneChannel = MethodChannel('flutter_timezone');
-  late RegisterReminderLocalNotificationRunner
+  late MockRegisterReminderLocalNotificationRunner
       registerReminderLocalNotificationRunner;
 
   /// register が属性を載せる関数に渡した isYazFlex。呼ばれた順に並ぶ
@@ -723,11 +723,18 @@ void main() {
     });
 
     /// 保存を Mock にし、トライアルの開始を [endInitialSetting] に差し替えた container を返す
+    /// 保存済みの最新のピルシートグループは [latestPillSheetGroup] にする。[fetchLatestPillSheetGroupError] を渡すと取得が失敗する
     ProviderContainer buildContainer({
       required EndInitialSetting endInitialSetting,
+      PillSheetGroup? latestPillSheetGroup,
+      Exception? fetchLatestPillSheetGroupError,
     }) {
       final batchFactory = MockBatchFactory();
       when(batchFactory.batch()).thenReturn(MockWriteBatch());
+      final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+      when(batchSetPillSheetGroup(any, any)).thenAnswer(
+        (invocation) => invocation.positionalArguments[1] as PillSheetGroup,
+      );
       return ProviderContainer(
         overrides: [
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
@@ -737,7 +744,12 @@ void main() {
             (ref) => MockBatchSetPillSheetModifiedHistory(),
           ),
           batchSetPillSheetGroupProvider.overrideWith(
-            (ref) => MockBatchSetPillSheetGroup(),
+            (ref) => batchSetPillSheetGroup,
+          ),
+          fetchLatestPillSheetGroupProvider.overrideWithValue(
+            () async => fetchLatestPillSheetGroupError == null
+                ? latestPillSheetGroup
+                : throw fetchLatestPillSheetGroupError,
           ),
           remoteConfigParameterProvider.overrideWithValue(
             RemoteConfigParameter(),
@@ -776,6 +788,172 @@ void main() {
             .register(user: User(beginTrialDate: DateTime.parse("2020-09-01")));
 
         verifyNever(endInitialSetting(any));
+      });
+    });
+
+    group("服用の通知の登録", () {
+      setUp(() {
+        final originalTodayRepository = todayRepository;
+        final mockTodayRepository = MockTodayService();
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-19"));
+        todayRepository = mockTodayRepository;
+        addTearDown(() => todayRepository = originalTodayRepository);
+      });
+
+      for (final (userState, user, premiumOrTrial) in [
+        ("トライアルを開始していないユーザー", const User(), true),
+        (
+          "トライアル中のユーザー",
+          User(
+            beginTrialDate: DateTime.parse("2020-09-18"),
+            trialDeadlineDate: DateTime.parse("2020-09-20"),
+          ),
+          true,
+        ),
+        (
+          "トライアルが終わった無料のユーザー",
+          User(
+            beginTrialDate: DateTime.parse("2020-08-04"),
+            trialDeadlineDate: DateTime.parse("2020-09-18"),
+          ),
+          false,
+        ),
+        (
+          "トライアルが終わったプレミアムのユーザー",
+          User(
+            isPremium: true,
+            beginTrialDate: DateTime.parse("2020-08-04"),
+            trialDeadlineDate: DateTime.parse("2020-09-18"),
+          ),
+          true,
+        ),
+      ]) {
+        test("$userStateは premiumOrTrial が $premiumOrTrial の通知を1回登録する", () async {
+          final endInitialSetting = MockEndInitialSetting();
+          when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+          final store = buildContainer(endInitialSetting: endInitialSetting)
+              .read(initialSettingStateNotifierProvider.notifier);
+          store.selectedFirstPillSheetType(PillSheetType.pillsheet_28_0);
+          store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 1);
+
+          await store.register(user: user);
+
+          verify(registerReminderLocalNotificationRunner(
+            pillSheetGroup: anyNamed("pillSheetGroup"),
+            activePillSheet: anyNamed("activePillSheet"),
+            premiumOrTrial: premiumOrTrial,
+            setting: anyNamed("setting"),
+          )).called(1);
+          verifyNoMoreInteractions(registerReminderLocalNotificationRunner);
+        });
+      }
+
+      group("今日飲む番号を選ばなかった場合", () {
+        /// [beginDate] に飲み始めた、28錠1枚のピルシートグループ
+        PillSheetGroup savedPillSheetGroup({required DateTime beginDate}) {
+          final pillSheet = PillSheet.v1(
+            id: "saved_pill_sheet_id",
+            groupIndex: 0,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: beginDate,
+            lastTakenDate: null,
+            createdAt: beginDate,
+          );
+          return PillSheetGroup(
+            pillSheetIDs: [pillSheet.id!],
+            pillSheets: [pillSheet],
+            createdAt: beginDate,
+          );
+        }
+
+        for (final (userState, user, premiumOrTrial) in [
+          (
+            "トライアルが終わった無料のユーザー",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            false,
+          ),
+          ("トライアルを開始していないユーザー", const User(), true),
+        ]) {
+          test("$userStateで、今日が保存されたピルシートの最後の日なら、そのピルシートの通知を登録する", () async {
+            final endInitialSetting = MockEndInitialSetting();
+            when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+            final pillSheetGroup =
+                savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"));
+
+            await buildContainer(
+              endInitialSetting: endInitialSetting,
+              latestPillSheetGroup: pillSheetGroup,
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(user: user);
+
+            verify(registerReminderLocalNotificationRunner(
+              pillSheetGroup: pillSheetGroup,
+              activePillSheet: pillSheetGroup.pillSheets.single,
+              premiumOrTrial: premiumOrTrial,
+              setting: anyNamed("setting"),
+            )).called(1);
+          });
+        }
+
+        for (final (savedState, user, latestPillSheetGroup) in [
+          (
+            "トライアルを開始済みで、ピルシートが保存されていなければ",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            null,
+          ),
+          (
+            "トライアルを開始済みで、保存されたピルシートの期間が昨日で終わっていれば",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-22")),
+          ),
+          (
+            "トライアルを開始済みで、期間中のピルシートが破棄されていれば",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"))
+                .copyWith(deletedAt: DateTime.parse("2020-09-18")),
+          ),
+          (
+            "トライアルを開始していなくて、ピルシートが保存されていなければ",
+            const User(),
+            null,
+          ),
+        ]) {
+          test("$savedState、使用中のピルシートは無いものとして通知を登録し直す", () async {
+            final endInitialSetting = MockEndInitialSetting();
+            when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+
+            await buildContainer(
+              endInitialSetting: endInitialSetting,
+              latestPillSheetGroup: latestPillSheetGroup,
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(user: user);
+
+            verify(registerReminderLocalNotificationRunner(
+              pillSheetGroup: anyNamed("pillSheetGroup"),
+              activePillSheet: null,
+              premiumOrTrial: anyNamed("premiumOrTrial"),
+              setting: anyNamed("setting"),
+            )).called(1);
+          });
+        }
+
+        test("保存済みのピルシートの取得に失敗したら、通知を登録せずに失敗を呼び出し元へ伝える", () async {
+          await expectLater(
+            buildContainer(
+              endInitialSetting: MockEndInitialSetting(),
+              fetchLatestPillSheetGroupError: const FormatException("取得に失敗"),
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(
+                    user: User(beginTrialDate: DateTime.parse("2020-09-01"))),
+            throwsFormatException,
+          );
+
+          verifyZeroInteractions(registerReminderLocalNotificationRunner);
+        });
       });
     });
 

@@ -1728,7 +1728,7 @@ class MockRegisterReminderLocalNotificationRunner extends _i1.Mock
 
   @override
   _i9.Future<void> call({
-    required _i7.PillSheetGroup? createdPillSheetGroup,
+    required _i7.PillSheetGroup? pillSheetGroup,
     required _i35.PillSheet? activePillSheet,
     required bool? premiumOrTrial,
     required _i6.Setting? setting,
@@ -1738,7 +1738,7 @@ class MockRegisterReminderLocalNotificationRunner extends _i1.Mock
           #call,
           [],
           {
-            #createdPillSheetGroup: createdPillSheetGroup,
+            #pillSheetGroup: pillSheetGroup,
             #activePillSheet: activePillSheet,
             #premiumOrTrial: premiumOrTrial,
             #setting: setting,

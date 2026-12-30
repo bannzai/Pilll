@@ -30,6 +30,7 @@ void main() {
       MockBatchSetPillSheetGroup(),
       RemoteConfigParameter(),
       MockRegisterReminderLocalNotificationRunner(),
+      () async => null,
       ({required bool isYazFlex}) async {},
       DateTime.parse('2022-03-02'),
     );
