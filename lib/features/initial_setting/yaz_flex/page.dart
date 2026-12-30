@@ -22,6 +22,7 @@ class InitialSettingYazFlexPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(initialSettingStateNotifierProvider.notifier);
     final state = ref.watch(initialSettingStateNotifierProvider);
+    final isWaitingForSignedInUser = ref.watch(isWaitingForSignedInUserProvider);
 
     return HUD(
       shown: state.isLoading,
@@ -106,7 +107,9 @@ class InitialSettingYazFlexPage extends ConsumerWidget {
                         context,
                         SignInSheetStateContext.initialSetting,
                         (accountType) async {
-                          store.showHUD();
+                          if (isWaitingForSignedInUser()) {
+                            store.showHUD();
+                          }
                         },
                       );
                     },
