@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Hali boshqa tariflarni ham koʻrib chiqyapman",
   "purchaseCancelReasonUndecided": "Bu menga kerakmi yoki yoʻqmi, hali qaror qilmaganman",
   "purchaseCancelReasonPayment": "Men xohlagan toʻlov usuli mavjud emas edi",
-  "purchaseCancelReasonMistake": "Adashib bosdim"
+  "purchaseCancelReasonMistake": "Adashib bosdim",
+  "surveyReasonPrice": "Narxi juda yuqori tuyuldi"
 }

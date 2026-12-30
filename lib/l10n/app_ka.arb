@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "ჯერ კიდევ ვარჩევ სხვადასხვა გეგმას",
   "purchaseCancelReasonUndecided": "ჯერ არ გადამიწყვეტია, მჭირდება თუ არა",
   "purchaseCancelReasonPayment": "ჩემთვის სასურველი გადახდის მეთოდი ხელმისაწვდომი არ იყო",
-  "purchaseCancelReasonMistake": "შეცდომით დააჭირეთ"
+  "purchaseCancelReasonMistake": "შეცდომით დააჭირეთ",
+  "surveyReasonPrice": "ფასი ზედმეტად მაღალი მომეჩვენა"
 }

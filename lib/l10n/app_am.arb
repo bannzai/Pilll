@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "በሌላ እቅድ እና በዚህ መካከል እያመነታሁ ነው",
   "purchaseCancelReasonUndecided": "እንደሚያስፈልገኝ ገና አልወሰንኩም",
   "purchaseCancelReasonPayment": "የፈለግሁት የክፍያ ዘዴ አልነበረም",
-  "purchaseCancelReasonMistake": "በስህተት ተጫንኩ"
+  "purchaseCancelReasonMistake": "በስህተት ተጫንኩ",
+  "surveyReasonPrice": "ዋጋው ከፍተኛ ሆኖ ተሰማኝ"
 }

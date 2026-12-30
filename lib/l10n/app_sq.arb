@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Ende po zgjedh mes planeve",
   "purchaseCancelReasonUndecided": "Ende nuk kam vendosur nëse më duhet",
   "purchaseCancelReasonPayment": "Mënyra e pagesës që dëshiroja nuk ishte e disponueshme",
-  "purchaseCancelReasonMistake": "E shtypa gabimisht"
+  "purchaseCancelReasonMistake": "E shtypa gabimisht",
+  "surveyReasonPrice": "Çmimi m’u duk shumë i lartë"
 }

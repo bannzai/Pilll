@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Jeg overvejer stadig, hvilken plan jeg skal vælge",
   "purchaseCancelReasonUndecided": "Jeg har ikke besluttet endnu, om jeg har brug for det",
   "purchaseCancelReasonPayment": "Min foretrukne betalingsmetode var ikke tilgængelig",
-  "purchaseCancelReasonMistake": "Jeg trykkede ved en fejl"
+  "purchaseCancelReasonMistake": "Jeg trykkede ved en fejl",
+  "surveyReasonPrice": "Prisen virkede for høj"
 }

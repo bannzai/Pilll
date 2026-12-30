@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Još biram između planova",
   "purchaseCancelReasonUndecided": "Još nisam odlučila treba li mi ovaj plan",
   "purchaseCancelReasonPayment": "Način plaćanja koji mi odgovara nije bio dostupan",
-  "purchaseCancelReasonMistake": "Pritisnuli ste greškom"
+  "purchaseCancelReasonMistake": "Pritisnuli ste greškom",
+  "surveyReasonPrice": "Cijena mi se činila previsokom"
 }

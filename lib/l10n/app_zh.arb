@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "还在考虑其他套餐",
   "purchaseCancelReasonUndecided": "还没决定是否需要",
   "purchaseCancelReasonPayment": "没有我想用的支付方式",
-  "purchaseCancelReasonMistake": "不小心点到了"
+  "purchaseCancelReasonMistake": "不小心点到了",
+  "surveyReasonPrice": "觉得价格太高"
 }

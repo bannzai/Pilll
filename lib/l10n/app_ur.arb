@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "ابھی دوسرے پلانز پر بھی غور جاری ہے",
   "purchaseCancelReasonUndecided": "ابھی فیصلہ نہیں کیا کہ مجھے اس کی ضرورت ہے یا نہیں",
   "purchaseCancelReasonPayment": "میرا پسندیدہ ادائیگی کا طریقہ دستیاب نہیں تھا",
-  "purchaseCancelReasonMistake": "غلطی سے دبا دیا"
+  "purchaseCancelReasonMistake": "غلطی سے دبا دیا",
+  "surveyReasonPrice": "قیمت بہت زیادہ محسوس ہوئی"
 }

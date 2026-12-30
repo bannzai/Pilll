@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "अजून इतर प्लॅनचाही विचार करत आहे",
   "purchaseCancelReasonUndecided": "याची गरज आहे की नाही, हे अजून ठरवलेले नाही",
   "purchaseCancelReasonPayment": "मला हवा असलेला पेमेंट पर्याय उपलब्ध नव्हता",
-  "purchaseCancelReasonMistake": "चुकून दाबले"
+  "purchaseCancelReasonMistake": "चुकून दाबले",
+  "surveyReasonPrice": "किंमत जास्त वाटली"
 }

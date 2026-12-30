@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Todavía estoy decidiendo entre planes",
   "purchaseCancelReasonUndecided": "Aún no he decidido si lo necesito",
   "purchaseCancelReasonPayment": "No estaba disponible mi método de pago preferido",
-  "purchaseCancelReasonMistake": "Lo pulsé por error"
+  "purchaseCancelReasonMistake": "Lo pulsé por error",
+  "surveyReasonPrice": "El precio me pareció demasiado alto"
 }

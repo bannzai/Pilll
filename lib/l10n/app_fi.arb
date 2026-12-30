@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja",
   "purchaseCancelReasonUndecided": "En ole vielä päättänyt, tarvitsenko sitä",
   "purchaseCancelReasonPayment": "Haluaamani maksutapa ei ollut käytettävissä",
-  "purchaseCancelReasonMistake": "Painoin vahingossa"
+  "purchaseCancelReasonMistake": "Painoin vahingossa",
+  "surveyReasonPrice": "Hinta tuntui liian korkealta"
 }

@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Masih mempertimbangkan paket lain",
   "purchaseCancelReasonUndecided": "Saya belum memutuskan apakah membutuhkannya",
   "purchaseCancelReasonPayment": "Metode pembayaran yang saya inginkan tidak tersedia",
-  "purchaseCancelReasonMistake": "Tidak sengaja mengetuk"
+  "purchaseCancelReasonMistake": "Tidak sengaja mengetuk",
+  "surveyReasonPrice": "Harganya terasa terlalu mahal"
 }

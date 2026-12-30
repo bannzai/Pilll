@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Өөр багцуудыг ч бас харьцуулж байна",
   "purchaseCancelReasonUndecided": "Надад хэрэгтэй эсэхийг хараахан шийдээгүй",
   "purchaseCancelReasonPayment": "Миний хүссэн төлбөрийн арга боломжгүй байсан",
-  "purchaseCancelReasonMistake": "Санамсаргүй дарсан"
+  "purchaseCancelReasonMistake": "Санамсаргүй дарсан",
+  "surveyReasonPrice": "Үнэ нь хэт өндөр санагдсан"
 }

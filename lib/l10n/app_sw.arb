@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Bado ninachagua kati ya mipango",
   "purchaseCancelReasonUndecided": "Bado sijaamua kama ninauhitaji",
   "purchaseCancelReasonPayment": "Njia ya malipo niliyotaka haikupatikana",
-  "purchaseCancelReasonMistake": "Nilibonyeza kimakosa"
+  "purchaseCancelReasonMistake": "Nilibonyeza kimakosa",
+  "surveyReasonPrice": "Bei ilionekana kuwa juu sana"
 }

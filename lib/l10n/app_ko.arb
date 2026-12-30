@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "다른 요금제와 고민 중이에요",
   "purchaseCancelReasonUndecided": "필요한지 아직 결정하지 않았어요",
   "purchaseCancelReasonPayment": "원하는 결제 수단을 사용할 수 없었어요",
-  "purchaseCancelReasonMistake": "실수로 눌렀어요"
+  "purchaseCancelReasonMistake": "실수로 눌렀어요",
+  "surveyReasonPrice": "가격이 비싸다고 느꼈어요"
 }

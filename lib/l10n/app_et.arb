@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Kaalun veel erinevaid pakette",
   "purchaseCancelReasonUndecided": "Ma pole veel otsustanud, kas mul on seda vaja",
   "purchaseCancelReasonPayment": "Minu eelistatud makseviis polnud saadaval",
-  "purchaseCancelReasonMistake": "Vajutasin kogemata"
+  "purchaseCancelReasonMistake": "Vajutasin kogemata",
+  "surveyReasonPrice": "Hind tundus liiga kõrge"
 }

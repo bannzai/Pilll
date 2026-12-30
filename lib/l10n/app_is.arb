@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Ég er enn að velja á milli áskriftarleiða",
   "purchaseCancelReasonUndecided": "Ég hef ekki enn ákveðið hvort ég þurfi á því að halda",
   "purchaseCancelReasonPayment": "Greiðslumátinn sem ég vildi nota var ekki í boði",
-  "purchaseCancelReasonMistake": "Ýtti á fyrir mistök"
+  "purchaseCancelReasonMistake": "Ýtti á fyrir mistök",
+  "surveyReasonPrice": "Verðið virtist of hátt"
 }

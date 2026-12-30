@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "ਹਾਲੇ ਹੋਰ ਪਲਾਨਾਂ ਬਾਰੇ ਵੀ ਸੋਚ ਰਹੀ ਹਾਂ",
   "purchaseCancelReasonUndecided": "ਹਾਲੇ ਤੈਅ ਨਹੀਂ ਕੀਤਾ ਕਿ ਮੈਨੂੰ ਇਸਦੀ ਲੋੜ ਹੈ ਜਾਂ ਨਹੀਂ",
   "purchaseCancelReasonPayment": "ਮੇਰੀ ਪਸੰਦ ਦਾ ਭੁਗਤਾਨ ਤਰੀਕਾ ਉਪਲਬਧ ਨਹੀਂ ਸੀ",
-  "purchaseCancelReasonMistake": "ਗਲਤੀ ਨਾਲ ਦਬਾ ਦਿੱਤਾ"
+  "purchaseCancelReasonMistake": "ਗਲਤੀ ਨਾਲ ਦਬਾ ਦਿੱਤਾ",
+  "surveyReasonPrice": "ਕੀਮਤ ਬਹੁਤ ਜ਼ਿਆਦਾ ਲੱਗੀ"
 }

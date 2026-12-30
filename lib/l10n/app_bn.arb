@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "অন্য একটি প্ল্যানও বিবেচনা করছি",
   "purchaseCancelReasonUndecided": "এটি আমার দরকার কি না, এখনও ঠিক করিনি",
   "purchaseCancelReasonPayment": "আমার পছন্দের পেমেন্ট পদ্ধতি ছিল না",
-  "purchaseCancelReasonMistake": "ভুল করে চাপ দিয়েছি"
+  "purchaseCancelReasonMistake": "ভুল করে চাপ দিয়েছি",
+  "surveyReasonPrice": "দাম বেশি মনে হয়েছে"
 }

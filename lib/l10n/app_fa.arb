@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "هنوز بین طرح‌ها تصمیم نگرفته‌ام",
   "purchaseCancelReasonUndecided": "هنوز تصمیم نگرفته‌ام که به آن نیاز دارم یا نه",
   "purchaseCancelReasonPayment": "روش پرداخت دلخواهم در دسترس نبود",
-  "purchaseCancelReasonMistake": "اشتباهی روی آن زدم"
+  "purchaseCancelReasonMistake": "اشتباهی روی آن زدم",
+  "surveyReasonPrice": "قیمت به نظرم زیاد بود"
 }

@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "အခြားအစီအစဉ်များနှင့် နှိုင်းယှဉ်စဉ်းစားနေပါတယ်",
   "purchaseCancelReasonUndecided": "ဒါကို လိုအပ်မလားဆိုတာ မဆုံးဖြတ်ရသေးပါ",
   "purchaseCancelReasonPayment": "သုံးချင်တဲ့ ငွေပေးချေမှုနည်းလမ်း မရှိပါ",
-  "purchaseCancelReasonMistake": "မှားနှိပ်မိပါတယ်"
+  "purchaseCancelReasonMistake": "မှားနှိပ်မိပါတယ်",
+  "surveyReasonPrice": "ဈေးနှုန်းက မြင့်လွန်းတယ်လို့ ခံစားရပါတယ်"
 }

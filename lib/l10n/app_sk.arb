@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Ešte si vyberám medzi plánmi",
   "purchaseCancelReasonUndecided": "Ešte neviem, či tento plán potrebujem",
   "purchaseCancelReasonPayment": "Požadovaný spôsob platby nebol dostupný",
-  "purchaseCancelReasonMistake": "Stlačené omylom"
+  "purchaseCancelReasonMistake": "Stlačené omylom",
+  "surveyReasonPrice": "Cena sa zdala príliš vysoká"
 }

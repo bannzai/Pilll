@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "ខ្ញុំនៅកំពុងពិចារណារវាងគម្រោងផ្សេងៗ",
   "purchaseCancelReasonUndecided": "ខ្ញុំមិនទាន់សម្រេចថាត្រូវការវាឬអត់ទេ",
   "purchaseCancelReasonPayment": "វិធីបង់ប្រាក់ដែលខ្ញុំចង់ប្រើមិនមានទេ",
-  "purchaseCancelReasonMistake": "ចុចដោយច្រឡំ"
+  "purchaseCancelReasonMistake": "ចុចដោយច្រឡំ",
+  "surveyReasonPrice": "តម្លៃហាក់ដូចជាខ្ពស់ពេក"
 }

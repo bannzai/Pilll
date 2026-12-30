@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Дагы эле башка пландарды салыштырып жатам",
   "purchaseCancelReasonUndecided": "Бул мага керекпи же жокпу, азырынча чече элекмин",
   "purchaseCancelReasonPayment": "Мен каалаган төлөм ыкмасы жеткиликсиз болду",
-  "purchaseCancelReasonMistake": "Жаңылыш басып алдым"
+  "purchaseCancelReasonMistake": "Жаңылыш басып алдым",
+  "surveyReasonPrice": "Баасы өтө жогору сезилди"
 }

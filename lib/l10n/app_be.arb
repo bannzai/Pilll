@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Яшчэ выбіраю паміж планамі",
   "purchaseCancelReasonUndecided": "Яшчэ не вырашыла, ці патрэбны мне гэты план",
   "purchaseCancelReasonPayment": "Патрэбны мне спосаб аплаты быў недаступны",
-  "purchaseCancelReasonMistake": "Націснулі памылкова"
+  "purchaseCancelReasonMistake": "Націснулі памылкова",
+  "surveyReasonPrice": "Цана здалася занадта высокай"
 }

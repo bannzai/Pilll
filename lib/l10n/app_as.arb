@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "আন এটা প্লেনৰ সৈতে তুলনা কৰি চাই আছোঁ",
   "purchaseCancelReasonUndecided": "মোৰ প্ৰয়োজন হয় নে নাই, এতিয়াও সিদ্ধান্ত লোৱা নাই",
   "purchaseCancelReasonPayment": "মই বিচৰা পৰিশোধৰ পদ্ধতিটো উপলব্ধ নাছিল",
-  "purchaseCancelReasonMistake": "ভুলতে টিপি দিলোঁ"
+  "purchaseCancelReasonMistake": "ভুলতে টিপি দিলোঁ",
+  "surveyReasonPrice": "দাম বেছি যেন লাগিল"
 }

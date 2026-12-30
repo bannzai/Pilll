@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Ich bi no am Überlege, welä Plan ich näh",
   "purchaseCancelReasonUndecided": "Ich ha no nöd entschide, öb ich das bruuche",
   "purchaseCancelReasonPayment": "Mini gwünschti Zahligsart isch nöd verfüegbar gsi",
-  "purchaseCancelReasonMistake": "Us Verseh drufdruckt"
+  "purchaseCancelReasonMistake": "Us Verseh drufdruckt",
+  "surveyReasonPrice": "De Priis isch mer z’höch vorcho"
 }

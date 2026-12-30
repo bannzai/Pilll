@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Все още избирам между плановете",
   "purchaseCancelReasonUndecided": "Още не съм решила дали имам нужда от плана",
   "purchaseCancelReasonPayment": "Желаният от мен начин на плащане не беше наличен",
-  "purchaseCancelReasonMistake": "Натиснах по погрешка"
+  "purchaseCancelReasonMistake": "Натиснах по погрешка",
+  "surveyReasonPrice": "Цената ми се стори висока"
 }

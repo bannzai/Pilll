@@ -613,5 +613,6 @@
   "purchaseCancelReasonPlan": "Әлі де басқа жоспарларды қарастырып жүрмін",
   "purchaseCancelReasonUndecided": "Бұл жоспардың маған қажет екенін әлі шешкен жоқпын",
   "purchaseCancelReasonPayment": "Қалаған төлем әдісім қолжетімді болмады",
-  "purchaseCancelReasonMistake": "Байқамай бастым"
+  "purchaseCancelReasonMistake": "Байқамай бастым",
+  "surveyReasonPrice": "Бағасы тым жоғары болып көрінді"
 }
