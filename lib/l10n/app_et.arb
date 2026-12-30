@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta see pakett",
   "unsubscribeReasonNotUsing": "Ma ei kasutanud premium-funktsioone eriti palju",
   "unsubscribeReasonMissingFeature": "Soovitud funktsiooni polnud",
-  "unsubscribeReasonHardToUse": "Oli raske aru saada, kuidas rakendust kasutada"
+  "unsubscribeReasonHardToUse": "Oli raske aru saada, kuidas rakendust kasutada",
+  "unsubscribeReasonUseLess": "Kasutan rakendust harvem"
 }

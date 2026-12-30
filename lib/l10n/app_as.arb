@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "এই প্লেনটো কিনক",
   "unsubscribeReasonNotUsing": "প্ৰিমিয়াম সুবিধাবোৰ বেছিকৈ ব্যৱহাৰ কৰা নাছিলোঁ",
   "unsubscribeReasonMissingFeature": "মই বিচৰা সুবিধাটো নাছিল",
-  "unsubscribeReasonHardToUse": "কেনেকৈ ব্যৱহাৰ কৰিব লাগে বুজিবলৈ অসুবিধা হৈছিল"
+  "unsubscribeReasonHardToUse": "কেনেকৈ ব্যৱহাৰ কৰিব লাগে বুজিবলৈ অসুবিধা হৈছিল",
+  "unsubscribeReasonUseLess": "এপটো আগতকৈ কম ব্যৱহাৰ কৰোঁ"
 }

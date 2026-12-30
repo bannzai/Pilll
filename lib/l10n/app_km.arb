@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ទិញគម្រោងនេះ",
   "unsubscribeReasonNotUsing": "ខ្ញុំមិនសូវបានប្រើមុខងារព្រីមៀមទេ",
   "unsubscribeReasonMissingFeature": "មិនមានមុខងារដែលខ្ញុំចង់បាន",
-  "unsubscribeReasonHardToUse": "ពិបាកយល់ពីរបៀបប្រើកម្មវិធី"
+  "unsubscribeReasonHardToUse": "ពិបាកយល់ពីរបៀបប្រើកម្មវិធី",
+  "unsubscribeReasonUseLess": "ខ្ញុំប្រើកម្មវិធីនេះតិចជាងមុន"
 }

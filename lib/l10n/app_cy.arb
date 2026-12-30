@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Prynu'r cynllun hwn",
   "unsubscribeReasonNotUsing": "Doeddwn i ddim yn defnyddio nodweddion premiwm yn aml",
   "unsubscribeReasonMissingFeature": "Doedd y nodwedd roeddwn i ei heisiau ddim ar gael",
-  "unsubscribeReasonHardToUse": "Roedd hi'n anodd deall sut i'w ddefnyddio"
+  "unsubscribeReasonHardToUse": "Roedd hi'n anodd deall sut i'w ddefnyddio",
+  "unsubscribeReasonUseLess": "Rwy'n defnyddio'r ap yn llai aml"
 }

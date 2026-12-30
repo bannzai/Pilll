@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "یہ پلان خریدیں",
   "unsubscribeReasonNotUsing": "پریمیم خصوصیات زیادہ استعمال نہیں کیں",
   "unsubscribeReasonMissingFeature": "میری مطلوبہ سہولت موجود نہیں تھی",
-  "unsubscribeReasonHardToUse": "ایپ استعمال کرنے کا طریقہ سمجھنا مشکل تھا"
+  "unsubscribeReasonHardToUse": "ایپ استعمال کرنے کا طریقہ سمجھنا مشکل تھا",
+  "unsubscribeReasonUseLess": "اب ایپ کا استعمال کم ہے"
 }

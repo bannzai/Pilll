@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Энэ багцыг худалдаж авна уу",
   "unsubscribeReasonNotUsing": "премиум боломжуудыг төдийлөн ашиглаагүй",
   "unsubscribeReasonMissingFeature": "Миний хүссэн боломж байгаагүй",
-  "unsubscribeReasonHardToUse": "Аппыг хэрхэн ашиглахыг ойлгоход хэцүү байсан"
+  "unsubscribeReasonHardToUse": "Аппыг хэрхэн ашиглахыг ойлгоход хэцүү байсан",
+  "unsubscribeReasonUseLess": "Аппыг ашиглах нь багассан"
 }

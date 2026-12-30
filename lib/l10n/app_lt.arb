@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Įsigykite šį planą",
   "unsubscribeReasonNotUsing": "Premium funkcijomis naudojau nedaug",
   "unsubscribeReasonMissingFeature": "Nebuvo norimos funkcijos",
-  "unsubscribeReasonHardToUse": "Buvo sunku suprasti, kaip naudotis programėle"
+  "unsubscribeReasonHardToUse": "Buvo sunku suprasti, kaip naudotis programėle",
+  "unsubscribeReasonUseLess": "Programėlę naudoju rečiau"
 }

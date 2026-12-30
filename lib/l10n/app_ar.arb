@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "شراء هذه الخطة",
   "unsubscribeReasonNotUsing": "لم أستخدم ميزات بريميوم كثيرًا",
   "unsubscribeReasonMissingFeature": "لم أجد الميزة التي أردتها",
-  "unsubscribeReasonHardToUse": "كان من الصعب فهم طريقة الاستخدام"
+  "unsubscribeReasonHardToUse": "كان من الصعب فهم طريقة الاستخدام",
+  "unsubscribeReasonUseLess": "أستخدم التطبيق أقل"
 }

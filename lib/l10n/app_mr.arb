@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "हा प्लॅन खरेदी करा",
   "unsubscribeReasonNotUsing": "प्रीमियम सुविधा फारशा वापरल्या नाहीत",
   "unsubscribeReasonMissingFeature": "मला हवे असलेले वैशिष्ट्य नव्हते",
-  "unsubscribeReasonHardToUse": "अ‍ॅप कसे वापरायचे हे समजणे कठीण होते"
+  "unsubscribeReasonHardToUse": "अ‍ॅप कसे वापरायचे हे समजणे कठीण होते",
+  "unsubscribeReasonUseLess": "आता ॲप कमी वापरते"
 }

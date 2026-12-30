@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "මෙම සැලසුම මිලදී ගන්න",
   "unsubscribeReasonNotUsing": "ප්‍රීමියම් විශේෂාංග වැඩිය භාවිත කළේ නැහැ",
   "unsubscribeReasonMissingFeature": "මට අවශ්‍ය පහසුකම තිබුණේ නැහැ",
-  "unsubscribeReasonHardToUse": "යෙදුම භාවිත කරන ආකාරය තේරුම් ගැනීම අපහසු වුණා"
+  "unsubscribeReasonHardToUse": "යෙදුම භාවිත කරන ආකාරය තේරුම් ගැනීම අපහසු වුණා",
+  "unsubscribeReasonUseLess": "දැන් යෙදුම භාවිත කරන්නේ අඩුවෙන්"
 }

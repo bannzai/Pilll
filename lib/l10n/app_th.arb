@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ซื้อแพ็กเกจนี้",
   "unsubscribeReasonNotUsing": "ไม่ค่อยได้ใช้ฟีเจอร์พรีเมียม",
   "unsubscribeReasonMissingFeature": "ไม่มีฟีเจอร์ที่ต้องการ",
-  "unsubscribeReasonHardToUse": "เข้าใจวิธีใช้แอปได้ยาก"
+  "unsubscribeReasonHardToUse": "เข้าใจวิธีใช้แอปได้ยาก",
+  "unsubscribeReasonUseLess": "ใช้แอปน้อยลง"
 }

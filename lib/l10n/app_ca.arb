@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Compra aquest pla",
   "unsubscribeReasonNotUsing": "No he fet gaire servir les funcions Premium",
   "unsubscribeReasonMissingFeature": "No hi havia la funció que volia",
-  "unsubscribeReasonHardToUse": "Costava entendre com es feia servir"
+  "unsubscribeReasonHardToUse": "Costava entendre com es feia servir",
+  "unsubscribeReasonUseLess": "Faig servir menys l'aplicació"
 }

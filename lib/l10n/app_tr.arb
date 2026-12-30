@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı satın alın",
   "unsubscribeReasonNotUsing": "Premium özelliklerini pek kullanmadım",
   "unsubscribeReasonMissingFeature": "İstediğim özellik yoktu",
-  "unsubscribeReasonHardToUse": "Uygulamanın nasıl kullanılacağını anlamak zordu"
+  "unsubscribeReasonHardToUse": "Uygulamanın nasıl kullanılacağını anlamak zordu",
+  "unsubscribeReasonUseLess": "Uygulamayı daha seyrek kullanıyorum"
 }

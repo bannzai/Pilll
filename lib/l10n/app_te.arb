@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ఈ ప్లాన్‌ను కొనుగోలు చేయండి",
   "unsubscribeReasonNotUsing": "ప్రీమియం ఫీచర్లను ఎక్కువగా ఉపయోగించలేదు",
   "unsubscribeReasonMissingFeature": "నాకు కావాల్సిన ఫీచర్ లేదు",
-  "unsubscribeReasonHardToUse": "యాప్‌ను ఎలా ఉపయోగించాలో అర్థం చేసుకోవడం కష్టంగా అనిపించింది"
+  "unsubscribeReasonHardToUse": "యాప్‌ను ఎలా ఉపయోగించాలో అర్థం చేసుకోవడం కష్టంగా అనిపించింది",
+  "unsubscribeReasonUseLess": "యాప్‌ను ఉపయోగించడం తగ్గింది"
 }

@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Осы жоспарды сатып алыңыз",
   "unsubscribeReasonNotUsing": "премиум мүмкіндіктерін көп пайдаланбадым",
   "unsubscribeReasonMissingFeature": "Қажетті функция болмады",
-  "unsubscribeReasonHardToUse": "Қолданбаны қалай пайдалану керегін түсіну қиын болды"
+  "unsubscribeReasonHardToUse": "Қолданбаны қалай пайдалану керегін түсіну қиын болды",
+  "unsubscribeReasonUseLess": "Қолданбаны сирек қолданатын болдым"
 }

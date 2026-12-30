@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете го овој план",
   "unsubscribeReasonNotUsing": "Не ги користев многу премиум функциите",
   "unsubscribeReasonMissingFeature": "Ја немаше функцијата што ја сакав",
-  "unsubscribeReasonHardToUse": "Беше тешко да се разбере како се користи апликацијата"
+  "unsubscribeReasonHardToUse": "Беше тешко да се разбере како се користи апликацијата",
+  "unsubscribeReasonUseLess": "Поретко ја користам апликацијата"
 }

@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bilhin ang planong ito",
   "unsubscribeReasonNotUsing": "Hindi ko gaanong nagamit ang mga feature ng Premium",
   "unsubscribeReasonMissingFeature": "Wala ang feature na gusto ko",
-  "unsubscribeReasonHardToUse": "Mahirap unawain kung paano gamitin ang app"
+  "unsubscribeReasonHardToUse": "Mahirap unawain kung paano gamitin ang app",
+  "unsubscribeReasonUseLess": "Mas madalang ko nang gamitin ang app"
 }

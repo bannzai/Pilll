@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ഈ പ്ലാൻ വാങ്ങൂ",
   "unsubscribeReasonNotUsing": "പ്രീമിയ ഫീച്ചറുകൾ അധികം ഉപയോഗിച്ചില്ല",
   "unsubscribeReasonMissingFeature": "എനിക്ക് വേണ്ട ഫീച്ചർ ഉണ്ടായിരുന്നില്ല",
-  "unsubscribeReasonHardToUse": "ആപ്പ് എങ്ങനെ ഉപയോഗിക്കണമെന്ന് മനസ്സിലാക്കാൻ ബുദ്ധിമുട്ടായിരുന്നു"
+  "unsubscribeReasonHardToUse": "ആപ്പ് എങ്ങനെ ഉപയോഗിക്കണമെന്ന് മനസ്സിലാക്കാൻ ബുദ്ധിമുട്ടായിരുന്നു",
+  "unsubscribeReasonUseLess": "ആപ്പ് ഉപയോഗിക്കുന്നത് കുറഞ്ഞു"
 }

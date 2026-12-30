@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "רכישת התוכנית הזו",
   "unsubscribeReasonNotUsing": "לא השתמשתי הרבה בתכונות פרימיום",
   "unsubscribeReasonMissingFeature": "האפשרות שרציתי לא הייתה זמינה",
-  "unsubscribeReasonHardToUse": "היה קשה להבין איך להשתמש באפליקציה"
+  "unsubscribeReasonHardToUse": "היה קשה להבין איך להשתמש באפליקציה",
+  "unsubscribeReasonUseLess": "השימוש שלי באפליקציה פחת"
 }

@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Mua gói này",
   "unsubscribeReasonNotUsing": "Tôi ít sử dụng các tính năng Premium",
   "unsubscribeReasonMissingFeature": "Không có tính năng tôi muốn",
-  "unsubscribeReasonHardToUse": "Khó hiểu cách sử dụng ứng dụng"
+  "unsubscribeReasonHardToUse": "Khó hiểu cách sử dụng ứng dụng",
+  "unsubscribeReasonUseLess": "Tôi ít dùng ứng dụng hơn"
 }

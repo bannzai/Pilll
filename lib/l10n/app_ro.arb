@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Cumpără acest plan",
   "unsubscribeReasonNotUsing": "Nu am folosit prea mult funcțiile premium",
   "unsubscribeReasonMissingFeature": "Lipsește funcția pe care o doream",
-  "unsubscribeReasonHardToUse": "Era greu de înțeles cum se folosește aplicația"
+  "unsubscribeReasonHardToUse": "Era greu de înțeles cum se folosește aplicația",
+  "unsubscribeReasonUseLess": "Folosesc aplicația mai rar"
 }

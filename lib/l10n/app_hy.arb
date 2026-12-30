@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Գնեք այս պլանը",
   "unsubscribeReasonNotUsing": "Շատ չեմ օգտվել պրեմիում հնարավորություններից",
   "unsubscribeReasonMissingFeature": "Իմ ուզած գործառույթը չկար",
-  "unsubscribeReasonHardToUse": "Դժվար էր հասկանալ, թե ինչպես օգտագործել հավելվածը"
+  "unsubscribeReasonHardToUse": "Դժվար էր հասկանալ, թե ինչպես օգտագործել հավելվածը",
+  "unsubscribeReasonUseLess": "Հավելվածից ավելի հազվադեպ եմ օգտվում"
 }

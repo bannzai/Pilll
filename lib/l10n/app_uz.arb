@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu rejani sotib oling",
   "unsubscribeReasonNotUsing": "Premium imkoniyatlaridan ko‘p foydalanmadim",
   "unsubscribeReasonMissingFeature": "Men xohlagan funksiya yoʻq edi",
-  "unsubscribeReasonHardToUse": "Ilovadan qanday foydalanishni tushunish qiyin edi"
+  "unsubscribeReasonHardToUse": "Ilovadan qanday foydalanishni tushunish qiyin edi",
+  "unsubscribeReasonUseLess": "Ilovadan kamroq foydalanaman"
 }

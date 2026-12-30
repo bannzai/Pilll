@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Dä Plan chaufe",
   "unsubscribeReasonNotUsing": "Ich ha d Premium-Funktione nöd vil bruucht",
   "unsubscribeReasonMissingFeature": "D Funktion, won i ha welle, hät gfählt",
-  "unsubscribeReasonHardToUse": "Es isch schwierig gsi, z'verstah, wie mer d'App bruucht"
+  "unsubscribeReasonHardToUse": "Es isch schwierig gsi, z'verstah, wie mer d'App bruucht",
+  "unsubscribeReasonUseLess": "Ich bruuche d App sältener"
 }

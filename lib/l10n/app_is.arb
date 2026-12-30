@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kaupa þessa áskrift",
   "unsubscribeReasonNotUsing": "Ég notaði Premium-eiginleikana lítið",
   "unsubscribeReasonMissingFeature": "Eiginleikinn sem ég vildi var ekki í boði",
-  "unsubscribeReasonHardToUse": "Það var erfitt að átta sig á hvernig ætti að nota appið"
+  "unsubscribeReasonHardToUse": "Það var erfitt að átta sig á hvernig ætti að nota appið",
+  "unsubscribeReasonUseLess": "Ég nota appið sjaldnar"
 }

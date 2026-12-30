@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ಈ ಯೋಜನೆಯನ್ನು ಖರೀದಿಸಿ",
   "unsubscribeReasonNotUsing": "ಪ್ರೀಮಿಯಂ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಹೆಚ್ಚು ಬಳಸಲಿಲ್ಲ",
   "unsubscribeReasonMissingFeature": "ನನಗೆ ಬೇಕಿದ್ದ ಸೌಲಭ್ಯ ಇರಲಿಲ್ಲ",
-  "unsubscribeReasonHardToUse": "ಆ್ಯಪ್ ಬಳಸುವ ವಿಧಾನವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು ಕಷ್ಟವಾಗಿತ್ತು"
+  "unsubscribeReasonHardToUse": "ಆ್ಯಪ್ ಬಳಸುವ ವಿಧಾನವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು ಕಷ್ಟವಾಗಿತ್ತು",
+  "unsubscribeReasonUseLess": "ಆ್ಯಪ್ ಅನ್ನು ಈಗ ಕಡಿಮೆ ಬಳಸುತ್ತೇನೆ"
 }

@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Vásárold meg ezt a csomagot",
   "unsubscribeReasonNotUsing": "Nem sokat használtam a prémium funkciókat",
   "unsubscribeReasonMissingFeature": "Hiányzott a kívánt funkció",
-  "unsubscribeReasonHardToUse": "Nehéz volt megérteni az alkalmazás használatát"
+  "unsubscribeReasonHardToUse": "Nehéz volt megérteni az alkalmazás használatát",
+  "unsubscribeReasonUseLess": "Ritkábban használom az alkalmazást"
 }

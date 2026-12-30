@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა",
   "unsubscribeReasonNotUsing": "პრემიუმ ფუნქციებს ხშირად არ ვიყენებდი",
   "unsubscribeReasonMissingFeature": "სასურველი ფუნქცია არ იყო",
-  "unsubscribeReasonHardToUse": "რთული იყო იმის გაგება, როგორ გამოგეყენებინათ აპი"
+  "unsubscribeReasonHardToUse": "რთული იყო იმის გაგება, როგორ გამოგეყენებინათ აპი",
+  "unsubscribeReasonUseLess": "აპს უფრო იშვიათად ვიყენებ"
 }

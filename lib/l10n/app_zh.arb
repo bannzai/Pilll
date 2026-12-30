@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "购买此套餐",
   "unsubscribeReasonNotUsing": "不太常用高级功能",
   "unsubscribeReasonMissingFeature": "没有我想要的功能",
-  "unsubscribeReasonHardToUse": "应用的使用方法不太容易理解"
+  "unsubscribeReasonHardToUse": "应用的使用方法不太容易理解",
+  "unsubscribeReasonUseLess": "使用这款应用的次数减少了"
 }

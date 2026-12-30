@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Αγοράστε αυτό το πλάνο",
   "unsubscribeReasonNotUsing": "Δεν χρησιμοποίησα πολύ τις λειτουργίες Premium",
   "unsubscribeReasonMissingFeature": "Δεν υπήρχε η λειτουργία που ήθελα",
-  "unsubscribeReasonHardToUse": "Ήταν δύσκολο να καταλάβετε πώς χρησιμοποιείται"
+  "unsubscribeReasonHardToUse": "Ήταν δύσκολο να καταλάβετε πώς χρησιμοποιείται",
+  "unsubscribeReasonUseLess": "Χρησιμοποιώ την εφαρμογή λιγότερο συχνά"
 }

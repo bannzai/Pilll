@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Nunua mpango huu",
   "unsubscribeReasonNotUsing": "Sikutumia sana vipengele vya Premium",
   "unsubscribeReasonMissingFeature": "Kipengele nilichotaka hakikuwepo",
-  "unsubscribeReasonHardToUse": "Ilikuwa vigumu kuelewa jinsi ya kutumia programu"
+  "unsubscribeReasonHardToUse": "Ilikuwa vigumu kuelewa jinsi ya kutumia programu",
+  "unsubscribeReasonUseLess": "Ninatumia programu mara chache zaidi"
 }

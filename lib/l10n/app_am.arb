@@ -620,5 +620,6 @@
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ይህን ዕቅድ ይግዙ",
   "unsubscribeReasonNotUsing": "የፕሪሚየም ባህሪያትን ብዙ አልተጠቀምኩም",
   "unsubscribeReasonMissingFeature": "የፈለግሁት ባህሪ አልነበረም",
-  "unsubscribeReasonHardToUse": "አጠቃቀሙን መረዳት አስቸጋሪ ነበር"
+  "unsubscribeReasonHardToUse": "አጠቃቀሙን መረዳት አስቸጋሪ ነበር",
+  "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል"
 }
