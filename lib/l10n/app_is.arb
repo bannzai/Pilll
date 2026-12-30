@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Það var erfitt að átta sig á hvernig ætti að nota appið",
   "unsubscribeReasonUseLess": "Ég nota appið sjaldnar",
   "unsubscribeSurveyGuidanceGeneral": "Ef þú heldur áfram með Premium geturðu áfram skráð í inntökuskrá úr tilkynningum og bætt pilluspjöldum sjálfkrafa við.",
-  "unsubscribeSurveyGuidanceNotUsing": "Með flýtiskráningu geturðu skráð töku pillunnar beint úr tilkynningu án þess að opna appið."
+  "unsubscribeSurveyGuidanceNotUsing": "Með flýtiskráningu geturðu skráð töku pillunnar beint úr tilkynningu án þess að opna appið.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Með Premium geturðu líka breytt texta áminninga og séð dagsetningar á pilluspjaldinu."
 }

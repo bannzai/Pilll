@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "अ‍ॅप कसे वापरायचे हे समजणे कठीण होते",
   "unsubscribeReasonUseLess": "आता ॲप कमी वापरते",
   "unsubscribeSurveyGuidanceGeneral": "प्रीमियम सुरू ठेवल्यास, तुम्ही सूचनांमधून सेवन नोंद करू शकता आणि पिल शीट आपोआप जोडण्याची सुविधा वापरत राहू शकता.",
-  "unsubscribeSurveyGuidanceNotUsing": "झटपट नोंदीमुळे तुम्ही ॲप न उघडता सूचनेतून गोळी घेतल्याची नोंद करू शकता."
+  "unsubscribeSurveyGuidanceNotUsing": "झटपट नोंदीमुळे तुम्ही ॲप न उघडता सूचनेतून गोळी घेतल्याची नोंद करू शकता.",
+  "unsubscribeSurveyGuidanceMissingFeature": "प्रीमियममध्ये तुम्ही रिमाइंडर सूचनांचा मजकूर बदलू शकता आणि पिल शीटवर तारखाही पाहू शकता."
 }

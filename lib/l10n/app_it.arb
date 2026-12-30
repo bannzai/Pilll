@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Era difficile capire come usare l'app",
   "unsubscribeReasonUseLess": "Uso l’app meno spesso",
   "unsubscribeSurveyGuidanceGeneral": "Se continui con Premium, potrai ancora aggiungere voci al registro delle assunzioni dalle notifiche e aggiungere automaticamente i blister.",
-  "unsubscribeSurveyGuidanceNotUsing": "Con la registrazione rapida puoi registrare l'assunzione della pillola dalla notifica, senza aprire l'app."
+  "unsubscribeSurveyGuidanceNotUsing": "Con la registrazione rapida puoi registrare l'assunzione della pillola dalla notifica, senza aprire l'app.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Con Premium puoi anche cambiare il testo delle notifiche dei promemoria e vedere le date sul blister."
 }

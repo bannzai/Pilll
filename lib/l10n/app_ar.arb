@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "كان من الصعب فهم طريقة الاستخدام",
   "unsubscribeReasonUseLess": "أستخدم التطبيق أقل",
   "unsubscribeSurveyGuidanceGeneral": "إذا واصلتِ اشتراك بريميوم، يمكنكِ الاستمرار في استخدام تسجيل تناول الحبوب من الإشعارات وإضافة شريط الحبوب تلقائيًا.",
-  "unsubscribeSurveyGuidanceNotUsing": "باستخدام التسجيل السريع، يمكنكِ تسجيل تناول الحبة من الإشعار دون فتح التطبيق."
+  "unsubscribeSurveyGuidanceNotUsing": "باستخدام التسجيل السريع، يمكنكِ تسجيل تناول الحبة من الإشعار دون فتح التطبيق.",
+  "unsubscribeSurveyGuidanceMissingFeature": "مع بريميوم، يمكنكِ أيضًا تغيير نص إشعارات التذكير وعرض التواريخ على شريط الحبوب."
 }

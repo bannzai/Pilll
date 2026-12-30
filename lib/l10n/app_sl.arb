@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Težko je bilo razumeti, kako uporabljati aplikacijo",
   "unsubscribeReasonUseLess": "Aplikacijo uporabljam redkeje",
   "unsubscribeSurveyGuidanceGeneral": "Če nadaljujete s Premium, lahko še naprej uporabljate beleženje jemanja iz obvestil in samodejno dodajanje ploščic.",
-  "unsubscribeSurveyGuidanceNotUsing": "S hitrim vnosom lahko jemanje tabletke zabeležite neposredno iz obvestila, ne da bi odprli aplikacijo."
+  "unsubscribeSurveyGuidanceNotUsing": "S hitrim vnosom lahko jemanje tabletke zabeležite neposredno iz obvestila, ne da bi odprli aplikacijo.",
+  "unsubscribeSurveyGuidanceMissingFeature": "S Premium lahko spremenite tudi besedilo obvestil opomnika in vidite datume na ploščici."
 }

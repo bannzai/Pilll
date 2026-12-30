@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Era greu de înțeles cum se folosește aplicația",
   "unsubscribeReasonUseLess": "Folosesc aplicația mai rar",
   "unsubscribeSurveyGuidanceGeneral": "Dacă păstrezi premium, poți folosi în continuare înregistrarea administrării din notificări și adăugarea automată a unui blister.",
-  "unsubscribeSurveyGuidanceNotUsing": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația."
+  "unsubscribeSurveyGuidanceNotUsing": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Cu premium poți schimba și textul notificărilor pentru memento și poți vedea datele pe blister."
 }

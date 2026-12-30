@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Bekunzima ukuqonda indlela yokusebenzisa uhlelo lokusebenza",
   "unsubscribeReasonUseLess": "Sengisebenzisa uhlelo lokusebenza kancane",
   "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-i-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
-  "unsubscribeSurveyGuidanceNotUsing": "Ngokurekhoda ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza."
+  "unsubscribeSurveyGuidanceNotUsing": "Ngokurekhoda ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Nge-i-Premium, ungashintsha nombhalo wezaziso zekhumbuzo futhi ubone nezinsuku kushidi lamaphilisi."
 }

@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "It was hard to understand how to use the app",
   "unsubscribeReasonUseLess": "I use the app less often",
   "unsubscribeSurveyGuidanceGeneral": "If you keep Premium, you can continue using the pill log from notifications and automatic pill pack additions.",
-  "unsubscribeSurveyGuidanceNotUsing": "With Quick record, you can log taking your pill from the notification without opening the app."
+  "unsubscribeSurveyGuidanceNotUsing": "With Quick record, you can log taking your pill from the notification without opening the app.",
+  "unsubscribeSurveyGuidanceMissingFeature": "With Premium, you can also change reminder notification text and show dates on your pill pack."
 }

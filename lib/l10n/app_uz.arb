@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Ilovadan qanday foydalanishni tushunish qiyin edi",
   "unsubscribeReasonUseLess": "Ilovadan kamroq foydalanaman",
   "unsubscribeSurveyGuidanceGeneral": "Premium xizmatini davom ettirsangiz, bildirishnomalar orqali tabletka qabul qilish qaydlarini kiritish va tabletka blister qadoqlarini avtomatik qoʻshish imkoniyatlaridan foydalanishda davom etishingiz mumkin.",
-  "unsubscribeSurveyGuidanceNotUsing": "Tezkor qayd orqali ilovani ochmasdan, bildirishnomadan tabletka qabul qilganingizni qayd etishingiz mumkin."
+  "unsubscribeSurveyGuidanceNotUsing": "Tezkor qayd orqali ilovani ochmasdan, bildirishnomadan tabletka qabul qilganingizni qayd etishingiz mumkin.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Premium bilan eslatma bildirishnomalari matnini oʻzgartirishingiz va tabletka blister ustidagi sanalarni ham koʻrishingiz mumkin."
 }

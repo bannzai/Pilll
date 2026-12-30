@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Bilo je teško razumjeti kako se aplikacija koristi",
   "unsubscribeReasonUseLess": "Rjeđe koristim aplikaciju",
   "unsubscribeSurveyGuidanceGeneral": "Ako nastavite koristiti Premium, i dalje možete unositi zapise u evidencija uzimanja putem obavijesti i automatski dodavati blister.",
-  "unsubscribeSurveyGuidanceNotUsing": "Uz brzo bilježenje možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije."
+  "unsubscribeSurveyGuidanceNotUsing": "Uz brzo bilježenje možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Uz Premium možete promijeniti tekst obavijesti podsjetnika i prikazati datume na blisteru."
 }

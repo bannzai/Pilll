@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Sovelluksen käyttöä oli vaikea ymmärtää",
   "unsubscribeReasonUseLess": "Käytän sovellusta harvemmin",
   "unsubscribeSurveyGuidanceGeneral": "Kun jatkat Premiumin käyttöä, voit edelleen tehdä merkintöjä pillerilokiin ilmoituksista ja lisätä pilleriliuskoja automaattisesti.",
-  "unsubscribeSurveyGuidanceNotUsing": "Pikakirjauksella voit merkitä pillerin otetuksi suoraan ilmoituksesta avaamatta sovellusta."
+  "unsubscribeSurveyGuidanceNotUsing": "Pikakirjauksella voit merkitä pillerin otetuksi suoraan ilmoituksesta avaamatta sovellusta.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Premiumilla voit myös muuttaa muistutusilmoitusten tekstiä ja nähdä päivämäärät pilleriliuskassa."
 }

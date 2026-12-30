@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Det var vanskelig å forstå hvordan appen brukes",
   "unsubscribeReasonUseLess": "Jeg bruker appen sjeldnere",
   "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsetter med premium, kan du fortsatt bruke pillelogg fra varsler og automatisk legge til pillebrett.",
-  "unsubscribeSurveyGuidanceNotUsing": "Med hurtigregistrering kan du registrere at du har tatt p-pillen direkte fra varselet, uten å åpne appen."
+  "unsubscribeSurveyGuidanceNotUsing": "Med hurtigregistrering kan du registrere at du har tatt p-pillen direkte fra varselet, uten å åpne appen.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Med premium kan du også endre teksten i påminnelsesvarsler og se datoer på pillebrettet."
 }

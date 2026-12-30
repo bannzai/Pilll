@@ -623,5 +623,6 @@
   "unsubscribeReasonHardToUse": "Oli raske aru saada, kuidas rakendust kasutada",
   "unsubscribeReasonUseLess": "Kasutan rakendust harvem",
   "unsubscribeSurveyGuidanceGeneral": "Kui jätkad premiumi kasutamist, saad endiselt luua võtmiskirje teavituse kaudu ja lisada pillilehti automaatselt.",
-  "unsubscribeSurveyGuidanceNotUsing": "Kiirkirjega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata."
+  "unsubscribeSurveyGuidanceNotUsing": "Kiirkirjega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Premiumiga saad muuta ka meeldetuletuse teavituste teksti ja näha kuupäevi pillilehel."
 }
