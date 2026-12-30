@@ -610,7 +610,7 @@
   "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الحبوب التي تسبق الرقم المختار على أنها تم تناولها.",
   "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير",
   "purchaseCancelSurveyTitle": "ما سبب عدولكِ عن الشراء؟",
-  "purchaseCancelReasonPlan": "ما زلتِ محتارة بين الخطط",
+  "purchaseCancelReasonPlan": "ما زلت محتارة بين الخطط",
   "purchaseCancelReasonUndecided": "لم أقرر بعد إن كنت بحاجة إليها",
   "purchaseCancelReasonPayment": "طريقة الدفع التي أردتها لم تكن متاحة",
   "purchaseCancelReasonMistake": "ضغطت عليه بالخطأ",

@@ -613,10 +613,10 @@
   "purchaseCancelReasonPlan": "ჯერ კიდევ ვარჩევ სხვადასხვა გეგმას",
   "purchaseCancelReasonUndecided": "ჯერ არ გადამიწყვეტია, მჭირდება თუ არა",
   "purchaseCancelReasonPayment": "ჩემთვის სასურველი გადახდის მეთოდი ხელმისაწვდომი არ იყო",
-  "purchaseCancelReasonMistake": "შეცდომით დააჭირეთ",
+  "purchaseCancelReasonMistake": "შეცდომით დავაჭირე",
   "surveyReasonPrice": "ფასი ზედმეტად მაღალი მომეჩვენა",
   "purchaseCancelSurveyAnnualPlanSuggestion": "შეგიძლიათ წლიური გეგმიც აირჩიოთ",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ თვიური გეგმაც აირჩიოთ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა",
   "unsubscribeSurveyTitle": "რატომ გამორთეთ ავტომატური განახლება?",
   "unsubscribeReasonNotUsing": "პრემიუმ ფუნქციებს ხშირად არ ვიყენებდი",
@@ -626,7 +626,7 @@
   "unsubscribeSurveyGuidanceGeneral": "თუ პრემიუმს გააგრძელებთ, კვლავ შეძლებთ შეტყობინებებიდან მიღების ჩანაწერის შექმნას და აბების ბლისტერის ავტომატურად დამატებას.",
   "unsubscribeSurveyGuidanceNotUsing": "სწრაფი ჩანაწერით შეგიძლიათ აბის მიღება შეტყობინებიდანვე აღრიცხოთ, აპის გახსნის გარეშე.",
   "unsubscribeSurveyGuidanceMissingFeature": "პრემიუმით შეგიძლიათ შეცვალოთ შეხსენების შეტყობინებების ტექსტი და აბების ბლისტერზე თარიღებიც ნახოთ.",
-  "unsubscribeSurveyGuidanceHardToUse": "თუ ჩართავთ აბების ბლისტერ ჯგუფების ავტომატურ დამატებას, მიმდინარე ბლისტერის დასრულების შემდეგ ახალი აბების ბლისტერ ავტომატურად დაემატება.",
+  "unsubscribeSurveyGuidanceHardToUse": "თუ ჩართავთ აბების ბლისტერების ჯგუფების ავტომატურ დამატებას, მიმდინარე ბლისტერის დასრულების შემდეგ ახალი ბლისტერი ავტომატურად დაემატება.",
   "unsubscribeSurveyResumeGuide": "ავტომატური განახლების ხელახლა ჩართვა შეგიძლიათ მაღაზიის გამოწერების მართვის გვერდიდან.",
   "unsubscribeSurveyOpenManagement": "გამოწერის მართვის გახსნა"
 }

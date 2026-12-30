@@ -613,7 +613,7 @@
   "purchaseCancelReasonPlan": "Դեռ ընտրում եմ տարբեր պլանների միջև",
   "purchaseCancelReasonUndecided": "Դեռ չեմ որոշել՝ արդյոք դա ինձ պետք է",
   "purchaseCancelReasonPayment": "Իմ նախընտրած վճարման եղանակը հասանելի չէր",
-  "purchaseCancelReasonMistake": "Սխալմամբ սեղմել եք",
+  "purchaseCancelReasonMistake": "Սխալմամբ սեղմեցի",
   "surveyReasonPrice": "Գինը չափազանց բարձր թվաց",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Դուք կարող եք ընտրել նաև տարեկան պլանը",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Դուք կարող եք ընտրել նաև ամսական պլանը",
