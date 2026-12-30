@@ -4,6 +4,7 @@ import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/error_log.dart';
+import 'package:pilll/utils/platform/platform.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
@@ -30,6 +31,19 @@ final premiumEntitlementInfoProvider = FutureProvider.autoDispose<EntitlementInf
     rethrow;
   }
 });
+
+/// 契約したストアの、定期購入の管理画面の URL を返す。別の OS で契約した人にも、契約した側のストアの画面を返す
+/// (出典: purchases_flutter の CustomerInfo.managementURL の説明
+/// https://github.com/RevenueCat/purchases-flutter/blob/main/lib/models/customer_info_wrapper.dart )。
+/// 取得できない時は、今の端末のストアの管理画面を返す。
+Future<String> fetchSubscriptionManagementURL() async {
+  try {
+    return (await Purchases.getCustomerInfo()).managementURL ?? subscriptionManagementURL;
+  } catch (e, stack) {
+    errorLogger.recordError(e, stack);
+    return subscriptionManagementURL;
+  }
+}
 
 /// 自動更新を止めた理由を聞く対象の entitlement を返す。聞かない時は null。
 ///

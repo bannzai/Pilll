@@ -1,11 +1,12 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart' hide Fake;
 import 'package:mockito/mockito.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 /// テスト用のプランに共通の、表示元の offering
-const _presentedOfferingContext =
-    PresentedOfferingContext('offering', null, null);
+const _presentedOfferingContext = PresentedOfferingContext('offering', null, null);
 
 /// テスト用の月額プラン
 const monthlyPackage = Package(
@@ -50,4 +51,27 @@ class FakePurchase extends Fake implements Purchase {
     }
     throw result;
   }
+}
+
+/// purchases_flutter の platform channel が getCustomerInfo で返す値。entitlements と managementURL 以外は判定に使わない値
+Map<String, dynamic> customerInfoJSON({required Map<String, dynamic> entitlements, required String? managementURL}) => {
+      'entitlements': {'all': entitlements, 'active': <String, dynamic>{}, 'verification': 'NOT_REQUESTED'},
+      'allPurchaseDates': <String, dynamic>{},
+      'activeSubscriptions': <String>[],
+      'allPurchasedProductIdentifiers': <String>[],
+      'nonSubscriptionTransactions': <Map<String, dynamic>>[],
+      'firstSeen': '2026-12-01T00:00:00Z',
+      'originalAppUserId': 'user_id',
+      'allExpirationDates': <String, dynamic>{},
+      'requestDate': '2026-12-25T00:00:00Z',
+      'managementURL': managementURL,
+    };
+
+/// RevenueCat への getCustomerInfo の応答を、テストの間だけ [handler] の結果に差し替える
+void mockGetCustomerInfo(Future<Map<String, dynamic>> Function() handler) {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('purchases_flutter');
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(channel, (_) => handler());
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
 }

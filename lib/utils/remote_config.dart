@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/utils/error_log.dart';
 
-final remoteConfig = FirebaseRemoteConfig.instance;
+/// アプリ全体で使う Remote Config。テストでは Fake に差し替える
+FirebaseRemoteConfig remoteConfig = FirebaseRemoteConfig.instance;
 
 Future<void> setupRemoteConfig() async {
   try {

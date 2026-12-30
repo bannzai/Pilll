@@ -21,8 +21,7 @@ import '../../helper/purchase.dart';
 void main() {
   group('#SpecialOfferingPageBody', () {
     /// 月額の特別案内の画面で、購入の結果が [result] になる購入ボタンの処理を呼ぶ
-    Future<void> purchaseWithResult(WidgetTester tester,
-        {required Object result}) async {
+    Future<void> purchaseWithResult(WidgetTester tester, {required Object result}) async {
       analytics = FakeAnalytics();
       // iPhone 17 の論理解像度
       tester.view.devicePixelRatio = 1;
@@ -36,12 +35,10 @@ void main() {
         ProviderScope(
           overrides: [
             sharedPreferencesProvider.overrideWith((_) => sharedPreferences),
-            remoteConfigParameterProvider
-                .overrideWithValue(RemoteConfigParameter()),
+            remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
             purchaseProvider.overrideWithValue(FakePurchase(results: [result])),
             monthlyPremiumPackageProvider.overrideWith((_) => monthlyPackage),
-            monthlySpecialOfferingPackageProvider
-                .overrideWith((_) => monthlyPackage),
+            monthlySpecialOfferingPackageProvider.overrideWith((_) => monthlyPackage),
           ],
           child: MaterialApp(
             home: Material(
@@ -54,9 +51,7 @@ void main() {
           ),
         ),
       );
-      tester
-          .widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton))
-          .onTap(monthlyPackage);
+      tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
     }
@@ -64,8 +59,7 @@ void main() {
     testWidgets('取り消した時は、別のプランを案内せずに理由だけを聞く', (tester) async {
       await purchaseWithResult(tester, result: false);
 
-      final sheet = tester.widget<PurchaseCancelSurveySheet>(
-          find.byType(PurchaseCancelSurveySheet));
+      final sheet = tester.widget<PurchaseCancelSurveySheet>(find.byType(PurchaseCancelSurveySheet));
       expect(sheet.cancelledPackage, monthlyPackage);
       expect(sheet.suggestedPackage, isNull);
     });
@@ -78,8 +72,7 @@ void main() {
     });
 
     testWidgets('購入に失敗した時は、エラーを表示して理由は聞かない', (tester) async {
-      await purchaseWithResult(tester,
-          result: const FormatException('store error'));
+      await purchaseWithResult(tester, result: const FormatException('store error'));
 
       expect(find.byType(ErrorAlert), findsOneWidget);
       expect(find.byType(PurchaseCancelSurveySheet), findsNothing);

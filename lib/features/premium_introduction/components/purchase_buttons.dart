@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/premium_introduction/components/lifetime_purchase_button.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
+import 'package:pilll/features/premium_introduction/util/purchase_event_parameters.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/features/premium_introduction/components/annual_purchase_button.dart';
 import 'package:pilll/features/premium_introduction/components/monthly_purchase_button.dart';
@@ -120,11 +121,7 @@ class PurchaseButtons extends HookConsumerWidget {
     if (isPurchased && isSuggestedByCancelSurvey) {
       analytics.logEvent(
         name: 'purchase_cancel_survey_plan_purchased',
-        parameters: {
-          'paywall_source': source.value,
-          'package_type': package.packageType.name,
-          'product_identifier': package.storeProduct.identifier,
-        },
+        parameters: purchaseEventParameters(package: package, source: source),
       );
     }
     if (!context.mounted) {

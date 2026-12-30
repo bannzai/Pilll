@@ -8,23 +8,23 @@ import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_survey_sheet.dart';
 import 'package:pilll/utils/analytics.dart';
-import 'package:pilll/utils/platform/platform.dart';
 import 'package:url_launcher_platform_interface/link.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../helper/fake.dart';
+import '../../helper/purchase.dart';
 
 /// ブラウザを開かずに、開こうとした URL を記録する Fake
-class _FakeUrlLauncher extends UrlLauncherPlatform {
+class _FakeURLLauncher extends UrlLauncherPlatform {
   /// 開こうとした URL (開こうとした順)
-  final launchedUrls = <String>[];
+  final launchedURLs = <String>[];
 
   @override
   LinkDelegate? get linkDelegate => null;
 
   @override
   Future<bool> launchUrl(String url, LaunchOptions options) async {
-    launchedUrls.add(url);
+    launchedURLs.add(url);
     return true;
   }
 }
@@ -36,25 +36,17 @@ void main() {
 
   group('#UnsubscribeSurveySheet', () {
     testWidgets('最初は理由の選択肢をすべて出し、自由入力と案内は出さない', (tester) async {
-      await tester.pumpWidget(const MaterialApp(
-          home: Scaffold(
-              body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
 
       expect(find.text(L.unsubscribeSurveyTitle), findsOneWidget);
-      expect(find.byType(AppOutlinedButton),
-          findsNWidgets(UnsubscribeReason.values.length));
+      expect(find.byType(AppOutlinedButton), findsNWidgets(UnsubscribeReason.values.length));
       expect(find.byType(UnsubscribeSurveyGuidance), findsNothing);
       expect(find.byType(TextField), findsNothing);
     });
 
     testWidgets('理由を選んだ後は、その理由に合わせた案内と再開の方法を出す', (tester) async {
-      await tester.pumpWidget(const MaterialApp(
-          home: Scaffold(
-              body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
-      tester
-          .widget<AppOutlinedButton>(find.widgetWithText(
-              AppOutlinedButton, UnsubscribeReason.notUsing.label))
-          .onPressed!();
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
+      tester.widget<AppOutlinedButton>(find.widgetWithText(AppOutlinedButton, UnsubscribeReason.notUsing.label)).onPressed!();
       await tester.pump();
 
       expect(find.byType(UnsubscribeReasonList), findsNothing);
@@ -63,34 +55,28 @@ void main() {
       expect(find.text(L.unsubscribeSurveyOpenManagement), findsOneWidget);
       final event = (analytics as FakeAnalytics).loggedEvents.single;
       expect(event.name, 'unsubscribe_survey_reason_selected');
-      expect(event.parameters,
-          {'reason': 'not_using', 'product_identifier': 'annual_id'});
+      expect(event.parameters, {'reason': 'not_using', 'product_identifier': 'annual_id'});
     });
   });
 
   group('#UnsubscribeSurveyGuidance', () {
-    testWidgets('管理画面を開くボタンは、ストアの定期購入の管理画面を開いて記録する', (tester) async {
-      final urlLauncher = _FakeUrlLauncher();
-      final originalUrlLauncher = UrlLauncherPlatform.instance;
+    testWidgets('管理画面を開くボタンは、契約したストアの定期購入の管理画面を開いて記録する', (tester) async {
+      mockGetCustomerInfo(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
+      final urlLauncher = _FakeURLLauncher();
+      final originalURLLauncher = UrlLauncherPlatform.instance;
       UrlLauncherPlatform.instance = urlLauncher;
-      addTearDown(() => UrlLauncherPlatform.instance = originalUrlLauncher);
+      addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-              body: UnsubscribeSurveyGuidance(
-                  productIdentifier: 'annual_id',
-                  reason: UnsubscribeReason.price)),
+          home: Scaffold(body: UnsubscribeSurveyGuidance(productIdentifier: 'annual_id', reason: UnsubscribeReason.price)),
         ),
       );
-      await tester
-          .widget<PrimaryButton>(find.byType(PrimaryButton))
-          .onPressed!();
+      await tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed!();
 
-      expect(urlLauncher.launchedUrls, [subscriptionManagementURL]);
+      expect(urlLauncher.launchedURLs, ['https://example.com/management']);
       final event = (analytics as FakeAnalytics).loggedEvents.single;
       expect(event.name, 'unsubscribe_survey_manage_pressed');
-      expect(event.parameters,
-          {'reason': 'price', 'product_identifier': 'annual_id'});
+      expect(event.parameters, {'reason': 'price', 'product_identifier': 'annual_id'});
     });
   });
 }

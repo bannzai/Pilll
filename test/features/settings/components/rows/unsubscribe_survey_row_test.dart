@@ -10,8 +10,7 @@ void main() {
   group('#UnsubscribeSurveyRow', () {
     testWidgets('行の操作で、自動更新を止めた理由を聞くシートを開く', (tester) async {
       analytics = FakeAnalytics();
-      await tester.pumpWidget(
-          const MaterialApp(home: Scaffold(body: UnsubscribeSurveyRow())));
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: UnsubscribeSurveyRow())));
       tester.widget<ListTile>(find.byType(ListTile)).onTap!();
       await tester.pumpAndSettle();
 

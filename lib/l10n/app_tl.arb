@@ -614,7 +614,7 @@
   "purchaseCancelReasonUndecided": "Hindi ko pa napagpapasyahan kung kailangan ko ito",
   "purchaseCancelReasonPayment": "Hindi available ang gusto kong paraan ng pagbabayad",
   "purchaseCancelReasonMistake": "Napindot ko nang hindi sinasadya",
-  "surveyReasonPrice": "Masyadong mataas ang presyo para sa inyo",
+  "surveyReasonPrice": "Masyadong mataas ang presyo para sa akin",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Maaari rin po ninyong piliin ang taunang plano",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Maaari rin po ninyong piliin ang buwanang plano",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bilhin ang planong ito",
@@ -628,5 +628,5 @@
   "unsubscribeSurveyGuidanceMissingFeature": "Sa Premium, maaari rin ninyong baguhin ang teksto ng mga abiso ng paalala at makita ang mga petsa sa pakete ng pildoras.",
   "unsubscribeSurveyGuidanceHardToUse": "Kapag binuksan ninyo ang awtomatikong pagdagdag ng mga grupo ng pakete ng pildoras, awtomatikong madaragdagan ng bagong pakete ng pildoras kapag naubos ang kasalukuyan.",
   "unsubscribeSurveyResumeGuide": "Maaari po ninyong muling i-on ang awtomatikong pag-renew sa pahina ng pamamahala ng mga subscription sa store.",
-  "unsubscribeSurveyOpenManagement": "Buksan ang pamamahala ng suskrisyon"
+  "unsubscribeSurveyOpenManagement": "Buksan ang pamamahala ng suskripsiyon"
 }

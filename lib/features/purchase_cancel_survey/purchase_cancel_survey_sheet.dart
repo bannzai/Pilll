@@ -10,6 +10,7 @@ import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/components/sheet/sheet_close_button.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
+import 'package:pilll/features/premium_introduction/util/purchase_event_parameters.dart';
 import 'package:pilll/features/purchase_cancel_survey/purchase_cancel_reason.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
@@ -39,11 +40,7 @@ Future<Package?> showPurchaseCancelSurveySheet(
 
   analytics.logEvent(
     name: 'purchase_cancel_survey_viewed',
-    parameters: {
-      'paywall_source': source.value,
-      'package_type': cancelledPackage.packageType.name,
-      'product_identifier': cancelledPackage.storeProduct.identifier,
-    },
+    parameters: purchaseEventParameters(package: cancelledPackage, source: source),
   );
   return showModalBottomSheet<Package>(
     context: context,
@@ -140,9 +137,7 @@ class PurchaseCancelReasonList extends StatelessWidget {
                 name: 'purchase_cancel_survey_reason_selected',
                 parameters: {
                   'reason': reason.value,
-                  'paywall_source': source.value,
-                  'package_type': cancelledPackage.packageType.name,
-                  'product_identifier': cancelledPackage.storeProduct.identifier,
+                  ...purchaseEventParameters(package: cancelledPackage, source: source),
                 },
               );
               selectedReason.value = reason;
@@ -193,11 +188,7 @@ class PurchaseCancelSuggestedPlan extends StatelessWidget {
           onPressed: () async {
             analytics.logEvent(
               name: 'purchase_cancel_survey_plan_pressed',
-              parameters: {
-                'paywall_source': source.value,
-                'package_type': suggestedPackage.packageType.name,
-                'product_identifier': suggestedPackage.storeProduct.identifier,
-              },
+              parameters: purchaseEventParameters(package: suggestedPackage, source: source),
             );
             Navigator.of(context).pop(suggestedPackage);
           },

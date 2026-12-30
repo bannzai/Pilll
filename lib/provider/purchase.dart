@@ -10,6 +10,7 @@ import 'package:pilll/secret/secret.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/util/discount_deadline.dart';
 import 'package:pilll/features/premium_introduction/util/map_to_error.dart';
+import 'package:pilll/features/premium_introduction/util/purchase_event_parameters.dart';
 import 'package:pilll/features/error/alert_error.dart';
 import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/provider/user.dart';
@@ -193,11 +194,7 @@ class Purchase {
       }
       analytics.logEvent(
         name: 'purchase_succeeded',
-        parameters: {
-          'paywall_source': source.value,
-          'package_type': package.packageType.name,
-          'product_identifier': package.storeProduct.identifier,
-        },
+        parameters: purchaseEventParameters(package: package, source: source),
       );
       await callUpdatePurchaseInfo(purchaserInfo);
       return true;
@@ -208,9 +205,7 @@ class Purchase {
           'code': exception.code,
           'details': exception.details.toString(),
           'message': exception.message,
-          'paywall_source': source.value,
-          'package_type': package.packageType.name,
-          'product_identifier': package.storeProduct.identifier,
+          ...purchaseEventParameters(package: package, source: source),
         },
       );
       final newException = mapToDisplayedException(exception);

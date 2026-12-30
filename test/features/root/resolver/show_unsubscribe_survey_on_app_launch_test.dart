@@ -43,51 +43,40 @@ void main() {
     }) async {
       SharedPreferences.setMockInitialValues({});
       final sharedPreferences = await SharedPreferences.getInstance();
-      final surveyTarget = StateProvider<EntitlementInfo?>(
-          (_) => isOtherDialogShown ? null : entitlementInfo);
+      final surveyTarget = StateProvider<EntitlementInfo?>((_) => isOtherDialogShown ? null : entitlementInfo);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
             sharedPreferencesProvider.overrideWith((_) => sharedPreferences),
-            unsubscribeSurveyEntitlementInfoProvider
-                .overrideWith((ref) => ref.watch(surveyTarget)),
-            shownPaywallOnThisAppLaunchProvider
-                .overrideWith((_) => shownPaywallOnThisAppLaunch),
+            unsubscribeSurveyEntitlementInfoProvider.overrideWith((ref) => ref.watch(surveyTarget)),
+            shownPaywallOnThisAppLaunchProvider.overrideWith((_) => shownPaywallOnThisAppLaunch),
           ],
           child: MaterialApp(
-            home: ShowUnsubscribeSurveyOnAppLaunch(
-                builder: (_) => const Scaffold(body: Text('home'))),
+            home: ShowUnsubscribeSurveyOnAppLaunch(builder: (_) => const Scaffold(body: Text('home'))),
           ),
         ),
       );
       if (isOtherDialogShown) {
         final context = tester.element(find.text('home'));
-        showDialog(
-            context: context,
-            builder: (_) => const AlertDialog(title: Text('other dialog')));
+        showDialog(context: context, builder: (_) => const AlertDialog(title: Text('other dialog')));
         await tester.pumpAndSettle();
-        ProviderScope.containerOf(context).read(surveyTarget.notifier).state =
-            entitlementInfo;
+        ProviderScope.containerOf(context).read(surveyTarget.notifier).state = entitlementInfo;
       }
       await tester.pumpAndSettle();
       return sharedPreferences;
     }
 
     testWidgets('対象の時は、シートを出してその停止を表示済みにする', (tester) async {
-      final sharedPreferences =
-          await pumpResolver(tester, entitlementInfo: _entitlementInfo);
+      final sharedPreferences = await pumpResolver(tester, entitlementInfo: _entitlementInfo);
 
       expect(find.byType(UnsubscribeSurveySheet), findsOneWidget);
+      final event = (analytics as FakeAnalytics).loggedEvents.single;
+      expect(event.name, 'unsubscribe_survey_viewed');
+      expect(event.parameters, {'product_identifier': 'monthly_id'});
       expect(find.text('home'), findsOneWidget);
       // 同じ起動で、ほかの自動表示の画面が後から重ならない
-      expect(
-          ProviderScope.containerOf(tester.element(find.text('home')))
-              .read(shownPaywallOnThisAppLaunchProvider),
-          isTrue);
-      expect(
-          sharedPreferences
-              .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),
-          DateTime.utc(2026, 12, 20).millisecondsSinceEpoch);
+      expect(ProviderScope.containerOf(tester.element(find.text('home'))).read(shownPaywallOnThisAppLaunchProvider), isTrue);
+      expect(sharedPreferences.getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt), DateTime.utc(2026, 12, 20).millisecondsSinceEpoch);
     });
 
     testWidgets('対象でない時は、シートを出さない', (tester) async {
@@ -98,9 +87,7 @@ void main() {
 
     testWidgets('同じ起動で課金画面などを出した時は、シートを出さず次の起動に回す', (tester) async {
       expect(
-          (await pumpResolver(tester,
-                  entitlementInfo: _entitlementInfo,
-                  shownPaywallOnThisAppLaunch: true))
+          (await pumpResolver(tester, entitlementInfo: _entitlementInfo, shownPaywallOnThisAppLaunch: true))
               .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),
           isNull);
       expect(find.byType(UnsubscribeSurveySheet), findsNothing);
@@ -108,8 +95,7 @@ void main() {
 
     testWidgets('別のダイアログが開いている時は、重ねずに次の起動に回す', (tester) async {
       expect(
-          (await pumpResolver(tester,
-                  entitlementInfo: _entitlementInfo, isOtherDialogShown: true))
+          (await pumpResolver(tester, entitlementInfo: _entitlementInfo, isOtherDialogShown: true))
               .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),
           isNull);
       expect(find.text('other dialog'), findsOneWidget);
