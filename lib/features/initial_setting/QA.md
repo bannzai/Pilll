@@ -161,8 +161,9 @@ last_verified_at: 2026-10-16
 - [x] **利用規約・プライバシーポリシーのリンク**: 画面下部の「プライバシーポリシー」「利用規約」リンクをタップすると、それぞれWebViewで該当ページが開く
 - [x] **「次へ」でプレミアム体験開始画面に遷移**: 「次へ」ボタンをタップするとプレミアム体験開始画面に遷移する
 - [x] **オンボーディング Paywall A/B (実験未参加)**: Remote Config `onboardingPaywallVariant` が未設定 (空文字) の場合、「次へ」で Paywall は表示されず現行どおりプレミアム体験開始画面に遷移する (割当イベント `onboarding_paywall_assigned` も送られない)
-- [ ] **オンボーディング Paywall A/B (paywall 群)**: `onboardingPaywallVariant` = `paywall` の場合、「次へ」で `onboarding_paywall_assigned {variant: paywall}` が送られ、`PremiumIntroductionSheet` (paywall_source = onboarding) が表示され、閉じるとプレミアム体験開始画面に遷移する
-  - ⏭️ スキップ: Remote Config の値は Firebase コンソールでしか設定できず、dev / prod のどちらにもパラメータ `onboardingPaywallVariant` が未作成のため、実験群の状態を端末で作れない。variant の解決は `flutter test test/features/initial_setting/onboarding_paywall_variant_test.dart` (6 件成功) で確認した。パラメータ作成後に `paywall` を配信して再確認する (bannzai/PilllBackend#422 のユーザー作業)
+- [x] **オンボーディング Paywall A/B (paywall 群)**: `onboardingPaywallVariant` = `paywall` の場合、「次へ」で `onboarding_paywall_assigned {variant: paywall}` が送られ、`PremiumIntroductionSheet` (paywall_source = onboarding) が表示され、閉じるとプレミアム体験開始画面に遷移する
+- [x] **オンボーディング Paywall A/B (control 群)**: `onboardingPaywallVariant` = `control` の場合、「次へ」で `onboarding_paywall_assigned {variant: control}` が送られ、Paywall は表示されず現行どおりプレミアム体験開始画面に遷移する
+- [x] **オンボーディング Paywall A/B (群の固定)**: Remote Config の割合の条件 (50%) で 2 つの群に分かれ、同じインストールの群は取り直しても変わらない
 
 #### 動作確認
 <details>
@@ -221,7 +222,33 @@ last_verified_at: 2026-10-16
 
 <details><summary>動作確認スクショ</summary>
 
-（未実行）
+**確認日: 2026-12-30** (simtunnel の iPhone 17 シミュレータ・dev ビルド)
+
+dev の Remote Config で `paywall` を受け取る状態にして初期設定をやり直すと、3/3 の「次へ」で紹介画面が表示され (3 枚目)、左上の × で閉じるとプレミアム体験開始画面 (4 枚目)、「アプリをはじめる」でホーム (5 枚目) に進んだ。dev の計測 (BigQuery) に `onboarding_paywall_assigned` (`variant` = `paywall`) と `paywall_viewed` (`paywall_source` = `onboarding`) が届いた。購入ボタンは押していない。3 枚目の灰色の部分は、ストアの評価の投稿者名を隠したもの。
+
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/Pilll/20261230/60bea6b8-15d3-493b-88d0-55ddfb453969.png" width="1200">
+
+</details>
+
+### **オンボーディング Paywall A/B (control 群)**: `onboardingPaywallVariant` = `control` の場合、「次へ」で `onboarding_paywall_assigned {variant: control}` が送られ、Paywall は表示されず現行どおりプレミアム体験開始画面に遷移する
+
+<details><summary>動作確認スクショ</summary>
+
+**確認日: 2026-12-30** (simtunnel の iPhone 17 シミュレータ・dev ビルド)
+
+dev の Remote Config で `control` を受け取った初期設定では、紹介画面を経由せずプレミアム体験開始画面 (1 枚目) に進み、「アプリをはじめる」でホーム (2 枚目) に進んだ。dev の計測に `onboarding_paywall_assigned` (`variant` = `control`) が届いた。
+
+<img src="https://pub-7f3469dd3e2e445b9b8ec2d1381b5ea8.r2.dev/bannzai/Pilll/20261230/60bea6b8-15d3-493b-88d0-55ddfb453969.png" width="1200">
+
+</details>
+
+### **オンボーディング Paywall A/B (群の固定)**: Remote Config の割合の条件 (50%) で 2 つの群に分かれ、同じインストールの群は取り直しても変わらない
+
+<details><summary>動作確認スクショ</summary>
+
+**確認日: 2026-12-30** (画面ではなく Remote Config の API で確認)
+
+dev に条件 `percent('onboardingPaywallVariant') <= 50` を公開し、確認用に作った 120 のインストールで値を取得すると、`paywall` 60・`control` 60 に分かれた。3 回取り直して、群が変わったインストールは 0 だった。
 
 </details>
 
