@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Ma ei kasutanud premium-funktsioone eriti palju",
   "unsubscribeReasonMissingFeature": "Soovitud funktsiooni polnud",
   "unsubscribeReasonHardToUse": "Oli raske aru saada, kuidas rakendust kasutada",
-  "unsubscribeReasonUseLess": "Kasutan rakendust harvem"
+  "unsubscribeReasonUseLess": "Kasutan rakendust harvem",
+  "unsubscribeSurveyGuidanceGeneral": "Kui jätkad premiumi kasutamist, saad endiselt luua võtmiskirje teavituse kaudu ja lisada pillilehti automaatselt."
 }

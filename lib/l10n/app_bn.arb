@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "প্রিমিয়াম সুবিধাগুলো খুব বেশি ব্যবহার করিনি",
   "unsubscribeReasonMissingFeature": "আমার চাওয়া ফিচারটি ছিল না",
   "unsubscribeReasonHardToUse": "কীভাবে ব্যবহার করতে হয়, তা বোঝা কঠিন ছিল",
-  "unsubscribeReasonUseLess": "অ্যাপটি এখন কম ব্যবহার করি"
+  "unsubscribeReasonUseLess": "অ্যাপটি এখন কম ব্যবহার করি",
+  "unsubscribeSurveyGuidanceGeneral": "প্রিমিয়াম চালু রাখলে, আপনি বিজ্ঞপ্তি থেকে সেবনের রেকর্ড রাখা এবং স্বয়ংক্রিয়ভাবে পিল শিট যোগ করার সুবিধা ব্যবহার করতে পারবেন।"
 }

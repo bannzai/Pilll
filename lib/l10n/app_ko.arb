@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "프리미엄 기능을 많이 사용하지 않았어요",
   "unsubscribeReasonMissingFeature": "원하는 기능이 없었어요",
   "unsubscribeReasonHardToUse": "앱 사용법을 이해하기 어려웠어요",
-  "unsubscribeReasonUseLess": "앱을 사용하는 일이 줄었어요"
+  "unsubscribeReasonUseLess": "앱을 사용하는 일이 줄었어요",
+  "unsubscribeSurveyGuidanceGeneral": "프리미엄을 계속 이용하면 알림에서 복용 기록을 남기고 알약 시트를 자동으로 추가하는 기능을 계속 사용할 수 있어요."
 }

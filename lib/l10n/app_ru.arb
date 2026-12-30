@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Мало пользовались функциями премиум",
   "unsubscribeReasonMissingFeature": "Не было нужной мне функции",
   "unsubscribeReasonHardToUse": "Было сложно понять, как пользоваться приложением",
-  "unsubscribeReasonUseLess": "Реже пользуюсь приложением"
+  "unsubscribeReasonUseLess": "Реже пользуюсь приложением",
+  "unsubscribeSurveyGuidanceGeneral": "Если вы продолжите пользоваться премиумом, вам по-прежнему будут доступны записи в журнал приёма таблеток из уведомлений и автоматическое добавление блистеров."
 }

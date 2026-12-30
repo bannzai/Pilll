@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "En käyttänyt Premium-ominaisuuksia kovin paljon",
   "unsubscribeReasonMissingFeature": "Haluamani ominaisuus puuttui",
   "unsubscribeReasonHardToUse": "Sovelluksen käyttöä oli vaikea ymmärtää",
-  "unsubscribeReasonUseLess": "Käytän sovellusta harvemmin"
+  "unsubscribeReasonUseLess": "Käytän sovellusta harvemmin",
+  "unsubscribeSurveyGuidanceGeneral": "Kun jatkat Premiumin käyttöä, voit edelleen tehdä merkintöjä pillerilokiin ilmoituksista ja lisätä pilleriliuskoja automaattisesti."
 }

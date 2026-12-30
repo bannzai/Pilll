@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "প্ৰিমিয়াম সুবিধাবোৰ বেছিকৈ ব্যৱহাৰ কৰা নাছিলোঁ",
   "unsubscribeReasonMissingFeature": "মই বিচৰা সুবিধাটো নাছিল",
   "unsubscribeReasonHardToUse": "কেনেকৈ ব্যৱহাৰ কৰিব লাগে বুজিবলৈ অসুবিধা হৈছিল",
-  "unsubscribeReasonUseLess": "এপটো আগতকৈ কম ব্যৱহাৰ কৰোঁ"
+  "unsubscribeReasonUseLess": "এপটো আগতকৈ কম ব্যৱহাৰ কৰোঁ",
+  "unsubscribeSurveyGuidanceGeneral": "প্ৰিমিয়াম অব্যাহত ৰাখিলে, জাননীৰ পৰা ঔষধ সেৱনৰ ৰেকৰ্ড ৰখা আৰু পিলৰ ষ্ট্ৰিপ স্বয়ংক্ৰিয়ভাৱে যোগ কৰাৰ সুবিধা ব্যৱহাৰ কৰি থাকিব পাৰিব।"
 }

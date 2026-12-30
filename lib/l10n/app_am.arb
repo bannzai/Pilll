@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "የፕሪሚየም ባህሪያትን ብዙ አልተጠቀምኩም",
   "unsubscribeReasonMissingFeature": "የፈለግሁት ባህሪ አልነበረም",
   "unsubscribeReasonHardToUse": "አጠቃቀሙን መረዳት አስቸጋሪ ነበር",
-  "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል"
+  "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል",
+  "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።"
 }

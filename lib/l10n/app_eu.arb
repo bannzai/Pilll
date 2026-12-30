@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Ez ditut Premium eginbideak askorik erabili",
   "unsubscribeReasonMissingFeature": "Nahi nuen funtzioa ez zegoen",
   "unsubscribeReasonHardToUse": "Zaila zen aplikazioa nola erabili ulertzea",
-  "unsubscribeReasonUseLess": "Aplikazioa gutxiagotan erabiltzen dut"
+  "unsubscribeReasonUseLess": "Aplikazioa gutxiagotan erabiltzen dut",
+  "unsubscribeSurveyGuidanceGeneral": "Premium planarekin jarraituz gero, jakinarazpenetatik hartze-erregistroak egiten eta pilula-blisterrak automatikoki gehitzen jarraitu ahal izango duzu."
 }

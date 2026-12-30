@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "ပရီမီယံ လုပ်ဆောင်ချက်တွေကို သိပ်မသုံးဖြစ်ခဲ့ပါ",
   "unsubscribeReasonMissingFeature": "လိုချင်တဲ့ လုပ်ဆောင်ချက် မရှိပါ",
   "unsubscribeReasonHardToUse": "အက်ပ်ကို ဘယ်လိုအသုံးပြုရမလဲဆိုတာ နားလည်ရခက်ပါတယ်",
-  "unsubscribeReasonUseLess": "အက်ပ်ကို အသုံးပြုတာ နည်းလာပါတယ်"
+  "unsubscribeReasonUseLess": "အက်ပ်ကို အသုံးပြုတာ နည်းလာပါတယ်",
+  "unsubscribeSurveyGuidanceGeneral": "ပရီမီယံကို ဆက်သုံးပါက အသိပေးချက်မှ ဆေးသောက်မှတ်တမ်း ထည့်ခြင်းနှင့် ဆေးပြားကတ်ကို အလိုအလျောက် ထည့်ခြင်းတို့ကို ဆက်သုံးနိုင်ပါတယ်။"
 }

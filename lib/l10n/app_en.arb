@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "I didn't use Premium features much",
   "unsubscribeReasonMissingFeature": "It didn’t have the feature I wanted",
   "unsubscribeReasonHardToUse": "It was hard to understand how to use the app",
-  "unsubscribeReasonUseLess": "I use the app less often"
+  "unsubscribeReasonUseLess": "I use the app less often",
+  "unsubscribeSurveyGuidanceGeneral": "If you keep Premium, you can continue using the pill log from notifications and automatic pill pack additions."
 }

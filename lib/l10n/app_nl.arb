@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Ik gebruikte de premiumfuncties weinig",
   "unsubscribeReasonMissingFeature": "De functie die ik wilde, ontbrak",
   "unsubscribeReasonHardToUse": "Het was lastig te begrijpen hoe de app werkt",
-  "unsubscribeReasonUseLess": "Ik gebruik de app minder vaak"
+  "unsubscribeReasonUseLess": "Ik gebruik de app minder vaak",
+  "unsubscribeSurveyGuidanceGeneral": "Als je premium blijft gebruiken, kun je de innameregistratie via meldingen en het automatisch toevoegen van pillenstrips blijven gebruiken."
 }

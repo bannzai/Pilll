@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Не използвах често функциите на премиум",
   "unsubscribeReasonMissingFeature": "Липсваше функцията, която исках",
   "unsubscribeReasonHardToUse": "Беше трудно да разберете как се използва",
-  "unsubscribeReasonUseLess": "Използвам приложението по-рядко"
+  "unsubscribeReasonUseLess": "Използвам приложението по-рядко",
+  "unsubscribeSurveyGuidanceGeneral": "Ако продължите с премиум, ще можете и занапред да правите запис на приема от известията и да добавяте блистер автоматично."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Sikutumia sana vipengele vya Premium",
   "unsubscribeReasonMissingFeature": "Kipengele nilichotaka hakikuwepo",
   "unsubscribeReasonHardToUse": "Ilikuwa vigumu kuelewa jinsi ya kutumia programu",
-  "unsubscribeReasonUseLess": "Ninatumia programu mara chache zaidi"
+  "unsubscribeReasonUseLess": "Ninatumia programu mara chache zaidi",
+  "unsubscribeSurveyGuidanceGeneral": "Ukiendelea kutumia Premium, bado unaweza kuweka rekodi ya kumeza vidonge kupitia arifa na kuongeza pakiti ya vidonge kiotomatiki."
 }

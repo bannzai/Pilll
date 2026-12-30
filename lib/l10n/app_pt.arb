@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Não usei muito os recursos Premium",
   "unsubscribeReasonMissingFeature": "Não tinha o recurso que eu queria",
   "unsubscribeReasonHardToUse": "Era difícil entender como usar o aplicativo",
-  "unsubscribeReasonUseLess": "Uso o aplicativo com menos frequência"
+  "unsubscribeReasonUseLess": "Uso o aplicativo com menos frequência",
+  "unsubscribeSurveyGuidanceGeneral": "Se você continuar com o Premium, poderá seguir fazendo o registro de uso pelas notificações e adicionando cartelas automaticamente."
 }

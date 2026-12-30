@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Saya tidak banyak menggunakan ciri premium",
   "unsubscribeReasonMissingFeature": "Tiada ciri yang saya mahukan",
   "unsubscribeReasonHardToUse": "Sukar memahami cara menggunakan aplikasi",
-  "unsubscribeReasonUseLess": "Saya semakin jarang menggunakan aplikasi"
+  "unsubscribeReasonUseLess": "Saya semakin jarang menggunakan aplikasi",
+  "unsubscribeSurveyGuidanceGeneral": "Jika anda meneruskan premium, anda masih boleh membuat rekod pengambilan melalui pemberitahuan dan menambah pek pil secara automatik."
 }

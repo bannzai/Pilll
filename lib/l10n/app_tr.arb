@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Premium özelliklerini pek kullanmadım",
   "unsubscribeReasonMissingFeature": "İstediğim özellik yoktu",
   "unsubscribeReasonHardToUse": "Uygulamanın nasıl kullanılacağını anlamak zordu",
-  "unsubscribeReasonUseLess": "Uygulamayı daha seyrek kullanıyorum"
+  "unsubscribeReasonUseLess": "Uygulamayı daha seyrek kullanıyorum",
+  "unsubscribeSurveyGuidanceGeneral": "Premium'a devam ederseniz bildirimlerden hap kullanım kaydı oluşturmayı ve blister paketlerini otomatik eklemeyi kullanmaya devam edebilirsiniz."
 }

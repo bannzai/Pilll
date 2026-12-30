@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Tôi ít sử dụng các tính năng Premium",
   "unsubscribeReasonMissingFeature": "Không có tính năng tôi muốn",
   "unsubscribeReasonHardToUse": "Khó hiểu cách sử dụng ứng dụng",
-  "unsubscribeReasonUseLess": "Tôi ít dùng ứng dụng hơn"
+  "unsubscribeReasonUseLess": "Tôi ít dùng ứng dụng hơn",
+  "unsubscribeSurveyGuidanceGeneral": "Nếu tiếp tục dùng Premium, bạn vẫn có thể ghi vào nhật ký uống thuốc từ thông báo và tự động thêm vỉ thuốc."
 }

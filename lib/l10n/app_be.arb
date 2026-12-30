@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Рэдка карысталіся функцыямі прэміум",
   "unsubscribeReasonMissingFeature": "Не было патрэбнай мне функцыі",
   "unsubscribeReasonHardToUse": "Было цяжка зразумець, як карыстацца",
-  "unsubscribeReasonUseLess": "Я радзей карыстаюся праграмай"
+  "unsubscribeReasonUseLess": "Я радзей карыстаюся праграмай",
+  "unsubscribeSurveyGuidanceGeneral": "Калі вы працягнеце карыстацца прэміумам, вам па-ранейшаму будуць даступныя запісы прыёму пігулак з апавяшчэнняў і аўтаматычнае даданне блістараў."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "प्रिमियम सुविधाहरू धेरै प्रयोग गरिनँ",
   "unsubscribeReasonMissingFeature": "मैले चाहेको सुविधा थिएन",
   "unsubscribeReasonHardToUse": "एप कसरी प्रयोग गर्ने भनेर बुझ्न गाह्रो थियो",
-  "unsubscribeReasonUseLess": "अहिले एप कम प्रयोग गर्छु"
+  "unsubscribeReasonUseLess": "अहिले एप कम प्रयोग गर्छु",
+  "unsubscribeSurveyGuidanceGeneral": "प्रिमियम जारी राख्नुभयो भने, तपाईंले सूचनाबाट सेवन रेकर्ड राख्ने र चक्की पत्ता स्वतः थप्ने सुविधा प्रयोग गरिरहन सक्नुहुन्छ।"
 }

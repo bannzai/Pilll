@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "از قابلیت‌های پریمیوم زیاد استفاده نکردم",
   "unsubscribeReasonMissingFeature": "قابلیتی که می‌خواستم وجود نداشت",
   "unsubscribeReasonHardToUse": "فهمیدن روش استفاده از برنامه سخت بود",
-  "unsubscribeReasonUseLess": "کمتر از برنامه استفاده می‌کنم"
+  "unsubscribeReasonUseLess": "کمتر از برنامه استفاده می‌کنم",
+  "unsubscribeSurveyGuidanceGeneral": "اگر پریمیوم را ادامه دهید، همچنان می‌توانید از ثبت مصرف از طریق اعلان‌ها و افزودن خودکار ورق قرص استفاده کنید."
 }

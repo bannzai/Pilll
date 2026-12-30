@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "премиум боломжуудыг төдийлөн ашиглаагүй",
   "unsubscribeReasonMissingFeature": "Миний хүссэн боломж байгаагүй",
   "unsubscribeReasonHardToUse": "Аппыг хэрхэн ашиглахыг ойлгоход хэцүү байсан",
-  "unsubscribeReasonUseLess": "Аппыг ашиглах нь багассан"
+  "unsubscribeReasonUseLess": "Аппыг ашиглах нь багассан",
+  "unsubscribeSurveyGuidanceGeneral": "Хэрэв премиум үйлчилгээгээ үргэлжлүүлбэл мэдэгдлээс эм уусан бүртгэл хөтлөх болон эмийн блистер автоматаар нэмэх боломжийг цаашид ашиглах боломжтой."
 }

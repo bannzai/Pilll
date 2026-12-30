@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Premium funkcijomis naudojau nedaug",
   "unsubscribeReasonMissingFeature": "Nebuvo norimos funkcijos",
   "unsubscribeReasonHardToUse": "Buvo sunku suprasti, kaip naudotis programėle",
-  "unsubscribeReasonUseLess": "Programėlę naudoju rečiau"
+  "unsubscribeReasonUseLess": "Programėlę naudoju rečiau",
+  "unsubscribeSurveyGuidanceGeneral": "Jei toliau naudositės Premium, galėsite ir toliau kurti vartojimo įrašus iš pranešimų bei automatiškai pridėti tablečių plokšteles."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "પ્રીમિયમ સુવિધાઓનો બહુ ઉપયોગ કર્યો નહોતો",
   "unsubscribeReasonMissingFeature": "મને જોઈતી સુવિધા નહોતી",
   "unsubscribeReasonHardToUse": "એપ કેવી રીતે વાપરવી તે સમજવું મુશ્કેલ હતું",
-  "unsubscribeReasonUseLess": "હવે એપનો ઉપયોગ ઓછો કરું છું"
+  "unsubscribeReasonUseLess": "હવે એપનો ઉપયોગ ઓછો કરું છું",
+  "unsubscribeSurveyGuidanceGeneral": "પ્રીમિયમ ચાલુ રાખશો તો તમે સૂચનાઓમાંથી ગોળી સેવનની નોંધ કરી શકશો અને ગોળીની સ્ટ્રિપ આપમેળે ઉમેરવાની સુવિધા વાપરી શકશો."
 }

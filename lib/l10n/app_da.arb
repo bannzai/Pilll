@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Jeg brugte ikke Premium-funktionerne ret meget",
   "unsubscribeReasonMissingFeature": "Den funktion, jeg ønskede, manglede",
   "unsubscribeReasonHardToUse": "Det var svært at finde ud af, hvordan appen bruges",
-  "unsubscribeReasonUseLess": "Jeg bruger appen sjældnere"
+  "unsubscribeReasonUseLess": "Jeg bruger appen sjældnere",
+  "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsætter med Premium, kan du stadig bruge pilleregistrering fra notifikationer og automatisk tilføjelse af pillekort."
 }

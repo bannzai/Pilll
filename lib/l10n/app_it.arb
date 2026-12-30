@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Non ho usato molto le funzioni Premium",
   "unsubscribeReasonMissingFeature": "Mancava la funzione che cercavo",
   "unsubscribeReasonHardToUse": "Era difficile capire come usare l'app",
-  "unsubscribeReasonUseLess": "Uso l’app meno spesso"
+  "unsubscribeReasonUseLess": "Uso l’app meno spesso",
+  "unsubscribeSurveyGuidanceGeneral": "Se continui con Premium, potrai ancora aggiungere voci al registro delle assunzioni dalle notifiche e aggiungere automaticamente i blister."
 }

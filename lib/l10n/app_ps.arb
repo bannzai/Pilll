@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "د پریمیم ځانګړنې مې ډېرې نه دي کارولې",
   "unsubscribeReasonMissingFeature": "هغه ځانګړنه پکې نه وه چې ما غوښتله",
   "unsubscribeReasonHardToUse": "د اپلېکېشن د کارولو څرنګوالی پوهېدل ستونزمن وو",
-  "unsubscribeReasonUseLess": "اوس اپلېکېشن لږ کاروم"
+  "unsubscribeReasonUseLess": "اوس اپلېکېشن لږ کاروم",
+  "unsubscribeSurveyGuidanceGeneral": "که پریمیم ته دوام ورکړئ، له خبرتیاوو څخه د ګولۍ اخیستلو ریکارډ ثبتولو او د ګولیو پاڼې په اوتومات ډول زیاتولو اسانتیاوې به هم کارولی شئ."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Ek het Premium-funksies nie baie gebruik nie",
   "unsubscribeReasonMissingFeature": "Die funksie wat ek wou hê, was nie daar nie",
   "unsubscribeReasonHardToUse": "Dit was moeilik om te verstaan hoe dit werk",
-  "unsubscribeReasonUseLess": "Ek gebruik die app minder"
+  "unsubscribeReasonUseLess": "Ek gebruik die app minder",
+  "unsubscribeSurveyGuidanceGeneral": "As jy met Premium voortgaan, kan jy steeds innamerekord vanaf kennisgewings en die outomatiese byvoeging van pilstrokie gebruik."
 }

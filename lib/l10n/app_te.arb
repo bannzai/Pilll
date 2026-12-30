@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "ప్రీమియం ఫీచర్లను ఎక్కువగా ఉపయోగించలేదు",
   "unsubscribeReasonMissingFeature": "నాకు కావాల్సిన ఫీచర్ లేదు",
   "unsubscribeReasonHardToUse": "యాప్‌ను ఎలా ఉపయోగించాలో అర్థం చేసుకోవడం కష్టంగా అనిపించింది",
-  "unsubscribeReasonUseLess": "యాప్‌ను ఉపయోగించడం తగ్గింది"
+  "unsubscribeReasonUseLess": "యాప్‌ను ఉపయోగించడం తగ్గింది",
+  "unsubscribeSurveyGuidanceGeneral": "ప్రీమియం కొనసాగిస్తే, నోటిఫికేషన్‌ల నుంచి మాత్రల నమోదు చేయడం, మాత్రల స్ట్రిప్‌లను స్వయంచాలకంగా జోడించడం వంటి సదుపాయాలను ఉపయోగించడం కొనసాగించవచ్చు."
 }

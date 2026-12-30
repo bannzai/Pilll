@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Нисам много користила премијум функције",
   "unsubscribeReasonMissingFeature": "Није било функције коју сам желела",
   "unsubscribeReasonHardToUse": "Било је тешко разумети како се користи апликација",
-  "unsubscribeReasonUseLess": "Ређе користим апликацију"
+  "unsubscribeReasonUseLess": "Ређе користим апликацију",
+  "unsubscribeSurveyGuidanceGeneral": "Ако наставите да користите премијум, и даље можете да уносите записе у евиденција узимања из обавештења и аутоматски додајете блистер."
 }

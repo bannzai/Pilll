@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Premium funkcijas izmantoju reti",
   "unsubscribeReasonMissingFeature": "Nebija man vajadzīgās funkcijas",
   "unsubscribeReasonHardToUse": "Bija grūti saprast, kā lietot lietotni",
-  "unsubscribeReasonUseLess": "Lietotni izmantoju retāk"
+  "unsubscribeReasonUseLess": "Lietotni izmantoju retāk",
+  "unsubscribeSurveyGuidanceGeneral": "Ja turpināsiet lietot Premium, joprojām varēsiet veikt tablešu lietošanas ierakstus no paziņojumiem un automātiski pievienot tablešu blisterus."
 }

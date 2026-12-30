@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Hindi ko gaanong nagamit ang mga feature ng Premium",
   "unsubscribeReasonMissingFeature": "Wala ang feature na gusto ko",
   "unsubscribeReasonHardToUse": "Mahirap unawain kung paano gamitin ang app",
-  "unsubscribeReasonUseLess": "Mas madalang ko nang gamitin ang app"
+  "unsubscribeReasonUseLess": "Mas madalang ko nang gamitin ang app",
+  "unsubscribeSurveyGuidanceGeneral": "Kung ipagpapatuloy ninyo ang Premium, magagamit pa rin ninyo ang tala ng pag-inom mula sa mga notification at ang awtomatikong pagdagdag ng pakete ng pildoras."
 }

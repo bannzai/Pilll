@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Շատ չեմ օգտվել պրեմիում հնարավորություններից",
   "unsubscribeReasonMissingFeature": "Իմ ուզած գործառույթը չկար",
   "unsubscribeReasonHardToUse": "Դժվար էր հասկանալ, թե ինչպես օգտագործել հավելվածը",
-  "unsubscribeReasonUseLess": "Հավելվածից ավելի հազվադեպ եմ օգտվում"
+  "unsubscribeReasonUseLess": "Հավելվածից ավելի հազվադեպ եմ օգտվում",
+  "unsubscribeSurveyGuidanceGeneral": "Եթե շարունակեք օգտվել պրեմիումից, կկարողանաք ծանուցումներից շարունակել ընդունման գրառում անել և ինքնաշխատ ավելացնել հաբերի բլիստեր։"
 }

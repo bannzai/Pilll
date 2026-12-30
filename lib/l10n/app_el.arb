@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Δεν χρησιμοποίησα πολύ τις λειτουργίες Premium",
   "unsubscribeReasonMissingFeature": "Δεν υπήρχε η λειτουργία που ήθελα",
   "unsubscribeReasonHardToUse": "Ήταν δύσκολο να καταλάβετε πώς χρησιμοποιείται",
-  "unsubscribeReasonUseLess": "Χρησιμοποιώ την εφαρμογή λιγότερο συχνά"
+  "unsubscribeReasonUseLess": "Χρησιμοποιώ την εφαρμογή λιγότερο συχνά",
+  "unsubscribeSurveyGuidanceGeneral": "Αν συνεχίσετε το Premium, θα μπορείτε να χρησιμοποιείτε την καταγραφή λήψης από τις ειδοποιήσεις και την αυτόματη προσθήκη καρτέλας χαπιών."
 }

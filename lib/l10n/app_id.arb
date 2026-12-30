@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Saya jarang menggunakan fitur premium",
   "unsubscribeReasonMissingFeature": "Fitur yang saya inginkan tidak tersedia",
   "unsubscribeReasonHardToUse": "Cara menggunakan aplikasi sulit dipahami",
-  "unsubscribeReasonUseLess": "Saya lebih jarang menggunakan aplikasi"
+  "unsubscribeReasonUseLess": "Saya lebih jarang menggunakan aplikasi",
+  "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis."
 }

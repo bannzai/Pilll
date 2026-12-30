@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Jeg brukte premiumfunksjonene lite",
   "unsubscribeReasonMissingFeature": "Funksjonen jeg ønsket, manglet",
   "unsubscribeReasonHardToUse": "Det var vanskelig å forstå hvordan appen brukes",
-  "unsubscribeReasonUseLess": "Jeg bruker appen sjeldnere"
+  "unsubscribeReasonUseLess": "Jeg bruker appen sjeldnere",
+  "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsetter med premium, kan du fortsatt bruke pillelogg fra varsler og automatisk legge til pillebrett."
 }

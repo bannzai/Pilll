@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "לא השתמשתי הרבה בתכונות פרימיום",
   "unsubscribeReasonMissingFeature": "האפשרות שרציתי לא הייתה זמינה",
   "unsubscribeReasonHardToUse": "היה קשה להבין איך להשתמש באפליקציה",
-  "unsubscribeReasonUseLess": "השימוש שלי באפליקציה פחת"
+  "unsubscribeReasonUseLess": "השימוש שלי באפליקציה פחת",
+  "unsubscribeSurveyGuidanceGeneral": "בהמשך השימוש בפרימיום אפשר להמשיך ליצור רישום נטילה מהתראות ולהוסיף חפיסת גלולות באופן אוטומטי."
 }

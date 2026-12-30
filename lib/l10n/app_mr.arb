@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "प्रीमियम सुविधा फारशा वापरल्या नाहीत",
   "unsubscribeReasonMissingFeature": "मला हवे असलेले वैशिष्ट्य नव्हते",
   "unsubscribeReasonHardToUse": "अ‍ॅप कसे वापरायचे हे समजणे कठीण होते",
-  "unsubscribeReasonUseLess": "आता ॲप कमी वापरते"
+  "unsubscribeReasonUseLess": "आता ॲप कमी वापरते",
+  "unsubscribeSurveyGuidanceGeneral": "प्रीमियम सुरू ठेवल्यास, तुम्ही सूचनांमधून सेवन नोंद करू शकता आणि पिल शीट आपोआप जोडण्याची सुविधा वापरत राहू शकता."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Non usei moito as funcións Premium",
   "unsubscribeReasonMissingFeature": "Non tiña a función que quería",
   "unsubscribeReasonHardToUse": "Custaba entender como usar a aplicación",
-  "unsubscribeReasonUseLess": "Uso a aplicación con menos frecuencia"
+  "unsubscribeReasonUseLess": "Uso a aplicación con menos frecuencia",
+  "unsubscribeSurveyGuidanceGeneral": "Se continúas con Premium, poderás seguir facendo o rexistro de tomas desde as notificacións e engadindo blísteres automaticamente."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Je n’ai pas beaucoup utilisé les fonctionnalités Premium",
   "unsubscribeReasonMissingFeature": "La fonctionnalité que je souhaitais manquait",
   "unsubscribeReasonHardToUse": "Il était difficile de comprendre comment utiliser l’application",
-  "unsubscribeReasonUseLess": "J’utilise moins souvent l’application"
+  "unsubscribeReasonUseLess": "J’utilise moins souvent l’application",
+  "unsubscribeSurveyGuidanceGeneral": "Si vous conservez Premium, vous pourrez continuer à ajouter des entrées au journal des prises depuis les notifications et à ajouter automatiquement des plaquettes."
 }

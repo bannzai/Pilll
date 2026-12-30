@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "ප්‍රීමියම් විශේෂාංග වැඩිය භාවිත කළේ නැහැ",
   "unsubscribeReasonMissingFeature": "මට අවශ්‍ය පහසුකම තිබුණේ නැහැ",
   "unsubscribeReasonHardToUse": "යෙදුම භාවිත කරන ආකාරය තේරුම් ගැනීම අපහසු වුණා",
-  "unsubscribeReasonUseLess": "දැන් යෙදුම භාවිත කරන්නේ අඩුවෙන්"
+  "unsubscribeReasonUseLess": "දැන් යෙදුම භාවිත කරන්නේ අඩුවෙන්",
+  "unsubscribeSurveyGuidanceGeneral": "ප්‍රීමියම් දිගටම භාවිත කළහොත්, දැනුම්දීම්වලින් පෙති ගැනීමේ සටහන එක් කිරීම සහ පෙති කාඩ්පත ස්වයංක්‍රීයව එක් කිරීම දිගටම භාවිත කළ හැකිය."
 }

@@ -621,5 +621,6 @@
   "unsubscribeReasonNotUsing": "Doeddwn i ddim yn defnyddio nodweddion premiwm yn aml",
   "unsubscribeReasonMissingFeature": "Doedd y nodwedd roeddwn i ei heisiau ddim ar gael",
   "unsubscribeReasonHardToUse": "Roedd hi'n anodd deall sut i'w ddefnyddio",
-  "unsubscribeReasonUseLess": "Rwy'n defnyddio'r ap yn llai aml"
+  "unsubscribeReasonUseLess": "Rwy'n defnyddio'r ap yn llai aml",
+  "unsubscribeSurveyGuidanceGeneral": "Os byddwch chi'n parhau â premiwm, gallwch chi barhau i greu cofnod cymryd o hysbysiadau ac ychwanegu stribed pils yn awtomatig."
 }
