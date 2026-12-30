@@ -244,6 +244,7 @@ void main() {
               pageIndex: 0, pillNumberInPillSheet: todayPillNumber);
         }
 
+        // このリポジトリの Widget Test はタップを書かない決まりだが、直した不具合がボタンの処理の中の登録し直しで起きていたため、ここだけは押して確かめる (https://github.com/bannzai/Pilll/issues/2355)
         await tester.tap(find.byType(AppOutlinedButton));
         // 通知の登録は Future の Timer の中で行われるため、時間を進めて終わらせる
         await tester.pump(const Duration(seconds: 1));
