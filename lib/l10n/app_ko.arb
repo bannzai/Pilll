@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "빠른 기록을 사용하면 앱을 열지 않고 알림에서 바로 복용을 기록할 수 있어요.",
   "unsubscribeSurveyGuidanceMissingFeature": "프리미엄에서는 알림 문구를 바꾸고 알약 시트에 날짜를 표시할 수도 있어요.",
   "unsubscribeSurveyGuidanceHardToUse": "알약 시트 그룹 자동 추가를 켜면 현재 시트가 끝난 뒤 새 알약 시트가 자동으로 추가돼요.",
-  "unsubscribeSurveyResumeGuide": "스토어의 구독 관리 화면에서 자동 갱신을 다시 켤 수 있어요."
+  "unsubscribeSurveyResumeGuide": "스토어의 구독 관리 화면에서 자동 갱신을 다시 켤 수 있어요.",
+  "unsubscribeSurveyOpenManagement": "구독 관리 화면 열기"
 }

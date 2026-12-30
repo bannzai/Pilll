@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "A gyors rögzítéssel az értesítésből is feljegyezheted a tabletta bevételét, az alkalmazás megnyitása nélkül.",
   "unsubscribeSurveyGuidanceMissingFeature": "A prémium részeként az emlékeztető értesítéseinek szövegét is módosíthatod, és dátumokat is láthatsz a tablettacsomagon.",
   "unsubscribeSurveyGuidanceHardToUse": "Ha bekapcsolod a tablettacsomag-csoportok automatikus hozzáadását, a jelenlegi tablettacsomag végén automatikusan hozzáadódik egy új.",
-  "unsubscribeSurveyResumeGuide": "Az automatikus megújítást az áruház előfizetéskezelő oldalán kapcsolhatod be újra."
+  "unsubscribeSurveyResumeGuide": "Az automatikus megújítást az áruház előfizetéskezelő oldalán kapcsolhatod be újra.",
+  "unsubscribeSurveyOpenManagement": "Előfizetés kezelése"
 }

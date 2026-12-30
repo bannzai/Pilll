@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Uz brzo bilježenje možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije.",
   "unsubscribeSurveyGuidanceMissingFeature": "Uz Premium možete promijeniti tekst obavijesti podsjetnika i prikazati datume na blisteru.",
   "unsubscribeSurveyGuidanceHardToUse": "Ako uključite automatsko dodavanje grupa blistera, novi blister automatski će se dodati kad završite trenutačni.",
-  "unsubscribeSurveyResumeGuide": "Automatsku obnovu možete ponovno uključiti na stranici za upravljanje pretplatama u trgovini."
+  "unsubscribeSurveyResumeGuide": "Automatsku obnovu možete ponovno uključiti na stranici za upravljanje pretplatama u trgovini.",
+  "unsubscribeSurveyOpenManagement": "Otvorite upravljanje pretplatom"
 }

@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Naudodami greitąjį įrašą galite pažymėti tabletės vartojimą tiesiai pranešime, neatidarę programėlės.",
   "unsubscribeSurveyGuidanceMissingFeature": "Su Premium taip pat galite keisti priminimo pranešimų tekstą ir matyti datas ant tablečių plokštelės.",
   "unsubscribeSurveyGuidanceHardToUse": "Įjungus automatinį tablečių plokštel grupių pridėjimą, pasibaigus dabartinei plokštelei bus automatiškai pridėta nauja tablečių plokštel.",
-  "unsubscribeSurveyResumeGuide": "Automatinį atnaujinimą galite vėl įjungti parduotuvės prenumeratų valdymo puslapyje."
+  "unsubscribeSurveyResumeGuide": "Automatinį atnaujinimą galite vėl įjungti parduotuvės prenumeratų valdymo puslapyje.",
+  "unsubscribeSurveyOpenManagement": "Atidarykite prenumeratos valdymą"
 }

@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Com o registro rápido, você pode registrar a tomada da pílula pela notificação, sem abrir o aplicativo.",
   "unsubscribeSurveyGuidanceMissingFeature": "Com Premium, você também pode mudar o texto das notificações de lembrete e ver as datas na cartela.",
   "unsubscribeSurveyGuidanceHardToUse": "Ao ativar a adição automática de grupos de cartelas, uma nova cartela será adicionada automaticamente quando a atual terminar.",
-  "unsubscribeSurveyResumeGuide": "Você pode reativar a renovação automática na página de gerenciamento de assinaturas da loja."
+  "unsubscribeSurveyResumeGuide": "Você pode reativar a renovação automática na página de gerenciamento de assinaturas da loja.",
+  "unsubscribeSurveyOpenManagement": "Abrir gerenciamento da assinatura"
 }

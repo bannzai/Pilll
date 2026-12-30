@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "ઝડપી નોંધથી તમે ઍપ ખોલ્યા વિના સૂચનામાંથી ગોળી લીધી હોવાની નોંધ કરી શકો છો.",
   "unsubscribeSurveyGuidanceMissingFeature": "પ્રીમિયમ સાથે તમે રિમાઇન્ડર સૂચનાઓનું લખાણ બદલી શકો છો અને ગોળીની સ્ટ્રિપ પર તારીખો પણ જોઈ શકો છો.",
   "unsubscribeSurveyGuidanceHardToUse": "ગોળીની સ્ટ્રિપના જૂથો આપમેળે ઉમેરવાનું ચાલુ કરશો, તો હાલની સ્ટ્રિપ પૂરી થયા પછી નવી ગોળીની સ્ટ્રિપ આપમેળે ઉમેરાશે.",
-  "unsubscribeSurveyResumeGuide": "તમે સ્ટોરના સબ્સ્ક્રિપ્શન સંચાલન પેજ પરથી આપમેળે નવીકરણ ફરી ચાલુ કરી શકો છો."
+  "unsubscribeSurveyResumeGuide": "તમે સ્ટોરના સબ્સ્ક્રિપ્શન સંચાલન પેજ પરથી આપમેળે નવીકરણ ફરી ચાલુ કરી શકો છો.",
+  "unsubscribeSurveyOpenManagement": "સબ્સ્ક્રિપ્શન વ્યવસ્થાપન ખોલો"
 }

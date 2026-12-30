@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "فوری ریکارڈ کے ذریعے آپ ایپ کھولے بغیر اطلاع سے گولی لینے کا اندراج کر سکتی ہیں۔",
   "unsubscribeSurveyGuidanceMissingFeature": "پریمیم کے ساتھ آپ یاد دہانی کی اطلاع کا متن بدل سکتی ہیں اور پٹی پر تاریخیں بھی دیکھ سکتی ہیں۔",
   "unsubscribeSurveyGuidanceHardToUse": "پٹی کے گروپس خودکار طور پر شامل کرنے کا اختیار آن کریں تو موجودہ پٹی ختم ہونے کے بعد نئی پٹی خودکار طور پر شامل ہو جائے گی۔",
-  "unsubscribeSurveyResumeGuide": "آپ اسٹور کے سبسکرپشن مینجمنٹ صفحے سے خودکار تجدید دوبارہ شروع کر سکتے ہیں۔"
+  "unsubscribeSurveyResumeGuide": "آپ اسٹور کے سبسکرپشن مینجمنٹ صفحے سے خودکار تجدید دوبارہ شروع کر سکتے ہیں۔",
+  "unsubscribeSurveyOpenManagement": "سبسکرپشن کا انتظام کھولیں"
 }

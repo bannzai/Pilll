@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "باستخدام التسجيل السريع، يمكنكِ تسجيل تناول الحبة من الإشعار دون فتح التطبيق.",
   "unsubscribeSurveyGuidanceMissingFeature": "مع بريميوم، يمكنكِ أيضًا تغيير نص إشعارات التذكير وعرض التواريخ على شريط الحبوب.",
   "unsubscribeSurveyGuidanceHardToUse": "عند تفعيل الإضافة التلقائية لمجموعات الشريط، سيُضاف شريط جديد تلقائيًا بعد انتهاء الشريط الحالي.",
-  "unsubscribeSurveyResumeGuide": "يمكنكِ إعادة تفعيل التجديد التلقائي من صفحة إدارة الاشتراكات في المتجر."
+  "unsubscribeSurveyResumeGuide": "يمكنكِ إعادة تفعيل التجديد التلقائي من صفحة إدارة الاشتراكات في المتجر.",
+  "unsubscribeSurveyOpenManagement": "افتحي إدارة الاشتراك"
 }

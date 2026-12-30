@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația.",
   "unsubscribeSurveyGuidanceMissingFeature": "Cu premium poți schimba și textul notificărilor pentru memento și poți vedea datele pe blister.",
   "unsubscribeSurveyGuidanceHardToUse": "Dacă activezi adăugarea automată a grupurilor de blistere, se va adăuga automat un blister nou după terminarea celui actual.",
-  "unsubscribeSurveyResumeGuide": "Poți reactiva reînnoirea automată din pagina de gestionare a abonamentelor din magazin."
+  "unsubscribeSurveyResumeGuide": "Poți reactiva reînnoirea automată din pagina de gestionare a abonamentelor din magazin.",
+  "unsubscribeSurveyOpenManagement": "Deschide gestionarea abonamentului"
 }

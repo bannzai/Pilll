@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "S hitrim vnosom lahko jemanje tabletke zabeležite neposredno iz obvestila, ne da bi odprli aplikacijo.",
   "unsubscribeSurveyGuidanceMissingFeature": "S Premium lahko spremenite tudi besedilo obvestil opomnika in vidite datume na ploščici.",
   "unsubscribeSurveyGuidanceHardToUse": "Če vklopite samodejno dodajanje skupin ploščic, se bo po koncu trenutne ploščice samodejno dodala nova ploščic.",
-  "unsubscribeSurveyResumeGuide": "Samodejno podaljševanje lahko znova vklopite na strani za upravljanje naročnin v trgovini."
+  "unsubscribeSurveyResumeGuide": "Samodejno podaljševanje lahko znova vklopite na strani za upravljanje naročnin v trgovini.",
+  "unsubscribeSurveyOpenManagement": "Odprite upravljanje naročnine"
 }

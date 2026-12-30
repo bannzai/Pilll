@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "With Quick record, you can log taking your pill from the notification without opening the app.",
   "unsubscribeSurveyGuidanceMissingFeature": "With Premium, you can also change reminder notification text and show dates on your pill pack.",
   "unsubscribeSurveyGuidanceHardToUse": "Turn on automatic pill pack group addition, and a new pill pack will be added automatically when your current pack ends.",
-  "unsubscribeSurveyResumeGuide": "You can turn auto-renewal back on from the store’s subscription management page."
+  "unsubscribeSurveyResumeGuide": "You can turn auto-renewal back on from the store’s subscription management page.",
+  "unsubscribeSurveyOpenManagement": "Manage subscription"
 }

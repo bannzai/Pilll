@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Ar ātro ierakstu varat atzīmēt tabletes lietošanu tieši paziņojumā, neatverot lietotni.",
   "unsubscribeSurveyGuidanceMissingFeature": "Ar Premium varat arī mainīt atgādinājumu paziņojumu tekstu un skatīt datumus uz tablešu blistera.",
   "unsubscribeSurveyGuidanceHardToUse": "Ja ieslēgsiet tablešu blister grupu automātisku pievienošanu, pēc pašreizējā blistera beigām automātiski tiks pievienots jauns tablešu blister.",
-  "unsubscribeSurveyResumeGuide": "Automātisko atjaunošanu varat atkal ieslēgt veikala abonementu pārvaldības lapā."
+  "unsubscribeSurveyResumeGuide": "Automātisko atjaunošanu varat atkal ieslēgt veikala abonementu pārvaldības lapā.",
+  "unsubscribeSurveyOpenManagement": "Atveriet abonementa pārvaldību"
 }

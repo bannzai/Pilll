@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Sürətli qeyd ilə tətbiqi açmadan bildirişdən həb qəbulunu qeyd edə bilərsiniz.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premium ilə xatırlatma bildirişlərinin mətnini dəyişə və həb blister üzərində tarixləri də görə bilərsiniz.",
   "unsubscribeSurveyGuidanceHardToUse": "Həb blister qruplarının avtomatik əlavə edilməsini aktiv etsəniz, cari blister bitdikdən sonra yeni həb blister avtomatik əlavə olunacaq.",
-  "unsubscribeSurveyResumeGuide": "Avtomatik yenilənməni mağazanın abunəlikləri idarəetmə səhifəsindən yenidən aktivləşdirə bilərsiniz."
+  "unsubscribeSurveyResumeGuide": "Avtomatik yenilənməni mağazanın abunəlikləri idarəetmə səhifəsindən yenidən aktivləşdirə bilərsiniz.",
+  "unsubscribeSurveyOpenManagement": "Abunəlik idarəsini açın"
 }

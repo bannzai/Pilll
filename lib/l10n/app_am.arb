@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "ፈጣን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።",
   "unsubscribeSurveyGuidanceMissingFeature": "በፕሪሚየም የማሳሰቢያ ማሳወቂያዎችን ጽሑፍ መቀየር እና በክኒን ሉህ ላይ ቀናትን ማየት ይችላሉ።",
   "unsubscribeSurveyGuidanceHardToUse": "የክኒን ሉህ ቡድኖችን በራስ-ሰር ማከልን ሲያበሩ፣ አሁን ያለው ክኒን ሉህ ሲያልቅ አዲስ ክኒን ሉህ በራስ-ሰር ይታከላል።",
-  "unsubscribeSurveyResumeGuide": "ራስ-ሰር እድሳትን በመደብሩ የደንበኝነት ምዝገባ አስተዳደር ገጽ ላይ እንደገና ማስጀመር ይችላሉ።"
+  "unsubscribeSurveyResumeGuide": "ራስ-ሰር እድሳትን በመደብሩ የደንበኝነት ምዝገባ አስተዳደር ገጽ ላይ እንደገና ማስጀመር ይችላሉ።",
+  "unsubscribeSurveyOpenManagement": "የደንበኝነት አስተዳደርን ይክፈቱ"
 }

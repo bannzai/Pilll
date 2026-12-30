@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Me regjistrimin e shpejtë mund ta shënoni marrjen e pilulës nga njoftimi, pa e hapur aplikacionin.",
   "unsubscribeSurveyGuidanceMissingFeature": "Me premium mund të ndryshoni edhe tekstin e njoftimeve të rikujtuesit dhe të shihni datat në blister.",
   "unsubscribeSurveyGuidanceHardToUse": "Nëse aktivizoni shtimin automatik të grupeve të blisterave, një blister i ri do të shtohet automatikisht pasi të mbarojë ai aktual.",
-  "unsubscribeSurveyResumeGuide": "Mund ta riaktivizoni rinovimin automatik te faqja e menaxhimit të abonimeve në dyqan."
+  "unsubscribeSurveyResumeGuide": "Mund ta riaktivizoni rinovimin automatik te faqja e menaxhimit të abonimeve në dyqan.",
+  "unsubscribeSurveyOpenManagement": "Hapni menaxhimin e abonimit"
 }

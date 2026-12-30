@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Với tính năng ghi nhanh, bạn có thể ghi lại việc uống thuốc ngay từ thông báo mà không cần mở ứng dụng.",
   "unsubscribeSurveyGuidanceMissingFeature": "Với Premium, bạn cũng có thể đổi nội dung thông báo lời nhắc và xem ngày trên vỉ thuốc.",
   "unsubscribeSurveyGuidanceHardToUse": "Khi bật tính năng tự động thêm nhóm vỉ thuốc, một vỉ thuốc mới sẽ tự động được thêm sau khi vỉ hiện tại dùng hết.",
-  "unsubscribeSurveyResumeGuide": "Bạn có thể bật lại tính năng tự động gia hạn trên trang quản lý gói đăng ký của cửa hàng ứng dụng."
+  "unsubscribeSurveyResumeGuide": "Bạn có thể bật lại tính năng tự động gia hạn trên trang quản lý gói đăng ký của cửa hàng ứng dụng.",
+  "unsubscribeSurveyOpenManagement": "Mở trang quản lý gói đăng ký"
 }

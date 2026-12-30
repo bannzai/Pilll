@@ -626,5 +626,6 @@
   "unsubscribeSurveyGuidanceNotUsing": "Með flýtiskráningu geturðu skráð töku pillunnar beint úr tilkynningu án þess að opna appið.",
   "unsubscribeSurveyGuidanceMissingFeature": "Með Premium geturðu líka breytt texta áminninga og séð dagsetningar á pilluspjaldinu.",
   "unsubscribeSurveyGuidanceHardToUse": "Ef þú kveikir á sjálfvirkri viðbót pilluspjaldahópa bætist nýtt pilluspjald sjálfkrafa við þegar það núverandi klárast.",
-  "unsubscribeSurveyResumeGuide": "Þú getur kveikt aftur á sjálfvirkri endurnýjun á síðu verslunarinnar fyrir umsjón með áskriftum."
+  "unsubscribeSurveyResumeGuide": "Þú getur kveikt aftur á sjálfvirkri endurnýjun á síðu verslunarinnar fyrir umsjón með áskriftum.",
+  "unsubscribeSurveyOpenManagement": "Opna umsjón með áskrift"
 }
