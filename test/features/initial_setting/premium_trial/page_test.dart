@@ -34,7 +34,6 @@ import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/timezone.dart';
 
-import '../../../helper/fake.dart';
 import '../../../helper/mock.mocks.dart';
 
 /// 端末の代わりに、予約中の通知をメモリに持つプラグイン
@@ -171,7 +170,7 @@ void main() {
         final originalAnalytics = analytics;
         final originalErrorLogger = errorLogger;
         localNotificationService = _InMemoryLocalNotificationService();
-        analytics = FakeAnalytics();
+        analytics = MockAnalytics();
         errorLogger = MockErrorLogger();
         addTearDown(() {
           localNotificationService = originalLocalNotificationService;

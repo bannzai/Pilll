@@ -789,21 +789,30 @@ void main() {
     });
 
     group("服用の通知の登録", () {
+      setUp(() {
+        final originalTodayRepository = todayRepository;
+        final mockTodayRepository = MockTodayService();
+        when(mockTodayRepository.now())
+            .thenReturn(DateTime.parse("2020-09-19"));
+        todayRepository = mockTodayRepository;
+        addTearDown(() => todayRepository = originalTodayRepository);
+      });
+
       for (final (userState, user, premiumOrTrial) in [
         ("トライアルを開始していないユーザー", const User(), true),
         (
           "トライアル中のユーザー",
           User(
-            beginTrialDate: now().subtract(const Duration(days: 1)),
-            trialDeadlineDate: now().add(const Duration(days: 1)),
+            beginTrialDate: DateTime.parse("2020-09-18"),
+            trialDeadlineDate: DateTime.parse("2020-09-20"),
           ),
           true,
         ),
         (
           "トライアルが終わった無料のユーザー",
           User(
-            beginTrialDate: now().subtract(const Duration(days: 46)),
-            trialDeadlineDate: now().subtract(const Duration(days: 1)),
+            beginTrialDate: DateTime.parse("2020-08-04"),
+            trialDeadlineDate: DateTime.parse("2020-09-18"),
           ),
           false,
         ),
@@ -811,8 +820,8 @@ void main() {
           "トライアルが終わったプレミアムのユーザー",
           User(
             isPremium: true,
-            beginTrialDate: now().subtract(const Duration(days: 46)),
-            trialDeadlineDate: now().subtract(const Duration(days: 1)),
+            beginTrialDate: DateTime.parse("2020-08-04"),
+            trialDeadlineDate: DateTime.parse("2020-09-18"),
           ),
           true,
         ),
@@ -838,25 +847,26 @@ void main() {
       }
 
       group("今日飲む番号を選ばなかった場合", () {
-        /// 今日が [beginDaysAgo] + 1 番目の、28錠1枚のピルシートグループ
-        PillSheetGroup savedPillSheetGroup({required int beginDaysAgo}) {
+        /// [beginDate] に飲み始めた、28錠1枚のピルシートグループ
+        PillSheetGroup savedPillSheetGroup({required DateTime beginDate}) {
           final pillSheet = PillSheet.v1(
             id: "saved_pill_sheet_id",
             groupIndex: 0,
             typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-            beginDate: today().subtract(Duration(days: beginDaysAgo)),
+            beginDate: beginDate,
             lastTakenDate: null,
-            createdAt: now(),
+            createdAt: beginDate,
           );
           return PillSheetGroup(
             pillSheetIDs: [pillSheet.id!],
             pillSheets: [pillSheet],
-            createdAt: now(),
+            createdAt: beginDate,
           );
         }
 
-        test("トライアルを開始済みで、使用中のピルシートが保存されていれば、そのピルシートの通知を登録する", () async {
-          final pillSheetGroup = savedPillSheetGroup(beginDaysAgo: 3);
+        test("トライアルを開始済みで、今日が保存されたピルシートの最後の日なら、そのピルシートの通知を登録する", () async {
+          final pillSheetGroup =
+              savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"));
 
           await buildContainer(
             endInitialSetting: MockEndInitialSetting(),
@@ -880,9 +890,9 @@ void main() {
             null,
           ),
           (
-            "トライアルを開始済みで、保存されたピルシートの期間が終わっていれば",
+            "トライアルを開始済みで、保存されたピルシートの期間が昨日で終わっていれば",
             User(beginTrialDate: DateTime.parse("2020-09-01")),
-            savedPillSheetGroup(beginDaysAgo: 29),
+            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-22")),
           ),
           ("トライアルを開始していなければ", const User(), null),
         ]) {
