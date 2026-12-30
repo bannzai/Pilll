@@ -1898,7 +1898,8 @@ void main() {
   });
 
   group("#initialSettingStateNotifierProvider", () {
-    // userChanges の通知を userChanges に流して再現する。databaseProvider は最初の通知が届くまで FirebaseAuth を直接読むため、1 回目の通知を届けてから返す
+    /// 1 回目の通知で userID の利用者がログイン済みになった ProviderContainer を返す。
+    /// 2 回目以降の通知は userChanges に流して再現する。databaseProvider は最初の通知が届くまで FirebaseAuth を直接読むため、1 回目の通知を届けてから返す
     Future<ProviderContainer> containerWithSignedInUser({
       required StreamController<firebase_auth.User?> userChanges,
       required String userID,
@@ -1997,6 +1998,8 @@ void main() {
       ('user_1', 'user_2', true),
       ('user_1', 'user_1', false),
       (null, 'user_1', true),
+      ('user_1', null, true),
+      (null, null, false),
     ]) {
       test(
           "databaseProvider の利用者が $databaseUserID、ログイン中の利用者が $currentUserID の時は $expected",
@@ -2006,8 +2009,12 @@ void main() {
             databaseProvider.overrideWith(
               (ref) => DatabaseConnection(databaseUserID),
             ),
-            firebaseCurrentUserIDProvider.overrideWithValue(
-              () => currentUserID,
+            firebaseAuthProvider.overrideWithValue(
+              FakeFirebaseAuth(
+                fakeCurrentUser: currentUserID == null
+                    ? null
+                    : FakeFirebaseAuthUser(fakeUID: currentUserID),
+              ),
             ),
           ],
         );

@@ -44,16 +44,14 @@ final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<In
   },
 );
 
-/// FirebaseAuth が今ログインしている利用者の ID を返す関数を提供する。テストでは Firebase を呼ばない関数に差し替える
-final firebaseCurrentUserIDProvider = Provider<String? Function()>(
-  (ref) => () => FirebaseAuth.instance.currentUser?.uid,
-);
+/// ログイン中の利用者を読む FirebaseAuth を提供する。テストでは Firebase を呼ばない Fake に差し替える
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
 
 /// ログインした利用者の通知が databaseProvider にまだ届いていないかを返す関数を提供する。
 /// 届くと入力の状態が作り直されて HUD が消える。同じ利用者での再ログインや、通知が先に届いた時は作り直されないため、HUD を出すと消えなくなる。
 /// ログインが終わった時点の currentUser は新しい利用者を指す (出典: firebase_auth_platform_interface 9.1.0 の MethodChannelFirebaseAuth.signInWithProvider は、戻る前に currentUser を書き換える)
 final isWaitingForSignedInUserProvider = Provider<bool Function()>(
-  (ref) => () => ref.read(firebaseCurrentUserIDProvider)() != ref.read(databaseProvider).userIDOrNull,
+  (ref) => () => ref.read(firebaseAuthProvider).currentUser?.uid != ref.read(databaseProvider).userIDOrNull,
 );
 
 class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
