@@ -108,8 +108,14 @@ class FakeStoreProduct extends Fake implements StoreProduct {
 
 /// firebaseAuthUser.metadata.creationTime（利用開始日）を差し替えるためのFake
 class FakeFirebaseAuthUser extends Fake implements firebase_auth.User {
-  FakeFirebaseAuthUser({required this.fakeCreationTime});
+  FakeFirebaseAuthUser({this.fakeCreationTime, this.fakeUID});
   final DateTime? fakeCreationTime;
+
+  /// uid が返す利用者の ID。渡さずに uid を読むと例外になる
+  final String? fakeUID;
+
+  @override
+  String get uid => fakeUID!;
 
   @override
   firebase_auth.UserMetadata get metadata =>

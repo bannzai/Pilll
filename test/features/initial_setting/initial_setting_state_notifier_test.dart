@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/services.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:pilll/entity/firestore_id_generator.dart';
@@ -15,6 +18,8 @@ import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 
+import 'package:pilll/provider/auth.dart';
+import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
@@ -28,6 +33,7 @@ import 'package:pilll/utils/local_notification.dart';
 import 'package:riverpod/riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helper/fake.dart';
 import '../../helper/mock.mocks.dart';
 
 void main() {
@@ -83,6 +89,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -125,6 +132,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -182,6 +190,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -228,6 +237,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -275,6 +285,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -328,6 +339,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -375,6 +387,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -468,6 +481,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -581,6 +595,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -686,6 +701,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => batchSetSetting),
@@ -737,6 +753,7 @@ void main() {
       );
       return ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith((ref) => endInitialSetting),
           batchFactoryProvider.overrideWithValue(batchFactory),
           batchSetSettingProvider.overrideWith((ref) => MockBatchSetSetting()),
@@ -1086,6 +1103,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1540,6 +1558,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1613,6 +1632,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1654,6 +1674,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1710,6 +1731,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1752,6 +1774,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1797,6 +1820,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1837,6 +1861,7 @@ void main() {
 
       final container = ProviderContainer(
         overrides: [
+          databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
           endInitialSettingProvider.overrideWith(
             (ref) => MockEndInitialSetting(),
           ),
@@ -1868,6 +1893,101 @@ void main() {
           PillSheetType.pillsheet_21,
           PillSheetType.pillsheet_21,
         ],
+      );
+    });
+  });
+
+  group("#initialSettingStateNotifierProvider", () {
+    // userChanges の通知を userChanges に流して再現する。databaseProvider は最初の通知が届くまで FirebaseAuth を直接読むため、1 回目の通知を届けてから返す
+    Future<ProviderContainer> containerWithSignedInUser({
+      required StreamController<firebase_auth.User?> userChanges,
+      required String userID,
+    }) async {
+      final container = ProviderContainer(
+        overrides: [
+          firebaseUserStateProvider.overrideWith((ref) => userChanges.stream),
+          remoteConfigParameterProvider.overrideWithValue(
+            RemoteConfigParameter(),
+          ),
+          registerReminderLocalNotificationRunnerProvider.overrideWithValue(
+            registerReminderLocalNotificationRunner,
+          ),
+          setYazFlexInitialSettingAttributeProvider.overrideWithValue(
+            setYazFlexInitialSettingAttribute,
+          ),
+        ],
+      );
+      addTearDown(userChanges.close);
+      addTearDown(container.dispose);
+      container.listen(firebaseUserStateProvider, (_, __) {});
+      userChanges.add(FakeFirebaseAuthUser(fakeUID: userID));
+      await container.read(firebaseUserStateProvider.future);
+      // 初期設定の画面が開いている間と同じく、autoDispose で破棄されないようにする
+      container.listen(initialSettingStateNotifierProvider, (_, __) {});
+      return container;
+    }
+
+    test("ピルシートと今日飲む番号を選んだ後に同じ ID の利用者の通知がもう 1 回届いても、選んだ内容が残る", () async {
+      final userChanges = StreamController<firebase_auth.User?>();
+      final container = await containerWithSignedInUser(
+        userChanges: userChanges,
+        userID: 'user_1',
+      );
+      final store = container.read(
+        initialSettingStateNotifierProvider.notifier,
+      );
+      store.selectedFirstPillSheetType(PillSheetType.pillsheet_28_0);
+      store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 3);
+      final databaseBeforeNotification = container.read(databaseProvider);
+
+      userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
+      await container.pump();
+
+      // 2 回目の通知が databaseProvider まで届いている
+      expect(
+        container.read(databaseProvider),
+        isNot(same(databaseBeforeNotification)),
+      );
+      expect(
+        container.read(initialSettingStateNotifierProvider).pillSheetTypes,
+        List.filled(3, PillSheetType.pillsheet_28_0),
+      );
+      expect(
+        container.read(initialSettingStateNotifierProvider).todayPillNumber,
+        const InitialSettingTodayPillNumber(
+          pageIndex: 0,
+          pillNumberInPillSheet: 3,
+        ),
+      );
+    });
+
+    test("別の ID の利用者の通知が届くと、選んだ内容を捨て、保存の全てに新しい利用者の接続を使う", () async {
+      final userChanges = StreamController<firebase_auth.User?>();
+      final container = await containerWithSignedInUser(
+        userChanges: userChanges,
+        userID: 'user_1',
+      );
+      container
+          .read(initialSettingStateNotifierProvider.notifier)
+          .selectedFirstPillSheetType(PillSheetType.pillsheet_28_0);
+
+      userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_2'));
+      await container.pump();
+
+      final store = container.read(
+        initialSettingStateNotifierProvider.notifier,
+      );
+      expect(store.batchFactory.database.userID, 'user_2');
+      expect(store.endInitialSetting.databaseConnection.userID, 'user_2');
+      expect(store.batchSetSetting.databaseConnection.userID, 'user_2');
+      expect(
+        store.batchSetPillSheetModifiedHistory.databaseConnection.userID,
+        'user_2',
+      );
+      expect(store.batchSetPillSheetGroup.databaseConnection.userID, 'user_2');
+      expect(
+        container.read(initialSettingStateNotifierProvider).pillSheetTypes,
+        isEmpty,
       );
     });
   });
