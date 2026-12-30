@@ -9,6 +9,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/components/atoms/button.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
@@ -161,10 +162,12 @@ void main() {
       const previousReminderTitle = '前の設定で予約した通知';
 
       /// 28錠のピルシートの [todayPillNumber] 番目を今日飲む番号に選び (null なら選ばない)、「アプリをはじめる」を押した後の、予約中の服用の通知を返す。
-      /// 押す前から、前の設定で予約した服用の通知が 1 件残っている。保存済みのピルシートは無い。
+      /// 押す前から、前の設定で予約した服用の通知が 1 件残っている。保存済みの最新のピルシートグループは [latestPillSheetGroup] にする。
       /// ピルシート・設定の Provider は、入れ直した直後と同じく値を読み終えていない状態にする
       Future<List<PendingNotificationRequest>> startApp(WidgetTester tester,
-          {required User user, int? todayPillNumber = 1}) async {
+          {required User user,
+          int? todayPillNumber = 1,
+          PillSheetGroup? latestPillSheetGroup}) async {
         await initializeDateFormatting();
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
             const MethodChannel('flutter_timezone'), (_) async => 'Asia/Tokyo');
@@ -210,7 +213,7 @@ void main() {
               latestPillSheetGroupProvider.overrideWith((ref) =>
                   Stream.fromFuture(Completer<PillSheetGroup?>().future)),
               fetchLatestPillSheetGroupProvider
-                  .overrideWithValue(() async => null),
+                  .overrideWithValue(() async => latestPillSheetGroup),
               settingProvider.overrideWith(
                   (ref) => Stream.fromFuture(Completer<Never>().future)),
               endInitialSettingProvider
@@ -279,20 +282,41 @@ void main() {
             everyElement(contains('番')));
       });
 
-      testWidgets('使用中のピルシートが無い利用者が番号を選ばずにやり直した時は、前の設定で予約した通知が残らない',
-          (tester) async {
-        expect(
-          await startApp(
-            tester,
-            user: User(
-              beginTrialDate: now().subtract(const Duration(days: 46)),
-              trialDeadlineDate: now().subtract(const Duration(days: 1)),
-            ),
-            todayPillNumber: null,
+      final endedPillSheet = PillSheet.v1(
+        id: 'ended_pill_sheet_id',
+        groupIndex: 0,
+        typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+        beginDate: today().subtract(const Duration(days: 28)),
+        lastTakenDate: null,
+        createdAt: now(),
+      );
+      for (final (savedState, latestPillSheetGroup) in [
+        ('ピルシートが保存されていない', null),
+        (
+          '保存されたピルシートの期間が昨日で終わった',
+          PillSheetGroup(
+            pillSheetIDs: [endedPillSheet.id!],
+            pillSheets: [endedPillSheet],
+            createdAt: now(),
           ),
-          isEmpty,
-        );
-      });
+        ),
+      ]) {
+        testWidgets('$savedState利用者が番号を選ばずにやり直した時は、前の設定で予約した通知が残らない',
+            (tester) async {
+          expect(
+            await startApp(
+              tester,
+              user: User(
+                beginTrialDate: now().subtract(const Duration(days: 46)),
+                trialDeadlineDate: now().subtract(const Duration(days: 1)),
+              ),
+              todayPillNumber: null,
+              latestPillSheetGroup: latestPillSheetGroup,
+            ),
+            isEmpty,
+          );
+        });
+      }
 
       testWidgets('トライアルが終わった無料の利用者がやり直した時は、無料の文面で予約される', (tester) async {
         final pendingReminders = await startApp(
