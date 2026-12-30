@@ -49,6 +49,9 @@ class DatabaseConnection {
   String get userID => _userID!;
   final String? _userID;
 
+  /// 接続先の利用者の ID。未ログインで ID が決まっていない時は null
+  String? get userIDOrNull => _userID;
+
   final FromFirestore<User> _userFromFirestore = (snapshot, options) => User.fromJson(snapshot.data()!..putIfAbsent('id', () => snapshot.id));
   final ToFirestore<User> _userToFirestore = (user, options) => user.toJson();
   DocumentReference<User> userReference() => FirebaseFirestore.instance.collection(_CollectionPath.users).doc(userID).withConverter(

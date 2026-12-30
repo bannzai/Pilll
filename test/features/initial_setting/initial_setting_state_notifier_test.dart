@@ -1991,4 +1991,30 @@ void main() {
       );
     });
   });
+
+  group("#isWaitingForSignedInUserProvider", () {
+    for (final (databaseUserID, currentUserID, expected) in [
+      ('user_1', 'user_2', true),
+      ('user_1', 'user_1', false),
+      (null, 'user_1', true),
+    ]) {
+      test(
+          "databaseProvider の利用者が $databaseUserID、ログイン中の利用者が $currentUserID の時は $expected",
+          () {
+        final container = ProviderContainer(
+          overrides: [
+            databaseProvider.overrideWith(
+              (ref) => DatabaseConnection(databaseUserID),
+            ),
+            firebaseCurrentUserIDProvider.overrideWithValue(
+              () => currentUserID,
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        expect(container.read(isWaitingForSignedInUserProvider)(), expected);
+      });
+    }
+  });
 }

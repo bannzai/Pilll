@@ -30,6 +30,7 @@ class InitialSettingPillSheetGroupPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(initialSettingStateNotifierProvider.notifier);
     final state = ref.watch(initialSettingStateNotifierProvider);
+    final isWaitingForSignedInUser = ref.watch(isWaitingForSignedInUserProvider);
     final isAppleLinked = ref.watch(isAppleLinkedProvider);
     final isGoogleLinked = ref.watch(isGoogleLinkedProvider);
 
@@ -149,7 +150,9 @@ class InitialSettingPillSheetGroupPage extends HookConsumerWidget {
                                 context,
                                 SignInSheetStateContext.initialSetting,
                                 (accountType) async {
-                                  store.showHUD();
+                                  if (isWaitingForSignedInUser()) {
+                                    store.showHUD();
+                                  }
                                   // このページは「ヤーズフレックスの方ですか？」のページから push されるため、
                                   // ログイン後にホームへ切り替わるルートの上に残らないよう最初のページまで戻す
                                   Navigator.of(context).popUntil((route) => route.isFirst);
