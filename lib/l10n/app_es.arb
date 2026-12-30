@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "No tenía la función que quería",
   "unsubscribeReasonHardToUse": "Era difícil entender cómo usar la app",
   "unsubscribeReasonUseLess": "Uso la aplicación con menos frecuencia",
-  "unsubscribeSurveyGuidanceGeneral": "Si continúas con Premium, podrás seguir usando el registro de toma desde las notificaciones y la adición automática de blísteres."
+  "unsubscribeSurveyGuidanceGeneral": "Si continúas con Premium, podrás seguir usando el registro de toma desde las notificaciones y la adición automática de blísteres.",
+  "unsubscribeSurveyGuidanceNotUsing": "Con el registro rápido, puedes registrar la toma de la píldora desde la notificación sin abrir la aplicación."
 }

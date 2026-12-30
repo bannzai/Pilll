@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Fitur yang saya inginkan tidak tersedia",
   "unsubscribeReasonHardToUse": "Cara menggunakan aplikasi sulit dipahami",
   "unsubscribeReasonUseLess": "Saya lebih jarang menggunakan aplikasi",
-  "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis."
+  "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis.",
+  "unsubscribeSurveyGuidanceNotUsing": "Dengan Catatan Cepat, Anda dapat mencatat konsumsi pil langsung dari notifikasi tanpa membuka aplikasi."
 }

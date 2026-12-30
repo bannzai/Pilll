@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Kipengele nilichotaka hakikuwepo",
   "unsubscribeReasonHardToUse": "Ilikuwa vigumu kuelewa jinsi ya kutumia programu",
   "unsubscribeReasonUseLess": "Ninatumia programu mara chache zaidi",
-  "unsubscribeSurveyGuidanceGeneral": "Ukiendelea kutumia Premium, bado unaweza kuweka rekodi ya kumeza vidonge kupitia arifa na kuongeza pakiti ya vidonge kiotomatiki."
+  "unsubscribeSurveyGuidanceGeneral": "Ukiendelea kutumia Premium, bado unaweza kuweka rekodi ya kumeza vidonge kupitia arifa na kuongeza pakiti ya vidonge kiotomatiki.",
+  "unsubscribeSurveyGuidanceNotUsing": "Kwa rekodi ya haraka, unaweza kurekodi kumeza kidonge kupitia arifa bila kufungua programu."
 }

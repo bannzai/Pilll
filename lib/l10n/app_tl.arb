@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Wala ang tampok na gusto ko",
   "unsubscribeReasonHardToUse": "Mahirap maunawaan kung paano gamitin ang app",
   "unsubscribeReasonUseLess": "Mas madalang ko nang gamitin ang app",
-  "unsubscribeSurveyGuidanceGeneral": "Kung ipagpapatuloy ninyo ang Premium, magagamit pa rin ninyo ang tala ng pag-inom mula sa mga abiso at ang awtomatikong pagdagdag ng pakete ng pildoras."
+  "unsubscribeSurveyGuidanceGeneral": "Kung ipagpapatuloy ninyo ang Premium, magagamit pa rin ninyo ang tala ng pag-inom mula sa mga abiso at ang awtomatikong pagdagdag ng pakete ng pildoras.",
+  "unsubscribeSurveyGuidanceNotUsing": "Sa Mabilisang tala, maaari ninyong itala ang pag-inom ng pildoras mula sa abiso nang hindi binubuksan ang app."
 }

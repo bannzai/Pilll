@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "قابلیتی که می‌خواستم وجود نداشت",
   "unsubscribeReasonHardToUse": "فهمیدن روش استفاده از برنامه سخت بود",
   "unsubscribeReasonUseLess": "کمتر از برنامه استفاده می‌کنم",
-  "unsubscribeSurveyGuidanceGeneral": "اگر پریمیوم را ادامه دهید، همچنان می‌توانید از ثبت مصرف از طریق اعلان‌ها و افزودن خودکار ورق قرص استفاده کنید."
+  "unsubscribeSurveyGuidanceGeneral": "اگر پریمیوم را ادامه دهید، همچنان می‌توانید از ثبت مصرف از طریق اعلان‌ها و افزودن خودکار ورق قرص استفاده کنید.",
+  "unsubscribeSurveyGuidanceNotUsing": "با ثبت سریع می‌توانید مصرف قرص را از طریق اعلان ثبت کنید، بدون اینکه برنامه را باز کنید."
 }

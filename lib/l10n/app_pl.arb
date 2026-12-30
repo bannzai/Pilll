@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Brakowało mi potrzebnej funkcji",
   "unsubscribeReasonHardToUse": "Trudno było zrozumieć, jak korzystać z aplikacji",
   "unsubscribeReasonUseLess": "Rzadziej korzystam z aplikacji",
-  "unsubscribeSurveyGuidanceGeneral": "Jeśli nadal będziesz korzystać z premium, wciąż możesz dodawać wpisy o przyjęciu leku z powiadomień i automatycznie dodawać blistry."
+  "unsubscribeSurveyGuidanceGeneral": "Jeśli nadal będziesz korzystać z premium, wciąż możesz dodawać wpisy o przyjęciu leku z powiadomień i automatycznie dodawać blistry.",
+  "unsubscribeSurveyGuidanceNotUsing": "Dzięki szybkiemu zapisowi możesz odnotować przyjęcie tabletki bezpośrednio z powiadomienia, bez otwierania aplikacji."
 }

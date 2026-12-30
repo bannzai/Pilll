@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "لم أجد الميزة التي أردتها",
   "unsubscribeReasonHardToUse": "كان من الصعب فهم طريقة الاستخدام",
   "unsubscribeReasonUseLess": "أستخدم التطبيق أقل",
-  "unsubscribeSurveyGuidanceGeneral": "إذا واصلتِ اشتراك بريميوم، يمكنكِ الاستمرار في استخدام تسجيل تناول الحبوب من الإشعارات وإضافة شريط الحبوب تلقائيًا."
+  "unsubscribeSurveyGuidanceGeneral": "إذا واصلتِ اشتراك بريميوم، يمكنكِ الاستمرار في استخدام تسجيل تناول الحبوب من الإشعارات وإضافة شريط الحبوب تلقائيًا.",
+  "unsubscribeSurveyGuidanceNotUsing": "باستخدام التسجيل السريع، يمكنكِ تسجيل تناول الحبة من الإشعار دون فتح التطبيق."
 }

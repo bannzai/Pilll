@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Funktionen jag ville ha saknades",
   "unsubscribeReasonHardToUse": "Det var svårt att förstå hur appen fungerar",
   "unsubscribeReasonUseLess": "Jag använder appen mer sällan",
-  "unsubscribeSurveyGuidanceGeneral": "Om du fortsätter med premium kan du fortfarande använda intagslogg via aviseringar och lägga till p-pillerkartor automatiskt."
+  "unsubscribeSurveyGuidanceGeneral": "Om du fortsätter med premium kan du fortfarande använda intagslogg via aviseringar och lägga till p-pillerkartor automatiskt.",
+  "unsubscribeSurveyGuidanceNotUsing": "Med snabbregistrering kan du registrera att du tagit p-pillret direkt från aviseringen, utan att öppna appen."
 }

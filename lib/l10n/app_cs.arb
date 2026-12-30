@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Chyběla mi požadovaná funkce",
   "unsubscribeReasonHardToUse": "Bylo těžké pochopit, jak aplikaci používat",
   "unsubscribeReasonUseLess": "Aplikaci používám méně často",
-  "unsubscribeSurveyGuidanceGeneral": "Pokud budete pokračovat s Premium, můžete dál používat záznam užití z oznámení a automatické přidávání blistrů."
+  "unsubscribeSurveyGuidanceGeneral": "Pokud budete pokračovat s Premium, můžete dál používat záznam užití z oznámení a automatické přidávání blistrů.",
+  "unsubscribeSurveyGuidanceNotUsing": "Díky rychlému záznamu můžete zaznamenat užití pilulky přímo z oznámení, aniž byste otevřeli aplikaci."
 }

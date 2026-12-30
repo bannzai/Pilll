@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Lipsește funcția pe care o doream",
   "unsubscribeReasonHardToUse": "Era greu de înțeles cum se folosește aplicația",
   "unsubscribeReasonUseLess": "Folosesc aplicația mai rar",
-  "unsubscribeSurveyGuidanceGeneral": "Dacă păstrezi premium, poți folosi în continuare înregistrarea administrării din notificări și adăugarea automată a unui blister."
+  "unsubscribeSurveyGuidanceGeneral": "Dacă păstrezi premium, poți folosi în continuare înregistrarea administrării din notificări și adăugarea automată a unui blister.",
+  "unsubscribeSurveyGuidanceNotUsing": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația."
 }

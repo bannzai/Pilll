@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "ບໍ່ມີຟັງຊັນທີ່ຂ້ອຍຕ້ອງການ",
   "unsubscribeReasonHardToUse": "ເຂົ້າໃຈວິທີໃຊ້ແອັບໄດ້ຍາກ",
   "unsubscribeReasonUseLess": "ໃຊ້ແອັບໜ້ອຍລົງ",
-  "unsubscribeSurveyGuidanceGeneral": "ຖ້າສືບຕໍ່ໃຊ້ Premium ກໍຍັງສາມາດໃຊ້ບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນ ແລະ ເພີ່ມແຜງຢາຄຸມໂດຍອັດຕະໂນມັດໄດ້."
+  "unsubscribeSurveyGuidanceGeneral": "ຖ້າສືບຕໍ່ໃຊ້ Premium ກໍຍັງສາມາດໃຊ້ບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນ ແລະ ເພີ່ມແຜງຢາຄຸມໂດຍອັດຕະໂນມັດໄດ້.",
+  "unsubscribeSurveyGuidanceNotUsing": "ດ້ວຍການບັນທຶກດ່ວນ ທ່ານສາມາດບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນໄດ້ ໂດຍບໍ່ຕ້ອງເປີດແອັບ."
 }

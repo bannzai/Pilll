@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Nije bilo funkcije koju sam željela",
   "unsubscribeReasonHardToUse": "Bilo je teško razumjeti kako se koristi",
   "unsubscribeReasonUseLess": "Rjeđe koristim aplikaciju",
-  "unsubscribeSurveyGuidanceGeneral": "Ako nastavite koristiti premium, i dalje možete praviti evidenciju uzimanja iz obavijesti i automatski dodavati blister."
+  "unsubscribeSurveyGuidanceGeneral": "Ako nastavite koristiti premium, i dalje možete praviti evidenciju uzimanja iz obavijesti i automatski dodavati blister.",
+  "unsubscribeSurveyGuidanceNotUsing": "Uz Brzi zapis možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije."
 }

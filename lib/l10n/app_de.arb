@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Die gewünschte Funktion fehlte",
   "unsubscribeReasonHardToUse": "Es war schwer zu verstehen, wie die App funktioniert",
   "unsubscribeReasonUseLess": "Ich nutze die App seltener",
-  "unsubscribeSurveyGuidanceGeneral": "Wenn du Premium weiter nutzt, kannst du die Einnahmeprotokoll-Funktion über Benachrichtigungen und das automatische Hinzufügen von Pillenblistern weiterhin verwenden."
+  "unsubscribeSurveyGuidanceGeneral": "Wenn du Premium weiter nutzt, kannst du die Einnahmeprotokoll-Funktion über Benachrichtigungen und das automatische Hinzufügen von Pillenblistern weiterhin verwenden.",
+  "unsubscribeSurveyGuidanceNotUsing": "Mit der Schnellaufzeichnung kannst du die Einnahme deiner Pille direkt über die Benachrichtigung erfassen, ohne die App zu öffnen."
 }

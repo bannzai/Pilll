@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "میری مطلوبہ سہولت موجود نہیں تھی",
   "unsubscribeReasonHardToUse": "ایپ استعمال کرنے کا طریقہ سمجھنا مشکل تھا",
   "unsubscribeReasonUseLess": "اب ایپ کا استعمال کم ہے",
-  "unsubscribeSurveyGuidanceGeneral": "پریمیم جاری رکھنے پر آپ اطلاعات سے گولی لینے کا ریکارڈ درج کرنے اور پٹی خودکار طور پر شامل کرنے کی سہولت استعمال کرتے رہ سکتے ہیں۔"
+  "unsubscribeSurveyGuidanceGeneral": "پریمیم جاری رکھنے پر آپ اطلاعات سے گولی لینے کا ریکارڈ درج کرنے اور پٹی خودکار طور پر شامل کرنے کی سہولت استعمال کرتے رہ سکتے ہیں۔",
+  "unsubscribeSurveyGuidanceNotUsing": "فوری ریکارڈ کے ذریعے آپ ایپ کھولے بغیر اطلاع سے گولی لینے کا اندراج کر سکتی ہیں۔"
 }

@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "No hi havia la funció que volia",
   "unsubscribeReasonHardToUse": "Costava entendre com es feia servir",
   "unsubscribeReasonUseLess": "Faig servir menys l'aplicació",
-  "unsubscribeSurveyGuidanceGeneral": "Si continues amb Premium, podràs continuar fent el registre de preses des de les notificacions i afegint blíster automàticament."
+  "unsubscribeSurveyGuidanceGeneral": "Si continues amb Premium, podràs continuar fent el registre de preses des de les notificacions i afegint blíster automàticament.",
+  "unsubscribeSurveyGuidanceNotUsing": "Amb el registre ràpid pots anotar que has pres la píndola des de la notificació, sense obrir l'aplicació."
 }

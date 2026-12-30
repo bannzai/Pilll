@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Chýbala mi požadovaná funkcia",
   "unsubscribeReasonHardToUse": "Bolo ťažké pochopiť, ako používať aplikáciu",
   "unsubscribeReasonUseLess": "Aplikáciu používam menej často",
-  "unsubscribeSurveyGuidanceGeneral": "Ak budete pokračovať s Premium, stále môžete vytvárať záznam o užití z upozornení a automaticky pridávať blistre."
+  "unsubscribeSurveyGuidanceGeneral": "Ak budete pokračovať s Premium, stále môžete vytvárať záznam o užití z upozornení a automaticky pridávať blistre.",
+  "unsubscribeSurveyGuidanceNotUsing": "Vďaka rýchlemu záznamu môžete užitie tabletky zaznamenať priamo z upozornenia bez otvorenia aplikácie."
 }

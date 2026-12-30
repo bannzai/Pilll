@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "Hiányzott a kívánt funkció",
   "unsubscribeReasonHardToUse": "Nehéz volt megérteni az alkalmazás használatát",
   "unsubscribeReasonUseLess": "Ritkábban használom az alkalmazást",
-  "unsubscribeSurveyGuidanceGeneral": "Ha folytatod a prémium használatát, továbbra is vezetheted a tablettaszedési napló bejegyzéseit az értesítésekből, és automatikusan hozzáadhatod a tablettacsomagokat."
+  "unsubscribeSurveyGuidanceGeneral": "Ha folytatod a prémium használatát, továbbra is vezetheted a tablettaszedési napló bejegyzéseit az értesítésekből, és automatikusan hozzáadhatod a tablettacsomagokat.",
+  "unsubscribeSurveyGuidanceNotUsing": "A gyors rögzítéssel az értesítésből is feljegyezheted a tabletta bevételét, az alkalmazás megnyitása nélkül."
 }

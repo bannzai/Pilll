@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "İstədiyim funksiya yox idi",
   "unsubscribeReasonHardToUse": "Necə istifadə ediləcəyini anlamaq çətin idi",
   "unsubscribeReasonUseLess": "Tətbiqdən daha az istifadə edirəm",
-  "unsubscribeSurveyGuidanceGeneral": "premium planına davam etsəniz, bildirişlərdən həb qəbulu qeyd etmə və həb blister paketlərini avtomatik əlavə etmə imkanlarından istifadə etməyə davam edə bilərsiniz."
+  "unsubscribeSurveyGuidanceGeneral": "premium planına davam etsəniz, bildirişlərdən həb qəbulu qeyd etmə və həb blister paketlərini avtomatik əlavə etmə imkanlarından istifadə etməyə davam edə bilərsiniz.",
+  "unsubscribeSurveyGuidanceNotUsing": "Sürətli qeyd ilə tətbiqi açmadan bildirişdən həb qəbulunu qeyd edə bilərsiniz."
 }

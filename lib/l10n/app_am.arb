@@ -622,5 +622,6 @@
   "unsubscribeReasonMissingFeature": "የፈለግሁት ባህሪ አልነበረም",
   "unsubscribeReasonHardToUse": "አጠቃቀሙን መረዳት አስቸጋሪ ነበር",
   "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል",
-  "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።"
+  "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።",
+  "unsubscribeSurveyGuidanceNotUsing": "ፈጣን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።"
 }
