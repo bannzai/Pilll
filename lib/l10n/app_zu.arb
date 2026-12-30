@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Yini eyenze wanquma ukungathengi?",
   "purchaseCancelReasonPlan": "Ngisacabanga ukuthi ngikhethe luphi uhlelo",
   "purchaseCancelReasonUndecided": "Angikanqumi ukuthi ngiyakudinga yini",
-  "purchaseCancelReasonPayment": "Indlela yokukhokha ebengiyifuna ibingatholakali"
+  "purchaseCancelReasonPayment": "Indlela yokukhokha ebengiyifuna ibingatholakali",
+  "purchaseCancelReasonMistake": "Ngicindezele ngephutha"
 }

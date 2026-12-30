@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Satın almamaq qərarınızın səbəbini bildirə bilərsiniz?",
   "purchaseCancelReasonPlan": "Başqa planı da nəzərdən keçirirəm",
   "purchaseCancelReasonUndecided": "Buna ehtiyacım olub-olmadığına hələ qərar verməmişəm",
-  "purchaseCancelReasonPayment": "İstədiyim ödəniş üsulu mövcud deyildi"
+  "purchaseCancelReasonPayment": "İstədiyim ödəniş üsulu mövcud deyildi",
+  "purchaseCancelReasonMistake": "Səhvən basdım"
 }

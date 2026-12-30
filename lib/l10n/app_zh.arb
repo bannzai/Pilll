@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "可以告诉我们你决定不购买的原因吗？",
   "purchaseCancelReasonPlan": "还在考虑其他套餐",
   "purchaseCancelReasonUndecided": "还没决定是否需要",
-  "purchaseCancelReasonPayment": "没有我想用的支付方式"
+  "purchaseCancelReasonPayment": "没有我想用的支付方式",
+  "purchaseCancelReasonMistake": "不小心点到了"
 }

@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Hvorfor valgte du å ikke kjøpe?",
   "purchaseCancelReasonPlan": "Vurderer fortsatt ulike abonnementer",
   "purchaseCancelReasonUndecided": "Jeg har ikke bestemt meg for om jeg trenger det ennå",
-  "purchaseCancelReasonPayment": "Betalingsmåten jeg ønsket, var ikke tilgjengelig"
+  "purchaseCancelReasonPayment": "Betalingsmåten jeg ønsket, var ikke tilgjengelig",
+  "purchaseCancelReasonMistake": "Trykket ved en feil"
 }

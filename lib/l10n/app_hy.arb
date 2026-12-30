@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Ինչո՞ւ որոշեցիք չգնել",
   "purchaseCancelReasonPlan": "Դեռ ընտրում եմ տարբեր պլանների միջև",
   "purchaseCancelReasonUndecided": "Դեռ չեմ որոշել՝ արդյոք դա ինձ պետք է",
-  "purchaseCancelReasonPayment": "Իմ նախընտրած վճարման եղանակը հասանելի չէր"
+  "purchaseCancelReasonPayment": "Իմ նախընտրած վճարման եղանակը հասանելի չէր",
+  "purchaseCancelReasonMistake": "Սխալմամբ սեղմել եք"
 }

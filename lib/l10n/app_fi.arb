@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Miksi päätit olla ostamatta?",
   "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja",
   "purchaseCancelReasonUndecided": "En ole vielä päättänyt, tarvitsenko sitä",
-  "purchaseCancelReasonPayment": "Haluaamani maksutapa ei ollut käytettävissä"
+  "purchaseCancelReasonPayment": "Haluaamani maksutapa ei ollut käytettävissä",
+  "purchaseCancelReasonMistake": "Painoin vahingossa"
 }

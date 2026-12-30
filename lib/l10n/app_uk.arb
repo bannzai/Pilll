@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Чому ви вирішили не купувати?",
   "purchaseCancelReasonPlan": "Ще обираю між планами",
   "purchaseCancelReasonUndecided": "Ще не вирішила, чи потрібен мені цей план",
-  "purchaseCancelReasonPayment": "Потрібний мені спосіб оплати був недоступний"
+  "purchaseCancelReasonPayment": "Потрібний мені спосіб оплати був недоступний",
+  "purchaseCancelReasonMistake": "Натиснули випадково"
 }

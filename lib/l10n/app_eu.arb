@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Zergatik erabaki duzu ez erostea?",
   "purchaseCancelReasonPlan": "Oraindik planen artean erabakitzen ari naiz",
   "purchaseCancelReasonUndecided": "Oraindik ez dut erabaki behar dudan ala ez",
-  "purchaseCancelReasonPayment": "Nahi nuen ordainketa modua ez zegoen erabilgarri"
+  "purchaseCancelReasonPayment": "Nahi nuen ordainketa modua ez zegoen erabilgarri",
+  "purchaseCancelReasonMistake": "Nahi gabe sakatu dut"
 }

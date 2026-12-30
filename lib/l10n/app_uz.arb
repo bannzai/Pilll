@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?",
   "purchaseCancelReasonPlan": "Hali boshqa tariflarni ham koʻrib chiqyapman",
   "purchaseCancelReasonUndecided": "Bu menga kerakmi yoki yoʻqmi, hali qaror qilmaganman",
-  "purchaseCancelReasonPayment": "Men xohlagan toʻlov usuli mavjud emas edi"
+  "purchaseCancelReasonPayment": "Men xohlagan toʻlov usuli mavjud emas edi",
+  "purchaseCancelReasonMistake": "Adashib bosdim"
 }

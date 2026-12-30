@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Kāpēc nolēmāt nepirkt?",
   "purchaseCancelReasonPlan": "Vēl izvēlos starp plāniem",
   "purchaseCancelReasonUndecided": "Vēl neesmu izlēmusi, vai man tas ir vajadzīgs",
-  "purchaseCancelReasonPayment": "Man vēlamais maksāšanas veids nebija pieejams"
+  "purchaseCancelReasonPayment": "Man vēlamais maksāšanas veids nebija pieejams",
+  "purchaseCancelReasonMistake": "Nospiedu nejauši"
 }

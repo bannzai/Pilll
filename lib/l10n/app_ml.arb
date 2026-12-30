@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "വാങ്ങേണ്ടെന്ന് തീരുമാനിക്കാൻ കാരണമെന്താണ്?",
   "purchaseCancelReasonPlan": "മറ്റ് പ്ലാനുകളും പരിഗണിക്കുകയാണ്",
   "purchaseCancelReasonUndecided": "ഇത് ആവശ്യമുണ്ടോ എന്ന് ഇതുവരെ തീരുമാനിച്ചിട്ടില്ല",
-  "purchaseCancelReasonPayment": "ഞാൻ ആഗ്രഹിച്ച പേയ്‌മെന്റ് രീതി ലഭ്യമായിരുന്നില്ല"
+  "purchaseCancelReasonPayment": "ഞാൻ ആഗ്രഹിച്ച പേയ്‌മെന്റ് രീതി ലഭ്യമായിരുന്നില്ല",
+  "purchaseCancelReasonMistake": "അബദ്ധത്തിൽ അമർത്തി"
 }

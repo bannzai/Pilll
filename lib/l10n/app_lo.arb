@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "ເປັນຫຍັງຈຶ່ງຕັດສິນໃຈບໍ່ຊື້?",
   "purchaseCancelReasonPlan": "ຍັງກຳລັງພິຈາລະນາແຜນອື່ນຢູ່",
   "purchaseCancelReasonUndecided": "ຍັງບໍ່ໄດ້ຕັດສິນໃຈວ່າຈຳເປັນຫຼືບໍ່",
-  "purchaseCancelReasonPayment": "ບໍ່ມີວິທີຊຳລະເງິນທີ່ຂ້ອຍຕ້ອງການ"
+  "purchaseCancelReasonPayment": "ບໍ່ມີວິທີຊຳລະເງິນທີ່ຂ້ອຍຕ້ອງການ",
+  "purchaseCancelReasonMistake": "ກົດຜິດ"
 }

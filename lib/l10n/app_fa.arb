@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "چرا از خرید منصرف شدید؟",
   "purchaseCancelReasonPlan": "هنوز بین طرح‌ها تصمیم نگرفته‌ام",
   "purchaseCancelReasonUndecided": "هنوز تصمیم نگرفته‌ام که به آن نیاز دارم یا نه",
-  "purchaseCancelReasonPayment": "روش پرداخت دلخواهم در دسترس نبود"
+  "purchaseCancelReasonPayment": "روش پرداخت دلخواهم در دسترس نبود",
+  "purchaseCancelReasonMistake": "اشتباهی روی آن زدم"
 }

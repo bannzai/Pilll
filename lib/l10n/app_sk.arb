@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Prečo ste sa rozhodli nekúpiť?",
   "purchaseCancelReasonPlan": "Ešte si vyberám medzi plánmi",
   "purchaseCancelReasonUndecided": "Ešte neviem, či tento plán potrebujem",
-  "purchaseCancelReasonPayment": "Požadovaný spôsob platby nebol dostupný"
+  "purchaseCancelReasonPayment": "Požadovaný spôsob platby nebol dostupný",
+  "purchaseCancelReasonMistake": "Stlačené omylom"
 }

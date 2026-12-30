@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Warum hast du dich gegen den Kauf entschieden?",
   "purchaseCancelReasonPlan": "Ich überlege noch, welcher Plan passt",
   "purchaseCancelReasonUndecided": "Ich habe noch nicht entschieden, ob ich es brauche",
-  "purchaseCancelReasonPayment": "Meine gewünschte Zahlungsmethode war nicht verfügbar"
+  "purchaseCancelReasonPayment": "Meine gewünschte Zahlungsmethode war nicht verfügbar",
+  "purchaseCancelReasonMistake": "Aus Versehen angetippt"
 }

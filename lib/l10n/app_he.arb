@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "מה הסיבה להחלטה שלא לרכוש?",
   "purchaseCancelReasonPlan": "עדיין מתלבטת בין מסלולים",
   "purchaseCancelReasonUndecided": "עוד לא החלטתי אם אני צריכה את זה",
-  "purchaseCancelReasonPayment": "אמצעי התשלום שרציתי לא היה זמין"
+  "purchaseCancelReasonPayment": "אמצעי התשלום שרציתי לא היה זמין",
+  "purchaseCancelReasonMistake": "לחיצה בטעות"
 }

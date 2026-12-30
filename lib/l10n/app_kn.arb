@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "ನೀವು ಖರೀದಿಸದಿರಲು ಏಕೆ ನಿರ್ಧರಿಸಿದ್ದೀರಿ?",
   "purchaseCancelReasonPlan": "ಬೇರೆ ಪ್ಲ್ಯಾನ್‌ಗಳ ನಡುವೆ ಇನ್ನೂ ಆಯ್ಕೆ ಮಾಡುತ್ತಿದ್ದೇನೆ",
   "purchaseCancelReasonUndecided": "ಇದು ನನಗೆ ಬೇಕೇ ಎಂದು ಇನ್ನೂ ನಿರ್ಧರಿಸಿಲ್ಲ",
-  "purchaseCancelReasonPayment": "ನಾನು ಬಯಸಿದ ಪಾವತಿ ವಿಧಾನ ಲಭ್ಯವಿರಲಿಲ್ಲ"
+  "purchaseCancelReasonPayment": "ನಾನು ಬಯಸಿದ ಪಾವತಿ ವಿಧಾನ ಲಭ್ಯವಿರಲಿಲ್ಲ",
+  "purchaseCancelReasonMistake": "ತಪ್ಪಾಗಿ ಒತ್ತಿದೆ"
 }

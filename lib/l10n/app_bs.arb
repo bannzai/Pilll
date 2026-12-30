@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Zašto ste odlučili da ne kupite?",
   "purchaseCancelReasonPlan": "Još biram između planova",
   "purchaseCancelReasonUndecided": "Još nisam odlučila treba li mi ovaj plan",
-  "purchaseCancelReasonPayment": "Način plaćanja koji mi odgovara nije bio dostupan"
+  "purchaseCancelReasonPayment": "Način plaćanja koji mi odgovara nije bio dostupan",
+  "purchaseCancelReasonMistake": "Pritisnuli ste greškom"
 }

@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "เพราะเหตุใดจึงตัดสินใจไม่ซื้อคะ",
   "purchaseCancelReasonPlan": "ยังลังเลระหว่างแพ็กเกจต่าง ๆ",
   "purchaseCancelReasonUndecided": "ยังไม่แน่ใจว่าจำเป็นต้องใช้หรือไม่",
-  "purchaseCancelReasonPayment": "ไม่มีวิธีชำระเงินที่ต้องการ"
+  "purchaseCancelReasonPayment": "ไม่มีวิธีชำระเงินที่ต้องการ",
+  "purchaseCancelReasonMistake": "กดโดยไม่ตั้งใจ"
 }

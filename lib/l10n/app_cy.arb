@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Pam wnaethoch chi benderfynu peidio â phrynu?",
   "purchaseCancelReasonPlan": "Rwy'n dal i ddewis rhwng cynlluniau",
   "purchaseCancelReasonUndecided": "Dydw i ddim wedi penderfynu eto a oes ei angen arna i",
-  "purchaseCancelReasonPayment": "Nid oedd y dull talu roeddwn i ei eisiau ar gael"
+  "purchaseCancelReasonPayment": "Nid oedd y dull talu roeddwn i ei eisiau ar gael",
+  "purchaseCancelReasonMistake": "Pwysais arno ar gam"
 }

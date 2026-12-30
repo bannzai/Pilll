@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "కొనకూడదని ఎందుకు నిర్ణయించుకున్నారు?",
   "purchaseCancelReasonPlan": "ఇతర ప్లాన్‌లను కూడా ఇంకా పరిశీలిస్తున్నాను",
   "purchaseCancelReasonUndecided": "ఇది నాకు అవసరమో లేదో ఇంకా నిర్ణయించుకోలేదు",
-  "purchaseCancelReasonPayment": "నాకు కావాల్సిన చెల్లింపు పద్ధతి అందుబాటులో లేదు"
+  "purchaseCancelReasonPayment": "నాకు కావాల్సిన చెల్లింపు పద్ధతి అందుబాటులో లేదు",
+  "purchaseCancelReasonMistake": "పొరపాటున నొక్కాను"
 }

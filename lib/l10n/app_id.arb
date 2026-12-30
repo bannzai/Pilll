@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Mengapa Anda memutuskan untuk tidak membeli?",
   "purchaseCancelReasonPlan": "Masih mempertimbangkan paket lain",
   "purchaseCancelReasonUndecided": "Saya belum memutuskan apakah membutuhkannya",
-  "purchaseCancelReasonPayment": "Metode pembayaran yang saya inginkan tidak tersedia"
+  "purchaseCancelReasonPayment": "Metode pembayaran yang saya inginkan tidak tersedia",
+  "purchaseCancelReasonMistake": "Tidak sengaja mengetuk"
 }

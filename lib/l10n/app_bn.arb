@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "কেন কেনার সিদ্ধান্ত বদলালেন?",
   "purchaseCancelReasonPlan": "অন্য একটি প্ল্যানও বিবেচনা করছি",
   "purchaseCancelReasonUndecided": "এটি আমার দরকার কি না, এখনও ঠিক করিনি",
-  "purchaseCancelReasonPayment": "আমার পছন্দের পেমেন্ট পদ্ধতি ছিল না"
+  "purchaseCancelReasonPayment": "আমার পছন্দের পেমেন্ট পদ্ধতি ছিল না",
+  "purchaseCancelReasonMistake": "ভুল করে চাপ দিয়েছি"
 }

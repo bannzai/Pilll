@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Неліктен сатып алмауды шештіңіз?",
   "purchaseCancelReasonPlan": "Әлі де басқа жоспарларды қарастырып жүрмін",
   "purchaseCancelReasonUndecided": "Бұл жоспардың маған қажет екенін әлі шешкен жоқпын",
-  "purchaseCancelReasonPayment": "Қалаған төлем әдісім қолжетімді болмады"
+  "purchaseCancelReasonPayment": "Қалаған төлем әдісім қолжетімді болмады",
+  "purchaseCancelReasonMistake": "Байқамай бастым"
 }

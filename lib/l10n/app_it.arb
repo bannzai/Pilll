@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Perché hai deciso di non acquistare?",
   "purchaseCancelReasonPlan": "Sto ancora scegliendo tra i piani",
   "purchaseCancelReasonUndecided": "Non ho ancora deciso se ne ho bisogno",
-  "purchaseCancelReasonPayment": "Il metodo di pagamento che volevo usare non era disponibile"
+  "purchaseCancelReasonPayment": "Il metodo di pagamento che volevo usare non era disponibile",
+  "purchaseCancelReasonMistake": "Ho toccato per errore"
 }

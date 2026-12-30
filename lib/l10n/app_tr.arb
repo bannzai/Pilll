@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Neden satın almamaya karar verdiniz?",
   "purchaseCancelReasonPlan": "Hâlâ planlar arasında karar veriyorum",
   "purchaseCancelReasonUndecided": "Buna ihtiyacım olup olmadığına henüz karar vermedim",
-  "purchaseCancelReasonPayment": "İstediğim ödeme yöntemi mevcut değildi"
+  "purchaseCancelReasonPayment": "İstediğim ödeme yöntemi mevcut değildi",
+  "purchaseCancelReasonMistake": "Yanlışlıkla bastım"
 }

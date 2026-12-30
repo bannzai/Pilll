@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Varför valde du att inte köpa?",
   "purchaseCancelReasonPlan": "Jag väljer fortfarande mellan olika abonnemang",
   "purchaseCancelReasonUndecided": "Jag har inte bestämt om jag behöver det än",
-  "purchaseCancelReasonPayment": "Betalsättet jag ville använda fanns inte"
+  "purchaseCancelReasonPayment": "Betalsättet jag ville använda fanns inte",
+  "purchaseCancelReasonMistake": "Tryckte av misstag"
 }

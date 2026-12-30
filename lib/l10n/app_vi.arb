@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Vì sao bạn quyết định không mua?",
   "purchaseCancelReasonPlan": "Vẫn đang cân nhắc giữa các gói",
   "purchaseCancelReasonUndecided": "Mình vẫn chưa quyết định có cần gói này không",
-  "purchaseCancelReasonPayment": "Không có phương thức thanh toán tôi muốn dùng"
+  "purchaseCancelReasonPayment": "Không có phương thức thanh toán tôi muốn dùng",
+  "purchaseCancelReasonMistake": "Nhấn nhầm"
 }

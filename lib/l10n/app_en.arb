@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "What made you decide not to buy?",
   "purchaseCancelReasonPlan": "Still deciding between plans",
   "purchaseCancelReasonUndecided": "I haven't decided if I need it yet",
-  "purchaseCancelReasonPayment": "My preferred payment method wasn't available"
+  "purchaseCancelReasonPayment": "My preferred payment method wasn't available",
+  "purchaseCancelReasonMistake": "Tapped by mistake"
 }

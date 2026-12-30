@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Wieso hesch di entschide, nöd z chaufe?",
   "purchaseCancelReasonPlan": "Ich bi no am Überlege, welä Plan ich näh",
   "purchaseCancelReasonUndecided": "Ich ha no nöd entschide, öb ich das bruuche",
-  "purchaseCancelReasonPayment": "Mini gwünschti Zahligsart isch nöd verfüegbar gsi"
+  "purchaseCancelReasonPayment": "Mini gwünschti Zahligsart isch nöd verfüegbar gsi",
+  "purchaseCancelReasonMistake": "Us Verseh drufdruckt"
 }

@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Miks otsustasid ostust loobuda?",
   "purchaseCancelReasonPlan": "Kaalun veel erinevaid pakette",
   "purchaseCancelReasonUndecided": "Ma pole veel otsustanud, kas mul on seda vaja",
-  "purchaseCancelReasonPayment": "Minu eelistatud makseviis polnud saadaval"
+  "purchaseCancelReasonPayment": "Minu eelistatud makseviis polnud saadaval",
+  "purchaseCancelReasonMistake": "Vajutasin kogemata"
 }

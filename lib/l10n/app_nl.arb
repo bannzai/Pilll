@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Waarom heb je besloten niet te kopen?",
   "purchaseCancelReasonPlan": "Ik twijfel nog tussen abonnementen",
   "purchaseCancelReasonUndecided": "Ik heb nog niet besloten of ik het nodig heb",
-  "purchaseCancelReasonPayment": "Mijn gewenste betaalmethode was niet beschikbaar"
+  "purchaseCancelReasonPayment": "Mijn gewenste betaalmethode was niet beschikbaar",
+  "purchaseCancelReasonMistake": "Per ongeluk aangetikt"
 }

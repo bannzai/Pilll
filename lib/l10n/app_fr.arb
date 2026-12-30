@@ -612,5 +612,6 @@
   "purchaseCancelSurveyTitle": "Pourquoi avez-vous décidé de ne pas acheter ?",
   "purchaseCancelReasonPlan": "J’hésite encore entre plusieurs formules",
   "purchaseCancelReasonUndecided": "Je n’ai pas encore décidé si j’en ai besoin",
-  "purchaseCancelReasonPayment": "Mon moyen de paiement préféré n’était pas disponible"
+  "purchaseCancelReasonPayment": "Mon moyen de paiement préféré n’était pas disponible",
+  "purchaseCancelReasonMistake": "J’ai appuyé dessus par erreur"
 }
