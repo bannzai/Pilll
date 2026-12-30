@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",
   "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں",
   "purchaseCancelSurveyTitle": "خریداری نہ کرنے کی کیا وجہ ہے؟",
-  "purchaseCancelReasonPlan": "ابھی دوسرے پلانز پر بھی غور جاری ہے"
+  "purchaseCancelReasonPlan": "ابھی دوسرے پلانز پر بھی غور جاری ہے",
+  "purchaseCancelReasonUndecided": "ابھی فیصلہ نہیں کیا کہ مجھے اس کی ضرورت ہے یا نہیں"
 }

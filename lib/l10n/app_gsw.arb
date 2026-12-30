@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
   "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere",
   "purchaseCancelSurveyTitle": "Wieso hesch di entschide, nöd z chaufe?",
-  "purchaseCancelReasonPlan": "Ich bi no am Überlege, welä Plan ich näh"
+  "purchaseCancelReasonPlan": "Ich bi no am Überlege, welä Plan ich näh",
+  "purchaseCancelReasonUndecided": "Ich ha no nöd entschide, öb ich das bruuche"
 }

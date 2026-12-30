@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "که د ګولۍ شمېر بدل کړئ، ټول ثبت شوي درولونه به ړنګ شي او له ټاکل شوي شمېر مخکې ګولۍ به د خوړل شویو په توګه ثبت شي.",
   "changePillNumberRemovesPauseDialogConfirm": "ړنګ او بدل کړئ",
   "purchaseCancelSurveyTitle": "تاسو ولې د نه پېرودلو پرېکړه وکړه؟",
-  "purchaseCancelReasonPlan": "لا هم د بېلابېلو پلانونو ترمنځ پرېکړه کوم"
+  "purchaseCancelReasonPlan": "لا هم د بېلابېلو پلانونو ترمنځ پرېکړه کوم",
+  "purchaseCancelReasonUndecided": "لا مې پرېکړه نه ده کړې چې ورته اړتیا لرم که نه"
 }

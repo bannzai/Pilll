@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Ja mainīsiet tabletes numuru, visas reģistrētās pauzes tiks dzēstas, bet tabletes pirms izvēlētā numura tiks atzīmētas kā lietotas.",
   "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt",
   "purchaseCancelSurveyTitle": "Kāpēc nolēmāt nepirkt?",
-  "purchaseCancelReasonPlan": "Vēl izvēlos starp plāniem"
+  "purchaseCancelReasonPlan": "Vēl izvēlos starp plāniem",
+  "purchaseCancelReasonUndecided": "Vēl neesmu izlēmusi, vai man tas ir vajadzīgs"
 }

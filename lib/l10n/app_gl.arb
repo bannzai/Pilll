@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
   "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar",
   "purchaseCancelSurveyTitle": "Por que decidiches non mercar?",
-  "purchaseCancelReasonPlan": "Aínda estou a decidir entre plans"
+  "purchaseCancelReasonPlan": "Aínda estou a decidir entre plans",
+  "purchaseCancelReasonUndecided": "Aínda non decidín se o necesito"
 }

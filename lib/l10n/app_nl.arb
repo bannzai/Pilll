@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pillen vóór het gekozen nummer als ingenomen gemarkeerd.",
   "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen",
   "purchaseCancelSurveyTitle": "Waarom heb je besloten niet te kopen?",
-  "purchaseCancelReasonPlan": "Ik twijfel nog tussen abonnementen"
+  "purchaseCancelReasonPlan": "Ik twijfel nog tussen abonnementen",
+  "purchaseCancelReasonUndecided": "Ik heb nog niet besloten of ik het nodig heb"
 }

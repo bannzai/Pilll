@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Ако промените номера на хапчето, всички регистрирани периоди на спиране ще бъдат изтрити, а хапчетата преди избрания номер ще бъдат отбелязани като приети.",
   "changePillNumberRemovesPauseDialogConfirm": "Изтриване и промяна",
   "purchaseCancelSurveyTitle": "Защо решихте да не купувате?",
-  "purchaseCancelReasonPlan": "Все още избирам между плановете"
+  "purchaseCancelReasonPlan": "Все още избирам между плановете",
+  "purchaseCancelReasonUndecided": "Още не съм решила дали имам нужда от плана"
 }

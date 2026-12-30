@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "गोळी क्रमांक बदलल्यास, नोंदवलेले सर्व विराम हटवले जातील आणि निवडलेल्या क्रमांकाच्या आधीच्या गोळ्या घेतलेल्या म्हणून नोंदवल्या जातील.",
   "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला",
   "purchaseCancelSurveyTitle": "तुम्ही खरेदी न करण्याचा निर्णय का घेतला?",
-  "purchaseCancelReasonPlan": "अजून इतर प्लॅनचाही विचार करत आहे"
+  "purchaseCancelReasonPlan": "अजून इतर प्लॅनचाही विचार करत आहे",
+  "purchaseCancelReasonUndecided": "याची गरज आहे की नाही, हे अजून ठरवलेले नाही"
 }

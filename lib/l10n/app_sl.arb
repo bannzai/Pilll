@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, tablete pred izbrano številko pa bodo označene kot vzete.",
   "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni",
   "purchaseCancelSurveyTitle": "Zakaj ste se odločili, da ne boste kupili?",
-  "purchaseCancelReasonPlan": "Še izbiram med paketi"
+  "purchaseCancelReasonPlan": "Še izbiram med paketi",
+  "purchaseCancelReasonUndecided": "Še se nisem odločila, ali ga potrebujem"
 }

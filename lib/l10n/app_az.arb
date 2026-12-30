@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və seçdiyiniz nömrədən əvvəlki həblər qəbul edilmiş kimi qeyd olunacaq.",
   "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin",
   "purchaseCancelSurveyTitle": "Satın almamaq qərarınızın səbəbini bildirə bilərsiniz?",
-  "purchaseCancelReasonPlan": "Başqa planı da nəzərdən keçirirəm"
+  "purchaseCancelReasonPlan": "Başqa planı da nəzərdən keçirirəm",
+  "purchaseCancelReasonUndecided": "Buna ehtiyacım olub-olmadığına hələ qərar verməmişəm"
 }

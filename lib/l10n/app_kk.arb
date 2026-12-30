@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Таблетка нөмірін өзгертсеңіз, тіркелген барлық кідірістер жойылады, ал таңдалған нөмірге дейінгі таблеткалар қабылданған деп белгіленеді.",
   "changePillNumberRemovesPauseDialogConfirm": "Жойып, өзгерту",
   "purchaseCancelSurveyTitle": "Неліктен сатып алмауды шештіңіз?",
-  "purchaseCancelReasonPlan": "Әлі де басқа жоспарларды қарастырып жүрмін"
+  "purchaseCancelReasonPlan": "Әлі де басқа жоспарларды қарастырып жүрмін",
+  "purchaseCancelReasonUndecided": "Бұл жоспардың маған қажет екенін әлі шешкен жоқпын"
 }

@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "更改药片编号后，已登记的所有暂停服药记录都会被删除，所选编号之前的药片将记录为已服药。",
   "changePillNumberRemovesPauseDialogConfirm": "删除并更改",
   "purchaseCancelSurveyTitle": "可以告诉我们你决定不购买的原因吗？",
-  "purchaseCancelReasonPlan": "还在考虑其他套餐"
+  "purchaseCancelReasonPlan": "还在考虑其他套餐",
+  "purchaseCancelReasonUndecided": "还没决定是否需要"
 }

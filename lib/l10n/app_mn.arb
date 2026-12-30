@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, сонгосон дугаараас өмнөх эмүүд уусан гэж тэмдэглэгдэнэ.",
   "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх",
   "purchaseCancelSurveyTitle": "Та яагаад худалдан авахгүй байхаар шийдсэн бэ?",
-  "purchaseCancelReasonPlan": "Өөр багцуудыг ч бас харьцуулж байна"
+  "purchaseCancelReasonPlan": "Өөр багцуудыг ч бас харьцуулж байна",
+  "purchaseCancelReasonUndecided": "Надад хэрэгтэй эсэхийг хараахан шийдээгүй"
 }

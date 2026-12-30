@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a tabletki przed wybranym numerem zostaną oznaczone jako przyjęte.",
   "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień",
   "purchaseCancelSurveyTitle": "Dlaczego decydujesz się nie kupować?",
-  "purchaseCancelReasonPlan": "Wciąż wybieram między planami"
+  "purchaseCancelReasonPlan": "Wciąż wybieram między planami",
+  "purchaseCancelReasonUndecided": "Jeszcze nie wiem, czy tego potrzebuję"
 }

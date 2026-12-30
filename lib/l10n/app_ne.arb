@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "चक्की नम्बर परिवर्तन गर्नुभयो भने, दर्ता गरिएका सबै विरामहरू मेटिनेछन् र छानिएको नम्बरभन्दा अघिका चक्कीहरू सेवन गरिएको भनी रेकर्ड हुनेछन्।",
   "changePillNumberRemovesPauseDialogConfirm": "मेटाएर परिवर्तन गर्नुहोस्",
   "purchaseCancelSurveyTitle": "तपाईंले किन खरिद नगर्ने निर्णय गर्नुभयो?",
-  "purchaseCancelReasonPlan": "अझै अन्य योजनाहरू पनि विचार गर्दै छु"
+  "purchaseCancelReasonPlan": "अझै अन्य योजनाहरू पनि विचार गर्दै छु",
+  "purchaseCancelReasonUndecided": "यो चाहिन्छ कि चाहिँदैन, अझै निर्णय गरेको छैन"
 }

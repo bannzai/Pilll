@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och tabletterna före det valda numret markeras som tagna.",
   "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra",
   "purchaseCancelSurveyTitle": "Varför valde du att inte köpa?",
-  "purchaseCancelReasonPlan": "Jag väljer fortfarande mellan olika abonnemang"
+  "purchaseCancelReasonPlan": "Jag väljer fortfarande mellan olika abonnemang",
+  "purchaseCancelReasonUndecided": "Jag har inte bestämt om jag behöver det än"
 }

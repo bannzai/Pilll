@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
   "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni",
   "purchaseCancelSurveyTitle": "Zašto ste odlučili da ne kupite?",
-  "purchaseCancelReasonPlan": "Još biram između planova"
+  "purchaseCancelReasonPlan": "Još biram između planova",
+  "purchaseCancelReasonUndecided": "Još nisam odlučila treba li mi ovaj plan"
 }

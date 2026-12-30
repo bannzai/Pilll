@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi amaphilisi angaphambi kwenombolo oyikhethile azomakwa njengathathiwe.",
   "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha",
   "purchaseCancelSurveyTitle": "Yini eyenze wanquma ukungathengi?",
-  "purchaseCancelReasonPlan": "Ngisacabanga ukuthi ngikhethe luphi uhlelo"
+  "purchaseCancelReasonPlan": "Ngisacabanga ukuthi ngikhethe luphi uhlelo",
+  "purchaseCancelReasonUndecided": "Angikanqumi ukuthi ngiyakudinga yini"
 }

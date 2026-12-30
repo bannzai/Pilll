@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Jika anda menukar nombor pil, semua jeda yang didaftarkan akan dipadam dan pil sebelum nombor yang dipilih akan ditandakan sebagai sudah diambil.",
   "changePillNumberRemovesPauseDialogConfirm": "Padam dan tukar",
   "purchaseCancelSurveyTitle": "Mengapa anda memilih untuk tidak membeli?",
-  "purchaseCancelReasonPlan": "Masih mempertimbangkan pelan lain"
+  "purchaseCancelReasonPlan": "Masih mempertimbangkan pelan lain",
+  "purchaseCancelReasonUndecided": "Belum memutuskan sama ada saya memerlukannya"
 }

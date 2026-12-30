@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng tableta, mabubura ang lahat ng naka-register na pause, at mamarkahang nainom ang mga tableta bago ang napiling numero.",
   "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan",
   "purchaseCancelSurveyTitle": "Bakit po ninyo piniling huwag munang bumili?",
-  "purchaseCancelReasonPlan": "Pinag-iisipan ko pa kung aling plano ang pipiliin"
+  "purchaseCancelReasonPlan": "Pinag-iisipan ko pa kung aling plano ang pipiliin",
+  "purchaseCancelReasonUndecided": "Hindi ko pa napagpapasyahan kung kailangan ko ito"
 }

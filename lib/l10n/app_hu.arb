@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a kiválasztott szám előtti tabletták pedig bevettként lesznek jelölve.",
   "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás",
   "purchaseCancelSurveyTitle": "Miért döntöttél úgy, hogy nem vásárolsz?",
-  "purchaseCancelReasonPlan": "Még választok a csomagok között"
+  "purchaseCancelReasonPlan": "Még választok a csomagok között",
+  "purchaseCancelReasonUndecided": "Még nem döntöttem el, hogy szükségem van-e rá"
 }

@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Калі змяніць нумар пігулкі, усе зарэгістраваныя прыпынкі будуць выдалены, а пігулкі перад выбраным нумарам будуць адзначаны як прынятыя.",
   "changePillNumberRemovesPauseDialogConfirm": "Выдаліць і змяніць",
   "purchaseCancelSurveyTitle": "Чаму вы вырашылі не купляць?",
-  "purchaseCancelReasonPlan": "Яшчэ выбіраю паміж планамі"
+  "purchaseCancelReasonPlan": "Яшчэ выбіраю паміж планамі",
+  "purchaseCancelReasonUndecided": "Яшчэ не вырашыла, ці патрэбны мне гэты план"
 }

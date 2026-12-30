@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "පෙති අංකය වෙනස් කළහොත්, ලියාපදිංචි කළ සියලුම විරාම මැකී යන අතර තෝරාගත් අංකයට පෙර පෙති ගත් ලෙස සලකුණු වේ.",
   "changePillNumberRemovesPauseDialogConfirm": "මකා වෙනස් කරන්න",
   "purchaseCancelSurveyTitle": "ඔබ මිලදී නොගැනීමට තීරණය කළේ ඇයි?",
-  "purchaseCancelReasonPlan": "තවමත් වෙනත් සැලසුම් අතරින් තෝරා ගනිමින් සිටිනවා"
+  "purchaseCancelReasonPlan": "තවමත් වෙනත් සැලසුම් අතරින් තෝරා ගනිමින් සිටිනවා",
+  "purchaseCancelReasonUndecided": "මෙය අවශ්‍යදැයි තවම තීරණය කර නැහැ"
 }

@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja valittua numeroa edeltävät pillerit merkitään otetuiksi.",
   "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda",
   "purchaseCancelSurveyTitle": "Miksi päätit olla ostamatta?",
-  "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja"
+  "purchaseCancelReasonPlan": "Harkitsen vielä eri tilausvaihtoehtoja",
+  "purchaseCancelReasonUndecided": "En ole vielä päättänyt, tarvitsenko sitä"
 }

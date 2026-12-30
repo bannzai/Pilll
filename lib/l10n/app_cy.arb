@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Os byddwch yn newid rhif y bilsen, bydd pob cyfnod oedi sydd wedi'i gofrestru yn cael ei ddileu, a bydd y pils cyn y rhif a ddewiswyd yn cael eu nodi fel rhai a gymerwyd.",
   "changePillNumberRemovesPauseDialogConfirm": "Dileu a newid",
   "purchaseCancelSurveyTitle": "Pam wnaethoch chi benderfynu peidio â phrynu?",
-  "purchaseCancelReasonPlan": "Rwy'n dal i ddewis rhwng cynlluniau"
+  "purchaseCancelReasonPlan": "Rwy'n dal i ddewis rhwng cynlluniau",
+  "purchaseCancelReasonUndecided": "Dydw i ddim wedi penderfynu eto a oes ei angen arna i"
 }

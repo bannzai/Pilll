@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "ഗുളിക നമ്പർ മാറ്റിയാൽ, രജിസ്റ്റർ ചെയ്ത എല്ലാ ഇടവേളകളും ഇല്ലാതാകും, തിരഞ്ഞെടുത്ത നമ്പറിന് മുമ്പുള്ള ഗുളികകൾ കഴിച്ചതായി രേഖപ്പെടുത്തും.",
   "changePillNumberRemovesPauseDialogConfirm": "ഇല്ലാതാക്കി മാറ്റുക",
   "purchaseCancelSurveyTitle": "വാങ്ങേണ്ടെന്ന് തീരുമാനിക്കാൻ കാരണമെന്താണ്?",
-  "purchaseCancelReasonPlan": "മറ്റ് പ്ലാനുകളും പരിഗണിക്കുകയാണ്"
+  "purchaseCancelReasonPlan": "മറ്റ് പ്ലാനുകളും പരിഗണിക്കുകയാണ്",
+  "purchaseCancelReasonUndecided": "ഇത് ആവശ്യമുണ്ടോ എന്ന് ഇതുവരെ തീരുമാനിച്ചിട്ടില്ല"
 }

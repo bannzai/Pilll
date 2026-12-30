@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Nëse ndryshoni numrin e pilulës, të gjitha pauzat e regjistruara do të fshihen dhe pilulat para numrit të zgjedhur do të shënohen si të marra.",
   "changePillNumberRemovesPauseDialogConfirm": "Fshi dhe ndrysho",
   "purchaseCancelSurveyTitle": "Pse vendosët të mos blini?",
-  "purchaseCancelReasonPlan": "Ende po zgjedh mes planeve"
+  "purchaseCancelReasonPlan": "Ende po zgjedh mes planeve",
+  "purchaseCancelReasonUndecided": "Ende nuk kam vendosur nëse më duhet"
 }

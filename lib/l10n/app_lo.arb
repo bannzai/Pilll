@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "ຖ້າປ່ຽນເລກເມັດຢາ, ການຢຸດທີ່ລົງທະບຽນໄວ້ທັງໝົດຈະຖືກລຶບ ແລະ ເມັດຢາກ່ອນເລກທີ່ເລືອກຈະຖືກບັນທຶກວ່າໄດ້ກິນແລ້ວ.",
   "changePillNumberRemovesPauseDialogConfirm": "ລຶບ ແລະ ປ່ຽນ",
   "purchaseCancelSurveyTitle": "ເປັນຫຍັງຈຶ່ງຕັດສິນໃຈບໍ່ຊື້?",
-  "purchaseCancelReasonPlan": "ຍັງກຳລັງພິຈາລະນາແຜນອື່ນຢູ່"
+  "purchaseCancelReasonPlan": "ຍັງກຳລັງພິຈາລະນາແຜນອື່ນຢູ່",
+  "purchaseCancelReasonUndecided": "ຍັງບໍ່ໄດ້ຕັດສິນໃຈວ່າຈຳເປັນຫຼືບໍ່"
 }

@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "ប្រសិនបើអ្នកប្តូរលេខគ្រាប់ថ្នាំ ការផ្អាកដែលបានចុះឈ្មោះទាំងអស់នឹងត្រូវលុប ហើយគ្រាប់ថ្នាំមុនលេខដែលបានជ្រើសនឹងត្រូវកត់ត្រាថាបានលេប។",
   "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ",
   "purchaseCancelSurveyTitle": "តើហេតុអ្វីបានជាអ្នកសម្រេចចិត្តមិនទិញ?",
-  "purchaseCancelReasonPlan": "ខ្ញុំនៅកំពុងពិចារណារវាងគម្រោងផ្សេងៗ"
+  "purchaseCancelReasonPlan": "ខ្ញុំនៅកំពុងពិចារណារវាងគម្រោងផ្សេងៗ",
+  "purchaseCancelReasonUndecided": "ខ្ញុំមិនទាន់សម្រេចថាត្រូវការវាឬអត់ទេ"
 }

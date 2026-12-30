@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Ако промените број пилуле, сви забележени прекиди биће избрисани, а пилуле пре изабраног броја биће означене као узете.",
   "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени",
   "purchaseCancelSurveyTitle": "Зашто сте одлучили да не купите?",
-  "purchaseCancelReasonPlan": "Још бирам између планова"
+  "purchaseCancelReasonPlan": "Још бирам између планова",
+  "purchaseCancelReasonUndecided": "Још нисам одлучила да ли ми је потребан овај план"
 }

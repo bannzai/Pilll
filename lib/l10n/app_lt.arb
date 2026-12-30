@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "Jei pakeisite tabletės numerį, visi užregistruoti pristabdymai bus ištrinti, o tabletės prieš pasirinktą numerį bus pažymėtos kaip išgertos.",
   "changePillNumberRemovesPauseDialogConfirm": "Ištrinti ir keisti",
   "purchaseCancelSurveyTitle": "Kodėl nusprendėte nepirkti?",
-  "purchaseCancelReasonPlan": "Dar renkuosi iš kelių planų"
+  "purchaseCancelReasonPlan": "Dar renkuosi iš kelių planų",
+  "purchaseCancelReasonUndecided": "Dar nenusprendžiau, ar man to reikia"
 }

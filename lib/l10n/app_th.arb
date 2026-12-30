@@ -610,5 +610,6 @@
   "changePillNumberRemovesPauseDialogBody": "หากเปลี่ยนหมายเลขเม็ดยา การหยุดที่ลงทะเบียนไว้ทั้งหมดจะถูกลบ และเม็ดยาก่อนหมายเลขที่เลือกจะถูกบันทึกว่ากินแล้ว",
   "changePillNumberRemovesPauseDialogConfirm": "ลบและเปลี่ยน",
   "purchaseCancelSurveyTitle": "เพราะเหตุใดจึงตัดสินใจไม่ซื้อคะ",
-  "purchaseCancelReasonPlan": "ยังลังเลระหว่างแพ็กเกจต่าง ๆ"
+  "purchaseCancelReasonPlan": "ยังลังเลระหว่างแพ็กเกจต่าง ๆ",
+  "purchaseCancelReasonUndecided": "ยังไม่แน่ใจว่าจำเป็นต้องใช้หรือไม่"
 }
