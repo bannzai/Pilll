@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "तपाईंले वार्षिक योजना पनि रोज्न सक्नुहुन्छ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "तपाईं मासिक योजना पनि रोज्न सक्नुहुन्छ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "यो योजना खरिद गर्नुहोस्",
-  "unsubscribeReasonNotUsing": "प्रिमियम सुविधाहरू धेरै प्रयोग गरिनँ"
+  "unsubscribeReasonNotUsing": "प्रिमियम सुविधाहरू धेरै प्रयोग गरिनँ",
+  "unsubscribeReasonMissingFeature": "मैले चाहेको सुविधा थिएन"
 }

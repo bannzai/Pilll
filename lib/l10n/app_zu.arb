@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Ungakhetha nohlelo lonyaka",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo",
-  "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-i-Premium"
+  "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-i-Premium",
+  "unsubscribeReasonMissingFeature": "Isici ebengisifuna besingekho"
 }

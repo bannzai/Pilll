@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Yillik rejani ham tanlashingiz mumkin",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Oylik tarifni ham tanlashingiz mumkin",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu rejani sotib oling",
-  "unsubscribeReasonNotUsing": "Premium imkoniyatlaridan ko‘p foydalanmadim"
+  "unsubscribeReasonNotUsing": "Premium imkoniyatlaridan ko‘p foydalanmadim",
+  "unsubscribeReasonMissingFeature": "Men xohlagan funksiya yoʻq edi"
 }

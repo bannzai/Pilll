@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Puoi scegliere anche il piano annuale",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Puoi scegliere anche il piano mensile",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Acquista questo piano",
-  "unsubscribeReasonNotUsing": "Non ho usato molto le funzioni Premium"
+  "unsubscribeReasonNotUsing": "Non ho usato molto le funzioni Premium",
+  "unsubscribeReasonMissingFeature": "Mancava la funzione che cercavo"
 }

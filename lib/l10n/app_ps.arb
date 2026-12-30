@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "تاسو کلنی پلان هم ټاکلی شئ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "تاسو میاشتنی پلان هم ټاکلی شئ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "دا پلان واخلئ",
-  "unsubscribeReasonNotUsing": "د پریمیم ځانګړنې مې ډېرې نه دي کارولې"
+  "unsubscribeReasonNotUsing": "د پریمیم ځانګړنې مې ډېرې نه دي کارولې",
+  "unsubscribeReasonMissingFeature": "هغه ځانګړنه پکې نه وه چې ما غوښتله"
 }

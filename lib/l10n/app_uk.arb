@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Ви також можете обрати річний план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ви також можете вибрати місячний план",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Придбати цей план",
-  "unsubscribeReasonNotUsing": "Мало користувалися функціями преміум"
+  "unsubscribeReasonNotUsing": "Мало користувалися функціями преміум",
+  "unsubscribeReasonMissingFeature": "Не було потрібної мені функції"
 }

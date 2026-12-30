@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du chasch au de Jahresplan wähle",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Du chasch au de Monetsplan uswähle",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Dä Plan chaufe",
-  "unsubscribeReasonNotUsing": "Ich ha d Premium-Funktione nöd vil bruucht"
+  "unsubscribeReasonNotUsing": "Ich ha d Premium-Funktione nöd vil bruucht",
+  "unsubscribeReasonMissingFeature": "D Funktion, won i ha welle, hät gfählt"
 }

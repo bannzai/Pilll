@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Μπορείτε επίσης να επιλέξετε το ετήσιο πρόγραμμα",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Μπορείτε επίσης να επιλέξετε το μηνιαίο πρόγραμμα",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Αγοράστε αυτό το πλάνο",
-  "unsubscribeReasonNotUsing": "Δεν χρησιμοποίησα πολύ τις λειτουργίες Premium"
+  "unsubscribeReasonNotUsing": "Δεν χρησιμοποίησα πολύ τις λειτουργίες Premium",
+  "unsubscribeReasonMissingFeature": "Δεν υπήρχε η λειτουργία που ήθελα"
 }

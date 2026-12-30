@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "آپ سالانہ پلان بھی منتخب کر سکتی ہیں",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "آپ ماہانہ پلان بھی منتخب کر سکتی ہیں",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "یہ پلان خریدیں",
-  "unsubscribeReasonNotUsing": "پریمیم خصوصیات زیادہ استعمال نہیں کیں"
+  "unsubscribeReasonNotUsing": "پریمیم خصوصیات زیادہ استعمال نہیں کیں",
+  "unsubscribeReasonMissingFeature": "میری مطلوبہ سہولت موجود نہیں تھی"
 }

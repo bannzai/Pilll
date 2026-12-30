@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "연간 플랜도 선택할 수 있어요",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "월간 플랜도 선택할 수 있어요",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "이 플랜 구매하기",
-  "unsubscribeReasonNotUsing": "프리미엄 기능을 많이 사용하지 않았어요"
+  "unsubscribeReasonNotUsing": "프리미엄 기능을 많이 사용하지 않았어요",
+  "unsubscribeReasonMissingFeature": "원하는 기능이 없었어요"
 }

@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изберете и годишния план",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечния план",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете този план",
-  "unsubscribeReasonNotUsing": "Не използвах често функциите на премиум"
+  "unsubscribeReasonNotUsing": "Не използвах често функциите на премиум",
+  "unsubscribeReasonMissingFeature": "Липсваше функцията, която исках"
 }

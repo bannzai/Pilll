@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "ඔබට වාර්ෂික සැලසුමත් තෝරාගත හැකියි",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ඔබට මාසික සැලසුමත් තෝරාගත හැකියි",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "මෙම සැලසුම මිලදී ගන්න",
-  "unsubscribeReasonNotUsing": "ප්‍රීමියම් විශේෂාංග වැඩිය භාවිත කළේ නැහැ"
+  "unsubscribeReasonNotUsing": "ප්‍රීමියම් විශේෂාංග වැඩිය භාවිත කළේ නැහැ",
+  "unsubscribeReasonMissingFeature": "මට අවශ්‍ය පහසුකම තිබුණේ නැහැ"
 }

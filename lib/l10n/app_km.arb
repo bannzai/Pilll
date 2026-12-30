@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "អ្នកក៏អាចជ្រើសរើសគម្រោងប្រចាំឆ្នាំបានដែរ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "អ្នកក៏អាចជ្រើសរើសគម្រោងប្រចាំខែបានដែរ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ទិញគម្រោងនេះ",
-  "unsubscribeReasonNotUsing": "ខ្ញុំមិនសូវបានប្រើមុខងារព្រីមៀមទេ"
+  "unsubscribeReasonNotUsing": "ខ្ញុំមិនសូវបានប្រើមុខងារព្រីមៀមទេ",
+  "unsubscribeReasonMissingFeature": "មិនមានមុខងារដែលខ្ញុំចង់បាន"
 }

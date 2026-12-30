@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдык планды да тандай аласыз",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Бул планды сатып алыңыз",
-  "unsubscribeReasonNotUsing": "премиум мүмкүнчүлүктөрүн көп колдонгон жокмун"
+  "unsubscribeReasonNotUsing": "премиум мүмкүнчүлүктөрүн көп колдонгон жокмун",
+  "unsubscribeReasonMissingFeature": "Мага керектүү функция жок болчу"
 }

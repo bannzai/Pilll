@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "আপনি বার্ষিক প্ল্যানও বেছে নিতে পারেন",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "আপনি মাসিক প্ল্যানটিও বেছে নিতে পারেন",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "এই প্ল্যানটি কিনুন",
-  "unsubscribeReasonNotUsing": "প্রিমিয়াম সুবিধাগুলো খুব বেশি ব্যবহার করিনি"
+  "unsubscribeReasonNotUsing": "প্রিমিয়াম সুবিধাগুলো খুব বেশি ব্যবহার করিনি",
+  "unsubscribeReasonMissingFeature": "আমার চাওয়া ফিচারটি ছিল না"
 }

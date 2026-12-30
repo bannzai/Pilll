@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Poți alege și planul anual",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Poți alege și planul lunar",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Cumpără acest plan",
-  "unsubscribeReasonNotUsing": "Nu am folosit prea mult funcțiile premium"
+  "unsubscribeReasonNotUsing": "Nu am folosit prea mult funcțiile premium",
+  "unsubscribeReasonMissingFeature": "Lipsește funcția pe care o doream"
 }

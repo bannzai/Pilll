@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍປີໄດ້ເຊັ່ນກັນ",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍເດືອນໄດ້ເຊັ່ນກັນ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ຊື້ແຜນນີ້",
-  "unsubscribeReasonNotUsing": "ບໍ່ຄ່ອຍໄດ້ໃຊ້ຟີເຈີ Premium"
+  "unsubscribeReasonNotUsing": "ບໍ່ຄ່ອຍໄດ້ໃຊ້ຟີເຈີ Premium",
+  "unsubscribeReasonMissingFeature": "ບໍ່ມີຟັງຊັນທີ່ຂ້ອຍຕ້ອງການ"
 }

@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga boleh memilih pelan tahunan",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga boleh memilih pelan bulanan",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Beli pelan ini",
-  "unsubscribeReasonNotUsing": "Saya tidak banyak menggunakan ciri premium"
+  "unsubscribeReasonNotUsing": "Saya tidak banyak menggunakan ciri premium",
+  "unsubscribeReasonMissingFeature": "Tiada ciri yang saya mahukan"
 }

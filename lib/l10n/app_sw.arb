@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Unaweza pia kuchagua mpango wa mwaka",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Unaweza pia kuchagua mpango wa kila mwezi",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Nunua mpango huu",
-  "unsubscribeReasonNotUsing": "Sikutumia sana vipengele vya Premium"
+  "unsubscribeReasonNotUsing": "Sikutumia sana vipengele vya Premium",
+  "unsubscribeReasonMissingFeature": "Kipengele nilichotaka hakikuwepo"
 }

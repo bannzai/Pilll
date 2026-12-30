@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Můžete si vybrat také roční plán",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Můžete si vybrat také měsíční plán",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Koupit tento plán",
-  "unsubscribeReasonNotUsing": "Funkce Premium jsem příliš nevyužívala"
+  "unsubscribeReasonNotUsing": "Funkce Premium jsem příliš nevyužívala",
+  "unsubscribeReasonMissingFeature": "Chyběla mi požadovaná funkce"
 }

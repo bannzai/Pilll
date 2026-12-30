@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Դուք կարող եք ընտրել նաև տարեկան պլանը",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Դուք կարող եք ընտրել նաև ամսական պլանը",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Գնեք այս պլանը",
-  "unsubscribeReasonNotUsing": "Շատ չեմ օգտվել պրեմիում հնարավորություններից"
+  "unsubscribeReasonNotUsing": "Շատ չեմ օգտվել պրեմիում հնարավորություններից",
+  "unsubscribeReasonMissingFeature": "Իմ ուզած գործառույթը չկար"
 }

@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ta paket",
-  "unsubscribeReasonNotUsing": "Funkcij Premium nisem veliko uporabljala"
+  "unsubscribeReasonNotUsing": "Funkcij Premium nisem veliko uporabljala",
+  "unsubscribeReasonMissingFeature": "Ni bilo funkcije, ki sem jo želela"
 }

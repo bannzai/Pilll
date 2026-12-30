@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Maaari rin po ninyong piliin ang taunang plano",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Maaari rin po ninyong piliin ang buwanang plano",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bilhin ang planong ito",
-  "unsubscribeReasonNotUsing": "Hindi ko gaanong nagamit ang mga tampok ng Premium"
+  "unsubscribeReasonNotUsing": "Hindi ko gaanong nagamit ang mga tampok ng Premium",
+  "unsubscribeReasonMissingFeature": "Wala ang tampok na gusto ko"
 }

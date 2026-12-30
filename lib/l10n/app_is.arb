@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Þú getur líka valið ársáskrift",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Þú getur líka valið mánaðaráætlunina",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kaupa þessa áskrift",
-  "unsubscribeReasonNotUsing": "Ég notaði Premium-eiginleikana lítið"
+  "unsubscribeReasonNotUsing": "Ég notaði Premium-eiginleikana lítið",
+  "unsubscribeReasonMissingFeature": "Eiginleikinn sem ég vildi var ekki í boði"
 }

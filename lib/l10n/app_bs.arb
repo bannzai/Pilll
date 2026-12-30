@@ -618,5 +618,6 @@
   "purchaseCancelSurveyAnnualPlanSuggestion": "Možete odabrati i godišnji plan",
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Možete odabrati i mjesečni plan",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ovaj plan",
-  "unsubscribeReasonNotUsing": "Nisam mnogo koristila premium funkcije"
+  "unsubscribeReasonNotUsing": "Nisam mnogo koristila premium funkcije",
+  "unsubscribeReasonMissingFeature": "Nije bilo funkcije koju sam željela"
 }
