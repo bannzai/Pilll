@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Premium planarekin jarraituz gero, jakinarazpenetatik hartze-erregistroak egiten eta pilula-blisterrak automatikoki gehitzen jarraitu ahal izango duzu.",
   "unsubscribeSurveyGuidanceNotUsing": "Erregistro azkarrarekin, pilula hartu duzula jakinarazpenetik bertatik erregistra dezakezu, aplikazioa ireki gabe.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premium erabilita, gogorarazpen jakinarazpenen testua aldatu eta datak pilula-blisterrean ere ikus ditzakezu.",
-  "unsubscribeSurveyGuidanceHardToUse": "Pilula-blister taldeen gehiketa automatikoa aktibatzen baduzu, uneko pilula-blister amaitzean beste bat gehituko da automatikoki."
+  "unsubscribeSurveyGuidanceHardToUse": "Pilula-blister taldeen gehiketa automatikoa aktibatzen baduzu, uneko pilula-blister amaitzean beste bat gehituko da automatikoki.",
+  "unsubscribeSurveyResumeGuide": "Berriro aktiba dezakezu berritze automatikoa dendako harpidetzak kudeatzeko orrian."
 }

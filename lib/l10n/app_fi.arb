@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Kun jatkat Premiumin käyttöä, voit edelleen tehdä merkintöjä pillerilokiin ilmoituksista ja lisätä pilleriliuskoja automaattisesti.",
   "unsubscribeSurveyGuidanceNotUsing": "Pikakirjauksella voit merkitä pillerin otetuksi suoraan ilmoituksesta avaamatta sovellusta.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premiumilla voit myös muuttaa muistutusilmoitusten tekstiä ja nähdä päivämäärät pilleriliuskassa.",
-  "unsubscribeSurveyGuidanceHardToUse": "Kun otat pilleriliuskaryhmien automaattisen lisäämisen käyttöön, uusi pilleriliuska lisätään automaattisesti nykyisen loputtua."
+  "unsubscribeSurveyGuidanceHardToUse": "Kun otat pilleriliuskaryhmien automaattisen lisäämisen käyttöön, uusi pilleriliuska lisätään automaattisesti nykyisen loputtua.",
+  "unsubscribeSurveyResumeGuide": "Voit ottaa automaattisen uusinnan uudelleen käyttöön kaupan tilausten hallintasivulla."
 }

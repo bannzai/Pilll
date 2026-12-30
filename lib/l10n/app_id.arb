@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis.",
   "unsubscribeSurveyGuidanceNotUsing": "Dengan Catatan Cepat, Anda dapat mencatat konsumsi pil langsung dari notifikasi tanpa membuka aplikasi.",
   "unsubscribeSurveyGuidanceMissingFeature": "Dengan premium, Anda juga dapat mengubah teks notifikasi pengingat dan melihat tanggal pada strip pil.",
-  "unsubscribeSurveyGuidanceHardToUse": "Jika Anda mengaktifkan penambahan otomatis grup strip pil, strip pil baru akan ditambahkan secara otomatis setelah strip saat ini habis."
+  "unsubscribeSurveyGuidanceHardToUse": "Jika Anda mengaktifkan penambahan otomatis grup strip pil, strip pil baru akan ditambahkan secara otomatis setelah strip saat ini habis.",
+  "unsubscribeSurveyResumeGuide": "Anda dapat mengaktifkan kembali perpanjangan otomatis melalui halaman pengelolaan langganan di toko aplikasi."
 }

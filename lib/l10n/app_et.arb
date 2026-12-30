@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Kui jätkad premiumi kasutamist, saad endiselt luua võtmiskirje teavituse kaudu ja lisada pillilehti automaatselt.",
   "unsubscribeSurveyGuidanceNotUsing": "Kiirkirjega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premiumiga saad muuta ka meeldetuletuse teavituste teksti ja näha kuupäevi pillilehel.",
-  "unsubscribeSurveyGuidanceHardToUse": "Kui lülitad pillilehe rühmade automaatse lisamise sisse, lisatakse praeguse pillilehe lõppedes automaatselt uus pillileh."
+  "unsubscribeSurveyGuidanceHardToUse": "Kui lülitad pillilehe rühmade automaatse lisamise sisse, lisatakse praeguse pillilehe lõppedes automaatselt uus pillileh.",
+  "unsubscribeSurveyResumeGuide": "Saad automaatse uuendamise poe tellimuste haldamise lehel uuesti sisse lülitada."
 }

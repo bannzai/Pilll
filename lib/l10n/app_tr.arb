@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Premium'a devam ederseniz bildirimlerden hap kullanım kaydı oluşturmayı ve blister paketlerini otomatik eklemeyi kullanmaya devam edebilirsiniz.",
   "unsubscribeSurveyGuidanceNotUsing": "Hızlı Kayıt ile uygulamayı açmadan bildirimden hap aldığınızı kaydedebilirsiniz.",
   "unsubscribeSurveyGuidanceMissingFeature": "Premium ile hatırlatma bildirimlerinin metnini değiştirebilir ve blister üzerindeki tarihleri de görebilirsiniz.",
-  "unsubscribeSurveyGuidanceHardToUse": "Blister gruplarını otomatik eklemeyi açarsanız mevcut blister bittiğinde yenisi otomatik olarak eklenir."
+  "unsubscribeSurveyGuidanceHardToUse": "Blister gruplarını otomatik eklemeyi açarsanız mevcut blister bittiğinde yenisi otomatik olarak eklenir.",
+  "unsubscribeSurveyResumeGuide": "Otomatik yenilemeyi mağazanın abonelik yönetimi sayfasından yeniden açabilirsiniz."
 }

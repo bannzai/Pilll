@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Jeśli nadal będziesz korzystać z premium, wciąż możesz dodawać wpisy o przyjęciu leku z powiadomień i automatycznie dodawać blistry.",
   "unsubscribeSurveyGuidanceNotUsing": "Dzięki szybkiemu zapisowi możesz odnotować przyjęcie tabletki bezpośrednio z powiadomienia, bez otwierania aplikacji.",
   "unsubscribeSurveyGuidanceMissingFeature": "Z premium możesz też zmienić treść powiadomień z przypomnieniem i wyświetlać daty na blistrze.",
-  "unsubscribeSurveyGuidanceHardToUse": "Gdy włączysz automatyczne dodawanie grup blistów, po skończeniu obecnego blistu automatycznie zostanie dodany nowy blist."
+  "unsubscribeSurveyGuidanceHardToUse": "Gdy włączysz automatyczne dodawanie grup blistów, po skończeniu obecnego blistu automatycznie zostanie dodany nowy blist.",
+  "unsubscribeSurveyResumeGuide": "Automatyczne odnawianie możesz ponownie włączyć na stronie zarządzania subskrypcjami w sklepie."
 }

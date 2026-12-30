@@ -625,5 +625,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ukiendelea kutumia Premium, bado unaweza kuweka rekodi ya kumeza vidonge kupitia arifa na kuongeza pakiti ya vidonge kiotomatiki.",
   "unsubscribeSurveyGuidanceNotUsing": "Kwa rekodi ya haraka, unaweza kurekodi kumeza kidonge kupitia arifa bila kufungua programu.",
   "unsubscribeSurveyGuidanceMissingFeature": "Ukiwa na Premium, unaweza pia kubadilisha maandishi ya arifa za kumbusho na kuona tarehe kwenye pakiti ya vidonge.",
-  "unsubscribeSurveyGuidanceHardToUse": "Ukiwasha uongezaji wa kiotomatiki wa makundi ya pakiti ya vidonge, pakiti ya vidonge mpya itaongezwa kiotomatiki pakiti ya sasa ikiisha."
+  "unsubscribeSurveyGuidanceHardToUse": "Ukiwasha uongezaji wa kiotomatiki wa makundi ya pakiti ya vidonge, pakiti ya vidonge mpya itaongezwa kiotomatiki pakiti ya sasa ikiisha.",
+  "unsubscribeSurveyResumeGuide": "Unaweza kuwasha tena usasishaji wa kiotomatiki kwenye ukurasa wa kudhibiti usajili katika duka la programu."
 }
