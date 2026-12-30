@@ -867,24 +867,35 @@ void main() {
           );
         }
 
-        test("トライアルを開始済みで、今日が保存されたピルシートの最後の日なら、そのピルシートの通知を登録する", () async {
-          final pillSheetGroup =
-              savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"));
+        for (final (userState, user, premiumOrTrial) in [
+          (
+            "トライアルが終わった無料のユーザー",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            false,
+          ),
+          ("トライアルを開始していないユーザー", const User(), true),
+        ]) {
+          test("$userStateで、今日が保存されたピルシートの最後の日なら、そのピルシートの通知を登録する", () async {
+            final endInitialSetting = MockEndInitialSetting();
+            when(endInitialSetting(any)).thenAnswer((_) => Future.value());
+            final pillSheetGroup =
+                savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"));
 
-          await buildContainer(
-            endInitialSetting: MockEndInitialSetting(),
-            latestPillSheetGroup: pillSheetGroup,
-          )
-              .read(initialSettingStateNotifierProvider.notifier)
-              .register(user: User(beginTrialDate: DateTime.parse("2020-09-01")));
+            await buildContainer(
+              endInitialSetting: endInitialSetting,
+              latestPillSheetGroup: pillSheetGroup,
+            )
+                .read(initialSettingStateNotifierProvider.notifier)
+                .register(user: user);
 
-          verify(registerReminderLocalNotificationRunner(
-            pillSheetGroup: pillSheetGroup,
-            activePillSheet: pillSheetGroup.pillSheets.single,
-            premiumOrTrial: false,
-            setting: anyNamed("setting"),
-          )).called(1);
-        });
+            verify(registerReminderLocalNotificationRunner(
+              pillSheetGroup: pillSheetGroup,
+              activePillSheet: pillSheetGroup.pillSheets.single,
+              premiumOrTrial: premiumOrTrial,
+              setting: anyNamed("setting"),
+            )).called(1);
+          });
+        }
 
         for (final (savedState, user, latestPillSheetGroup) in [
           (
@@ -898,9 +909,9 @@ void main() {
             savedPillSheetGroup(beginDate: DateTime.parse("2020-08-22")),
           ),
           (
-            "トライアルを開始していなければ、期間中のピルシートが保存されていても",
+            "トライアルを開始していなくて、ピルシートが保存されていなければ",
             const User(),
-            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23")),
+            null,
           ),
         ]) {
           test("$savedState、使用中のピルシートは無いものとして通知を登録し直す", () async {
