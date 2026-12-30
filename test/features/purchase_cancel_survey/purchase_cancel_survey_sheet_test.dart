@@ -120,8 +120,14 @@ void main() {
 
       expect(find.byType(PurchaseCancelSuggestedPlan), findsOneWidget);
       expect(find.byType(PurchaseCancelReasonList), findsNothing);
-      expect((analytics as FakeAnalytics).loggedEvents.map((event) => (event.name, event.parameters?['reason'])),
-          [('purchase_cancel_survey_reason_selected', 'price')]);
+      final event = (analytics as FakeAnalytics).loggedEvents.single;
+      expect(event.name, 'purchase_cancel_survey_reason_selected');
+      expect(event.parameters, {
+        'reason': 'price',
+        'paywall_source': PaywallSource.appLaunch.value,
+        'package_type': 'monthly',
+        'product_identifier': 'monthly_id',
+      });
     });
 
     testWidgets('理由を選んだ後、案内するプランが無ければお礼だけを出す', (tester) async {

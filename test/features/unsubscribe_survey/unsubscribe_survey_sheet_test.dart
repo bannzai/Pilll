@@ -19,6 +19,11 @@ import '../../helper/purchase.dart';
 
 /// ブラウザを開かずに、開こうとした URL を記録する Fake
 class _FakeURLLauncher extends UrlLauncherPlatform {
+  _FakeURLLauncher({required this.canOpen});
+
+  /// URL を開けたか
+  final bool canOpen;
+
   /// 開こうとした URL (開こうとした順)
   final launchedURLs = <String>[];
 
@@ -28,7 +33,7 @@ class _FakeURLLauncher extends UrlLauncherPlatform {
   @override
   Future<bool> launchUrl(String url, LaunchOptions options) async {
     launchedURLs.add(url);
-    return true;
+    return canOpen;
   }
 }
 
@@ -64,7 +69,7 @@ void main() {
   group('#UnsubscribeSurveyGuidance', () {
     testWidgets('管理画面を開くボタンは、契約したストアの定期購入の管理画面を開いて記録する', (tester) async {
       mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
-      final urlLauncher = _FakeURLLauncher();
+      final urlLauncher = _FakeURLLauncher(canOpen: true);
       final originalURLLauncher = UrlLauncherPlatform.instance;
       UrlLauncherPlatform.instance = urlLauncher;
       addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
@@ -83,7 +88,7 @@ void main() {
 
     testWidgets('管理画面の URL を取れない時は、別のストアを開かずにエラーを表示して記録する', (tester) async {
       mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
-      final urlLauncher = _FakeURLLauncher();
+      final urlLauncher = _FakeURLLauncher(canOpen: true);
       final originalURLLauncher = UrlLauncherPlatform.instance;
       UrlLauncherPlatform.instance = urlLauncher;
       addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
@@ -100,6 +105,25 @@ void main() {
       expect(urlLauncher.launchedURLs, isEmpty);
       expect(find.byType(ErrorAlert), findsOneWidget);
       expect(fakeErrorLogger.recordedErrors, [isA<PlatformException>()]);
+    });
+
+    testWidgets('管理画面を開けなかった時は、エラーを表示して記録する', (tester) async {
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
+      final originalURLLauncher = UrlLauncherPlatform.instance;
+      UrlLauncherPlatform.instance = _FakeURLLauncher(canOpen: false);
+      addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: UnsubscribeSurveyGuidance(productIdentifier: 'annual_id', reason: UnsubscribeReason.price)),
+        ),
+      );
+      await tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed!();
+      await tester.pump();
+
+      expect(find.byType(ErrorAlert), findsOneWidget);
+      expect(fakeErrorLogger.recordedErrors, [isA<Exception>()]);
     });
   });
 }

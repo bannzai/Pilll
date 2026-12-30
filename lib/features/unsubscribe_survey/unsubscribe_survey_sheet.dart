@@ -133,7 +133,10 @@ class UnsubscribeSurveyGuidance extends StatelessWidget {
               parameters: {'reason': reason.value, 'product_identifier': productIdentifier},
             );
             try {
-              await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication);
+              // launchUrl は、開けなかった時に例外ではなく false を返すことがある
+              if (!await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication)) {
+                throw Exception('failed to open the subscription management page');
+              }
             } catch (error, stack) {
               errorLogger.recordError(error, stack);
               if (context.mounted) showErrorAlert(context, L.unexpectedErrorOccurred);
