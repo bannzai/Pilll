@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "ਮੇਰੀ ਪਸੰਦ ਦਾ ਭੁਗਤਾਨ ਤਰੀਕਾ ਉਪਲਬਧ ਨਹੀਂ ਸੀ",
   "purchaseCancelReasonMistake": "ਗਲਤੀ ਨਾਲ ਦਬਾ ਦਿੱਤਾ",
   "surveyReasonPrice": "ਕੀਮਤ ਬਹੁਤ ਜ਼ਿਆਦਾ ਲੱਗੀ",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "ਤੁਸੀਂ ਸਾਲਾਨਾ ਪਲਾਨ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "ਤੁਸੀਂ ਸਾਲਾਨਾ ਪਲਾਨ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "ਤੁਸੀਂ ਮਹੀਨਾਵਾਰ ਪਲਾਨ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Миний хүссэн төлбөрийн арга боломжгүй байсан",
   "purchaseCancelReasonMistake": "Санамсаргүй дарсан",
   "surveyReasonPrice": "Үнэ нь хэт өндөр санагдсан",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Та жилийн төлөвлөгөөг мөн сонгож болно"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Та жилийн төлөвлөгөөг мөн сонгож болно",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Та сарын төлөвлөгөөг мөн сонгож болно"
 }

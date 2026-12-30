@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Metode pembayaran yang saya inginkan tidak tersedia",
   "purchaseCancelReasonMistake": "Tidak sengaja mengetuk",
   "surveyReasonPrice": "Harganya terasa terlalu mahal",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga bisa memilih paket tahunan"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga bisa memilih paket tahunan",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga bisa memilih paket bulanan"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "ମୁଁ ଚାହୁଁଥିବା ଦେୟ ପଦ୍ଧତି ଉପଲବ୍ଧ ନଥିଲା",
   "purchaseCancelReasonMistake": "ଭୁଲରେ ଦବାଇଦେଲି",
   "surveyReasonPrice": "ଦାମ ଅଧିକ ଲାଗିଲା",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "ଆପଣ ବାର୍ଷିକ ଯୋଜନା ମଧ୍ୟ ବାଛିପାରିବେ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "ଆପଣ ବାର୍ଷିକ ଯୋଜନା ମଧ୍ୟ ବାଛିପାରିବେ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "ଆପଣ ମାସିକ ଯୋଜନା ମଧ୍ୟ ବାଛିପାରିବେ"
 }

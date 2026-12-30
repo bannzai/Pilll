@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "ഞാൻ ആഗ്രഹിച്ച പേയ്‌മെന്റ് രീതി ലഭ്യമായിരുന്നില്ല",
   "purchaseCancelReasonMistake": "അബദ്ധത്തിൽ അമർത്തി",
   "surveyReasonPrice": "വില വളരെ കൂടുതലായി തോന്നി",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "വാർഷിക പ്ലാനും തിരഞ്ഞെടുക്കാം"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "വാർഷിക പ്ലാനും തിരഞ്ഞെടുക്കാം",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "പ്രതിമാസ പ്ലാനും തിരഞ്ഞെടുക്കാം"
 }

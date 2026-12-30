@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "زما د خوښې د پیسو ورکولو طریقه شتون نه درلود",
   "purchaseCancelReasonMistake": "په تېروتنه مې کېکاږه",
   "surveyReasonPrice": "بیه راته ډېره لوړه ښکاره شوه",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "تاسو کلنی پلان هم ټاکلی شئ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "تاسو کلنی پلان هم ټاکلی شئ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "تاسو میاشتنی پلان هم ټاکلی شئ"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Không có phương thức thanh toán tôi muốn dùng",
   "purchaseCancelReasonMistake": "Nhấn nhầm",
   "surveyReasonPrice": "Giá có vẻ quá cao",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Bạn cũng có thể chọn gói hằng năm"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Bạn cũng có thể chọn gói hằng năm",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Bạn cũng có thể chọn gói hằng tháng"
 }

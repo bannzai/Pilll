@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Потрібний мені спосіб оплати був недоступний",
   "purchaseCancelReasonMistake": "Натиснули випадково",
   "surveyReasonPrice": "Ціна здалася надто високою",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Ви також можете обрати річний план"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Ви також можете обрати річний план",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Ви також можете вибрати місячний план"
 }

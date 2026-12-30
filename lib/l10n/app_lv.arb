@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Man vēlamais maksāšanas veids nebija pieejams",
   "purchaseCancelReasonMistake": "Nospiedu nejauši",
   "surveyReasonPrice": "Cena šķita pārāk augsta",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Varat izvēlēties arī gada plānu"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Varat izvēlēties arī gada plānu",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Varat izvēlēties arī mēneša plānu"
 }

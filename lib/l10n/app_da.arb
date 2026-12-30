@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Min foretrukne betalingsmetode var ikke tilgængelig",
   "purchaseCancelReasonMistake": "Jeg trykkede ved en fejl",
   "surveyReasonPrice": "Prisen virkede for høj",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan også vælge årsabonnementet"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan også vælge årsabonnementet",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan også vælge månedsplanen"
 }

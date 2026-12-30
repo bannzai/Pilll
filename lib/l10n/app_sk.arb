@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Požadovaný spôsob platby nebol dostupný",
   "purchaseCancelReasonMistake": "Stlačené omylom",
   "surveyReasonPrice": "Cena sa zdala príliš vysoká",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Môžete si vybrať aj ročný plán"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Môžete si vybrať aj ročný plán",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Môžete si vybrať aj mesačný plán"
 }

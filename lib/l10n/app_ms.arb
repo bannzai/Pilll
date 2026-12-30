@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Kaedah pembayaran yang saya mahu tidak tersedia",
   "purchaseCancelReasonMistake": "Terkelepuk tekan",
   "surveyReasonPrice": "Harga terasa terlalu tinggi",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga boleh memilih pelan tahunan"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga boleh memilih pelan tahunan",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga boleh memilih pelan bulanan"
 }

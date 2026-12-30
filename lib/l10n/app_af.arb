@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "My gewenste betaalmetode was nie beskikbaar nie",
   "purchaseCancelReasonMistake": "Ek het dit per ongeluk gedruk",
   "surveyReasonPrice": "Die prys het te hoog gevoel",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Jy kan ook die jaarplan kies"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Jy kan ook die jaarplan kies",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Jy kan ook die maandelikse plan kies"
 }

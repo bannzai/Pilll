@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Haluaamani maksutapa ei ollut käytettävissä",
   "purchaseCancelReasonMistake": "Painoin vahingossa",
   "surveyReasonPrice": "Hinta tuntui liian korkealta",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Voit valita myös vuositilauksen"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Voit valita myös vuositilauksen",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "ไม่มีวิธีชำระเงินที่ต้องการ",
   "purchaseCancelReasonMistake": "กดโดยไม่ตั้งใจ",
   "surveyReasonPrice": "รู้สึกว่าราคาสูงเกินไป",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "เลือกแพ็กเกจรายปีได้เช่นกันค่ะ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "เลือกแพ็กเกจรายปีได้เช่นกันค่ะ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "เลือกแพ็กเกจรายเดือนได้เช่นกันค่ะ"
 }

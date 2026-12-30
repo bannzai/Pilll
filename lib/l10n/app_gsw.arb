@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Mini gwünschti Zahligsart isch nöd verfüegbar gsi",
   "purchaseCancelReasonMistake": "Us Verseh drufdruckt",
   "surveyReasonPrice": "De Priis isch mer z’höch vorcho",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Du chasch au de Jahresplan wähle"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Du chasch au de Jahresplan wähle",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du chasch au de Monetsplan uswähle"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "វិធីបង់ប្រាក់ដែលខ្ញុំចង់ប្រើមិនមានទេ",
   "purchaseCancelReasonMistake": "ចុចដោយច្រឡំ",
   "surveyReasonPrice": "តម្លៃហាក់ដូចជាខ្ពស់ពេក",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "អ្នកក៏អាចជ្រើសរើសគម្រោងប្រចាំឆ្នាំបានដែរ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "អ្នកក៏អាចជ្រើសរើសគម្រោងប្រចាំឆ្នាំបានដែរ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "អ្នកក៏អាចជ្រើសរើសគម្រោងប្រចាំខែបានដែរ"
 }

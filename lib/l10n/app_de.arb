@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Meine gewünschte Zahlungsmethode war nicht verfügbar",
   "purchaseCancelReasonMistake": "Aus Versehen angetippt",
   "surveyReasonPrice": "Der Preis erschien mir zu hoch",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Du kannst auch den Jahresplan wählen"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Du kannst auch den Jahresplan wählen",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kannst auch den Monatsplan wählen"
 }

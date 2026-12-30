@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "원하는 결제 수단을 사용할 수 없었어요",
   "purchaseCancelReasonMistake": "실수로 눌렀어요",
   "surveyReasonPrice": "가격이 비싸다고 느꼈어요",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "연간 플랜도 선택할 수 있어요"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "연간 플랜도 선택할 수 있어요",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "월간 플랜도 선택할 수 있어요"
 }

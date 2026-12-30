@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Minu eelistatud makseviis polnud saadaval",
   "purchaseCancelReasonMistake": "Vajutasin kogemata",
   "surveyReasonPrice": "Hind tundus liiga kõrge",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Saad valida ka aastaplaani"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Saad valida ka aastaplaani",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Saad valida ka kuuplaani"
 }

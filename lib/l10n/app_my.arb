@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "သုံးချင်တဲ့ ငွေပေးချေမှုနည်းလမ်း မရှိပါ",
   "purchaseCancelReasonMistake": "မှားနှိပ်မိပါတယ်",
   "surveyReasonPrice": "ဈေးနှုန်းက မြင့်လွန်းတယ်လို့ ခံစားရပါတယ်",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "နှစ်စဉ်အစီအစဉ်ကိုလည်း ရွေးချယ်နိုင်ပါတယ်"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "နှစ်စဉ်အစီအစဉ်ကိုလည်း ရွေးချယ်နိုင်ပါတယ်",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "လစဉ်အစီအစဉ်ကိုလည်း ရွေးချယ်နိုင်ပါတယ်"
 }

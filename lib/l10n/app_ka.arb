@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "ჩემთვის სასურველი გადახდის მეთოდი ხელმისაწვდომი არ იყო",
   "purchaseCancelReasonMistake": "შეცდომით დააჭირეთ",
   "surveyReasonPrice": "ფასი ზედმეტად მაღალი მომეჩვენა",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "შეგიძლიათ წლიური გეგმიც აირჩიოთ"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "შეგიძლიათ წლიური გეგმიც აირჩიოთ",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Mon moyen de paiement préféré n’était pas disponible",
   "purchaseCancelReasonMistake": "J’ai appuyé dessus par erreur",
   "surveyReasonPrice": "Le prix m’a semblé trop élevé",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Vous pouvez aussi choisir l’abonnement annuel"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Vous pouvez aussi choisir l’abonnement annuel",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Vous pouvez aussi choisir le forfait mensuel"
 }

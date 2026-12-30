@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Nid oedd y dull talu roeddwn i ei eisiau ar gael",
   "purchaseCancelReasonMistake": "Pwysais arno ar gam",
   "surveyReasonPrice": "Roedd y pris yn teimlo’n rhy uchel",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Gallwch chi hefyd ddewis y cynllun blynyddol"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Gallwch chi hefyd ddewis y cynllun blynyddol",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Gallwch hefyd ddewis y cynllun misol"
 }

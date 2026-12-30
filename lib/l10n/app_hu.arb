@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Nem volt elérhető a kívánt fizetési mód",
   "purchaseCancelReasonMistake": "Véletlenül megnyomtam",
   "surveyReasonPrice": "Túl magasnak éreztem az árat",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Az éves csomagot is választhatod"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Az éves csomagot is választhatod",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "A havi csomagot is választhatod"
 }

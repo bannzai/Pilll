@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "நான் விரும்பிய கட்டண முறை கிடைக்கவில்லை",
   "purchaseCancelReasonMistake": "தவறுதலாக அழுத்திவிட்டேன்",
   "surveyReasonPrice": "விலை அதிகமாகத் தோன்றியது",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "ஆண்டு திட்டத்தையும் தேர்வு செய்யலாம்"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "ஆண்டு திட்டத்தையும் தேர்வு செய்யலாம்",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "நீங்கள் மாதாந்திரத் திட்டத்தையும் தேர்வு செய்யலாம்"
 }

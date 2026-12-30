@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Greiðslumátinn sem ég vildi nota var ekki í boði",
   "purchaseCancelReasonMistake": "Ýtti á fyrir mistök",
   "surveyReasonPrice": "Verðið virtist of hátt",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Þú getur líka valið ársáskrift"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Þú getur líka valið ársáskrift",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Þú getur líka valið mánaðaráætlunina"
 }

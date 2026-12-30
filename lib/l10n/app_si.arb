@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "මට අවශ්‍ය ගෙවීම් ක්‍රමය නොතිබුණා",
   "purchaseCancelReasonMistake": "වැරදීමකින් ඔබා ඇත",
   "surveyReasonPrice": "මිල වැඩියි කියලා හිතුණා",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "ඔබට වාර්ෂික සැලසුමත් තෝරාගත හැකියි"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "ඔබට වාර්ෂික සැලසුමත් තෝරාගත හැකියි",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "ඔබට මාසික සැලසුමත් තෝරාගත හැකියි"
 }

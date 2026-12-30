@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "میرا پسندیدہ ادائیگی کا طریقہ دستیاب نہیں تھا",
   "purchaseCancelReasonMistake": "غلطی سے دبا دیا",
   "surveyReasonPrice": "قیمت بہت زیادہ محسوس ہوئی",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "آپ سالانہ پلان بھی منتخب کر سکتی ہیں"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "آپ سالانہ پلان بھی منتخب کر سکتی ہیں",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "آپ ماہانہ پلان بھی منتخب کر سکتی ہیں"
 }

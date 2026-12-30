@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "没有我想用的支付方式",
   "purchaseCancelReasonMistake": "不小心点到了",
   "surveyReasonPrice": "觉得价格太高",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "也可以选择年付方案哦"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "也可以选择年付方案哦",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "也可以选择月度方案"
 }

@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Посакуваниот начин на плаќање не беше достапен",
   "purchaseCancelReasonMistake": "Притиснав по грешка",
   "surveyReasonPrice": "Цената ми изгледаше превисока",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изберете и годишен план"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изберете и годишен план",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечен план"
 }

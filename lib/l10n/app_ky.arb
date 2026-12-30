@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Мен каалаган төлөм ыкмасы жеткиликсиз болду",
   "purchaseCancelReasonMistake": "Жаңылыш басып алдым",
   "surveyReasonPrice": "Баасы өтө жогору сезилди",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдык планды да тандай аласыз"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдык планды да тандай аласыз",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз"
 }

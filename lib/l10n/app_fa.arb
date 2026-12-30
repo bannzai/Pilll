@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "روش پرداخت دلخواهم در دسترس نبود",
   "purchaseCancelReasonMistake": "اشتباهی روی آن زدم",
   "surveyReasonPrice": "قیمت به نظرم زیاد بود",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "می‌توانید طرح سالانه را هم انتخاب کنید"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "می‌توانید طرح سالانه را هم انتخاب کنید",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "می‌توانید طرح ماهانه را هم انتخاب کنید"
 }

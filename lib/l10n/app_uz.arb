@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Men xohlagan toʻlov usuli mavjud emas edi",
   "purchaseCancelReasonMistake": "Adashib bosdim",
   "surveyReasonPrice": "Narxi juda yuqori tuyuldi",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Yillik rejani ham tanlashingiz mumkin"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Yillik rejani ham tanlashingiz mumkin",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Oylik tarifni ham tanlashingiz mumkin"
 }

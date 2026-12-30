@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Način plaćanja koji mi odgovara nije bio dostupan",
   "purchaseCancelReasonMistake": "Pritisnuli ste greškom",
   "surveyReasonPrice": "Cijena mi se činila previsokom",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Možete odabrati i godišnji plan"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Možete odabrati i godišnji plan",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Možete odabrati i mjesečni plan"
 }

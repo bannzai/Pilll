@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "मला हवा असलेला पेमेंट पर्याय उपलब्ध नव्हता",
   "purchaseCancelReasonMistake": "चुकून दाबले",
   "surveyReasonPrice": "किंमत जास्त वाटली",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "तुम्ही वार्षिक प्लॅनही निवडू शकता"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "तुम्ही वार्षिक प्लॅनही निवडू शकता",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "तुम्ही मासिक प्लॅनही निवडू शकता"
 }

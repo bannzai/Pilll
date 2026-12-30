@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Իմ նախընտրած վճարման եղանակը հասանելի չէր",
   "purchaseCancelReasonMistake": "Սխալմամբ սեղմել եք",
   "surveyReasonPrice": "Գինը չափազանց բարձր թվաց",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Դուք կարող եք ընտրել նաև տարեկան պլանը"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Դուք կարող եք ընտրել նաև տարեկան պլանը",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Դուք կարող եք ընտրել նաև ամսական պլանը"
 }

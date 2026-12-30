@@ -615,5 +615,6 @@
   "purchaseCancelReasonPayment": "Želeni način plačila ni bil na voljo",
   "purchaseCancelReasonMistake": "Pritisnjeno po pomoti",
   "surveyReasonPrice": "Cena se mi je zdela previsoka",
-  "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket"
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket",
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket"
 }
