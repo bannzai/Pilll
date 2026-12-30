@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Бүгүн: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Убактылуу токтотуу жазуулары өчүрүлөт",
   "changePillNumberRemovesPauseDialogBody": "Таблетканын номерин өзгөртсөңүз, катталган бардык токтотуулар өчүрүлөт, ал эми тандалган номерге чейинки таблеткалар ичилген деп белгиленет.",
-  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү"
+  "changePillNumberRemovesPauseDialogConfirm": "Өчүрүп, өзгөртүү",
+  "purchaseCancelSurveyTitle": "Эмне үчүн сатып албоону чечтиңиз?"
 }

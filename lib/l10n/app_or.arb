@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "ଆଜି: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "ସେବନ ବିରତିର ରେକର୍ଡ ଡିଲିଟ୍ ହେବ",
   "changePillNumberRemovesPauseDialogBody": "ବଟିକା ନମ୍ବର ବଦଳାଇଲେ, ପଞ୍ଜୀକୃତ ସମସ୍ତ ବିରତି ଡିଲିଟ୍ ହେବ ଏବଂ ବଛାଯାଇଥିବା ନମ୍ବର ପୂର୍ବରୁ ଥିବା ବଟିକାଗୁଡ଼ିକ ସେବନ କରାଯାଇଛି ବୋଲି ରେକର୍ଡ ହେବ।",
-  "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ"
+  "changePillNumberRemovesPauseDialogConfirm": "ଡିଲିଟ୍ କରି ବଦଳାନ୍ତୁ",
+  "purchaseCancelSurveyTitle": "ଆପଣ କାହିଁକି କିଣିବାକୁ ନ ନିଷ୍ପତ୍ତି ନେଲେ?"
 }

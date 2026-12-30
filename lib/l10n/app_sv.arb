@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Dina pauser raderas",
   "changePillNumberRemovesPauseDialogBody": "Om du ändrar tablettnumret raderas alla registrerade pauser och tabletterna före det valda numret markeras som tagna.",
-  "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra"
+  "changePillNumberRemovesPauseDialogConfirm": "Radera och ändra",
+  "purchaseCancelSurveyTitle": "Varför valde du att inte köpa?"
 }

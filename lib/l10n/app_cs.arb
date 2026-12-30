@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Dnes: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívání budou smazány",
   "changePillNumberRemovesPauseDialogBody": "Pokud změníte číslo tablety, všechna zaznamenaná pozastavení budou smazána a tablety před zvoleným číslem budou označeny jako užité.",
-  "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit"
+  "changePillNumberRemovesPauseDialogConfirm": "Smazat a změnit",
+  "purchaseCancelSurveyTitle": "Proč jste se rozhodli nákup nedokončit?"
 }

@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Bugun: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
   "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va tanlangan raqamdan oldingi tabletkalar ichilgan deb belgilanadi.",
-  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish"
+  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish",
+  "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?"
 }

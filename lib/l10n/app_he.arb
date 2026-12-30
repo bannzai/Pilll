@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "היום: {before} ← {after}",
   "changePillNumberRemovesPauseDialogTitle": "רישומי השהיית הנטילה יימחקו",
   "changePillNumberRemovesPauseDialogBody": "אם תשני את מספר הגלולה, כל ההשהיות הרשומות יימחקו, והגלולות שלפני המספר שבחרת יסומנו כנלקחו.",
-  "changePillNumberRemovesPauseDialogConfirm": "מחיקה ושינוי"
+  "changePillNumberRemovesPauseDialogConfirm": "מחיקה ושינוי",
+  "purchaseCancelSurveyTitle": "מה הסיבה להחלטה שלא לרכוש?"
 }

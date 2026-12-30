@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui : {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
   "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
-  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier",
+  "purchaseCancelSurveyTitle": "Pourquoi avez-vous décidé de ne pas acheter ?"
 }

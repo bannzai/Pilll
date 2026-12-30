@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Danes: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekinitvi jemanja bodo izbrisani",
   "changePillNumberRemovesPauseDialogBody": "Če spremenite številko tablete, bodo vse zabeležene prekinitve izbrisane, tablete pred izbrano številko pa bodo označene kot vzete.",
-  "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni"
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši in spremeni",
+  "purchaseCancelSurveyTitle": "Zakaj ste se odločili, da ne boste kupili?"
 }

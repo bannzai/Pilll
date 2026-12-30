@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Vandaag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Je innamepauzes worden verwijderd",
   "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pillen vóór het gekozen nummer als ingenomen gemarkeerd.",
-  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen"
+  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen",
+  "purchaseCancelSurveyTitle": "Waarom heb je besloten niet te kopen?"
 }

@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Ngayon: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga tala ng paghinto sa pag-inom",
   "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng pildoras, mabubura ang lahat ng nakatalang paghinto, at mamarkahang nainom ang mga pildoras bago ang napiling numero.",
-  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan",
+  "purchaseCancelSurveyTitle": "Bakit po ninyo piniling huwag munang bumili?"
 }

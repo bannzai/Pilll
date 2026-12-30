@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Σήμερα: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
   "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και τα χάπια πριν από τον επιλεγμένο αριθμό θα σημειωθούν ως ληφθέντα.",
-  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"
+  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή",
+  "purchaseCancelSurveyTitle": "Γιατί αποφασίσατε να μην αγοράσετε;"
 }

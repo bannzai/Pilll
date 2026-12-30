@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "ఈ రోజు: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "తాత్కాలిక విరామ రికార్డులు తొలగించబడతాయి",
   "changePillNumberRemovesPauseDialogBody": "మాత్ర సంఖ్య మార్చితే, నమోదు చేసిన అన్ని విరామాలు తొలగించబడతాయి మరియు ఎంచుకున్న సంఖ్యకు ముందున్న మాత్రలు వేసుకున్నట్లుగా గుర్తించబడతాయి.",
-  "changePillNumberRemovesPauseDialogConfirm": "తొలగించి మార్చండి"
+  "changePillNumberRemovesPauseDialogConfirm": "తొలగించి మార్చండి",
+  "purchaseCancelSurveyTitle": "కొనకూడదని ఎందుకు నిర్ణయించుకున్నారు?"
 }
