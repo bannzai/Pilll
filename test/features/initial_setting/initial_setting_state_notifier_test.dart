@@ -909,6 +909,12 @@ void main() {
             savedPillSheetGroup(beginDate: DateTime.parse("2020-08-22")),
           ),
           (
+            "トライアルを開始済みで、期間中のピルシートが破棄されていれば",
+            User(beginTrialDate: DateTime.parse("2020-09-01")),
+            savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23"))
+                .copyWith(deletedAt: DateTime.parse("2020-09-18")),
+          ),
+          (
             "トライアルを開始していなくて、ピルシートが保存されていなければ",
             const User(),
             null,

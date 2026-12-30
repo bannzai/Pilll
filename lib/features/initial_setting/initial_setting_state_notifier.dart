@@ -217,7 +217,7 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
   /// 初期設定の内容を保存し、トライアルを開始する。
   /// トライアルは 1 アカウント 1 回のため、[user] が既にトライアルを開始している時は開始しない。
   /// 服用の通知は、開始していない時はこれから始まるトライアルの内容で、開始済みの時は [user] の今の状態の内容で登録する。
-  /// 今日飲む番号を選ばなかった時は、保存済みの最新のピルシートグループの通知を登録する
+  /// 今日飲む番号を選ばなかった時は、保存済みの最新のピルシートグループの通知を登録する。破棄済みのピルシートグループの通知は登録しない
   Future<void> register({required User user}) async {
     // 保存の待機中に前のページへ戻って答えを選び直せるため、保存する内容を作る前の値を属性に使う (待機の後に state を読むと、保存した内容と属性が食い違う)
     final registeringIsYazFlex = state.isYazFlex;
@@ -246,7 +246,7 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
     final pillSheetGroup = createdPillSheetGroup ?? await fetchLatestPillSheetGroup();
     await registerReminderLocalNotificationRunner(
       pillSheetGroup: pillSheetGroup,
-      activePillSheet: pillSheetGroup?.activePillSheet,
+      activePillSheet: pillSheetGroup == null || pillSheetGroup.isDeactived ? null : pillSheetGroup.activePillSheet,
       premiumOrTrial: !user.trialIsAlreadyBegin || user.premiumOrTrial,
       setting: setting,
     );
