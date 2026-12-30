@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "ወርሃዊ ዕቅዱንም መምረጥ ይችላሉ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ይህን ዕቅድ ይግዙ",
   "unsubscribeReasonNotUsing": "የፕሪሚየም ባህሪያትን ብዙ አልተጠቀምኩም",
-  "unsubscribeReasonMissingFeature": "የፈለግሁት ባህሪ አልነበረም"
+  "unsubscribeReasonMissingFeature": "የፈለግሁት ባህሪ አልነበረም",
+  "unsubscribeReasonHardToUse": "አጠቃቀሙን መረዳት አስቸጋሪ ነበር"
 }

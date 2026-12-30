@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Môžete si vybrať aj mesačný plán",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kúpte si tento plán",
   "unsubscribeReasonNotUsing": "Funkcie Premium som veľmi nevyužívala",
-  "unsubscribeReasonMissingFeature": "Chýbala mi požadovaná funkcia"
+  "unsubscribeReasonMissingFeature": "Chýbala mi požadovaná funkcia",
+  "unsubscribeReasonHardToUse": "Bolo ťažké pochopiť, ako používať aplikáciu"
 }

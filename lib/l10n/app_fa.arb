@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "می‌توانید طرح ماهانه را هم انتخاب کنید",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "خرید این طرح",
   "unsubscribeReasonNotUsing": "از قابلیت‌های پریمیوم زیاد استفاده نکردم",
-  "unsubscribeReasonMissingFeature": "قابلیتی که می‌خواستم وجود نداشت"
+  "unsubscribeReasonMissingFeature": "قابلیتی که می‌خواستم وجود نداشت",
+  "unsubscribeReasonHardToUse": "فهمیدن روش استفاده از برنامه سخت بود"
 }

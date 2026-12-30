@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan også vælge månedsplanen",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Køb denne plan",
   "unsubscribeReasonNotUsing": "Jeg brugte ikke Premium-funktionerne ret meget",
-  "unsubscribeReasonMissingFeature": "Den funktion, jeg ønskede, manglede"
+  "unsubscribeReasonMissingFeature": "Den funktion, jeg ønskede, manglede",
+  "unsubscribeReasonHardToUse": "Det var svært at finde ud af, hvordan appen bruges"
 }

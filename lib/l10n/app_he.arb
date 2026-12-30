@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "אפשר לבחור גם בתוכנית החודשית",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "רכישת התוכנית הזו",
   "unsubscribeReasonNotUsing": "לא השתמשתי הרבה בתכונות פרימיום",
-  "unsubscribeReasonMissingFeature": "האפשרות שרציתי לא הייתה זמינה"
+  "unsubscribeReasonMissingFeature": "האפשרות שרציתי לא הייתה זמינה",
+  "unsubscribeReasonHardToUse": "היה קשה להבין איך להשתמש באפליקציה"
 }

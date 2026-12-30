@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga bisa memilih paket bulanan",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Beli paket ini",
   "unsubscribeReasonNotUsing": "Saya jarang menggunakan fitur premium",
-  "unsubscribeReasonMissingFeature": "Fitur yang saya inginkan tidak tersedia"
+  "unsubscribeReasonMissingFeature": "Fitur yang saya inginkan tidak tersedia",
+  "unsubscribeReasonHardToUse": "Cara menggunakan aplikasi sulit dipahami"
 }

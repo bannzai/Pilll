@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "మీరు నెలవారీ ప్లాన్‌ను కూడా ఎంచుకోవచ్చు",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ఈ ప్లాన్‌ను కొనుగోలు చేయండి",
   "unsubscribeReasonNotUsing": "ప్రీమియం ఫీచర్లను ఎక్కువగా ఉపయోగించలేదు",
-  "unsubscribeReasonMissingFeature": "నాకు కావాల్సిన ఫీచర్ లేదు"
+  "unsubscribeReasonMissingFeature": "నాకు కావాల్సిన ఫీచర్ లేదు",
+  "unsubscribeReasonHardToUse": "యాప్‌ను ఎలా ఉపయోగించాలో అర్థం చేసుకోవడం కష్టంగా అనిపించింది"
 }

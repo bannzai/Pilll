@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo",
   "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-i-Premium",
-  "unsubscribeReasonMissingFeature": "Isici ebengisifuna besingekho"
+  "unsubscribeReasonMissingFeature": "Isici ebengisifuna besingekho",
+  "unsubscribeReasonHardToUse": "Bekunzima ukuqonda indlela yokusebenzisa uhlelo lokusebenza"
 }

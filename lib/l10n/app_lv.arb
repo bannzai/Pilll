@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Varat izvēlēties arī mēneša plānu",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Iegādājieties šo plānu",
   "unsubscribeReasonNotUsing": "Premium funkcijas izmantoju reti",
-  "unsubscribeReasonMissingFeature": "Nebija man vajadzīgās funkcijas"
+  "unsubscribeReasonMissingFeature": "Nebija man vajadzīgās funkcijas",
+  "unsubscribeReasonHardToUse": "Bija grūti saprast, kā lietot lietotni"
 }

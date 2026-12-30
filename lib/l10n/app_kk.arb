@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлық жоспарды да таңдай аласыз",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Осы жоспарды сатып алыңыз",
   "unsubscribeReasonNotUsing": "премиум мүмкіндіктерін көп пайдаланбадым",
-  "unsubscribeReasonMissingFeature": "Қажетті функция болмады"
+  "unsubscribeReasonMissingFeature": "Қажетті функция болмады",
+  "unsubscribeReasonHardToUse": "Қолданбаны қалай пайдалану керегін түсіну қиын болды"
 }

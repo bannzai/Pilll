@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "เลือกแพ็กเกจรายเดือนได้เช่นกันค่ะ",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ซื้อแพ็กเกจนี้",
   "unsubscribeReasonNotUsing": "ไม่ค่อยได้ใช้ฟีเจอร์พรีเมียม",
-  "unsubscribeReasonMissingFeature": "ไม่มีฟีเจอร์ที่ต้องการ"
+  "unsubscribeReasonMissingFeature": "ไม่มีฟีเจอร์ที่ต้องการ",
+  "unsubscribeReasonHardToUse": "เข้าใจวิธีใช้แอปได้ยาก"
 }

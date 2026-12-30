@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "તમે માસિક પ્લાન પણ પસંદ કરી શકો છો",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "આ પ્લાન ખરીદો",
   "unsubscribeReasonNotUsing": "પ્રીમિયમ સુવિધાઓનો બહુ ઉપયોગ કર્યો નહોતો",
-  "unsubscribeReasonMissingFeature": "મને જોઈતી સુવિધા નહોતી"
+  "unsubscribeReasonMissingFeature": "મને જોઈતી સુવિધા નહોતી",
+  "unsubscribeReasonHardToUse": "એપ કેવી રીતે વાપરવી તે સમજવું મુશ્કેલ હતું"
 }

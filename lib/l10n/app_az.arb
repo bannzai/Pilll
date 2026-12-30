@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Aylıq planı da seçə bilərsiniz",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı alın",
   "unsubscribeReasonNotUsing": "premium funksiyalarından çox istifadə etmədim",
-  "unsubscribeReasonMissingFeature": "İstədiyim funksiya yox idi"
+  "unsubscribeReasonMissingFeature": "İstədiyim funksiya yox idi",
+  "unsubscribeReasonHardToUse": "Necə istifadə ediləcəyini anlamaq çətin idi"
 }

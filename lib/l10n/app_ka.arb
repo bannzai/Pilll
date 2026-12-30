@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა",
   "unsubscribeReasonNotUsing": "პრემიუმ ფუნქციებს ხშირად არ ვიყენებდი",
-  "unsubscribeReasonMissingFeature": "სასურველი ფუნქცია არ იყო"
+  "unsubscribeReasonMissingFeature": "სასურველი ფუნქცია არ იყო",
+  "unsubscribeReasonHardToUse": "რთული იყო იმის გაგება, როგორ გამოგეყენებინათ აპი"
 }

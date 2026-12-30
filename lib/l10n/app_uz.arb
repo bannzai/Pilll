@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Oylik tarifni ham tanlashingiz mumkin",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu rejani sotib oling",
   "unsubscribeReasonNotUsing": "Premium imkoniyatlaridan ko‘p foydalanmadim",
-  "unsubscribeReasonMissingFeature": "Men xohlagan funksiya yoʻq edi"
+  "unsubscribeReasonMissingFeature": "Men xohlagan funksiya yoʻq edi",
+  "unsubscribeReasonHardToUse": "Ilovadan qanday foydalanishni tushunish qiyin edi"
 }

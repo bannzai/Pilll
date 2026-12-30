@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Możesz też wybrać plan miesięczny",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Kup ten plan",
   "unsubscribeReasonNotUsing": "Rzadko korzystałam z funkcji premium",
-  "unsubscribeReasonMissingFeature": "Brakowało mi potrzebnej funkcji"
+  "unsubscribeReasonMissingFeature": "Brakowało mi potrzebnej funkcji",
+  "unsubscribeReasonHardToUse": "Trudno było zrozumieć, jak korzystać z aplikacji"
 }

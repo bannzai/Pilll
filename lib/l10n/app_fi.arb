@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta tämä tilaus",
   "unsubscribeReasonNotUsing": "En käyttänyt Premium-ominaisuuksia kovin paljon",
-  "unsubscribeReasonMissingFeature": "Haluamani ominaisuus puuttui"
+  "unsubscribeReasonMissingFeature": "Haluamani ominaisuus puuttui",
+  "unsubscribeReasonHardToUse": "Sovelluksen käyttöä oli vaikea ymmärtää"
 }

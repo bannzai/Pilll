@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Taip pat galite rinktis mėnesio planą",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Įsigykite šį planą",
   "unsubscribeReasonNotUsing": "Premium funkcijomis naudojau nedaug",
-  "unsubscribeReasonMissingFeature": "Nebuvo norimos funkcijos"
+  "unsubscribeReasonMissingFeature": "Nebuvo norimos funkcijos",
+  "unsubscribeReasonHardToUse": "Buvo sunku suprasti, kaip naudotis programėle"
 }

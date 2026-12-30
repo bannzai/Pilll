@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Hileko plana ere aukera dezakezu",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Erosi plan hau",
   "unsubscribeReasonNotUsing": "Ez ditut Premium eginbideak askorik erabili",
-  "unsubscribeReasonMissingFeature": "Nahi nuen funtzioa ez zegoen"
+  "unsubscribeReasonMissingFeature": "Nahi nuen funtzioa ez zegoen",
+  "unsubscribeReasonHardToUse": "Zaila zen aplikazioa nola erabili ulertzea"
 }

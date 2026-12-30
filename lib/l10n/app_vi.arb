@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Bạn cũng có thể chọn gói hằng tháng",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Mua gói này",
   "unsubscribeReasonNotUsing": "Tôi ít sử dụng các tính năng Premium",
-  "unsubscribeReasonMissingFeature": "Không có tính năng tôi muốn"
+  "unsubscribeReasonMissingFeature": "Không có tính năng tôi muốn",
+  "unsubscribeReasonHardToUse": "Khó hiểu cách sử dụng ứng dụng"
 }

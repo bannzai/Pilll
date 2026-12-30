@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "तुम्ही मासिक प्लॅनही निवडू शकता",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "हा प्लॅन खरेदी करा",
   "unsubscribeReasonNotUsing": "प्रीमियम सुविधा फारशा वापरल्या नाहीत",
-  "unsubscribeReasonMissingFeature": "मला हवे असलेले वैशिष्ट्य नव्हते"
+  "unsubscribeReasonMissingFeature": "मला हवे असलेले वैशिष्ट्य नव्हते",
+  "unsubscribeReasonHardToUse": "अ‍ॅप कसे वापरायचे हे समजणे कठीण होते"
 }

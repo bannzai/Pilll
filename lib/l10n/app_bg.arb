@@ -619,5 +619,6 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечния план",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете този план",
   "unsubscribeReasonNotUsing": "Не използвах често функциите на премиум",
-  "unsubscribeReasonMissingFeature": "Липсваше функцията, която исках"
+  "unsubscribeReasonMissingFeature": "Липсваше функцията, която исках",
+  "unsubscribeReasonHardToUse": "Беше трудно да разберете как се използва"
 }
