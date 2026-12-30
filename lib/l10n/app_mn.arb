@@ -619,13 +619,13 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Та сарын багцыг мөн сонгож болно",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Энэ багцыг худалдаж авна уу",
   "unsubscribeSurveyTitle": "Автоматаар сунгахыг яагаад зогсоосноо хэлж өгнө үү",
-  "unsubscribeReasonNotUsing": "премиум боломжуудыг төдийлөн ашиглаагүй",
+  "unsubscribeReasonNotUsing": "Премиум боломжуудыг төдийлөн ашиглаагүй",
   "unsubscribeReasonMissingFeature": "Миний хүссэн боломж байгаагүй",
   "unsubscribeReasonHardToUse": "Аппыг хэрхэн ашиглахыг ойлгоход хэцүү байсан",
   "unsubscribeReasonUseLess": "Аппыг ашиглах нь багассан",
   "unsubscribeSurveyGuidanceGeneral": "Хэрэв премиум үйлчилгээгээ үргэлжлүүлбэл мэдэгдлээс эм уусан бүртгэл хөтлөх болон эмийн блистер автоматаар нэмэх боломжийг цаашид ашиглах боломжтой.",
   "unsubscribeSurveyGuidanceNotUsing": "Шуурхай бүртгэлээр аппыг нээлгүйгээр мэдэгдлээсээ эм ууснаа бүртгэж болно.",
-  "unsubscribeSurveyGuidanceMissingFeature": "премиум эрхээр сануулга мэдэгдлийн бичвэрийг өөрчилж, эмийн блистер дээрх огноог харах боломжтой.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Премиум эрхээр сануулга мэдэгдлийн бичвэрийг өөрчилж, эмийн блистер дээрх огноог харах боломжтой.",
   "unsubscribeSurveyGuidanceHardToUse": "Эмийн блистерийн бүлгийг автоматаар нэмэхийг асаавал одоогийн блистер дууссаны дараа шинэ эмийн блистер автоматаар нэмэгдэнэ.",
   "unsubscribeSurveyOpenManagement": "Захиалгын удирдлагыг нээнэ үү"
 }

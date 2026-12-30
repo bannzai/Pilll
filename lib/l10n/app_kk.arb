@@ -619,13 +619,13 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлық жоспарды да таңдай аласыз",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Осы жоспарды сатып алыңыз",
   "unsubscribeSurveyTitle": "Автоматты ұзартуды неге өшірдіңіз?",
-  "unsubscribeReasonNotUsing": "премиум мүмкіндіктерін көп пайдаланбадым",
+  "unsubscribeReasonNotUsing": "Премиум мүмкіндіктерін көп пайдаланбадым",
   "unsubscribeReasonMissingFeature": "Қажетті функция болмады",
   "unsubscribeReasonHardToUse": "Қолданбаны қалай пайдалану керегін түсіну қиын болды",
   "unsubscribeReasonUseLess": "Қолданбаны сирек қолданатын болдым",
   "unsubscribeSurveyGuidanceGeneral": "Егер премиум қызметін жалғастырсаңыз, хабарландырулардан қабылдау жазба жасау және таблетка блистер қаптамаларын автоматты түрде қосу мүмкіндіктерін әрі қарай пайдалана аласыз.",
   "unsubscribeSurveyGuidanceNotUsing": "Жылдам жазба арқылы қолданбаны ашпай-ақ, хабарландырудан таблетка қабылдағаныңызды белгілей аласыз.",
-  "unsubscribeSurveyGuidanceMissingFeature": "премиум арқылы еске салу хабарламаларының мәтінін өзгертіп, таблетка блистер бетінен күндерді де көре аласыз.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Премиум арқылы еске салу хабарламаларының мәтінін өзгертіп, таблетка блистер бетінен күндерді де көре аласыз.",
   "unsubscribeSurveyGuidanceHardToUse": "Таблетка блистер топтарын автоматты түрде қосуды іске қоссаңыз, қазіргі блистер аяқталғаннан кейін жаңа таблетка блистер автоматты түрде қосылады.",
   "unsubscribeSurveyOpenManagement": "Жазылымды басқаруды ашыңыз"
 }

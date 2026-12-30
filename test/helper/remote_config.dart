@@ -22,8 +22,9 @@ class FakeRemoteConfig extends Fake implements FirebaseRemoteConfig {
   @override
   int getInt(String key) => values[key]! as int;
 
+  // 本物の getString は、登録されていないキーに RemoteConfigValue.defaultValueForString (空文字) を返す
   @override
-  String getString(String key) => values[key] as String? ?? '';
+  String getString(String key) => values[key] as String? ?? RemoteConfigValue.defaultValueForString;
 
   @override
   Future<void> setConfigSettings(RemoteConfigSettings remoteConfigSettings) async {}

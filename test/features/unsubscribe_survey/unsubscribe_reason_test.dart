@@ -8,8 +8,13 @@ void main() {
       expect(UnsubscribeReason.values.map((reason) => reason.value), ['price', 'not_using', 'missing_feature', 'hard_to_use', 'use_less', 'other']);
     });
 
-    test('選択肢の文が重複しない', () {
-      expect(UnsubscribeReason.values.map((reason) => reason.label).toSet().length, UnsubscribeReason.values.length);
+    test('集計に使う値と同じ意味の文を、選択肢に出す', () {
+      expect(UnsubscribeReason.price.label, L.surveyReasonPrice);
+      expect(UnsubscribeReason.notUsing.label, L.unsubscribeReasonNotUsing);
+      expect(UnsubscribeReason.missingFeature.label, L.unsubscribeReasonMissingFeature);
+      expect(UnsubscribeReason.hardToUse.label, L.unsubscribeReasonHardToUse);
+      expect(UnsubscribeReason.useLess.label, L.unsubscribeReasonUseLess);
+      expect(UnsubscribeReason.other.label, L.others);
     });
 
     test('理由に合わせた機能の説明を返す', () {

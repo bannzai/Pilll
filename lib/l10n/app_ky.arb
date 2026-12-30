@@ -619,13 +619,13 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Бул планды сатып алыңыз",
   "unsubscribeSurveyTitle": "Автоматтык узартууну эмне үчүн өчүрдүңүз?",
-  "unsubscribeReasonNotUsing": "премиум мүмкүнчүлүктөрүн көп колдонгон жокмун",
+  "unsubscribeReasonNotUsing": "Премиум мүмкүнчүлүктөрүн көп колдонгон жокмун",
   "unsubscribeReasonMissingFeature": "Мага керектүү функция жок болчу",
   "unsubscribeReasonHardToUse": "Колдонмону кантип колдонуу керектигин түшүнүү кыйын болду",
   "unsubscribeReasonUseLess": "Колдонмону мурункуга караганда азыраак колдоном",
   "unsubscribeSurveyGuidanceGeneral": "Эгер премиум кызматын улантсаңыз, эскертмелерден таблетка ичүү жазуу түзүү жана таблетка блистер таңгактарын автоматтык түрдө кошуу мүмкүнчүлүктөрүн колдоно бересиз.",
   "unsubscribeSurveyGuidanceNotUsing": "Ыкчам жазуу менен колдонмону ачпай эле, эскертмеден таблетка ичкениңизди белгилей аласыз.",
-  "unsubscribeSurveyGuidanceMissingFeature": "премиум менен эскертме билдирүүлөрүнүн текстин өзгөртүп, таблетка блистер бетиндеги даталарды да көрө аласыз.",
-  "unsubscribeSurveyGuidanceHardToUse": "Таблетка блистер топторун автоматтык түрдө кошууну күйгүзсөңүз, учурдагы блистер бүткөндөн кийин жаңы таблетка блистер автоматтык түрдө кошулат.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Премиум менен эскертме билдирүүлөрүнүн текстин өзгөртүп, таблетка блистеринин бетиндеги даталарды да көрө аласыз.",
+  "unsubscribeSurveyGuidanceHardToUse": "Таблетка блистери топторун автоматтык түрдө кошууну күйгүзсөңүз, учурдагы блистер бүткөндөн кийин жаңы таблетка блистери автоматтык түрдө кошулат.",
   "unsubscribeSurveyOpenManagement": "Жазылууну башкарууну ачыңыз"
 }

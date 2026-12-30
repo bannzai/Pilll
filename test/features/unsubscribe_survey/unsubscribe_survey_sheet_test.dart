@@ -83,6 +83,10 @@ void main() {
 
     testWidgets('管理画面の URL を取れない時は、別のストアを開かずにエラーを表示して記録する', (tester) async {
       mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
+      final urlLauncher = _FakeURLLauncher();
+      final originalURLLauncher = UrlLauncherPlatform.instance;
+      UrlLauncherPlatform.instance = urlLauncher;
+      addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
       final fakeErrorLogger = FakeErrorLogger();
       errorLogger = fakeErrorLogger;
       await tester.pumpWidget(
@@ -93,6 +97,7 @@ void main() {
       await tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed!();
       await tester.pump();
 
+      expect(urlLauncher.launchedURLs, isEmpty);
       expect(find.byType(ErrorAlert), findsOneWidget);
       expect(fakeErrorLogger.recordedErrors, [isA<PlatformException>()]);
     });
