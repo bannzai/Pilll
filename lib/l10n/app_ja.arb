@@ -2998,5 +2998,85 @@
   "changePillNumberRemovesPauseDialogConfirm": "消して変更する",
   "@changePillNumberRemovesPauseDialogConfirm": {
     "description": "今日飲むピル番号の変更ページの確認ダイアログで、服用お休みを消してピル番号を変更するボタンの文言です。"
+  },
+  "purchaseCancelSurveyTitle": "購入をやめた理由を教えてください",
+  "@purchaseCancelSurveyTitle": {
+    "description": "プレミアムプランの購入の確認画面で取り消した人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
+  },
+  "purchaseCancelReasonPlan": "別のプランと迷っている",
+  "@purchaseCancelReasonPlan": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。月額・年額・買い切りのどれにするか迷っていることを表します。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonUndecided": "必要かどうかまだ決めていない",
+  "@purchaseCancelReasonUndecided": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。プレミアムプランが自分に必要かをまだ決めていないことを表します。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonPayment": "支払い方法が合わなかった",
+  "@purchaseCancelReasonPayment": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。使いたい支払い方法が使えなかったことを表します。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonMistake": "間違えて押した",
+  "@purchaseCancelReasonMistake": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。購入ボタンを誤って押したことを表します。句点・ピリオドを付けません。"
+  },
+  "surveyReasonPrice": "価格が高いと感じた",
+  "@surveyReasonPrice": {
+    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢に使います。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelSurveyAnnualPlanSuggestion": "年額プランもお選びいただけます",
+  "@purchaseCancelSurveyAnnualPlanSuggestion": {
+    "description": "月額プランの購入を取り消した人に、年額プランを案内する見出しです。この下に年額プランの名前と価格を表示します。annualPlan と同じ訳語を使います。"
+  },
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "月額プランもお選びいただけます",
+  "@purchaseCancelSurveyMonthlyPlanSuggestion": {
+    "description": "年額プランの購入を取り消した人に、月額プランを案内する見出しです。この下に月額プランの名前と価格を表示します。monthlyPlan と同じ訳語を使います。"
+  },
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "このプランを購入する",
+  "@purchaseCancelSurveyPurchaseSuggestedPlan": {
+    "description": "案内したプランの購入を始めるボタンのラベルです。押すとストアの購入の確認画面が開きます。原文と同程度の長さの短い語句にします。"
+  },
+  "unsubscribeSurveyTitle": "自動更新を停止した理由を教えてください",
+  "@unsubscribeSurveyTitle": {
+    "description": "プレミアムプランの自動更新を止めて、まだ期限が残っている人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
+  },
+  "unsubscribeReasonNotUsing": "プレミアムの機能をあまり使わなかった",
+  "@unsubscribeReasonNotUsing": {
+    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonMissingFeature": "ほしい機能がなかった",
+  "@unsubscribeReasonMissingFeature": {
+    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonHardToUse": "使い方がわかりにくかった",
+  "@unsubscribeReasonHardToUse": {
+    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonUseLess": "アプリを使う機会が減った",
+  "@unsubscribeReasonUseLess": {
+    "description": "自動更新を止めた理由の選択肢です。アプリ自体を使うことが減ったことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeSurveyGuidanceGeneral": "プレミアムを続けると、通知からの服用記録やピルシートの自動追加を引き続き使えます。",
+  "@unsubscribeSurveyGuidanceGeneral": {
+    "description": "自動更新を止めた理由を選んだ後に出す、プレミアムを続けると使える機能の説明です。不安をあおらず、事実だけを伝えます。"
+  },
+  "unsubscribeSurveyGuidanceNotUsing": "クイックレコードを使うと、アプリを開かずに通知から服用を記録できます。",
+  "@unsubscribeSurveyGuidanceNotUsing": {
+    "description": "自動更新を止めた理由に「プレミアムの機能をあまり使わなかった」を選んだ人に出す、機能の説明です。クイックレコードは quickRecord と同じ訳語にします。"
+  },
+  "unsubscribeSurveyGuidanceMissingFeature": "リマインダー通知の文言の変更や、ピルシートの日付表示もプレミアムで使えます。",
+  "@unsubscribeSurveyGuidanceMissingFeature": {
+    "description": "自動更新を止めた理由に「ほしい機能がなかった」を選んだ人に出す、機能の説明です。"
+  },
+  "unsubscribeSurveyGuidanceHardToUse": "ピルシートグループの自動追加をオンにすると、今のシートが終わった後に新しいシートが自動で追加されます。",
+  "@unsubscribeSurveyGuidanceHardToUse": {
+    "description": "自動更新を止めた理由に「使い方がわかりにくかった」を選んだ人に出す、機能の説明です。ピルシートグループの自動追加は autoAddPillSheetGroup と同じ訳語にします。"
+  },
+  "unsubscribeSurveyResumeGuide": "自動更新は、ストアの定期購入の管理画面から再開できます。",
+  "@unsubscribeSurveyResumeGuide": {
+    "description": "自動更新を止めた理由を選んだ後に出す、自動更新を再開する方法の説明です。ストアは App Store か Google Play を指します。"
+  },
+  "unsubscribeSurveyOpenManagement": "定期購入の管理画面を開く",
+  "@unsubscribeSurveyOpenManagement": {
+    "description": "App Store か Google Play の定期購入の管理画面を開くボタンのラベルです。原文と同程度の長さの短い語句にします。"
   }
 }
