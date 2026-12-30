@@ -68,6 +68,9 @@ extension BoolKey on String {
   /// 設定の「アプリをロックする」が ON かどうか。ON の端末では、開いた時とほかのアプリから戻った時に端末の本人確認を求める。
   static const isAppLockEnabled = 'isAppLockEnabled';
 
+  /// 購入の確認画面で取り消した理由を聞く画面を、この端末で表示済みかどうか。true の時は二度と出さない。
+  static const purchaseCancelSurveyShown = 'purchaseCancelSurveyShown';
+
   /// ピルシート終了ダイアログを当該グループで表示済みかどうか。
   /// pillSheetGroupID をサフィックスに付与し、終了グループごとに1回だけ表示する。
   static String endedPillSheetDialogShown(String pillSheetGroupID) => 'endedPillSheetDialogShown_$pillSheetGroupID';
@@ -125,4 +128,8 @@ extension ReleaseNoteKey on String {
 
 extension IntKey on String {
   static const String totalCountOfActionForTakenPill = 'totalPillCount';
+
+  /// 自動更新を止めた理由を聞く画面を最後に出した時の、停止を検知した日時 (millisecondsSinceEpoch)。
+  /// 再開した後にもう一度止めると停止の日時が変わるため、停止 1 回につき 1 回だけ出す判定に使う。
+  static const String unsubscribeSurveyShownUnsubscribeDetectedAt = 'unsubscribeSurveyShownUnsubscribeDetectedAt';
 }

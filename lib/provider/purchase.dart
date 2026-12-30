@@ -176,9 +176,8 @@ final lifetimeDiscountRateProvider = Provider.autoDispose<double?>((ref) {
 final purchaseProvider = Provider((ref) => Purchase());
 
 class Purchase {
-  /// Return true indicates end of regularllly pattern.
-  /// Return false indicates not regulally pattern.
-  /// Return value is used to display the completion page
+  /// 購入が完了したら true、利用者が購入の確認画面で取り消したら false を返す。
+  /// ストアのエラー・通信の失敗など、取り消し以外の失敗は例外を投げる。
   Future<bool> call(Package package, {required PaywallSource source}) async {
     try {
       // purchases_flutter v9から購入APIの戻り値がCustomerInfoではなくPurchaseResultになった。
@@ -209,6 +208,9 @@ class Purchase {
           'code': exception.code,
           'details': exception.details.toString(),
           'message': exception.message,
+          'paywall_source': source.value,
+          'package_type': package.packageType.name,
+          'product_identifier': package.storeProduct.identifier,
         },
       );
       final newException = mapToDisplayedException(exception);

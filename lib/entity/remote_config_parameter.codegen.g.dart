@@ -36,6 +36,8 @@ _$RemoteConfigParameterImpl _$$RemoteConfigParameterImplFromJson(Map<String, dyn
       lifetimeOfferCopyVariant: json['lifetimeOfferCopyVariant'] as String? ?? RemoteConfigParameterDefaultValues.lifetimeOfferCopyVariant,
       endedPillSheetDialogVariant: json['endedPillSheetDialogVariant'] as String? ?? RemoteConfigParameterDefaultValues.endedPillSheetDialogVariant,
       onboardingPaywallVariant: json['onboardingPaywallVariant'] as String? ?? RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
+      purchaseCancelSurveyEnabled: json['purchaseCancelSurveyEnabled'] as bool? ?? RemoteConfigParameterDefaultValues.purchaseCancelSurveyEnabled,
+      unsubscribeSurveyEnabled: json['unsubscribeSurveyEnabled'] as bool? ?? RemoteConfigParameterDefaultValues.unsubscribeSurveyEnabled,
     );
 
 Map<String, dynamic> _$$RemoteConfigParameterImplToJson(_$RemoteConfigParameterImpl instance) => <String, dynamic>{
@@ -57,4 +59,6 @@ Map<String, dynamic> _$$RemoteConfigParameterImplToJson(_$RemoteConfigParameterI
       'lifetimeOfferCopyVariant': instance.lifetimeOfferCopyVariant,
       'endedPillSheetDialogVariant': instance.endedPillSheetDialogVariant,
       'onboardingPaywallVariant': instance.onboardingPaywallVariant,
+      'purchaseCancelSurveyEnabled': instance.purchaseCancelSurveyEnabled,
+      'unsubscribeSurveyEnabled': instance.unsubscribeSurveyEnabled,
     };

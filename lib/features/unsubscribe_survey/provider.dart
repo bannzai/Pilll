@@ -1,0 +1,49 @@
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/provider/purchase.dart';
+import 'package:pilll/provider/remote_config_parameter.dart';
+import 'package:pilll/provider/typed_shared_preferences.dart';
+import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/utils/error_log.dart';
+import 'package:pilll/utils/shared_preference/keys.dart';
+import 'package:purchases_flutter/purchases_flutter.dart';
+
+/// 本人の意思で自動更新を止めて、期限がまだ残っているかどうかを返す。
+///
+/// 買い切りは期限が無いため false。支払いの失敗による停止は本人の意思ではないため false。
+bool isUnsubscribedBeforeExpiration({required EntitlementInfo entitlementInfo, required DateTime now}) {
+  final expirationDate = entitlementInfo.expirationDate;
+  return entitlementInfo.isActive &&
+      expirationDate != null &&
+      DateTime.parse(expirationDate).isAfter(now) &&
+      entitlementInfo.unsubscribeDetectedAt != null &&
+      entitlementInfo.billingIssueDetectedAt == null;
+}
+
+/// RevenueCat の Premium の entitlement を返す。購入したことが無い時は null。
+/// 取得に失敗した時は AsyncError になり、参照側は理由を聞く画面を出さない。
+final premiumEntitlementInfoProvider = FutureProvider.autoDispose<EntitlementInfo?>((ref) async {
+  try {
+    return (await Purchases.getCustomerInfo()).entitlements.all[premiumEntitlements];
+  } catch (e, stack) {
+    errorLogger.recordError(e, stack);
+    rethrow;
+  }
+});
+
+/// 自動更新を止めた理由を聞く対象の entitlement を返す。聞かない時は null。
+///
+/// 同じ停止で既に聞いた時も null を返す。再開した後にもう一度止めた時は、停止を検知した日時が変わるため再び対象になる。
+final unsubscribeSurveyEntitlementInfoProvider = Provider.autoDispose<EntitlementInfo?>((ref) {
+  if (!ref.watch(remoteConfigParameterProvider).unsubscribeSurveyEnabled) {
+    return null;
+  }
+  final entitlementInfo = ref.watch(premiumEntitlementInfoProvider).valueOrNull;
+  if (entitlementInfo == null || !isUnsubscribedBeforeExpiration(entitlementInfo: entitlementInfo, now: now())) {
+    return null;
+  }
+  if (ref.watch(intSharedPreferencesProvider(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt)).value ==
+      DateTime.parse(entitlementInfo.unsubscribeDetectedAt!).millisecondsSinceEpoch) {
+    return null;
+  }
+  return entitlementInfo;
+});

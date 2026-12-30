@@ -11,7 +11,7 @@ import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/typed_shared_preferences.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 
-/// 同一起動内で起動時の自動モーダル（起動時ペイウォール・買い切りオファー・ピルシート終了ダイアログ）を
+/// 同一起動内で起動時の自動モーダル（起動時ペイウォール・買い切りオファー・ピルシート終了ダイアログ・自動更新を止めた理由を聞く画面）を
 /// いずれか表示済みかどうか
 ///
 /// 起動時自動モーダル同士が同一起動で重ねて表示されるのを避けるための、
