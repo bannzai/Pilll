@@ -15,12 +15,16 @@ import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/lifetime_offer/lifetime_offer_copy_variant.dart';
 import 'package:pilll/features/lifetime_offer/page.dart';
 import 'package:pilll/features/lifetime_offer/provider.dart';
+import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
+import 'package:pilll/features/premium_introduction/premium_complete_dialog.dart';
+import 'package:pilll/features/purchase_cancel_survey/purchase_cancel_survey_sheet.dart';
 import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/tick.dart';
+import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/environment.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -30,8 +34,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../helper/fake.dart';
 import '../../helper/iphone_duo.dart';
 import '../../helper/mock.mocks.dart';
+import '../../helper/purchase.dart';
 
 class _LifetimeFakeProduct extends Fake implements StoreProduct {
+  @override
+  String get identifier => 'lifetime_id';
   @override
   String get priceString => '';
   @override
@@ -73,6 +80,7 @@ void main() {
       DateTime? lifetimeOfferEntitlementExpirationDate,
       FakeTick? fakeTick,
       ThemeData? theme,
+      FakePurchase? purchase,
     }) async {
       final mockTodayRepository = MockTodayService();
       when(mockTodayRepository.now()).thenReturn(DateTime(2026, 7, 3));
@@ -85,6 +93,7 @@ void main() {
         ProviderScope(
           overrides: [
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
+            if (purchase != null) purchaseProvider.overrideWithValue(purchase),
             // 本物のTickはTimer.periodicを作りpending timerでテストが失敗するためFakeに差し替える
             // 時刻を進めないテストは、利用日数340日の利用者が通常のオファーの表示期間内になる2026-07-03で固定する
             tickProvider.overrideWith(
@@ -453,6 +462,37 @@ void main() {
           tester.widget<PrimaryButton>(find.byType(PrimaryButton)).onPressed,
           isNotNull,
         );
+      });
+    });
+
+    group('購入の結果', () {
+      /// 購入の結果が [result] になる購入ボタンの処理を呼ぶ
+      Future<void> purchaseWithResult(WidgetTester tester, {required Object result}) async {
+        analytics = FakeAnalytics();
+        await pumpLifetimeOfferPageBody(tester, user: const User(isPremium: false), purchase: FakePurchase(results: [result]));
+        tester.widget<PrimaryButton>(find.widgetWithText(PrimaryButton, '期間限定の価格で購入する')).onPressed!();
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      testWidgets('取り消した時は、別のプランを案内せずに理由だけを聞く', (tester) async {
+        await purchaseWithResult(tester, result: false);
+
+        expect(tester.widget<PurchaseCancelSurveySheet>(find.byType(PurchaseCancelSurveySheet)).suggestedPackage, isNull);
+      });
+
+      testWidgets('購入した時は、完了を表示して理由は聞かない', (tester) async {
+        await purchaseWithResult(tester, result: true);
+
+        expect(find.byType(PremiumCompleteDialog), findsOneWidget);
+        expect(find.byType(PurchaseCancelSurveySheet), findsNothing);
+      });
+
+      testWidgets('購入に失敗した時は、エラーを表示して理由は聞かない', (tester) async {
+        await purchaseWithResult(tester, result: const FormatException('store error'));
+
+        expect(find.byType(ErrorAlert), findsOneWidget);
+        expect(find.byType(PurchaseCancelSurveySheet), findsNothing);
       });
     });
 

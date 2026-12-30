@@ -10,6 +10,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 /// 本人の意思で自動更新を止めて、期限がまだ残っているかどうかを返す。
 ///
 /// 買い切りは期限が無いため false。支払いの失敗による停止は本人の意思ではないため false。
+/// 各項目の値の入り方の出典: purchases_flutter の EntitlementInfo の説明 (https://github.com/RevenueCat/purchases-flutter/blob/main/lib/models/entitlement_info_wrapper.dart)
 bool isUnsubscribedBeforeExpiration({required EntitlementInfo entitlementInfo, required DateTime now}) {
   final expirationDate = entitlementInfo.expirationDate;
   return entitlementInfo.isActive &&
@@ -32,7 +33,7 @@ final premiumEntitlementInfoProvider = FutureProvider.autoDispose<EntitlementInf
 
 /// 自動更新を止めた理由を聞く対象の entitlement を返す。聞かない時は null。
 ///
-/// 同じ停止で既に聞いた時も null を返す。再開した後にもう一度止めた時は、停止を検知した日時が変わるため再び対象になる。
+/// 同じ停止で既に聞いた時も null を返す。自動更新が続いている間は停止の日時が null になるため (出典は isUnsubscribedBeforeExpiration)、再開した後にもう一度止めた時は別の日時になり、再び対象になる。
 final unsubscribeSurveyEntitlementInfoProvider = Provider.autoDispose<EntitlementInfo?>((ref) {
   if (!ref.watch(remoteConfigParameterProvider).unsubscribeSurveyEnabled) {
     return null;

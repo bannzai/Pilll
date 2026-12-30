@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -5,6 +7,7 @@ import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
+import 'package:pilll/components/sheet/sheet_close_button.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/purchase_cancel_survey/purchase_cancel_reason.dart';
@@ -18,6 +21,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 ///
 /// [suggestedPackage] は理由を選んだ後に案内するプラン。null の時は理由だけを聞く。
 /// 案内したプランを購入するボタンが押された時だけ、そのプランを返す。購入は呼び出し側が行う。
+/// 呼び出しと同じ処理の中でシートを開き、開くまでの間に別の購入やほかの画面が割り込まない。
 Future<Package?> showPurchaseCancelSurveySheet(
   BuildContext context,
   WidgetRef ref, {
@@ -31,10 +35,7 @@ Future<Package?> showPurchaseCancelSurveySheet(
   if (ref.read(boolSharedPreferencesProvider(BoolKey.purchaseCancelSurveyShown)).value == true) {
     return null;
   }
-  await ref.read(boolSharedPreferencesProvider(BoolKey.purchaseCancelSurveyShown).notifier).set(true);
-  if (!context.mounted) {
-    return null;
-  }
+  unawaited(ref.read(boolSharedPreferencesProvider(BoolKey.purchaseCancelSurveyShown).notifier).set(true));
 
   analytics.logEvent(
     name: 'purchase_cancel_survey_viewed',
@@ -87,14 +88,7 @@ class PurchaseCancelSurveySheet extends HookWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: IconButton(
-                tooltip: L.close,
-                icon: const Icon(Icons.close, color: TextColor.gray),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ),
+            const SheetCloseButton(),
             if (selectedReason.value == null)
               PurchaseCancelReasonList(cancelledPackage: cancelledPackage, source: source, selectedReason: selectedReason)
             else if (suggestedPackage != null)

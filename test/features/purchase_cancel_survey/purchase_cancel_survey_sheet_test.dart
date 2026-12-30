@@ -15,17 +15,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helper/fake.dart';
-
-/// テスト用のプランに共通の、表示元の offering
-const _context = PresentedOfferingContext('offering', null, null);
-
-/// 月額プラン
-const _monthlyPackage = Package('monthly', PackageType.monthly,
-    StoreProduct('monthly_id', '', '', 480, '¥480', 'JPY'), _context);
-
-/// 年額プラン
-const _annualPackage = Package('annual', PackageType.annual,
-    StoreProduct('annual_id', '', '', 3600, '¥3,600', 'JPY'), _context);
+import '../../helper/purchase.dart';
 
 void main() {
   setUp(() {
@@ -33,7 +23,7 @@ void main() {
   });
 
   group('#showPurchaseCancelSurveySheet', () {
-    // 購入を取り消した直後に、シートを出す関数を呼んだ状態を作る
+    /// 購入を取り消した直後に、シートを出す関数を呼んだ状態を作る
     Future<SharedPreferences> showSheet(WidgetTester tester,
         {required bool enabled,
         required Map<String, Object> preferences}) async {
@@ -62,8 +52,8 @@ void main() {
       showPurchaseCancelSurveySheet(
         context,
         ref,
-        cancelledPackage: _monthlyPackage,
-        suggestedPackage: _annualPackage,
+        cancelledPackage: monthlyPackage,
+        suggestedPackage: annualPackage,
         source: PaywallSource.appLaunch,
       );
       await tester.pumpAndSettle();
@@ -101,8 +91,8 @@ void main() {
         const MaterialApp(
           home: Scaffold(
             body: PurchaseCancelSurveySheet(
-              cancelledPackage: _monthlyPackage,
-              suggestedPackage: _annualPackage,
+              cancelledPackage: monthlyPackage,
+              suggestedPackage: annualPackage,
               source: PaywallSource.appLaunch,
             ),
           ),
@@ -116,14 +106,14 @@ void main() {
       expect(find.byType(TextField), findsNothing);
     });
 
-    // 選択肢を選んだ後の状態にする
+    /// 「料金が高い」の選択肢を押した時の処理を呼び、選んだ後の状態にする
     Future<void> pumpReasonSelected(WidgetTester tester,
         {required Package? suggestedPackage}) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: PurchaseCancelSurveySheet(
-              cancelledPackage: _monthlyPackage,
+              cancelledPackage: monthlyPackage,
               suggestedPackage: suggestedPackage,
               source: PaywallSource.appLaunch,
             ),
@@ -131,18 +121,22 @@ void main() {
         ),
       );
       tester
-          .widget<PurchaseCancelReasonList>(
-              find.byType(PurchaseCancelReasonList))
-          .selectedReason
-          .value = PurchaseCancelReason.price;
+          .widget<AppOutlinedButton>(find.widgetWithText(
+              AppOutlinedButton, PurchaseCancelReason.price.label))
+          .onPressed!();
       await tester.pump();
     }
 
     testWidgets('理由を選んだ後、案内するプランがあれば案内を出す', (tester) async {
-      await pumpReasonSelected(tester, suggestedPackage: _annualPackage);
+      await pumpReasonSelected(tester, suggestedPackage: annualPackage);
 
       expect(find.byType(PurchaseCancelSuggestedPlan), findsOneWidget);
       expect(find.byType(PurchaseCancelReasonList), findsNothing);
+      expect(
+          (analytics as FakeAnalytics)
+              .loggedEvents
+              .map((event) => (event.name, event.parameters?['reason'])),
+          [('purchase_cancel_survey_reason_selected', 'price')]);
     });
 
     testWidgets('理由を選んだ後、案内するプランが無ければお礼だけを出す', (tester) async {
@@ -159,7 +153,7 @@ void main() {
         const MaterialApp(
           home: Scaffold(
               body: PurchaseCancelSuggestedPlan(
-                  suggestedPackage: _annualPackage,
+                  suggestedPackage: annualPackage,
                   source: PaywallSource.appLaunch)),
         ),
       );
@@ -175,7 +169,7 @@ void main() {
         const MaterialApp(
           home: Scaffold(
               body: PurchaseCancelSuggestedPlan(
-                  suggestedPackage: _monthlyPackage,
+                  suggestedPackage: monthlyPackage,
                   source: PaywallSource.appLaunch)),
         ),
       );

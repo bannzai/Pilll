@@ -1,3 +1,6 @@
+// ブラウザを開かずに確かめるため、url_launcher が内部で使う platform interface を差し替える
+// ignore_for_file: depend_on_referenced_packages
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pilll/components/atoms/button.dart';
@@ -5,8 +8,26 @@ import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_survey_sheet.dart';
 import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/utils/platform/platform.dart';
+import 'package:url_launcher_platform_interface/link.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import '../../helper/fake.dart';
+
+/// ブラウザを開かずに、開こうとした URL を記録する Fake
+class _FakeUrlLauncher extends UrlLauncherPlatform {
+  /// 開こうとした URL (開こうとした順)
+  final launchedUrls = <String>[];
+
+  @override
+  LinkDelegate? get linkDelegate => null;
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    launchedUrls.add(url);
+    return true;
+  }
+}
 
 void main() {
   setUp(() {
@@ -31,15 +52,45 @@ void main() {
           home: Scaffold(
               body: UnsubscribeSurveySheet(productIdentifier: 'annual_id'))));
       tester
-          .widget<UnsubscribeReasonList>(find.byType(UnsubscribeReasonList))
-          .selectedReason
-          .value = UnsubscribeReason.notUsing;
+          .widget<AppOutlinedButton>(find.widgetWithText(
+              AppOutlinedButton, UnsubscribeReason.notUsing.label))
+          .onPressed!();
       await tester.pump();
 
       expect(find.byType(UnsubscribeReasonList), findsNothing);
       expect(find.text(L.unsubscribeSurveyGuidanceNotUsing), findsOneWidget);
       expect(find.text(L.unsubscribeSurveyResumeGuide), findsOneWidget);
       expect(find.text(L.unsubscribeSurveyOpenManagement), findsOneWidget);
+      final event = (analytics as FakeAnalytics).loggedEvents.single;
+      expect(event.name, 'unsubscribe_survey_reason_selected');
+      expect(event.parameters,
+          {'reason': 'not_using', 'product_identifier': 'annual_id'});
+    });
+  });
+
+  group('#UnsubscribeSurveyGuidance', () {
+    testWidgets('管理画面を開くボタンは、ストアの定期購入の管理画面を開いて記録する', (tester) async {
+      final urlLauncher = _FakeUrlLauncher();
+      final originalUrlLauncher = UrlLauncherPlatform.instance;
+      UrlLauncherPlatform.instance = urlLauncher;
+      addTearDown(() => UrlLauncherPlatform.instance = originalUrlLauncher);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+              body: UnsubscribeSurveyGuidance(
+                  productIdentifier: 'annual_id',
+                  reason: UnsubscribeReason.price)),
+        ),
+      );
+      await tester
+          .widget<PrimaryButton>(find.byType(PrimaryButton))
+          .onPressed!();
+
+      expect(urlLauncher.launchedUrls, [subscriptionManagementURL]);
+      final event = (analytics as FakeAnalytics).loggedEvents.single;
+      expect(event.name, 'unsubscribe_survey_manage_pressed');
+      expect(event.parameters,
+          {'reason': 'price', 'product_identifier': 'annual_id'});
     });
   });
 }

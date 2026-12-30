@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -22,7 +24,7 @@ class ShowUnsubscribeSurveyOnAppLaunch extends HookConsumerWidget {
 
     useEffect(() {
       if (entitlementInfo != null) {
-        WidgetsBinding.instance.addPostFrameCallback((_) async {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!context.mounted || ref.read(shownPaywallOnThisAppLaunchProvider)) {
             return;
           }
@@ -31,12 +33,12 @@ class ShowUnsubscribeSurveyOnAppLaunch extends HookConsumerWidget {
             return;
           }
           ref.read(shownPaywallOnThisAppLaunchProvider.notifier).state = true;
-          await ref
-              .read(intSharedPreferencesProvider(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt).notifier)
-              .set(DateTime.parse(entitlementInfo.unsubscribeDetectedAt!).millisecondsSinceEpoch);
-          if (context.mounted) {
-            await showUnsubscribeSurveySheet(context, productIdentifier: entitlementInfo.productIdentifier);
-          }
+          unawaited(
+            ref
+                .read(intSharedPreferencesProvider(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt).notifier)
+                .set(DateTime.parse(entitlementInfo.unsubscribeDetectedAt!).millisecondsSinceEpoch),
+          );
+          showUnsubscribeSurveySheet(context, productIdentifier: entitlementInfo.productIdentifier);
         });
       }
       return null;

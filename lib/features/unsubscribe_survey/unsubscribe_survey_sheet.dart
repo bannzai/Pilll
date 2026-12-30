@@ -4,6 +4,7 @@ import 'package:pilll/components/atoms/button.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
+import 'package:pilll/components/sheet/sheet_close_button.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -44,14 +45,7 @@ class UnsubscribeSurveySheet extends HookWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: IconButton(
-                tooltip: L.close,
-                icon: const Icon(Icons.close, color: TextColor.gray),
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ),
+            const SheetCloseButton(),
             if (selectedReasonValue == null)
               UnsubscribeReasonList(productIdentifier: productIdentifier, selectedReason: selectedReason)
             else

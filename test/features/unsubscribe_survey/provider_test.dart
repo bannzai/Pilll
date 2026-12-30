@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
@@ -6,10 +7,12 @@ import 'package:pilll/features/unsubscribe_survey/provider.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../helper/fake.dart';
 import '../../helper/mock.mocks.dart';
 
 /// 自動更新の停止を検知した日時
@@ -98,7 +101,8 @@ void main() {
   });
 
   group('#unsubscribeSurveyEntitlementInfoProvider', () {
-    /// 今日が 2026-12-25 の時の、理由を聞く対象の契約を返す。shownUnsubscribeDetectedAt は既に聞いた停止の日時
+    /// 今日が 2026-12-25 の時の、理由を聞く対象の契約を返す。shownUnsubscribeDetectedAt は既に聞いた停止の日時。
+    /// enabled の既定値は、Remote Config に値が無い利用者と同じ、画面を出す設定にしている
     Future<EntitlementInfo?> read({
       required EntitlementInfo? entitlementInfo,
       bool enabled = true,
@@ -157,8 +161,45 @@ void main() {
           isNull);
     });
 
+    test('契約はあっても、自動更新を止めていない時は対象にならない', () async {
+      expect(
+          await read(
+              entitlementInfo: _entitlementInfo(unsubscribeDetectedAt: null)),
+          isNull);
+    });
+
     test('購入したことが無い時は対象にならない', () async {
       expect(await read(entitlementInfo: null), isNull);
+    });
+  });
+
+  group('#premiumEntitlementInfoProvider', () {
+    test('RevenueCat から契約の状態を取れない時は、エラーを記録して、理由を聞く対象にしない', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final fakeErrorLogger = FakeErrorLogger();
+      errorLogger = fakeErrorLogger;
+      const channel = MethodChannel('purchases_flutter');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+          channel, (_) async => throw PlatformException(code: 'network'));
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      SharedPreferences.setMockInitialValues({});
+      final sharedPreferences = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWith((_) => sharedPreferences),
+          remoteConfigParameterProvider
+              .overrideWithValue(RemoteConfigParameter()),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.listen(unsubscribeSurveyEntitlementInfoProvider, (_, __) {});
+
+      await expectLater(container.read(premiumEntitlementInfoProvider.future),
+          throwsA(isA<PlatformException>()));
+      expect(fakeErrorLogger.recordedErrors, [isA<PlatformException>()]);
+      expect(container.read(unsubscribeSurveyEntitlementInfoProvider), isNull);
     });
   });
 }

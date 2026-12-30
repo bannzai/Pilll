@@ -32,7 +32,8 @@ void main() {
   });
 
   group('#ShowUnsubscribeSurveyOnAppLaunch', () {
-    /// アプリを開いた状態にし、表示済みの記録を確かめるための SharedPreferences を返す
+    /// アプリを開いた状態にし、表示済みの記録を確かめるための SharedPreferences を返す。
+    /// 真偽値の引数の既定値は、ほかの画面が何も出ていない、いちばん多い起動の状態にしている
     Future<SharedPreferences> pumpResolver(
       WidgetTester tester, {
       required EntitlementInfo? entitlementInfo,
@@ -78,6 +79,11 @@ void main() {
 
       expect(find.byType(UnsubscribeSurveySheet), findsOneWidget);
       expect(find.text('home'), findsOneWidget);
+      // 同じ起動で、ほかの自動表示の画面が後から重ならない
+      expect(
+          ProviderScope.containerOf(tester.element(find.text('home')))
+              .read(shownPaywallOnThisAppLaunchProvider),
+          isTrue);
       expect(
           sharedPreferences
               .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),

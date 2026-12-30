@@ -7,10 +7,11 @@ import 'package:pilll/utils/error_log.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 import '../helper/fake.dart';
+import '../helper/purchase.dart';
 
 void main() {
   group('#Purchase', () {
-    // ストアの確認画面が [code] のエラーで閉じた時の購入の結果
+    /// ストアの確認画面が [code] のエラーで閉じた時の購入の結果
     Future<bool> purchaseWithStoreError({required PurchasesErrorCode code}) {
       TestWidgetsFlutterBinding.ensureInitialized();
       analytics = FakeAnalytics();
@@ -22,12 +23,7 @@ void main() {
           channel, (_) async => throw PlatformException(code: '${code.index}'));
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
       return Purchase()(
-        const Package(
-          'monthly',
-          PackageType.monthly,
-          StoreProduct('monthly_id', '', '', 480, '¥480', 'JPY'),
-          PresentedOfferingContext('offering', null, null),
-        ),
+        monthlyPackage,
         source: PaywallSource.appLaunch,
       );
     }
@@ -37,6 +33,15 @@ void main() {
           await purchaseWithStoreError(
               code: PurchasesErrorCode.purchaseCancelledError),
           isFalse);
+    });
+
+    test('失敗の記録に、押したプランと課金画面の入口が入る', () async {
+      await purchaseWithStoreError(code: PurchasesErrorCode.purchaseCancelledError);
+
+      final event = (analytics as FakeAnalytics).loggedEvents.singleWhere((event) => event.name == 'catched_purchase_exception');
+      expect(event.parameters, containsPair('paywall_source', PaywallSource.appLaunch.value));
+      expect(event.parameters, containsPair('package_type', 'monthly'));
+      expect(event.parameters, containsPair('product_identifier', 'monthly_id'));
     });
 
     test('通信の失敗は、取り消しとして扱わず例外を投げる', () async {
