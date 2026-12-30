@@ -619,13 +619,13 @@
   "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke",
   "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo",
   "unsubscribeSurveyTitle": "Sicela usitshele ukuthi kungani uyeke ukuvuselela okuzenzakalelayo",
-  "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-i-Premium",
+  "unsubscribeReasonNotUsing": "Angizisebenzisanga kakhulu izici ze-Premium",
   "unsubscribeReasonMissingFeature": "Isici ebengisifuna besingekho",
   "unsubscribeReasonHardToUse": "Bekunzima ukuqonda indlela yokusebenzisa uhlelo lokusebenza",
   "unsubscribeReasonUseLess": "Sengisebenzisa uhlelo lokusebenza kancane",
-  "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-i-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
-  "unsubscribeSurveyGuidanceNotUsing": "Ngokurekhoda ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Nge-i-Premium, ungashintsha nombhalo wezaziso zekhumbuzo futhi ubone nezinsuku kushidi lamaphilisi.",
-  "unsubscribeSurveyGuidanceHardToUse": "Uma uvula ukufakwa okuzenzakalelayo kwamaqembu eshidi lamaphilisi, shidi lamaphilisi elisha lizongezwa ngokuzenzakalelayo lapho elamanje seliphelile.",
+  "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
+  "unsubscribeSurveyGuidanceNotUsing": "Ngokuqopha ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
+  "unsubscribeSurveyGuidanceMissingFeature": "Nge-Premium, ungashintsha nombhalo wezaziso zekhumbuzo futhi ubone nezinsuku kushidi lamaphilisi.",
+  "unsubscribeSurveyGuidanceHardToUse": "Uma uvula ukufakwa okuzenzakalelayo kwamaqembu eshidi lamaphilisi, ishidi lamaphilisi elisha lizongezwa ngokuzenzakalelayo lapho elamanje seliphelile.",
   "unsubscribeSurveyOpenManagement": "Sicela uvule ukuphathwa kokubhalisa"
 }
