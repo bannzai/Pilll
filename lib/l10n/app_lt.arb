@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "Programėlę naudoju rečiau",
   "unsubscribeSurveyGuidanceGeneral": "Jei toliau naudositės Premium, galėsite ir toliau kurti vartojimo įrašus iš pranešimų bei automatiškai pridėti tablečių plokšteles.",
   "unsubscribeSurveyGuidanceNotUsing": "Naudodami greitąjį įrašą galite pažymėti tabletės vartojimą tiesiai pranešime, neatidarę programėlės.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Su Premium taip pat galite keisti priminimo pranešimų tekstą ir matyti datas ant tablečių plokštelės."
+  "unsubscribeSurveyGuidanceMissingFeature": "Su Premium taip pat galite keisti priminimo pranešimų tekstą ir matyti datas ant tablečių plokštelės.",
+  "unsubscribeSurveyGuidanceHardToUse": "Įjungus automatinį tablečių plokštel grupių pridėjimą, pasibaigus dabartinei plokštelei bus automatiškai pridėta nauja tablečių plokštel."
 }

@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "Sengisebenzisa uhlelo lokusebenza kancane",
   "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-i-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
   "unsubscribeSurveyGuidanceNotUsing": "Ngokurekhoda ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Nge-i-Premium, ungashintsha nombhalo wezaziso zekhumbuzo futhi ubone nezinsuku kushidi lamaphilisi."
+  "unsubscribeSurveyGuidanceMissingFeature": "Nge-i-Premium, ungashintsha nombhalo wezaziso zekhumbuzo futhi ubone nezinsuku kushidi lamaphilisi.",
+  "unsubscribeSurveyGuidanceHardToUse": "Uma uvula ukufakwa okuzenzakalelayo kwamaqembu eshidi lamaphilisi, shidi lamaphilisi elisha lizongezwa ngokuzenzakalelayo lapho elamanje seliphelile."
 }

@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል",
   "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።",
   "unsubscribeSurveyGuidanceNotUsing": "ፈጣን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።",
-  "unsubscribeSurveyGuidanceMissingFeature": "በፕሪሚየም የማሳሰቢያ ማሳወቂያዎችን ጽሑፍ መቀየር እና በክኒን ሉህ ላይ ቀናትን ማየት ይችላሉ።"
+  "unsubscribeSurveyGuidanceMissingFeature": "በፕሪሚየም የማሳሰቢያ ማሳወቂያዎችን ጽሑፍ መቀየር እና በክኒን ሉህ ላይ ቀናትን ማየት ይችላሉ።",
+  "unsubscribeSurveyGuidanceHardToUse": "የክኒን ሉህ ቡድኖችን በራስ-ሰር ማከልን ሲያበሩ፣ አሁን ያለው ክኒን ሉህ ሲያልቅ አዲስ ክኒን ሉህ በራስ-ሰር ይታከላል።"
 }

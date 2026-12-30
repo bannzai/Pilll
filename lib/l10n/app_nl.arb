@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "Ik gebruik de app minder vaak",
   "unsubscribeSurveyGuidanceGeneral": "Als je premium blijft gebruiken, kun je de innameregistratie via meldingen en het automatisch toevoegen van pillenstrips blijven gebruiken.",
   "unsubscribeSurveyGuidanceNotUsing": "Met Snel registreren kun je het innemen van je pil direct vanuit de melding vastleggen, zonder de app te openen.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Met premium kun je ook de tekst van herinneringsmeldingen aanpassen en datums op je pillenstrip zien."
+  "unsubscribeSurveyGuidanceMissingFeature": "Met premium kun je ook de tekst van herinneringsmeldingen aanpassen en datums op je pillenstrip zien.",
+  "unsubscribeSurveyGuidanceHardToUse": "Als je automatisch toevoegen van pillenstripgroepen inschakelt, wordt er na afloop van je huidige pillenstrip automatisch een nieuwe toegevoegd."
 }

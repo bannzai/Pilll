@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "Ek gebruik die app minder",
   "unsubscribeSurveyGuidanceGeneral": "As jy met Premium voortgaan, kan jy steeds innamerekord vanaf kennisgewings en die outomatiese byvoeging van pilstrokie gebruik.",
   "unsubscribeSurveyGuidanceNotUsing": "Met Snelrekord kan jy jou pilinname direk vanuit 'n kennisgewing aanteken sonder om die app oop te maak.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Met Premium kan jy ook die teks van herinneringkennisgewings verander en datums op jou pilstrokie sien."
+  "unsubscribeSurveyGuidanceMissingFeature": "Met Premium kan jy ook die teks van herinneringkennisgewings verander en datums op jou pilstrokie sien.",
+  "unsubscribeSurveyGuidanceHardToUse": "As jy outomatiese byvoeging van pilstrokiegroepe aanskakel, word ’n nuwe pilstrokie outomaties bygevoeg wanneer die huidige een klaar is."
 }

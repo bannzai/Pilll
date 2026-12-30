@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "Uso a aplicación con menos frecuencia",
   "unsubscribeSurveyGuidanceGeneral": "Se continúas con Premium, poderás seguir facendo o rexistro de tomas desde as notificacións e engadindo blísteres automaticamente.",
   "unsubscribeSurveyGuidanceNotUsing": "Co rexistro rápido podes anotar a toma da pílula desde a notificación sen abrir a aplicación.",
-  "unsubscribeSurveyGuidanceMissingFeature": "Con Premium tamén podes cambiar o texto das notificacións do recordatorio e ver as datas no blíster."
+  "unsubscribeSurveyGuidanceMissingFeature": "Con Premium tamén podes cambiar o texto das notificacións do recordatorio e ver as datas no blíster.",
+  "unsubscribeSurveyGuidanceHardToUse": "Se activas a adición automática de grupos de blísters, engadirase un blíster novo cando remate o actual."
 }

@@ -624,5 +624,6 @@
   "unsubscribeReasonUseLess": "ໃຊ້ແອັບໜ້ອຍລົງ",
   "unsubscribeSurveyGuidanceGeneral": "ຖ້າສືບຕໍ່ໃຊ້ Premium ກໍຍັງສາມາດໃຊ້ບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນ ແລະ ເພີ່ມແຜງຢາຄຸມໂດຍອັດຕະໂນມັດໄດ້.",
   "unsubscribeSurveyGuidanceNotUsing": "ດ້ວຍການບັນທຶກດ່ວນ ທ່ານສາມາດບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນໄດ້ ໂດຍບໍ່ຕ້ອງເປີດແອັບ.",
-  "unsubscribeSurveyGuidanceMissingFeature": "ໃນ Premium ທ່ານຍັງສາມາດປ່ຽນຂໍ້ຄວາມແຈ້ງເຕືອນ ແລະ ເບິ່ງວັນທີໃນແຜງຢາຄຸມໄດ້."
+  "unsubscribeSurveyGuidanceMissingFeature": "ໃນ Premium ທ່ານຍັງສາມາດປ່ຽນຂໍ້ຄວາມແຈ້ງເຕືອນ ແລະ ເບິ່ງວັນທີໃນແຜງຢາຄຸມໄດ້.",
+  "unsubscribeSurveyGuidanceHardToUse": "ຖ້າເປີດການເພີ່ມກຸ່ມແຜງຢາຄຸມອັດຕະໂນມັດ ແຜງຢາຄຸມໃໝ່ຈະຖືກເພີ່ມອັດຕະໂນມັດຫຼັງຈາກແຜງປັດຈຸບັນໝົດ."
 }
