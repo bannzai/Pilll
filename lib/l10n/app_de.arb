@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Aus Versehen angetippt",
   "surveyReasonPrice": "Der Preis erschien mir zu hoch",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kannst auch den Jahresplan wählen",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kannst auch den Monatsplan wählen"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kannst auch den Monatsplan wählen",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Diesen Plan kaufen"
 }

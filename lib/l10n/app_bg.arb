@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Натиснах по погрешка",
   "surveyReasonPrice": "Цената ми се стори висока",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Можете да изберете и годишния план",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечния план"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Можете да изберете и месечния план",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Купете този план"
 }

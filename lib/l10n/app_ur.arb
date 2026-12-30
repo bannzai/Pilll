@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "غلطی سے دبا دیا",
   "surveyReasonPrice": "قیمت بہت زیادہ محسوس ہوئی",
   "purchaseCancelSurveyAnnualPlanSuggestion": "آپ سالانہ پلان بھی منتخب کر سکتی ہیں",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "آپ ماہانہ پلان بھی منتخب کر سکتی ہیں"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "آپ ماہانہ پلان بھی منتخب کر سکتی ہیں",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "یہ پلان خریدیں"
 }

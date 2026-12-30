@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Ngicindezele ngephutha",
   "surveyReasonPrice": "Intengo ibonakale iphezulu kakhulu",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Ungakhetha nohlelo lonyaka",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Ungakhetha nohlelo lwanyanga zonke",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Thenga lolu hlelo"
 }

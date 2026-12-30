@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "ضغطت عليه بالخطأ",
   "surveyReasonPrice": "شعرت أن السعر مرتفع",
   "purchaseCancelSurveyAnnualPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة السنوية",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة الشهرية"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة الشهرية",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "شراء هذه الخطة"
 }

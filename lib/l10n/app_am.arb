@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "በስህተት ተጫንኩ",
   "surveyReasonPrice": "ዋጋው ከፍተኛ ሆኖ ተሰማኝ",
   "purchaseCancelSurveyAnnualPlanSuggestion": "የዓመት ዕቅድንም መምረጥ ይችላሉ",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "ወርሃዊ ዕቅዱንም መምረጥ ይችላሉ"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "ወርሃዊ ዕቅዱንም መምረጥ ይችላሉ",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ይህን ዕቅድ ይግዙ"
 }

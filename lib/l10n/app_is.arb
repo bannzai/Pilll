@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Ýtti á fyrir mistök",
   "surveyReasonPrice": "Verðið virtist of hátt",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Þú getur líka valið ársáskrift",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Þú getur líka valið mánaðaráætlunina"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Þú getur líka valið mánaðaráætlunina",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kaupa þessa áskrift"
 }

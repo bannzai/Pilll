@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Tryckte av misstag",
   "surveyReasonPrice": "Priset kändes för högt",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan också välja årsplanen",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan också välja månadsplanen"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan också välja månadsplanen",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Köp det här abonnemanget"
 }

@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Per ongeluk aangetikt",
   "surveyReasonPrice": "De prijs voelde te hoog",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Je kunt ook het jaarabonnement kiezen",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Je kunt ook het maandabonnement kiezen"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Je kunt ook het maandabonnement kiezen",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Koop dit abonnement"
 }

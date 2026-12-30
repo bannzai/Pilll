@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Trykket ved en feil",
   "surveyReasonPrice": "Prisen føltes for høy",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan også velge årsabonnement",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan også velge månedsplanen"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du kan også velge månedsplanen",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kjøp dette abonnementet"
 }

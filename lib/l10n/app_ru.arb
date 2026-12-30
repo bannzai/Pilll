@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Нажали случайно",
   "surveyReasonPrice": "Цена показалась слишком высокой",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Вы также можете выбрать годовой план",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Вы также можете выбрать месячный план"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Вы также можете выбрать месячный план",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Купить этот план"
 }

@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "L'he premut per error",
   "surveyReasonPrice": "El preu m’ha semblat massa alt",
   "purchaseCancelSurveyAnnualPlanSuggestion": "També pots triar el pla anual",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "També pots triar el pla mensual"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "També pots triar el pla mensual",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Compra aquest pla"
 }

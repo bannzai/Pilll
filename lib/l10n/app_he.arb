@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "לחיצה בטעות",
   "surveyReasonPrice": "המחיר הרגיש גבוה מדי",
   "purchaseCancelSurveyAnnualPlanSuggestion": "אפשר לבחור גם בתוכנית השנתית",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "אפשר לבחור גם בתוכנית החודשית"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "אפשר לבחור גם בתוכנית החודשית",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "רכישת התוכנית הזו"
 }

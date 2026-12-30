@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Жаңылыш басып алдым",
   "surveyReasonPrice": "Баасы өтө жогору сезилди",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Жылдык планды да тандай аласыз",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Айлык планды да тандай аласыз",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Бул планды сатып алыңыз"
 }

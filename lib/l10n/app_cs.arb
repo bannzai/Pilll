@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Stisknuto omylem",
   "surveyReasonPrice": "Cena se zdála příliš vysoká",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Můžete si vybrat také roční plán",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Můžete si vybrat také měsíční plán"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Můžete si vybrat také měsíční plán",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Koupit tento plán"
 }

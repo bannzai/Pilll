@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Napindot ko nang hindi sinasadya",
   "surveyReasonPrice": "Masyadong mataas ang presyo para sa inyo",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Maaari rin po ninyong piliin ang taunang plano",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Maaari rin po ninyong piliin ang buwanang plano"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Maaari rin po ninyong piliin ang buwanang plano",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bilhin ang planong ito"
 }

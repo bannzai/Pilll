@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Yanlışlıkla bastım",
   "surveyReasonPrice": "Fiyatı fazla yüksek buldum",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Yıllık planı da seçebilirsiniz",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Aylık planı da seçebilirsiniz"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Aylık planı da seçebilirsiniz",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Bu planı satın alın"
 }

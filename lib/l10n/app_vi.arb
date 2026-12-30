@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Nhấn nhầm",
   "surveyReasonPrice": "Giá có vẻ quá cao",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Bạn cũng có thể chọn gói hằng năm",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Bạn cũng có thể chọn gói hằng tháng"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Bạn cũng có thể chọn gói hằng tháng",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Mua gói này"
 }

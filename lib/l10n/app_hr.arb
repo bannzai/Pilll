@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Pritisnuli ste greškom",
   "surveyReasonPrice": "Cijena mi se činila previsokom",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Možete odabrati i godišnji plan",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Možete odabrati i mjesečni plan"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Možete odabrati i mjesečni plan",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ovaj plan"
 }

@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "അബദ്ധത്തിൽ അമർത്തി",
   "surveyReasonPrice": "വില വളരെ കൂടുതലായി തോന്നി",
   "purchaseCancelSurveyAnnualPlanSuggestion": "വാർഷിക പ്ലാനും തിരഞ്ഞെടുക്കാം",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "പ്രതിമാസ പ്ലാനും തിരഞ്ഞെടുക്കാം"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "പ്രതിമാസ പ്ലാനും തിരഞ്ഞെടുക്കാം",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ഈ പ്ലാൻ വാങ്ങൂ"
 }

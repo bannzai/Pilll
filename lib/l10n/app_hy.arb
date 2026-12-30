@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Սխալմամբ սեղմել եք",
   "surveyReasonPrice": "Գինը չափազանց բարձր թվաց",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Դուք կարող եք ընտրել նաև տարեկան պլանը",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Դուք կարող եք ընտրել նաև ամսական պլանը"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Դուք կարող եք ընտրել նաև ամսական պլանը",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Գնեք այս պլանը"
 }

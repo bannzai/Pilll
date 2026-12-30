@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Tidak sengaja mengetuk",
   "surveyReasonPrice": "Harganya terasa terlalu mahal",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Anda juga bisa memilih paket tahunan",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga bisa memilih paket bulanan"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Anda juga bisa memilih paket bulanan",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Beli paket ini"
 }

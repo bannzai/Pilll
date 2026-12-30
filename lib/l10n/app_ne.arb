@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "गल्तीले थिचेँ",
   "surveyReasonPrice": "मूल्य धेरै बढी लाग्यो",
   "purchaseCancelSurveyAnnualPlanSuggestion": "तपाईंले वार्षिक योजना पनि रोज्न सक्नुहुन्छ",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "तपाईं मासिक योजना पनि रोज्न सक्नुहुन्छ"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "तपाईं मासिक योजना पनि रोज्न सक्नुहुन्छ",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "यो योजना खरिद गर्नुहोस्"
 }

@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Painoin vahingossa",
   "surveyReasonPrice": "Hinta tuntui liian korkealta",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Voit valita myös vuositilauksen",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Voit valita myös kuukausitilauksen",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Osta tämä tilaus"
 }

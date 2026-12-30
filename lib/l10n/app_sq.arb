@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "E shtypa gabimisht",
   "surveyReasonPrice": "Çmimi m’u duk shumë i lartë",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Mund të zgjidhni edhe planin vjetor",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Mund të zgjidhni edhe planin mujor"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Mund të zgjidhni edhe planin mujor",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Blini këtë plan"
 }

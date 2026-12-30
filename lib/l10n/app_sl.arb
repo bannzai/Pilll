@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Pritisnjeno po pomoti",
   "surveyReasonPrice": "Cena se mi je zdela previsoka",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Izberete lahko tudi letni paket",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Izberete lahko tudi mesečni paket",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Kupite ta paket"
 }

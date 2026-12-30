@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "შეცდომით დააჭირეთ",
   "surveyReasonPrice": "ფასი ზედმეტად მაღალი მომეჩვენა",
   "purchaseCancelSurveyAnnualPlanSuggestion": "შეგიძლიათ წლიური გეგმიც აირჩიოთ",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "შეგიძლიათ აირჩიოთ თვიური გეგმ ??",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ამ გეგმის შეძენა"
 }

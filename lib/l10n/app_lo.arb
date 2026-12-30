@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "ກົດຜິດ",
   "surveyReasonPrice": "ລາຄາຮູ້ສຶກວ່າສູງເກີນໄປ",
   "purchaseCancelSurveyAnnualPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍປີໄດ້ເຊັ່ນກັນ",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍເດືອນໄດ້ເຊັ່ນກັນ"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍເດືອນໄດ້ເຊັ່ນກັນ",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "ຊື້ແຜນນີ້"
 }

@@ -616,5 +616,6 @@
   "purchaseCancelReasonMistake": "Us Verseh drufdruckt",
   "surveyReasonPrice": "De Priis isch mer z’höch vorcho",
   "purchaseCancelSurveyAnnualPlanSuggestion": "Du chasch au de Jahresplan wähle",
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du chasch au de Monetsplan uswähle"
+  "purchaseCancelSurveyMonthlyPlanSuggestion": "Du chasch au de Monetsplan uswähle",
+  "purchaseCancelSurveyPurchaseSuggestedPlan": "Dä Plan chaufe"
 }
