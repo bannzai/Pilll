@@ -198,7 +198,7 @@ class _FixedTodayService extends TodayService {
 class _NoopRegisterReminderLocalNotificationRunner implements RegisterReminderLocalNotificationRunner {
   @override
   Future<void> call({
-    required PillSheetGroup createdPillSheetGroup,
+    required PillSheetGroup pillSheetGroup,
     required PillSheet activePillSheet,
     required bool premiumOrTrial,
     required Setting setting,

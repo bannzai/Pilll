@@ -32,7 +32,7 @@ import '../../helper/mock.mocks.dart';
 
 void main() {
   const MethodChannel timezoneChannel = MethodChannel('flutter_timezone');
-  late RegisterReminderLocalNotificationRunner
+  late MockRegisterReminderLocalNotificationRunner
       registerReminderLocalNotificationRunner;
 
   /// register が属性を載せる関数に渡した isYazFlex。呼ばれた順に並ぶ
