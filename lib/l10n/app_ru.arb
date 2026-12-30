@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Пока не решила, нужен ли мне этот план",
   "purchaseCancelReasonPayment": "Нужный мне способ оплаты был недоступен",
   "purchaseCancelReasonMistake": "Нажали случайно",
-  "surveyReasonPrice": "Цена показалась слишком высокой"
+  "surveyReasonPrice": "Цена показалась слишком высокой",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Вы также можете выбрать годовой план"
 }

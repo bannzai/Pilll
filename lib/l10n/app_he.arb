@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "עוד לא החלטתי אם אני צריכה את זה",
   "purchaseCancelReasonPayment": "אמצעי התשלום שרציתי לא היה זמין",
   "purchaseCancelReasonMistake": "לחיצה בטעות",
-  "surveyReasonPrice": "המחיר הרגיש גבוה מדי"
+  "surveyReasonPrice": "המחיר הרגיש גבוה מדי",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "אפשר לבחור גם בתוכנית השנתית"
 }

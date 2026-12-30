@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Încă nu am decis dacă am nevoie de el",
   "purchaseCancelReasonPayment": "Metoda de plată dorită nu era disponibilă",
   "purchaseCancelReasonMistake": "Am apăsat din greșeală",
-  "surveyReasonPrice": "Prețul mi s-a părut prea mare"
+  "surveyReasonPrice": "Prețul mi s-a părut prea mare",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Poți alege și planul anual"
 }

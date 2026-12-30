@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Dar nenusprendžiau, ar man to reikia",
   "purchaseCancelReasonPayment": "Norimas mokėjimo būdas buvo neprieinamas",
   "purchaseCancelReasonMistake": "Paspaudžiau netyčia",
-  "surveyReasonPrice": "Kaina pasirodė per didelė"
+  "surveyReasonPrice": "Kaina pasirodė per didelė",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Taip pat galite pasirinkti metinį planą"
 }

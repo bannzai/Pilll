@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Ainda não decidi se preciso dele",
   "purchaseCancelReasonPayment": "Minha forma de pagamento preferida não estava disponível",
   "purchaseCancelReasonMistake": "Toquei sem querer",
-  "surveyReasonPrice": "O preço pareceu alto demais"
+  "surveyReasonPrice": "O preço pareceu alto demais",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Você também pode escolher o plano anual"
 }

@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Encara no he decidit si el necessito",
   "purchaseCancelReasonPayment": "No hi havia el mètode de pagament que volia",
   "purchaseCancelReasonMistake": "L'he premut per error",
-  "surveyReasonPrice": "El preu m’ha semblat massa alt"
+  "surveyReasonPrice": "El preu m’ha semblat massa alt",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "També pots triar el pla anual"
 }

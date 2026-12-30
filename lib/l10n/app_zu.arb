@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Angikanqumi ukuthi ngiyakudinga yini",
   "purchaseCancelReasonPayment": "Indlela yokukhokha ebengiyifuna ibingatholakali",
   "purchaseCancelReasonMistake": "Ngicindezele ngephutha",
-  "surveyReasonPrice": "Intengo ibonakale iphezulu kakhulu"
+  "surveyReasonPrice": "Intengo ibonakale iphezulu kakhulu",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Ungakhetha nohlelo lonyaka"
 }

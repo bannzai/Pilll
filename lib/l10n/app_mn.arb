@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Надад хэрэгтэй эсэхийг хараахан шийдээгүй",
   "purchaseCancelReasonPayment": "Миний хүссэн төлбөрийн арга боломжгүй байсан",
   "purchaseCancelReasonMistake": "Санамсаргүй дарсан",
-  "surveyReasonPrice": "Үнэ нь хэт өндөр санагдсан"
+  "surveyReasonPrice": "Үнэ нь хэт өндөр санагдсан",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Та жилийн төлөвлөгөөг мөн сонгож болно"
 }

@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "अभी तय नहीं किया कि मुझे इसकी ज़रूरत है या नहीं",
   "purchaseCancelReasonPayment": "मेरी पसंद का भुगतान तरीका उपलब्ध नहीं था",
   "purchaseCancelReasonMistake": "गलती से दबा दिया",
-  "surveyReasonPrice": "कीमत ज़्यादा लगी"
+  "surveyReasonPrice": "कीमत ज़्यादा लगी",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "आप सालाना प्लान भी चुन सकती हैं"
 }

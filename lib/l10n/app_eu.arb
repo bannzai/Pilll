@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Oraindik ez dut erabaki behar dudan ala ez",
   "purchaseCancelReasonPayment": "Nahi nuen ordainketa modua ez zegoen erabilgarri",
   "purchaseCancelReasonMistake": "Nahi gabe sakatu dut",
-  "surveyReasonPrice": "Prezioa garestiegia iruditu zait"
+  "surveyReasonPrice": "Prezioa garestiegia iruditu zait",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Urteko plana ere aukera dezakezu"
 }

@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "ຍັງບໍ່ໄດ້ຕັດສິນໃຈວ່າຈຳເປັນຫຼືບໍ່",
   "purchaseCancelReasonPayment": "ບໍ່ມີວິທີຊຳລະເງິນທີ່ຂ້ອຍຕ້ອງການ",
   "purchaseCancelReasonMistake": "ກົດຜິດ",
-  "surveyReasonPrice": "ລາຄາຮູ້ສຶກວ່າສູງເກີນໄປ"
+  "surveyReasonPrice": "ລາຄາຮູ້ສຶກວ່າສູງເກີນໄປ",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "ທ່ານສາມາດເລືອກແຜນລາຍປີໄດ້ເຊັ່ນກັນ"
 }

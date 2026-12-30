@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Buna ihtiyacım olup olmadığına henüz karar vermedim",
   "purchaseCancelReasonPayment": "İstediğim ödeme yöntemi mevcut değildi",
   "purchaseCancelReasonMistake": "Yanlışlıkla bastım",
-  "surveyReasonPrice": "Fiyatı fazla yüksek buldum"
+  "surveyReasonPrice": "Fiyatı fazla yüksek buldum",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Yıllık planı da seçebilirsiniz"
 }

@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "እንደሚያስፈልገኝ ገና አልወሰንኩም",
   "purchaseCancelReasonPayment": "የፈለግሁት የክፍያ ዘዴ አልነበረም",
   "purchaseCancelReasonMistake": "በስህተት ተጫንኩ",
-  "surveyReasonPrice": "ዋጋው ከፍተኛ ሆኖ ተሰማኝ"
+  "surveyReasonPrice": "ዋጋው ከፍተኛ ሆኖ ተሰማኝ",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "የዓመት ዕቅድንም መምረጥ ይችላሉ"
 }

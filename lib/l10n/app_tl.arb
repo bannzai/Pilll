@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Hindi ko pa napagpapasyahan kung kailangan ko ito",
   "purchaseCancelReasonPayment": "Hindi available ang gusto kong paraan ng pagbabayad",
   "purchaseCancelReasonMistake": "Napindot ko nang hindi sinasadya",
-  "surveyReasonPrice": "Masyadong mataas ang presyo para sa inyo"
+  "surveyReasonPrice": "Masyadong mataas ang presyo para sa inyo",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Maaari rin po ninyong piliin ang taunang plano"
 }

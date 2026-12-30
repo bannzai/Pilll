@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "ยังไม่แน่ใจว่าจำเป็นต้องใช้หรือไม่",
   "purchaseCancelReasonPayment": "ไม่มีวิธีชำระเงินที่ต้องการ",
   "purchaseCancelReasonMistake": "กดโดยไม่ตั้งใจ",
-  "surveyReasonPrice": "รู้สึกว่าราคาสูงเกินไป"
+  "surveyReasonPrice": "รู้สึกว่าราคาสูงเกินไป",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "เลือกแพ็กเกจรายปีได้เช่นกันค่ะ"
 }

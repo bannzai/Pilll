@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "Jag har inte bestämt om jag behöver det än",
   "purchaseCancelReasonPayment": "Betalsättet jag ville använda fanns inte",
   "purchaseCancelReasonMistake": "Tryckte av misstag",
-  "surveyReasonPrice": "Priset kändes för högt"
+  "surveyReasonPrice": "Priset kändes för högt",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "Du kan också välja årsplanen"
 }

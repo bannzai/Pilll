@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "لم أقرر بعد إن كنت بحاجة إليها",
   "purchaseCancelReasonPayment": "طريقة الدفع التي أردتها لم تكن متاحة",
   "purchaseCancelReasonMistake": "ضغطت عليه بالخطأ",
-  "surveyReasonPrice": "شعرت أن السعر مرتفع"
+  "surveyReasonPrice": "شعرت أن السعر مرتفع",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "يمكنكِ أيضًا اختيار الخطة السنوية"
 }

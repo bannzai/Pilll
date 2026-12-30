@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "لا مې پرېکړه نه ده کړې چې ورته اړتیا لرم که نه",
   "purchaseCancelReasonPayment": "زما د خوښې د پیسو ورکولو طریقه شتون نه درلود",
   "purchaseCancelReasonMistake": "په تېروتنه مې کېکاږه",
-  "surveyReasonPrice": "بیه راته ډېره لوړه ښکاره شوه"
+  "surveyReasonPrice": "بیه راته ډېره لوړه ښکاره شوه",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "تاسو کلنی پلان هم ټاکلی شئ"
 }

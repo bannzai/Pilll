@@ -614,5 +614,6 @@
   "purchaseCancelReasonUndecided": "ఇది నాకు అవసరమో లేదో ఇంకా నిర్ణయించుకోలేదు",
   "purchaseCancelReasonPayment": "నాకు కావాల్సిన చెల్లింపు పద్ధతి అందుబాటులో లేదు",
   "purchaseCancelReasonMistake": "పొరపాటున నొక్కాను",
-  "surveyReasonPrice": "ధర చాలా ఎక్కువగా అనిపించింది"
+  "surveyReasonPrice": "ధర చాలా ఎక్కువగా అనిపించింది",
+  "purchaseCancelSurveyAnnualPlanSuggestion": "మీరు వార్షిక ప్లాన్‌ను కూడా ఎంచుకోవచ్చు"
 }
