@@ -903,7 +903,7 @@ void main() {
             savedPillSheetGroup(beginDate: DateTime.parse("2020-08-23")),
           ),
         ]) {
-          test("$savedState、通知を登録しない", () async {
+          test("$savedState、使用中のピルシートは無いものとして通知を登録し直す", () async {
             final endInitialSetting = MockEndInitialSetting();
             when(endInitialSetting(any)).thenAnswer((_) => Future.value());
 
@@ -914,7 +914,12 @@ void main() {
                 .read(initialSettingStateNotifierProvider.notifier)
                 .register(user: user);
 
-            verifyZeroInteractions(registerReminderLocalNotificationRunner);
+            verify(registerReminderLocalNotificationRunner(
+              pillSheetGroup: anyNamed("pillSheetGroup"),
+              activePillSheet: null,
+              premiumOrTrial: anyNamed("premiumOrTrial"),
+              setting: anyNamed("setting"),
+            )).called(1);
           });
         }
 

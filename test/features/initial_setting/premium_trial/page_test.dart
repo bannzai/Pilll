@@ -158,10 +158,13 @@ void main() {
     });
 
     group('「アプリをはじめる」を押した時の服用の通知', () {
-      /// 28錠のピルシートの1番目を今日飲む番号に選び、「アプリをはじめる」を押した後の、予約中の服用の通知を返す。
+      const previousReminderTitle = '前の設定で予約した通知';
+
+      /// 28錠のピルシートの [todayPillNumber] 番目を今日飲む番号に選び (null なら選ばない)、「アプリをはじめる」を押した後の、予約中の服用の通知を返す。
+      /// 押す前から、前の設定で予約した服用の通知が 1 件残っている。保存済みのピルシートは無い。
       /// ピルシート・設定の Provider は、入れ直した直後と同じく値を読み終えていない状態にする
       Future<List<PendingNotificationRequest>> startApp(WidgetTester tester,
-          {required User user}) async {
+          {required User user, int? todayPillNumber = 1}) async {
         await initializeDateFormatting();
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
             const MethodChannel('flutter_timezone'), (_) async => 'Asia/Tokyo');
@@ -170,6 +173,14 @@ void main() {
         final originalAnalytics = analytics;
         final originalErrorLogger = errorLogger;
         localNotificationService = _InMemoryLocalNotificationService();
+        await localNotificationService.plugin.zonedSchedule(
+          reminderNotificationIdentifierOffset + 1,
+          previousReminderTitle,
+          null,
+          TZDateTime.now(local),
+          const NotificationDetails(),
+          androidScheduleMode: AndroidScheduleMode.exact,
+        );
         analytics = MockAnalytics();
         errorLogger = MockErrorLogger();
         addTearDown(() {
@@ -198,6 +209,8 @@ void main() {
               userProvider.overrideWith((ref) => Stream.value(user)),
               latestPillSheetGroupProvider.overrideWith((ref) =>
                   Stream.fromFuture(Completer<PillSheetGroup?>().future)),
+              fetchLatestPillSheetGroupProvider
+                  .overrideWithValue(() async => null),
               settingProvider.overrideWith(
                   (ref) => Stream.fromFuture(Completer<Never>().future)),
               endInitialSettingProvider
@@ -222,11 +235,14 @@ void main() {
           ),
         );
         await tester.pump();
-        ProviderScope.containerOf(tester
+        final store = ProviderScope.containerOf(tester
                 .element(find.byType(IntiialSettingPremiumTrialStartPage)))
-            .read(initialSettingStateNotifierProvider.notifier)
-          ..selectedFirstPillSheetType(PillSheetType.pillsheet_28_0)
-          ..setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 1);
+            .read(initialSettingStateNotifierProvider.notifier);
+        store.selectedFirstPillSheetType(PillSheetType.pillsheet_28_0);
+        if (todayPillNumber != null) {
+          store.setTodayPillNumber(
+              pageIndex: 0, pillNumberInPillSheet: todayPillNumber);
+        }
 
         await tester.tap(find.byType(AppOutlinedButton));
         // 通知の登録は Future の Timer の中で行われるため、時間を進めて終わらせる
@@ -260,6 +276,21 @@ void main() {
         expect(pendingReminders.length, isRemindersForAllDays);
         expect(pendingReminders.map((reminder) => reminder.title),
             everyElement(contains('番')));
+      });
+
+      testWidgets('使用中のピルシートが無い利用者が番号を選ばずにやり直した時は、前の設定で予約した通知が残らない',
+          (tester) async {
+        expect(
+          await startApp(
+            tester,
+            user: User(
+              beginTrialDate: now().subtract(const Duration(days: 46)),
+              trialDeadlineDate: now().subtract(const Duration(days: 1)),
+            ),
+            todayPillNumber: null,
+          ),
+          isEmpty,
+        );
       });
 
       testWidgets('トライアルが終わった無料の利用者がやり直した時は、無料の文面で予約される', (tester) async {

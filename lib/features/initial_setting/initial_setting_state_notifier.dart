@@ -244,15 +244,12 @@ class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {
     await setYazFlexInitialSettingAttribute(isYazFlex: registeringIsYazFlex);
 
     final pillSheetGroup = createdPillSheetGroup ?? (user.trialIsAlreadyBegin ? await fetchLatestPillSheetGroup() : null);
-    final activePillSheet = pillSheetGroup?.activePillSheet;
-    if (pillSheetGroup != null && activePillSheet != null) {
-      await registerReminderLocalNotificationRunner(
-        pillSheetGroup: pillSheetGroup,
-        activePillSheet: activePillSheet,
-        premiumOrTrial: !user.trialIsAlreadyBegin || user.premiumOrTrial,
-        setting: setting,
-      );
-    }
+    await registerReminderLocalNotificationRunner(
+      pillSheetGroup: pillSheetGroup,
+      activePillSheet: pillSheetGroup?.activePillSheet,
+      premiumOrTrial: !user.trialIsAlreadyBegin || user.premiumOrTrial,
+      setting: setting,
+    );
 
     if (!user.trialIsAlreadyBegin) {
       await endInitialSetting(remoteConfigParameter);
@@ -272,16 +269,19 @@ final registerReminderLocalNotificationRunnerProvider = Provider(
   (ref) => RegisterReminderLocalNotificationRunner(),
 );
 
-// MockができないのでWrapperを作る
+/// 予約済みの服用の通知を全て解除し、使用中のピルシートがあればその通知を登録する。MockができないのでWrapperを作る
 class RegisterReminderLocalNotificationRunner {
   Future<void> call({
-    required PillSheetGroup pillSheetGroup,
-    required PillSheet activePillSheet,
+    required PillSheetGroup? pillSheetGroup,
+    required PillSheet? activePillSheet,
     required bool premiumOrTrial,
     required Setting setting,
   }) async {
     // 通知 ID は時刻と番号から決まり上書きされないため、初期設定をやり直した時に前回登録した通知が残らないよう全て解除してから登録する
     await CancelReminderLocalNotification()();
+    if (pillSheetGroup == null || activePillSheet == null) {
+      return;
+    }
     await RegisterReminderLocalNotification.run(
       pillSheetGroup: pillSheetGroup,
       activePillSheet: activePillSheet,
