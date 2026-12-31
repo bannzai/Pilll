@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nebuvo aišku, kokiomis funkcijomis galėsiu naudotis",
   "purchaseCancelReasonBrowsing": "Tik norėjau peržiūrėti išsamią informaciją / paspaudžiau netyčia",
   "purchaseCancelReasonRenewal": "Nerimą kėlė automatinis pratęsimas ir tai, kaip atšaukti prenumeratą",
-  "surveyReasonPrice": "Kaina didelė, palyginti su prieinamomis funkcijomis"
+  "surveyReasonPrice": "Kaina didelė, palyginti su prieinamomis funkcijomis",
+  "surveyReasonNone": "Nė vienas iš šių variantų"
 }

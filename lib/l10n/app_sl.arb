@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Ni bilo jasno, katere funkcije bodo na voljo",
   "purchaseCancelReasonBrowsing": "Želela sem si le ogledati podrobnosti / tapnila sem po pomoti",
   "purchaseCancelReasonRenewal": "Skrbela sta me samodejno podaljšanje in način preklica naročnine",
-  "surveyReasonPrice": "Cena je glede na razpoložljive funkcije visoka"
+  "surveyReasonPrice": "Cena je glede na razpoložljive funkcije visoka",
+  "surveyReasonNone": "Nobena od teh možnosti"
 }

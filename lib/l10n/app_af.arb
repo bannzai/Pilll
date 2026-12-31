@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Dit was nie duidelik watter funksies ek sou kry nie",
   "purchaseCancelReasonBrowsing": "Ek wou net die besonderhede sien / het per ongeluk getik",
   "purchaseCancelReasonRenewal": "Ek was onseker oor outomatiese hernuwing en hoe om te kanselleer",
-  "surveyReasonPrice": "Die prys is te hoog vir die beskikbare funksies"
+  "surveyReasonPrice": "Die prys is te hoog vir die beskikbare funksies",
+  "surveyReasonNone": "Nie een van hierdie nie"
 }

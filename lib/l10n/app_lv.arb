@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot",
   "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši",
   "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu",
-  "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām"
+  "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām",
+  "surveyReasonNone": "Neviens no šiem variantiem"
 }

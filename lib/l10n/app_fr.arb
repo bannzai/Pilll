@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Je ne savais pas bien quelles fonctionnalités seraient accessibles",
   "purchaseCancelReasonBrowsing": "Je voulais seulement voir les détails / j'ai appuyé par erreur",
   "purchaseCancelReasonRenewal": "Le renouvellement automatique et la façon de résilier l’abonnement m’inquiétaient",
-  "surveyReasonPrice": "Le prix est élevé par rapport aux fonctionnalités disponibles"
+  "surveyReasonPrice": "Le prix est élevé par rapport aux fonctionnalités disponibles",
+  "surveyReasonNone": "Aucune de ces réponses"
 }

@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nu mi-a fost clar ce funcții aș putea folosi",
   "purchaseCancelReasonBrowsing": "Voiam doar să văd detaliile / am apăsat din greșeală",
   "purchaseCancelReasonRenewal": "Mă îngrijorau reînnoirea automată și modul de anulare a abonamentului",
-  "surveyReasonPrice": "Prețul este mare pentru funcțiile disponibile"
+  "surveyReasonPrice": "Prețul este mare pentru funcțiile disponibile",
+  "surveyReasonNone": "Niciuna dintre aceste opțiuni"
 }

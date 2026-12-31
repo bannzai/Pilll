@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Polnud selge, milliseid funktsioone saaksin kasutada",
   "purchaseCancelReasonBrowsing": "Tahtsin ainult üksikasju vaadata / puudutasin kogemata",
   "purchaseCancelReasonRenewal": "Automaatne uuendamine ja tellimuse tühistamise viis tekitasid minus muret",
-  "surveyReasonPrice": "Hind on pakutavate võimaluste kohta kõrge"
+  "surveyReasonPrice": "Hind on pakutavate võimaluste kohta kõrge",
+  "surveyReasonNone": "Mitte ükski neist"
 }

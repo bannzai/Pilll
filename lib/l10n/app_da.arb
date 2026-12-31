@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Det var uklart, hvilke funktioner jeg ville få adgang til",
   "purchaseCancelReasonBrowsing": "Ville bare se detaljerne / trykkede ved en fejl",
   "purchaseCancelReasonRenewal": "Jeg var usikker på automatisk fornyelse og hvordan jeg opsiger abonnementet",
-  "surveyReasonPrice": "Prisen er høj i forhold til de tilgængelige funktioner"
+  "surveyReasonPrice": "Prisen er høj i forhold til de tilgængelige funktioner",
+  "surveyReasonNone": "Ingen af disse"
 }

@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "કઈ સુવિધાઓ વાપરી શકીશ તે સ્પષ્ટ નહોતું",
   "purchaseCancelReasonBrowsing": "માત્ર વિગતો જોવી હતી / ભૂલથી ટૅપ થઈ ગયું",
   "purchaseCancelReasonRenewal": "આપમેળે નવીકરણ અને સબ્સ્ક્રિપ્શન કેવી રીતે રદ કરવું તે અંગે ચિંતા હતી",
-  "surveyReasonPrice": "ઉપલબ્ધ સુવિધાઓની સરખામણીએ કિંમત વધારે છે"
+  "surveyReasonPrice": "ઉપલબ્ધ સુવિધાઓની સરખામણીએ કિંમત વધારે છે",
+  "surveyReasonNone": "આમાંથી કોઈ નહીં"
 }

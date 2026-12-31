@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Hansı funksiyalardan istifadə edə biləcəyim aydın deyildi",
   "purchaseCancelReasonBrowsing": "Sadəcə təfərrüatlara baxmaq istədim / səhvən toxundum",
   "purchaseCancelReasonRenewal": "Avtomatik yenilənmə və abunəliyi necə ləğv etmək barədə narahat idim",
-  "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir"
+  "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir",
+  "surveyReasonNone": "Bunların heç biri deyil"
 }

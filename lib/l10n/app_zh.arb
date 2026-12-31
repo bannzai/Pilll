@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "不太清楚能使用哪些功能",
   "purchaseCancelReasonBrowsing": "只是想看看详情／不小心点到了",
   "purchaseCancelReasonRenewal": "担心自动续费和取消订阅的方式",
-  "surveyReasonPrice": "价格与可用功能相比偏高"
+  "surveyReasonPrice": "价格与可用功能相比偏高",
+  "surveyReasonNone": "以上都不符合"
 }

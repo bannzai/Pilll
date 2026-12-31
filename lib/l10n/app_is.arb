@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Það var ekki alveg ljóst hvaða eiginleikar yrðu í boði",
   "purchaseCancelReasonBrowsing": "Vildi bara sjá nánari upplýsingar / ýtti óvart",
   "purchaseCancelReasonRenewal": "Sjálfvirk endurnýjun og hvernig segja mætti upp áskriftinni ollu mér áhyggjum",
-  "surveyReasonPrice": "Verðið er hátt miðað við þá eiginleika sem eru í boði"
+  "surveyReasonPrice": "Verðið er hátt miðað við þá eiginleika sem eru í boði",
+  "surveyReasonNone": "Ekkert af þessu"
 }

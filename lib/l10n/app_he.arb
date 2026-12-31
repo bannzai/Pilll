@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "לא היה ברור לי אילו אפשרויות יהיו זמינות",
   "purchaseCancelReasonBrowsing": "רק רציתי לראות את הפרטים / לחצתי בטעות",
   "purchaseCancelReasonRenewal": "החידוש האוטומטי והדרך לבטל את המינוי עוררו בי חשש",
-  "surveyReasonPrice": "המחיר גבוה ביחס לתכונות הזמינות"
+  "surveyReasonPrice": "המחיר גבוה ביחס לתכונות הזמינות",
+  "surveyReasonNone": "אף אחת מהאפשרויות האלה"
 }

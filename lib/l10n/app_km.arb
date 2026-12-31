@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "ខ្ញុំមិនទាន់យល់ច្បាស់ថាអាចប្រើមុខងារអ្វីខ្លះ",
   "purchaseCancelReasonBrowsing": "គ្រាន់តែចង់មើលព័ត៌មានលម្អិត / ចុចដោយចៃដន្យ",
   "purchaseCancelReasonRenewal": "បារម្ភអំពីការបន្តដោយស្វ័យប្រវត្តិ និងរបៀបបោះបង់ការជាវ",
-  "surveyReasonPrice": "តម្លៃខ្ពស់បើធៀបនឹងមុខងារដែលមាន"
+  "surveyReasonPrice": "តម្លៃខ្ពស់បើធៀបនឹងមុខងារដែលមាន",
+  "surveyReasonNone": "មិនមានជម្រើសណាមួយក្នុងចំណោមនេះទេ"
 }

@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nem volt világos, mely funkciókat használhatom majd",
   "purchaseCancelReasonBrowsing": "Csak a részleteket szerettem volna megnézni / véletlenül koppintottam rá",
   "purchaseCancelReasonRenewal": "Aggódtam az automatikus megújulás és az előfizetés lemondásának módja miatt",
-  "surveyReasonPrice": "Az ár magas az elérhető funkciókhoz képest"
+  "surveyReasonPrice": "Az ár magas az elérhető funkciókhoz képest",
+  "surveyReasonNone": "Egyik sem"
 }

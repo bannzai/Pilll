@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Bengingaqondi kahle ukuthi yiziphi izici engingazisebenzisa",
   "purchaseCancelReasonBrowsing": "Bengifuna nje ukubona imininingwane / ngithinte ngephutha",
   "purchaseCancelReasonRenewal": "Bengikhathazekile ngokuvuselelwa okuzenzakalelayo nangendlela yokukhansela ukubhalisa",
-  "surveyReasonPrice": "Intengo iphezulu uma iqhathaniswa nezici ezitholakalayo"
+  "surveyReasonPrice": "Intengo iphezulu uma iqhathaniswa nezici ezitholakalayo",
+  "surveyReasonNone": "Akukho kulokhu okungifanele"
 }

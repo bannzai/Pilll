@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Было не совсем понятно, какие функции станут доступны",
   "purchaseCancelReasonBrowsing": "Хотела только посмотреть подробности / нажала случайно",
   "purchaseCancelReasonRenewal": "Меня беспокоили автоматическое продление и то, как отменить подписку",
-  "surveyReasonPrice": "Цена высока для доступных функций"
+  "surveyReasonPrice": "Цена высока для доступных функций",
+  "surveyReasonNone": "Ни один из этих вариантов"
 }

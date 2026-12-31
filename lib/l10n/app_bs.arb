@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nije mi bilo jasno koje ću funkcije moći koristiti",
   "purchaseCancelReasonBrowsing": "Samo sam htjela pogledati detalje / dodirnula sam greškom",
   "purchaseCancelReasonRenewal": "Brinuli su me automatsko obnavljanje i način otkazivanja pretplate",
-  "surveyReasonPrice": "Cijena je visoka u odnosu na dostupne mogućnosti"
+  "surveyReasonPrice": "Cijena je visoka u odnosu na dostupne mogućnosti",
+  "surveyReasonNone": "Ništa od navedenog"
 }

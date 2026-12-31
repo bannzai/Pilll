@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "En tiennyt tarkkaan, mitä ominaisuuksia saisin käyttööni",
   "purchaseCancelReasonBrowsing": "Halusin vain katsoa lisätietoja / napautin vahingossa",
   "purchaseCancelReasonRenewal": "Automaattinen uusiminen ja tilauksen peruminen mietityttivät minua",
-  "surveyReasonPrice": "Hinta on korkea saatavilla oleviin ominaisuuksiin nähden"
+  "surveyReasonPrice": "Hinta on korkea saatavilla oleviin ominaisuuksiin nähden",
+  "surveyReasonNone": "Ei mikään näistä"
 }

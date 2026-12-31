@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "یہ واضح نہیں تھا کہ کون سی خصوصیات استعمال کی جا سکیں گی",
   "purchaseCancelReasonBrowsing": "صرف تفصیلات دیکھنا چاہتی تھی / غلطی سے دبا دیا",
   "purchaseCancelReasonRenewal": "خودکار تجدید اور رکنیت منسوخ کرنے کے طریقے کے بارے میں فکر تھی",
-  "surveyReasonPrice": "دستیاب سہولتوں کے مقابلے میں قیمت زیادہ ہے"
+  "surveyReasonPrice": "دستیاب سہولتوں کے مقابلے میں قیمت زیادہ ہے",
+  "surveyReasonNone": "ان میں سے کوئی بھی نہیں"
 }

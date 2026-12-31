@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "I wasn't sure which features I'd get",
   "purchaseCancelReasonBrowsing": "Just wanted to see the details / tapped by mistake",
   "purchaseCancelReasonRenewal": "I was unsure about auto-renewal and how to cancel",
-  "surveyReasonPrice": "Too expensive for the features available"
+  "surveyReasonPrice": "Too expensive for the features available",
+  "surveyReasonNone": "None of these"
 }

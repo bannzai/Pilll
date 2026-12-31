@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Saya kurang jelas ciri yang boleh digunakan",
   "purchaseCancelReasonBrowsing": "Cuma ingin lihat butiran / tersentuh secara tidak sengaja",
   "purchaseCancelReasonRenewal": "Saya bimbang tentang pembaharuan automatik dan cara membatalkan langganan",
-  "surveyReasonPrice": "Harga tinggi berbanding ciri yang tersedia"
+  "surveyReasonPrice": "Harga tinggi berbanding ciri yang tersedia",
+  "surveyReasonNone": "Tiada satu pun daripada pilihan ini"
 }

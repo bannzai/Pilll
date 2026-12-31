@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "No tenia clar quines funcions podria fer servir",
   "purchaseCancelReasonBrowsing": "Només volia veure'n els detalls / ho he tocat per error",
   "purchaseCancelReasonRenewal": "Em preocupaven la renovació automàtica i com cancel·lar la subscripció",
-  "surveyReasonPrice": "El preu és alt per a les funcions disponibles"
+  "surveyReasonPrice": "El preu és alt per a les funcions disponibles",
+  "surveyReasonNone": "Cap d’aquestes opcions"
 }

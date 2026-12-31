@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "دا راته روښانه نه وه چې کومې ځانګړنې به کارولی شم",
   "purchaseCancelReasonBrowsing": "یوازې مې غوښتل جزییات وګورم / په تېروتنه مې کېکاږل",
   "purchaseCancelReasonRenewal": "د اتومات نوي کېدو او د ګډون د لغوه کولو د طریقې په اړه اندېښنه وه",
-  "surveyReasonPrice": "بیه د شته ځانګړنو په پرتله لوړه ده"
+  "surveyReasonPrice": "بیه د شته ځانګړنو په پرتله لوړه ده",
+  "surveyReasonNone": "له دې څخه هېڅ یو نه"
 }

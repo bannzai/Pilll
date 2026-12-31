@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "භාවිත කළ හැකි විශේෂාංග මොනවාදැයි පැහැදිලි නොවීය",
   "purchaseCancelReasonBrowsing": "විස්තර බලන්න විතරයි ඕනෑ වුණේ / අත්වැරදීමකින් තට්ටු කළා",
   "purchaseCancelReasonRenewal": "ස්වයංක්‍රීය අලුත් කිරීම සහ දායකත්වය අවලංගු කරන ආකාරය ගැන කනස්සල්ලක් තිබුණා",
-  "surveyReasonPrice": "ලබා ගත හැකි පහසුකම්වලට සාපේක්ෂව මිල වැඩියි"
+  "surveyReasonPrice": "ලබා ගත හැකි පහසුකම්වලට සාපේක්ෂව මිල වැඩියි",
+  "surveyReasonNone": "මේවායින් කිසිවක් නොවේ"
 }

@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "ਇਹ ਸਪਸ਼ਟ ਨਹੀਂ ਸੀ ਕਿ ਕਿਹੜੀਆਂ ਸਹੂਲਤਾਂ ਵਰਤ ਸਕਾਂਗੇ",
   "purchaseCancelReasonBrowsing": "ਸਿਰਫ਼ ਵੇਰਵੇ ਦੇਖਣੇ ਸਨ / ਗਲਤੀ ਨਾਲ ਟੈਪ ਹੋ ਗਿਆ",
   "purchaseCancelReasonRenewal": "ਆਪਣੇ ਆਪ ਨਵਿਆਉਣ ਅਤੇ ਗਾਹਕੀ ਰੱਦ ਕਰਨ ਦੇ ਤਰੀਕੇ ਬਾਰੇ ਚਿੰਤਾ ਸੀ",
-  "surveyReasonPrice": "ਉਪਲਬਧ ਸਹੂਲਤਾਂ ਦੇ ਮੁਕਾਬਲੇ ਕੀਮਤ ਜ਼ਿਆਦਾ ਹੈ"
+  "surveyReasonPrice": "ਉਪਲਬਧ ਸਹੂਲਤਾਂ ਦੇ ਮੁਕਾਬਲੇ ਕੀਮਤ ਜ਼ਿਆਦਾ ਹੈ",
+  "surveyReasonNone": "ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨਹੀਂ"
 }

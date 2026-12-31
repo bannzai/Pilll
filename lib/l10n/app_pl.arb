@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Nie było jasne, z jakich funkcji będzie można korzystać",
   "purchaseCancelReasonBrowsing": "Chodziło tylko o sprawdzenie szczegółów / przypadkowe stuknięcie",
   "purchaseCancelReasonRenewal": "Niepokoiło mnie automatyczne odnawianie i sposób anulowania subskrypcji",
-  "surveyReasonPrice": "Cena jest wysoka w stosunku do dostępnych funkcji"
+  "surveyReasonPrice": "Cena jest wysoka w stosunku do dostępnych funkcji",
+  "surveyReasonNone": "Żadna z tych opcji"
 }

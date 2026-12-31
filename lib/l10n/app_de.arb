@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "Mir war nicht klar, welche Funktionen ich nutzen könnte",
   "purchaseCancelReasonBrowsing": "Ich wollte mir nur die Details ansehen / habe versehentlich getippt",
   "purchaseCancelReasonRenewal": "Ich war unsicher wegen der automatischen Verlängerung und der Kündigung",
-  "surveyReasonPrice": "Der Preis ist für die verfügbaren Funktionen zu hoch"
+  "surveyReasonPrice": "Der Preis ist für die verfügbaren Funktionen zu hoch",
+  "surveyReasonNone": "Nichts davon"
 }

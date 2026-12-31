@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "ບໍ່ແນ່ໃຈວ່າຈະໃຊ້ຟັງຊັນໃດໄດ້ແດ່",
   "purchaseCancelReasonBrowsing": "ພຽງແຕ່ຢາກເບິ່ງລາຍລະອຽດ / ກົດຜິດໂດຍບັງເອີນ",
   "purchaseCancelReasonRenewal": "ກັງວົນເລື່ອງການຕໍ່ອາຍຸອັດຕະໂນມັດ ແລະວິທີຍົກເລີກການສະໝັກ",
-  "surveyReasonPrice": "ລາຄາສູງເມື່ອທຽບກັບຟັງຊັນທີ່ໃຊ້ໄດ້"
+  "surveyReasonPrice": "ລາຄາສູງເມື່ອທຽບກັບຟັງຊັນທີ່ໃຊ້ໄດ້",
+  "surveyReasonNone": "ບໍ່ມີຂໍ້ໃດໃນນີ້"
 }

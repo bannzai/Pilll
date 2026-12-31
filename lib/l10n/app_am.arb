@@ -621,5 +621,6 @@
   "purchaseCancelReasonUnclear": "የትኞቹን ባህሪያት መጠቀም እንደምችል ግልጽ አልነበረልኝም",
   "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት",
   "purchaseCancelReasonRenewal": "ራስ-ሰር እድሳትና የምዝገባ ስረዛ መንገድ አሳስበውኝ ነበር",
-  "surveyReasonPrice": "ከሚገኙት ባህሪያት አንጻር ዋጋው ከፍተኛ ነው"
+  "surveyReasonPrice": "ከሚገኙት ባህሪያት አንጻር ዋጋው ከፍተኛ ነው",
+  "surveyReasonNone": "ከእነዚህ አንዱም አይደለም"
 }
