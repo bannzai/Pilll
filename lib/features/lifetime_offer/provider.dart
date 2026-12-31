@@ -29,7 +29,7 @@ const monthly300OfferUsageDaysSince = _lifetimeOfferCycleDays * 3;
 
 /// 運営が付与した買い切りオファー（lifetimeOfferEntitlements）の期限内かどうかを返すProvider
 ///
-/// tickProviderにより毎秒再評価されるが、依存元へ通知されるのは値が変わる（期限を過ぎてtrue→false）瞬間だけ。
+/// tickProviderにより毎秒再評価されるが、依存元へ通知されるのは値が変わる（付与の期限の取得後にfalse→true、期限を過ぎてtrue→false）瞬間だけ。
 /// 付与されていない・期限の取得中・取得に失敗した場合はfalseを返し、通常の表示条件に従わせる。
 /// 期限の取得中に通常の表示条件でオファーを出さないよう、isMonthly300OfferProvider が取得の完了を待つ。
 final isLifetimeOfferGrantedProvider = Provider.autoDispose<bool>((ref) {
@@ -119,13 +119,12 @@ final shouldShowLifetimeOfferProvider = Provider.autoDispose<bool>((ref) {
   if (ref.watch(isLifetimePurchasedProvider).valueOrNull != false) {
     return false;
   }
-  final isMonthly300Offer = ref.watch(isMonthly300OfferProvider);
-  final offerPackageExists = switch (isMonthly300Offer) {
+  // 提示するプランのpackageが無い場合は表示しない
+  if (!switch (ref.watch(isMonthly300OfferProvider)) {
     false => ref.watch(lifetimeDiscountPackageProvider) != null,
     true => ref.watch(monthlyDiscountPackageProvider) != null,
     null => false,
-  };
-  if (!offerPackageExists) {
+  }) {
     return false;
   }
   if (isLifetimeOfferGranted) {

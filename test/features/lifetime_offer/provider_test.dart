@@ -296,6 +296,7 @@ void main() {
         required String? firstDisplayedDateTime,
         required DateTime tick,
         int firstDisplayedCycle = 0,
+        // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
         int usageDays = 340,
         int lifetimeOfferDurationHours =
             RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
@@ -438,6 +439,7 @@ void main() {
     Future<DateTime?> readDeadline({
       required String? firstDisplayedDateTime,
       int firstDisplayedCycle = 0,
+      // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
       int usageDays = 340,
       int lifetimeOfferDurationHours =
           RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,

@@ -68,6 +68,7 @@ void main() {
       WidgetTester tester, {
       Map<String, Object> initialSharedPreferencesValues = const {},
       bool shownPaywallOnThisAppLaunch = false,
+      // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
       int usageDays = 340,
       DateTime? lifetimeOfferEntitlementExpirationDate,
       // true なら付与の期限を取得し終わらない状態にする
@@ -331,10 +332,10 @@ void main() {
         (WidgetTester tester) async {
       await pumpShowLifetimeOfferOnAppLaunch(tester);
 
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      expect(container.read(shownPaywallOnThisAppLaunchProvider), isTrue);
+      expect(
+          ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+              .read(shownPaywallOnThisAppLaunchProvider),
+          isTrue);
     });
 
     testWidgets('同一起動で起動時ペイウォールが表示済みの場合はモーダルが表示されず、フラグも初回表示時刻も記録されない',
