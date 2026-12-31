@@ -150,7 +150,8 @@ class _RenderMarginWhenShrunk extends RenderShiftedBox {
 
   /// 縮む時に左右それぞれに付ける余白。
   ///
-  /// 割引の札は、訳文の長い言語 (キルギス語等) では行の始まりより外へ出る。その札も画面に収まる値
+  /// 割引の札の幅は行の幅に数えないため、札が行より長いと行の始まりより外へ出る。
+  /// 1 文字の幅が実機より広い flutter_test の既定のフォントで、札が最も長いキルギス語でも画面に収まる値
   static const double _margin = 22;
 
   /// [constraints] の幅に子の自然な幅が入りきらない時は [_margin] を、入りきる時は 0 を左右の余白にして返す

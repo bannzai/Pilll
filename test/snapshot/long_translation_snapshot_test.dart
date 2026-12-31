@@ -158,7 +158,7 @@ void main() {
       ('ja', OfferingType.premium, 320.0),
       ('kk', OfferingType.premium, snapshotLogicalSize.width),
       ('kk', OfferingType.discount, snapshotLogicalSize.width),
-      // 割引の札が、ボタンの行より長い言語
+      // 割引の札が最も長い言語
       ('ky', OfferingType.discount, snapshotLogicalSize.width),
     ]) {
       testWidgets('表示言語が $lang で offeringType が ${offeringType.name} で幅が $width の場合の、月額と年額の購入ボタン', (tester) async {
