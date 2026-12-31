@@ -623,7 +623,7 @@
   "purchaseCancelReasonRenewal": "Притесняваха ме автоматичното подновяване и начинът за отказ от абонамента",
   "surveyReasonPrice": "Цената е висока спрямо наличните функции",
   "surveyReasonNone": "Нито едно от изброените",
-  "unsubscribeReasonStoppedAhead": "Спрели сте автоматичното подновяване по-рано, за да не забравите",
+  "unsubscribeReasonStoppedAhead": "Спрях автоматичното подновяване по-рано, за да не забравя",
   "unsubscribeReasonFreeIsEnough": "Безплатните функции са ми достатъчни",
   "unsubscribeReasonTrouble": "Приложението беше трудно за използване или не работеше правилно",
   "unsubscribeSurveyGuidanceTrouble": "Ако нещо е неудобно за ползване или не работи правилно, можете да ни пишете чрез „Свържете се с нас“."

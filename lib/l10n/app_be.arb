@@ -619,11 +619,11 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "З хуткім запісам вы можаце адзначыць прыём пігулкі з апавяшчэння, не адкрываючы праграму.",
   "unsubscribeSurveyOpenManagement": "Адкрыць кіраванне падпіскай",
   "purchaseCancelReasonUnclear": "Было незразумела, якія функцыі стануць даступныя",
-  "purchaseCancelReasonBrowsing": "Хацелася толькі паглядзець падрабязнасці / націснулі выпадкова",
+  "purchaseCancelReasonBrowsing": "Хацелася толькі паглядзець падрабязнасці / націснула выпадкова",
   "purchaseCancelReasonRenewal": "Мяне непакоілі аўтаматычнае падаўжэнне і тое, як скасаваць падпіску",
   "surveyReasonPrice": "Кошт высокі ў параўнанні з даступнымі магчымасцямі",
   "surveyReasonNone": "Ніводны з гэтых варыянтаў",
-  "unsubscribeReasonStoppedAhead": "Загадзя адключылі аўтаматычнае падаўжэнне, каб не забыцца",
+  "unsubscribeReasonStoppedAhead": "Аўтаматычнае падаўжэнне адключана загадзя, каб не забыцца",
   "unsubscribeReasonFreeIsEnough": "Мне дастаткова бясплатных функцый",
   "unsubscribeReasonTrouble": "Праграмай было нязручна карыстацца або яна працавала няправільна",
   "unsubscribeSurveyGuidanceTrouble": "Калі нешта нязручна ў выкарыстанні або працуе няправільна, паведаміце нам праз «Звязацца з намі»."

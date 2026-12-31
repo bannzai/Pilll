@@ -619,11 +619,11 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "บันทึกการทานยาอย่างรวดเร็วช่วยให้บันทึกการทานยาจากการแจ้งเตือนได้โดยไม่ต้องเปิดแอปค่ะ",
   "unsubscribeSurveyOpenManagement": "เปิดหน้าจัดการการสมัครสมาชิก",
   "purchaseCancelReasonUnclear": "ยังไม่ค่อยชัดเจนว่าจะใช้ฟีเจอร์อะไรได้บ้าง",
-  "purchaseCancelReasonBrowsing": "แค่อยากดูรายละเอียด / กดผิดค่ะ",
+  "purchaseCancelReasonBrowsing": "แค่อยากดูรายละเอียด / กดผิด",
   "purchaseCancelReasonRenewal": "กังวลเรื่องการต่ออายุอัตโนมัติและวิธียกเลิกการสมัครสมาชิก",
   "surveyReasonPrice": "ราคาสูงเมื่อเทียบกับฟีเจอร์ที่ใช้ได้",
   "surveyReasonNone": "ไม่มีข้อใดตรงกับเหตุผลของฉัน",
-  "unsubscribeReasonStoppedAhead": "ปิดการต่ออายุอัตโนมัติไว้ก่อน เพื่อไม่ให้ลืมค่ะ",
+  "unsubscribeReasonStoppedAhead": "ปิดการต่ออายุอัตโนมัติไว้ก่อน เพื่อไม่ให้ลืม",
   "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว",
   "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง",
   "unsubscribeSurveyGuidanceTrouble": "หากมีส่วนที่ใช้งานยากหรือทำงานผิดปกติ โปรดแจ้งให้เราทราบผ่าน «ติดต่อเรา» ค่ะ"
