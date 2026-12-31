@@ -50,7 +50,6 @@ void main() {
         context,
         ref,
         cancelledPackage: monthlyPackage,
-        suggestedPackage: annualPackage,
         source: PaywallSource.appLaunch,
       );
       await tester.pumpAndSettle();
@@ -79,13 +78,12 @@ void main() {
   });
 
   group('#PurchaseCancelSurveySheet', () {
-    testWidgets('月額プランを取り消した時は、最初に理由の選択肢をすべて出し、プランの案内は出さない', (tester) async {
+    testWidgets('月額プランを取り消した時は、最初に理由の選択肢をすべて出す', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
             body: PurchaseCancelSurveySheet(
               cancelledPackage: monthlyPackage,
-              suggestedPackage: annualPackage,
               source: PaywallSource.appLaunch,
             ),
           ),
@@ -94,7 +92,6 @@ void main() {
 
       expect(find.text(L.purchaseCancelSurveyTitle), findsOneWidget);
       expect(find.byType(AppOutlinedButton), findsNWidgets(PurchaseCancelReason.values.length));
-      expect(find.byType(PurchaseCancelSuggestedPlan), findsNothing);
       expect(find.byType(TextField), findsNothing);
     });
 
@@ -104,7 +101,6 @@ void main() {
           home: Scaffold(
             body: PurchaseCancelSurveySheet(
               cancelledPackage: lifetimePackage,
-              suggestedPackage: null,
               source: PaywallSource.appLaunch,
             ),
           ),
@@ -116,13 +112,12 @@ void main() {
     });
 
     /// 価格を理由にする選択肢 (PurchaseCancelReason.price)を押した時の処理を呼び、選んだ後の状態にする
-    Future<void> pumpReasonSelected(WidgetTester tester, {required Package? suggestedPackage}) async {
+    Future<void> pumpReasonSelected(WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: PurchaseCancelSurveySheet(
               cancelledPackage: monthlyPackage,
-              suggestedPackage: suggestedPackage,
               source: PaywallSource.appLaunch,
             ),
           ),
@@ -132,10 +127,11 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('理由を選んだ後、案内するプランがあれば案内を出す', (tester) async {
-      await pumpReasonSelected(tester, suggestedPackage: annualPackage);
+    testWidgets('理由を選んだ後は、理由を記録してお礼だけを出す', (tester) async {
+      await pumpReasonSelected(tester);
 
-      expect(find.byType(PurchaseCancelSuggestedPlan), findsOneWidget);
+      expect(find.byType(PurchaseCancelSurveyThanks), findsOneWidget);
+      expect(find.byType(PrimaryButton), findsNothing);
       expect(find.byType(PurchaseCancelReasonList), findsNothing);
       final event = (analytics as FakeAnalytics).loggedEvents.single;
       expect(event.name, 'purchase_cancel_survey_reason_selected');
@@ -145,39 +141,6 @@ void main() {
         'package_type': 'monthly',
         'product_identifier': 'monthly_id',
       });
-    });
-
-    testWidgets('理由を選んだ後、案内するプランが無ければお礼だけを出す', (tester) async {
-      await pumpReasonSelected(tester, suggestedPackage: null);
-
-      expect(find.byType(PurchaseCancelSurveyThanks), findsOneWidget);
-      expect(find.byType(PurchaseCancelSuggestedPlan), findsNothing);
-    });
-  });
-
-  group('#PurchaseCancelSuggestedPlan', () {
-    testWidgets('年額プランの時は、年額プランの名前と課金画面と同じ価格を出す', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(body: PurchaseCancelSuggestedPlan(suggestedPackage: annualPackage, source: PaywallSource.appLaunch)),
-        ),
-      );
-
-      expect(find.text(L.purchaseCancelSurveyAnnualPlanSuggestion), findsOneWidget);
-      expect(find.text(L.annualPlan), findsOneWidget);
-      expect(find.text(L.annualPrice('¥3,600')), findsOneWidget);
-    });
-
-    testWidgets('月額プランの時は、月額プランの名前と課金画面と同じ価格を出す', (tester) async {
-      await tester.pumpWidget(
-        const MaterialApp(
-          home: Scaffold(body: PurchaseCancelSuggestedPlan(suggestedPackage: monthlyPackage, source: PaywallSource.appLaunch)),
-        ),
-      );
-
-      expect(find.text(L.purchaseCancelSurveyMonthlyPlanSuggestion), findsOneWidget);
-      expect(find.text(L.monthlyPlan), findsOneWidget);
-      expect(find.text(L.monthlyPrice('¥480')), findsOneWidget);
     });
   });
 }

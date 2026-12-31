@@ -58,12 +58,10 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     }
 
-    testWidgets('取り消した時は、別のプランを案内せずに理由だけを聞く', (tester) async {
+    testWidgets('取り消した時は、理由を聞く', (tester) async {
       await purchaseWithResult(tester, result: false);
 
-      final sheet = tester.widget<PurchaseCancelSurveySheet>(find.byType(PurchaseCancelSurveySheet));
-      expect(sheet.cancelledPackage, monthlyPackage);
-      expect(sheet.suggestedPackage, isNull);
+      expect(tester.widget<PurchaseCancelSurveySheet>(find.byType(PurchaseCancelSurveySheet)).cancelledPackage, monthlyPackage);
     });
 
     testWidgets('購入の結果が返る前に画面が破棄された時は、理由を聞かない', (tester) async {
