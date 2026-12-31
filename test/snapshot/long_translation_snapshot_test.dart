@@ -151,24 +151,29 @@ void main() {
   });
 
   group('#PurchaseButtons', () {
-    for (final (lang, offeringType) in [
-      ('ja', OfferingType.premium),
-      ('ja', OfferingType.discount),
-      ('kk', OfferingType.premium),
-      ('kk', OfferingType.discount),
+    for (final (lang, offeringType, width) in [
+      ('ja', OfferingType.premium, snapshotLogicalSize.width),
+      ('ja', OfferingType.discount, snapshotLogicalSize.width),
+      // 320 は iPhone で最も狭い画面の幅
+      ('ja', OfferingType.premium, 320.0),
+      ('kk', OfferingType.premium, snapshotLogicalSize.width),
+      ('kk', OfferingType.discount, snapshotLogicalSize.width),
+      // 割引の札が、ボタンの行より長い言語
+      ('ky', OfferingType.discount, snapshotLogicalSize.width),
     ]) {
-      testWidgets('表示言語が $lang で offeringType が ${offeringType.name} の場合の、月額と年額の購入ボタン', (tester) async {
+      testWidgets('表示言語が $lang で offeringType が ${offeringType.name} で幅が $width の場合の、月額と年額の購入ボタン', (tester) async {
         final isLoading = ValueNotifier(false);
         addTearDown(isLoading.dispose);
         await expectSnapshot(
           tester,
-          goldenName: 'purchase_buttons_${offeringType.name}_$lang',
+          goldenName: 'purchase_buttons_${offeringType.name}_$lang${width == snapshotLogicalSize.width ? '' : '_width_${width.toInt()}'}',
           widget: snapshotApp(
             lang: lang,
             overrides: await _overrides(),
             child: Scaffold(
               // 割引の札はボタンの上へはみ出すため、札の全体が画像に入る余白を上に取る
-              body: Padding(
+              body: Container(
+                width: width,
                 padding: const EdgeInsets.only(top: 40),
                 child: PurchaseButtons(
                   source: PaywallSource.appLaunch,

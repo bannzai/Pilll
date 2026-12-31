@@ -92,5 +92,23 @@ void main() {
         });
       }
     }
+
+    testWidgets('表示言語が ja で自然な幅のまま画面に収まる場合、ボタンは縮まない', (tester) async {
+      // flutter_test の既定のフォントでは、行の自然な幅は 396 になる
+      await pumpPurchaseButtons(tester, locale: const Locale('ja'), width: 402, offeringType: OfferingType.premium);
+
+      for (final finder in [find.byType(MonthlyPurchaseButton), find.byType(AnnualPurchaseButton)]) {
+        // getRect は縮めた後の画面上の大きさ、getSize は縮める前の大きさ
+        expect(tester.getRect(finder).width, moreOrLessEquals(tester.getSize(finder).width));
+      }
+    });
+
+    testWidgets('表示言語が kk で自然な幅では画面に収まらない場合、ボタンは縮み、左右に余白が付く', (tester) async {
+      await pumpPurchaseButtons(tester, locale: const Locale('kk'), width: 402, offeringType: OfferingType.premium);
+
+      expect(tester.getRect(find.byType(MonthlyPurchaseButton)).width, lessThan(tester.getSize(find.byType(MonthlyPurchaseButton)).width));
+      expect(tester.getRect(find.byType(MonthlyPurchaseButton)).left, moreOrLessEquals(22));
+      expect(tester.getRect(find.byType(AnnualPurchaseButton)).right, moreOrLessEquals(402 - 22));
+    });
   });
 }
