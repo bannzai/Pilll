@@ -163,7 +163,7 @@ void transitionWhenCalendarDayTapped(
       builder: (context) => Consumer(
         builder: (context, ref, _) {
           // 読み込み中を日記なしとして扱うと、日記がある日に空の投稿画面が開くため、一覧が届くまではシートを開いた時の日記を使う
-          final currentDiary = ref.watch(diariesForMonthProvider(date)).maybeWhen(
+          final currentDiary = ref.watch(diariesForMonthProvider(DateTime(date.year, date.month, 1))).maybeWhen(
                 data: (diaries) => _diaryOf(date: date, diaries: diaries),
                 orElse: () => diary,
               );
