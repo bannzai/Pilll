@@ -1,4 +1,7 @@
-• Als je een innamepauze wijzigt, zie je nu vóór het opslaan hoe het pilnummer van vandaag verandert
-• Een probleem opgelost waarbij inhoud op sommige apparaten overlapte
+• Je kunt de app nu vergrendelen. Als je dit inschakelt bij de instellingen, moet je bij het openen je identiteit bevestigen, bijvoorbeeld met Face ID of je toegangscode
+• Een probleem opgelost waarbij de gekozen pillenstrip of het pilnummer tijdens de eerste configuratie kon verdwijnen
+• Een probleem opgelost waarbij herinneringen voor je pil soms niet aankwamen nadat de app opnieuw was geïnstalleerd
+• Een probleem opgelost waarbij innamepauzes en pilnummers soms niet juist werden weergegeven
+• Problemen opgelost waarbij in andere talen sommige teksten in het Japans bleven staan of niet op het scherm pasten
 
 Als u verder nog wensen of opmerkingen heeft, neem dan contact met ons op via het 'Contactformulier' in het instellingenmenu.

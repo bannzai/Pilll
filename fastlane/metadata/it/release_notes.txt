@@ -1,4 +1,7 @@
-• Quando modifichi una sospensione, ora puoi vedere prima di salvare come cambierà il numero della pillola di oggi
-• Abbiamo corretto un problema per cui i contenuti si sovrapponevano su alcuni dispositivi
+• Ora puoi bloccare l'app. Se attivi il blocco nelle Impostazioni, all'apertura ti verrà chiesto di verificare la tua identità, ad esempio con Face ID o il codice
+• Abbiamo corretto un problema per cui il blister o il numero della pillola scelti potevano sparire durante la configurazione iniziale
+• Abbiamo corretto un problema per cui a volte i promemoria per la pillola non arrivavano dopo aver reinstallato l'app
+• Abbiamo corretto un problema per cui a volte le sospensioni e i numeri delle pillole non venivano mostrati correttamente
+• Abbiamo corretto alcuni problemi per cui, nelle altre lingue, parte dei testi restava in giapponese o usciva dallo schermo
 
 Per altre richieste o suggerimenti, contattaci tramite il modulo di contatto nella schermata Impostazioni.

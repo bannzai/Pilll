@@ -1,4 +1,7 @@
-• Când modifici o perioadă de întrerupere a administrării, acum poți vedea înainte de salvare cum se va schimba numărul pastilei de azi
-• Am corectat o problemă din cauza căreia conținutul se suprapunea pe unele dispozitive
+• Acum poți bloca aplicația. Dacă activezi opțiunea în setări, la deschidere ți se va cere să îți confirmi identitatea, de exemplu cu Face ID sau codul de acces
+• Am corectat o problemă din cauza căreia blisterul sau numărul pastilei alese puteau să dispară în timpul configurării inițiale
+• Am corectat o problemă din cauza căreia mementourile pentru pilulă uneori nu soseau după reinstalarea aplicației
+• Am corectat o problemă din cauza căreia perioadele de întrerupere a administrării și numerele pastilelor uneori nu erau afișate corect
+• Am corectat probleme din cauza cărora, în alte limbi, unele texte rămâneau în japoneză sau nu încăpeau pe ecran
 
 Dacă aveți alte solicitări sau sugestii, vă rugăm să ne contactați prin „Formularul de contact” din ecranul de setări.

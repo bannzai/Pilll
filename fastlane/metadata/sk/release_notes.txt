@@ -1,4 +1,7 @@
-• Pri zmene obdobia pozastavenia užívania teraz pred uložením uvidíte, ako sa zmení číslo dnešnej tablety
-• Opravili sme chybu, pre ktorú sa na niektorých zariadeniach prekrýval obsah
+• Aplikáciu teraz môžete uzamknúť. Po zapnutí v nastaveniach bude pri otvorení vyžadovať overenie totožnosti, napríklad pomocou Face ID alebo kódu
+• Opravili sme chybu, pre ktorú mohol počas úvodného nastavenia zmiznúť vybraný blister alebo číslo tablety
+• Opravili sme chybu, pre ktorú po opätovnej inštalácii aplikácie niekedy neprichádzali pripomienky na užitie tabletky
+• Opravili sme chybu, pre ktorú sa obdobia pozastavenia užívania a čísla tabliet niekedy zobrazovali nesprávne
+• Opravili sme chyby, pre ktoré v iných jazykoch zostávali niektoré texty v japončine alebo sa nezmestili na obrazovku
 
 Ak máte ďalšie požiadavky alebo pripomienky, kontaktujte nás prosím cez „Formulár kontaktu“ v nastaveniach.

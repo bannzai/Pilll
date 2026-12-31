@@ -1,4 +1,7 @@
-• When you change a pause, you can now see how today's pill number will change before saving
-• Fixed an issue where content overlapped on some devices
+• You can now lock the app. Turn it on in Settings to require Face ID, your passcode or another device check when you open the app
+• Fixed an issue where the pill pack or pill number you chose could disappear during initial setup
+• Fixed an issue where pill reminders sometimes didn't arrive after reinstalling the app
+• Fixed an issue where pause periods and pill numbers were sometimes shown incorrectly
+• Fixed issues where some text stayed in Japanese or didn't fit on the screen in other languages
 
 If you have any other requests or feedback, please contact us via the "Contact us" form in Settings.

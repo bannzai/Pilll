@@ -1,4 +1,7 @@
-• När du ändrar en paus kan du nu se hur dagens pillernummer ändras innan du sparar
-• Vi har rättat ett fel där innehåll överlappade på vissa enheter
+• Du kan nu låsa appen. När du slår på det i inställningarna behöver du bekräfta din identitet med till exempel Face ID eller lösenkod när du öppnar appen
+• Vi har rättat ett fel där den valda p-pillerkartan eller pillernumret kunde försvinna under den första konfigurationen
+• Vi har rättat ett fel där påminnelser om p-piller ibland inte kom fram efter att appen hade installerats om
+• Vi har rättat ett fel där pauser och pillernummer ibland visades felaktigt
+• Vi har rättat fel där vissa texter var kvar på japanska eller inte fick plats på skärmen på andra språk
 
 Har du andra önskemål eller synpunkter? Kontakta oss via formuläret "Kontakta oss" i inställningarna.

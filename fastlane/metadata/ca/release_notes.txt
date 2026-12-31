@@ -1,4 +1,7 @@
-• Quan canvies una pausa, ara pots veure com canviarà el número de la píndola d'avui abans de desar
-• Hem corregit un problema que feia que el contingut se superposés en alguns dispositius
+• Ara pots bloquejar l'aplicació. Si ho actives a Configuració, en obrir-la et demanarà que verifiquis la identitat amb el Face ID, el codi o un altre mètode
+• Hem corregit un problema que podia fer desaparèixer el blíster o el número de píndola triats durant la configuració inicial
+• Hem corregit un problema pel qual de vegades no arribaven els recordatoris per prendre la píndola després de reinstal·lar l'aplicació
+• Hem corregit un problema pel qual de vegades els períodes de pausa i els números de píndola no es mostraven correctament
+• Hem corregit problemes pels quals, en altres idiomes, alguns textos continuaven en japonès o no cabien a la pantalla
 
 Si teniu altres peticions o comentaris, poseu-vos en contacte amb nosaltres mitjançant el formulari de contacte a la pantalla de Configuració.
