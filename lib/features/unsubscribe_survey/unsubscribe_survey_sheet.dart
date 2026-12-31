@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:pilll/components/atoms/button.dart';
-import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
-import 'package:pilll/components/sheet/sheet_close_button.dart';
+import 'package:pilll/components/sheet/survey_sheet.dart';
 import 'package:pilll/features/error/error_alert.dart';
 import 'package:pilll/features/inquiry/page.dart';
 import 'package:pilll/features/localizations/l.dart';
@@ -22,13 +21,7 @@ Future<void> showUnsubscribeSurveySheet(BuildContext context, {required String p
     name: 'unsubscribe_survey_viewed',
     parameters: {'product_identifier': productIdentifier},
   );
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: AppColors.white,
-    builder: (_) => UnsubscribeSurveySheet(productIdentifier: productIdentifier),
-  );
+  return showSurveySheet<void>(context, sheet: UnsubscribeSurveySheet(productIdentifier: productIdentifier));
 }
 
 /// 自動更新を止めた理由の選択肢を出し、選んだ後は理由に合わせた案内に切り替わるシート
@@ -43,21 +36,10 @@ class UnsubscribeSurveySheet extends HookWidget {
     final selectedReason = useState<UnsubscribeReason?>(null);
     final selectedReasonValue = selectedReason.value;
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SheetCloseButton(),
-            if (selectedReasonValue == null)
-              UnsubscribeReasonList(productIdentifier: productIdentifier, selectedReason: selectedReason)
-            else
-              UnsubscribeSurveyGuidance(productIdentifier: productIdentifier, reason: selectedReasonValue),
-          ],
-        ),
-      ),
+    return SurveySheetFrame(
+      content: selectedReasonValue == null
+          ? UnsubscribeReasonList(productIdentifier: productIdentifier, selectedReason: selectedReason)
+          : UnsubscribeSurveyGuidance(productIdentifier: productIdentifier, reason: selectedReasonValue),
     );
   }
 }

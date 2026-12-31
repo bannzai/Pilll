@@ -31,7 +31,8 @@ void main() {
   group('#PurchaseButtons', () {
     /// 月額・年額・買い切りを売る課金画面のボタンを、まだ理由を聞いていない端末で表示する。
     /// 返した値を false にすると、ボタンのある画面が破棄される
-    Future<ValueNotifier<bool>> pumpPurchaseButtons(WidgetTester tester, {required FakePurchase purchase}) async {
+    Future<({ValueNotifier<bool> isPaywallShown, ValueNotifier<bool> isLoading})> pumpPurchaseButtons(WidgetTester tester,
+        {required FakePurchase purchase}) async {
       SharedPreferences.setMockInitialValues({});
       final sharedPreferences = await SharedPreferences.getInstance();
       final isLoading = ValueNotifier(false);
@@ -68,7 +69,7 @@ void main() {
           ),
         ),
       );
-      return isPaywallShown;
+      return (isPaywallShown: isPaywallShown, isLoading: isLoading);
     }
 
     /// 表示中の、取り消した理由を聞くシートを返す
@@ -151,7 +152,7 @@ void main() {
 
     testWidgets('案内したプランの購入ボタンを押す前に課金画面が破棄された時は、購入を始めない', (tester) async {
       final purchase = FakePurchase(results: [false]);
-      final isPaywallShown = await pumpPurchaseButtons(tester, purchase: purchase);
+      final (:isPaywallShown, isLoading: _) = await pumpPurchaseButtons(tester, purchase: purchase);
       tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
       await tester.pumpAndSettle();
       isPaywallShown.value = false;
@@ -164,7 +165,7 @@ void main() {
     testWidgets('購入の結果が返る前に課金画面が破棄された時は、完了も理由を聞くシートも出さない', (tester) async {
       for (final isPurchased in [true, false]) {
         final purchaseResult = Completer<bool>();
-        final isPaywallShown = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [purchaseResult.future]));
+        final (:isPaywallShown, isLoading: _) = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [purchaseResult.future]));
         tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
         await tester.pump();
         isPaywallShown.value = false;
@@ -178,9 +179,23 @@ void main() {
       }
     });
 
+    testWidgets('購入の結果が返る前に購入ボタンだけが消えても、課金画面の読み込み中の表示を戻す', (tester) async {
+      final purchaseResult = Completer<bool>();
+      final (:isPaywallShown, :isLoading) = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [purchaseResult.future]));
+      tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
+      await tester.pump();
+      expect(isLoading.value, isTrue);
+      isPaywallShown.value = false;
+      await tester.pump();
+      purchaseResult.complete(true);
+      await tester.pumpAndSettle();
+
+      expect(isLoading.value, isFalse);
+    });
+
     testWidgets('案内したプランの購入の結果が返る前に課金画面が破棄されても、案内からの購入を記録する', (tester) async {
       final purchaseResult = Completer<bool>();
-      final isPaywallShown = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [false, purchaseResult.future]));
+      final (:isPaywallShown, isLoading: _) = await pumpPurchaseButtons(tester, purchase: FakePurchase(results: [false, purchaseResult.future]));
       tester.widget<MonthlyPurchaseButton>(find.byType(MonthlyPurchaseButton)).onTap(monthlyPackage);
       await tester.pumpAndSettle();
       await purchaseSuggestedPlan(tester);

@@ -32,6 +32,19 @@ const lifetimePackage = Package(
   _presentedOfferingContext,
 );
 
+/// 自動更新を止めて期限が残っているテスト用の契約
+const unsubscribedEntitlementInfo = EntitlementInfo(
+  'Premium',
+  true,
+  false,
+  '2026-12-01T00:00:00Z',
+  '2026-12-01T00:00:00Z',
+  'monthly_id',
+  false,
+  expirationDate: '2026-12-31T00:00:00Z',
+  unsubscribeDetectedAt: '2026-12-20T00:00:00Z',
+);
+
 /// ストアの確認画面を出さずに、[results] を先頭から順に購入の結果にする Fake
 class FakePurchase extends Fake implements Purchase {
   FakePurchase({required this.results});

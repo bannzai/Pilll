@@ -4,10 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/components/atoms/button.dart';
-import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
-import 'package:pilll/components/sheet/sheet_close_button.dart';
+import 'package:pilll/components/sheet/survey_sheet.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/premium_introduction/util/purchase_event_parameters.dart';
@@ -42,12 +41,9 @@ Future<Package?> showPurchaseCancelSurveySheet(
     name: 'purchase_cancel_survey_viewed',
     parameters: purchaseEventParameters(package: cancelledPackage, source: source),
   );
-  return showModalBottomSheet<Package>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: AppColors.white,
-    builder: (_) => PurchaseCancelSurveySheet(
+  return showSurveySheet<Package>(
+    context,
+    sheet: PurchaseCancelSurveySheet(
       cancelledPackage: cancelledPackage,
       suggestedPackage: suggestedPackage,
       source: source,
@@ -78,23 +74,12 @@ class PurchaseCancelSurveySheet extends HookWidget {
     final selectedReason = useState<PurchaseCancelReason?>(null);
     final suggestedPackage = this.suggestedPackage;
 
-    return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const SheetCloseButton(),
-            if (selectedReason.value == null)
-              PurchaseCancelReasonList(cancelledPackage: cancelledPackage, source: source, selectedReason: selectedReason)
-            else if (suggestedPackage != null)
-              PurchaseCancelSuggestedPlan(suggestedPackage: suggestedPackage, source: source)
-            else
-              const PurchaseCancelSurveyThanks(),
-          ],
-        ),
-      ),
+    return SurveySheetFrame(
+      content: selectedReason.value == null
+          ? PurchaseCancelReasonList(cancelledPackage: cancelledPackage, source: source, selectedReason: selectedReason)
+          : suggestedPackage != null
+              ? PurchaseCancelSuggestedPlan(suggestedPackage: suggestedPackage, source: source)
+              : const PurchaseCancelSurveyThanks(),
     );
   }
 }

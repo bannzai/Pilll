@@ -12,19 +12,7 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../helper/fake.dart';
-
-/// 自動更新を止めて期限が残っている契約
-const _entitlementInfo = EntitlementInfo(
-  'Premium',
-  true,
-  false,
-  '2026-12-01T00:00:00Z',
-  '2026-12-01T00:00:00Z',
-  'monthly_id',
-  false,
-  expirationDate: '2026-12-31T00:00:00Z',
-  unsubscribeDetectedAt: '2026-12-20T00:00:00Z',
-);
+import '../../../helper/purchase.dart';
 
 void main() {
   setUp(() {
@@ -67,7 +55,7 @@ void main() {
     }
 
     testWidgets('対象の時は、シートを出してその停止を表示済みにする', (tester) async {
-      final sharedPreferences = await pumpResolver(tester, entitlementInfo: _entitlementInfo);
+      final sharedPreferences = await pumpResolver(tester, entitlementInfo: unsubscribedEntitlementInfo);
 
       expect(find.byType(UnsubscribeSurveySheet), findsOneWidget);
       final event = (analytics as FakeAnalytics).loggedEvents.single;
@@ -87,7 +75,7 @@ void main() {
 
     testWidgets('同じ起動で課金画面などを出した時は、シートを出さず次の起動に回す', (tester) async {
       expect(
-          (await pumpResolver(tester, entitlementInfo: _entitlementInfo, shownPaywallOnThisAppLaunch: true))
+          (await pumpResolver(tester, entitlementInfo: unsubscribedEntitlementInfo, shownPaywallOnThisAppLaunch: true))
               .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),
           isNull);
       expect(find.byType(UnsubscribeSurveySheet), findsNothing);
@@ -95,7 +83,7 @@ void main() {
 
     testWidgets('別のダイアログが開いている時は、重ねずに次の起動に回す', (tester) async {
       expect(
-          (await pumpResolver(tester, entitlementInfo: _entitlementInfo, isOtherDialogShown: true))
+          (await pumpResolver(tester, entitlementInfo: unsubscribedEntitlementInfo, isOtherDialogShown: true))
               .getInt(IntKey.unsubscribeSurveyShownUnsubscribeDetectedAt),
           isNull);
       expect(find.text('other dialog'), findsOneWidget);

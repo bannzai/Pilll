@@ -16,7 +16,6 @@ import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/utils/shared_preference/keys.dart';
-import 'package:purchases_flutter/purchases_flutter.dart' show EntitlementInfo;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/rendering.dart';
 import 'package:pilll/entity/setting.codegen.dart';
@@ -29,6 +28,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:pilll/utils/error_log.dart';
 
 import '../../helper/fake.dart';
+import '../../helper/purchase.dart';
 
 /// ログイン済みの利用者のうち、ID だけを差し替えた Fake
 class _FakeFirebaseAuthUser extends Fake implements firebase_auth.User {
@@ -160,19 +160,7 @@ void main() {
             isLifetimeOfferGrantedProvider.overrideWithValue(false),
             isMonthly300OfferProvider.overrideWithValue(null),
             lifetimeOfferCycleProvider.overrideWithValue(null),
-            unsubscribeSurveyEntitlementInfoProvider.overrideWithValue(
-              const EntitlementInfo(
-                'Premium',
-                true,
-                false,
-                '2026-12-01T00:00:00Z',
-                '2026-12-01T00:00:00Z',
-                'monthly_id',
-                false,
-                expirationDate: '2026-12-31T00:00:00Z',
-                unsubscribeDetectedAt: '2026-12-20T00:00:00Z',
-              ),
-            ),
+            unsubscribeSurveyEntitlementInfoProvider.overrideWithValue(unsubscribedEntitlementInfo),
           ],
           child: const MaterialApp(home: RootPage()),
         ),

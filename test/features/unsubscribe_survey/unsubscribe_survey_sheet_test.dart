@@ -130,6 +130,25 @@ void main() {
       expect(event.parameters, {'reason': 'price', 'product_identifier': 'annual_id'});
     });
 
+    testWidgets('使いにくい所や不具合があった人に出す管理画面のボタンも、定期購入の管理画面を開いて記録する', (tester) async {
+      mockPurchasesMethodChannel(() async => customerInfoJSON(entitlements: {}, managementURL: 'https://example.com/management'));
+      final urlLauncher = _FakeURLLauncher(canOpen: true);
+      final originalURLLauncher = UrlLauncherPlatform.instance;
+      UrlLauncherPlatform.instance = urlLauncher;
+      addTearDown(() => UrlLauncherPlatform.instance = originalURLLauncher);
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: UnsubscribeSurveyGuidance(productIdentifier: 'annual_id', reason: UnsubscribeReason.trouble)),
+        ),
+      );
+      await tester.widget<AppOutlinedButton>(find.widgetWithText(AppOutlinedButton, L.unsubscribeSurveyOpenManagement)).onPressed!();
+
+      expect(urlLauncher.launchedURLs, ['https://example.com/management']);
+      final event = (analytics as FakeAnalytics).loggedEvents.single;
+      expect(event.name, 'unsubscribe_survey_manage_pressed');
+      expect(event.parameters, {'reason': 'trouble', 'product_identifier': 'annual_id'});
+    });
+
     testWidgets('管理画面の URL を取れない時は、別のストアを開かずにエラーを表示して記録する', (tester) async {
       mockPurchasesMethodChannel(() async => throw PlatformException(code: 'network'));
       final urlLauncher = _FakeURLLauncher(canOpen: true);
