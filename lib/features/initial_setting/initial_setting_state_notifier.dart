@@ -1,10 +1,12 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/provider/batch.dart';
+import 'package:pilll/provider/database.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
@@ -20,19 +22,36 @@ import 'package:pilll/utils/datetime/day.dart';
 import 'package:pilll/utils/local_notification.dart';
 import 'package:riverpod/riverpod.dart';
 
+/// 初期設定の入力の状態。利用者の ID が変わった時は、入力を捨てて新しい利用者の接続で作り直す
 final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<InitialSettingStateNotifier, InitialSettingState>(
-  (ref) => InitialSettingStateNotifier(
-    ref.watch(endInitialSettingProvider),
-    ref.watch(batchFactoryProvider),
-    ref.watch(batchSetSettingProvider),
-    ref.watch(batchSetPillSheetModifiedHistoryProvider),
-    ref.watch(batchSetPillSheetGroupProvider),
-    ref.watch(remoteConfigParameterProvider),
-    ref.watch(registerReminderLocalNotificationRunnerProvider),
-    ref.watch(fetchLatestPillSheetGroupProvider),
-    ref.watch(setYazFlexInitialSettingAttributeProvider),
-    now(),
-  ),
+  (ref) {
+    // FirebaseAuth の userChanges は同じ利用者のトークンの更新でも通知を出し、そのたびに databaseProvider が作り直される
+    // (出典: firebase_auth 6.7.1 の FirebaseAuth.userChanges の文書コメント「signed-in, signed-out, different user & token refresh」)。
+    // 接続を持つ Provider を watch すると通知のたびに入力が消えるため、ID だけを watch して接続は read で受け取る
+    ref.watch(databaseProvider.select((database) => database.userIDOrNull));
+    return InitialSettingStateNotifier(
+      ref.read(endInitialSettingProvider),
+      ref.read(batchFactoryProvider),
+      ref.read(batchSetSettingProvider),
+      ref.read(batchSetPillSheetModifiedHistoryProvider),
+      ref.read(batchSetPillSheetGroupProvider),
+      ref.watch(remoteConfigParameterProvider),
+      ref.watch(registerReminderLocalNotificationRunnerProvider),
+      ref.watch(fetchLatestPillSheetGroupProvider),
+      ref.watch(setYazFlexInitialSettingAttributeProvider),
+      now(),
+    );
+  },
+);
+
+/// ログイン中の利用者を読む FirebaseAuth を提供する。テストでは Firebase を呼ばない Fake に差し替える
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
+
+/// ログインした利用者の通知が databaseProvider にまだ届いていないかを返す関数を提供する。
+/// 届くと入力の状態が作り直されて HUD が消える。同じ利用者での再ログインや、通知が先に届いた時は作り直されないため、HUD を出すと消えなくなる。
+/// ログインが終わった時点の currentUser は新しい利用者を指す (出典: firebase_auth_platform_interface 9.1.0 の MethodChannelFirebaseAuth.signInWithProvider は、戻る前に currentUser を書き換える)
+final isWaitingForSignedInUserProvider = Provider<bool Function()>(
+  (ref) => () => ref.read(firebaseAuthProvider).currentUser?.uid != ref.read(databaseProvider).userIDOrNull,
 );
 
 class InitialSettingStateNotifier extends StateNotifier<InitialSettingState> {

@@ -10,7 +10,6 @@ import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/utils/analytics.dart';
 
 import '../../../helper/fake.dart';
-import '../../../helper/mock.mocks.dart';
 
 void main() {
   setUp(() {
@@ -31,7 +30,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+              databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
               remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
             ],
             child: const MaterialApp(home: InitialSettingReminderTimesPage()),

@@ -24,7 +24,6 @@ import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../helper/mock.mocks.dart';
 import 'snapshot_harness.dart';
 
 /// 訳文の長い言語で文字が枠に収まらなくなりやすい部分の見た目を、ja と並べて基準画像 (goldens/) と比べる。
@@ -165,7 +164,7 @@ Future<List<Override>> _overrides() async {
   // overrideWith の引数は同期の関数で await できないため、先に取得しておく
   final sharedPreferences = await SharedPreferences.getInstance();
   return [
-    databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+    databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
     sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
     remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
     userProvider.overrideWith((ref) => Stream.value(_user)),

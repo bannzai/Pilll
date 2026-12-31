@@ -97,7 +97,7 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
             sharedPreferencesProvider.overrideWith((ref) => sharedPreferences),
             remoteConfigParameterProvider
                 .overrideWithValue(RemoteConfigParameter()),
@@ -204,7 +204,7 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
-              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+              databaseProvider.overrideWith((ref) => DatabaseConnection('user_id')),
               sharedPreferencesProvider
                   .overrideWith((ref) => sharedPreferences),
               remoteConfigParameterProvider
