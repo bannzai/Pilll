@@ -83,9 +83,11 @@ class AnnualPurchaseButton extends StatelessWidget {
               ],
             ),
           ),
-          Positioned(
+          // NOTE: 札は枠より長いことがあり、月額プランのボタンの側へ伸ばす。
+          // 右から左に書く言語では年額プランのボタンが左に並ぶため、right で置くと画面の左の外へ伸びる
+          PositionedDirectional(
             top: -11,
-            right: 8,
+            end: 8,
             child: _DiscountBadge(
               offeringType: offeringType,
               monthlyPackage: monthlyPackage,
