@@ -5,25 +5,25 @@ import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
 void main() {
   group('#UnsubscribeReason', () {
     test('集計に使う値が変わらない', () {
-      expect(UnsubscribeReason.values.map((reason) => reason.value), ['price', 'not_using', 'missing_feature', 'hard_to_use', 'use_less', 'other']);
+      expect(UnsubscribeReason.values.map((reason) => reason.value), ['stopped_ahead', 'free_is_enough', 'trouble', 'use_less', 'price', 'none']);
     });
 
     test('集計に使う値と同じ意味の文を、選択肢に出す', () {
-      expect(UnsubscribeReason.price.label, L.surveyReasonPrice);
-      expect(UnsubscribeReason.notUsing.label, L.unsubscribeReasonNotUsing);
-      expect(UnsubscribeReason.missingFeature.label, L.unsubscribeReasonMissingFeature);
-      expect(UnsubscribeReason.hardToUse.label, L.unsubscribeReasonHardToUse);
+      expect(UnsubscribeReason.stoppedAhead.label, L.unsubscribeReasonStoppedAhead);
+      expect(UnsubscribeReason.freeIsEnough.label, L.unsubscribeReasonFreeIsEnough);
+      expect(UnsubscribeReason.trouble.label, L.unsubscribeReasonTrouble);
       expect(UnsubscribeReason.useLess.label, L.unsubscribeReasonUseLess);
-      expect(UnsubscribeReason.other.label, L.others);
+      expect(UnsubscribeReason.price.label, L.surveyReasonPrice);
+      expect(UnsubscribeReason.none.label, L.surveyReasonNone);
     });
 
-    test('理由に合わせた機能の説明を返す', () {
-      expect(UnsubscribeReason.notUsing.guidance, L.unsubscribeSurveyGuidanceNotUsing);
-      expect(UnsubscribeReason.missingFeature.guidance, L.unsubscribeSurveyGuidanceMissingFeature);
-      expect(UnsubscribeReason.hardToUse.guidance, L.unsubscribeSurveyGuidanceHardToUse);
-      expect(UnsubscribeReason.price.guidance, L.unsubscribeSurveyGuidanceGeneral);
+    test('理由に合わせた案内を返す', () {
+      expect(UnsubscribeReason.freeIsEnough.guidance, L.unsubscribeSurveyGuidanceFreeIsEnough);
+      expect(UnsubscribeReason.trouble.guidance, L.unsubscribeSurveyGuidanceTrouble);
+      expect(UnsubscribeReason.stoppedAhead.guidance, L.unsubscribeSurveyGuidanceGeneral);
       expect(UnsubscribeReason.useLess.guidance, L.unsubscribeSurveyGuidanceGeneral);
-      expect(UnsubscribeReason.other.guidance, L.unsubscribeSurveyGuidanceGeneral);
+      expect(UnsubscribeReason.price.guidance, L.unsubscribeSurveyGuidanceGeneral);
+      expect(UnsubscribeReason.none.guidance, L.unsubscribeSurveyGuidanceGeneral);
     });
   });
 }

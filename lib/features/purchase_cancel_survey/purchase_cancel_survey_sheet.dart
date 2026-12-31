@@ -57,7 +57,7 @@ Future<Package?> showPurchaseCancelSurveySheet(
 
 /// 取り消した理由の選択肢を出し、選んだ後は [suggestedPackage] の案内か、お礼に切り替わるシート
 class PurchaseCancelSurveySheet extends HookWidget {
-  /// 購入の確認画面で取り消したプラン。記録にだけ使う
+  /// 購入の確認画面で取り消したプラン。出す選択肢を決めるのと、記録に使う
   final Package cancelledPackage;
 
   /// 理由を選んだ後に案内するプラン。null の時は案内せずお礼を出す
@@ -101,7 +101,7 @@ class PurchaseCancelSurveySheet extends HookWidget {
 
 /// 取り消した理由の選択肢の一覧。選んだ理由を記録し、[selectedReason] に入れる
 class PurchaseCancelReasonList extends StatelessWidget {
-  /// 購入の確認画面で取り消したプラン。記録にだけ使う
+  /// 購入の確認画面で取り消したプラン。出す選択肢を決めるのと、記録に使う
   final Package cancelledPackage;
 
   /// 取り消した課金画面の入口。記録にだけ使う
@@ -129,7 +129,7 @@ class PurchaseCancelReasonList extends StatelessWidget {
           style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w600, fontSize: 17, color: TextColor.main),
         ),
         const SizedBox(height: 16),
-        for (final reason in PurchaseCancelReason.values) ...[
+        for (final reason in PurchaseCancelReason.choices(cancelledPackageType: cancelledPackage.packageType)) ...[
           AppOutlinedButton(
             text: reason.label,
             onPressed: () async {

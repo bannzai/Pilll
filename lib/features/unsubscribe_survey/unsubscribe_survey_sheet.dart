@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:pilll/components/atoms/button.dart';
@@ -6,6 +8,7 @@ import 'package:pilll/components/atoms/font.dart';
 import 'package:pilll/components/atoms/text_color.dart';
 import 'package:pilll/components/sheet/sheet_close_button.dart';
 import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/features/inquiry/page.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/unsubscribe_survey/provider.dart';
 import 'package:pilll/features/unsubscribe_survey/unsubscribe_reason.dart';
@@ -99,7 +102,7 @@ class UnsubscribeReasonList extends StatelessWidget {
   }
 }
 
-/// [reason] に合わせた機能の説明と、ストアの定期購入の管理画面を開くボタン
+/// [reason] に合わせた案内と、ストアの定期購入の管理画面を開くボタン。使いにくい所や不具合があった人には、お問い合わせのボタンも出す
 class UnsubscribeSurveyGuidance extends StatelessWidget {
   /// 自動更新を止めたプランの商品 ID。記録にだけ使う
   final String productIdentifier;
@@ -125,25 +128,40 @@ class UnsubscribeSurveyGuidance extends StatelessWidget {
           style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w400, fontSize: 14, color: TextColor.main),
         ),
         const SizedBox(height: 24),
-        PrimaryButton(
-          text: L.unsubscribeSurveyOpenManagement,
-          onPressed: () async {
-            analytics.logEvent(
-              name: 'unsubscribe_survey_manage_pressed',
-              parameters: {'reason': reason.value, 'product_identifier': productIdentifier},
-            );
-            try {
-              // launchUrl は、開けなかった時に例外ではなく false を返すことがある
-              if (!await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication)) {
-                throw Exception('failed to open the subscription management page');
-              }
-            } catch (error, stack) {
-              errorLogger.recordError(error, stack);
-              if (context.mounted) showErrorAlert(context, L.unexpectedErrorOccurred);
-            }
-          },
-        ),
+        if (reason == UnsubscribeReason.trouble) ...[
+          PrimaryButton(
+            text: L.contactUs,
+            onPressed: () async {
+              analytics.logEvent(
+                name: 'unsubscribe_survey_inquiry_pressed',
+                parameters: {'product_identifier': productIdentifier},
+              );
+              // お問い合わせを閉じた後に、答え終わったシートへ戻らないよう、シートと置き換える
+              unawaited(Navigator.of(context).pushReplacement(InquiryPageRoute.route()));
+            },
+          ),
+          const SizedBox(height: 16),
+          AppOutlinedButton(text: L.unsubscribeSurveyOpenManagement, onPressed: () => _openManagement(context)),
+        ] else
+          PrimaryButton(text: L.unsubscribeSurveyOpenManagement, onPressed: () => _openManagement(context)),
       ],
     );
+  }
+
+  /// 契約したストアの定期購入の管理画面を開く。開けない時はエラーのダイアログを出す
+  Future<void> _openManagement(BuildContext context) async {
+    analytics.logEvent(
+      name: 'unsubscribe_survey_manage_pressed',
+      parameters: {'reason': reason.value, 'product_identifier': productIdentifier},
+    );
+    try {
+      // launchUrl は、開けなかった時に例外ではなく false を返すことがある
+      if (!await launchUrl(Uri.parse(await fetchSubscriptionManagementURL()), mode: LaunchMode.externalApplication)) {
+        throw Exception('failed to open the subscription management page');
+      }
+    } catch (error, stack) {
+      errorLogger.recordError(error, stack);
+      if (context.mounted) showErrorAlert(context, L.unexpectedErrorOccurred);
+    }
   }
 }

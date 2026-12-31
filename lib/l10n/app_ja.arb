@@ -3003,26 +3003,6 @@
   "@purchaseCancelSurveyTitle": {
     "description": "プレミアムプランの購入の確認画面で取り消した人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
   },
-  "purchaseCancelReasonPlan": "別のプランと迷っている",
-  "@purchaseCancelReasonPlan": {
-    "description": "購入の確認画面で取り消した理由の選択肢です。月額・年額・買い切りのどれにするか迷っていることを表します。句点・ピリオドを付けません。"
-  },
-  "purchaseCancelReasonUndecided": "必要かどうかまだ決めていない",
-  "@purchaseCancelReasonUndecided": {
-    "description": "購入の確認画面で取り消した理由の選択肢です。プレミアムプランが自分に必要かをまだ決めていないことを表します。句点・ピリオドを付けません。"
-  },
-  "purchaseCancelReasonPayment": "支払い方法が合わなかった",
-  "@purchaseCancelReasonPayment": {
-    "description": "購入の確認画面で取り消した理由の選択肢です。使いたい支払い方法が使えなかったことを表します。句点・ピリオドを付けません。"
-  },
-  "purchaseCancelReasonMistake": "間違えて押した",
-  "@purchaseCancelReasonMistake": {
-    "description": "購入の確認画面で取り消した理由の選択肢です。購入ボタンを誤って押したことを表します。句点・ピリオドを付けません。"
-  },
-  "surveyReasonPrice": "価格が高いと感じた",
-  "@surveyReasonPrice": {
-    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢に使います。句点・ピリオドを付けません。"
-  },
   "purchaseCancelSurveyAnnualPlanSuggestion": "年額プランもお選びいただけます",
   "@purchaseCancelSurveyAnnualPlanSuggestion": {
     "description": "月額プランの購入を取り消した人に、年額プランを案内する見出しです。この下に年額プランの名前と価格を表示します。annualPlan と同じ訳語を使います。"
@@ -3039,18 +3019,6 @@
   "@unsubscribeSurveyTitle": {
     "description": "プレミアムプランの自動更新を止めて、まだ期限が残っている人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
   },
-  "unsubscribeReasonNotUsing": "プレミアムの機能をあまり使わなかった",
-  "@unsubscribeReasonNotUsing": {
-    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
-  },
-  "unsubscribeReasonMissingFeature": "ほしい機能がなかった",
-  "@unsubscribeReasonMissingFeature": {
-    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
-  },
-  "unsubscribeReasonHardToUse": "使い方がわかりにくかった",
-  "@unsubscribeReasonHardToUse": {
-    "description": "自動更新を止めた理由の選択肢です。句点・ピリオドを付けません。"
-  },
   "unsubscribeReasonUseLess": "アプリを使う機会が減った",
   "@unsubscribeReasonUseLess": {
     "description": "自動更新を止めた理由の選択肢です。アプリ自体を使うことが減ったことを表します。句点・ピリオドを付けません。"
@@ -3059,20 +3027,48 @@
   "@unsubscribeSurveyGuidanceGeneral": {
     "description": "自動更新を止めた理由を選んだ後に出す、プレミアムを続けると使える機能の説明です。不安をあおらず、事実だけを伝えます。"
   },
-  "unsubscribeSurveyGuidanceNotUsing": "クイックレコードを使うと、アプリを開かずに通知から服用を記録できます。",
-  "@unsubscribeSurveyGuidanceNotUsing": {
-    "description": "自動更新を止めた理由に「プレミアムの機能をあまり使わなかった」を選んだ人に出す、機能の説明です。クイックレコードは quickRecord と同じ訳語にします。"
-  },
-  "unsubscribeSurveyGuidanceMissingFeature": "リマインダー通知の文言の変更や、ピルシートの日付表示もプレミアムで使えます。",
-  "@unsubscribeSurveyGuidanceMissingFeature": {
-    "description": "自動更新を止めた理由に「ほしい機能がなかった」を選んだ人に出す、機能の説明です。"
-  },
-  "unsubscribeSurveyGuidanceHardToUse": "ピルシートグループの自動追加をオンにすると、今のシートが終わった後に新しいシートが自動で追加されます。",
-  "@unsubscribeSurveyGuidanceHardToUse": {
-    "description": "自動更新を止めた理由に「使い方がわかりにくかった」を選んだ人に出す、機能の説明です。ピルシートグループの自動追加は autoAddPillSheetGroup と同じ訳語にします。"
+  "unsubscribeSurveyGuidanceFreeIsEnough": "クイックレコードを使うと、アプリを開かずに通知から服用を記録できます。",
+  "@unsubscribeSurveyGuidanceFreeIsEnough": {
+    "description": "自動更新を止めた理由に「無料の機能で足りている」を選んだ人に出す、機能の説明です。クイックレコードは quickRecord と同じ訳語にします。"
   },
   "unsubscribeSurveyOpenManagement": "定期購入の管理画面を開く",
   "@unsubscribeSurveyOpenManagement": {
     "description": "App Store か Google Play の定期購入の管理画面を開くボタンのラベルです。原文と同程度の長さの短い語句にします。"
+  },
+  "purchaseCancelReasonUnclear": "何が使えるようになるか、よくわからなかった",
+  "@purchaseCancelReasonUnclear": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。プレミアムプランを買うと何の機能が使えるようになるかが、わからなかったことを表します。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonBrowsing": "内容を見たかっただけ・間違えて押した",
+  "@purchaseCancelReasonBrowsing": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。買うつもりは無く、内容を見るために押したか、誤って押したことを表します。2 つをまとめた 1 つの選択肢です。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonRenewal": "自動更新や解約のしかたが不安だった",
+  "@purchaseCancelReasonRenewal": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。月額・年額プランが自動で更新されることや、解約する方法に不安があったことを表します。句点・ピリオドを付けません。"
+  },
+  "surveyReasonPrice": "使える機能に対して価格が高い",
+  "@surveyReasonPrice": {
+    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢に使います。プレミアムで使える機能と比べて価格が高いと感じたことを表します。句点・ピリオドを付けません。"
+  },
+  "surveyReasonNone": "この中にはない",
+  "@surveyReasonNone": {
+    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢の最後に置きます。ほかの選択肢のどれも自分の理由に当てはまらないことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonStoppedAhead": "更新を忘れないように、先に止めておいた",
+  "@unsubscribeReasonStoppedAhead": {
+    "description": "自動更新を止めた理由の選択肢です。続けるかどうかはまだ決めていないが、自動で更新されて料金がかかるのを避けるため、早めに自動更新を止めたことを表します。更新を続けたいという意味ではありません。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonFreeIsEnough": "無料の機能で足りている",
+  "@unsubscribeReasonFreeIsEnough": {
+    "description": "自動更新を止めた理由の選択肢です。プレミアムの機能を使わなくても、無料の機能だけで十分なことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonTrouble": "使いにくい所や不具合があった",
+  "@unsubscribeReasonTrouble": {
+    "description": "自動更新を止めた理由の選択肢です。アプリに使いにくい所や、正しく動かない所があったことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeSurveyGuidanceTrouble": "使いにくい所や不具合を、お問い合わせからお知らせください。",
+  "@unsubscribeSurveyGuidanceTrouble": {
+    "description": "自動更新を止めた理由に「使いにくい所や不具合があった」を選んだ人に出す案内です。この下にお問い合わせの画面を開くボタン (contactUs) を表示します。お問い合わせは contactUs と同じ訳語にします。"
   }
 }

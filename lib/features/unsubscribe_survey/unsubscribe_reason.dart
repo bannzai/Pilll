@@ -2,41 +2,45 @@ import 'package:pilll/features/localizations/l.dart';
 
 /// 自動更新を止めた理由の選択肢
 ///
+/// どれが 1 番多くても次にする作業が決まる選択肢だけを置く (対応は `documents/DIRECTION.md` の 2026-12-31 の行)。
 /// 健康に関わる内容が分析のデータに入らないよう、固定の選択肢だけにして自由入力は持たない。
 enum UnsubscribeReason {
-  price,
-  notUsing,
-  missingFeature,
-  hardToUse,
+  stoppedAhead,
+  freeIsEnough,
+  trouble,
   useLess,
-  other;
+  price,
+  none;
 
   /// Firebase Analytics の reason パラメータに送る値。
   /// enum 名の rename・Dart の難読化で集計が途切れないよう、明示的に列挙する。
   String get value => switch (this) {
-        UnsubscribeReason.price => 'price',
-        UnsubscribeReason.notUsing => 'not_using',
-        UnsubscribeReason.missingFeature => 'missing_feature',
-        UnsubscribeReason.hardToUse => 'hard_to_use',
+        UnsubscribeReason.stoppedAhead => 'stopped_ahead',
+        UnsubscribeReason.freeIsEnough => 'free_is_enough',
+        UnsubscribeReason.trouble => 'trouble',
         UnsubscribeReason.useLess => 'use_less',
-        UnsubscribeReason.other => 'other',
+        UnsubscribeReason.price => 'price',
+        UnsubscribeReason.none => 'none',
       };
 
   /// 画面に出す選択肢の文
   String get label => switch (this) {
-        UnsubscribeReason.price => L.surveyReasonPrice,
-        UnsubscribeReason.notUsing => L.unsubscribeReasonNotUsing,
-        UnsubscribeReason.missingFeature => L.unsubscribeReasonMissingFeature,
-        UnsubscribeReason.hardToUse => L.unsubscribeReasonHardToUse,
+        UnsubscribeReason.stoppedAhead => L.unsubscribeReasonStoppedAhead,
+        UnsubscribeReason.freeIsEnough => L.unsubscribeReasonFreeIsEnough,
+        UnsubscribeReason.trouble => L.unsubscribeReasonTrouble,
         UnsubscribeReason.useLess => L.unsubscribeReasonUseLess,
-        UnsubscribeReason.other => L.others,
+        UnsubscribeReason.price => L.surveyReasonPrice,
+        UnsubscribeReason.none => L.surveyReasonNone,
       };
 
-  /// 理由を選んだ後に出す、プレミアムを続けると使える機能の説明
+  /// 理由を選んだ後に出す案内。[trouble] はお問い合わせの案内、ほかはプレミアムを続けると使える機能の説明
   String get guidance => switch (this) {
-        UnsubscribeReason.notUsing => L.unsubscribeSurveyGuidanceNotUsing,
-        UnsubscribeReason.missingFeature => L.unsubscribeSurveyGuidanceMissingFeature,
-        UnsubscribeReason.hardToUse => L.unsubscribeSurveyGuidanceHardToUse,
-        UnsubscribeReason.price || UnsubscribeReason.useLess || UnsubscribeReason.other => L.unsubscribeSurveyGuidanceGeneral,
+        UnsubscribeReason.freeIsEnough => L.unsubscribeSurveyGuidanceFreeIsEnough,
+        UnsubscribeReason.trouble => L.unsubscribeSurveyGuidanceTrouble,
+        UnsubscribeReason.stoppedAhead ||
+        UnsubscribeReason.useLess ||
+        UnsubscribeReason.price ||
+        UnsubscribeReason.none =>
+          L.unsubscribeSurveyGuidanceGeneral,
       };
 }

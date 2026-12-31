@@ -79,7 +79,7 @@ void main() {
   });
 
   group('#PurchaseCancelSurveySheet', () {
-    testWidgets('最初は理由の選択肢をすべて出し、プランの案内は出さない', (tester) async {
+    testWidgets('月額プランを取り消した時は、最初に理由の選択肢をすべて出し、プランの案内は出さない', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -96,6 +96,23 @@ void main() {
       expect(find.byType(AppOutlinedButton), findsNWidgets(PurchaseCancelReason.values.length));
       expect(find.byType(PurchaseCancelSuggestedPlan), findsNothing);
       expect(find.byType(TextField), findsNothing);
+    });
+
+    testWidgets('買い切りを取り消した時は、自動更新や解約の不安の選択肢だけを出さない', (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: PurchaseCancelSurveySheet(
+              cancelledPackage: lifetimePackage,
+              suggestedPackage: null,
+              source: PaywallSource.appLaunch,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text(PurchaseCancelReason.renewal.label), findsNothing);
+      expect(find.byType(AppOutlinedButton), findsNWidgets(PurchaseCancelReason.values.length - 1));
     });
 
     /// 価格を理由にする選択肢 (PurchaseCancelReason.price)を押した時の処理を呼び、選んだ後の状態にする
