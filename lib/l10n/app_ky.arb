@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Жазылууну башкарууну ачыңыз",
   "purchaseCancelReasonUnclear": "Кайсы мүмкүнчүлүктөрдү колдоно аларым түшүнүксүз болду",
   "purchaseCancelReasonBrowsing": "Жөн гана чоо-жайын көргүм келген / жаңылыш басып алдым",
-  "purchaseCancelReasonRenewal": "Автоматтык узартуу жана жазылууну кантип токтотуу керектиги тынчсыздандырды"
+  "purchaseCancelReasonRenewal": "Автоматтык узартуу жана жазылууну кантип токтотуу керектиги тынчсыздандырды",
+  "surveyReasonPrice": "Жеткиликтүү мүмкүнчүлүктөрүнө салыштырмалуу баасы жогору"
 }

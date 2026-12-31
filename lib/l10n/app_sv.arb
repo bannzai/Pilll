@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Öppna prenumerationshantering",
   "purchaseCancelReasonUnclear": "Det var oklart vilka funktioner jag skulle få tillgång till",
   "purchaseCancelReasonBrowsing": "Ville bara se detaljerna / tryckte av misstag",
-  "purchaseCancelReasonRenewal": "Jag var osäker på automatisk förnyelse och hur jag säger upp prenumerationen"
+  "purchaseCancelReasonRenewal": "Jag var osäker på automatisk förnyelse och hur jag säger upp prenumerationen",
+  "surveyReasonPrice": "Priset är högt i förhållande till funktionerna som ingår"
 }

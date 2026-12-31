@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Ireki harpidetzaren kudeaketa",
   "purchaseCancelReasonUnclear": "Ez nuen argi zer funtzio erabili ahal izango nituen",
   "purchaseCancelReasonBrowsing": "Xehetasunak ikusi besterik ez nuen nahi / nahi gabe sakatu nuen",
-  "purchaseCancelReasonRenewal": "Kezkatzen ninduten berritze automatikoak eta harpidetza nola utzi"
+  "purchaseCancelReasonRenewal": "Kezkatzen ninduten berritze automatikoak eta harpidetza nola utzi",
+  "surveyReasonPrice": "Prezioa altua da erabilgarri dauden funtzioetarako"
 }

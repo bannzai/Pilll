@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "باز کردن مدیریت اشتراک",
   "purchaseCancelReasonUnclear": "برایم روشن نبود به چه امکاناتی دسترسی پیدا می‌کنم",
   "purchaseCancelReasonBrowsing": "فقط می‌خواستم جزئیات را ببینم / اشتباهی لمس کردم",
-  "purchaseCancelReasonRenewal": "درباره تمدید خودکار و روش لغو اشتراک نگران بودم"
+  "purchaseCancelReasonRenewal": "درباره تمدید خودکار و روش لغو اشتراک نگران بودم",
+  "surveyReasonPrice": "قیمت نسبت به امکانات موجود بالاست"
 }

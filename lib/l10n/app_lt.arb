@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Atidarykite prenumeratos valdymą",
   "purchaseCancelReasonUnclear": "Nebuvo aišku, kokiomis funkcijomis galėsiu naudotis",
   "purchaseCancelReasonBrowsing": "Tik norėjau peržiūrėti išsamią informaciją / paspaudžiau netyčia",
-  "purchaseCancelReasonRenewal": "Nerimą kėlė automatinis pratęsimas ir tai, kaip atšaukti prenumeratą"
+  "purchaseCancelReasonRenewal": "Nerimą kėlė automatinis pratęsimas ir tai, kaip atšaukti prenumeratą",
+  "surveyReasonPrice": "Kaina didelė, palyginti su prieinamomis funkcijomis"
 }

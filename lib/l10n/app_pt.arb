@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Abrir gerenciamento da assinatura",
   "purchaseCancelReasonUnclear": "Não ficou claro quais recursos eu poderia usar",
   "purchaseCancelReasonBrowsing": "Só queria ver os detalhes / toquei sem querer",
-  "purchaseCancelReasonRenewal": "Eu tinha dúvidas sobre a renovação automática e como cancelar a assinatura"
+  "purchaseCancelReasonRenewal": "Eu tinha dúvidas sobre a renovação automática e como cancelar a assinatura",
+  "surveyReasonPrice": "O preço é alto para os recursos disponíveis"
 }

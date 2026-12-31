@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Apri la gestione dell’abbonamento",
   "purchaseCancelReasonUnclear": "Non mi era chiaro quali funzioni avrei potuto usare",
   "purchaseCancelReasonBrowsing": "Volevo solo vedere i dettagli / ho toccato per errore",
-  "purchaseCancelReasonRenewal": "Mi preoccupavano il rinnovo automatico e come annullare l’abbonamento"
+  "purchaseCancelReasonRenewal": "Mi preoccupavano il rinnovo automatico e come annullare l’abbonamento",
+  "surveyReasonPrice": "Il prezzo è alto rispetto alle funzioni disponibili"
 }

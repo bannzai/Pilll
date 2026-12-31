@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Otvorte správu predplatného",
   "purchaseCancelReasonUnclear": "Nebolo jasné, ktoré funkcie budem môcť používať",
   "purchaseCancelReasonBrowsing": "Chcela som si len pozrieť podrobnosti / klepla som omylom",
-  "purchaseCancelReasonRenewal": "Znepokojovalo ma automatické obnovenie a spôsob zrušenia predplatného"
+  "purchaseCancelReasonRenewal": "Znepokojovalo ma automatické obnovenie a spôsob zrušenia predplatného",
+  "surveyReasonPrice": "Cena je vzhľadom na dostupné funkcie vysoká"
 }

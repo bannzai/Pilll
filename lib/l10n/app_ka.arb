@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "გამოწერის მართვის გახსნა",
   "purchaseCancelReasonUnclear": "გაურკვეველი იყო, რომელი ფუნქციებით შევძლებდი სარგებლობას",
   "purchaseCancelReasonBrowsing": "მხოლოდ დეტალების ნახვა მინდოდა / შეცდომით დავაჭირე",
-  "purchaseCancelReasonRenewal": "ავტომატური განახლება და გამოწერის გაუქმების გზა მაწუხებდა"
+  "purchaseCancelReasonRenewal": "ავტომატური განახლება და გამოწერის გაუქმების გზა მაწუხებდა",
+  "surveyReasonPrice": "ფასი მაღალია ხელმისაწვდომ ფუნქციებთან შედარებით"
 }

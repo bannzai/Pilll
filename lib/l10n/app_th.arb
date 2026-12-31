@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "เปิดหน้าจัดการการสมัครสมาชิก",
   "purchaseCancelReasonUnclear": "ยังไม่ค่อยชัดเจนว่าจะใช้ฟีเจอร์อะไรได้บ้าง",
   "purchaseCancelReasonBrowsing": "แค่อยากดูรายละเอียด / กดผิดค่ะ",
-  "purchaseCancelReasonRenewal": "กังวลเรื่องการต่ออายุอัตโนมัติและวิธียกเลิกการสมัครสมาชิก"
+  "purchaseCancelReasonRenewal": "กังวลเรื่องการต่ออายุอัตโนมัติและวิธียกเลิกการสมัครสมาชิก",
+  "surveyReasonPrice": "ราคาสูงเมื่อเทียบกับฟีเจอร์ที่ใช้ได้"
 }

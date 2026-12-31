@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Адкрыць кіраванне падпіскай",
   "purchaseCancelReasonUnclear": "Было незразумела, якія функцыі стануць даступныя",
   "purchaseCancelReasonBrowsing": "Хацелася толькі паглядзець падрабязнасці / націснулі выпадкова",
-  "purchaseCancelReasonRenewal": "Мяне непакоілі аўтаматычнае падаўжэнне і тое, як скасаваць падпіску"
+  "purchaseCancelReasonRenewal": "Мяне непакоілі аўтаматычнае падаўжэнне і тое, як скасаваць падпіску",
+  "surveyReasonPrice": "Кошт высокі ў параўнанні з даступнымі магчымасцямі"
 }

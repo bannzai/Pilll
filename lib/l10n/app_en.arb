@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Manage subscription",
   "purchaseCancelReasonUnclear": "I wasn't sure which features I'd get",
   "purchaseCancelReasonBrowsing": "Just wanted to see the details / tapped by mistake",
-  "purchaseCancelReasonRenewal": "I was unsure about auto-renewal and how to cancel"
+  "purchaseCancelReasonRenewal": "I was unsure about auto-renewal and how to cancel",
+  "surveyReasonPrice": "Too expensive for the features available"
 }

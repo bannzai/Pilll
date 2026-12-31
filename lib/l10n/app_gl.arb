@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Abrir a xestión da subscrición",
   "purchaseCancelReasonUnclear": "Non tiña claro que funcións podería usar",
   "purchaseCancelReasonBrowsing": "Só quería ver os detalles / toquei por erro",
-  "purchaseCancelReasonRenewal": "Preocupábanme a renovación automática e como cancelar a subscrición"
+  "purchaseCancelReasonRenewal": "Preocupábanme a renovación automática e como cancelar a subscrición",
+  "surveyReasonPrice": "O prezo é alto para as funcións dispoñibles"
 }

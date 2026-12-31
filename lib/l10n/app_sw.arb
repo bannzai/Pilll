@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Tafadhali fungua usimamizi wa usajili",
   "purchaseCancelReasonUnclear": "Haikuwa wazi ni vipengele vipi ningepata kutumia",
   "purchaseCancelReasonBrowsing": "Nilitaka tu kuona maelezo / niligusa kimakosa",
-  "purchaseCancelReasonRenewal": "Nilikuwa na wasiwasi kuhusu kusasishwa kiotomatiki na jinsi ya kughairi usajili"
+  "purchaseCancelReasonRenewal": "Nilikuwa na wasiwasi kuhusu kusasishwa kiotomatiki na jinsi ya kughairi usajili",
+  "surveyReasonPrice": "Bei ni kubwa ikilinganishwa na vipengele vinavyopatikana"
 }

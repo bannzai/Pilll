@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Atveriet abonementa pārvaldību",
   "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot",
   "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši",
-  "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu"
+  "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu",
+  "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām"
 }

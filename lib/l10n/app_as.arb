@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "চাবস্ক্ৰিপশ্যন পৰিচালনা খোলক",
   "purchaseCancelReasonUnclear": "কোনবোৰ সুবিধা ব্যৱহাৰ কৰিব পাৰিম সেয়া স্পষ্ট নাছিল",
   "purchaseCancelReasonBrowsing": "কেৱল সবিশেষ চাব বিচাৰিছিলোঁ / ভুলতে টিপিলোঁ",
-  "purchaseCancelReasonRenewal": "স্বয়ংক্ৰিয় নবীকৰণ আৰু সদস্যতা বাতিল কৰাৰ উপায়ক লৈ চিন্তা হৈছিল"
+  "purchaseCancelReasonRenewal": "স্বয়ংক্ৰিয় নবীকৰণ আৰু সদস্যতা বাতিল কৰাৰ উপায়ক লৈ চিন্তা হৈছিল",
+  "surveyReasonPrice": "উপলব্ধ সুবিধাৰ তুলনাত মূল্য বেছি"
 }

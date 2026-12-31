@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Отворите управљање претплатом",
   "purchaseCancelReasonUnclear": "Није ми било јасно које функције ће бити доступне",
   "purchaseCancelReasonBrowsing": "Желела сам само да видим детаље / додирнула сам грешком",
-  "purchaseCancelReasonRenewal": "Бринули су ме аутоматско обнављање и начин отказивања претплате"
+  "purchaseCancelReasonRenewal": "Бринули су ме аутоматско обнављање и начин отказивања претплате",
+  "surveyReasonPrice": "Цена је висока у односу на доступне функције"
 }

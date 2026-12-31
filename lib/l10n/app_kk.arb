@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Жазылымды басқаруды ашыңыз",
   "purchaseCancelReasonUnclear": "Қандай мүмкіндіктер қолжетімді болатыны түсініксіз болды",
   "purchaseCancelReasonBrowsing": "Тек мәліметтерін көргім келді / байқаусызда бастым",
-  "purchaseCancelReasonRenewal": "Автоматты ұзарту мен жазылымнан қалай бас тартуға болатыны алаңдатты"
+  "purchaseCancelReasonRenewal": "Автоматты ұзарту мен жазылымнан қалай бас тартуға болатыны алаңдатты",
+  "surveyReasonPrice": "Қолжетімді мүмкіндіктермен салыстырғанда бағасы жоғары"
 }

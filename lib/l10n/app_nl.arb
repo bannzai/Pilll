@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Abonnementbeheer openen",
   "purchaseCancelReasonUnclear": "Het was me niet duidelijk welke functies ik zou kunnen gebruiken",
   "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk",
-  "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg"
+  "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg",
+  "surveyReasonPrice": "De prijs is hoog voor de beschikbare functies"
 }

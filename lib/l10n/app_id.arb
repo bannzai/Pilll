@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Buka pengelolaan langganan",
   "purchaseCancelReasonUnclear": "Saya belum paham fitur apa saja yang bisa digunakan",
   "purchaseCancelReasonBrowsing": "Hanya ingin melihat detailnya / tidak sengaja mengetuk",
-  "purchaseCancelReasonRenewal": "Saya khawatir tentang perpanjangan otomatis dan cara membatalkan langganan"
+  "purchaseCancelReasonRenewal": "Saya khawatir tentang perpanjangan otomatis dan cara membatalkan langganan",
+  "surveyReasonPrice": "Harga terlalu tinggi untuk fitur yang tersedia"
 }

@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Hapni menaxhimin e abonimit",
   "purchaseCancelReasonUnclear": "Nuk ishte e qartë cilat funksione do të mund të përdorja",
   "purchaseCancelReasonBrowsing": "Doja vetëm të shihja hollësitë / e preka gabimisht",
-  "purchaseCancelReasonRenewal": "Më shqetësonin rinovimi automatik dhe mënyra e anulimit të abonimit"
+  "purchaseCancelReasonRenewal": "Më shqetësonin rinovimi automatik dhe mënyra e anulimit të abonimit",
+  "surveyReasonPrice": "Çmimi është i lartë për funksionet e disponueshme"
 }

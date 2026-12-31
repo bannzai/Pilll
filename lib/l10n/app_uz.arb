@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Obunani boshqarishni oching",
   "purchaseCancelReasonUnclear": "Qaysi imkoniyatlardan foydalana olishim aniq emas edi",
   "purchaseCancelReasonBrowsing": "Faqat tafsilotlarni koʻrmoqchi edim / adashib bosib yubordim",
-  "purchaseCancelReasonRenewal": "Avtomatik yangilanish va obunani qanday bekor qilish haqida xavotir bor edi"
+  "purchaseCancelReasonRenewal": "Avtomatik yangilanish va obunani qanday bekor qilish haqida xavotir bor edi",
+  "surveyReasonPrice": "Mavjud imkoniyatlarga nisbatan narxi yuqori"
 }

@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Agorwch reoli tanysgrifiad",
   "purchaseCancelReasonUnclear": "Doedd hi ddim yn glir pa nodweddion fyddai ar gael",
   "purchaseCancelReasonBrowsing": "Dim ond gweld y manylion oeddwn i eisiau / fe wnes i dapio arno ar gam",
-  "purchaseCancelReasonRenewal": "Roedd adnewyddu awtomatig a sut i ganslo'r tanysgrifiad yn peri pryder"
+  "purchaseCancelReasonRenewal": "Roedd adnewyddu awtomatig a sut i ganslo'r tanysgrifiad yn peri pryder",
+  "surveyReasonPrice": "Mae'r pris yn uchel o'i gymharu â'r nodweddion sydd ar gael"
 }

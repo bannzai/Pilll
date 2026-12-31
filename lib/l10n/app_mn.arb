@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Захиалгын удирдлагыг нээнэ үү",
   "purchaseCancelReasonUnclear": "Ямар боломжуудыг ашиглаж болох нь тодорхойгүй байсан",
   "purchaseCancelReasonBrowsing": "Зөвхөн дэлгэрэнгүйг нь харах гэсэн / санамсаргүй дарсан",
-  "purchaseCancelReasonRenewal": "Автоматаар сунгагдах эсэх, захиалгаа хэрхэн цуцлах талаар санаа зовж байсан"
+  "purchaseCancelReasonRenewal": "Автоматаар сунгагдах эсэх, захиалгаа хэрхэн цуцлах талаар санаа зовж байсан",
+  "surveyReasonPrice": "Ашиглах боломжтой үйлдлүүдтэй нь харьцуулахад үнэ өндөр байна"
 }

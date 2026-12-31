@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Abunəlik idarəsini açın",
   "purchaseCancelReasonUnclear": "Hansı funksiyalardan istifadə edə biləcəyim aydın deyildi",
   "purchaseCancelReasonBrowsing": "Sadəcə təfərrüatlara baxmaq istədim / səhvən toxundum",
-  "purchaseCancelReasonRenewal": "Avtomatik yenilənmə və abunəliyi necə ləğv etmək barədə narahat idim"
+  "purchaseCancelReasonRenewal": "Avtomatik yenilənmə və abunəliyi necə ləğv etmək barədə narahat idim",
+  "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir"
 }

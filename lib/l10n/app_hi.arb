@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "सदस्यता प्रबंधन खोलें",
   "purchaseCancelReasonUnclear": "यह स्पष्ट नहीं था कि कौन-सी सुविधाएँ इस्तेमाल कर पाऊँगी",
   "purchaseCancelReasonBrowsing": "सिर्फ़ विवरण देखना था / गलती से टैप हो गया",
-  "purchaseCancelReasonRenewal": "अपने-आप नवीनीकरण होने और सदस्यता रद्द करने के तरीके को लेकर चिंता थी"
+  "purchaseCancelReasonRenewal": "अपने-आप नवीनीकरण होने और सदस्यता रद्द करने के तरीके को लेकर चिंता थी",
+  "surveyReasonPrice": "उपलब्ध सुविधाओं के हिसाब से कीमत ज़्यादा है"
 }

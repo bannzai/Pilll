@@ -620,5 +620,6 @@
   "unsubscribeSurveyOpenManagement": "Ανοίξτε τη διαχείριση συνδρομής",
   "purchaseCancelReasonUnclear": "Δεν ήταν σαφές ποιες λειτουργίες θα μπορούσα να χρησιμοποιήσω",
   "purchaseCancelReasonBrowsing": "Ήθελα μόνο να δω τις λεπτομέρειες / το πάτησα κατά λάθος",
-  "purchaseCancelReasonRenewal": "Με ανησυχούσαν η αυτόματη ανανέωση και ο τρόπος ακύρωσης της συνδρομής"
+  "purchaseCancelReasonRenewal": "Με ανησυχούσαν η αυτόματη ανανέωση και ο τρόπος ακύρωσης της συνδρομής",
+  "surveyReasonPrice": "Η τιμή είναι υψηλή σε σχέση με τις διαθέσιμες λειτουργίες"
 }
