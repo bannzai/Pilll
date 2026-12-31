@@ -6,6 +6,8 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Typeface
+import android.text.TextPaint
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -92,7 +94,7 @@ class PilllAppWidget : HomeWidgetProvider() {
                 sharedPreferences.getInt(Const.pillSheetTodayPillNumber, 0)
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
-            views.setTextViewText(R.id.widget_todayPillNumber, dayNumberFormat.replace("{number}", "1"))
+            views.setTextViewText(R.id.widget_todayPillNumber, displayTodayPillNumber(context = context, format = dayNumberFormat, todayPillNumber = 1))
             if (todayPillNumberBase != 0) {
                 val diff = now.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth
                 val todayPillNumber = todayPillNumberBase + max(0, diff)
@@ -100,13 +102,14 @@ class PilllAppWidget : HomeWidgetProvider() {
                 Log.d("[DEBUG]", "pillSheetEndDisplayPillNumber: $pillSheetEndDisplayPillNumber, todayPillNumber: $todayPillNumber")
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
-                    (if (settingPillSheetAppearanceMode == "sequential") {
-                        dayNumberFormat
-                    } else {
-                        sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
-                    }).replace(
-                        "{number}",
-                        (if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber).toString()
+                    displayTodayPillNumber(
+                        context = context,
+                        format = if (settingPillSheetAppearanceMode == "sequential") {
+                            dayNumberFormat
+                        } else {
+                            sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
+                        },
+                        todayPillNumber = if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber,
                     )
                 )
             }
@@ -127,5 +130,23 @@ class PilllAppWidget : HomeWidgetProvider() {
 
         // Instruct the widget manager to update the widget
         appWidgetManager.updateAppWidget(appWidgetId, views)
+    }
+
+    /**
+     * 番号の書式 [format] の `{number}` を [todayPillNumber] に置き換えた文を返す。
+     * 訳が長い言語と大きい文字の設定では、省略記号で番号まで消えるため、番号の欄の幅に収まらない時は番号だけを返す。
+     */
+    private fun displayTodayPillNumber(context: Context, format: String, todayPillNumber: Int): String {
+        val text = format.replace("{number}", todayPillNumber.toString())
+        return if (
+            TextPaint().apply {
+                textSize = context.resources.getDimension(R.dimen.widget_today_pill_number_text_size)
+                typeface = Typeface.DEFAULT_BOLD
+            }.measureText(text) <= context.resources.getDimension(R.dimen.widget_today_pill_number_width)
+        ) {
+            text
+        } else {
+            todayPillNumber.toString()
+        }
     }
 }
