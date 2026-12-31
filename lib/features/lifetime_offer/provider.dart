@@ -119,7 +119,6 @@ final shouldShowLifetimeOfferProvider = Provider.autoDispose<bool>((ref) {
   if (ref.watch(isLifetimePurchasedProvider).valueOrNull != false) {
     return false;
   }
-  // 提示するプランのpackageが無い場合は表示しない
   if (!switch (ref.watch(isMonthly300OfferProvider)) {
     false => ref.watch(lifetimeDiscountPackageProvider) != null,
     true => ref.watch(monthlyDiscountPackageProvider) != null,
