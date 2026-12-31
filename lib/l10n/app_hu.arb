@@ -625,5 +625,6 @@
   "surveyReasonNone": "Egyik sem",
   "unsubscribeReasonStoppedAhead": "Előre kikapcsoltam az automatikus megújítást, nehogy elfelejtsem",
   "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem",
-  "unsubscribeReasonTrouble": "Az alkalmazást nehéz volt használni, vagy nem működött megfelelően"
+  "unsubscribeReasonTrouble": "Az alkalmazást nehéz volt használni, vagy nem működött megfelelően",
+  "unsubscribeSurveyGuidanceTrouble": "Ha valamit nehéz használni, vagy nem működik megfelelően, jelezd nekünk a „Kapcsolat” menüpontban."
 }

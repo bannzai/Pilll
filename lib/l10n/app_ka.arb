@@ -625,5 +625,6 @@
   "surveyReasonNone": "არცერთი ჩამოთვლილთაგან",
   "unsubscribeReasonStoppedAhead": "ავტომატური განახლება წინასწარ გამოვრთე, რომ არ დამვიწყებოდა",
   "unsubscribeReasonFreeIsEnough": "უფასო ფუნქციები ჩემთვის საკმარისია",
-  "unsubscribeReasonTrouble": "აპლიკაციის გამოყენება რთული იყო ან გამართულად არ მუშაობდა"
+  "unsubscribeReasonTrouble": "აპლიკაციის გამოყენება რთული იყო ან გამართულად არ მუშაობდა",
+  "unsubscribeSurveyGuidanceTrouble": "თუ რაიმეს გამოყენება რთულია ან გამართულად არ მუშაობს, გთხოვთ, შეგვატყობინოთ „დაგვიკავშირდით“ განყოფილებიდან."
 }

@@ -625,5 +625,6 @@
   "surveyReasonNone": "Asnjë nga këto",
   "unsubscribeReasonStoppedAhead": "E çaktivizova rinovimin automatik më herët që të mos harroja",
   "unsubscribeReasonFreeIsEnough": "Veçoritë falas më mjaftojnë",
-  "unsubscribeReasonTrouble": "Aplikacioni ishte i vështirë për t’u përdorur ose nuk punonte siç duhet"
+  "unsubscribeReasonTrouble": "Aplikacioni ishte i vështirë për t’u përdorur ose nuk punonte siç duhet",
+  "unsubscribeSurveyGuidanceTrouble": "Nëse diçka është e vështirë për t’u përdorur ose nuk funksionon siç duhet, ju lutemi na njoftoni te «Na kontaktoni»."
 }

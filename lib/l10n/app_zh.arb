@@ -625,5 +625,6 @@
   "surveyReasonNone": "以上都不符合",
   "unsubscribeReasonStoppedAhead": "怕忘记，所以提前关闭了自动续订",
   "unsubscribeReasonFreeIsEnough": "免费功能对我来说已经够用了",
-  "unsubscribeReasonTrouble": "应用不太好用或运行不正常"
+  "unsubscribeReasonTrouble": "应用不太好用或运行不正常",
+  "unsubscribeSurveyGuidanceTrouble": "如果有不好用或无法正常使用的地方，请通过“联系我们”告诉我们。"
 }

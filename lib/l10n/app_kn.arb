@@ -625,5 +625,6 @@
   "surveyReasonNone": "ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಅಲ್ಲ",
   "unsubscribeReasonStoppedAhead": "ಮರೆತುಹೋಗದಂತೆ ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣವನ್ನು ಮೊದಲೇ ನಿಲ್ಲಿಸಿದ್ದೆ",
   "unsubscribeReasonFreeIsEnough": "ಉಚಿತ ಸೌಲಭ್ಯಗಳೇ ನನಗೆ ಸಾಕು",
-  "unsubscribeReasonTrouble": "ಆ್ಯಪ್ ಬಳಸಲು ಕಷ್ಟವಾಗುತ್ತಿತ್ತು ಅಥವಾ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿರಲಿಲ್ಲ"
+  "unsubscribeReasonTrouble": "ಆ್ಯಪ್ ಬಳಸಲು ಕಷ್ಟವಾಗುತ್ತಿತ್ತು ಅಥವಾ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿರಲಿಲ್ಲ",
+  "unsubscribeSurveyGuidanceTrouble": "ಏನಾದರೂ ಬಳಸಲು ಕಷ್ಟವಾಗುತ್ತಿದ್ದರೆ ಅಥವಾ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ದಯವಿಟ್ಟು ‘ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ’ ಮೂಲಕ ನಮಗೆ ತಿಳಿಸಿ."
 }

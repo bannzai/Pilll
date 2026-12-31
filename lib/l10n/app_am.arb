@@ -625,5 +625,6 @@
   "surveyReasonNone": "ከእነዚህ አንዱም አይደለም",
   "unsubscribeReasonStoppedAhead": "እንዳልረሳ ራስ-ሰር እድሳቱን ቀድሜ አቁሜው ነበር",
   "unsubscribeReasonFreeIsEnough": "ነፃ ባህሪያት በቂ ናቸው",
-  "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም"
+  "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም",
+  "unsubscribeSurveyGuidanceTrouble": "ለመጠቀም የሚያስቸግርዎት ነገር ወይም ችግር ካለ፣ በ«አግኙን» በኩል ያሳውቁን።"
 }

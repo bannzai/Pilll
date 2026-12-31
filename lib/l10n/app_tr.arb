@@ -625,5 +625,6 @@
   "surveyReasonNone": "Bunların hiçbiri",
   "unsubscribeReasonStoppedAhead": "Unutmamak için otomatik yenilemeyi önceden kapattım",
   "unsubscribeReasonFreeIsEnough": "Ücretsiz özellikler benim için yeterli",
-  "unsubscribeReasonTrouble": "Uygulamayı kullanmak zordu veya uygulama düzgün çalışmıyordu"
+  "unsubscribeReasonTrouble": "Uygulamayı kullanmak zordu veya uygulama düzgün çalışmıyordu",
+  "unsubscribeSurveyGuidanceTrouble": "Kullanımı zor olan veya düzgün çalışmayan bir şey varsa lütfen “Bize ulaşın” üzerinden bize bildirin."
 }

@@ -625,5 +625,6 @@
   "surveyReasonNone": "له دې څخه هېڅ یو نه",
   "unsubscribeReasonStoppedAhead": "د دې لپاره چې هېر نه شي، اتومات نوي کېدل مې له مخکې بند کړل",
   "unsubscribeReasonFreeIsEnough": "وړیا ځانګړنې راته بس دي",
-  "unsubscribeReasonTrouble": "د اپ کارول ستونزمن وو یا سم کار یې نه کاوه"
+  "unsubscribeReasonTrouble": "د اپ کارول ستونزمن وو یا سم کار یې نه کاوه",
+  "unsubscribeSurveyGuidanceTrouble": "که د کومې برخې کارول ستونزمن وي یا سم کار نه کوي، مهرباني وکړئ د «له موږ سره اړیکه ونیسئ» له لارې موږ خبر کړئ."
 }

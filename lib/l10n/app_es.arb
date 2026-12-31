@@ -625,5 +625,6 @@
   "surveyReasonNone": "Ninguna de estas opciones",
   "unsubscribeReasonStoppedAhead": "Desactivé la renovación automática con tiempo para no olvidarme",
   "unsubscribeReasonFreeIsEnough": "Las funciones gratuitas me bastan",
-  "unsubscribeReasonTrouble": "La aplicación era difícil de usar o no funcionaba bien"
+  "unsubscribeReasonTrouble": "La aplicación era difícil de usar o no funcionaba bien",
+  "unsubscribeSurveyGuidanceTrouble": "Si algo te resulta difícil de usar o no funciona bien, cuéntanoslo desde «Contáctanos»."
 }

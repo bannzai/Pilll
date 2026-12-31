@@ -625,5 +625,6 @@
   "surveyReasonNone": "Սրանցից ոչ մեկը",
   "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ",
   "unsubscribeReasonFreeIsEnough": "Անվճար գործառույթներն ինձ բավարար են",
-  "unsubscribeReasonTrouble": "Հավելվածը դժվար էր օգտագործել կամ այն ճիշտ չէր աշխատում"
+  "unsubscribeReasonTrouble": "Հավելվածը դժվար էր օգտագործել կամ այն ճիշտ չէր աշխատում",
+  "unsubscribeSurveyGuidanceTrouble": "Եթե որևէ բան դժվար է օգտագործել կամ ճիշտ չի աշխատում, խնդրում ենք մեզ տեղեկացնել «Կապ մեզ հետ» բաժնի միջոցով։"
 }

@@ -625,5 +625,6 @@
   "surveyReasonNone": "Hauetako bat ere ez",
   "unsubscribeReasonStoppedAhead": "Berritze automatikoa garaiz desaktibatu nuen, ahaztu ez zekidan",
   "unsubscribeReasonFreeIsEnough": "Doako funtzioak nahikoa ditut",
-  "unsubscribeReasonTrouble": "Aplikazioa erabiltzea zaila zen edo ez zuen behar bezala funtzionatzen"
+  "unsubscribeReasonTrouble": "Aplikazioa erabiltzea zaila zen edo ez zuen behar bezala funtzionatzen",
+  "unsubscribeSurveyGuidanceTrouble": "Zerbait erabiltzea zaila bazaizu edo behar bezala ez badabil, jakinarazi iezaguzu «Jarri gurekin harremanetan» atalaren bidez."
 }

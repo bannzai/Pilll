@@ -625,5 +625,6 @@
   "surveyReasonNone": "None of these",
   "unsubscribeReasonStoppedAhead": "Turned off auto-renewal early so I wouldn't forget",
   "unsubscribeReasonFreeIsEnough": "The free features are enough for me",
-  "unsubscribeReasonTrouble": "The app was hard to use or didn’t work properly"
+  "unsubscribeReasonTrouble": "The app was hard to use or didn’t work properly",
+  "unsubscribeSurveyGuidanceTrouble": "If something is hard to use or isn’t working properly, please let us know through Contact us."
 }

@@ -625,5 +625,6 @@
   "surveyReasonNone": "Žiadna z týchto možností",
   "unsubscribeReasonStoppedAhead": "Automatické obnovenie som vypla vopred, aby som na to nezabudla",
   "unsubscribeReasonFreeIsEnough": "Bezplatné funkcie mi stačia",
-  "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne"
+  "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne",
+  "unsubscribeSurveyGuidanceTrouble": "Ak sa vám niečo ťažko používa alebo nefunguje správne, dajte nám, prosím, vedieť cez „Kontaktujte nás“."
 }

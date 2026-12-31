@@ -625,5 +625,6 @@
   "surveyReasonNone": "Ніводны з гэтых варыянтаў",
   "unsubscribeReasonStoppedAhead": "Загадзя адключылі аўтаматычнае падаўжэнне, каб не забыцца",
   "unsubscribeReasonFreeIsEnough": "Мне дастаткова бясплатных функцый",
-  "unsubscribeReasonTrouble": "Праграмай было нязручна карыстацца або яна працавала няправільна"
+  "unsubscribeReasonTrouble": "Праграмай было нязручна карыстацца або яна працавала няправільна",
+  "unsubscribeSurveyGuidanceTrouble": "Калі нешта нязручна ў выкарыстанні або працуе няправільна, паведаміце нам праз «Звязацца з намі»."
 }

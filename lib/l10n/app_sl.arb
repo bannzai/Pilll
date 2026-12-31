@@ -625,5 +625,6 @@
   "surveyReasonNone": "Nobena od teh možnosti",
   "unsubscribeReasonStoppedAhead": "Samodejno podaljšanje sem izklopila vnaprej, da ne bi pozabila",
   "unsubscribeReasonFreeIsEnough": "Brezplačne funkcije mi zadostujejo",
-  "unsubscribeReasonTrouble": "Aplikacijo je bilo težko uporabljati ali ni delovala pravilno"
+  "unsubscribeReasonTrouble": "Aplikacijo je bilo težko uporabljati ali ni delovala pravilno",
+  "unsubscribeSurveyGuidanceTrouble": "Če je kaj težko uporabljati ali ne deluje pravilno, nam to sporočite prek možnosti »Stik z nami«."
 }

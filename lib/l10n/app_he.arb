@@ -625,5 +625,6 @@
   "surveyReasonNone": "אף אחת מהאפשרויות האלה",
   "unsubscribeReasonStoppedAhead": "כיביתי את החידוש האוטומטי מראש כדי שלא אשכח",
   "unsubscribeReasonFreeIsEnough": "התכונות החינמיות מספיקות לי",
-  "unsubscribeReasonTrouble": "האפליקציה הייתה קשה לשימוש או שלא פעלה כראוי"
+  "unsubscribeReasonTrouble": "האפליקציה הייתה קשה לשימוש או שלא פעלה כראוי",
+  "unsubscribeSurveyGuidanceTrouble": "אם משהו קשה לשימוש או לא פועל כראוי, אפשר לעדכן אותנו דרך ״יצירת קשר״."
 }

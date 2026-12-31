@@ -625,5 +625,6 @@
   "surveyReasonNone": "Ништа од наведеног",
   "unsubscribeReasonStoppedAhead": "Искључили сте аутоматско обнављање раније да не бисте заборавили",
   "unsubscribeReasonFreeIsEnough": "Бесплатне функције су ми довољне",
-  "unsubscribeReasonTrouble": "Апликација је била тешка за коришћење или није радила како треба"
+  "unsubscribeReasonTrouble": "Апликација је била тешка за коришћење или није радила како треба",
+  "unsubscribeSurveyGuidanceTrouble": "Ако Вам је нешто тешко за коришћење или не ради како треба, можете нам јавити преко опције „Контактирајте нас“."
 }

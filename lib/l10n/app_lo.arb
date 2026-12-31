@@ -625,5 +625,6 @@
   "surveyReasonNone": "ບໍ່ມີຂໍ້ໃດໃນນີ້",
   "unsubscribeReasonStoppedAhead": "ປິດການຕໍ່ອາຍຸອັດຕະໂນມັດໄວ້ກ່ອນ ເພື່ອບໍ່ໃຫ້ລືມ",
   "unsubscribeReasonFreeIsEnough": "ຄຸນສົມບັດຟຣີກໍພຽງພໍສຳລັບຂ້ອຍ",
-  "unsubscribeReasonTrouble": "ແອັບໃຊ້ຍາກ ຫຼືເຮັດວຽກບໍ່ຖືກຕ້ອງ"
+  "unsubscribeReasonTrouble": "ແອັບໃຊ້ຍາກ ຫຼືເຮັດວຽກບໍ່ຖືກຕ້ອງ",
+  "unsubscribeSurveyGuidanceTrouble": "ຖ້າມີສ່ວນໃດໃຊ້ງານຍາກ ຫຼື ເຮັດວຽກບໍ່ຖືກຕ້ອງ ກະລຸນາແຈ້ງໃຫ້ພວກເຮົາຮູ້ຜ່ານ «ຕິດຕໍ່ພວກເຮົາ»."
 }

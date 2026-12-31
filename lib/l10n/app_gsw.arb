@@ -625,5 +625,6 @@
   "surveyReasonNone": "Keis vo dene",
   "unsubscribeReasonStoppedAhead": "Ich ha d’automatischi Verlängerig früeh gnueg abgstellt, demit ich’s nöd vergiss",
   "unsubscribeReasonFreeIsEnough": "D Gratisfunktione länged mer",
-  "unsubscribeReasonTrouble": "D App isch müehsam zum Brüche gsi oder hät nöd rächt funktioniert"
+  "unsubscribeReasonTrouble": "D App isch müehsam zum Brüche gsi oder hät nöd rächt funktioniert",
+  "unsubscribeSurveyGuidanceTrouble": "Wänn öppis müehsam zum Brüche isch oder nöd rächt funktioniert, chasch es eus über «Kontakt» mitteile."
 }

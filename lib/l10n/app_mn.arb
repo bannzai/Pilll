@@ -625,5 +625,6 @@
   "surveyReasonNone": "Эдгээрийн аль нь ч биш",
   "unsubscribeReasonStoppedAhead": "Мартахгүйн тулд автоматаар сунгахыг урьдчилан зогсоосон",
   "unsubscribeReasonFreeIsEnough": "Үнэгүй боломжууд надад хангалттай",
-  "unsubscribeReasonTrouble": "Аппыг ашиглахад хүндрэлтэй байсан эсвэл зөв ажиллаагүй"
+  "unsubscribeReasonTrouble": "Аппыг ашиглахад хүндрэлтэй байсан эсвэл зөв ажиллаагүй",
+  "unsubscribeSurveyGuidanceTrouble": "Ямар нэг зүйлийг ашиглахад хүндрэлтэй эсвэл зөв ажиллахгүй байвал «Бидэнтэй холбогдох» хэсгээр бидэнд мэдэгдэнэ үү."
 }

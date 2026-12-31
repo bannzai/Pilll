@@ -625,5 +625,6 @@
   "surveyReasonNone": "ไม่มีข้อใดตรงกับเหตุผลของฉัน",
   "unsubscribeReasonStoppedAhead": "ปิดการต่ออายุอัตโนมัติไว้ก่อน เพื่อไม่ให้ลืมค่ะ",
   "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว",
-  "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง"
+  "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง",
+  "unsubscribeSurveyGuidanceTrouble": "หากมีส่วนที่ใช้งานยากหรือทำงานผิดปกติ โปรดแจ้งให้เราทราบผ่าน «ติดต่อเรา» ค่ะ"
 }

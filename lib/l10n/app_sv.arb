@@ -625,5 +625,6 @@
   "surveyReasonNone": "Inget av dessa",
   "unsubscribeReasonStoppedAhead": "Jag stängde av automatisk förnyelse i god tid så att jag inte skulle glömma",
   "unsubscribeReasonFreeIsEnough": "De kostnadsfria funktionerna räcker för mig",
-  "unsubscribeReasonTrouble": "Appen var svår att använda eller fungerade inte som den skulle"
+  "unsubscribeReasonTrouble": "Appen var svår att använda eller fungerade inte som den skulle",
+  "unsubscribeSurveyGuidanceTrouble": "Om något är svårt att använda eller inte fungerar som det ska kan du meddela oss via ”Kontakta oss”."
 }

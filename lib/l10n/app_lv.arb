@@ -625,5 +625,6 @@
   "surveyReasonNone": "Neviens no šiem variantiem",
   "unsubscribeReasonStoppedAhead": "Laikus izslēdzu automātisko atjaunošanu, lai neaizmirstu",
   "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek",
-  "unsubscribeReasonTrouble": "Lietotni bija grūti lietot vai tā nedarbojās pareizi"
+  "unsubscribeReasonTrouble": "Lietotni bija grūti lietot vai tā nedarbojās pareizi",
+  "unsubscribeSurveyGuidanceTrouble": "Ja kaut ko ir grūti lietot vai tas nedarbojas pareizi, lūdzu, ziņojiet mums sadaļā „Sazinieties ar mums“."
 }

@@ -625,5 +625,6 @@
   "surveyReasonNone": "వీటిలో ఏదీ కాదు",
   "unsubscribeReasonStoppedAhead": "మర్చిపోకుండా ఉండేందుకు ఆటోమేటిక్ పునరుద్ధరణను ముందుగానే ఆపేశాను",
   "unsubscribeReasonFreeIsEnough": "ఉచిత ఫీచర్లే నాకు సరిపోతాయి",
-  "unsubscribeReasonTrouble": "యాప్ ఉపయోగించడం కష్టంగా ఉంది లేదా సరిగ్గా పనిచేయలేదు"
+  "unsubscribeReasonTrouble": "యాప్ ఉపయోగించడం కష్టంగా ఉంది లేదా సరిగ్గా పనిచేయలేదు",
+  "unsubscribeSurveyGuidanceTrouble": "ఏదైనా ఉపయోగించడం కష్టంగా ఉన్నా లేదా సరిగ్గా పనిచేయకపోయినా, దయచేసి ‘మమ్మల్ని సంప్రదించండి’ ద్వారా మాకు తెలియజేయండి."
 }
