@@ -110,5 +110,28 @@ void main() {
       expect(tester.getRect(find.byType(MonthlyPurchaseButton)).left, moreOrLessEquals(22));
       expect(tester.getRect(find.byType(AnnualPurchaseButton)).right, moreOrLessEquals(402 - 22));
     });
+
+    testWidgets('画面の幅が行の自然な幅と同じ場合は縮まず、1 狭い場合は左右に余白が付いて縮む', (tester) async {
+      await pumpPurchaseButtons(tester, locale: const Locale('ja'), width: 402, offeringType: OfferingType.premium);
+      final naturalWidth = tester.getRect(find.byType(AnnualPurchaseButton)).right - tester.getRect(find.byType(MonthlyPurchaseButton)).left;
+
+      await pumpPurchaseButtons(tester, locale: const Locale('ja'), width: naturalWidth, offeringType: OfferingType.premium);
+      expect(tester.getRect(find.byType(MonthlyPurchaseButton)).left, moreOrLessEquals(0));
+      expect(tester.getRect(find.byType(AnnualPurchaseButton)).right, moreOrLessEquals(naturalWidth));
+
+      await pumpPurchaseButtons(tester, locale: const Locale('ja'), width: naturalWidth - 1, offeringType: OfferingType.premium);
+      expect(tester.getRect(find.byType(MonthlyPurchaseButton)).left, moreOrLessEquals(22));
+      expect(tester.getRect(find.byType(AnnualPurchaseButton)).right, moreOrLessEquals(naturalWidth - 1 - 22));
+    });
+
+    // 縮まない ja と縮む kk
+    for (final lang in ['ja', 'kk']) {
+      testWidgets('表示言語が $lang の場合、配置の前に見積もる大きさが実際の大きさと一致する', (tester) async {
+        await pumpPurchaseButtons(tester, locale: Locale(lang), width: 402, offeringType: OfferingType.premium);
+
+        final renderBox = tester.renderObject<RenderBox>(find.byWidgetPredicate((widget) => widget.runtimeType.toString() == '_MarginWhenShrunk'));
+        expect(renderBox.getDryLayout(renderBox.constraints), renderBox.size);
+      });
+    }
   });
 }
