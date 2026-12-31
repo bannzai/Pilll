@@ -4,9 +4,6 @@
 <dict>
 	<key>AppGroupKey</key>
 	<string>$(APP_GROUP_KEY)</string>
-	<!-- Localizable.xcstrings に無い言語の端末では en を出す (アプリの画面の appSupportedLocales と同じ) -->
-	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
 	<key>NSExtension</key>
 	<dict>
 		<key>NSExtensionPointIdentifier</key>
