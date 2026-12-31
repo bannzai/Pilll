@@ -41,11 +41,12 @@ scripts/grant_lifetime_offer.sh <本番の project ID> <Firebase Auth の uid> 2
 - 期限を過ぎると通常の周期の表示条件に戻る。バーは自動で消える（通常のオファーの表示期間内の利用者には、通常のオファーのバーに切り替わり、その時から通常の表示期限が始まる）。付与の期限内に開いていたオファー画面は、購入ボタンが無効になり「このオファーは終了しました」を表示する
 - 付与の期限内でも、Remote Config の `lifetimeOfferEnabled` が無効・買い切り購入済み・Discount offering の lifetime package が無い（Android）時は出ない
 - 付与の期限内は、非プレミアムの利用者には、記録画面のお知らせバーで、トライアル中もトライアル後も、トライアルの案内（`PremiumTrialLimitAnnouncementBar` など）・トライアル終了後の割引の期限表示（`DiscountPriceDeadline`）・ピルシート終了（`EndedPillSheet`）・純広告（`PilllAdsAnnouncementBar`）より先に出す（owner の決定: https://github.com/bannzai/Pilll/issues/2259#issuecomment-7894973784 ）。起動時の自動モーダルは出さないため、ほかのバーに隠れると利用者がオファー画面に進めない
-- 起動時自動モーダルは出ない（その周期の表示済みフラグを消費しないため）。利用者にはお知らせバーから開いてもらう
-- 同じ利用者に期限の差が2時間以内の付与を重ねても、RevenueCat は重複として無視する。期限を延ばす時は2時間より後の期限で実行し直す
-- 早く終える時は `rc customers revoke <uid> LifetimeOffer --project-id <本番の project ID>` で付与を取り消す
-- 付与のたびに RevenueCat の webhook が `NON_RENEWING_PURCHASE`（store は PROMOTIONAL）を送り、PilllBackend の webhookRevenueCatEvent がエラーログを1件出す。isPremium は変わらない
-- アプリは付与の期限を RevenueCat の CustomerInfo から読むため、起動中のアプリに反映されるのは CustomerInfo を取り直した時（次回起動など）
+- 起動時自動モーダルは出ない（その周期の表示済みフラグを消費しないため）。起動中に付与の期限を過ぎた時も、開いているオファー画面に重ならないよう、その起動では出さない。利用者にはお知らせバーから開いてもらう
+- 同じ利用者に期限の差が2時間以内の付与を重ねても、RevenueCat は重複として無視する（出典: https://www.revenuecat.com/docs/api-v2 の grant_entitlement）。期限を延ばす時は2時間より後の期限で実行し直す
+- 早く終える時は `rc customers revoke <uid> LifetimeOffer --project-id <本番の project ID>` で付与を取り消す（コマンドの出典: https://www.revenuecat.com/docs/tools/cli/commands ）。有効な付与がすべて直ちに消える（出典: https://www.revenuecat.com/docs/dashboard-and-metrics/customer-profile の「Revoking removes all active promotional grants for that entitlement immediately」）。このコマンドの実行は未検証のため、実行後に RevenueCat の画面で付与が消えたことを確かめる
+- 取り消すと、RevenueCat は webhook で `CANCELLATION` を送る（出典: 同じページの Event Types の「Had their granted Entitlement removed」。受信は未計測）。PilllBackend の webhookRevenueCatEvent は、付与の取り消しかどうかを見分けずに、利用者へ「サブスクリプションがキャンセルされました」のプッシュ通知を送る（https://github.com/bannzai/PilllBackend/blob/1429aa8dab96a1b23e16423890a61a077c91d43e/functions/src/functions/webhookRevenueCatEvent/function.ts#L174 ）。通知を避けたい時は、取り消さずに期限が過ぎるのを待つ
+- 付与のたびに RevenueCat の webhook が `NON_RENEWING_PURCHASE`（store は PROMOTIONAL）を送り、PilllBackend の webhookRevenueCatEvent がエラーログ「unexpected events for NON_RENEWING_PURCHASE」を1件出す（https://github.com/bannzai/PilllBackend/blob/1429aa8dab96a1b23e16423890a61a077c91d43e/functions/src/functions/webhookRevenueCatEvent/function.ts#L129 ）。isPremium は Premium entitlement が有効かどうかだけで決まり、LifetimeOffer の付与では変わらない（https://github.com/bannzai/PilllBackend/blob/1429aa8dab96a1b23e16423890a61a077c91d43e/functions/src/functions/syncRevenueCat/syncRevenueCat.ts ）。イベントの種類と store は、2026-12-16〜30 の Pilll-dev の webhook の受信ログで確かめた
+- 付与と取り消しは、起動中のアプリにすぐには反映されず、直後の1回目の起動でも反映されないことがある。アプリは付与の期限を `Purchases.getCustomerInfo()` で読み、SDK は端末にキャッシュがあれば古くてもそれを返して裏で取り直すため（出典: https://www.revenuecat.com/docs/test-and-launch/debugging/caching の `cachedOrFetched (default)`、https://github.com/RevenueCat/purchases-ios/blob/5.85.0/Sources/Identity/CustomerInfoManager.swift#L158 ）。利用者には「アプリを開いて少し待ち、終了してからもう一度開いてください」と案内する
 
 ## 開発者オプション
 
