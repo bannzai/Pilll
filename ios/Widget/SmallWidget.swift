@@ -50,8 +50,9 @@ struct SmallWidget: WidgetView {
                     .foregroundColor(.mainText)
                     .font(.system(size: 12))
                     .fontWeight(.medium)
-                    .lineLimit(1)
-                    // 長い訳を 1 行に収めるため縮める。0.6 は約 7pt になり、読める下限として選んだ
+                    // 1 行に収まらない長い訳 (kk・ta 等) を「…」で切らずに出す
+                    .lineLimit(2)
+                    // 2 行にした訳を番号と合わせて高さ 40 に収めるため縮める。0.6 は約 7pt になり、読める下限として選んだ
                     .minimumScaleFactor(0.6)
                 }
               }
