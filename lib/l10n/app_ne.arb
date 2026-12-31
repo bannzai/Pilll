@@ -624,5 +624,6 @@
   "surveyReasonPrice": "उपलब्ध सुविधाहरूको तुलनामा मूल्य बढी छ",
   "surveyReasonNone": "यीमध्ये कुनै पनि होइन",
   "unsubscribeReasonStoppedAhead": "नबिर्सियोस् भनेर स्वतः नवीकरण पहिले नै बन्द गरेको थिएँ",
-  "unsubscribeReasonFreeIsEnough": "निःशुल्क सुविधाहरू नै मेरा लागि पर्याप्त छन्"
+  "unsubscribeReasonFreeIsEnough": "निःशुल्क सुविधाहरू नै मेरा लागि पर्याप्त छन्",
+  "unsubscribeReasonTrouble": "एप प्रयोग गर्न गाह्रो थियो वा राम्ररी काम गर्दैनथ्यो"
 }

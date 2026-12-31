@@ -624,5 +624,6 @@
   "surveyReasonPrice": "قیمت نسبت به امکانات موجود بالاست",
   "surveyReasonNone": "هیچ‌کدام از این‌ها",
   "unsubscribeReasonStoppedAhead": "تمدید خودکار را زودتر غیرفعال کردم تا یادم نرود",
-  "unsubscribeReasonFreeIsEnough": "امکانات رایگان برایم کافی است"
+  "unsubscribeReasonFreeIsEnough": "امکانات رایگان برایم کافی است",
+  "unsubscribeReasonTrouble": "استفاده از برنامه سخت بود یا درست کار نمی‌کرد"
 }

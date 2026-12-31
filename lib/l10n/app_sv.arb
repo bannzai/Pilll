@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Priset är högt i förhållande till funktionerna som ingår",
   "surveyReasonNone": "Inget av dessa",
   "unsubscribeReasonStoppedAhead": "Jag stängde av automatisk förnyelse i god tid så att jag inte skulle glömma",
-  "unsubscribeReasonFreeIsEnough": "De kostnadsfria funktionerna räcker för mig"
+  "unsubscribeReasonFreeIsEnough": "De kostnadsfria funktionerna räcker för mig",
+  "unsubscribeReasonTrouble": "Appen var svår att använda eller fungerade inte som den skulle"
 }

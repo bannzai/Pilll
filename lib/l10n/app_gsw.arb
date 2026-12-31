@@ -624,5 +624,6 @@
   "surveyReasonPrice": "De Priis isch für das, wo d App cha, z hoch",
   "surveyReasonNone": "Keis vo dene",
   "unsubscribeReasonStoppedAhead": "Ich ha d’automatischi Verlängerig früeh gnueg abgstellt, demit ich’s nöd vergiss",
-  "unsubscribeReasonFreeIsEnough": "D Gratisfunktione länged mer"
+  "unsubscribeReasonFreeIsEnough": "D Gratisfunktione länged mer",
+  "unsubscribeReasonTrouble": "D App isch müehsam zum Brüche gsi oder hät nöd rächt funktioniert"
 }

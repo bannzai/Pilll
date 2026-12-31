@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Cena je vzhľadom na dostupné funkcie vysoká",
   "surveyReasonNone": "Žiadna z týchto možností",
   "unsubscribeReasonStoppedAhead": "Automatické obnovenie som vypla vopred, aby som na to nezabudla",
-  "unsubscribeReasonFreeIsEnough": "Bezplatné funkcie mi stačia"
+  "unsubscribeReasonFreeIsEnough": "Bezplatné funkcie mi stačia",
+  "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne"
 }

@@ -624,5 +624,6 @@
   "surveyReasonPrice": "המחיר גבוה ביחס לתכונות הזמינות",
   "surveyReasonNone": "אף אחת מהאפשרויות האלה",
   "unsubscribeReasonStoppedAhead": "כיביתי את החידוש האוטומטי מראש כדי שלא אשכח",
-  "unsubscribeReasonFreeIsEnough": "התכונות החינמיות מספיקות לי"
+  "unsubscribeReasonFreeIsEnough": "התכונות החינמיות מספיקות לי",
+  "unsubscribeReasonTrouble": "האפליקציה הייתה קשה לשימוש או שלא פעלה כראוי"
 }

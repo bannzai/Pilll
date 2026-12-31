@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Çmimi është i lartë për funksionet e disponueshme",
   "surveyReasonNone": "Asnjë nga këto",
   "unsubscribeReasonStoppedAhead": "E çaktivizova rinovimin automatik më herët që të mos harroja",
-  "unsubscribeReasonFreeIsEnough": "Veçoritë falas më mjaftojnë"
+  "unsubscribeReasonFreeIsEnough": "Veçoritë falas më mjaftojnë",
+  "unsubscribeReasonTrouble": "Aplikacioni ishte i vështirë për t’u përdorur ose nuk punonte siç duhet"
 }

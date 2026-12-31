@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Cena je glede na razpoložljive funkcije visoka",
   "surveyReasonNone": "Nobena od teh možnosti",
   "unsubscribeReasonStoppedAhead": "Samodejno podaljšanje sem izklopila vnaprej, da ne bi pozabila",
-  "unsubscribeReasonFreeIsEnough": "Brezplačne funkcije mi zadostujejo"
+  "unsubscribeReasonFreeIsEnough": "Brezplačne funkcije mi zadostujejo",
+  "unsubscribeReasonTrouble": "Aplikacijo je bilo težko uporabljati ali ni delovala pravilno"
 }

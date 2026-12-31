@@ -624,5 +624,6 @@
   "surveyReasonPrice": "পাওয়া সুবিধাগুলোর তুলনায় দাম বেশি",
   "surveyReasonNone": "এগুলোর কোনোটিই নয়",
   "unsubscribeReasonStoppedAhead": "ভুলে না যাওয়ার জন্য আগেই স্বয়ংক্রিয় নবায়ন বন্ধ করে রেখেছি",
-  "unsubscribeReasonFreeIsEnough": "বিনামূল্যের সুবিধাগুলোই আমার জন্য যথেষ্ট"
+  "unsubscribeReasonFreeIsEnough": "বিনামূল্যের সুবিধাগুলোই আমার জন্য যথেষ্ট",
+  "unsubscribeReasonTrouble": "অ্যাপটি ব্যবহার করা কঠিন ছিল বা ঠিকমতো কাজ করছিল না"
 }

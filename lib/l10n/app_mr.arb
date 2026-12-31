@@ -624,5 +624,6 @@
   "surveyReasonPrice": "उपलब्ध सुविधांच्या तुलनेत किंमत जास्त आहे",
   "surveyReasonNone": "यापैकी कोणतेही नाही",
   "unsubscribeReasonStoppedAhead": "विसरू नये म्हणून आपोआप होणारे नूतनीकरण आधीच बंद केले",
-  "unsubscribeReasonFreeIsEnough": "मोफत सुविधा माझ्यासाठी पुरेशा आहेत"
+  "unsubscribeReasonFreeIsEnough": "मोफत सुविधा माझ्यासाठी पुरेशा आहेत",
+  "unsubscribeReasonTrouble": "अ‍ॅप वापरणे कठीण होते किंवा ते नीट काम करत नव्हते"
 }

@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Hinta on korkea saatavilla oleviin ominaisuuksiin nähden",
   "surveyReasonNone": "Ei mikään näistä",
   "unsubscribeReasonStoppedAhead": "Poistin automaattisen uusimisen käytöstä ajoissa, etten unohtaisi sitä",
-  "unsubscribeReasonFreeIsEnough": "Ilmaiset ominaisuudet riittävät minulle"
+  "unsubscribeReasonFreeIsEnough": "Ilmaiset ominaisuudet riittävät minulle",
+  "unsubscribeReasonTrouble": "Sovellusta oli hankala käyttää tai se ei toiminut kunnolla"
 }

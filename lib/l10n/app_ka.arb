@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ფასი მაღალია ხელმისაწვდომ ფუნქციებთან შედარებით",
   "surveyReasonNone": "არცერთი ჩამოთვლილთაგან",
   "unsubscribeReasonStoppedAhead": "ავტომატური განახლება წინასწარ გამოვრთე, რომ არ დამვიწყებოდა",
-  "unsubscribeReasonFreeIsEnough": "უფასო ფუნქციები ჩემთვის საკმარისია"
+  "unsubscribeReasonFreeIsEnough": "უფასო ფუნქციები ჩემთვის საკმარისია",
+  "unsubscribeReasonTrouble": "აპლიკაციის გამოყენება რთული იყო ან გამართულად არ მუშაობდა"
 }

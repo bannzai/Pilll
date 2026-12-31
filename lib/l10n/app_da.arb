@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Prisen er høj i forhold til de tilgængelige funktioner",
   "surveyReasonNone": "Ingen af disse",
   "unsubscribeReasonStoppedAhead": "Jeg slog automatisk fornyelse fra i god tid, så jeg ikke glemte det",
-  "unsubscribeReasonFreeIsEnough": "De gratis funktioner er nok for mig"
+  "unsubscribeReasonFreeIsEnough": "De gratis funktioner er nok for mig",
+  "unsubscribeReasonTrouble": "Appen var svær at bruge eller virkede ikke, som den skulle"
 }

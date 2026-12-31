@@ -624,5 +624,6 @@
   "surveyReasonPrice": "价格与可用功能相比偏高",
   "surveyReasonNone": "以上都不符合",
   "unsubscribeReasonStoppedAhead": "怕忘记，所以提前关闭了自动续订",
-  "unsubscribeReasonFreeIsEnough": "免费功能对我来说已经够用了"
+  "unsubscribeReasonFreeIsEnough": "免费功能对我来说已经够用了",
+  "unsubscribeReasonTrouble": "应用不太好用或运行不正常"
 }

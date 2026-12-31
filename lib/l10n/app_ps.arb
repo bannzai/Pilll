@@ -624,5 +624,6 @@
   "surveyReasonPrice": "بیه د شته ځانګړنو په پرتله لوړه ده",
   "surveyReasonNone": "له دې څخه هېڅ یو نه",
   "unsubscribeReasonStoppedAhead": "د دې لپاره چې هېر نه شي، اتومات نوي کېدل مې له مخکې بند کړل",
-  "unsubscribeReasonFreeIsEnough": "وړیا ځانګړنې راته بس دي"
+  "unsubscribeReasonFreeIsEnough": "وړیا ځانګړنې راته بس دي",
+  "unsubscribeReasonTrouble": "د اپ کارول ستونزمن وو یا سم کار یې نه کاوه"
 }

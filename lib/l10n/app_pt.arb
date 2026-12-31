@@ -624,5 +624,6 @@
   "surveyReasonPrice": "O preço é alto para os recursos disponíveis",
   "surveyReasonNone": "Nenhuma destas opções",
   "unsubscribeReasonStoppedAhead": "Desativei a renovação automática com antecedência para não esquecer",
-  "unsubscribeReasonFreeIsEnough": "Os recursos gratuitos já são suficientes para mim"
+  "unsubscribeReasonFreeIsEnough": "Os recursos gratuitos já são suficientes para mim",
+  "unsubscribeReasonTrouble": "O aplicativo era difícil de usar ou não funcionava direito"
 }

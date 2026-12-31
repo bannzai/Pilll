@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Ашиглах боломжтой үйлдлүүдтэй нь харьцуулахад үнэ өндөр байна",
   "surveyReasonNone": "Эдгээрийн аль нь ч биш",
   "unsubscribeReasonStoppedAhead": "Мартахгүйн тулд автоматаар сунгахыг урьдчилан зогсоосон",
-  "unsubscribeReasonFreeIsEnough": "Үнэгүй боломжууд надад хангалттай"
+  "unsubscribeReasonFreeIsEnough": "Үнэгүй боломжууд надад хангалттай",
+  "unsubscribeReasonTrouble": "Аппыг ашиглахад хүндрэлтэй байсан эсвэл зөв ажиллаагүй"
 }

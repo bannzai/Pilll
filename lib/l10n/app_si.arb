@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ලබා ගත හැකි පහසුකම්වලට සාපේක්ෂව මිල වැඩියි",
   "surveyReasonNone": "මේවායින් කිසිවක් නොවේ",
   "unsubscribeReasonStoppedAhead": "අමතක නොවීමට ස්වයංක්‍රීය අලුත් කිරීම කලින්ම නතර කළා",
-  "unsubscribeReasonFreeIsEnough": "නොමිලේ ඇති විශේෂාංග මට ප්‍රමාණවත්"
+  "unsubscribeReasonFreeIsEnough": "නොමිලේ ඇති විශේෂාංග මට ප්‍රමාණවත්",
+  "unsubscribeReasonTrouble": "යෙදුම භාවිත කිරීමට අපහසු වුණා හෝ එය නිසි ලෙස ක්‍රියා කළේ නැහැ"
 }

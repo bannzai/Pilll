@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ราคาสูงเมื่อเทียบกับฟีเจอร์ที่ใช้ได้",
   "surveyReasonNone": "ไม่มีข้อใดตรงกับเหตุผลของฉัน",
   "unsubscribeReasonStoppedAhead": "ปิดการต่ออายุอัตโนมัติไว้ก่อน เพื่อไม่ให้ลืมค่ะ",
-  "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว"
+  "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว",
+  "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง"
 }

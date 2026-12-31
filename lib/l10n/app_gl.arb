@@ -624,5 +624,6 @@
   "surveyReasonPrice": "O prezo é alto para as funcións dispoñibles",
   "surveyReasonNone": "Ningunha destas opcións",
   "unsubscribeReasonStoppedAhead": "Desactivei a renovación automática con tempo para non esquecelo",
-  "unsubscribeReasonFreeIsEnough": "As funcións gratuítas chéganme"
+  "unsubscribeReasonFreeIsEnough": "As funcións gratuítas chéganme",
+  "unsubscribeReasonTrouble": "A aplicación era difícil de usar ou non funcionaba ben"
 }

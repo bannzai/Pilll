@@ -624,5 +624,6 @@
   "surveyReasonPrice": "El precio es alto para las funciones disponibles",
   "surveyReasonNone": "Ninguna de estas opciones",
   "unsubscribeReasonStoppedAhead": "Desactivé la renovación automática con tiempo para no olvidarme",
-  "unsubscribeReasonFreeIsEnough": "Las funciones gratuitas me bastan"
+  "unsubscribeReasonFreeIsEnough": "Las funciones gratuitas me bastan",
+  "unsubscribeReasonTrouble": "La aplicación era difícil de usar o no funcionaba bien"
 }

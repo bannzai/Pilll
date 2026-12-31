@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Цена высока для доступных функций",
   "surveyReasonNone": "Ни один из этих вариантов",
   "unsubscribeReasonStoppedAhead": "Отключили автопродление заранее, чтобы не забыть",
-  "unsubscribeReasonFreeIsEnough": "Мне достаточно бесплатных функций"
+  "unsubscribeReasonFreeIsEnough": "Мне достаточно бесплатных функций",
+  "unsubscribeReasonTrouble": "Приложением было неудобно пользоваться или оно работало некорректно"
 }

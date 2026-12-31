@@ -624,5 +624,6 @@
   "surveyReasonPrice": "តម្លៃខ្ពស់បើធៀបនឹងមុខងារដែលមាន",
   "surveyReasonNone": "មិនមានជម្រើសណាមួយក្នុងចំណោមនេះទេ",
   "unsubscribeReasonStoppedAhead": "បានបិទការបន្តដោយស្វ័យប្រវត្តិជាមុន ដើម្បីកុំឱ្យភ្លេច",
-  "unsubscribeReasonFreeIsEnough": "មុខងារឥតគិតថ្លៃគ្រប់គ្រាន់សម្រាប់ខ្ញុំ"
+  "unsubscribeReasonFreeIsEnough": "មុខងារឥតគិតថ្លៃគ្រប់គ្រាន់សម្រាប់ខ្ញុំ",
+  "unsubscribeReasonTrouble": "កម្មវិធីពិបាកប្រើ ឬដំណើរការមិនត្រឹមត្រូវ"
 }

@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Intengo iphezulu uma iqhathaniswa nezici ezitholakalayo",
   "surveyReasonNone": "Akukho kulokhu okungifanele",
   "unsubscribeReasonStoppedAhead": "Ngivale ukuvuselelwa okuzenzakalelayo kusenesikhathi ukuze ngingakhohlwa",
-  "unsubscribeReasonFreeIsEnough": "Izici zamahhala zinganele"
+  "unsubscribeReasonFreeIsEnough": "Izici zamahhala zinganele",
+  "unsubscribeReasonTrouble": "Uhlelo lokusebenza belunzima ukulusebenzisa noma lungasebenzi kahle"
 }

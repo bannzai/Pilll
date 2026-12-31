@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Sunulan özelliklere göre fiyatı yüksek",
   "surveyReasonNone": "Bunların hiçbiri",
   "unsubscribeReasonStoppedAhead": "Unutmamak için otomatik yenilemeyi önceden kapattım",
-  "unsubscribeReasonFreeIsEnough": "Ücretsiz özellikler benim için yeterli"
+  "unsubscribeReasonFreeIsEnough": "Ücretsiz özellikler benim için yeterli",
+  "unsubscribeReasonTrouble": "Uygulamayı kullanmak zordu veya uygulama düzgün çalışmıyordu"
 }

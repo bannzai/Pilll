@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām",
   "surveyReasonNone": "Neviens no šiem variantiem",
   "unsubscribeReasonStoppedAhead": "Laikus izslēdzu automātisko atjaunošanu, lai neaizmirstu",
-  "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek"
+  "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek",
+  "unsubscribeReasonTrouble": "Lietotni bija grūti lietot vai tā nedarbojās pareizi"
 }

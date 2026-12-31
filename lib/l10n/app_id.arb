@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Harga terlalu tinggi untuk fitur yang tersedia",
   "surveyReasonNone": "Tidak satu pun dari pilihan ini",
   "unsubscribeReasonStoppedAhead": "Saya mematikan perpanjangan otomatis lebih awal agar tidak lupa",
-  "unsubscribeReasonFreeIsEnough": "Fitur gratis sudah cukup bagi saya"
+  "unsubscribeReasonFreeIsEnough": "Fitur gratis sudah cukup bagi saya",
+  "unsubscribeReasonTrouble": "Aplikasi sulit digunakan atau tidak berfungsi dengan baik"
 }

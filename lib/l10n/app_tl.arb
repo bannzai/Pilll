@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Mataas ang presyo para sa mga tampok na magagamit",
   "surveyReasonNone": "Wala sa mga ito",
   "unsubscribeReasonStoppedAhead": "Maaga kong itinigil ang awtomatikong pag-renew para hindi ko makalimutan",
-  "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng feature"
+  "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng feature",
+  "unsubscribeReasonTrouble": "Mahirap gamitin ang app o hindi ito gumagana nang maayos"
 }

@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Mae'r pris yn uchel o'i gymharu â'r nodweddion sydd ar gael",
   "surveyReasonNone": "Dim un o’r rhain",
   "unsubscribeReasonStoppedAhead": "Fe wnes i ddiffodd adnewyddu awtomatig ymlaen llaw rhag anghofio",
-  "unsubscribeReasonFreeIsEnough": "Mae'r nodweddion am ddim yn ddigon i mi"
+  "unsubscribeReasonFreeIsEnough": "Mae'r nodweddion am ddim yn ddigon i mi",
+  "unsubscribeReasonTrouble": "Roedd yr ap yn anodd ei ddefnyddio neu nid oedd yn gweithio'n iawn"
 }

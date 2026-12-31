@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ലഭ്യമായ സൗകര്യങ്ങളുമായി താരതമ്യം ചെയ്യുമ്പോൾ വില കൂടുതലാണ്",
   "surveyReasonNone": "ഇവയിലൊന്നുമല്ല",
   "unsubscribeReasonStoppedAhead": "മറന്നുപോകാതിരിക്കാൻ സ്വയമേവ പുതുക്കുന്നത് നേരത്തേ നിർത്തി",
-  "unsubscribeReasonFreeIsEnough": "സൗജന്യ ഫീച്ചറുകൾ എനിക്ക് മതിയാകും"
+  "unsubscribeReasonFreeIsEnough": "സൗജന്യ ഫീച്ചറുകൾ എനിക്ക് മതിയാകും",
+  "unsubscribeReasonTrouble": "ആപ്പ് ഉപയോഗിക്കാൻ ബുദ്ധിമുട്ടുണ്ടായിരുന്നു, അല്ലെങ്കിൽ ശരിയായി പ്രവർത്തിച്ചില്ല"
 }

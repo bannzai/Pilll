@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Кошт высокі ў параўнанні з даступнымі магчымасцямі",
   "surveyReasonNone": "Ніводны з гэтых варыянтаў",
   "unsubscribeReasonStoppedAhead": "Загадзя адключылі аўтаматычнае падаўжэнне, каб не забыцца",
-  "unsubscribeReasonFreeIsEnough": "Мне дастаткова бясплатных функцый"
+  "unsubscribeReasonFreeIsEnough": "Мне дастаткова бясплатных функцый",
+  "unsubscribeReasonTrouble": "Праграмай было нязручна карыстацца або яна працавала няправільна"
 }

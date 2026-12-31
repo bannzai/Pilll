@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Az ár magas az elérhető funkciókhoz képest",
   "surveyReasonNone": "Egyik sem",
   "unsubscribeReasonStoppedAhead": "Előre kikapcsoltam az automatikus megújítást, nehogy elfelejtsem",
-  "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem"
+  "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem",
+  "unsubscribeReasonTrouble": "Az alkalmazást nehéz volt használni, vagy nem működött megfelelően"
 }

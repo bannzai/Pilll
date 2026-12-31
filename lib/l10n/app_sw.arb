@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Bei ni kubwa ikilinganishwa na vipengele vinavyopatikana",
   "surveyReasonNone": "Hakuna kati ya haya",
   "unsubscribeReasonStoppedAhead": "Nilizima usasishaji wa kiotomatiki mapema ili nisisahau",
-  "unsubscribeReasonFreeIsEnough": "Vipengele vya bure vinanitosha"
+  "unsubscribeReasonFreeIsEnough": "Vipengele vya bure vinanitosha",
+  "unsubscribeReasonTrouble": "Programu ilikuwa ngumu kutumia au haikufanya kazi ipasavyo"
 }

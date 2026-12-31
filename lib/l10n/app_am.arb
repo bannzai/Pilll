@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ከሚገኙት ባህሪያት አንጻር ዋጋው ከፍተኛ ነው",
   "surveyReasonNone": "ከእነዚህ አንዱም አይደለም",
   "unsubscribeReasonStoppedAhead": "እንዳልረሳ ራስ-ሰር እድሳቱን ቀድሜ አቁሜው ነበር",
-  "unsubscribeReasonFreeIsEnough": "ነፃ ባህሪያት በቂ ናቸው"
+  "unsubscribeReasonFreeIsEnough": "ነፃ ባህሪያት በቂ ናቸው",
+  "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም"
 }

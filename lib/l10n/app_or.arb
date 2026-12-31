@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ଉପଲବ୍ଧ ସୁବିଧା ତୁଳନାରେ ମୂଲ୍ୟ ଅଧିକ",
   "surveyReasonNone": "ଏଥିମଧ୍ୟରୁ କୌଣସିଟି ନୁହେଁ",
   "unsubscribeReasonStoppedAhead": "ଭୁଲି ନଯିବା ପାଇଁ ସ୍ୱୟଂଚାଳିତ ନବୀକରଣକୁ ଆଗୁଆ ବନ୍ଦ କରିଥିଲି",
-  "unsubscribeReasonFreeIsEnough": "ମାଗଣା ସୁବିଧାଗୁଡ଼ିକ ମୋ ପାଇଁ ଯଥେଷ୍ଟ"
+  "unsubscribeReasonFreeIsEnough": "ମାଗଣା ସୁବିଧାଗୁଡ଼ିକ ମୋ ପାଇଁ ଯଥେଷ୍ଟ",
+  "unsubscribeReasonTrouble": "ଆପ୍‌ଟି ବ୍ୟବହାର କରିବାରେ ଅସୁବିଧା ହେଉଥିଲା କିମ୍ବା ଏହା ଠିକ୍‌ ଭାବେ କାମ କରୁନଥିଲା"
 }

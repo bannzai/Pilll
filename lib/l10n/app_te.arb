@@ -624,5 +624,6 @@
   "surveyReasonPrice": "అందుబాటులో ఉన్న సౌకర్యాలతో పోలిస్తే ధర ఎక్కువగా ఉంది",
   "surveyReasonNone": "వీటిలో ఏదీ కాదు",
   "unsubscribeReasonStoppedAhead": "మర్చిపోకుండా ఉండేందుకు ఆటోమేటిక్ పునరుద్ధరణను ముందుగానే ఆపేశాను",
-  "unsubscribeReasonFreeIsEnough": "ఉచిత ఫీచర్లే నాకు సరిపోతాయి"
+  "unsubscribeReasonFreeIsEnough": "ఉచిత ఫీచర్లే నాకు సరిపోతాయి",
+  "unsubscribeReasonTrouble": "యాప్ ఉపయోగించడం కష్టంగా ఉంది లేదా సరిగ్గా పనిచేయలేదు"
 }

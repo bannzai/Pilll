@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Cijena je visoka u odnosu na dostupne mogućnosti",
   "surveyReasonNone": "Ništa od navedenog",
   "unsubscribeReasonStoppedAhead": "Ranije ste isključili automatsku obnovu kako ne biste zaboravili",
-  "unsubscribeReasonFreeIsEnough": "Besplatne značajke su mi dovoljne"
+  "unsubscribeReasonFreeIsEnough": "Besplatne značajke su mi dovoljne",
+  "unsubscribeReasonTrouble": "Aplikaciju je bilo teško koristiti ili nije radila kako treba"
 }

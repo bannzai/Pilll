@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir",
   "surveyReasonNone": "Bunların heç biri deyil",
   "unsubscribeReasonStoppedAhead": "Unutmamaq üçün avtomatik yenilənməni əvvəlcədən dayandırdım",
-  "unsubscribeReasonFreeIsEnough": "Pulsuz funksiyalar mənim üçün kifayətdir"
+  "unsubscribeReasonFreeIsEnough": "Pulsuz funksiyalar mənim üçün kifayətdir",
+  "unsubscribeReasonTrouble": "Tətbiqdən istifadə çətin idi və ya düzgün işləmirdi"
 }

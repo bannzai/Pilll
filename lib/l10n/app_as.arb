@@ -624,5 +624,6 @@
   "surveyReasonPrice": "উপলব্ধ সুবিধাৰ তুলনাত মূল্য বেছি",
   "surveyReasonNone": "এইবোৰৰ কোনোটোৱেই নহয়",
   "unsubscribeReasonStoppedAhead": "পাহৰি নাযাবলৈ স্বয়ংক্ৰিয় নবীকৰণ আগতেই বন্ধ কৰি থৈছিলোঁ",
-  "unsubscribeReasonFreeIsEnough": "বিনামূলীয়া সুবিধাবোৰেই মোৰ বাবে যথেষ্ট"
+  "unsubscribeReasonFreeIsEnough": "বিনামূলীয়া সুবিধাবোৰেই মোৰ বাবে যথেষ্ট",
+  "unsubscribeReasonTrouble": "এপটো ব্যৱহাৰ কৰাত অসুবিধা হৈছিল বা সঠিকভাৱে কাম কৰা নাছিল"
 }

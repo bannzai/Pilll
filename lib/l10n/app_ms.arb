@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Harga tinggi berbanding ciri yang tersedia",
   "surveyReasonNone": "Tiada satu pun daripada pilihan ini",
   "unsubscribeReasonStoppedAhead": "Saya matikan pembaharuan automatik lebih awal supaya tidak terlupa",
-  "unsubscribeReasonFreeIsEnough": "Ciri percuma sudah mencukupi untuk saya"
+  "unsubscribeReasonFreeIsEnough": "Ciri percuma sudah mencukupi untuk saya",
+  "unsubscribeReasonTrouble": "Aplikasi sukar digunakan atau tidak berfungsi dengan baik"
 }

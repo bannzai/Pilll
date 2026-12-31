@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Hind on pakutavate võimaluste kohta kõrge",
   "surveyReasonNone": "Mitte ükski neist",
   "unsubscribeReasonStoppedAhead": "Lülitasin automaatse uuendamise varakult välja, et see meelest ei läheks",
-  "unsubscribeReasonFreeIsEnough": "Tasuta funktsioonidest piisab mulle"
+  "unsubscribeReasonFreeIsEnough": "Tasuta funktsioonidest piisab mulle",
+  "unsubscribeReasonTrouble": "Rakendust oli raske kasutada või see ei töötanud korralikult"
 }

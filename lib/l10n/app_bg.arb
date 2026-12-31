@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Цената е висока спрямо наличните функции",
   "surveyReasonNone": "Нито едно от изброените",
   "unsubscribeReasonStoppedAhead": "Спрели сте автоматичното подновяване по-рано, за да не забравите",
-  "unsubscribeReasonFreeIsEnough": "Безплатните функции са ми достатъчни"
+  "unsubscribeReasonFreeIsEnough": "Безплатните функции са ми достатъчни",
+  "unsubscribeReasonTrouble": "Приложението беше трудно за използване или не работеше правилно"
 }

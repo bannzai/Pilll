@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Prețul este mare pentru funcțiile disponibile",
   "surveyReasonNone": "Niciuna dintre aceste opțiuni",
   "unsubscribeReasonStoppedAhead": "Am dezactivat din timp reînnoirea automată ca să nu uit",
-  "unsubscribeReasonFreeIsEnough": "Funcțiile gratuite îmi sunt suficiente"
+  "unsubscribeReasonFreeIsEnough": "Funcțiile gratuite îmi sunt suficiente",
+  "unsubscribeReasonTrouble": "Aplicația era greu de folosit sau nu funcționa corect"
 }

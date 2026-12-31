@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Mavjud imkoniyatlarga nisbatan narxi yuqori",
   "surveyReasonNone": "Bularning hech biri emas",
   "unsubscribeReasonStoppedAhead": "Unutib qoʻymaslik uchun avtomatik yangilanishni oldindan oʻchirib qoʻydim",
-  "unsubscribeReasonFreeIsEnough": "Bepul imkoniyatlar men uchun yetarli"
+  "unsubscribeReasonFreeIsEnough": "Bepul imkoniyatlar men uchun yetarli",
+  "unsubscribeReasonTrouble": "Ilovadan foydalanish qiyin edi yoki u toʻgʻri ishlamadi"
 }

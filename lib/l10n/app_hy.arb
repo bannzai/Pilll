@@ -624,5 +624,6 @@
   "surveyReasonPrice": "Գինը բարձր է հասանելի գործառույթների համեմատ",
   "surveyReasonNone": "Սրանցից ոչ մեկը",
   "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ",
-  "unsubscribeReasonFreeIsEnough": "Անվճար գործառույթներն ինձ բավարար են"
+  "unsubscribeReasonFreeIsEnough": "Անվճար գործառույթներն ինձ բավարար են",
+  "unsubscribeReasonTrouble": "Հավելվածը դժվար էր օգտագործել կամ այն ճիշտ չէր աշխատում"
 }

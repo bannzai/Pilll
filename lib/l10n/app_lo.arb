@@ -624,5 +624,6 @@
   "surveyReasonPrice": "ລາຄາສູງເມື່ອທຽບກັບຟັງຊັນທີ່ໃຊ້ໄດ້",
   "surveyReasonNone": "ບໍ່ມີຂໍ້ໃດໃນນີ້",
   "unsubscribeReasonStoppedAhead": "ປິດການຕໍ່ອາຍຸອັດຕະໂນມັດໄວ້ກ່ອນ ເພື່ອບໍ່ໃຫ້ລືມ",
-  "unsubscribeReasonFreeIsEnough": "ຄຸນສົມບັດຟຣີກໍພຽງພໍສຳລັບຂ້ອຍ"
+  "unsubscribeReasonFreeIsEnough": "ຄຸນສົມບັດຟຣີກໍພຽງພໍສຳລັບຂ້ອຍ",
+  "unsubscribeReasonTrouble": "ແອັບໃຊ້ຍາກ ຫຼືເຮັດວຽກບໍ່ຖືກຕ້ອງ"
 }
