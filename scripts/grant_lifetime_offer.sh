@@ -6,8 +6,7 @@
 #   scripts/grant_lifetime_offer.sh <RevenueCat の project ID> <Firebase Auth の uid> <期限の日時 (ISO 8601。例: 2026-12-20T23:59:59+09:00)>
 #
 # 前提: rc (RevenueCat CLI) にログイン済みであること (rc auth login)。
-# 同じ利用者に期限の差が 2 時間以内の付与を重ねると、RevenueCat は重複として無視する (https://www.revenuecat.com/docs/api-v2 の grant_entitlement)。
-# そのため同じ引数で実行し直しても付与は増えない。期限を延ばす時は 2 時間より後の期限で実行し直す。
+# 同じ引数で実行し直しても付与は増えない。期限を延ばす・早く終える方法は lib/features/lifetime_offer/README.md の「運営が特定の利用者にオファーを出す」に書く。
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -45,8 +44,7 @@ echo "$customer_json" | python3 -I -c '
 import json, sys
 from datetime import datetime
 entitlement_id, uid = sys.argv[1], sys.argv[2]
-customer = json.load(sys.stdin)
-for item in customer["active_entitlements"]["items"]:
+for item in json.load(sys.stdin)["active_entitlements"]["items"]:
     if item["entitlement_id"] == entitlement_id:
         print("付与した: uid=" + uid + " 期限=" + datetime.fromtimestamp(item["expires_at"] / 1000).astimezone().isoformat())
         sys.exit(0)

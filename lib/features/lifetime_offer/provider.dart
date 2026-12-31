@@ -164,8 +164,9 @@ final lifetimeOfferDeadlineProvider = Provider.autoDispose<DateTime?>((ref) {
 
 /// 買い切りオファーの表示期限を過ぎたかどうかを返すProvider
 ///
-/// tickProviderにより毎秒再評価されるが、依存元へ通知されるのは値が変わる（false→true）瞬間だけなので、
+/// tickProviderにより毎秒再評価されるが、依存元へ通知されるのは値が変わる瞬間だけなので、
 /// shouldShowLifetimeOfferProvider の毎秒再評価は起きない。初回表示前（期限未確定）はfalseを返す。
+/// 期限を過ぎるとfalse→trueに変わる。通常の表示期限を過ぎた利用者に運営の付与がある場合は、付与の期限の取得後にtrue→falseに変わる。
 final isOverLifetimeOfferDeadlineProvider = Provider.autoDispose<bool>((ref) {
   final deadline = ref.watch(lifetimeOfferDeadlineProvider);
   if (deadline == null) {
