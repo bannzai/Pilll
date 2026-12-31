@@ -97,11 +97,7 @@ class PurchaseCancelReasonList extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          L.purchaseCancelSurveyTitle,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w600, fontSize: 17, color: TextColor.main),
-        ),
+        SurveySheetTitle(text: L.purchaseCancelSurveyTitle),
         const SizedBox(height: 16),
         for (final reason in PurchaseCancelReason.choices(cancelledPackageType: cancelledPackage.packageType)) ...[
           AppOutlinedButton(
@@ -133,11 +129,7 @@ class PurchaseCancelSurveyThanks extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          L.thankYouForCooperation,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w600, fontSize: 17, color: TextColor.main),
-        ),
+        SurveySheetTitle(text: L.thankYouForCooperation),
         const SizedBox(height: 16),
         Text(
           L.feedbackUsage,

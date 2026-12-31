@@ -27,7 +27,7 @@ void main() {
 
   group('#PurchaseButtons', () {
     /// 月額・年額・買い切りを売る課金画面のボタンを、まだ理由を聞いていない端末で表示する。
-    /// 返した値を false にすると、ボタンのある画面が破棄される
+    /// 返す isPaywallShown を false にすると、ボタンのある画面が破棄される。isLoading は課金画面の読み込み中の状態
     Future<({ValueNotifier<bool> isPaywallShown, ValueNotifier<bool> isLoading})> pumpPurchaseButtons(WidgetTester tester,
         {required FakePurchase purchase}) async {
       SharedPreferences.setMockInitialValues({});

@@ -617,11 +617,11 @@
   "unsubscribeSurveyOpenManagement": "Buksan ang pamamahala ng suskripsiyon",
   "purchaseCancelReasonUnclear": "Hindi malinaw kung aling mga tampok ang magagamit ko",
   "purchaseCancelReasonBrowsing": "Gusto ko lang makita ang mga detalye / napindot ko nang hindi sinasadya",
-  "purchaseCancelReasonRenewal": "Nag-aalala po ako sa awtomatikong pag-renew at kung paano kanselahin ang subscription",
+  "purchaseCancelReasonRenewal": "Nag-aalala po ako sa awtomatikong pag-renew at kung paano kanselahin ang suskripsiyon",
   "surveyReasonPrice": "Mataas ang presyo para sa mga tampok na magagamit",
   "surveyReasonNone": "Wala sa mga ito",
   "unsubscribeReasonStoppedAhead": "Maaga kong itinigil ang awtomatikong pag-renew para hindi ko makalimutan",
-  "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng feature",
+  "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng tampok",
   "unsubscribeReasonTrouble": "Mahirap gamitin ang app o hindi ito gumagana nang maayos",
   "unsubscribeSurveyGuidanceTrouble": "Kung may mahirap gamitin o hindi gumagana nang maayos, ipaalam po sa amin sa pamamagitan ng “Makipag-ugnayan sa amin”."
 }

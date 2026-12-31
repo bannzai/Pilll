@@ -44,18 +44,22 @@ class PrimaryButton extends HookWidget {
                 },
           child: ConstrainedBox(
             constraints: const BoxConstraints(
-              maxHeight: 44,
               minHeight: 44,
               minWidth: 180,
             ),
-            child: Center(
-              child: Text(
-                text,
-                style: const TextStyle(
-                  fontFamily: FontFamily.japanese,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: AppColors.white,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Center(
+                heightFactor: 1,
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontFamily: FontFamily.japanese,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: AppColors.white,
+                  ),
                 ),
               ),
             ),
