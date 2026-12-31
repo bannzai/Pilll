@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Premium planına davam etsəniz, bildirişlərdən həb qəbulu qeyd etmə və həb blister paketlərini avtomatik əlavə etmə imkanlarından istifadə etməyə davam edə bilərsiniz.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Sürətli qeyd ilə tətbiqi açmadan bildirişdən həb qəbulunu qeyd edə bilərsiniz.",
   "unsubscribeSurveyOpenManagement": "Abunəlik idarəsini açın",
-  "purchaseCancelReasonUnclear": "Hansı funksiyalardan istifadə edə biləcəyim aydın deyildi"
+  "purchaseCancelReasonUnclear": "Hansı funksiyalardan istifadə edə biləcəyim aydın deyildi",
+  "purchaseCancelReasonBrowsing": "Sadəcə təfərrüatlara baxmaq istədim / səhvən toxundum"
 }

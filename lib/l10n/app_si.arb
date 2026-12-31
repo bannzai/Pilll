@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "ප්‍රීමියම් දිගටම භාවිත කළහොත්, දැනුම්දීම්වලින් පෙති ගැනීමේ සටහන එක් කිරීම සහ පෙති කාඩ්පත ස්වයංක්‍රීයව එක් කිරීම දිගටම භාවිත කළ හැකිය.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ඉක්මන් සටහන භාවිතයෙන් යෙදුම විවෘත නොකරම දැනුම්දීමෙන් පෙත්ත ගත් බව සටහන් කළ හැකියි.",
   "unsubscribeSurveyOpenManagement": "දායකත්ව කළමනාකරණය විවෘත කරන්න",
-  "purchaseCancelReasonUnclear": "භාවිත කළ හැකි විශේෂාංග මොනවාදැයි පැහැදිලි නොවීය"
+  "purchaseCancelReasonUnclear": "භාවිත කළ හැකි විශේෂාංග මොනවාදැයි පැහැදිලි නොවීය",
+  "purchaseCancelReasonBrowsing": "විස්තර බලන්න විතරයි ඕනෑ වුණේ / අත්වැරදීමකින් තට්ටු කළා"
 }

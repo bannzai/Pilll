@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Se você continuar com o Premium, poderá seguir fazendo o registro de uso pelas notificações e adicionando cartelas automaticamente.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Com o registro rápido, você pode registrar a tomada da pílula pela notificação, sem abrir o aplicativo.",
   "unsubscribeSurveyOpenManagement": "Abrir gerenciamento da assinatura",
-  "purchaseCancelReasonUnclear": "Não ficou claro quais recursos eu poderia usar"
+  "purchaseCancelReasonUnclear": "Não ficou claro quais recursos eu poderia usar",
+  "purchaseCancelReasonBrowsing": "Só queria ver os detalhes / toquei sem querer"
 }

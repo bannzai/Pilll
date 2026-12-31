@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "ପ୍ରିମିୟମ ଜାରି ରଖିଲେ, ଆପଣ ବିଜ୍ଞପ୍ତିରୁ ସେବନ ରେକର୍ଡ ରଖିବା ଏବଂ ବଟିକା ସିଟ ସ୍ୱୟଂଚାଳିତ ଭାବେ ଯୋଡ଼ିବାର ସୁବିଧା ବ୍ୟବହାର କରିପାରିବେ।",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ଶୀଘ୍ର ରେକର୍ଡ ବ୍ୟବହାର କରି ଆପଣ ଆପ୍‌ ନ ଖୋଲି ବିଜ୍ଞପ୍ତିରୁ ବଟିକା ଖାଇଥିବାର ରେକର୍ଡ କରିପାରିବେ।",
   "unsubscribeSurveyOpenManagement": "ସବ୍‌ସ୍କ୍ରିପ୍‌ସନ୍ ପରିଚାଳନା ଖୋଲନ୍ତୁ",
-  "purchaseCancelReasonUnclear": "କେଉଁ ସୁବିଧାଗୁଡ଼ିକ ବ୍ୟବହାର କରିପାରିବି, ତାହା ସ୍ପଷ୍ଟ ନଥିଲା"
+  "purchaseCancelReasonUnclear": "କେଉଁ ସୁବିଧାଗୁଡ଼ିକ ବ୍ୟବହାର କରିପାରିବି, ତାହା ସ୍ପଷ୍ଟ ନଥିଲା",
+  "purchaseCancelReasonBrowsing": "କେବଳ ବିବରଣୀ ଦେଖିବାକୁ ଚାହୁଁଥିଲି / ଭୁଲରେ ଟ୍ୟାପ୍ କରିଥିଲି"
 }

@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Če nadaljujete s Premium, lahko še naprej uporabljate beleženje jemanja iz obvestil in samodejno dodajanje ploščic.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "S hitrim zapisom lahko jemanje tabletke zabeležite neposredno iz obvestila, ne da bi odprli aplikacijo.",
   "unsubscribeSurveyOpenManagement": "Odprite upravljanje naročnine",
-  "purchaseCancelReasonUnclear": "Ni bilo jasno, katere funkcije bodo na voljo"
+  "purchaseCancelReasonUnclear": "Ni bilo jasno, katere funkcije bodo na voljo",
+  "purchaseCancelReasonBrowsing": "Želela sem si le ogledati podrobnosti / tapnila sem po pomoti"
 }

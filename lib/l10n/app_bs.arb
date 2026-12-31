@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ako nastavite koristiti premium, i dalje možete praviti evidenciju uzimanja iz obavijesti i automatski dodavati blister.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Uz Brzo bilježenje možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije.",
   "unsubscribeSurveyOpenManagement": "Otvorite upravljanje pretplatom",
-  "purchaseCancelReasonUnclear": "Nije mi bilo jasno koje ću funkcije moći koristiti"
+  "purchaseCancelReasonUnclear": "Nije mi bilo jasno koje ću funkcije moći koristiti",
+  "purchaseCancelReasonBrowsing": "Samo sam htjela pogledati detalje / dodirnula sam greškom"
 }

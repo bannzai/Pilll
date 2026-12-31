@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Om du fortsätter med premium kan du fortfarande använda intagslogg via aviseringar och lägga till p-pillerkartor automatiskt.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Med snabbregistrering kan du registrera att du tagit p-pillret direkt från aviseringen, utan att öppna appen.",
   "unsubscribeSurveyOpenManagement": "Öppna prenumerationshantering",
-  "purchaseCancelReasonUnclear": "Det var oklart vilka funktioner jag skulle få tillgång till"
+  "purchaseCancelReasonUnclear": "Det var oklart vilka funktioner jag skulle få tillgång till",
+  "purchaseCancelReasonBrowsing": "Ville bara se detaljerna / tryckte av misstag"
 }

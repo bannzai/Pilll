@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ukiendelea kutumia Premium, bado unaweza kuweka rekodi ya kumeza vidonge kupitia arifa na kuongeza pakiti ya vidonge kiotomatiki.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Kwa rekodi ya haraka, unaweza kurekodi kumeza kidonge kupitia arifa bila kufungua programu.",
   "unsubscribeSurveyOpenManagement": "Tafadhali fungua usimamizi wa usajili",
-  "purchaseCancelReasonUnclear": "Haikuwa wazi ni vipengele vipi ningepata kutumia"
+  "purchaseCancelReasonUnclear": "Haikuwa wazi ni vipengele vipi ningepata kutumia",
+  "purchaseCancelReasonBrowsing": "Nilitaka tu kuona maelezo / niligusa kimakosa"
 }

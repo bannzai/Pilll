@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "프리미엄을 계속 이용하면 알림에서 복용 기록을 남기고 알약 시트를 자동으로 추가하는 기능을 계속 사용할 수 있어요.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "빠른 복용 기록을 사용하면 앱을 열지 않고 알림에서 바로 복용을 기록할 수 있어요.",
   "unsubscribeSurveyOpenManagement": "구독 관리 화면 열기",
-  "purchaseCancelReasonUnclear": "어떤 기능을 쓸 수 있게 되는지 잘 몰랐어요"
+  "purchaseCancelReasonUnclear": "어떤 기능을 쓸 수 있게 되는지 잘 몰랐어요",
+  "purchaseCancelReasonBrowsing": "내용만 보고 싶었어요 / 실수로 눌렀어요"
 }

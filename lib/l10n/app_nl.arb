@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Als je premium blijft gebruiken, kun je de innameregistratie via meldingen en het automatisch toevoegen van pillenstrips blijven gebruiken.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Met Snel registreren kun je het innemen van je pil direct vanuit de melding vastleggen, zonder de app te openen.",
   "unsubscribeSurveyOpenManagement": "Abonnementbeheer openen",
-  "purchaseCancelReasonUnclear": "Het was me niet duidelijk welke functies ik zou kunnen gebruiken"
+  "purchaseCancelReasonUnclear": "Het was me niet duidelijk welke functies ik zou kunnen gebruiken",
+  "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk"
 }

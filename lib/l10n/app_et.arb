@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Kui jätkad premiumi kasutamist, saad endiselt luua võtmiskirje teavituse kaudu ja lisada pillilehti automaatselt.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Kiire märkega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
   "unsubscribeSurveyOpenManagement": "Ava tellimuse haldus",
-  "purchaseCancelReasonUnclear": "Polnud selge, milliseid funktsioone saaksin kasutada"
+  "purchaseCancelReasonUnclear": "Polnud selge, milliseid funktsioone saaksin kasutada",
+  "purchaseCancelReasonBrowsing": "Tahtsin ainult üksikasju vaadata / puudutasin kogemata"
 }

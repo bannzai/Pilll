@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ef þú heldur áfram með Premium geturðu áfram skráð í inntökuskrá úr tilkynningum og bætt pilluspjöldum sjálfkrafa við.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Með fljótlegri skráningu geturðu skráð töku pillunnar beint úr tilkynningu án þess að opna appið.",
   "unsubscribeSurveyOpenManagement": "Opna umsjón með áskrift",
-  "purchaseCancelReasonUnclear": "Það var ekki alveg ljóst hvaða eiginleikar yrðu í boði"
+  "purchaseCancelReasonUnclear": "Það var ekki alveg ljóst hvaða eiginleikar yrðu í boði",
+  "purchaseCancelReasonBrowsing": "Vildi bara sjá nánari upplýsingar / ýtti óvart"
 }

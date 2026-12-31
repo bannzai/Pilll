@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ha továbbra is használod a prémiumot, az értesítésekből is vezetheted a tablettaszedési napló bejegyzéseit, és automatikusan hozzáadhatod a tablettacsomagokat.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "A gyors rögzítéssel az értesítésből is feljegyezheted a tabletta bevételét, az alkalmazás megnyitása nélkül.",
   "unsubscribeSurveyOpenManagement": "Előfizetés kezelése",
-  "purchaseCancelReasonUnclear": "Nem volt világos, mely funkciókat használhatom majd"
+  "purchaseCancelReasonUnclear": "Nem volt világos, mely funkciókat használhatom majd",
+  "purchaseCancelReasonBrowsing": "Csak a részleteket szerettem volna megnézni / véletlenül koppintottam rá"
 }

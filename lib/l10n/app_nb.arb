@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsetter med premium, kan du fortsatt bruke pillelogg fra varsler og automatisk legge til pillebrett.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Med hurtigregistrering kan du registrere at du har tatt p-pillen direkte fra varselet, uten å åpne appen.",
   "unsubscribeSurveyOpenManagement": "Åpne abonnementsadministrasjon",
-  "purchaseCancelReasonUnclear": "Det var uklart hvilke funksjoner jeg ville få tilgang til"
+  "purchaseCancelReasonUnclear": "Det var uklart hvilke funksjoner jeg ville få tilgang til",
+  "purchaseCancelReasonBrowsing": "Ville bare se detaljene / trykket ved en feil"
 }

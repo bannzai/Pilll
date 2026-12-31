@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ፈጣን የክኒን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።",
   "unsubscribeSurveyOpenManagement": "የደንበኝነት አስተዳደርን ይክፈቱ",
-  "purchaseCancelReasonUnclear": "የትኞቹን ባህሪያት መጠቀም እንደምችል ግልጽ አልነበረልኝም"
+  "purchaseCancelReasonUnclear": "የትኞቹን ባህሪያት መጠቀም እንደምችል ግልጽ አልነበረልኝም",
+  "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት"
 }

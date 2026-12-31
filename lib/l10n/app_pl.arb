@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Jeśli nadal będziesz korzystać z premium, wciąż możesz dodawać wpisy o przyjęciu leku z powiadomień i automatycznie dodawać blistry.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Dzięki szybkiemu zapisowi możesz odnotować przyjęcie tabletki bezpośrednio z powiadomienia, bez otwierania aplikacji.",
   "unsubscribeSurveyOpenManagement": "Otwórz zarządzanie subskrypcją",
-  "purchaseCancelReasonUnclear": "Nie było jasne, z jakich funkcji będzie można korzystać"
+  "purchaseCancelReasonUnclear": "Nie było jasne, z jakich funkcji będzie można korzystać",
+  "purchaseCancelReasonBrowsing": "Chodziło tylko o sprawdzenie szczegółów / przypadkowe stuknięcie"
 }

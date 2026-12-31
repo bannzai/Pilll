@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Ngokuqopha ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
   "unsubscribeSurveyOpenManagement": "Sicela uvule ukuphathwa kokubhalisa",
-  "purchaseCancelReasonUnclear": "Bengingaqondi kahle ukuthi yiziphi izici engingazisebenzisa"
+  "purchaseCancelReasonUnclear": "Bengingaqondi kahle ukuthi yiziphi izici engingazisebenzisa",
+  "purchaseCancelReasonBrowsing": "Bengifuna nje ukubona imininingwane / ngithinte ngephutha"
 }

@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "If you keep Premium, you can continue using the pill log from notifications and automatic pill pack additions.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "With Quick record, you can log taking your pill from the notification without opening the app.",
   "unsubscribeSurveyOpenManagement": "Manage subscription",
-  "purchaseCancelReasonUnclear": "I wasn't sure which features I'd get"
+  "purchaseCancelReasonUnclear": "I wasn't sure which features I'd get",
+  "purchaseCancelReasonBrowsing": "Just wanted to see the details / tapped by mistake"
 }

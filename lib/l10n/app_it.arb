@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Se continui con Premium, potrai ancora aggiungere voci al registro delle assunzioni dalle notifiche e aggiungere automaticamente i blister.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Con la registrazione rapida puoi registrare l'assunzione della pillola dalla notifica, senza aprire l'app.",
   "unsubscribeSurveyOpenManagement": "Apri la gestione dell’abbonamento",
-  "purchaseCancelReasonUnclear": "Non mi era chiaro quali funzioni avrei potuto usare"
+  "purchaseCancelReasonUnclear": "Non mi era chiaro quali funzioni avrei potuto usare",
+  "purchaseCancelReasonBrowsing": "Volevo solo vedere i dettagli / ho toccato per errore"
 }

@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "ప్రీమియం కొనసాగిస్తే, నోటిఫికేషన్‌ల నుంచి మాత్రల నమోదు చేయడం, మాత్రల స్ట్రిప్‌లను స్వయంచాలకంగా జోడించడం వంటి సదుపాయాలను ఉపయోగించడం కొనసాగించవచ్చు.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "త్వరిత నమోదు ద్వారా యాప్‌ను తెరవకుండానే నోటిఫికేషన్‌ నుంచి మాత్ర తీసుకున్నట్లు నమోదు చేయవచ్చు.",
   "unsubscribeSurveyOpenManagement": "చందా నిర్వహణను తెరవండి",
-  "purchaseCancelReasonUnclear": "ఏ ఫీచర్‌లను ఉపయోగించవచ్చో స్పష్టంగా తెలియలేదు"
+  "purchaseCancelReasonUnclear": "ఏ ఫీచర్‌లను ఉపయోగించవచ్చో స్పష్టంగా తెలియలేదు",
+  "purchaseCancelReasonBrowsing": "వివరాలు మాత్రమే చూడాలనుకున్నాను / పొరపాటున నొక్కాను"
 }

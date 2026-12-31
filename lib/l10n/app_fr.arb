@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Si vous conservez Premium, vous pourrez continuer à ajouter des entrées au journal des prises depuis les notifications et à ajouter automatiquement des plaquettes.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Avec l'enregistrement rapide, vous pouvez noter la prise de votre pilule depuis la notification, sans ouvrir l'application.",
   "unsubscribeSurveyOpenManagement": "Ouvrir la gestion de l’abonnement",
-  "purchaseCancelReasonUnclear": "Je ne savais pas bien quelles fonctionnalités seraient accessibles"
+  "purchaseCancelReasonUnclear": "Je ne savais pas bien quelles fonctionnalités seraient accessibles",
+  "purchaseCancelReasonBrowsing": "Je voulais seulement voir les détails / j'ai appuyé par erreur"
 }

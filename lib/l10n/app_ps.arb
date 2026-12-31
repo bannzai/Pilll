@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "که پریمیم ته دوام ورکړئ، له خبرتیاوو څخه د ګولۍ اخیستلو ریکارډ ثبتولو او د ګولیو پاڼې په اوتومات ډول زیاتولو اسانتیاوې به هم کارولی شئ.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "د چټک ثبت په کارولو سره تاسو کولای شئ د اپلېکېشن له پرانیستلو پرته د خبرتیا له لارې د ګولۍ اخیستل ثبت کړئ.",
   "unsubscribeSurveyOpenManagement": "د ګډون مدیریت پرانیزئ",
-  "purchaseCancelReasonUnclear": "دا راته روښانه نه وه چې کومې ځانګړنې به کارولی شم"
+  "purchaseCancelReasonUnclear": "دا راته روښانه نه وه چې کومې ځانګړنې به کارولی شم",
+  "purchaseCancelReasonBrowsing": "یوازې مې غوښتل جزییات وګورم / په تېروتنه مې کېکاږل"
 }

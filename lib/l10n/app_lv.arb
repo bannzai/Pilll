@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Ja turpināsiet lietot Premium, joprojām varēsiet veikt tablešu lietošanas ierakstus no paziņojumiem un automātiski pievienot tablešu blisterus.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Ar ātro atzīmēšanu varat atzīmēt tabletes lietošanu tieši paziņojumā, neatverot lietotni.",
   "unsubscribeSurveyOpenManagement": "Atveriet abonementa pārvaldību",
-  "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot"
+  "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot",
+  "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši"
 }

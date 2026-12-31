@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Os byddwch chi'n parhau â premiwm, gallwch chi barhau i greu cofnod cymryd o hysbysiadau ac ychwanegu stribed pils yn awtomatig.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Gyda Chofnodi Cyflym, gallwch gofnodi eich bod wedi cymryd y bilsen o'r hysbysiad heb agor yr ap.",
   "unsubscribeSurveyOpenManagement": "Agorwch reoli tanysgrifiad",
-  "purchaseCancelReasonUnclear": "Doedd hi ddim yn glir pa nodweddion fyddai ar gael"
+  "purchaseCancelReasonUnclear": "Doedd hi ddim yn glir pa nodweddion fyddai ar gael",
+  "purchaseCancelReasonBrowsing": "Dim ond gweld y manylion oeddwn i eisiau / fe wnes i dapio arno ar gam"
 }

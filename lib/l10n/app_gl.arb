@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Se continúas con Premium, poderás seguir facendo o rexistro de tomas desde as notificacións e engadindo blísteres automaticamente.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Co rexistro rápido podes anotar a toma da pílula desde a notificación sen abrir a aplicación.",
   "unsubscribeSurveyOpenManagement": "Abrir a xestión da subscrición",
-  "purchaseCancelReasonUnclear": "Non tiña claro que funcións podería usar"
+  "purchaseCancelReasonUnclear": "Non tiña claro que funcións podería usar",
+  "purchaseCancelReasonBrowsing": "Só quería ver os detalles / toquei por erro"
 }

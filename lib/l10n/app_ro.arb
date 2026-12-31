@@ -618,5 +618,6 @@
   "unsubscribeSurveyGuidanceGeneral": "Dacă păstrezi premium, poți folosi în continuare înregistrarea administrării din notificări și adăugarea automată a unui blister.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația.",
   "unsubscribeSurveyOpenManagement": "Deschide gestionarea abonamentului",
-  "purchaseCancelReasonUnclear": "Nu mi-a fost clar ce funcții aș putea folosi"
+  "purchaseCancelReasonUnclear": "Nu mi-a fost clar ce funcții aș putea folosi",
+  "purchaseCancelReasonBrowsing": "Voiam doar să văd detaliile / am apăsat din greșeală"
 }
