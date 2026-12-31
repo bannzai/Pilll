@@ -15,15 +15,19 @@ import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/initial_setting/premium_trial/page.dart';
 import 'package:pilll/features/initial_setting/reminder_times/page.dart';
+import 'package:pilll/features/premium_introduction/components/purchase_buttons.dart';
+import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/record/components/pill_sheet/record_page_pill_sheet.dart';
 import 'package:pilll/features/settings/components/rows/critical_alert.dart';
 import 'package:pilll/features/settings/components/rows/reminder_notification_customize_word.dart';
 import 'package:pilll/provider/database.dart';
+import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/shared_preferences.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helper/fake.dart';
 import 'snapshot_harness.dart';
 
 /// 訳文の長い言語で文字が枠に収まらなくなりやすい部分の見た目を、ja と並べて基準画像 (goldens/) と比べる。
@@ -138,6 +142,50 @@ void main() {
             child: const Scaffold(
               body: Center(
                 child: ReminderNotificationCustomizeWord(setting: _setting, isTrial: false, isPremium: false, trialDeadlineDate: null),
+              ),
+            ),
+          ),
+        );
+      });
+    }
+  });
+
+  group('#PurchaseButtons', () {
+    for (final (lang, offeringType, width) in [
+      ('ja', OfferingType.premium, snapshotLogicalSize.width),
+      ('ja', OfferingType.discount, snapshotLogicalSize.width),
+      // 320 は iPhone で最も狭い画面の幅
+      ('ja', OfferingType.premium, 320.0),
+      ('kk', OfferingType.premium, snapshotLogicalSize.width),
+      ('kk', OfferingType.discount, snapshotLogicalSize.width),
+      // 割引の札が最も長い言語
+      ('ky', OfferingType.discount, snapshotLogicalSize.width),
+    ]) {
+      testWidgets('表示言語が $lang で offeringType が ${offeringType.name} で幅が $width の場合の、月額と年額の購入ボタン', (tester) async {
+        final isLoading = ValueNotifier(false);
+        addTearDown(isLoading.dispose);
+        await expectSnapshot(
+          tester,
+          goldenName: 'purchase_buttons_${offeringType.name}_$lang${width == snapshotLogicalSize.width ? '' : '_width_${width.toInt()}'}',
+          widget: snapshotApp(
+            lang: lang,
+            overrides: await _overrides(),
+            child: Scaffold(
+              // 割引の札はボタンの上へはみ出すため、札の全体が画像に入る余白を上に取る
+              body: Container(
+                width: width,
+                padding: const EdgeInsets.only(top: 40),
+                child: PurchaseButtons(
+                  source: PaywallSource.appLaunch,
+                  offeringType: offeringType,
+                  monthlyPackage: FakeRevenueCatPackage(fakeStoreProduct: FakeStoreProduct(fakePrice: 480, fakePriceString: '¥480')),
+                  annualPackage: FakeRevenueCatPackage(fakeStoreProduct: FakeStoreProduct(fakePrice: 3600, fakePriceString: '¥3,600')),
+                  lifetimePackage: null,
+                  monthlyPremiumPackage: FakeRevenueCatPackage(fakeStoreProduct: FakeStoreProduct(fakePrice: 600, fakePriceString: '¥600')),
+                  isLoading: isLoading,
+                  lifetimeDiscountRate: null,
+                  lifetimePremiumPackage: null,
+                ),
               ),
             ),
           ),
