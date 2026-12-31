@@ -296,6 +296,7 @@ void main() {
         required String? firstDisplayedDateTime,
         required DateTime tick,
         int firstDisplayedCycle = 0,
+        // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
         int usageDays = 340,
         int lifetimeOfferDurationHours =
             RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
@@ -438,6 +439,7 @@ void main() {
     Future<DateTime?> readDeadline({
       required String? firstDisplayedDateTime,
       int firstDisplayedCycle = 0,
+      // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
       int usageDays = 340,
       int lifetimeOfferDurationHours =
           RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
@@ -757,12 +759,14 @@ void main() {
     final grantExpirationDate = DateTime(2026, 7, 10, 9, 0, 0);
     final tickBeforeGrantExpiration = DateTime(2026, 7, 3, 9, 0, 0);
     final tickAfterGrantExpiration = DateTime(2026, 7, 10, 9, 0, 1);
+    // 付与が無ければオファーが出ない利用日数。通常のオファーの表示期間（既定 335 < n < 355）の外から選ぶ
+    const usageDaysOutsideOfferPeriod = 100;
 
     // 付与の期限・利用日数・初回表示時刻（周期0のキー）・現在時刻(tick)とその他の表示条件を操作したProviderContainerを返す
     Future<ProviderContainer> makeContainer({
       required DateTime? expirationDate,
       required DateTime tick,
-      int usageDays = 100,
+      int usageDays = usageDaysOutsideOfferPeriod,
       String? firstDisplayedDateTime,
       bool lifetimeOfferEnabled = true,
       bool isLifetimePurchased = false,
@@ -835,7 +839,7 @@ void main() {
     Future<bool> readShouldShowLifetimeOffer({
       required DateTime? expirationDate,
       required DateTime tick,
-      int usageDays = 100,
+      int usageDays = usageDaysOutsideOfferPeriod,
       String? firstDisplayedDateTime,
       bool lifetimeOfferEnabled = true,
       bool isLifetimePurchased = false,
@@ -982,39 +986,40 @@ void main() {
 
     group('#lifetimeOfferDeadlineProvider', () {
       test('付与の期限内は、付与の期限を表示期限にする', () async {
-        final container = await makeContainer(
-          expirationDate: grantExpirationDate,
-          tick: tickBeforeGrantExpiration,
-          usageDays: 340,
-          firstDisplayedDateTime:
-              DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
-        );
         expect(
-            container.listen(lifetimeOfferDeadlineProvider, (_, __) {}).read(),
+            (await makeContainer(
+              expirationDate: grantExpirationDate,
+              tick: tickBeforeGrantExpiration,
+              usageDays: 340,
+              firstDisplayedDateTime:
+                  DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
+            ))
+                .listen(lifetimeOfferDeadlineProvider, (_, __) {})
+                .read(),
             grantExpirationDate);
       });
 
       test('付与の期限を過ぎると、その周期の初回表示時刻から24時間後を表示期限にする', () async {
-        final container = await makeContainer(
-          expirationDate: grantExpirationDate,
-          tick: tickAfterGrantExpiration,
-          usageDays: 340,
-          firstDisplayedDateTime:
-              DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
-        );
         expect(
-            container.listen(lifetimeOfferDeadlineProvider, (_, __) {}).read(),
+            (await makeContainer(
+              expirationDate: grantExpirationDate,
+              tick: tickAfterGrantExpiration,
+              usageDays: 340,
+              firstDisplayedDateTime:
+                  DateTime(2026, 7, 2, 9, 0, 0).toIso8601String(),
+            ))
+                .listen(lifetimeOfferDeadlineProvider, (_, __) {})
+                .read(),
             DateTime(2026, 7, 3, 9, 0, 0));
       });
     });
 
     group('#lifetimeOfferRemainingDurationProvider', () {
       test('付与の期限内は、付与の期限までの残り時間を返す', () async {
-        final container = await makeContainer(
-            expirationDate: grantExpirationDate,
-            tick: tickBeforeGrantExpiration);
         expect(
-            container
+            (await makeContainer(
+                    expirationDate: grantExpirationDate,
+                    tick: tickBeforeGrantExpiration))
                 .listen(lifetimeOfferRemainingDurationProvider, (_, __) {})
                 .read(),
             const Duration(days: 7));

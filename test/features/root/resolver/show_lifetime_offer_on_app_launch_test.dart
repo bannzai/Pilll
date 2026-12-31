@@ -8,8 +8,10 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:mockito/mockito.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/features/lifetime_offer/lifetime_offer_copy_variant.dart';
 import 'package:pilll/features/lifetime_offer/page.dart';
 import 'package:pilll/features/lifetime_offer/provider.dart';
+import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/features/root/resolver/show_lifetime_offer_on_app_launch.dart';
 import 'package:pilll/features/root/resolver/show_paywall_on_app_launch.dart';
 import 'package:pilll/provider/app_is_released.dart';
@@ -66,6 +68,7 @@ void main() {
       WidgetTester tester, {
       Map<String, Object> initialSharedPreferencesValues = const {},
       bool shownPaywallOnThisAppLaunch = false,
+      // 周期0の通常のオファーの表示期間（既定 335 < n < 355）の内から選ぶ
       int usageDays = 340,
       DateTime? lifetimeOfferEntitlementExpirationDate,
       // true なら付与の期限を取得し終わらない状態にする
@@ -99,6 +102,12 @@ void main() {
             ),
             lifetimeDiscountPackageProvider.overrideWith(
               (ref) => _LifetimeFakePackage(),
+            ),
+            monthlyDiscountPackageProvider.overrideWith(
+              (ref) => _LifetimeFakePackage(),
+            ),
+            hasPurchasedAnyProductProvider.overrideWith(
+              (ref) => Future.value(false),
             ),
             lifetimePremiumPackageProvider.overrideWith(
               (ref) => _LifetimeFakePackage(),
@@ -218,6 +227,66 @@ void main() {
           findsOneWidget);
     });
 
+    // 起動したまま時刻を進め、付与の期限（2026-07-10 00:00:00）を過ぎた状態にする
+    Future<void> passGrantExpiration(WidgetTester tester) async {
+      (ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+              .read(tickProvider.notifier) as FakeTick)
+          .setFakeDateTime(dateTime: DateTime(2026, 7, 10, 0, 0, 1));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+        '起動中に運営が付与した買い切りオファーの期限を過ぎても、その起動ではモーダルが表示されず、表示済みフラグと初回表示時刻も記録されない',
+        (WidgetTester tester) async {
+      final sharedPreferences = await pumpShowLifetimeOfferOnAppLaunch(tester,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 10));
+      await passGrantExpiration(tester);
+
+      expect(find.byWidgetPredicate((widget) => widget is LifetimeOfferPage),
+          findsNothing);
+      expect(
+          sharedPreferences.getBool(lifetimeOfferAutoModalShownKey(cycle: 0)),
+          isNull);
+      expect(
+          sharedPreferences
+              .getString(lifetimeOfferFirstDisplayedDateTimeKey(cycle: 0)),
+          isNull);
+    });
+
+    testWidgets(
+        '利用3年以上で、付与の期限を過ぎた後に提示するプランの判定をやり直して表示条件が一度falseになっても、その起動ではモーダルが表示されない',
+        (WidgetTester tester) async {
+      await pumpShowLifetimeOfferOnAppLaunch(tester,
+          // 3年以上（1095日以上）で周期内の日数が表示期間の範囲内（1435 % 365 = 340）
+          usageDays: 1435,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 10));
+      await passGrantExpiration(tester);
+
+      expect(find.byWidgetPredicate((widget) => widget is LifetimeOfferPage),
+          findsNothing);
+    });
+
+    testWidgets('オファー画面を開いたまま運営が付与した買い切りオファーの期限を過ぎても、2枚目のオファー画面が重ならない',
+        (WidgetTester tester) async {
+      await pumpShowLifetimeOfferOnAppLaunch(tester,
+          lifetimeOfferEntitlementExpirationDate: DateTime(2026, 7, 10));
+      // お知らせバーのタップと同じ関数で画面を開く
+      unawaited(showLifetimeOfferPage(
+        tester.element(find.byType(Scaffold)),
+        source: PaywallSource.lifetimeOfferBar,
+        copyVariant: LifetimeOfferCopyVariant.defaultVariant,
+        isMonthly300Offer: false,
+      ));
+      await tester.pumpAndSettle();
+      await passGrantExpiration(tester);
+
+      // 背面のルートの画面も数えるため skipOffstage: false にする
+      expect(
+          find.byWidgetPredicate((widget) => widget is LifetimeOfferPage,
+              skipOffstage: false),
+          findsOneWidget);
+    });
+
     testWidgets('表示済みフラグが立っている場合はモーダルが表示されない', (WidgetTester tester) async {
       await pumpShowLifetimeOfferOnAppLaunch(
         tester,
@@ -263,10 +332,10 @@ void main() {
         (WidgetTester tester) async {
       await pumpShowLifetimeOfferOnAppLaunch(tester);
 
-      final container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      expect(container.read(shownPaywallOnThisAppLaunchProvider), isTrue);
+      expect(
+          ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
+              .read(shownPaywallOnThisAppLaunchProvider),
+          isTrue);
     });
 
     testWidgets('同一起動で起動時ペイウォールが表示済みの場合はモーダルが表示されず、フラグも初回表示時刻も記録されない',
