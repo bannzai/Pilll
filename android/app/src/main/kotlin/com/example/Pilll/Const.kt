@@ -16,5 +16,14 @@ abstract class Const {
 
         const val settingPillSheetAppearanceMode =
             "settingPillSheetAppearanceMode" // number or date or sequential
+
+        /** ピルの番号の書式のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
+        const val widgetPillNumberFormat = "widgetPillNumberFormat"
+
+        /** 何日目かの書式のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
+        const val widgetDayNumberFormat = "widgetDayNumberFormat"
+
+        /** 服用を終えたことを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
+        const val widgetAlreadyTakenLabel = "widgetAlreadyTakenLabel"
     }
 }

@@ -35,7 +35,6 @@
                 android:layout_height="wrap_content"
                 android:ems="10"
                 android:inputType="textPersonName"
-                android:text="月曜日"
                 android:maxLines="1"
                 android:background="@android:color/transparent"
                 />
@@ -72,7 +71,7 @@
                     android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
-                    android:text="18日目"
+                    android:text="18"
                     android:textSize="15sp"
                     android:textFontWeight="600"
                     android:background="@android:color/transparent"
@@ -85,11 +84,10 @@
                     android:layout_height="wrap_content"
                     android:ems="10"
                     android:inputType="textPersonName"
-                    android:text="服用済み"
                     android:textSize="15sp"
                     android:textFontWeight="600"
                     android:background="@android:color/transparent"
-                    android:maxLines="1"
+                    android:maxLines="2"
                     android:layout_marginTop="10dp"
                     />
             </LinearLayout>

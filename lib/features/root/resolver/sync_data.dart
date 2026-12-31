@@ -1,6 +1,7 @@
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter/material.dart';
+import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/native/widget.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/user.dart';
@@ -47,7 +48,9 @@ class SyncDataResolver extends HookConsumerWidget {
 
       f();
       return null;
-    }, [latestPillSheetGroup.asData?.value]);
+      // ウィジェットの文言も渡しているため、表示言語が変わった時も渡し直す。
+      // L は変わっても build を起こさないので、端末の言語の変更は Localizations への依存で受け取る
+    }, [latestPillSheetGroup.asData?.value, L.localeName, Localizations.localeOf(context)]);
 
     return const SizedBox();
   }

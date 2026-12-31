@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/features/localizations/l.dart';
+import 'package:pilll/l10n/app_localizations.dart';
 import 'package:pilll/native/widget.dart';
 
 void main() {
@@ -52,6 +54,37 @@ void main() {
         );
       },
     );
+
+    // ネイティブ側は {number} を番号に置き換えて表示するため、全言語の書式に {number} がそのまま残ることを確かめる
+    for (final locale in AppLocalizations.supportedLocales) {
+      test('表示言語が $locale の時は、その言語の番号の書式と服用済みの文言を渡す', () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        final homeWidgetCalls = <MethodCall>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(homeWidgetChannel, (call) async {
+          homeWidgetCalls.add(call);
+          return true;
+        });
+        final originalL = L;
+        L = lookupAppLocalizations(locale);
+        addTearDown(() {
+          L = originalL;
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(homeWidgetChannel, null);
+        });
+
+        await syncActivePillSheetValue(pillSheetGroup: null);
+
+        // saveWidgetData に渡した id と data の対応
+        final savedWidgetData = {
+          for (final call in homeWidgetCalls.where((call) => call.method == 'saveWidgetData'))
+            (call.arguments as Map)['id']: (call.arguments as Map)['data'],
+        };
+        expect((savedWidgetData['widgetPillNumberFormat'] as String).replaceAll('{number}', '5'), L.withNumber('5'));
+        expect((savedWidgetData['widgetDayNumberFormat'] as String).replaceAll('{number}', '5'), L.withDay('5'));
+        expect(savedWidgetData['widgetPillNumberFormat'], contains('{number}'));
+        expect(savedWidgetData['widgetDayNumberFormat'], contains('{number}'));
+        expect(savedWidgetData['widgetAlreadyTakenLabel'], L.alreadyTaken);
+      });
+    }
   });
 
   group('#syncUserStatus', () {

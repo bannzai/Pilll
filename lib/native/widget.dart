@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
@@ -29,6 +30,12 @@ Future<void> syncActivePillSheetValue({
       'settingPillSheetAppearanceMode': pillSheetGroup?.pillSheetAppearanceMode.name,
       // NOTE: settingPillSheetAppearanceMode から移行中。強制アップデートが浸透してから削除する。 since: 2025-05-25
       'pillSheetGroupPillSheetAppearanceMode': pillSheetGroup?.pillSheetAppearanceMode.name,
+      // ウィジェットの文言。日付が変わるとウィジェットはアプリを開かずに番号を進めるため、番号を入れた後の文ではなく、
+      // ネイティブ側が {number} を進めた後の番号に置き換える書式を渡す。
+      // 記録画面の formattedPillNumber ではなく withNumber を使うのは、幅の狭いウィジェットに収まる短い訳が多いため (例: ru は「№ 5」と「5-я таблетка」)
+      'widgetPillNumberFormat': L.withNumber('{number}'),
+      'widgetDayNumberFormat': L.withDay('{number}'),
+      'widgetAlreadyTakenLabel': L.alreadyTaken,
     };
     for (final element in map.entries) {
       // null はキーの削除になる (iOS は home_widget 0.10.0 以降が NSNull を削除として扱う https://github.com/ABausG/home_widget/pull/450 。Android は plugin が null を削除として扱う)
