@@ -5,7 +5,7 @@ import 'package:pilll/components/sheet/survey_sheet.dart';
 
 void main() {
   group('#showSurveySheet', () {
-    testWidgets('シートを出し、閉じる時に渡された値を返す', (tester) async {
+    testWidgets('シートを出し、閉じられた時に終わる', (tester) async {
       late BuildContext context;
       await tester.pumpWidget(
         MaterialApp(
@@ -17,15 +17,15 @@ void main() {
           ),
         ),
       );
-      final result = showSurveySheet<String>(context, sheet: const Text('理由'));
+      final closed = showSurveySheet(context, sheet: const Text('理由'));
       await tester.pumpAndSettle();
 
       expect(find.text('理由'), findsOneWidget);
 
-      Navigator.of(tester.element(find.text('理由'))).pop('選んだ値');
+      Navigator.of(tester.element(find.text('理由'))).pop();
       await tester.pumpAndSettle();
 
-      expect(await result, '選んだ値');
+      await expectLater(closed, completes);
       expect(find.text('理由'), findsNothing);
     });
   });

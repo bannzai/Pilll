@@ -19,21 +19,18 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 
 /// 購入の確認画面で取り消した人に、この端末で 1 回だけ理由を聞く。
 ///
-/// [suggestedPackage] は理由を選んだ後に案内するプラン。null の時は理由だけを聞く。
-/// 案内したプランを購入するボタンが押された時だけ、そのプランを返す。購入は呼び出し側が行う。
 /// 呼び出しと同じ処理の中でシートを開き、開くまでの間に別の購入やほかの画面が割り込まない。
-Future<Package?> showPurchaseCancelSurveySheet(
+Future<void> showPurchaseCancelSurveySheet(
   BuildContext context,
   WidgetRef ref, {
   required Package cancelledPackage,
-  required Package? suggestedPackage,
   required PaywallSource source,
 }) async {
   if (!ref.read(remoteConfigParameterProvider).purchaseCancelSurveyEnabled) {
-    return null;
+    return;
   }
   if (ref.read(boolSharedPreferencesProvider(BoolKey.purchaseCancelSurveyShown)).value == true) {
-    return null;
+    return;
   }
   unawaited(ref.read(boolSharedPreferencesProvider(BoolKey.purchaseCancelSurveyShown).notifier).set(true));
 
@@ -41,23 +38,19 @@ Future<Package?> showPurchaseCancelSurveySheet(
     name: 'purchase_cancel_survey_viewed',
     parameters: purchaseEventParameters(package: cancelledPackage, source: source),
   );
-  return showSurveySheet<Package>(
+  await showSurveySheet(
     context,
     sheet: PurchaseCancelSurveySheet(
       cancelledPackage: cancelledPackage,
-      suggestedPackage: suggestedPackage,
       source: source,
     ),
   );
 }
 
-/// 取り消した理由の選択肢を出し、選んだ後は [suggestedPackage] の案内か、お礼に切り替わるシート
+/// 取り消した理由の選択肢を出し、選んだ後はお礼に切り替わるシート
 class PurchaseCancelSurveySheet extends HookWidget {
   /// 購入の確認画面で取り消したプラン。出す選択肢を決めるのと、記録に使う
   final Package cancelledPackage;
-
-  /// 理由を選んだ後に案内するプラン。null の時は案内せずお礼を出す
-  final Package? suggestedPackage;
 
   /// 取り消した課金画面の入口。記録にだけ使う
   final PaywallSource source;
@@ -65,21 +58,17 @@ class PurchaseCancelSurveySheet extends HookWidget {
   const PurchaseCancelSurveySheet({
     super.key,
     required this.cancelledPackage,
-    required this.suggestedPackage,
     required this.source,
   });
 
   @override
   Widget build(BuildContext context) {
     final selectedReason = useState<PurchaseCancelReason?>(null);
-    final suggestedPackage = this.suggestedPackage;
 
     return SurveySheetFrame(
       content: selectedReason.value == null
           ? PurchaseCancelReasonList(cancelledPackage: cancelledPackage, source: source, selectedReason: selectedReason)
-          : suggestedPackage != null
-              ? PurchaseCancelSuggestedPlan(suggestedPackage: suggestedPackage, source: source)
-              : const PurchaseCancelSurveyThanks(),
+          : const PurchaseCancelSurveyThanks(),
     );
   }
 }
@@ -135,55 +124,7 @@ class PurchaseCancelReasonList extends StatelessWidget {
   }
 }
 
-/// 課金画面に出ている価格のまま、[suggestedPackage] を案内する。購入するボタンはシートを閉じて [suggestedPackage] を返す
-class PurchaseCancelSuggestedPlan extends StatelessWidget {
-  /// 案内するプラン
-  final Package suggestedPackage;
-
-  /// 取り消した課金画面の入口。記録にだけ使う
-  final PaywallSource source;
-
-  const PurchaseCancelSuggestedPlan({super.key, required this.suggestedPackage, required this.source});
-
-  @override
-  Widget build(BuildContext context) {
-    final isAnnual = suggestedPackage.packageType == PackageType.annual;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          isAnnual ? L.purchaseCancelSurveyAnnualPlanSuggestion : L.purchaseCancelSurveyMonthlyPlanSuggestion,
-          textAlign: TextAlign.center,
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w600, fontSize: 17, color: TextColor.main),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          isAnnual ? L.annualPlan : L.monthlyPlan,
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w700, fontSize: 16, color: TextColor.main),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          isAnnual ? L.annualPrice(suggestedPackage.storeProduct.priceString) : L.monthlyPrice(suggestedPackage.storeProduct.priceString),
-          style: const TextStyle(fontFamily: FontFamily.japanese, fontWeight: FontWeight.w400, fontSize: 16, color: TextColor.main),
-        ),
-        const SizedBox(height: 24),
-        PrimaryButton(
-          text: L.purchaseCancelSurveyPurchaseSuggestedPlan,
-          onPressed: () async {
-            analytics.logEvent(
-              name: 'purchase_cancel_survey_plan_pressed',
-              parameters: purchaseEventParameters(package: suggestedPackage, source: source),
-            );
-            Navigator.of(context).pop(suggestedPackage);
-          },
-        ),
-      ],
-    );
-  }
-}
-
-/// 案内するプランが無い時に、理由を選んだ後に出すお礼
+/// 理由を選んだ後に出すお礼
 class PurchaseCancelSurveyThanks extends StatelessWidget {
   const PurchaseCancelSurveyThanks({super.key});
 

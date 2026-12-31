@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/premium_introduction/components/lifetime_purchase_button.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
-import 'package:pilll/features/premium_introduction/util/purchase_event_parameters.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/features/premium_introduction/components/annual_purchase_button.dart';
 import 'package:pilll/features/premium_introduction/components/monthly_purchase_button.dart';
@@ -54,7 +53,7 @@ class PurchaseButtons extends HookConsumerWidget {
                   name: 'pressed_monthly_purchase_button',
                   parameters: {'paywall_source': source.value},
                 );
-                await _purchase(context, ref, package: monthlyPackage, purchase: purchase, isSuggestedByCancelSurvey: false);
+                await _purchase(context, ref, package: monthlyPackage, purchase: purchase);
               },
             ),
             const SizedBox(width: 16),
@@ -68,7 +67,7 @@ class PurchaseButtons extends HookConsumerWidget {
                   name: 'pressed_annual_purchase_button',
                   parameters: {'paywall_source': source.value},
                 );
-                await _purchase(context, ref, package: annualPackage, purchase: purchase, isSuggestedByCancelSurvey: false);
+                await _purchase(context, ref, package: annualPackage, purchase: purchase);
               },
             ),
             const Spacer(),
@@ -86,7 +85,7 @@ class PurchaseButtons extends HookConsumerWidget {
                 name: 'pressed_lifetime_purchase_button',
                 parameters: {'paywall_source': source.value},
               );
-              await _purchase(context, ref, package: lifetimePackage, purchase: purchase, isSuggestedByCancelSurvey: false);
+              await _purchase(context, ref, package: lifetimePackage, purchase: purchase);
             },
           ),
         ],
@@ -94,13 +93,11 @@ class PurchaseButtons extends HookConsumerWidget {
     );
   }
 
-  /// [isSuggestedByCancelSurvey] は、取り消した理由を聞く画面で案内したプランの購入かどうか
   Future<void> _purchase(
     BuildContext context,
     WidgetRef ref, {
     required Package package,
     required Purchase purchase,
-    required bool isSuggestedByCancelSurvey,
   }) async {
     if (isLoading.value) {
       return;
@@ -120,12 +117,6 @@ class PurchaseButtons extends HookConsumerWidget {
       isLoading.value = false;
     }
 
-    if (isPurchased && isSuggestedByCancelSurvey) {
-      analytics.logEvent(
-        name: 'purchase_cancel_survey_plan_purchased',
-        parameters: purchaseEventParameters(package: package, source: source),
-      );
-    }
     if (!context.mounted) {
       return;
     }
@@ -143,20 +134,6 @@ class PurchaseButtons extends HookConsumerWidget {
       return;
     }
 
-    final suggestedPackage = await showPurchaseCancelSurveySheet(
-      context,
-      ref,
-      cancelledPackage: package,
-      suggestedPackage: switch (package.packageType) {
-        PackageType.monthly => annualPackage,
-        PackageType.annual => monthlyPackage,
-        // 買い切りの売上を月額・年額に置き換えないため、買い切りを取り消した人には別のプランを案内しない
-        _ => null,
-      },
-      source: source,
-    );
-    if (suggestedPackage != null && context.mounted) {
-      await _purchase(context, ref, package: suggestedPackage, purchase: purchase, isSuggestedByCancelSurvey: true);
-    }
+    await showPurchaseCancelSurveySheet(context, ref, cancelledPackage: package, source: source);
   }
 }

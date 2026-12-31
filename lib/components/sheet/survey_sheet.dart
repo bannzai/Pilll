@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:pilll/components/atoms/color.dart';
 import 'package:pilll/components/sheet/sheet_close_button.dart';
 
-/// 理由を聞くシート [sheet] を下から出す。シートを閉じる時に渡された値を返し、値を渡さずに閉じた時は null を返す
-Future<T?> showSurveySheet<T>(BuildContext context, {required Widget sheet}) => showModalBottomSheet<T>(
+/// 理由を聞くシート [sheet] を下から出し、閉じられた時に終わる
+Future<void> showSurveySheet(BuildContext context, {required Widget sheet}) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

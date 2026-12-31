@@ -21,7 +21,7 @@ Future<void> showUnsubscribeSurveySheet(BuildContext context, {required String p
     name: 'unsubscribe_survey_viewed',
     parameters: {'product_identifier': productIdentifier},
   );
-  return showSurveySheet<void>(context, sheet: UnsubscribeSurveySheet(productIdentifier: productIdentifier));
+  return showSurveySheet(context, sheet: UnsubscribeSurveySheet(productIdentifier: productIdentifier));
 }
 
 /// 自動更新を止めた理由の選択肢を出し、選んだ後は理由に合わせた案内に切り替わるシート

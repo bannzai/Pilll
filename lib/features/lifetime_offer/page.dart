@@ -283,8 +283,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                                       );
                                     }
                                   } else if (context.mounted) {
-                                    showPurchaseCancelSurveySheet(context, ref,
-                                        cancelledPackage: offerPackage, suggestedPackage: null, source: source);
+                                    showPurchaseCancelSurveySheet(context, ref, cancelledPackage: offerPackage, source: source);
                                   }
                                 } catch (error) {
                                   debugPrint('caused purchase error for $error');

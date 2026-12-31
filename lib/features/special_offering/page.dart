@@ -226,7 +226,7 @@ class SpecialOfferingPageBody extends HookConsumerWidget {
                                   );
                                 }
                               } else if (context.mounted) {
-                                showPurchaseCancelSurveySheet(context, ref, cancelledPackage: package, suggestedPackage: null, source: source);
+                                showPurchaseCancelSurveySheet(context, ref, cancelledPackage: package, source: source);
                               }
                             } catch (error) {
                               debugPrint('caused purchase error for $error');

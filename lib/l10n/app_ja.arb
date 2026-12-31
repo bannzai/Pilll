@@ -3003,18 +3003,6 @@
   "@purchaseCancelSurveyTitle": {
     "description": "プレミアムプランの購入の確認画面で取り消した人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
   },
-  "purchaseCancelSurveyAnnualPlanSuggestion": "年額プランもお選びいただけます",
-  "@purchaseCancelSurveyAnnualPlanSuggestion": {
-    "description": "月額プランの購入を取り消した人に、年額プランを案内する見出しです。この下に年額プランの名前と価格を表示します。annualPlan と同じ訳語を使います。"
-  },
-  "purchaseCancelSurveyMonthlyPlanSuggestion": "月額プランもお選びいただけます",
-  "@purchaseCancelSurveyMonthlyPlanSuggestion": {
-    "description": "年額プランの購入を取り消した人に、月額プランを案内する見出しです。この下に月額プランの名前と価格を表示します。monthlyPlan と同じ訳語を使います。"
-  },
-  "purchaseCancelSurveyPurchaseSuggestedPlan": "このプランを購入する",
-  "@purchaseCancelSurveyPurchaseSuggestedPlan": {
-    "description": "案内したプランの購入を始めるボタンのラベルです。押すとストアの購入の確認画面が開きます。原文と同程度の長さの短い語句にします。"
-  },
   "unsubscribeSurveyTitle": "自動更新を停止した理由を教えてください",
   "@unsubscribeSurveyTitle": {
     "description": "プレミアムプランの自動更新を止めて、まだ期限が残っている人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
