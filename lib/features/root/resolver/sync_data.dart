@@ -34,7 +34,8 @@ class SyncDataResolver extends HookConsumerWidget {
 
     useEffect(() {
       final f = (() async {
-        if (latestPillSheetGroup.isLoading) {
+        // 取得に失敗した時に null を渡すと、ウィジェットに保存済みの番号が消えて「シートがありません」になるため、エラーの時も渡さない
+        if (latestPillSheetGroup.isLoading || latestPillSheetGroup.hasError) {
           return;
         }
         try {

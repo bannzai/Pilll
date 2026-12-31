@@ -62,6 +62,20 @@ void main() {
     });
   }
 
+  group('#escape_android', () {
+    test('XML の記号と、Android の文字列リソースで特別な意味を持つ引用符とバックスラッシュをエスケープする', () {
+      expect(
+        Process.runSync('python3', [
+          '-B',
+          '-c',
+          'import sys; sys.path.insert(0, "scripts"); from generate_widget_strings import escape_android; print(escape_android(sys.argv[1]), end="")',
+          r'''l'eau "x" \ & <''',
+        ]).stdout,
+        r'''l\'eau \"x\" \\ &amp; &lt;''',
+      );
+    });
+  });
+
   group('#app_widget_description', () {
     test('dev と prod の strings.xml が app_widget_description を上書きしない', () {
       // flavor の values は main の values より優先されるため、残っていると en の代わりにその文言が出る
