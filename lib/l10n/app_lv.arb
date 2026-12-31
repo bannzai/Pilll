@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu",
   "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām",
   "surveyReasonNone": "Neviens no šiem variantiem",
-  "unsubscribeReasonStoppedAhead": "Laikus izslēdzu automātisko atjaunošanu, lai neaizmirstu"
+  "unsubscribeReasonStoppedAhead": "Laikus izslēdzu automātisko atjaunošanu, lai neaizmirstu",
+  "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek"
 }

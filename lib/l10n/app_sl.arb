@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Skrbela sta me samodejno podaljšanje in način preklica naročnine",
   "surveyReasonPrice": "Cena je glede na razpoložljive funkcije visoka",
   "surveyReasonNone": "Nobena od teh možnosti",
-  "unsubscribeReasonStoppedAhead": "Samodejno podaljšanje sem izklopila vnaprej, da ne bi pozabila"
+  "unsubscribeReasonStoppedAhead": "Samodejno podaljšanje sem izklopila vnaprej, da ne bi pozabila",
+  "unsubscribeReasonFreeIsEnough": "Brezplačne funkcije mi zadostujejo"
 }

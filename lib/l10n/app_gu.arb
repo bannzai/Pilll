@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "આપમેળે નવીકરણ અને સબ્સ્ક્રિપ્શન કેવી રીતે રદ કરવું તે અંગે ચિંતા હતી",
   "surveyReasonPrice": "ઉપલબ્ધ સુવિધાઓની સરખામણીએ કિંમત વધારે છે",
   "surveyReasonNone": "આમાંથી કોઈ નહીં",
-  "unsubscribeReasonStoppedAhead": "ભૂલી ન જાઉં એટલે આપમેળે થતું નવીનીકરણ અગાઉથી બંધ કરી દીધું"
+  "unsubscribeReasonStoppedAhead": "ભૂલી ન જાઉં એટલે આપમેળે થતું નવીનીકરણ અગાઉથી બંધ કરી દીધું",
+  "unsubscribeReasonFreeIsEnough": "મારા માટે મફત સુવિધાઓ પૂરતી છે"
 }

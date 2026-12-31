@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Nag-aalala po ako sa awtomatikong pag-renew at kung paano kanselahin ang subscription",
   "surveyReasonPrice": "Mataas ang presyo para sa mga feature na magagamit",
   "surveyReasonNone": "Wala sa mga ito",
-  "unsubscribeReasonStoppedAhead": "Maaga kong inihinto ang awtomatikong pag-renew para hindi ko ito makalimutan"
+  "unsubscribeReasonStoppedAhead": "Maaga kong inihinto ang awtomatikong pag-renew para hindi ko ito makalimutan",
+  "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng feature"
 }

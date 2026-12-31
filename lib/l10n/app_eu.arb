@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Kezkatzen ninduten berritze automatikoak eta harpidetza nola utzi",
   "surveyReasonPrice": "Prezioa altua da erabilgarri dauden funtzioetarako",
   "surveyReasonNone": "Hauetako bat ere ez",
-  "unsubscribeReasonStoppedAhead": "Berritze automatikoa garaiz desaktibatu nuen, ahaztu ez zekidan"
+  "unsubscribeReasonStoppedAhead": "Berritze automatikoa garaiz desaktibatu nuen, ahaztu ez zekidan",
+  "unsubscribeReasonFreeIsEnough": "Doako funtzioak nahikoa ditut"
 }

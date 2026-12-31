@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Ինձ անհանգստացնում էին ավտոմատ երկարաձգումն ու բաժանորդագրությունը չեղարկելու ձևը",
   "surveyReasonPrice": "Գինը բարձր է հասանելի գործառույթների համեմատ",
   "surveyReasonNone": "Սրանցից ոչ մեկը",
-  "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ"
+  "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ",
+  "unsubscribeReasonFreeIsEnough": "Անվճար գործառույթներն ինձ բավարար են"
 }

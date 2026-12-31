@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Le renouvellement automatique et la façon de résilier l’abonnement m’inquiétaient",
   "surveyReasonPrice": "Le prix est élevé par rapport aux fonctionnalités disponibles",
   "surveyReasonNone": "Aucune de ces réponses",
-  "unsubscribeReasonStoppedAhead": "J’ai désactivé le renouvellement automatique à l’avance pour ne pas oublier"
+  "unsubscribeReasonStoppedAhead": "J’ai désactivé le renouvellement automatique à l’avance pour ne pas oublier",
+  "unsubscribeReasonFreeIsEnough": "Les fonctionnalités gratuites me suffisent"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Tôi lo về việc tự động gia hạn và cách hủy gói đăng ký",
   "surveyReasonPrice": "Giá cao so với các tính năng hiện có",
   "surveyReasonNone": "Không có lý do nào trong số này",
-  "unsubscribeReasonStoppedAhead": "Đã tắt gia hạn tự động từ sớm để khỏi quên"
+  "unsubscribeReasonStoppedAhead": "Đã tắt gia hạn tự động từ sớm để khỏi quên",
+  "unsubscribeReasonFreeIsEnough": "Các tính năng miễn phí đã đủ cho mình"
 }

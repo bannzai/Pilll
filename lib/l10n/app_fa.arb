@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "درباره تمدید خودکار و روش لغو اشتراک نگران بودم",
   "surveyReasonPrice": "قیمت نسبت به امکانات موجود بالاست",
   "surveyReasonNone": "هیچ‌کدام از این‌ها",
-  "unsubscribeReasonStoppedAhead": "تمدید خودکار را زودتر غیرفعال کردم تا یادم نرود"
+  "unsubscribeReasonStoppedAhead": "تمدید خودکار را زودتر غیرفعال کردم تا یادم نرود",
+  "unsubscribeReasonFreeIsEnough": "امکانات رایگان برایم کافی است"
 }

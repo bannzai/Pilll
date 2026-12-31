@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Më shqetësonin rinovimi automatik dhe mënyra e anulimit të abonimit",
   "surveyReasonPrice": "Çmimi është i lartë për funksionet e disponueshme",
   "surveyReasonNone": "Asnjë nga këto",
-  "unsubscribeReasonStoppedAhead": "E çaktivizova rinovimin automatik më herët që të mos harroja"
+  "unsubscribeReasonStoppedAhead": "E çaktivizova rinovimin automatik më herët që të mos harroja",
+  "unsubscribeReasonFreeIsEnough": "Veçoritë falas më mjaftojnë"
 }

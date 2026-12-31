@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Aggódtam az automatikus megújulás és az előfizetés lemondásának módja miatt",
   "surveyReasonPrice": "Az ár magas az elérhető funkciókhoz képest",
   "surveyReasonNone": "Egyik sem",
-  "unsubscribeReasonStoppedAhead": "Előre kikapcsoltam az automatikus megújítást, nehogy elfelejtsem"
+  "unsubscribeReasonStoppedAhead": "Előre kikapcsoltam az automatikus megújítást, nehogy elfelejtsem",
+  "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem"
 }

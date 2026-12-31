@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "ස්වයංක්‍රීය අලුත් කිරීම සහ දායකත්වය අවලංගු කරන ආකාරය ගැන කනස්සල්ලක් තිබුණා",
   "surveyReasonPrice": "ලබා ගත හැකි පහසුකම්වලට සාපේක්ෂව මිල වැඩියි",
   "surveyReasonNone": "මේවායින් කිසිවක් නොවේ",
-  "unsubscribeReasonStoppedAhead": "අමතක නොවීමට ස්වයංක්‍රීය අලුත් කිරීම කලින්ම නතර කළා"
+  "unsubscribeReasonStoppedAhead": "අමතක නොවීමට ස්වයංක්‍රීය අලුත් කිරීම කලින්ම නතර කළා",
+  "unsubscribeReasonFreeIsEnough": "නොමිලේ ඇති විශේෂාංග මට ප්‍රමාණවත්"
 }

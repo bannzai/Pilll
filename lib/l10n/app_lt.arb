@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Nerimą kėlė automatinis pratęsimas ir tai, kaip atšaukti prenumeratą",
   "surveyReasonPrice": "Kaina didelė, palyginti su prieinamomis funkcijomis",
   "surveyReasonNone": "Nė vienas iš šių variantų",
-  "unsubscribeReasonStoppedAhead": "Automatinį pratęsimą išjungiau iš anksto, kad nepamirščiau"
+  "unsubscribeReasonStoppedAhead": "Automatinį pratęsimą išjungiau iš anksto, kad nepamirščiau",
+  "unsubscribeReasonFreeIsEnough": "Nemokamų funkcijų man pakanka"
 }

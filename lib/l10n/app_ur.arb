@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "خودکار تجدید اور رکنیت منسوخ کرنے کے طریقے کے بارے میں فکر تھی",
   "surveyReasonPrice": "دستیاب سہولتوں کے مقابلے میں قیمت زیادہ ہے",
   "surveyReasonNone": "ان میں سے کوئی بھی نہیں",
-  "unsubscribeReasonStoppedAhead": "بھولنے سے بچنے کے لیے خودکار تجدید پہلے ہی بند کر دی"
+  "unsubscribeReasonStoppedAhead": "بھولنے سے بچنے کے لیے خودکار تجدید پہلے ہی بند کر دی",
+  "unsubscribeReasonFreeIsEnough": "مفت سہولتیں میرے لیے کافی ہیں"
 }

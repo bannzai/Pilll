@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Automaattinen uusiminen ja tilauksen peruminen mietityttivät minua",
   "surveyReasonPrice": "Hinta on korkea saatavilla oleviin ominaisuuksiin nähden",
   "surveyReasonNone": "Ei mikään näistä",
-  "unsubscribeReasonStoppedAhead": "Poistin automaattisen uusimisen käytöstä ajoissa, etten unohtaisi sitä"
+  "unsubscribeReasonStoppedAhead": "Poistin automaattisen uusimisen käytöstä ajoissa, etten unohtaisi sitä",
+  "unsubscribeReasonFreeIsEnough": "Ilmaiset ominaisuudet riittävät minulle"
 }

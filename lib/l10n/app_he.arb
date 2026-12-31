@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "החידוש האוטומטי והדרך לבטל את המינוי עוררו בי חשש",
   "surveyReasonPrice": "המחיר גבוה ביחס לתכונות הזמינות",
   "surveyReasonNone": "אף אחת מהאפשרויות האלה",
-  "unsubscribeReasonStoppedAhead": "כיביתי את החידוש האוטומטי מראש כדי שלא אשכח"
+  "unsubscribeReasonStoppedAhead": "כיביתי את החידוש האוטומטי מראש כדי שלא אשכח",
+  "unsubscribeReasonFreeIsEnough": "התכונות החינמיות מספיקות לי"
 }

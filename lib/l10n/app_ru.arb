@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Меня беспокоили автоматическое продление и то, как отменить подписку",
   "surveyReasonPrice": "Цена высока для доступных функций",
   "surveyReasonNone": "Ни один из этих вариантов",
-  "unsubscribeReasonStoppedAhead": "Отключили автопродление заранее, чтобы не забыть"
+  "unsubscribeReasonStoppedAhead": "Отключили автопродление заранее, чтобы не забыть",
+  "unsubscribeReasonFreeIsEnough": "Мне достаточно бесплатных функций"
 }

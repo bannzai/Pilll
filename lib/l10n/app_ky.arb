@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Автоматтык узартуу жана жазылууну кантип токтотуу керектиги тынчсыздандырды",
   "surveyReasonPrice": "Жеткиликтүү мүмкүнчүлүктөрүнө салыштырмалуу баасы жогору",
   "surveyReasonNone": "Булардын эч бири эмес",
-  "unsubscribeReasonStoppedAhead": "Унутуп калбаш үчүн автоматтык узартууну алдын ала өчүргөм"
+  "unsubscribeReasonStoppedAhead": "Унутуп калбаш үчүн автоматтык узартууну алдын ала өчүргөм",
+  "unsubscribeReasonFreeIsEnough": "Мага акысыз мүмкүнчүлүктөр жетиштүү"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Автоматаар сунгагдах эсэх, захиалгаа хэрхэн цуцлах талаар санаа зовж байсан",
   "surveyReasonPrice": "Ашиглах боломжтой үйлдлүүдтэй нь харьцуулахад үнэ өндөр байна",
   "surveyReasonNone": "Эдгээрийн аль нь ч биш",
-  "unsubscribeReasonStoppedAhead": "Мартахгүйн тулд автоматаар сунгахыг урьдчилан зогсоосон"
+  "unsubscribeReasonStoppedAhead": "Мартахгүйн тулд автоматаар сунгахыг урьдчилан зогсоосон",
+  "unsubscribeReasonFreeIsEnough": "Үнэгүй боломжууд надад хангалттай"
 }

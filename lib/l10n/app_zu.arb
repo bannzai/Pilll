@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Bengikhathazekile ngokuvuselelwa okuzenzakalelayo nangendlela yokukhansela ukubhalisa",
   "surveyReasonPrice": "Intengo iphezulu uma iqhathaniswa nezici ezitholakalayo",
   "surveyReasonNone": "Akukho kulokhu okungifanele",
-  "unsubscribeReasonStoppedAhead": "Ngivale ukuvuselelwa okuzenzakalelayo kusenesikhathi ukuze ngingakhohlwa"
+  "unsubscribeReasonStoppedAhead": "Ngivale ukuvuselelwa okuzenzakalelayo kusenesikhathi ukuze ngingakhohlwa",
+  "unsubscribeReasonFreeIsEnough": "Izici zamahhala zinganele"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg",
   "surveyReasonPrice": "De prijs is hoog voor de beschikbare functies",
   "surveyReasonNone": "Geen van deze opties",
-  "unsubscribeReasonStoppedAhead": "Ik heb automatisch verlengen op tijd uitgezet, zodat ik het niet zou vergeten"
+  "unsubscribeReasonStoppedAhead": "Ik heb automatisch verlengen op tijd uitgezet, zodat ik het niet zou vergeten",
+  "unsubscribeReasonFreeIsEnough": "De gratis functies zijn genoeg voor mij"
 }

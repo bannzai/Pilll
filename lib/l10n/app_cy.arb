@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Roedd adnewyddu awtomatig a sut i ganslo'r tanysgrifiad yn peri pryder",
   "surveyReasonPrice": "Mae'r pris yn uchel o'i gymharu â'r nodweddion sydd ar gael",
   "surveyReasonNone": "Dim un o’r rhain",
-  "unsubscribeReasonStoppedAhead": "Fe wnes i ddiffodd adnewyddu awtomatig ymlaen llaw rhag anghofio"
+  "unsubscribeReasonStoppedAhead": "Fe wnes i ddiffodd adnewyddu awtomatig ymlaen llaw rhag anghofio",
+  "unsubscribeReasonFreeIsEnough": "Mae'r nodweddion am ddim yn ddigon i mi"
 }

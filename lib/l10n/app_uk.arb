@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Мене непокоїли автоматичне поновлення та спосіб скасування підписки",
   "surveyReasonPrice": "Ціна висока порівняно з доступними функціями",
   "surveyReasonNone": "Жоден із цих варіантів",
-  "unsubscribeReasonStoppedAhead": "Заздалегідь вимкнули автоматичне поновлення, щоб не забути"
+  "unsubscribeReasonStoppedAhead": "Заздалегідь вимкнули автоматичне поновлення, щоб не забути",
+  "unsubscribeReasonFreeIsEnough": "Мені достатньо безкоштовних функцій"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Nilikuwa na wasiwasi kuhusu kusasishwa kiotomatiki na jinsi ya kughairi usajili",
   "surveyReasonPrice": "Bei ni kubwa ikilinganishwa na vipengele vinavyopatikana",
   "surveyReasonNone": "Hakuna kati ya haya",
-  "unsubscribeReasonStoppedAhead": "Nilizima usasishaji wa kiotomatiki mapema ili nisisahau"
+  "unsubscribeReasonStoppedAhead": "Nilizima usasishaji wa kiotomatiki mapema ili nisisahau",
+  "unsubscribeReasonFreeIsEnough": "Vipengele vya bure vinanitosha"
 }

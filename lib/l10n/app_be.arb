@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Мяне непакоілі аўтаматычнае падаўжэнне і тое, як скасаваць падпіску",
   "surveyReasonPrice": "Кошт высокі ў параўнанні з даступнымі магчымасцямі",
   "surveyReasonNone": "Ніводны з гэтых варыянтаў",
-  "unsubscribeReasonStoppedAhead": "Загадзя адключылі аўтаматычнае падаўжэнне, каб не забыцца"
+  "unsubscribeReasonStoppedAhead": "Загадзя адключылі аўтаматычнае падаўжэнне, каб не забыцца",
+  "unsubscribeReasonFreeIsEnough": "Мне дастаткова бясплатных функцый"
 }

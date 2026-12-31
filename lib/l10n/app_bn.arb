@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "স্বয়ংক্রিয় নবায়ন আর সাবস্ক্রিপশন বাতিলের উপায় নিয়ে দুশ্চিন্তা ছিল",
   "surveyReasonPrice": "পাওয়া সুবিধাগুলোর তুলনায় দাম বেশি",
   "surveyReasonNone": "এগুলোর কোনোটিই নয়",
-  "unsubscribeReasonStoppedAhead": "ভুলে না যাওয়ার জন্য আগেই স্বয়ংক্রিয় নবায়ন বন্ধ করে রেখেছি"
+  "unsubscribeReasonStoppedAhead": "ভুলে না যাওয়ার জন্য আগেই স্বয়ংক্রিয় নবায়ন বন্ধ করে রেখেছি",
+  "unsubscribeReasonFreeIsEnough": "বিনামূল্যের সুবিধাগুলোই আমার জন্য যথেষ্ট"
 }

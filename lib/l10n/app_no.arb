@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Jeg var usikker på automatisk fornyelse og hvordan jeg sier opp abonnementet",
   "surveyReasonPrice": "Prisen er høy i forhold til funksjonene som er tilgjengelige",
   "surveyReasonNone": "Ingen av disse",
-  "unsubscribeReasonStoppedAhead": "Jeg slo av automatisk fornyelse tidlig, så jeg ikke skulle glemme det"
+  "unsubscribeReasonStoppedAhead": "Jeg slo av automatisk fornyelse tidlig, så jeg ikke skulle glemme det",
+  "unsubscribeReasonFreeIsEnough": "Gratis funksjoner er nok for meg"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "ఆటోమేటిక్ పునరుద్ధరణ, సభ్యత్వాన్ని ఎలా రద్దు చేయాలి అనే విషయాలపై ఆందోళన కలిగింది",
   "surveyReasonPrice": "అందుబాటులో ఉన్న సౌకర్యాలతో పోలిస్తే ధర ఎక్కువగా ఉంది",
   "surveyReasonNone": "వీటిలో ఏదీ కాదు",
-  "unsubscribeReasonStoppedAhead": "మర్చిపోకుండా ఉండేందుకు ఆటోమేటిక్ పునరుద్ధరణను ముందుగానే ఆపేశాను"
+  "unsubscribeReasonStoppedAhead": "మర్చిపోకుండా ఉండేందుకు ఆటోమేటిక్ పునరుద్ధరణను ముందుగానే ఆపేశాను",
+  "unsubscribeReasonFreeIsEnough": "ఉచిత ఫీచర్లే నాకు సరిపోతాయి"
 }

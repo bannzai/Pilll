@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Ich war unsicher wegen der automatischen Verlängerung und der Kündigung",
   "surveyReasonPrice": "Der Preis ist für die verfügbaren Funktionen zu hoch",
   "surveyReasonNone": "Nichts davon",
-  "unsubscribeReasonStoppedAhead": "Ich habe die automatische Verlängerung frühzeitig ausgeschaltet, damit ich es nicht vergesse"
+  "unsubscribeReasonStoppedAhead": "Ich habe die automatische Verlängerung frühzeitig ausgeschaltet, damit ich es nicht vergesse",
+  "unsubscribeReasonFreeIsEnough": "Die kostenlosen Funktionen reichen mir"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Mă îngrijorau reînnoirea automată și modul de anulare a abonamentului",
   "surveyReasonPrice": "Prețul este mare pentru funcțiile disponibile",
   "surveyReasonNone": "Niciuna dintre aceste opțiuni",
-  "unsubscribeReasonStoppedAhead": "Am dezactivat din timp reînnoirea automată ca să nu uit"
+  "unsubscribeReasonStoppedAhead": "Am dezactivat din timp reînnoirea automată ca să nu uit",
+  "unsubscribeReasonFreeIsEnough": "Funcțiile gratuite îmi sunt suficiente"
 }

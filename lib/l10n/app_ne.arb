@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "स्वचालित नवीकरण र सदस्यता कसरी रद्द गर्ने भन्नेमा चिन्ता थियो",
   "surveyReasonPrice": "उपलब्ध सुविधाहरूको तुलनामा मूल्य बढी छ",
   "surveyReasonNone": "यीमध्ये कुनै पनि होइन",
-  "unsubscribeReasonStoppedAhead": "नबिर्सियोस् भनेर स्वतः नवीकरण पहिले नै बन्द गरेको थिएँ"
+  "unsubscribeReasonStoppedAhead": "नबिर्सियोस् भनेर स्वतः नवीकरण पहिले नै बन्द गरेको थिएँ",
+  "unsubscribeReasonFreeIsEnough": "निःशुल्क सुविधाहरू नै मेरा लागि पर्याप्त छन्"
 }

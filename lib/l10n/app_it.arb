@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Mi preoccupavano il rinnovo automatico e come annullare l’abbonamento",
   "surveyReasonPrice": "Il prezzo è alto rispetto alle funzioni disponibili",
   "surveyReasonNone": "Nessuna di queste opzioni",
-  "unsubscribeReasonStoppedAhead": "Ho disattivato in anticipo il rinnovo automatico per non dimenticarmene"
+  "unsubscribeReasonStoppedAhead": "Ho disattivato in anticipo il rinnovo automatico per non dimenticarmene",
+  "unsubscribeReasonFreeIsEnough": "Le funzioni gratuite mi bastano"
 }

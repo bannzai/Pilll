@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Niepokoiło mnie automatyczne odnawianie i sposób anulowania subskrypcji",
   "surveyReasonPrice": "Cena jest wysoka w stosunku do dostępnych funkcji",
   "surveyReasonNone": "Żadna z tych opcji",
-  "unsubscribeReasonStoppedAhead": "Automatyczne odnawianie wyłączone wcześniej, żeby o tym nie zapomnieć"
+  "unsubscribeReasonStoppedAhead": "Automatyczne odnawianie wyłączone wcześniej, żeby o tym nie zapomnieć",
+  "unsubscribeReasonFreeIsEnough": "Wystarczają mi bezpłatne funkcje"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Měla jsem obavy z automatického obnovení a nevěděla jsem, jak zrušit předplatné",
   "surveyReasonPrice": "Cena je vzhledem k dostupným funkcím vysoká",
   "surveyReasonNone": "Žádná z těchto možností",
-  "unsubscribeReasonStoppedAhead": "Automatické obnovení jsem vypnula předem, abych na to nezapomněla"
+  "unsubscribeReasonStoppedAhead": "Automatické obnovení jsem vypnula předem, abych na to nezapomněla",
+  "unsubscribeReasonFreeIsEnough": "Bezplatné funkce mi stačí"
 }

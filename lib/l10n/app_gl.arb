@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Preocupábanme a renovación automática e como cancelar a subscrición",
   "surveyReasonPrice": "O prezo é alto para as funcións dispoñibles",
   "surveyReasonNone": "Ningunha destas opcións",
-  "unsubscribeReasonStoppedAhead": "Desactivei a renovación automática con tempo para non esquecelo"
+  "unsubscribeReasonStoppedAhead": "Desactivei a renovación automática con tempo para non esquecelo",
+  "unsubscribeReasonFreeIsEnough": "As funcións gratuítas chéganme"
 }

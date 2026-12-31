@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Avtomatik yenilənmə və abunəliyi necə ləğv etmək barədə narahat idim",
   "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir",
   "surveyReasonNone": "Bunların heç biri deyil",
-  "unsubscribeReasonStoppedAhead": "Unutmamaq üçün avtomatik yenilənməni əvvəlcədən dayandırdım"
+  "unsubscribeReasonStoppedAhead": "Unutmamaq üçün avtomatik yenilənməni əvvəlcədən dayandırdım",
+  "unsubscribeReasonFreeIsEnough": "Pulsuz funksiyalar mənim üçün kifayətdir"
 }

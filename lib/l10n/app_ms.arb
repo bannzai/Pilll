@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Saya bimbang tentang pembaharuan automatik dan cara membatalkan langganan",
   "surveyReasonPrice": "Harga tinggi berbanding ciri yang tersedia",
   "surveyReasonNone": "Tiada satu pun daripada pilihan ini",
-  "unsubscribeReasonStoppedAhead": "Saya matikan pembaharuan automatik lebih awal supaya tidak terlupa"
+  "unsubscribeReasonStoppedAhead": "Saya matikan pembaharuan automatik lebih awal supaya tidak terlupa",
+  "unsubscribeReasonFreeIsEnough": "Ciri percuma sudah mencukupi untuk saya"
 }

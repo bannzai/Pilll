@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Automaatne uuendamine ja tellimuse tühistamise viis tekitasid minus muret",
   "surveyReasonPrice": "Hind on pakutavate võimaluste kohta kõrge",
   "surveyReasonNone": "Mitte ükski neist",
-  "unsubscribeReasonStoppedAhead": "Lülitasin automaatse uuendamise varakult välja, et see meelest ei läheks"
+  "unsubscribeReasonStoppedAhead": "Lülitasin automaatse uuendamise varakult välja, et see meelest ei läheks",
+  "unsubscribeReasonFreeIsEnough": "Tasuta funktsioonidest piisab mulle"
 }

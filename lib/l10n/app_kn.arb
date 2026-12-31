@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣ ಮತ್ತು ಚಂದಾದಾರಿಕೆಯನ್ನು ಹೇಗೆ ರದ್ದುಮಾಡುವುದು ಎಂಬ ಬಗ್ಗೆ ಚಿಂತೆ ಇತ್ತು",
   "surveyReasonPrice": "ಲಭ್ಯವಿರುವ ಸೌಲಭ್ಯಗಳಿಗೆ ಹೋಲಿಸಿದರೆ ಬೆಲೆ ಹೆಚ್ಚು",
   "surveyReasonNone": "ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಅಲ್ಲ",
-  "unsubscribeReasonStoppedAhead": "ಮರೆತುಹೋಗದಂತೆ ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣವನ್ನು ಮೊದಲೇ ನಿಲ್ಲಿಸಿದ್ದೆ"
+  "unsubscribeReasonStoppedAhead": "ಮರೆತುಹೋಗದಂತೆ ಸ್ವಯಂಚಾಲಿತ ನವೀಕರಣವನ್ನು ಮೊದಲೇ ನಿಲ್ಲಿಸಿದ್ದೆ",
+  "unsubscribeReasonFreeIsEnough": "ಉಚಿತ ಸೌಲಭ್ಯಗಳೇ ನನಗೆ ಸಾಕು"
 }

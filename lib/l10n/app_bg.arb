@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Притесняваха ме автоматичното подновяване и начинът за отказ от абонамента",
   "surveyReasonPrice": "Цената е висока спрямо наличните функции",
   "surveyReasonNone": "Нито едно от изброените",
-  "unsubscribeReasonStoppedAhead": "Спрели сте автоматичното подновяване по-рано, за да не забравите"
+  "unsubscribeReasonStoppedAhead": "Спрели сте автоматичното подновяване по-рано, за да не забравите",
+  "unsubscribeReasonFreeIsEnough": "Безплатните функции са ми достатъчни"
 }

@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "كنت قلقة بشأن التجديد التلقائي وكيفية إلغاء الاشتراك",
   "surveyReasonPrice": "السعر مرتفع مقارنة بالميزات المتاحة",
   "surveyReasonNone": "لا شيء مما سبق",
-  "unsubscribeReasonStoppedAhead": "أوقفت التجديد التلقائي مبكرا حتى لا أنسى إيقافه"
+  "unsubscribeReasonStoppedAhead": "أوقفت التجديد التلقائي مبكرا حتى لا أنسى إيقافه",
+  "unsubscribeReasonFreeIsEnough": "الميزات المجانية تكفيني"
 }

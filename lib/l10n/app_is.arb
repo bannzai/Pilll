@@ -623,5 +623,6 @@
   "purchaseCancelReasonRenewal": "Sjálfvirk endurnýjun og hvernig segja mætti upp áskriftinni ollu mér áhyggjum",
   "surveyReasonPrice": "Verðið er hátt miðað við þá eiginleika sem eru í boði",
   "surveyReasonNone": "Ekkert af þessu",
-  "unsubscribeReasonStoppedAhead": "Ég slökkti tímanlega á sjálfvirkri endurnýjun svo ég gleymdi því ekki"
+  "unsubscribeReasonStoppedAhead": "Ég slökkti tímanlega á sjálfvirkri endurnýjun svo ég gleymdi því ekki",
+  "unsubscribeReasonFreeIsEnough": "Ókeypis eiginleikarnir duga mér"
 }
