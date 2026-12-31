@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Doja vetëm të shihja hollësitë / e preka gabimisht",
   "purchaseCancelReasonRenewal": "Më shqetësonin rinovimi automatik dhe mënyra e anulimit të abonimit",
   "surveyReasonPrice": "Çmimi është i lartë për funksionet e disponueshme",
-  "surveyReasonNone": "Asnjë nga këto"
+  "surveyReasonNone": "Asnjë nga këto",
+  "unsubscribeReasonStoppedAhead": "E çaktivizova rinovimin automatik më herët që të mos harroja"
 }

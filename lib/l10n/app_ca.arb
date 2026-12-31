@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Només volia veure'n els detalls / ho he tocat per error",
   "purchaseCancelReasonRenewal": "Em preocupaven la renovació automàtica i com cancel·lar la subscripció",
   "surveyReasonPrice": "El preu és alt per a les funcions disponibles",
-  "surveyReasonNone": "Cap d’aquestes opcions"
+  "surveyReasonNone": "Cap d’aquestes opcions",
+  "unsubscribeReasonStoppedAhead": "He desactivat la renovació automàtica amb temps per no oblidar-me'n"
 }

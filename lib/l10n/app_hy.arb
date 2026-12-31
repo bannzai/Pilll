@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Միայն մանրամասները տեսնել էի ուզում / սխալմամբ սեղմեցի",
   "purchaseCancelReasonRenewal": "Ինձ անհանգստացնում էին ավտոմատ երկարաձգումն ու բաժանորդագրությունը չեղարկելու ձևը",
   "surveyReasonPrice": "Գինը բարձր է հասանելի գործառույթների համեմատ",
-  "surveyReasonNone": "Սրանցից ոչ մեկը"
+  "surveyReasonNone": "Սրանցից ոչ մեկը",
+  "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ"
 }

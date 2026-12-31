@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Chcela som si len pozrieť podrobnosti / klepla som omylom",
   "purchaseCancelReasonRenewal": "Znepokojovalo ma automatické obnovenie a spôsob zrušenia predplatného",
   "surveyReasonPrice": "Cena je vzhľadom na dostupné funkcie vysoká",
-  "surveyReasonNone": "Žiadna z týchto možností"
+  "surveyReasonNone": "Žiadna z týchto možností",
+  "unsubscribeReasonStoppedAhead": "Automatické obnovenie som vypla vopred, aby som na to nezabudla"
 }

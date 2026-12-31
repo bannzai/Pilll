@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "فقط می‌خواستم جزئیات را ببینم / اشتباهی لمس کردم",
   "purchaseCancelReasonRenewal": "درباره تمدید خودکار و روش لغو اشتراک نگران بودم",
   "surveyReasonPrice": "قیمت نسبت به امکانات موجود بالاست",
-  "surveyReasonNone": "هیچ‌کدام از این‌ها"
+  "surveyReasonNone": "هیچ‌کدام از این‌ها",
+  "unsubscribeReasonStoppedAhead": "تمدید خودکار را زودتر غیرفعال کردم تا یادم نرود"
 }

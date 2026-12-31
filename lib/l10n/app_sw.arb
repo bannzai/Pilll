@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Nilitaka tu kuona maelezo / niligusa kimakosa",
   "purchaseCancelReasonRenewal": "Nilikuwa na wasiwasi kuhusu kusasishwa kiotomatiki na jinsi ya kughairi usajili",
   "surveyReasonPrice": "Bei ni kubwa ikilinganishwa na vipengele vinavyopatikana",
-  "surveyReasonNone": "Hakuna kati ya haya"
+  "surveyReasonNone": "Hakuna kati ya haya",
+  "unsubscribeReasonStoppedAhead": "Nilizima usasishaji wa kiotomatiki mapema ili nisisahau"
 }

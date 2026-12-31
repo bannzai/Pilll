@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Sadece ayrıntılara bakmak istedim / yanlışlıkla dokundum",
   "purchaseCancelReasonRenewal": "Otomatik yenileme ve aboneliği nasıl iptal edeceğim konusunda endişeliydim",
   "surveyReasonPrice": "Sunulan özelliklere göre fiyatı yüksek",
-  "surveyReasonNone": "Bunların hiçbiri"
+  "surveyReasonNone": "Bunların hiçbiri",
+  "unsubscribeReasonStoppedAhead": "Unutmamak için otomatik yenilemeyi önceden kapattım"
 }

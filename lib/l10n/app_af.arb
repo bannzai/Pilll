@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Ek wou net die besonderhede sien / het per ongeluk getik",
   "purchaseCancelReasonRenewal": "Ek was onseker oor outomatiese hernuwing en hoe om te kanselleer",
   "surveyReasonPrice": "Die prys is te hoog vir die beskikbare funksies",
-  "surveyReasonNone": "Nie een van hierdie nie"
+  "surveyReasonNone": "Nie een van hierdie nie",
+  "unsubscribeReasonStoppedAhead": "Ek het outomatiese hernuwing vroegtydig gestop sodat ek nie vergeet nie"
 }

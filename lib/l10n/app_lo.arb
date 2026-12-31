@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "ພຽງແຕ່ຢາກເບິ່ງລາຍລະອຽດ / ກົດຜິດໂດຍບັງເອີນ",
   "purchaseCancelReasonRenewal": "ກັງວົນເລື່ອງການຕໍ່ອາຍຸອັດຕະໂນມັດ ແລະວິທີຍົກເລີກການສະໝັກ",
   "surveyReasonPrice": "ລາຄາສູງເມື່ອທຽບກັບຟັງຊັນທີ່ໃຊ້ໄດ້",
-  "surveyReasonNone": "ບໍ່ມີຂໍ້ໃດໃນນີ້"
+  "surveyReasonNone": "ບໍ່ມີຂໍ້ໃດໃນນີ້",
+  "unsubscribeReasonStoppedAhead": "ປິດການຕໍ່ອາຍຸອັດຕະໂນມັດໄວ້ກ່ອນ ເພື່ອບໍ່ໃຫ້ລືມ"
 }

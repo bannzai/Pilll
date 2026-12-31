@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Halusin vain katsoa lisätietoja / napautin vahingossa",
   "purchaseCancelReasonRenewal": "Automaattinen uusiminen ja tilauksen peruminen mietityttivät minua",
   "surveyReasonPrice": "Hinta on korkea saatavilla oleviin ominaisuuksiin nähden",
-  "surveyReasonNone": "Ei mikään näistä"
+  "surveyReasonNone": "Ei mikään näistä",
+  "unsubscribeReasonStoppedAhead": "Poistin automaattisen uusimisen käytöstä ajoissa, etten unohtaisi sitä"
 }

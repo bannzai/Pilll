@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Solo quería ver los detalles / lo pulsé por error",
   "purchaseCancelReasonRenewal": "Me preocupaban la renovación automática y cómo cancelar la suscripción",
   "surveyReasonPrice": "El precio es alto para las funciones disponibles",
-  "surveyReasonNone": "Ninguna de estas opciones"
+  "surveyReasonNone": "Ninguna de estas opciones",
+  "unsubscribeReasonStoppedAhead": "Desactivé la renovación automática con tiempo para no olvidarme"
 }

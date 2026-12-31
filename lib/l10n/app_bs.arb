@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Samo sam htjela pogledati detalje / dodirnula sam greškom",
   "purchaseCancelReasonRenewal": "Brinuli su me automatsko obnavljanje i način otkazivanja pretplate",
   "surveyReasonPrice": "Cijena je visoka u odnosu na dostupne mogućnosti",
-  "surveyReasonNone": "Ništa od navedenog"
+  "surveyReasonNone": "Ništa od navedenog",
+  "unsubscribeReasonStoppedAhead": "Ranije ste isključili automatsku obnovu da ne zaboravite"
 }

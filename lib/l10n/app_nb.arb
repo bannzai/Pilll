@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Ville bare se detaljene / trykket ved en feil",
   "purchaseCancelReasonRenewal": "Jeg var usikker på automatisk fornyelse og hvordan jeg sier opp abonnementet",
   "surveyReasonPrice": "Prisen er høy i forhold til funksjonene som er tilgjengelige",
-  "surveyReasonNone": "Ingen av disse"
+  "surveyReasonNone": "Ingen av disse",
+  "unsubscribeReasonStoppedAhead": "Jeg slo av automatisk fornyelse tidlig, så jeg ikke skulle glemme det"
 }

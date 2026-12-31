@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "მხოლოდ დეტალების ნახვა მინდოდა / შეცდომით დავაჭირე",
   "purchaseCancelReasonRenewal": "ავტომატური განახლება და გამოწერის გაუქმების გზა მაწუხებდა",
   "surveyReasonPrice": "ფასი მაღალია ხელმისაწვდომ ფუნქციებთან შედარებით",
-  "surveyReasonNone": "არცერთი ჩამოთვლილთაგან"
+  "surveyReasonNone": "არცერთი ჩამოთვლილთაგან",
+  "unsubscribeReasonStoppedAhead": "ავტომატური განახლება წინასწარ გამოვრთე, რომ არ დამვიწყებოდა"
 }

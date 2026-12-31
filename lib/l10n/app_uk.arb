@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Хотілося лише переглянути подробиці / натиснула випадково",
   "purchaseCancelReasonRenewal": "Мене непокоїли автоматичне поновлення та спосіб скасування підписки",
   "surveyReasonPrice": "Ціна висока порівняно з доступними функціями",
-  "surveyReasonNone": "Жоден із цих варіантів"
+  "surveyReasonNone": "Жоден із цих варіантів",
+  "unsubscribeReasonStoppedAhead": "Заздалегідь вимкнули автоматичне поновлення, щоб не забути"
 }

@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "רק רציתי לראות את הפרטים / לחצתי בטעות",
   "purchaseCancelReasonRenewal": "החידוש האוטומטי והדרך לבטל את המינוי עוררו בי חשש",
   "surveyReasonPrice": "המחיר גבוה ביחס לתכונות הזמינות",
-  "surveyReasonNone": "אף אחת מהאפשרויות האלה"
+  "surveyReasonNone": "אף אחת מהאפשרויות האלה",
+  "unsubscribeReasonStoppedAhead": "כיביתי את החידוש האוטומטי מראש כדי שלא אשכח"
 }

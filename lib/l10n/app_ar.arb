@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "أردت فقط الاطلاع على التفاصيل / ضغطت عليه بالخطأ",
   "purchaseCancelReasonRenewal": "كنت قلقة بشأن التجديد التلقائي وكيفية إلغاء الاشتراك",
   "surveyReasonPrice": "السعر مرتفع مقارنة بالميزات المتاحة",
-  "surveyReasonNone": "لا شيء مما سبق"
+  "surveyReasonNone": "لا شيء مما سبق",
+  "unsubscribeReasonStoppedAhead": "أوقفت التجديد التلقائي مبكرا حتى لا أنسى إيقافه"
 }

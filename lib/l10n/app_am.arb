@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት",
   "purchaseCancelReasonRenewal": "ራስ-ሰር እድሳትና የምዝገባ ስረዛ መንገድ አሳስበውኝ ነበር",
   "surveyReasonPrice": "ከሚገኙት ባህሪያት አንጻር ዋጋው ከፍተኛ ነው",
-  "surveyReasonNone": "ከእነዚህ አንዱም አይደለም"
+  "surveyReasonNone": "ከእነዚህ አንዱም አይደለም",
+  "unsubscribeReasonStoppedAhead": "እንዳልረሳ ራስ-ሰር እድሳቱን ቀድሜ አቁሜው ነበር"
 }

@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Ήθελα μόνο να δω τις λεπτομέρειες / το πάτησα κατά λάθος",
   "purchaseCancelReasonRenewal": "Με ανησυχούσαν η αυτόματη ανανέωση και ο τρόπος ακύρωσης της συνδρομής",
   "surveyReasonPrice": "Η τιμή είναι υψηλή σε σχέση με τις διαθέσιμες λειτουργίες",
-  "surveyReasonNone": "Κανένα από τα παραπάνω"
+  "surveyReasonNone": "Κανένα από τα παραπάνω",
+  "unsubscribeReasonStoppedAhead": "Απενεργοποίησα νωρίς την αυτόματη ανανέωση για να μην το ξεχάσω"
 }

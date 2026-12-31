@@ -622,5 +622,6 @@
   "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk",
   "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg",
   "surveyReasonPrice": "De prijs is hoog voor de beschikbare functies",
-  "surveyReasonNone": "Geen van deze opties"
+  "surveyReasonNone": "Geen van deze opties",
+  "unsubscribeReasonStoppedAhead": "Ik heb automatisch verlengen op tijd uitgezet, zodat ik het niet zou vergeten"
 }
