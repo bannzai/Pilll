@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Dine registrerede indtagelsespauser bliver slettet",
   "changePillNumberRemovesPauseDialogBody": "Hvis du skifter pillenummer, bliver alle registrerede pauser slettet, og pillerne før det valgte nummer bliver markeret som indtaget.",
-  "changePillNumberRemovesPauseDialogConfirm": "Slet og skift"
+  "changePillNumberRemovesPauseDialogConfirm": "Slet og skift",
+  "purchaseCancelSurveyTitle": "Hvorfor valgte du ikke at købe?",
+  "unsubscribeSurveyTitle": "Hvorfor har du slået automatisk fornyelse fra?",
+  "unsubscribeReasonUseLess": "Jeg bruger appen sjældnere",
+  "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsætter med Premium, kan du stadig bruge pilleregistrering fra notifikationer og automatisk tilføjelse af pillekort.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Med hurtig registrering kan du registrere, at du har taget din p-pille, direkte fra notifikationen uden at åbne appen.",
+  "unsubscribeSurveyOpenManagement": "Åbn abonnementsstyring",
+  "purchaseCancelReasonUnclear": "Det var uklart, hvilke funktioner jeg ville få adgang til",
+  "purchaseCancelReasonBrowsing": "Ville bare se detaljerne / trykkede ved en fejl",
+  "purchaseCancelReasonRenewal": "Jeg var usikker på automatisk fornyelse og hvordan jeg opsiger abonnementet",
+  "surveyReasonPrice": "Prisen er høj i forhold til de tilgængelige funktioner",
+  "surveyReasonNone": "Ingen af disse",
+  "unsubscribeReasonStoppedAhead": "Jeg slog automatisk fornyelse fra i god tid, så jeg ikke glemte det",
+  "unsubscribeReasonFreeIsEnough": "De gratis funktioner er nok for mig",
+  "unsubscribeReasonTrouble": "Appen var svær at bruge eller virkede ikke, som den skulle",
+  "unsubscribeSurveyGuidanceTrouble": "Hvis noget er svært at bruge eller ikke virker, kan du fortælle os det via »Kontakt os«."
 }

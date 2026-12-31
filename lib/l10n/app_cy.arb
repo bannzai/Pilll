@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Heddiw: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Bydd eich cofnodion oedi yn cael eu dileu",
   "changePillNumberRemovesPauseDialogBody": "Os byddwch yn newid rhif y bilsen, bydd pob cyfnod oedi sydd wedi'i gofrestru yn cael ei ddileu, a bydd y pils cyn y rhif a ddewiswyd yn cael eu nodi fel rhai a gymerwyd.",
-  "changePillNumberRemovesPauseDialogConfirm": "Dileu a newid"
+  "changePillNumberRemovesPauseDialogConfirm": "Dileu a newid",
+  "purchaseCancelSurveyTitle": "Pam wnaethoch chi benderfynu peidio â phrynu?",
+  "unsubscribeSurveyTitle": "Pam gwnaethoch chi ddiffodd adnewyddu awtomatig?",
+  "unsubscribeReasonUseLess": "Rwy'n defnyddio'r ap yn llai aml",
+  "unsubscribeSurveyGuidanceGeneral": "Os byddwch chi'n parhau â premiwm, gallwch chi barhau i greu cofnod cymryd o hysbysiadau ac ychwanegu stribed pils yn awtomatig.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Gyda Chofnodi Cyflym, gallwch gofnodi eich bod wedi cymryd y bilsen o'r hysbysiad heb agor yr ap.",
+  "unsubscribeSurveyOpenManagement": "Agorwch reoli tanysgrifiad",
+  "purchaseCancelReasonUnclear": "Doedd hi ddim yn glir pa nodweddion fyddai ar gael",
+  "purchaseCancelReasonBrowsing": "Dim ond gweld y manylion oeddwn i eisiau / fe wnes i dapio arno ar gam",
+  "purchaseCancelReasonRenewal": "Roedd adnewyddu awtomatig a sut i ganslo'r tanysgrifiad yn peri pryder",
+  "surveyReasonPrice": "Mae'r pris yn uchel o'i gymharu â'r nodweddion sydd ar gael",
+  "surveyReasonNone": "Dim un o’r rhain",
+  "unsubscribeReasonStoppedAhead": "Fe wnes i ddiffodd adnewyddu awtomatig ymlaen llaw rhag anghofio",
+  "unsubscribeReasonFreeIsEnough": "Mae'r nodweddion am ddim yn ddigon i mi",
+  "unsubscribeReasonTrouble": "Roedd yr ap yn anodd ei ddefnyddio neu nid oedd yn gweithio'n iawn",
+  "unsubscribeSurveyGuidanceTrouble": "Os yw rhywbeth yn anodd ei ddefnyddio neu ddim yn gweithio’n iawn, rhowch wybod i ni drwy «Cysylltwch â ni»."
 }

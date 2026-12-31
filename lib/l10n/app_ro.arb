@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Astăzi: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Înregistrările întreruperii administrării vor fi șterse",
   "changePillNumberRemovesPauseDialogBody": "Dacă schimbi numărul pilulei, toate întreruperile înregistrate vor fi șterse, iar pilulele dinaintea numărului ales vor fi marcate ca luate.",
-  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă"
+  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă",
+  "purchaseCancelSurveyTitle": "De ce ai decis să nu cumperi?",
+  "unsubscribeSurveyTitle": "De ce ai dezactivat reînnoirea automată?",
+  "unsubscribeReasonUseLess": "Folosesc aplicația mai rar",
+  "unsubscribeSurveyGuidanceGeneral": "Dacă păstrezi premium, poți folosi în continuare înregistrarea administrării din notificări și adăugarea automată a unui blister.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Cu înregistrarea rapidă poți nota că ai luat pilula direct din notificare, fără să deschizi aplicația.",
+  "unsubscribeSurveyOpenManagement": "Deschide gestionarea abonamentului",
+  "purchaseCancelReasonUnclear": "Nu mi-a fost clar ce funcții aș putea folosi",
+  "purchaseCancelReasonBrowsing": "Voiam doar să văd detaliile / am apăsat din greșeală",
+  "purchaseCancelReasonRenewal": "Mă îngrijorau reînnoirea automată și modul de anulare a abonamentului",
+  "surveyReasonPrice": "Prețul este mare pentru funcțiile disponibile",
+  "surveyReasonNone": "Niciuna dintre aceste opțiuni",
+  "unsubscribeReasonStoppedAhead": "Am dezactivat din timp reînnoirea automată ca să nu uit",
+  "unsubscribeReasonFreeIsEnough": "Funcțiile gratuite îmi sunt suficiente",
+  "unsubscribeReasonTrouble": "Aplicația era greu de folosit sau nu funcționa corect",
+  "unsubscribeSurveyGuidanceTrouble": "Dacă ceva este greu de folosit sau nu funcționează bine, spune-ne prin „Contactează-ne”."
 }

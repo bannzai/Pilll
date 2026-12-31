@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Vandaag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Je innamepauzes worden verwijderd",
   "changePillNumberRemovesPauseDialogBody": "Als je het pilnummer wijzigt, worden alle geregistreerde innamepauzes verwijderd en worden de pillen vóór het gekozen nummer als ingenomen gemarkeerd.",
-  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen"
+  "changePillNumberRemovesPauseDialogConfirm": "Verwijderen en wijzigen",
+  "purchaseCancelSurveyTitle": "Waarom heb je besloten niet te kopen?",
+  "unsubscribeSurveyTitle": "Waarom heb je automatisch verlengen uitgezet?",
+  "unsubscribeReasonUseLess": "Ik gebruik de app minder vaak",
+  "unsubscribeSurveyGuidanceGeneral": "Als je premium blijft gebruiken, kun je de innameregistratie via meldingen en het automatisch toevoegen van pillenstrips blijven gebruiken.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Met Snel registreren kun je het innemen van je pil direct vanuit de melding vastleggen, zonder de app te openen.",
+  "unsubscribeSurveyOpenManagement": "Abonnementbeheer openen",
+  "purchaseCancelReasonUnclear": "Het was me niet duidelijk welke functies ik zou kunnen gebruiken",
+  "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk",
+  "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg",
+  "surveyReasonPrice": "De prijs is hoog voor de beschikbare functies",
+  "surveyReasonNone": "Geen van deze opties",
+  "unsubscribeReasonStoppedAhead": "Ik heb automatisch verlengen op tijd uitgezet, zodat ik het niet zou vergeten",
+  "unsubscribeReasonFreeIsEnough": "De gratis functies zijn genoeg voor mij",
+  "unsubscribeReasonTrouble": "De app was lastig te gebruiken of werkte niet goed",
+  "unsubscribeSurveyGuidanceTrouble": "Is iets lastig te gebruiken of werkt het niet goed? Laat het ons weten via ‘Neem contact met ons op’."
 }

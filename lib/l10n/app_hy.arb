@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Այսօր: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
   "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
-  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել",
+  "purchaseCancelSurveyTitle": "Ինչո՞ւ որոշեցիք չգնել",
+  "unsubscribeSurveyTitle": "Ինչո՞ւ եք անջատել ավտոմատ երկարաձգումը",
+  "unsubscribeReasonUseLess": "Հավելվածից ավելի հազվադեպ եմ օգտվում",
+  "unsubscribeSurveyGuidanceGeneral": "Եթե շարունակեք օգտվել պրեմիումից, կկարողանաք ծանուցումներից շարունակել ընդունման գրառում անել և ինքնաշխատ ավելացնել հաբերի բլիստեր։",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Արագ գրանցմամբ Դուք կարող եք ծանուցումից գրանցել հաբի ընդունումը՝ առանց հավելվածը բացելու։",
+  "unsubscribeSurveyOpenManagement": "Բացել բաժանորդագրության կառավարումը",
+  "purchaseCancelReasonUnclear": "Պարզ չէր, թե որ հնարավորությունները հասանելի կդառնան",
+  "purchaseCancelReasonBrowsing": "Միայն մանրամասները տեսնել էի ուզում / սխալմամբ սեղմեցի",
+  "purchaseCancelReasonRenewal": "Ինձ անհանգստացնում էին ավտոմատ երկարաձգումն ու բաժանորդագրությունը չեղարկելու ձևը",
+  "surveyReasonPrice": "Գինը բարձր է հասանելի գործառույթների համեմատ",
+  "surveyReasonNone": "Սրանցից ոչ մեկը",
+  "unsubscribeReasonStoppedAhead": "Նախապես անջատել եմ ավտոմատ երկարաձգումը, որպեսզի չմոռանամ",
+  "unsubscribeReasonFreeIsEnough": "Անվճար գործառույթներն ինձ բավարար են",
+  "unsubscribeReasonTrouble": "Հավելվածը դժվար էր օգտագործել կամ այն ճիշտ չէր աշխատում",
+  "unsubscribeSurveyGuidanceTrouble": "Եթե որևէ բան դժվար է օգտագործել կամ ճիշտ չի աշխատում, խնդրում ենք մեզ տեղեկացնել «Կապ մեզ հետ» բաժնի միջոցով։"
 }

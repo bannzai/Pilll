@@ -34,6 +34,7 @@ import 'package:pilll/features/settings/components/rows/premium_introduction.dar
 import 'package:pilll/features/settings/components/rows/quick_record.dart';
 import 'package:pilll/features/settings/components/rows/toggle_reminder_notification.dart';
 import 'package:pilll/features/settings/components/rows/today_pill_number.dart';
+import 'package:pilll/features/settings/components/rows/unsubscribe_survey_row.dart';
 import 'package:pilll/features/settings/components/setting_section_title.dart';
 import 'package:pilll/features/settings/provider.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
@@ -488,6 +489,8 @@ Android: https://onl.sc/c9xnQUk''';
                             const AdMobListRow(),
                             _separator(),
                             const LifetimeOfferPaywallRow(),
+                            _separator(),
+                            const UnsubscribeSurveyRow(),
                             _separator(),
                             const EndTrialForDebugRow(),
                             _separator(),

@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hoxe: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Eliminaranse os rexistros de pausa na toma",
   "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar"
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar",
+  "purchaseCancelSurveyTitle": "Por que decidiches non mercar?",
+  "unsubscribeSurveyTitle": "Por que desactivaches a renovación automática?",
+  "unsubscribeReasonUseLess": "Uso a aplicación con menos frecuencia",
+  "unsubscribeSurveyGuidanceGeneral": "Se continúas con Premium, poderás seguir facendo o rexistro de tomas desde as notificacións e engadindo blísteres automaticamente.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Co rexistro rápido podes anotar a toma da pílula desde a notificación sen abrir a aplicación.",
+  "unsubscribeSurveyOpenManagement": "Abrir a xestión da subscrición",
+  "purchaseCancelReasonUnclear": "Non tiña claro que funcións podería usar",
+  "purchaseCancelReasonBrowsing": "Só quería ver os detalles / toquei por erro",
+  "purchaseCancelReasonRenewal": "Preocupábanme a renovación automática e como cancelar a subscrición",
+  "surveyReasonPrice": "O prezo é alto para as funcións dispoñibles",
+  "surveyReasonNone": "Ningunha destas opcións",
+  "unsubscribeReasonStoppedAhead": "Desactivei a renovación automática con tempo para non esquecelo",
+  "unsubscribeReasonFreeIsEnough": "As funcións gratuítas chéganme",
+  "unsubscribeReasonTrouble": "A aplicación era difícil de usar ou non funcionaba ben",
+  "unsubscribeSurveyGuidanceTrouble": "Se algo che resulta difícil de usar ou non funciona ben, cóntanolo en «Contacta connosco»."
 }

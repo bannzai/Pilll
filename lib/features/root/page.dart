@@ -8,6 +8,7 @@ import 'package:pilll/features/root/resolver/force_update.dart';
 import 'package:pilll/features/root/resolver/initial_setting_or_app_page.dart';
 import 'package:pilll/features/root/resolver/show_lifetime_offer_on_app_launch.dart';
 import 'package:pilll/features/root/resolver/show_paywall_on_app_launch.dart';
+import 'package:pilll/features/root/resolver/show_unsubscribe_survey_on_app_launch.dart';
 import 'package:pilll/features/root/resolver/skip_initial_setting.dart';
 import 'package:pilll/features/root/resolver/sync_data.dart';
 import 'package:pilll/features/root/resolver/user_setup.dart';
@@ -42,14 +43,10 @@ class RootPage extends HookConsumerWidget {
                           initialSettingPageBuilder: (_) => ShowPaywallOnAppLaunch(
                             builder: (_) => SkipInitialSetting(
                               initialSettingPageBuilder: (context) => InitialSettingYazFlexPageRoute.screen(),
-                              homePageBuilder: (_) => ShowLifetimeOfferOnAppLaunch(
-                                builder: (_) => const HomePage(),
-                              ),
+                              homePageBuilder: _homePage,
                             ),
                           ),
-                          homePageBuilder: (_) => ShowLifetimeOfferOnAppLaunch(
-                            builder: (_) => const HomePage(),
-                          ),
+                          homePageBuilder: _homePage,
                         ),
                       ],
                     );
@@ -62,4 +59,11 @@ class RootPage extends HookConsumerWidget {
       },
     );
   }
+
+  /// 起動時に自動で出る画面を組み込んだホーム画面
+  Widget _homePage(BuildContext context) => ShowLifetimeOfferOnAppLaunch(
+        builder: (_) => ShowUnsubscribeSurveyOnAppLaunch(
+          builder: (_) => const HomePage(),
+        ),
+      );
 }

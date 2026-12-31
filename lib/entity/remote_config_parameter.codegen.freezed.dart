@@ -93,6 +93,12 @@ mixin _$RemoteConfigParameter {
   /// Firebase A/B Testing で配信する。解釈は lib/features/initial_setting/onboarding_paywall_variant.dart
   String get onboardingPaywallVariant => throw _privateConstructorUsedError;
 
+  /// 購入の確認画面で取り消した人に、理由を聞く画面 (lib/features/purchase_cancel_survey/) を出すかどうか
+  bool get purchaseCancelSurveyEnabled => throw _privateConstructorUsedError;
+
+  /// 自動更新を止めて期限が残っている人に、理由を聞く画面 (lib/features/unsubscribe_survey/) を出すかどうか
+  bool get unsubscribeSurveyEnabled => throw _privateConstructorUsedError;
+
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
   $RemoteConfigParameterCopyWith<RemoteConfigParameter> get copyWith => throw _privateConstructorUsedError;
@@ -121,7 +127,9 @@ abstract class $RemoteConfigParameterCopyWith<$Res> {
       int lifetimeOfferDurationHours,
       String lifetimeOfferCopyVariant,
       String endedPillSheetDialogVariant,
-      String onboardingPaywallVariant});
+      String onboardingPaywallVariant,
+      bool purchaseCancelSurveyEnabled,
+      bool unsubscribeSurveyEnabled});
 }
 
 /// @nodoc
@@ -154,6 +162,8 @@ class _$RemoteConfigParameterCopyWithImpl<$Res, $Val extends RemoteConfigParamet
     Object? lifetimeOfferCopyVariant = null,
     Object? endedPillSheetDialogVariant = null,
     Object? onboardingPaywallVariant = null,
+    Object? purchaseCancelSurveyEnabled = null,
+    Object? unsubscribeSurveyEnabled = null,
   }) {
     return _then(_value.copyWith(
       isPaywallFirst: null == isPaywallFirst
@@ -228,6 +238,14 @@ class _$RemoteConfigParameterCopyWithImpl<$Res, $Val extends RemoteConfigParamet
           ? _value.onboardingPaywallVariant
           : onboardingPaywallVariant // ignore: cast_nullable_to_non_nullable
               as String,
+      purchaseCancelSurveyEnabled: null == purchaseCancelSurveyEnabled
+          ? _value.purchaseCancelSurveyEnabled
+          : purchaseCancelSurveyEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      unsubscribeSurveyEnabled: null == unsubscribeSurveyEnabled
+          ? _value.unsubscribeSurveyEnabled
+          : unsubscribeSurveyEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -256,7 +274,9 @@ abstract class _$$RemoteConfigParameterImplCopyWith<$Res> implements $RemoteConf
       int lifetimeOfferDurationHours,
       String lifetimeOfferCopyVariant,
       String endedPillSheetDialogVariant,
-      String onboardingPaywallVariant});
+      String onboardingPaywallVariant,
+      bool purchaseCancelSurveyEnabled,
+      bool unsubscribeSurveyEnabled});
 }
 
 /// @nodoc
@@ -286,6 +306,8 @@ class __$$RemoteConfigParameterImplCopyWithImpl<$Res> extends _$RemoteConfigPara
     Object? lifetimeOfferCopyVariant = null,
     Object? endedPillSheetDialogVariant = null,
     Object? onboardingPaywallVariant = null,
+    Object? purchaseCancelSurveyEnabled = null,
+    Object? unsubscribeSurveyEnabled = null,
   }) {
     return _then(_$RemoteConfigParameterImpl(
       isPaywallFirst: null == isPaywallFirst
@@ -360,6 +382,14 @@ class __$$RemoteConfigParameterImplCopyWithImpl<$Res> extends _$RemoteConfigPara
           ? _value.onboardingPaywallVariant
           : onboardingPaywallVariant // ignore: cast_nullable_to_non_nullable
               as String,
+      purchaseCancelSurveyEnabled: null == purchaseCancelSurveyEnabled
+          ? _value.purchaseCancelSurveyEnabled
+          : purchaseCancelSurveyEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
+      unsubscribeSurveyEnabled: null == unsubscribeSurveyEnabled
+          ? _value.unsubscribeSurveyEnabled
+          : unsubscribeSurveyEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -385,7 +415,9 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
       this.lifetimeOfferDurationHours = RemoteConfigParameterDefaultValues.lifetimeOfferDurationHours,
       this.lifetimeOfferCopyVariant = RemoteConfigParameterDefaultValues.lifetimeOfferCopyVariant,
       this.endedPillSheetDialogVariant = RemoteConfigParameterDefaultValues.endedPillSheetDialogVariant,
-      this.onboardingPaywallVariant = RemoteConfigParameterDefaultValues.onboardingPaywallVariant})
+      this.onboardingPaywallVariant = RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
+      this.purchaseCancelSurveyEnabled = RemoteConfigParameterDefaultValues.purchaseCancelSurveyEnabled,
+      this.unsubscribeSurveyEnabled = RemoteConfigParameterDefaultValues.unsubscribeSurveyEnabled})
       : super._();
 
   factory _$RemoteConfigParameterImpl.fromJson(Map<String, dynamic> json) => _$$RemoteConfigParameterImplFromJson(json);
@@ -499,9 +531,19 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
   @JsonKey()
   final String onboardingPaywallVariant;
 
+  /// 購入の確認画面で取り消した人に、理由を聞く画面 (lib/features/purchase_cancel_survey/) を出すかどうか
+  @override
+  @JsonKey()
+  final bool purchaseCancelSurveyEnabled;
+
+  /// 自動更新を止めて期限が残っている人に、理由を聞く画面 (lib/features/unsubscribe_survey/) を出すかどうか
+  @override
+  @JsonKey()
+  final bool unsubscribeSurveyEnabled;
+
   @override
   String toString() {
-    return 'RemoteConfigParameter(isPaywallFirst: $isPaywallFirst, skipInitialSetting: $skipInitialSetting, trialDeadlineDateOffsetDay: $trialDeadlineDateOffsetDay, discountEntitlementOffsetDay: $discountEntitlementOffsetDay, discountCountdownBoundaryHour: $discountCountdownBoundaryHour, premiumIntroductionPattern: $premiumIntroductionPattern, premiumIntroductionShowsAppStoreReviewCard: $premiumIntroductionShowsAppStoreReviewCard, specialOfferingUserCreationDateTimeOffset: $specialOfferingUserCreationDateTimeOffset, specialOfferingUserCreationDateTimeOffsetSince: $specialOfferingUserCreationDateTimeOffsetSince, specialOfferingUserCreationDateTimeOffsetUntil: $specialOfferingUserCreationDateTimeOffsetUntil, specialOffering2UseAlternativeText: $specialOffering2UseAlternativeText, lifetimeOfferEnabled: $lifetimeOfferEnabled, lifetimeOfferUserCreationDaysSince: $lifetimeOfferUserCreationDaysSince, lifetimeOfferUserCreationDaysUntil: $lifetimeOfferUserCreationDaysUntil, lifetimeOfferDurationHours: $lifetimeOfferDurationHours, lifetimeOfferCopyVariant: $lifetimeOfferCopyVariant, endedPillSheetDialogVariant: $endedPillSheetDialogVariant, onboardingPaywallVariant: $onboardingPaywallVariant)';
+    return 'RemoteConfigParameter(isPaywallFirst: $isPaywallFirst, skipInitialSetting: $skipInitialSetting, trialDeadlineDateOffsetDay: $trialDeadlineDateOffsetDay, discountEntitlementOffsetDay: $discountEntitlementOffsetDay, discountCountdownBoundaryHour: $discountCountdownBoundaryHour, premiumIntroductionPattern: $premiumIntroductionPattern, premiumIntroductionShowsAppStoreReviewCard: $premiumIntroductionShowsAppStoreReviewCard, specialOfferingUserCreationDateTimeOffset: $specialOfferingUserCreationDateTimeOffset, specialOfferingUserCreationDateTimeOffsetSince: $specialOfferingUserCreationDateTimeOffsetSince, specialOfferingUserCreationDateTimeOffsetUntil: $specialOfferingUserCreationDateTimeOffsetUntil, specialOffering2UseAlternativeText: $specialOffering2UseAlternativeText, lifetimeOfferEnabled: $lifetimeOfferEnabled, lifetimeOfferUserCreationDaysSince: $lifetimeOfferUserCreationDaysSince, lifetimeOfferUserCreationDaysUntil: $lifetimeOfferUserCreationDaysUntil, lifetimeOfferDurationHours: $lifetimeOfferDurationHours, lifetimeOfferCopyVariant: $lifetimeOfferCopyVariant, endedPillSheetDialogVariant: $endedPillSheetDialogVariant, onboardingPaywallVariant: $onboardingPaywallVariant, purchaseCancelSurveyEnabled: $purchaseCancelSurveyEnabled, unsubscribeSurveyEnabled: $unsubscribeSurveyEnabled)';
   }
 
   @override
@@ -539,31 +581,37 @@ class _$RemoteConfigParameterImpl extends _RemoteConfigParameter {
             (identical(other.lifetimeOfferCopyVariant, lifetimeOfferCopyVariant) || other.lifetimeOfferCopyVariant == lifetimeOfferCopyVariant) &&
             (identical(other.endedPillSheetDialogVariant, endedPillSheetDialogVariant) ||
                 other.endedPillSheetDialogVariant == endedPillSheetDialogVariant) &&
-            (identical(other.onboardingPaywallVariant, onboardingPaywallVariant) || other.onboardingPaywallVariant == onboardingPaywallVariant));
+            (identical(other.onboardingPaywallVariant, onboardingPaywallVariant) || other.onboardingPaywallVariant == onboardingPaywallVariant) &&
+            (identical(other.purchaseCancelSurveyEnabled, purchaseCancelSurveyEnabled) ||
+                other.purchaseCancelSurveyEnabled == purchaseCancelSurveyEnabled) &&
+            (identical(other.unsubscribeSurveyEnabled, unsubscribeSurveyEnabled) || other.unsubscribeSurveyEnabled == unsubscribeSurveyEnabled));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      isPaywallFirst,
-      skipInitialSetting,
-      trialDeadlineDateOffsetDay,
-      discountEntitlementOffsetDay,
-      discountCountdownBoundaryHour,
-      premiumIntroductionPattern,
-      premiumIntroductionShowsAppStoreReviewCard,
-      specialOfferingUserCreationDateTimeOffset,
-      specialOfferingUserCreationDateTimeOffsetSince,
-      specialOfferingUserCreationDateTimeOffsetUntil,
-      specialOffering2UseAlternativeText,
-      lifetimeOfferEnabled,
-      lifetimeOfferUserCreationDaysSince,
-      lifetimeOfferUserCreationDaysUntil,
-      lifetimeOfferDurationHours,
-      lifetimeOfferCopyVariant,
-      endedPillSheetDialogVariant,
-      onboardingPaywallVariant);
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        isPaywallFirst,
+        skipInitialSetting,
+        trialDeadlineDateOffsetDay,
+        discountEntitlementOffsetDay,
+        discountCountdownBoundaryHour,
+        premiumIntroductionPattern,
+        premiumIntroductionShowsAppStoreReviewCard,
+        specialOfferingUserCreationDateTimeOffset,
+        specialOfferingUserCreationDateTimeOffsetSince,
+        specialOfferingUserCreationDateTimeOffsetUntil,
+        specialOffering2UseAlternativeText,
+        lifetimeOfferEnabled,
+        lifetimeOfferUserCreationDaysSince,
+        lifetimeOfferUserCreationDaysUntil,
+        lifetimeOfferDurationHours,
+        lifetimeOfferCopyVariant,
+        endedPillSheetDialogVariant,
+        onboardingPaywallVariant,
+        purchaseCancelSurveyEnabled,
+        unsubscribeSurveyEnabled
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -598,7 +646,9 @@ abstract class _RemoteConfigParameter extends RemoteConfigParameter {
       final int lifetimeOfferDurationHours,
       final String lifetimeOfferCopyVariant,
       final String endedPillSheetDialogVariant,
-      final String onboardingPaywallVariant}) = _$RemoteConfigParameterImpl;
+      final String onboardingPaywallVariant,
+      final bool purchaseCancelSurveyEnabled,
+      final bool unsubscribeSurveyEnabled}) = _$RemoteConfigParameterImpl;
   _RemoteConfigParameter._() : super._();
 
   factory _RemoteConfigParameter.fromJson(Map<String, dynamic> json) = _$RemoteConfigParameterImpl.fromJson;
@@ -694,6 +744,14 @@ abstract class _RemoteConfigParameter extends RemoteConfigParameter {
   /// 'control' (現行フロー) / 'paywall' (initial_setting 完了後・premium_trial 紹介前に Paywall を表示) / '' (実験未参加)。
   /// Firebase A/B Testing で配信する。解釈は lib/features/initial_setting/onboarding_paywall_variant.dart
   String get onboardingPaywallVariant;
+  @override
+
+  /// 購入の確認画面で取り消した人に、理由を聞く画面 (lib/features/purchase_cancel_survey/) を出すかどうか
+  bool get purchaseCancelSurveyEnabled;
+  @override
+
+  /// 自動更新を止めて期限が残っている人に、理由を聞く画面 (lib/features/unsubscribe_survey/) を出すかどうか
+  bool get unsubscribeSurveyEnabled;
   @override
   @JsonKey(ignore: true)
   _$$RemoteConfigParameterImplCopyWith<_$RemoteConfigParameterImpl> get copyWith => throw _privateConstructorUsedError;

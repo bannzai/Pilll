@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Сьогодні: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записи про призупинення прийому буде видалено",
   "changePillNumberRemovesPauseDialogBody": "Якщо змінити номер пігулки, усі зареєстровані призупинення буде видалено, а пігулки до вибраного номера буде позначено як прийняті.",
-  "changePillNumberRemovesPauseDialogConfirm": "Видалити й змінити"
+  "changePillNumberRemovesPauseDialogConfirm": "Видалити й змінити",
+  "purchaseCancelSurveyTitle": "Чому ви вирішили не купувати?",
+  "unsubscribeSurveyTitle": "Чому ви вимкнули автоматичне поновлення?",
+  "unsubscribeReasonUseLess": "Рідше користуюся застосунком",
+  "unsubscribeSurveyGuidanceGeneral": "Якщо ви продовжите користуватися преміумом, то й надалі зможете створювати запис прийому зі сповіщень і автоматично додавати блістери.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "За допомогою швидкого запису ви можете відзначити прийом пігулки просто зі сповіщення, не відкриваючи застосунок.",
+  "unsubscribeSurveyOpenManagement": "Відкрити керування підпискою",
+  "purchaseCancelReasonUnclear": "Було не зовсім зрозуміло, які функції стануть доступними",
+  "purchaseCancelReasonBrowsing": "Хотілося лише переглянути подробиці / натиснула випадково",
+  "purchaseCancelReasonRenewal": "Мене непокоїли автоматичне поновлення та спосіб скасування підписки",
+  "surveyReasonPrice": "Ціна висока порівняно з доступними функціями",
+  "surveyReasonNone": "Жоден із цих варіантів",
+  "unsubscribeReasonStoppedAhead": "Автоматичне поновлення вимкнено заздалегідь, щоб не забути",
+  "unsubscribeReasonFreeIsEnough": "Мені достатньо безкоштовних функцій",
+  "unsubscribeReasonTrouble": "Застосунком було незручно користуватися або він працював неправильно",
+  "unsubscribeSurveyGuidanceTrouble": "Якщо чимось незручно користуватися або щось працює неправильно, повідомте нам через розділ «Зв’язатися з нами»."
 }

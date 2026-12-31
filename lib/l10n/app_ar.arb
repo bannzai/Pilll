@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "اليوم: {before} ← {after}",
   "changePillNumberRemovesPauseDialogTitle": "سيتم حذف سجلات إيقاف تناول الحبوب",
   "changePillNumberRemovesPauseDialogBody": "عند تغيير رقم الحبة، سيتم حذف جميع فترات الإيقاف المسجلة، وسيتم تسجيل الحبوب التي تسبق الرقم المختار على أنها تم تناولها.",
-  "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير"
+  "changePillNumberRemovesPauseDialogConfirm": "حذف وتغيير",
+  "purchaseCancelSurveyTitle": "ما سبب عدولكِ عن الشراء؟",
+  "unsubscribeSurveyTitle": "ما سبب إيقاف التجديد التلقائي؟",
+  "unsubscribeReasonUseLess": "أستخدم التطبيق أقل",
+  "unsubscribeSurveyGuidanceGeneral": "إذا واصلتِ اشتراك بريميوم، يمكنكِ الاستمرار في استخدام تسجيل تناول الحبوب من الإشعارات وإضافة شريط الحبوب تلقائيًا.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "باستخدام التسجيل السريع، يمكنكِ تسجيل تناول الحبة من الإشعار دون فتح التطبيق.",
+  "unsubscribeSurveyOpenManagement": "افتحي إدارة الاشتراك",
+  "purchaseCancelReasonUnclear": "لم يكن واضحا لي ما الميزات التي سأتمكن من استخدامها",
+  "purchaseCancelReasonBrowsing": "أردت فقط الاطلاع على التفاصيل / ضغطت عليه بالخطأ",
+  "purchaseCancelReasonRenewal": "كنت قلقة بشأن التجديد التلقائي وكيفية إلغاء الاشتراك",
+  "surveyReasonPrice": "السعر مرتفع مقارنة بالميزات المتاحة",
+  "surveyReasonNone": "لا شيء مما سبق",
+  "unsubscribeReasonStoppedAhead": "أوقفت التجديد التلقائي مبكرا حتى لا أنسى إيقافه",
+  "unsubscribeReasonFreeIsEnough": "الميزات المجانية تكفيني",
+  "unsubscribeReasonTrouble": "كان التطبيق صعب الاستخدام أو لم يعمل بشكل صحيح",
+  "unsubscribeSurveyGuidanceTrouble": "إذا واجهتِ صعوبة في الاستخدام أو خللًا، فأخبرينا عبر «تواصلي معنا»."
 }

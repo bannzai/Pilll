@@ -1,8 +1,56 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/provider/purchase.dart';
+import 'package:pilll/utils/analytics.dart';
+import 'package:pilll/utils/error_log.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../helper/fake.dart';
+import '../helper/purchase.dart';
+
 void main() {
+  group('#Purchase', () {
+    /// ストアの確認画面が [code] のエラーで閉じた時の購入の結果
+    Future<bool> purchaseWithStoreError({required PurchasesErrorCode code}) {
+      analytics = FakeAnalytics();
+      errorLogger = FakeErrorLogger();
+      mockPurchasesMethodChannel(() async => throw PlatformException(code: '${code.index}'));
+      return Purchase()(
+        monthlyPackage,
+        source: PaywallSource.appLaunch,
+      );
+    }
+
+    test('利用者が購入の確認画面で取り消した時は false を返す', () async {
+      expect(
+          await purchaseWithStoreError(
+              code: PurchasesErrorCode.purchaseCancelledError),
+          isFalse);
+    });
+
+    test('失敗の記録に、押したプランと課金画面の入口が入る', () async {
+      await purchaseWithStoreError(code: PurchasesErrorCode.purchaseCancelledError);
+
+      final event = (analytics as FakeAnalytics).loggedEvents.singleWhere((event) => event.name == 'catched_purchase_exception');
+      expect(event.parameters, containsPair('paywall_source', PaywallSource.appLaunch.value));
+      expect(event.parameters, containsPair('package_type', 'monthly'));
+      expect(event.parameters, containsPair('product_identifier', 'monthly_id'));
+    });
+
+    test('通信の失敗は、取り消しとして扱わず例外を投げる', () async {
+      await expectLater(
+          purchaseWithStoreError(code: PurchasesErrorCode.networkError),
+          throwsA(anything));
+    });
+
+    test('ストアの問題は、取り消しとして扱わず例外を投げる', () async {
+      await expectLater(
+          purchaseWithStoreError(code: PurchasesErrorCode.storeProblemError),
+          throwsA(anything));
+    });
+  });
+
   group('#hasPurchasedAnyStoreProduct', () {
     test('購入履歴が無い場合はfalse', () {
       expect(hasPurchasedAnyStoreProduct(productIdentifiers: []), isFalse);

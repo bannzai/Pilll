@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Ma: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "A szüneteltetések törlődnek",
   "changePillNumberRemovesPauseDialogBody": "Ha módosítja a tablettaszámot, az összes rögzített szüneteltetés törlődik, a kiválasztott szám előtti tabletták pedig bevettként lesznek jelölve.",
-  "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás"
+  "changePillNumberRemovesPauseDialogConfirm": "Törlés és módosítás",
+  "purchaseCancelSurveyTitle": "Miért döntöttél úgy, hogy nem vásárolsz?",
+  "unsubscribeSurveyTitle": "Miért kapcsoltad ki az automatikus megújítást?",
+  "unsubscribeReasonUseLess": "Ritkábban használom az alkalmazást",
+  "unsubscribeSurveyGuidanceGeneral": "Ha továbbra is használod a prémiumot, az értesítésekből is vezetheted a tablettaszedési napló bejegyzéseit, és automatikusan hozzáadhatod a tablettacsomagokat.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "A gyors rögzítéssel az értesítésből is feljegyezheted a tabletta bevételét, az alkalmazás megnyitása nélkül.",
+  "unsubscribeSurveyOpenManagement": "Előfizetés kezelése",
+  "purchaseCancelReasonUnclear": "Nem volt világos, mely funkciókat használhatom majd",
+  "purchaseCancelReasonBrowsing": "Csak a részleteket szerettem volna megnézni / véletlenül koppintottam rá",
+  "purchaseCancelReasonRenewal": "Aggódtam az automatikus megújulás és az előfizetés lemondásának módja miatt",
+  "surveyReasonPrice": "Az ár magas az elérhető funkciókhoz képest",
+  "surveyReasonNone": "Egyik sem",
+  "unsubscribeReasonStoppedAhead": "Előre kikapcsoltam az automatikus megújítást, nehogy elfelejtsem",
+  "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem",
+  "unsubscribeReasonTrouble": "Az alkalmazást nehéz volt használni, vagy nem működött megfelelően",
+  "unsubscribeSurveyGuidanceTrouble": "Ha valamit nehéz használni, vagy nem működik megfelelően, jelezd nekünk a „Lépj kapcsolatba velünk” menüpontban."
 }

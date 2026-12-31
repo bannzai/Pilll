@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hari ini: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Catatan jeda minum akan dihapus",
   "changePillNumberRemovesPauseDialogBody": "Jika Anda mengubah nomor pil, semua jeda yang terdaftar akan dihapus, dan pil sebelum nomor yang dipilih akan ditandai sudah diminum.",
-  "changePillNumberRemovesPauseDialogConfirm": "Hapus dan ubah"
+  "changePillNumberRemovesPauseDialogConfirm": "Hapus dan ubah",
+  "purchaseCancelSurveyTitle": "Mengapa Anda memutuskan untuk tidak membeli?",
+  "unsubscribeSurveyTitle": "Mengapa Anda menonaktifkan perpanjangan otomatis?",
+  "unsubscribeReasonUseLess": "Saya lebih jarang menggunakan aplikasi",
+  "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Dengan Catat Cepat, Anda dapat mencatat konsumsi pil langsung dari notifikasi tanpa membuka aplikasi.",
+  "unsubscribeSurveyOpenManagement": "Buka pengelolaan langganan",
+  "purchaseCancelReasonUnclear": "Saya belum paham fitur apa saja yang bisa digunakan",
+  "purchaseCancelReasonBrowsing": "Hanya ingin melihat detailnya / tidak sengaja mengetuk",
+  "purchaseCancelReasonRenewal": "Saya khawatir tentang perpanjangan otomatis dan cara membatalkan langganan",
+  "surveyReasonPrice": "Harga terlalu tinggi untuk fitur yang tersedia",
+  "surveyReasonNone": "Tidak satu pun dari pilihan ini",
+  "unsubscribeReasonStoppedAhead": "Saya mematikan perpanjangan otomatis lebih awal agar tidak lupa",
+  "unsubscribeReasonFreeIsEnough": "Fitur gratis sudah cukup bagi saya",
+  "unsubscribeReasonTrouble": "Aplikasi sulit digunakan atau tidak berfungsi dengan baik",
+  "unsubscribeSurveyGuidanceTrouble": "Jika ada bagian yang sulit digunakan atau tidak berfungsi dengan baik, silakan beri tahu kami melalui Hubungi kami."
 }

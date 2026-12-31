@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Dnes: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívania budú vymazané",
   "changePillNumberRemovesPauseDialogBody": "Ak zmeníte číslo tabletky, všetky zaznamenané pozastavenia budú vymazané a tabletky pred zvoleným číslom budú označené ako užité.",
-  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť"
+  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť",
+  "purchaseCancelSurveyTitle": "Prečo ste sa rozhodli nekúpiť?",
+  "unsubscribeSurveyTitle": "Prečo ste vypli automatické obnovenie?",
+  "unsubscribeReasonUseLess": "Aplikáciu používam menej často",
+  "unsubscribeSurveyGuidanceGeneral": "Ak budete pokračovať s Premium, stále môžete vytvárať záznam o užití z upozornení a automaticky pridávať blistre.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Vďaka rýchlemu záznamu môžete užitie tabletky zaznamenať priamo z upozornenia bez otvorenia aplikácie.",
+  "unsubscribeSurveyOpenManagement": "Otvorte správu predplatného",
+  "purchaseCancelReasonUnclear": "Nebolo jasné, ktoré funkcie budem môcť používať",
+  "purchaseCancelReasonBrowsing": "Chcela som si len pozrieť podrobnosti / klepla som omylom",
+  "purchaseCancelReasonRenewal": "Znepokojovalo ma automatické obnovenie a spôsob zrušenia predplatného",
+  "surveyReasonPrice": "Cena je vzhľadom na dostupné funkcie vysoká",
+  "surveyReasonNone": "Žiadna z týchto možností",
+  "unsubscribeReasonStoppedAhead": "Automatické obnovenie som vypla vopred, aby som na to nezabudla",
+  "unsubscribeReasonFreeIsEnough": "Bezplatné funkcie mi stačia",
+  "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne",
+  "unsubscribeSurveyGuidanceTrouble": "Ak sa vám niečo ťažko používa alebo nefunguje správne, dajte nám, prosím, vedieť cez „Kontaktujte nás“."
 }

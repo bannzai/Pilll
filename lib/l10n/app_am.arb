@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "ዛሬ: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "የማቆሚያ መዝገቦችዎ ይሰረዛሉ",
   "changePillNumberRemovesPauseDialogBody": "የክኒን ቁጥሩን ከቀየሩ፣ የተመዘገቡ ሁሉም የማቆሚያ ጊዜያት ይሰረዛሉ፣ ከመረጡት ቁጥር በፊት ያሉት ክኒኖችም እንደተወሰዱ ይመዘገባሉ።",
-  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ"
+  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ",
+  "purchaseCancelSurveyTitle": "ለምን ላለመግዛት እንደወሰኑ ይንገሩን",
+  "unsubscribeSurveyTitle": "ራስ-ሰር እድሳትን ለምን እንዳቆሙ ይንገሩን",
+  "unsubscribeReasonUseLess": "መተግበሪያውን የምጠቀምበት ጊዜ ቀንሷል",
+  "unsubscribeSurveyGuidanceGeneral": "ፕሪሚየም ከቀጠሉ፣ ከማሳወቂያዎች አወሳሰድ መዝገብ ማድረግን እና ክኒን ሉህ በራስ-ሰር መጨመርን መጠቀም ይችላሉ።",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "ፈጣን የክኒን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።",
+  "unsubscribeSurveyOpenManagement": "የደንበኝነት አስተዳደርን ይክፈቱ",
+  "purchaseCancelReasonUnclear": "የትኞቹን ባህሪያት መጠቀም እንደምችል ግልጽ አልነበረልኝም",
+  "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት",
+  "purchaseCancelReasonRenewal": "ራስ-ሰር እድሳትና የምዝገባ ስረዛ መንገድ አሳስበውኝ ነበር",
+  "surveyReasonPrice": "ከሚገኙት ባህሪያት አንጻር ዋጋው ከፍተኛ ነው",
+  "surveyReasonNone": "ከእነዚህ አንዱም አይደለም",
+  "unsubscribeReasonStoppedAhead": "እንዳልረሳ ራስ-ሰር እድሳቱን ቀድሜ አቁሜው ነበር",
+  "unsubscribeReasonFreeIsEnough": "ነፃ ባህሪያት በቂ ናቸው",
+  "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም",
+  "unsubscribeSurveyGuidanceTrouble": "ለመጠቀም የሚያስቸግርዎት ነገር ወይም ችግር ካለ፣ በ«ያግኙን» በኩል ያሳውቁን።"
 }

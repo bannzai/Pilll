@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Gaur: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Etenaldien erregistroak ezabatuko dira",
   "changePillNumberRemovesPauseDialogBody": "Pilula-zenbakia aldatzen baduzu, erregistratutako etenaldi guztiak ezabatuko dira, eta aukeratutako zenbakiaren aurreko pilulak hartutako gisa markatuko dira.",
-  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu"
+  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu",
+  "purchaseCancelSurveyTitle": "Zergatik erabaki duzu ez erostea?",
+  "unsubscribeSurveyTitle": "Zergatik desaktibatu duzu berritze automatikoa?",
+  "unsubscribeReasonUseLess": "Aplikazioa gutxiagotan erabiltzen dut",
+  "unsubscribeSurveyGuidanceGeneral": "Premium planarekin jarraituz gero, jakinarazpenetatik hartze-erregistroak egiten eta pilula-blisterrak automatikoki gehitzen jarraitu ahal izango duzu.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Erregistro azkarrarekin, pilula hartu duzula jakinarazpenetik bertatik erregistra dezakezu, aplikazioa ireki gabe.",
+  "unsubscribeSurveyOpenManagement": "Ireki harpidetzaren kudeaketa",
+  "purchaseCancelReasonUnclear": "Ez nuen argi zer funtzio erabili ahal izango nituen",
+  "purchaseCancelReasonBrowsing": "Xehetasunak ikusi besterik ez nuen nahi / nahi gabe sakatu nuen",
+  "purchaseCancelReasonRenewal": "Kezkatzen ninduten berritze automatikoak eta harpidetza nola utzi",
+  "surveyReasonPrice": "Prezioa altua da erabilgarri dauden funtzioetarako",
+  "surveyReasonNone": "Hauetako bat ere ez",
+  "unsubscribeReasonStoppedAhead": "Berritze automatikoa garaiz desaktibatu nuen, ahaztu ez zekidan",
+  "unsubscribeReasonFreeIsEnough": "Doako funtzioak nahikoa ditut",
+  "unsubscribeReasonTrouble": "Aplikazioa erabiltzea zaila zen edo ez zuen behar bezala funtzionatzen",
+  "unsubscribeSurveyGuidanceTrouble": "Zerbait erabiltzea zaila bazaizu edo behar bezala ez badabil, jakinarazi iezaguzu «Jarri gurekin harremanetan» atalaren bidez."
 }

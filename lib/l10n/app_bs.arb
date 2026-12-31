@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Danas: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
   "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
-  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni",
+  "purchaseCancelSurveyTitle": "Zašto ste odlučili da ne kupite?",
+  "unsubscribeSurveyTitle": "Zašto ste isključili automatsku obnovu?",
+  "unsubscribeReasonUseLess": "Rjeđe koristim aplikaciju",
+  "unsubscribeSurveyGuidanceGeneral": "Ako nastavite koristiti premium, i dalje možete praviti evidenciju uzimanja iz obavijesti i automatski dodavati blister.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Uz Brzo bilježenje možete zabilježiti uzimanje pilule iz obavijesti, bez otvaranja aplikacije.",
+  "unsubscribeSurveyOpenManagement": "Otvorite upravljanje pretplatom",
+  "purchaseCancelReasonUnclear": "Nije mi bilo jasno koje ću funkcije moći koristiti",
+  "purchaseCancelReasonBrowsing": "Samo sam htjela pogledati detalje / dodirnula sam greškom",
+  "purchaseCancelReasonRenewal": "Brinuli su me automatsko obnavljanje i način otkazivanja pretplate",
+  "surveyReasonPrice": "Cijena je visoka u odnosu na dostupne mogućnosti",
+  "surveyReasonNone": "Ništa od navedenog",
+  "unsubscribeReasonStoppedAhead": "Ranije sam isključila automatsku obnovu da ne zaboravim",
+  "unsubscribeReasonFreeIsEnough": "Besplatne funkcije su mi dovoljne",
+  "unsubscribeReasonTrouble": "Aplikaciju je bilo teško koristiti ili nije radila kako treba",
+  "unsubscribeSurveyGuidanceTrouble": "Ako Vam je nešto teško koristiti ili ne radi kako treba, javite nam se putem opcije „Kontaktirajte nas“."
 }

@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "ថ្ងៃនេះ: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "កំណត់ត្រាផ្អាកការលេបថ្នាំនឹងត្រូវលុប",
   "changePillNumberRemovesPauseDialogBody": "ប្រសិនបើអ្នកប្តូរលេខគ្រាប់ថ្នាំ ការផ្អាកដែលបានចុះឈ្មោះទាំងអស់នឹងត្រូវលុប ហើយគ្រាប់ថ្នាំមុនលេខដែលបានជ្រើសនឹងត្រូវកត់ត្រាថាបានលេប។",
-  "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ"
+  "changePillNumberRemovesPauseDialogConfirm": "លុប ហើយប្តូរ",
+  "purchaseCancelSurveyTitle": "តើហេតុអ្វីបានជាអ្នកសម្រេចចិត្តមិនទិញ?",
+  "unsubscribeSurveyTitle": "ហេតុអ្វីបានជាអ្នកបិទការបន្តដោយស្វ័យប្រវត្តិ?",
+  "unsubscribeReasonUseLess": "ខ្ញុំប្រើកម្មវិធីនេះតិចជាងមុន",
+  "unsubscribeSurveyGuidanceGeneral": "បើអ្នកបន្តប្រើ ព្រីមៀម អ្នកនៅតែអាចប្រើកំណត់ត្រាការលេបថ្នាំតាមការជូនដំណឹង និងការបន្ថែមបន្ទះថ្នាំគ្រាប់ដោយស្វ័យប្រវត្តិបាន។",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "ជាមួយការកត់ត្រារហ័ស អ្នកអាចកត់ត្រាការលេបថ្នាំពីការជូនដំណឹង ដោយមិនចាំបាច់បើកកម្មវិធី។",
+  "unsubscribeSurveyOpenManagement": "បើកការគ្រប់គ្រងការជាវ",
+  "purchaseCancelReasonUnclear": "ខ្ញុំមិនទាន់យល់ច្បាស់ថាអាចប្រើមុខងារអ្វីខ្លះ",
+  "purchaseCancelReasonBrowsing": "គ្រាន់តែចង់មើលព័ត៌មានលម្អិត / ចុចដោយចៃដន្យ",
+  "purchaseCancelReasonRenewal": "បារម្ភអំពីការបន្តដោយស្វ័យប្រវត្តិ និងរបៀបបោះបង់ការជាវ",
+  "surveyReasonPrice": "តម្លៃខ្ពស់បើធៀបនឹងមុខងារដែលមាន",
+  "surveyReasonNone": "មិនមានជម្រើសណាមួយក្នុងចំណោមនេះទេ",
+  "unsubscribeReasonStoppedAhead": "បានបិទការបន្តដោយស្វ័យប្រវត្តិជាមុន ដើម្បីកុំឱ្យភ្លេច",
+  "unsubscribeReasonFreeIsEnough": "មុខងារឥតគិតថ្លៃគ្រប់គ្រាន់សម្រាប់ខ្ញុំ",
+  "unsubscribeReasonTrouble": "កម្មវិធីពិបាកប្រើ ឬដំណើរការមិនត្រឹមត្រូវ",
+  "unsubscribeSurveyGuidanceTrouble": "ប្រសិនបើមានអ្វីមួយពិបាកប្រើ ឬដំណើរការមិនត្រឹមត្រូវ សូមប្រាប់យើងតាមរយៈ «ទាក់ទងមកយើង»។"
 }

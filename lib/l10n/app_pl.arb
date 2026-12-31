@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Dzisiaj: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Zapisy wstrzymania przyjmowania zostaną usunięte",
   "changePillNumberRemovesPauseDialogBody": "Jeśli zmienisz numer tabletki, wszystkie zarejestrowane przerwy zostaną usunięte, a tabletki przed wybranym numerem zostaną oznaczone jako przyjęte.",
-  "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień"
+  "changePillNumberRemovesPauseDialogConfirm": "Usuń i zmień",
+  "purchaseCancelSurveyTitle": "Dlaczego decydujesz się nie kupować?",
+  "unsubscribeSurveyTitle": "Dlaczego wyłączono automatyczne odnawianie?",
+  "unsubscribeReasonUseLess": "Rzadziej korzystam z aplikacji",
+  "unsubscribeSurveyGuidanceGeneral": "Jeśli nadal będziesz korzystać z premium, wciąż możesz dodawać wpisy o przyjęciu leku z powiadomień i automatycznie dodawać blistry.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Dzięki szybkiemu zapisowi możesz odnotować przyjęcie tabletki bezpośrednio z powiadomienia, bez otwierania aplikacji.",
+  "unsubscribeSurveyOpenManagement": "Otwórz zarządzanie subskrypcją",
+  "purchaseCancelReasonUnclear": "Nie było jasne, z jakich funkcji będzie można korzystać",
+  "purchaseCancelReasonBrowsing": "Chodziło tylko o sprawdzenie szczegółów / przypadkowe stuknięcie",
+  "purchaseCancelReasonRenewal": "Niepokoiło mnie automatyczne odnawianie i sposób anulowania subskrypcji",
+  "surveyReasonPrice": "Cena jest wysoka w stosunku do dostępnych funkcji",
+  "surveyReasonNone": "Żadna z tych opcji",
+  "unsubscribeReasonStoppedAhead": "Automatyczne odnawianie wyłączone wcześniej, żeby o tym nie zapomnieć",
+  "unsubscribeReasonFreeIsEnough": "Wystarczają mi bezpłatne funkcje",
+  "unsubscribeReasonTrouble": "Aplikacja była trudna w obsłudze lub nie działała prawidłowo",
+  "unsubscribeSurveyGuidanceTrouble": "Jeśli coś jest trudne w obsłudze lub nie działa prawidłowo, daj nam znać przez „Skontaktuj się z nami”."
 }

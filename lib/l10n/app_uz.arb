@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Bugun: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Pauza yozuvlari oʻchiriladi",
   "changePillNumberRemovesPauseDialogBody": "Tabletka raqamini oʻzgartirsangiz, roʻyxatdan oʻtgan barcha pauzalar oʻchiriladi va tanlangan raqamdan oldingi tabletkalar ichilgan deb belgilanadi.",
-  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish"
+  "changePillNumberRemovesPauseDialogConfirm": "Oʻchirib, oʻzgartirish",
+  "purchaseCancelSurveyTitle": "Nega xarid qilmaslikka qaror qildingiz?",
+  "unsubscribeSurveyTitle": "Avtomatik yangilanishni nega toʻxtatganingizni ayta olasizmi?",
+  "unsubscribeReasonUseLess": "Ilovadan kamroq foydalanaman",
+  "unsubscribeSurveyGuidanceGeneral": "Premium xizmatini davom ettirsangiz, bildirishnomalar orqali tabletka qabul qilish qaydlarini kiritish va tabletka blister qadoqlarini avtomatik qoʻshish imkoniyatlaridan foydalanishda davom etishingiz mumkin.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Tezkor qayd orqali ilovani ochmasdan, bildirishnomadan tabletka qabul qilganingizni qayd etishingiz mumkin.",
+  "unsubscribeSurveyOpenManagement": "Obunani boshqarishni oching",
+  "purchaseCancelReasonUnclear": "Qaysi imkoniyatlardan foydalana olishim aniq emas edi",
+  "purchaseCancelReasonBrowsing": "Faqat tafsilotlarni koʻrmoqchi edim / adashib bosib yubordim",
+  "purchaseCancelReasonRenewal": "Avtomatik yangilanish va obunani qanday bekor qilish haqida xavotir bor edi",
+  "surveyReasonPrice": "Mavjud imkoniyatlarga nisbatan narxi yuqori",
+  "surveyReasonNone": "Bularning hech biri emas",
+  "unsubscribeReasonStoppedAhead": "Unutib qoʻymaslik uchun avtomatik yangilanishni oldindan oʻchirib qoʻydim",
+  "unsubscribeReasonFreeIsEnough": "Bepul imkoniyatlar men uchun yetarli",
+  "unsubscribeReasonTrouble": "Ilovadan foydalanish qiyin edi yoki u toʻgʻri ishlamadi",
+  "unsubscribeSurveyGuidanceTrouble": "Agar biror narsadan foydalanish qiyin boʻlsa yoki u toʻgʻri ishlamasa, iltimos, «Biz bilan bogʻlaning» orqali bizga xabar bering."
 }

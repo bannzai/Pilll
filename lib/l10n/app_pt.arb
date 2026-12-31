@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hoje: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Os registros de interrupção serão excluídos",
   "changePillNumberRemovesPauseDialogBody": "Se você alterar o número da pílula, todas as interrupções registradas serão excluídas e as pílulas anteriores ao número escolhido serão marcadas como tomadas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Excluir e alterar"
+  "changePillNumberRemovesPauseDialogConfirm": "Excluir e alterar",
+  "purchaseCancelSurveyTitle": "Por que você decidiu não comprar?",
+  "unsubscribeSurveyTitle": "Por que você desativou a renovação automática?",
+  "unsubscribeReasonUseLess": "Uso o aplicativo com menos frequência",
+  "unsubscribeSurveyGuidanceGeneral": "Se você continuar com o Premium, poderá seguir fazendo o registro de uso pelas notificações e adicionando cartelas automaticamente.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Com o registro rápido, você pode registrar a tomada da pílula pela notificação, sem abrir o aplicativo.",
+  "unsubscribeSurveyOpenManagement": "Abrir gerenciamento da assinatura",
+  "purchaseCancelReasonUnclear": "Não ficou claro quais recursos eu poderia usar",
+  "purchaseCancelReasonBrowsing": "Só queria ver os detalhes / toquei sem querer",
+  "purchaseCancelReasonRenewal": "Eu tinha dúvidas sobre a renovação automática e como cancelar a assinatura",
+  "surveyReasonPrice": "O preço é alto para os recursos disponíveis",
+  "surveyReasonNone": "Nenhuma destas opções",
+  "unsubscribeReasonStoppedAhead": "Desativei a renovação automática com antecedência para não esquecer",
+  "unsubscribeReasonFreeIsEnough": "Os recursos gratuitos já são suficientes para mim",
+  "unsubscribeReasonTrouble": "O aplicativo era difícil de usar ou não funcionava direito",
+  "unsubscribeSurveyGuidanceTrouble": "Se algo estiver difícil de usar ou não funcionar bem, conte para a gente em “Fale conosco”."
 }

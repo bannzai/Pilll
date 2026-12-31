@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Денес: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
   "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а таблетите пред избраниот број ќе бидат означени како земени.",
-  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени",
+  "purchaseCancelSurveyTitle": "Зошто одлучивте да не купите?",
+  "unsubscribeSurveyTitle": "Зошто го исклучивте автоматското обновување?",
+  "unsubscribeReasonUseLess": "Поретко ја користам апликацијата",
+  "unsubscribeSurveyGuidanceGeneral": "Ако продолжите со премиум, и понатаму ќе можете да правите Запис за земање преку известувањата и автоматски да додавате блистер.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Со Брз запис за земање можете да го забележите земањето таблета од известувањето, без да ја отворите апликацијата.",
+  "unsubscribeSurveyOpenManagement": "Отворете управување со претплата",
+  "purchaseCancelReasonUnclear": "Не ми беше јасно кои функции ќе можам да ги користам",
+  "purchaseCancelReasonBrowsing": "Сакав само да ги видам деталите / притиснав по грешка",
+  "purchaseCancelReasonRenewal": "Ме загрижуваа автоматското обновување и начинот на откажување на претплатата",
+  "surveyReasonPrice": "Цената е висока во однос на достапните функции",
+  "surveyReasonNone": "Ниту една од овие опции",
+  "unsubscribeReasonStoppedAhead": "Предвреме го исклучив автоматското обновување за да не заборавам",
+  "unsubscribeReasonFreeIsEnough": "Бесплатните функции ми се доволни",
+  "unsubscribeReasonTrouble": "Апликацијата беше тешка за користење или не работеше правилно",
+  "unsubscribeSurveyGuidanceTrouble": "Ако нешто е тешко за користење или не работи правилно, ве молиме известете нè преку „Контактирајте нè“."
 }

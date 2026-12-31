@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Σήμερα: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Οι καταγραφές παύσης θα διαγραφούν",
   "changePillNumberRemovesPauseDialogBody": "Αν αλλάξετε τον αριθμό χαπιού, όλες οι καταχωρημένες παύσεις θα διαγραφούν και τα χάπια πριν από τον επιλεγμένο αριθμό θα σημειωθούν ως ληφθέντα.",
-  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή"
+  "changePillNumberRemovesPauseDialogConfirm": "Διαγραφή και αλλαγή",
+  "purchaseCancelSurveyTitle": "Γιατί αποφασίσατε να μην αγοράσετε;",
+  "unsubscribeSurveyTitle": "Γιατί απενεργοποιήσατε την αυτόματη ανανέωση;",
+  "unsubscribeReasonUseLess": "Χρησιμοποιώ την εφαρμογή λιγότερο συχνά",
+  "unsubscribeSurveyGuidanceGeneral": "Αν συνεχίσετε το Premium, θα μπορείτε να χρησιμοποιείτε την καταγραφή λήψης από τις ειδοποιήσεις και την αυτόματη προσθήκη καρτέλας χαπιών.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Με τη γρήγορη καταγραφή μπορείτε να καταγράψετε τη λήψη του χαπιού από την ειδοποίηση, χωρίς να ανοίξετε την εφαρμογή.",
+  "unsubscribeSurveyOpenManagement": "Ανοίξτε τη διαχείριση συνδρομής",
+  "purchaseCancelReasonUnclear": "Δεν ήταν σαφές ποιες λειτουργίες θα μπορούσα να χρησιμοποιήσω",
+  "purchaseCancelReasonBrowsing": "Ήθελα μόνο να δω τις λεπτομέρειες / το πάτησα κατά λάθος",
+  "purchaseCancelReasonRenewal": "Με ανησυχούσαν η αυτόματη ανανέωση και ο τρόπος ακύρωσης της συνδρομής",
+  "surveyReasonPrice": "Η τιμή είναι υψηλή σε σχέση με τις διαθέσιμες λειτουργίες",
+  "surveyReasonNone": "Κανένα από τα παραπάνω",
+  "unsubscribeReasonStoppedAhead": "Απενεργοποίησα νωρίς την αυτόματη ανανέωση για να μην το ξεχάσω",
+  "unsubscribeReasonFreeIsEnough": "Οι δωρεάν λειτουργίες μου αρκούν",
+  "unsubscribeReasonTrouble": "Η εφαρμογή ήταν δύσχρηστη ή δεν λειτουργούσε σωστά",
+  "unsubscribeSurveyGuidanceTrouble": "Αν κάτι σας δυσκολεύει στη χρήση ή δεν λειτουργεί σωστά, ενημερώστε μας μέσω του «Επικοινωνήστε μαζί μας»."
 }

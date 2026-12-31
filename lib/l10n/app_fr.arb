@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Aujourd’hui : {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Vos pauses de prise seront supprimées",
   "changePillNumberRemovesPauseDialogBody": "Si vous modifiez le numéro de pilule, toutes les pauses enregistrées seront supprimées et les pilules précédant le numéro choisi seront marquées comme prises.",
-  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier"
+  "changePillNumberRemovesPauseDialogConfirm": "Supprimer et modifier",
+  "purchaseCancelSurveyTitle": "Pourquoi avez-vous décidé de ne pas acheter ?",
+  "unsubscribeSurveyTitle": "Pourquoi avez-vous désactivé le renouvellement automatique ?",
+  "unsubscribeReasonUseLess": "J’utilise moins souvent l’application",
+  "unsubscribeSurveyGuidanceGeneral": "Si vous conservez Premium, vous pourrez continuer à ajouter des entrées au journal des prises depuis les notifications et à ajouter automatiquement des plaquettes.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Avec l'enregistrement rapide, vous pouvez noter la prise de votre pilule depuis la notification, sans ouvrir l'application.",
+  "unsubscribeSurveyOpenManagement": "Ouvrir la gestion de l’abonnement",
+  "purchaseCancelReasonUnclear": "Je ne savais pas bien quelles fonctionnalités seraient accessibles",
+  "purchaseCancelReasonBrowsing": "Je voulais seulement voir les détails / j'ai appuyé par erreur",
+  "purchaseCancelReasonRenewal": "Le renouvellement automatique et la façon de résilier l’abonnement m’inquiétaient",
+  "surveyReasonPrice": "Le prix est élevé par rapport aux fonctionnalités disponibles",
+  "surveyReasonNone": "Aucune de ces réponses",
+  "unsubscribeReasonStoppedAhead": "J’ai désactivé le renouvellement automatique à l’avance pour ne pas oublier",
+  "unsubscribeReasonFreeIsEnough": "Les fonctionnalités gratuites me suffisent",
+  "unsubscribeReasonTrouble": "L’application était difficile à utiliser ou ne fonctionnait pas correctement",
+  "unsubscribeSurveyGuidanceTrouble": "Si quelque chose est difficile à utiliser ou ne fonctionne pas correctement, faites-le-nous savoir via « Nous contacter »."
 }

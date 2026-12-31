@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "सेवन विरामका रेकर्डहरू मेटिनेछन्",
   "changePillNumberRemovesPauseDialogBody": "चक्की नम्बर परिवर्तन गर्नुभयो भने, दर्ता गरिएका सबै विरामहरू मेटिनेछन् र छानिएको नम्बरभन्दा अघिका चक्कीहरू सेवन गरिएको भनी रेकर्ड हुनेछन्।",
-  "changePillNumberRemovesPauseDialogConfirm": "मेटाएर परिवर्तन गर्नुहोस्"
+  "changePillNumberRemovesPauseDialogConfirm": "मेटाएर परिवर्तन गर्नुहोस्",
+  "purchaseCancelSurveyTitle": "तपाईंले किन खरिद नगर्ने निर्णय गर्नुभयो?",
+  "unsubscribeSurveyTitle": "स्वतः नवीकरण किन बन्द गर्नुभयो, बताइदिनुहोस्",
+  "unsubscribeReasonUseLess": "अहिले एप कम प्रयोग गर्छु",
+  "unsubscribeSurveyGuidanceGeneral": "प्रिमियम जारी राख्नुभयो भने, तपाईंले सूचनाबाट सेवन रेकर्ड राख्ने र चक्की पत्ता स्वतः थप्ने सुविधा प्रयोग गरिरहन सक्नुहुन्छ।",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "छिटो रेकर्डबाट तपाईंले एप नखोली सूचनाबाटै चक्की खाएको कुरा रेकर्ड गर्न सक्नुहुन्छ।",
+  "unsubscribeSurveyOpenManagement": "सदस्यता व्यवस्थापन खोल्नुहोस्",
+  "purchaseCancelReasonUnclear": "कुन सुविधाहरू प्रयोग गर्न पाइन्छ भन्ने स्पष्ट थिएन",
+  "purchaseCancelReasonBrowsing": "विवरण मात्र हेर्न चाहन्थेँ / झुक्किएर थिचेँ",
+  "purchaseCancelReasonRenewal": "स्वचालित नवीकरण र सदस्यता कसरी रद्द गर्ने भन्नेमा चिन्ता थियो",
+  "surveyReasonPrice": "उपलब्ध सुविधाहरूको तुलनामा मूल्य बढी छ",
+  "surveyReasonNone": "यीमध्ये कुनै पनि होइन",
+  "unsubscribeReasonStoppedAhead": "नबिर्सियोस् भनेर स्वतः नवीकरण पहिले नै बन्द गरेको थिएँ",
+  "unsubscribeReasonFreeIsEnough": "निःशुल्क सुविधाहरू नै मेरा लागि पर्याप्त छन्",
+  "unsubscribeReasonTrouble": "एप प्रयोग गर्न गाह्रो थियो वा राम्ररी काम गर्दैनथ्यो",
+  "unsubscribeSurveyGuidanceTrouble": "कुनै कुरा प्रयोग गर्न गाह्रो भएमा वा राम्ररी काम नगरेमा, कृपया ‘हामीलाई सम्पर्क गर्नुहोस्’ मार्फत हामीलाई जानकारी दिनुहोस्।"
 }

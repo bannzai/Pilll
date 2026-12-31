@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Avui: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
   "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
-  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
+  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia",
+  "purchaseCancelSurveyTitle": "Per què has decidit no comprar?",
+  "unsubscribeSurveyTitle": "Per què has desactivat la renovació automàtica?",
+  "unsubscribeReasonUseLess": "Faig servir menys l'aplicació",
+  "unsubscribeSurveyGuidanceGeneral": "Si continues amb Premium, podràs continuar fent el registre de preses des de les notificacions i afegint blíster automàticament.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Amb el registre ràpid pots anotar que has pres la píndola des de la notificació, sense obrir l'aplicació.",
+  "unsubscribeSurveyOpenManagement": "Obre la gestió de la subscripció",
+  "purchaseCancelReasonUnclear": "No tenia clar quines funcions podria fer servir",
+  "purchaseCancelReasonBrowsing": "Només volia veure'n els detalls / ho he tocat per error",
+  "purchaseCancelReasonRenewal": "Em preocupaven la renovació automàtica i com cancel·lar la subscripció",
+  "surveyReasonPrice": "El preu és alt per a les funcions disponibles",
+  "surveyReasonNone": "Cap d’aquestes opcions",
+  "unsubscribeReasonStoppedAhead": "He desactivat la renovació automàtica amb temps per no oblidar-me'n",
+  "unsubscribeReasonFreeIsEnough": "Amb les funcions gratuïtes en tinc prou",
+  "unsubscribeReasonTrouble": "L'aplicació era difícil d'utilitzar o no funcionava bé",
+  "unsubscribeSurveyGuidanceTrouble": "Si alguna cosa et resulta difícil de fer servir o no funciona bé, fes-nos-ho saber a través de «Contacta amb nosaltres»."
 }

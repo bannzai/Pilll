@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Täna: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Võtmise pausid kustutatakse",
   "changePillNumberRemovesPauseDialogBody": "Kui muudad pillinumbrit, kustutatakse kõik registreeritud pausid ja valitud numbrist eelnevad pillid märgitakse võetuks.",
-  "changePillNumberRemovesPauseDialogConfirm": "Kustuta ja muuda"
+  "changePillNumberRemovesPauseDialogConfirm": "Kustuta ja muuda",
+  "purchaseCancelSurveyTitle": "Miks otsustasid ostust loobuda?",
+  "unsubscribeSurveyTitle": "Miks lülitasid automaatse uuendamise välja?",
+  "unsubscribeReasonUseLess": "Kasutan rakendust harvem",
+  "unsubscribeSurveyGuidanceGeneral": "Kui jätkad premiumi kasutamist, saad endiselt luua võtmiskirje teavituse kaudu ja lisada pillilehti automaatselt.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Kiire märkega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
+  "unsubscribeSurveyOpenManagement": "Ava tellimuse haldus",
+  "purchaseCancelReasonUnclear": "Polnud selge, milliseid funktsioone saaksin kasutada",
+  "purchaseCancelReasonBrowsing": "Tahtsin ainult üksikasju vaadata / puudutasin kogemata",
+  "purchaseCancelReasonRenewal": "Automaatne uuendamine ja tellimuse tühistamise viis tekitasid minus muret",
+  "surveyReasonPrice": "Hind on pakutavate võimaluste kohta kõrge",
+  "surveyReasonNone": "Mitte ükski neist",
+  "unsubscribeReasonStoppedAhead": "Lülitasin automaatse uuendamise varakult välja, et see meelest ei läheks",
+  "unsubscribeReasonFreeIsEnough": "Tasuta funktsioonidest piisab mulle",
+  "unsubscribeReasonTrouble": "Rakendust oli raske kasutada või see ei töötanud korralikult",
+  "unsubscribeSurveyGuidanceTrouble": "Kui midagi on raske kasutada või see ei tööta korralikult, anna meile sellest teada jaotises „Võta meiega ühendust“."
 }

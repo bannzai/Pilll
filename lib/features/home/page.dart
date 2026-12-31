@@ -121,6 +121,10 @@ class HomePageBody extends HookConsumerWidget {
 
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((timestamp) async {
+        // 起動時に自動で出る別の画面が先に開いている時は重ねない。どれも表示済みにしていないため、次の起動で判定し直す
+        if (ref.read(shownPaywallOnThisAppLaunchProvider)) {
+          return;
+        }
         if (shouldAskCancelReason) {
           await Navigator.of(context).push(
             WebViewPageRoute.route(
@@ -151,9 +155,8 @@ class HomePageBody extends HookConsumerWidget {
           final pillSheetGroupID = pillSheetGroup.id;
           if (variant != null &&
               pillSheetGroupID != null &&
-              !(sharedPreferences.getBool(BoolKey.endedPillSheetDialogShown(pillSheetGroupID)) ?? false) &&
-              // 買い切りオファー等の起動時自動モーダルと同一起動で重ねて表示しない
-              !ref.read(shownPaywallOnThisAppLaunchProvider)) {
+              // 値が無いのは、この終了グループでまだ表示していない時
+              !(sharedPreferences.getBool(BoolKey.endedPillSheetDialogShown(pillSheetGroupID)) ?? false)) {
             // ティーザー内容を提示できない場合、内容の無いダイアログで impression と表示済みフラグを消費しないよう表示自体を抑止する。
             // historyBlur: 表示できる服用記録なし / summaryStats: 履歴TTL切れ・対象グループの履歴なし
             final bool teaserAvailable;

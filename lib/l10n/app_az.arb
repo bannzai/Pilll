@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Bu gün: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Həb qəbuluna fasilə qeydləri silinəcək",
   "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və seçdiyiniz nömrədən əvvəlki həblər qəbul edilmiş kimi qeyd olunacaq.",
-  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin"
+  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin",
+  "purchaseCancelSurveyTitle": "Satın almamaq qərarınızın səbəbini bildirə bilərsiniz?",
+  "unsubscribeSurveyTitle": "Avtomatik yenilənməni niyə dayandırdığınızı bildirə bilərsiniz?",
+  "unsubscribeReasonUseLess": "Tətbiqdən daha az istifadə edirəm",
+  "unsubscribeSurveyGuidanceGeneral": "Premium planına davam etsəniz, bildirişlərdən həb qəbulu qeyd etmə və həb blister paketlərini avtomatik əlavə etmə imkanlarından istifadə etməyə davam edə bilərsiniz.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Sürətli qeyd ilə tətbiqi açmadan bildirişdən həb qəbulunu qeyd edə bilərsiniz.",
+  "unsubscribeSurveyOpenManagement": "Abunəlik idarəsini açın",
+  "purchaseCancelReasonUnclear": "Hansı funksiyalardan istifadə edə biləcəyim aydın deyildi",
+  "purchaseCancelReasonBrowsing": "Sadəcə təfərrüatlara baxmaq istədim / səhvən toxundum",
+  "purchaseCancelReasonRenewal": "Avtomatik yenilənmə və abunəliyi necə ləğv etmək barədə narahat idim",
+  "surveyReasonPrice": "Mövcud imkanlara görə qiymət yüksəkdir",
+  "surveyReasonNone": "Bunların heç biri deyil",
+  "unsubscribeReasonStoppedAhead": "Unutmamaq üçün avtomatik yenilənməni əvvəlcədən dayandırdım",
+  "unsubscribeReasonFreeIsEnough": "Pulsuz funksiyalar mənim üçün kifayətdir",
+  "unsubscribeReasonTrouble": "Tətbiqdən istifadə çətin idi və ya düzgün işləmirdi",
+  "unsubscribeSurveyGuidanceTrouble": "İstifadədə çətinlik və ya nasazlıqla üzləşsəniz, zəhmət olmasa, «Bizimlə əlaqə saxlayın» bölməsindən bizə bildirin."
 }

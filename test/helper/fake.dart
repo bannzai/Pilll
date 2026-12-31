@@ -45,8 +45,12 @@ class FakeUser extends Mock implements User {
 }
 
 class FakeAnalytics extends Fake implements Analytics {
+  /// 記録されたイベントの名前とパラメータ (記録された順)
+  final loggedEvents = <({String name, Map<String, dynamic>? parameters})>[];
+
   @override
-  void logEvent({required String name, Map<String, dynamic>? parameters}) {}
+  void logEvent({required String name, Map<String, dynamic>? parameters}) =>
+      loggedEvents.add((name: name, parameters: parameters));
 
   @override
   void logScreenView({

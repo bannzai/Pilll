@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "ਅੱਜ: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "ਗੋਲੀ ਲੈਣ ਤੋਂ ਛੁੱਟੀ ਦੇ ਰਿਕਾਰਡ ਮਿਟ ਜਾਣਗੇ",
   "changePillNumberRemovesPauseDialogBody": "ਗੋਲੀ ਨੰਬਰ ਬਦਲਣ 'ਤੇ, ਦਰਜ ਕੀਤੀਆਂ ਸਾਰੀਆਂ ਛੁੱਟੀਆਂ ਮਿਟ ਜਾਣਗੀਆਂ ਅਤੇ ਚੁਣੇ ਗਏ ਨੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਦੀਆਂ ਗੋਲੀਆਂ ਲਈਆਂ ਗਈਆਂ ਵਜੋਂ ਦਰਜ ਹੋਣਗੀਆਂ।",
-  "changePillNumberRemovesPauseDialogConfirm": "ਮਿਟਾਓ ਅਤੇ ਬਦਲੋ"
+  "changePillNumberRemovesPauseDialogConfirm": "ਮਿਟਾਓ ਅਤੇ ਬਦਲੋ",
+  "purchaseCancelSurveyTitle": "ਤੁਸੀਂ ਖਰੀਦਣ ਦਾ ਫ਼ੈਸਲਾ ਕਿਉਂ ਬਦਲਿਆ?",
+  "unsubscribeSurveyTitle": "ਆਟੋਮੈਟਿਕ ਨਵੀਨੀਕਰਨ ਬੰਦ ਕਰਨ ਦਾ ਕਾਰਨ ਦੱਸੋਗੇ?",
+  "unsubscribeReasonUseLess": "ਹੁਣ ਐਪ ਦੀ ਵਰਤੋਂ ਘੱਟ ਕਰਦੀ ਹਾਂ",
+  "unsubscribeSurveyGuidanceGeneral": "ਪ੍ਰੀਮੀਅਮ ਜਾਰੀ ਰੱਖਣ ਨਾਲ ਤੁਸੀਂ ਸੂਚਨਾਵਾਂ ਤੋਂ ਸੇਵਨ ਰਿਕਾਰਡ ਦਰਜ ਕਰਨ ਅਤੇ ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਆਪਣੇ ਆਪ ਜੋੜਨ ਦੀ ਸਹੂਲਤ ਵਰਤਦੇ ਰਹਿ ਸਕਦੇ ਹੋ।",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "ਤੁਰੰਤ ਰਿਕਾਰਡ ਨਾਲ ਤੁਸੀਂ ਐਪ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਸੂਚਨਾ ਤੋਂ ਹੀ ਗੋਲੀ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਦਰਜ ਕਰ ਸਕਦੇ ਹੋ।",
+  "unsubscribeSurveyOpenManagement": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਪ੍ਰਬੰਧਨ ਖੋਲ੍ਹੋ",
+  "purchaseCancelReasonUnclear": "ਇਹ ਸਪਸ਼ਟ ਨਹੀਂ ਸੀ ਕਿ ਕਿਹੜੀਆਂ ਸਹੂਲਤਾਂ ਵਰਤ ਸਕਾਂਗੇ",
+  "purchaseCancelReasonBrowsing": "ਸਿਰਫ਼ ਵੇਰਵੇ ਦੇਖਣੇ ਸਨ / ਗਲਤੀ ਨਾਲ ਟੈਪ ਹੋ ਗਿਆ",
+  "purchaseCancelReasonRenewal": "ਆਪਣੇ ਆਪ ਨਵਿਆਉਣ ਅਤੇ ਗਾਹਕੀ ਰੱਦ ਕਰਨ ਦੇ ਤਰੀਕੇ ਬਾਰੇ ਚਿੰਤਾ ਸੀ",
+  "surveyReasonPrice": "ਉਪਲਬਧ ਸਹੂਲਤਾਂ ਦੇ ਮੁਕਾਬਲੇ ਕੀਮਤ ਜ਼ਿਆਦਾ ਹੈ",
+  "surveyReasonNone": "ਇਨ੍ਹਾਂ ਵਿੱਚੋਂ ਕੋਈ ਵੀ ਨਹੀਂ",
+  "unsubscribeReasonStoppedAhead": "ਭੁੱਲ ਨਾ ਜਾਵਾਂ, ਇਸ ਲਈ ਆਟੋਮੈਟਿਕ ਨਵੀਨੀਕਰਨ ਪਹਿਲਾਂ ਹੀ ਬੰਦ ਕਰ ਦਿੱਤਾ",
+  "unsubscribeReasonFreeIsEnough": "ਮੁਫ਼ਤ ਸਹੂਲਤਾਂ ਹੀ ਮੇਰੇ ਲਈ ਕਾਫ਼ੀ ਹਨ",
+  "unsubscribeReasonTrouble": "ਐਪ ਵਰਤਣ ਵਿੱਚ ਔਖ ਸੀ ਜਾਂ ਇਹ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਹੀਂ ਕਰਦੀ ਸੀ",
+  "unsubscribeSurveyGuidanceTrouble": "ਜੇ ਕੁਝ ਵਰਤਣ ਵਿੱਚ ਔਖਾ ਲੱਗਦਾ ਹੈ ਜਾਂ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ‘ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ’ ਰਾਹੀਂ ਸਾਨੂੰ ਦੱਸੋ।"
 }

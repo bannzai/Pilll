@@ -608,5 +608,20 @@
   "restDurationRangeEditSheetTodayPillNumber": "Šodien: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Lietošanas pauzes ieraksti tiks dzēsti",
   "changePillNumberRemovesPauseDialogBody": "Ja mainīsiet tabletes numuru, visas reģistrētās pauzes tiks dzēstas, bet tabletes pirms izvēlētā numura tiks atzīmētas kā lietotas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt"
+  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt",
+  "purchaseCancelSurveyTitle": "Kāpēc nolēmāt nepirkt?",
+  "unsubscribeSurveyTitle": "Kāpēc izslēdzāt automātisko atjaunošanu?",
+  "unsubscribeReasonUseLess": "Lietotni izmantoju retāk",
+  "unsubscribeSurveyGuidanceGeneral": "Ja turpināsiet lietot Premium, joprojām varēsiet veikt tablešu lietošanas ierakstus no paziņojumiem un automātiski pievienot tablešu blisterus.",
+  "unsubscribeSurveyGuidanceFreeIsEnough": "Ar ātro atzīmēšanu varat atzīmēt tabletes lietošanu tieši paziņojumā, neatverot lietotni.",
+  "unsubscribeSurveyOpenManagement": "Atveriet abonementa pārvaldību",
+  "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot",
+  "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši",
+  "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu",
+  "surveyReasonPrice": "Cena ir augsta salīdzinājumā ar pieejamajām iespējām",
+  "surveyReasonNone": "Neviens no šiem variantiem",
+  "unsubscribeReasonStoppedAhead": "Laikus izslēdzu automātisko atjaunošanu, lai neaizmirstu",
+  "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek",
+  "unsubscribeReasonTrouble": "Lietotni bija grūti lietot vai tā nedarbojās pareizi",
+  "unsubscribeSurveyGuidanceTrouble": "Ja kaut ko ir grūti lietot vai tas nedarbojas pareizi, lūdzu, ziņojiet mums sadaļā „Sazināties ar mums“."
 }
