@@ -1,4 +1,4 @@
-• Agora você pode bloquear o aplicativo. Ao ativar essa opção nas Configurações, será preciso confirmar sua identidade com Face ID, código ou outro método ao abrir o aplicativo
+• Agora você pode bloquear o aplicativo. Ao ativar essa opção nos Ajustes, será preciso confirmar sua identidade com Face ID, código ou outro método ao abrir o aplicativo
 • Corrigimos um problema em que a cartela ou o número da pílula escolhidos podiam desaparecer durante a configuração inicial
 • Corrigimos um problema em que os lembretes para tomar a pílula às vezes não chegavam após reinstalar o aplicativo
 • Corrigimos um problema em que as interrupções e os números das pílulas às vezes não eram exibidos corretamente
