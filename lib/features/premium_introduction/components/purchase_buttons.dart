@@ -47,35 +47,37 @@ class PurchaseButtons extends HookConsumerWidget {
         Padding(
           // 20は、枠が画面の端に付いて見えず、幅360の画面でも日本語の行(幅約316)が縮まない値
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              children: [
-                MonthlyPurchaseButton(
-                  monthlyPackage: monthlyPackage,
-                  onTap: (monthlyPackage) async {
-                    analytics.logEvent(
-                      name: 'pressed_monthly_purchase_button',
-                      parameters: {'paywall_source': source.value},
-                    );
-                    await _purchase(context, monthlyPackage, purchase);
-                  },
-                ),
-                const SizedBox(width: 16),
-                AnnualPurchaseButton(
-                  annualPackage: annualPackage,
-                  monthlyPackage: monthlyPackage,
-                  monthlyPremiumPackage: monthlyPremiumPackage,
-                  offeringType: offeringType,
-                  onTap: (annualPackage) async {
-                    analytics.logEvent(
-                      name: 'pressed_annual_purchase_button',
-                      parameters: {'paywall_source': source.value},
-                    );
-                    await _purchase(context, annualPackage, purchase);
-                  },
-                ),
-              ],
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                children: [
+                  MonthlyPurchaseButton(
+                    monthlyPackage: monthlyPackage,
+                    onTap: (monthlyPackage) async {
+                      analytics.logEvent(
+                        name: 'pressed_monthly_purchase_button',
+                        parameters: {'paywall_source': source.value},
+                      );
+                      await _purchase(context, monthlyPackage, purchase);
+                    },
+                  ),
+                  const SizedBox(width: 16),
+                  AnnualPurchaseButton(
+                    annualPackage: annualPackage,
+                    monthlyPackage: monthlyPackage,
+                    monthlyPremiumPackage: monthlyPremiumPackage,
+                    offeringType: offeringType,
+                    onTap: (annualPackage) async {
+                      analytics.logEvent(
+                        name: 'pressed_annual_purchase_button',
+                        parameters: {'paywall_source': source.value},
+                      );
+                      await _purchase(context, annualPackage, purchase);
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ),
