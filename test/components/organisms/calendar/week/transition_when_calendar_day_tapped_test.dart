@@ -37,7 +37,8 @@ void main() {
           ProviderScope.containerOf(
               tester.element(find.byType(Scaffold).first));
 
-      // 選択シートを開いた状態にする
+      /// 予定がある [date] を押して、選択シートを開いた状態にする。
+      /// [diariesWhenOpened] は押した時にカレンダーが持つ日記の一覧、[savedDiaries] は DB にある日記の一覧で、null は読み込み中を表す
       Future<void> openSheet(
         WidgetTester tester, {
         required List<Diary> diariesWhenOpened,
@@ -75,11 +76,12 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
       }
 
-      // 遷移先は読み込み中の表示のアニメーションが続くことがあるため、pumpAndSettle を使わない
+      /// 選択シートの「日記を記録」の行き先を開き、遷移を終えた状態にする。[openSheet] の後に呼ぶ
       Future<void> showDiary(WidgetTester tester) async {
         tester
             .widget<DiaryOrScheduleSheet>(find.byType(DiaryOrScheduleSheet))
             .showDiary();
+        // 遷移先は読み込み中の表示のアニメーションが続くことがあるため、pumpAndSettle を使わない
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
       }
