@@ -167,7 +167,9 @@ void main() {
             lang: lang,
             overrides: await _overrides(),
             child: Scaffold(
-              body: Center(
+              // 割引の札はボタンの上へはみ出すため、札の全体が画像に入る余白を上に取る
+              body: Padding(
+                padding: const EdgeInsets.only(top: 40),
                 child: PurchaseButtons(
                   source: PaywallSource.appLaunch,
                   offeringType: offeringType,
