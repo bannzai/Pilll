@@ -14,7 +14,6 @@ import 'package:pilll/provider/typed_shared_preferences.dart';
 /// 表示条件は shouldShowLifetimeOfferProvider に従う。表示済みかどうかは
 /// 周期番号付きのキー（lifetimeOfferAutoModalShownKey）で永続化し、翌年の周期では再度1回表示する。
 /// 運営が付与した買い切りオファー（isLifetimeOfferGrantedProvider）の期限内は、その周期の表示済みフラグを消費しないよう自動表示しない。
-/// 起動中に付与の期限を過ぎた時も、その起動では自動表示せず、次回以降の起動での表示に回す。
 class ShowLifetimeOfferOnAppLaunch extends HookConsumerWidget {
   final Widget Function(BuildContext) builder;
   const ShowLifetimeOfferOnAppLaunch({super.key, required this.builder});
@@ -22,11 +21,7 @@ class ShowLifetimeOfferOnAppLaunch extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final shouldShowLifetimeOffer = ref.watch(shouldShowLifetimeOfferProvider);
-    // 付与の期限内にお知らせバーから開いたオファー画面（購入の処理中を含む）に、期限切れを契機とした自動モーダルが重なるのを避ける
-    final wasLifetimeOfferGranted = useRef(false);
-    if (ref.watch(isLifetimeOfferGrantedProvider)) {
-      wasLifetimeOfferGranted.value = true;
-    }
+    final isLifetimeOfferGranted = ref.watch(isLifetimeOfferGrantedProvider);
     final isMonthly300Offer = ref.watch(isMonthly300OfferProvider);
     // 周期番号が確定するまで（null）はshouldShowLifetimeOfferがfalseのため、仮のキー(cycle: 0)が使われることはない
     final lifetimeOfferCycle = ref.watch(lifetimeOfferCycleProvider);
@@ -44,7 +39,7 @@ class ShowLifetimeOfferOnAppLaunch extends HookConsumerWidget {
     useEffect(() {
       // shouldShowLifetimeOfferProvider はRevenueCat等の非同期取得の完了後にtrueへ変わるため、
       // マウント時1回ではなく値の変化を契機に判定する
-      if (shouldShowLifetimeOffer && !wasLifetimeOfferGranted.value && !shownPaywallOnThisAppLaunch && lifetimeOfferAutoModalShown.value != true) {
+      if (shouldShowLifetimeOffer && !isLifetimeOfferGranted && !shownPaywallOnThisAppLaunch && lifetimeOfferAutoModalShown.value != true) {
         WidgetsBinding.instance.addPostFrameCallback((_) async {
           // フレーム描画前にunmountされた場合、モーダルを一度も表示しないまま表示済みフラグだけが永続化され
           // 二度と表示されなくなるため、フラグを立てる前にmountedを確認する
@@ -73,7 +68,7 @@ class ShowLifetimeOfferOnAppLaunch extends HookConsumerWidget {
         });
       }
       return null;
-    }, [shouldShowLifetimeOffer]);
+    }, [shouldShowLifetimeOffer, isLifetimeOfferGranted]);
 
     return builder(context);
   }
