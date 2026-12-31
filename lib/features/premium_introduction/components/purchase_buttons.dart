@@ -112,8 +112,6 @@ class PurchaseButtons extends HookConsumerWidget {
       if (context.mounted) showErrorAlert(context, error);
       return;
     } finally {
-      // 購入の反映で利用者がプレミアムになると、課金画面を残したままこのボタンだけが先に消える。
-      // context.mounted を見て書き込みを飛ばすと、課金画面が読み込み中のまま操作できなくなるため、無条件で戻す
       isLoading.value = false;
     }
 
