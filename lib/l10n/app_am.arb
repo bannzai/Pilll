@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "ዛሬ: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "የማቆሚያ መዝገቦችዎ ይሰረዛሉ",
   "changePillNumberRemovesPauseDialogBody": "የክኒን ቁጥሩን ከቀየሩ፣ የተመዘገቡ ሁሉም የማቆሚያ ጊዜያት ይሰረዛሉ፣ ከመረጡት ቁጥር በፊት ያሉት ክኒኖችም እንደተወሰዱ ይመዘገባሉ።",
-  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ"
+  "changePillNumberRemovesPauseDialogConfirm": "ሰርዘው ይቀይሩ",
+  "homeWidgetGalleryDescription": "የዛሬው ክኒን በአንድ እይታ"
 }

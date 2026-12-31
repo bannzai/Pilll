@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Danas: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Zapisi o prekidu će biti izbrisani",
   "changePillNumberRemovesPauseDialogBody": "Ako promijenite broj pilule, svi registrovani prekidi bit će izbrisani, a pilule prije odabranog broja bit će označene kao uzete.",
-  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni"
+  "changePillNumberRemovesPauseDialogConfirm": "Izbriši i promijeni",
+  "homeWidgetGalleryDescription": "Današnja pilula na prvi pogled"
 }

@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Денес: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Записите за привремен прекин ќе бидат избришани",
   "changePillNumberRemovesPauseDialogBody": "Ако го промените бројот на таблетата, сите регистрирани прекини ќе бидат избришани, а таблетите пред избраниот број ќе бидат означени како земени.",
-  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени"
+  "changePillNumberRemovesPauseDialogConfirm": "Избриши и промени",
+  "homeWidgetGalleryDescription": "Денешната таблета на прв поглед"
 }

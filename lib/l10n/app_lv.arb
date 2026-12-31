@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Šodien: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Lietošanas pauzes ieraksti tiks dzēsti",
   "changePillNumberRemovesPauseDialogBody": "Ja mainīsiet tabletes numuru, visas reģistrētās pauzes tiks dzēstas, bet tabletes pirms izvēlētā numura tiks atzīmētas kā lietotas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt"
+  "changePillNumberRemovesPauseDialogConfirm": "Dzēst un mainīt",
+  "homeWidgetGalleryDescription": "Šodienas tablete vienā acu uzmetienā"
 }

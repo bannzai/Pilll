@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hoy: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Se eliminarán tus pausas registradas",
   "changePillNumberRemovesPauseDialogBody": "Si cambias el número de píldora, se eliminarán todas las pausas registradas y las píldoras anteriores al número elegido se marcarán como tomadas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Eliminar y cambiar"
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar y cambiar",
+  "homeWidgetGalleryDescription": "La píldora de hoy de un vistazo"
 }

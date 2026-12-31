@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Dnes: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Záznamy o pozastavení užívania budú vymazané",
   "changePillNumberRemovesPauseDialogBody": "Ak zmeníte číslo tabletky, všetky zaznamenané pozastavenia budú vymazané a tabletky pred zvoleným číslom budú označené ako užité.",
-  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť"
+  "changePillNumberRemovesPauseDialogConfirm": "Vymazať a zmeniť",
+  "homeWidgetGalleryDescription": "Dnešná tabletka na prvý pohľad"
 }

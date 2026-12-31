@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "آج: {before} ← {after}",
   "changePillNumberRemovesPauseDialogTitle": "توقف کے ریکارڈ حذف ہو جائیں گے",
   "changePillNumberRemovesPauseDialogBody": "گولی نمبر تبدیل کرنے پر، درج تمام توقف حذف ہو جائیں گے اور منتخب نمبر سے پہلے کی گولیاں لی گئی کے طور پر درج ہوں گی۔",
-  "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں"
+  "changePillNumberRemovesPauseDialogConfirm": "حذف کر کے تبدیل کریں",
+  "homeWidgetGalleryDescription": "آج کی گولی ایک نظر میں"
 }

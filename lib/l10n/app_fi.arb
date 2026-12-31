@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Tänään: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Taukotilan merkinnät poistetaan",
   "changePillNumberRemovesPauseDialogBody": "Jos vaihdat pillerinumeron, kaikki tallennetut tauot poistetaan ja valittua numeroa edeltävät pillerit merkitään otetuiksi.",
-  "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda"
+  "changePillNumberRemovesPauseDialogConfirm": "Poista ja vaihda",
+  "homeWidgetGalleryDescription": "Päivän pilleri yhdellä silmäyksellä"
 }

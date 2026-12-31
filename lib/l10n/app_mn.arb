@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Өнөөдөр: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Түр завсарлагын бүртгэл устгагдана",
   "changePillNumberRemovesPauseDialogBody": "Эмийн дугаарыг өөрчилбөл бүртгэсэн бүх завсарлага устгагдаж, сонгосон дугаараас өмнөх эмүүд уусан гэж тэмдэглэгдэнэ.",
-  "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх"
+  "changePillNumberRemovesPauseDialogConfirm": "Устгаад өөрчлөх",
+  "homeWidgetGalleryDescription": "Өнөөдрийн эм нэг харцаар"
 }

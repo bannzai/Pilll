@@ -8,7 +8,7 @@ struct HomeWidget: Widget {
       WidgetEntryView(entry: entry)
     }
     .supportedFamilies(supportedFamilies)
-    .configurationDisplayName("今日飲むピルが一目でわかる")
+    .configurationDisplayName(LocalizedStringKey("homeWidgetGalleryDescription"))
     .description("This is a Pilll widget")
     .contentMarginsDisabled()
   }

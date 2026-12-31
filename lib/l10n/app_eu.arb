@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Gaur: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Etenaldien erregistroak ezabatuko dira",
   "changePillNumberRemovesPauseDialogBody": "Pilula-zenbakia aldatzen baduzu, erregistratutako etenaldi guztiak ezabatuko dira, eta aukeratutako zenbakiaren aurreko pilulak hartutako gisa markatuko dira.",
-  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu"
+  "changePillNumberRemovesPauseDialogConfirm": "Ezabatu eta aldatu",
+  "homeWidgetGalleryDescription": "Gaurko pilula begiratu batean"
 }

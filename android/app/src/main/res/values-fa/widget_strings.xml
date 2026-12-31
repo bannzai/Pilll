@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
+<resources>
+    <string name="app_widget_description">قرص امروز در یک نگاه</string>
+</resources>

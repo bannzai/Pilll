@@ -2998,5 +2998,9 @@
   "changePillNumberRemovesPauseDialogConfirm": "消して変更する",
   "@changePillNumberRemovesPauseDialogConfirm": {
     "description": "今日飲むピル番号の変更ページの確認ダイアログで、服用お休みを消してピル番号を変更するボタンの文言です。"
+  },
+  "homeWidgetGalleryDescription": "今日飲むピルが一目でわかる",
+  "@homeWidgetGalleryDescription": {
+    "description": "ホーム画面にウィジェットを追加する OS の画面 (iPhone のウィジェットギャラリー・Android のウィジェットの一覧) に出る、Pilll のウィジェットの短い見出しです。ウィジェットには今日飲むピルの番号と、服用済みかどうかが出ます。1 行に収まる短い句にし、命令文にしません。Dart のコードからは使わず、scripts/generate_widget_strings.py がこの訳を iOS と Android のネイティブの文言に書き出します。"
   }
 }

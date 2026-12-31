@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Heute: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Deine Pillenpausen werden gelöscht",
   "changePillNumberRemovesPauseDialogBody": "Wenn du die Pillennummer änderst, werden alle eingetragenen Pillenpausen gelöscht und die Pillen vor der gewählten Nummer als eingenommen erfasst.",
-  "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern"
+  "changePillNumberRemovesPauseDialogConfirm": "Löschen und ändern",
+  "homeWidgetGalleryDescription": "Die heutige Pille auf einen Blick"
 }

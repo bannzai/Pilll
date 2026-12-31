@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hüt: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Dini Iinahmepause wärded glöscht",
   "changePillNumberRemovesPauseDialogBody": "Wenn du d Pillenummer änderisch, wärded alli iitreite Iinahmepause glöscht und d Pille vor de gwählte Nummere als iignoh erfasst.",
-  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere"
+  "changePillNumberRemovesPauseDialogConfirm": "Lösche und ändere",
+  "homeWidgetGalleryDescription": "D Pille vo hüt uf ein Blick"
 }

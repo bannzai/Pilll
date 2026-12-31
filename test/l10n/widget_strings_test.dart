@@ -1,0 +1,79 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+// scripts/generate_widget_strings.py が書き出すネイティブの文言が、arb の訳とずれていないことを確かめる。
+// 落ちた時は python3 scripts/generate_widget_strings.py を実行し直す
+void main() {
+  group('#homeWidgetGalleryDescription', () {
+    test('iOS のウィジェットの Localizable.xcstrings が、全言語で arb の訳と一致する', () {
+      expect(
+        (((jsonDecode(File('ios/Widget/Localizable.xcstrings')
+                    .readAsStringSync()) as Map)['strings']
+                as Map)['homeWidgetGalleryDescription']['localizations'] as Map)
+            .map((language, localization) =>
+                MapEntry(language, localization['stringUnit']['value'])),
+        _arbTranslations(),
+      );
+    });
+
+    test(
+        'Android の widget_strings.xml が、全言語で arb の訳と一致し、言語の指定が無い values は en になる',
+        () {
+      expect(
+        {
+          for (final directory in Directory('android/app/src/main/res')
+              .listSync()
+              .whereType<Directory>())
+            if (File('${directory.path}/widget_strings.xml').existsSync())
+              directory.path.split('/').last:
+                  RegExp(r'<string name="app_widget_description">(.*)</string>')
+                      .firstMatch(File('${directory.path}/widget_strings.xml')
+                          .readAsStringSync())!
+                      .group(1)!
+                      .replaceAllMapped(
+                          RegExp(r'\\(.)'), (match) => match.group(1)!)
+                      .replaceAll('&lt;', '<')
+                      .replaceAll('&gt;', '>')
+                      .replaceAll('&amp;', '&'),
+        },
+        _arbTranslations().map(
+          (language, translation) => MapEntry(
+            switch (language) {
+              'en' => 'values',
+              // Android のリソースはヘブライ語とインドネシア語を旧コードで表す
+              'he' => 'values-iw',
+              'id' => 'values-in',
+              _ => 'values-$language',
+            },
+            translation,
+          ),
+        ),
+      );
+    });
+
+    test('dev と prod の strings.xml が app_widget_description を上書きしない', () {
+      // flavor の values は main の values より優先されるため、残っていると en の代わりにその文言が出る
+      for (final flavor in ['dev', 'prod']) {
+        expect(
+          File('android/app/src/$flavor/res/values/strings.xml')
+              .readAsStringSync(),
+          isNot(contains('app_widget_description')),
+          reason: flavor,
+        );
+      }
+    });
+  });
+}
+
+/// arb の言語コードと、その言語の homeWidgetGalleryDescription の訳の対応
+Map<String, String> _arbTranslations() => {
+      for (final file in Directory('lib/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((file) => file.path.endsWith('.arb')))
+        (jsonDecode(file.readAsStringSync()) as Map)['@@locale'] as String:
+            (jsonDecode(file.readAsStringSync())
+                as Map)['homeWidgetGalleryDescription'] as String,
+    };

@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Ngayon: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Mabubura ang mga record ng pause",
   "changePillNumberRemovesPauseDialogBody": "Kapag pinalitan mo ang numero ng tableta, mabubura ang lahat ng naka-register na pause, at mamarkahang nainom ang mga tableta bago ang napiling numero.",
-  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan"
+  "changePillNumberRemovesPauseDialogConfirm": "Burahin at palitan",
+  "homeWidgetGalleryDescription": "Pildoras ngayong araw sa isang tingin"
 }

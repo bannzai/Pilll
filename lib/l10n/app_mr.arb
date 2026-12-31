@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "सेवन विरामाच्या नोंदी हटवल्या जातील",
   "changePillNumberRemovesPauseDialogBody": "गोळी क्रमांक बदलल्यास, नोंदवलेले सर्व विराम हटवले जातील आणि निवडलेल्या क्रमांकाच्या आधीच्या गोळ्या घेतलेल्या म्हणून नोंदवल्या जातील.",
-  "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला"
+  "changePillNumberRemovesPauseDialogConfirm": "हटवा आणि बदला",
+  "homeWidgetGalleryDescription": "आजची गोळी एका नजरेत"
 }

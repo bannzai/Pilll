@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Í dag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Pilluhlé verða eytt",
   "changePillNumberRemovesPauseDialogBody": "Ef þú breytir pillunúmerinu verður öllum skráðum hléum eytt og pillurnar á undan valda númerinu merktar sem teknar.",
-  "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta"
+  "changePillNumberRemovesPauseDialogConfirm": "Eyða og breyta",
+  "homeWidgetGalleryDescription": "Pillan í dag í fljótu bragði"
 }

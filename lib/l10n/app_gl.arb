@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hoxe: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Eliminaranse os rexistros de pausa na toma",
   "changePillNumberRemovesPauseDialogBody": "Se cambias o número de pílula, eliminaranse todas as pausas rexistradas e as pílulas anteriores ao número escollido marcaranse como tomadas.",
-  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar"
+  "changePillNumberRemovesPauseDialogConfirm": "Eliminar e cambiar",
+  "homeWidgetGalleryDescription": "A pílula de hoxe dunha ollada"
 }

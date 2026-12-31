@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Avui: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Se suprimiran els registres de pausa",
   "changePillNumberRemovesPauseDialogBody": "Si canvies el número de píndola, se suprimiran totes les pauses registrades i les píndoles anteriors al número triat es marcaran com a preses.",
-  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia"
+  "changePillNumberRemovesPauseDialogConfirm": "Suprimeix i canvia",
+  "homeWidgetGalleryDescription": "La píndola d’avui d’un cop d’ull"
 }

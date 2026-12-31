@@ -87,6 +87,8 @@ android {
 
     lintOptions {
         disable 'InvalidPackage'
+        // values-<言語> に置くのはウィジェットの一覧に出る説明だけで、ほかの文言は Dart 側の L が訳を持つため
+        disable 'MissingTranslation'
     }
     
     defaultConfig {

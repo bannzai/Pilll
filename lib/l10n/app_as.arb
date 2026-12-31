@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "আজি: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "বড়ি খোৱা সাময়িকভাৱে বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব",
   "changePillNumberRemovesPauseDialogBody": "পিল নম্বৰ সলনি কৰিলে, পঞ্জীয়ন কৰা সকলো সাময়িক বন্ধৰ ৰেকৰ্ড মচি পেলোৱা হ'ব, আৰু বাছনি কৰা নম্বৰৰ আগৰ বড়িবোৰ খোৱা বুলি ৰেকৰ্ড কৰা হ'ব।",
-  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক"
+  "changePillNumberRemovesPauseDialogConfirm": "মচি সলনি কৰক",
+  "homeWidgetGalleryDescription": "আজিৰ পিলটো একে চকুতে"
 }

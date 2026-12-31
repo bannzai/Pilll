@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "आज: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "गोली लेने में विराम के रिकॉर्ड हट जाएंगे",
   "changePillNumberRemovesPauseDialogBody": "गोली नंबर बदलने पर, दर्ज किए गए सभी विराम हट जाएंगे और चुने गए नंबर से पहले की गोलियां ली गई के रूप में दर्ज होंगी।",
-  "changePillNumberRemovesPauseDialogConfirm": "हटाएं और बदलें"
+  "changePillNumberRemovesPauseDialogConfirm": "हटाएं और बदलें",
+  "homeWidgetGalleryDescription": "आज की गोली एक नज़र में"
 }

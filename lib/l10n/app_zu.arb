@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Namuhla: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Amarekhodi okumisa okwesikhashana azosuswa",
   "changePillNumberRemovesPauseDialogBody": "Uma ushintsha inombolo yephilisi, konke ukumisa okubhalisiwe kuzosuswa, futhi amaphilisi angaphambi kwenombolo oyikhethile azomakwa njengathathiwe.",
-  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha"
+  "changePillNumberRemovesPauseDialogConfirm": "Susa bese ushintsha",
+  "homeWidgetGalleryDescription": "Iphilisi lanamuhla ngokubuka nje"
 }

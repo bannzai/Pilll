@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Hôm nay: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Bản ghi tạm ngừng uống thuốc sẽ bị xóa",
   "changePillNumberRemovesPauseDialogBody": "Nếu đổi số thứ tự viên thuốc, tất cả các lần tạm ngừng đã đăng ký sẽ bị xóa và các viên trước số đã chọn sẽ được đánh dấu là đã uống.",
-  "changePillNumberRemovesPauseDialogConfirm": "Xóa và đổi"
+  "changePillNumberRemovesPauseDialogConfirm": "Xóa và đổi",
+  "homeWidgetGalleryDescription": "Viên thuốc hôm nay trong tầm mắt"
 }

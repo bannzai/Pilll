@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Այսօր: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Ընդունման դադարների գրառումները կջնջվեն",
   "changePillNumberRemovesPauseDialogBody": "Եթե փոխեք հաբի համարը, բոլոր գրանցված դադարները կջնջվեն, իսկ ընտրված համարից առաջ եղած հաբերը կնշվեն որպես ընդունված։",
-  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել"
+  "changePillNumberRemovesPauseDialogConfirm": "Ջնջել և փոխել",
+  "homeWidgetGalleryDescription": "Այսօրվա հաբը՝ մեկ հայացքով"
 }

@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "I dag: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Inntakspausene dine blir slettet",
   "changePillNumberRemovesPauseDialogBody": "Hvis du endrer pillenummeret, blir alle registrerte pauser slettet, og pillene før det valgte nummeret markeres som tatt.",
-  "changePillNumberRemovesPauseDialogConfirm": "Slett og endre"
+  "changePillNumberRemovesPauseDialogConfirm": "Slett og endre",
+  "homeWidgetGalleryDescription": "Dagens p-pille med et blikk"
 }

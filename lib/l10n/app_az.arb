@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Bu gün: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Həb qəbuluna fasilə qeydləri silinəcək",
   "changePillNumberRemovesPauseDialogBody": "Həb nömrəsini dəyişsəniz, qeydə alınmış bütün fasilələr silinəcək və seçdiyiniz nömrədən əvvəlki həblər qəbul edilmiş kimi qeyd olunacaq.",
-  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin"
+  "changePillNumberRemovesPauseDialogConfirm": "Silin və dəyişin",
+  "homeWidgetGalleryDescription": "Bugünkü həb bir baxışda"
 }

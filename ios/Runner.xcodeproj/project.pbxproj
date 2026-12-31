@@ -20,6 +20,7 @@
 		2057C1CF2E7E902100FDE215 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2057C1CD2E7E8FA000FDE215 /* AppIntent.swift */; };
 		2166A0022F00000000000001 /* RecordPillIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2166A0012F00000000000001 /* RecordPillIntent.swift */; };
 		2166A0042F00000000000001 /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2166A0032F00000000000001 /* AppShortcuts.strings */; };
+		2374A0022F00000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2374A0012F00000000000001 /* Localizable.xcstrings */; };
 		2166A0062F00000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2166A0052F00000000000001 /* Localizable.xcstrings */; };
 		207DA16628B1148700CD6C34 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2006A7C428B0BB670066E4DD /* WidgetKit.framework */; };
 		207DA16728B1148700CD6C34 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2006A7C628B0BB670066E4DD /* SwiftUI.framework */; };
@@ -105,6 +106,7 @@
 		2166A0012F00000000000001 /* RecordPillIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordPillIntent.swift; sourceTree = "<group>"; };
 		2166A0072F00000000000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
 		2166A0082F00000000000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		2374A0012F00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		2166A0052F00000000000001 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		207DA16528B1148700CD6C34 /* WidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		207DA16928B1148700CD6C34 /* HomeWidget.swift */ = {isa = PBXFileReference; indentWidth = 2; lastKnownFileType = sourcecode.swift; path = HomeWidget.swift; sourceTree = "<group>"; tabWidth = 2; };
@@ -208,6 +210,7 @@
 				20E4646C28C3312F00329A5E /* Entry.swift */,
 				207DA16B28B1148800CD6C34 /* Assets.xcassets */,
 				207DA16D28B1148800CD6C34 /* Info.plist */,
+				2374A0012F00000000000001 /* Localizable.xcstrings */,
 				2057C1C32E7E88DE00FDE215 /* AlarmLiveActivityWidget.swift */,
 			);
 			indentWidth = 2;
@@ -405,6 +408,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				207DA16C28B1148800CD6C34 /* Assets.xcassets in Resources */,
+				2374A0022F00000000000001 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

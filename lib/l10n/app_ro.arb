@@ -608,5 +608,6 @@
   "restDurationRangeEditSheetTodayPillNumber": "Astăzi: {before} → {after}",
   "changePillNumberRemovesPauseDialogTitle": "Înregistrările întreruperii administrării vor fi șterse",
   "changePillNumberRemovesPauseDialogBody": "Dacă schimbi numărul pilulei, toate întreruperile înregistrate vor fi șterse, iar pilulele dinaintea numărului ales vor fi marcate ca luate.",
-  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă"
+  "changePillNumberRemovesPauseDialogConfirm": "Șterge și schimbă",
+  "homeWidgetGalleryDescription": "Pilula de azi dintr-o privire"
 }
