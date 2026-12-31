@@ -4,4 +4,4 @@
 • Corrigimos um problema em que as interrupções e os números das pílulas às vezes não eram exibidos corretamente
 • Corrigimos problemas em que, em outros idiomas, alguns textos continuavam em japonês ou não cabiam na tela
 
-Se tiver outras solicitações ou comentários, entre em contato pelo “Formulário de Contato” na tela de Configurações.
+Se tiver outras solicitações ou comentários, entre em contato pelo “Formulário de Contato” na tela de Ajustes.
