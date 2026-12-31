@@ -12,10 +12,10 @@ import 'package:purchases_flutter/purchases_flutter.dart';
 /// 買い切りは期限が無いため false。支払いの失敗による停止は本人の意思ではないため false。
 /// 各項目の値の入り方の出典: purchases_flutter の EntitlementInfo の説明 (https://github.com/RevenueCat/purchases-flutter/blob/main/lib/models/entitlement_info_wrapper.dart)
 bool isUnsubscribedBeforeExpiration({required EntitlementInfo entitlementInfo, required DateTime now}) {
-  final expirationDate = entitlementInfo.expirationDate;
+  final entitlementInfoExpirationDate = entitlementInfo.expirationDate;
   return entitlementInfo.isActive &&
-      expirationDate != null &&
-      DateTime.parse(expirationDate).isAfter(now) &&
+      entitlementInfoExpirationDate != null &&
+      DateTime.parse(entitlementInfoExpirationDate).isAfter(now) &&
       entitlementInfo.unsubscribeDetectedAt != null &&
       entitlementInfo.billingIssueDetectedAt == null;
 }
@@ -36,17 +36,17 @@ final premiumEntitlementInfoProvider = FutureProvider.autoDispose<EntitlementInf
 /// https://github.com/RevenueCat/purchases-flutter/blob/main/lib/models/customer_info_wrapper.dart )。
 /// 取得できない時は例外を投げる。今の端末のストアが契約したストアとは限らないため、別の URL では代わりにしない。
 Future<String> fetchSubscriptionManagementURL() async {
-  final managementURL = (await Purchases.getCustomerInfo()).managementURL;
-  if (managementURL == null) {
+  final customerInfoManagementURL = (await Purchases.getCustomerInfo()).managementURL;
+  if (customerInfoManagementURL == null) {
     throw const FormatException('managementURL is null');
   }
-  return managementURL;
+  return customerInfoManagementURL;
 }
 
 /// [entitlementInfo] の自動更新の停止を検知した日時を、端末に保存する形 (ミリ秒) で返す。停止を検知していない時は null
 int? unsubscribeDetectedAtMilliseconds({required EntitlementInfo entitlementInfo}) {
-  final unsubscribeDetectedAt = entitlementInfo.unsubscribeDetectedAt;
-  return unsubscribeDetectedAt == null ? null : DateTime.parse(unsubscribeDetectedAt).millisecondsSinceEpoch;
+  final entitlementInfoUnsubscribeDetectedAt = entitlementInfo.unsubscribeDetectedAt;
+  return entitlementInfoUnsubscribeDetectedAt == null ? null : DateTime.parse(entitlementInfoUnsubscribeDetectedAt).millisecondsSinceEpoch;
 }
 
 /// 自動更新を止めた理由を聞く対象の entitlement を返す。聞かない時は null。
