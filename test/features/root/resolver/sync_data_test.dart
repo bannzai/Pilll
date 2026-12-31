@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:pilll/entity/pill_sheet.codegen.dart';
+import 'package:pilll/entity/pill_sheet_group.codegen.dart';
+import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/features/root/resolver/sync_data.dart';
 import 'package:pilll/l10n/app_localizations.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/user.dart';
+import 'package:pilll/utils/datetime/day.dart';
 
 void main() {
   group('#SyncDataResolver', () {
@@ -24,6 +28,14 @@ void main() {
         }
         return true;
       });
+      final pillSheetGroup = PillSheetGroup(
+        pillSheetIDs: ['1'],
+        pillSheets: [
+          PillSheet.create(PillSheetType.pillsheet_21,
+              beginDate: today(), lastTakenDate: null, pillTakenCount: 1),
+        ],
+        createdAt: now(),
+      );
       final originalL = L;
       addTearDown(() {
         L = originalL;
@@ -38,7 +50,7 @@ void main() {
             overrides: [
               userProvider.overrideWith((ref) => Stream.value(const User())),
               latestPillSheetGroupProvider
-                  .overrideWith((ref) => Stream.value(null)),
+                  .overrideWith((ref) => Stream.value(pillSheetGroup)),
             ],
             child: MaterialApp(
               locale: locale,
