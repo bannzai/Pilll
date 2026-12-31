@@ -19,6 +19,7 @@ import 'package:pilll/entity/diary.codegen.dart';
 import 'package:pilll/entity/schedule.codegen.dart';
 import 'package:pilll/entity/weekday.dart';
 import 'package:pilll/features/diary_post/diary_confirmation_sheet.dart';
+import 'package:pilll/provider/diary.dart';
 import 'package:pilll/utils/datetime/date_compare.dart';
 import 'package:pilll/utils/datetime/day.dart';
 
@@ -155,30 +156,34 @@ void transitionWhenCalendarDayTapped(
     return;
   }
 
-  final diary = diaries.lastWhereOrNull(
-    (element) => isSameDay(element.date, date),
-  );
+  final diary = _diaryOf(date: date, diaries: diaries);
   if (schedules.where((e) => isSameDay(e.date, date)).isNotEmpty) {
-    if (diary == null) {
-      showModalBottomSheet(
-        context: context,
-        builder: (context) => DiaryOrScheduleSheet(
-          showDiary: () => Navigator.of(context).push(DiaryPostPageRoute.route(date, null)),
-          showSchedule: () => Navigator.of(context).push(SchedulePostPageRoute.route(date)),
-        ),
-      );
-    } else {
-      showModalBottomSheet(
-        context: context,
-        builder: (context) => DiaryOrScheduleSheet(
-          showDiary: () => _showConfirmDiarySheet(context, diary),
-          showSchedule: () => Navigator.of(context).push(SchedulePostPageRoute.route(date)),
-        ),
-      );
-    }
+    showModalBottomSheet(
+      context: context,
+      builder: (context) => Consumer(
+        builder: (context, ref, _) {
+          // 読み込み中を日記なしとして扱うと、日記がある日に空の投稿画面が開くため、一覧が届くまではシートを開いた時の日記を使う
+          final currentDiary = ref.watch(diariesForMonthProvider(DateTime(date.year, date.month, 1))).maybeWhen(
+                data: (diaries) => _diaryOf(date: date, diaries: diaries),
+                orElse: () => diary,
+              );
+          return DiaryOrScheduleSheet(
+            showDiary: () => _showDiary(context, date: date, diary: currentDiary),
+            showSchedule: () => Navigator.of(context).push(SchedulePostPageRoute.route(date)),
+          );
+        },
+      ),
+    );
     return;
   }
 
+}
+
+/// [diaries] から [date] と同じ日の日記を返す。無ければ null を返す
+Diary? _diaryOf({required DateTime date, required List<Diary> diaries}) => diaries.lastWhereOrNull((e) => isSameDay(e.date, date));
+
+/// [diary] があれば日記の確認シートを、無ければ [date] の空の日記の投稿画面を開く
+void _showDiary(BuildContext context, {required DateTime date, required Diary? diary}) {
   if (diary == null) {
     Navigator.of(context).push(DiaryPostPageRoute.route(date, null));
   } else {

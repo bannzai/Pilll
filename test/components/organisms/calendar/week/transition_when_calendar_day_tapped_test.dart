@@ -19,67 +19,82 @@ import '../../../../helper/mock.mocks.dart';
 
 void main() {
   group('#transitionWhenCalendarDayTapped', () {
-    group('予定がある日の選択シート', () {
-      final date = DateTime(2022, 3, 2);
-      final diary = Diary(
-        date: date,
-        createdAt: date,
-        physicalConditions: [],
-        hasSex: false,
-        memo: '保存した日記',
+    final date = DateTime(2022, 3, 2);
+    final diary = Diary(
+      date: date,
+      createdAt: date,
+      physicalConditions: [],
+      hasSex: false,
+      memo: '保存した日記',
+    );
+
+    /// DB にある日記の一覧。null は読み込み中
+    final savedDiariesProvider = StateProvider<List<Diary>?>((ref) => null);
+
+    /// 画面が使っている ProviderContainer を返す。[date] を押した後に呼ぶ
+    ProviderContainer containerOf(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(Scaffold).first));
+
+    /// [date] を押して、開いた画面への遷移を終えた状態にする。
+    /// [diariesWhenTapped] と [schedules] は押した時にカレンダーが持つ一覧、[savedDiaries] は DB にある日記の一覧で、null は読み込み中を表す
+    Future<void> tapCalendarDay(
+      WidgetTester tester, {
+      required List<Diary> diariesWhenTapped,
+      required List<Diary>? savedDiaries,
+      required List<Schedule> schedules,
+    }) async {
+      await initializeDateFormatting('ja_JP');
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            savedDiariesProvider.overrideWith((ref) => savedDiaries),
+            diariesForMonthProvider.overrideWith((ref, month) {
+              final diaries = ref.watch(savedDiariesProvider);
+              return diaries == null
+                  ? const Stream.empty()
+                  : Stream.value(diaries);
+            }),
+            userProvider.overrideWith((ref) => const Stream.empty()),
+            diarySettingProvider.overrideWith((ref) => const Stream.empty()),
+            schedulesForDateProvider
+                .overrideWith((ref, date) => const Stream.empty()),
+          ],
+          child: const MaterialApp(home: Scaffold()),
+        ),
       );
+      transitionWhenCalendarDayTapped(
+        tester.element(find.byType(Scaffold)),
+        date: date,
+        diaries: diariesWhenTapped,
+        schedules: schedules,
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
 
-      /// DB にある日記の一覧。null は読み込み中
-      final savedDiariesProvider = StateProvider<List<Diary>?>((ref) => null);
-
-      /// 画面が使っている ProviderContainer を返す。openSheet の後に呼ぶ
-      ProviderContainer containerOf(WidgetTester tester) =>
-          ProviderScope.containerOf(
-              tester.element(find.byType(Scaffold).first));
-
-      // 選択シートを開いた状態にする
+    group('予定がある日の選択シート', () {
+      /// 予定がある [date] を押して、選択シートを開いた状態にする。引数の意味は [tapCalendarDay] と同じ
       Future<void> openSheet(
         WidgetTester tester, {
         required List<Diary> diariesWhenOpened,
         required List<Diary>? savedDiaries,
-      }) async {
-        await initializeDateFormatting('ja_JP');
-        await tester.pumpWidget(
-          ProviderScope(
-            overrides: [
-              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
-              savedDiariesProvider.overrideWith((ref) => savedDiaries),
-              diariesForMonthProvider.overrideWith((ref, month) {
-                final diaries = ref.watch(savedDiariesProvider);
-                return diaries == null
-                    ? const Stream.empty()
-                    : Stream.value(diaries);
-              }),
-              userProvider.overrideWith((ref) => const Stream.empty()),
-              diarySettingProvider.overrideWith((ref) => const Stream.empty()),
-              schedulesForDateProvider
-                  .overrideWith((ref, date) => const Stream.empty()),
+      }) =>
+          tapCalendarDay(
+            tester,
+            diariesWhenTapped: diariesWhenOpened,
+            savedDiaries: savedDiaries,
+            schedules: [
+              Schedule(title: '通院', date: date, createdDateTime: date),
             ],
-            child: const MaterialApp(home: Scaffold()),
-          ),
-        );
-        transitionWhenCalendarDayTapped(
-          tester.element(find.byType(Scaffold)),
-          date: date,
-          diaries: diariesWhenOpened,
-          schedules: [
-            Schedule(title: '通院', date: date, createdDateTime: date),
-          ],
-        );
-        await tester.pump();
-        await tester.pump(const Duration(seconds: 1));
-      }
+          );
 
-      // 遷移先は読み込み中の表示のアニメーションが続くことがあるため、pumpAndSettle を使わない
+      /// 選択シートの「日記を記録」の行き先を開き、遷移を終えた状態にする。[openSheet] の後に呼ぶ
       Future<void> showDiary(WidgetTester tester) async {
         tester
             .widget<DiaryOrScheduleSheet>(find.byType(DiaryOrScheduleSheet))
             .showDiary();
+        // 遷移先は読み込み中の表示のアニメーションが続くことがあるため、pumpAndSettle を使わない
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));
       }
@@ -197,6 +212,37 @@ void main() {
           isTrue,
         );
         expect(container.exists(diariesForMonthProvider(date)), isFalse);
+      });
+    });
+
+    group('予定がない日', () {
+      testWidgets('日記がある日は、選択シートを挟まずに日記の確認シートが開く', (tester) async {
+        await tapCalendarDay(
+          tester,
+          diariesWhenTapped: [diary],
+          savedDiaries: [diary],
+          schedules: [],
+        );
+
+        expect(find.byType(DiaryOrScheduleSheet), findsNothing);
+        expect(find.byType(DiaryPostPage), findsNothing);
+        expect(find.byType(DiaryConfirmationSheet), findsOneWidget);
+        expect(find.text('保存した日記'), findsOneWidget);
+      });
+
+      testWidgets('日記がない日は、選択シートを挟まずに空の日記の投稿画面が開く', (tester) async {
+        await tapCalendarDay(
+          tester,
+          diariesWhenTapped: [],
+          savedDiaries: [],
+          schedules: [],
+        );
+
+        expect(find.byType(DiaryOrScheduleSheet), findsNothing);
+        expect(find.byType(DiaryConfirmationSheet), findsNothing);
+        final page = tester.widget<DiaryPostPage>(find.byType(DiaryPostPage));
+        expect(page.date, date);
+        expect(page.diary, isNull);
       });
     });
   });
