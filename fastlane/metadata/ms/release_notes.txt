@@ -1,4 +1,7 @@
-• Apabila menukar tempoh jeda pengambilan pil, anda kini boleh melihat bagaimana nombor pil hari ini akan berubah sebelum menyimpan
-• Membetulkan masalah paparan bertindih pada sesetengah peranti
+• Anda kini boleh mengunci aplikasi. Apabila dihidupkan dalam Tetapan, pengesahan identiti seperti Face ID atau kod laluan akan diminta semasa aplikasi dibuka
+• Membetulkan masalah pek pil atau nombor pil yang dipilih kadangkala hilang semasa persediaan awal
+• Membetulkan masalah peringatan mengambil pil yang kadangkala tidak diterima selepas aplikasi dipasang semula
+• Membetulkan masalah tempoh jeda pengambilan pil dan nombor pil yang kadangkala tidak dipaparkan dengan betul
+• Membetulkan masalah sesetengah teks kekal dalam bahasa Jepun atau tidak muat pada skrin dalam bahasa lain
 
 Jika anda mempunyai permintaan atau maklum balas lain, sila hubungi kami menerusi "Borang Hubungi Kami" pada skrin Tetapan.

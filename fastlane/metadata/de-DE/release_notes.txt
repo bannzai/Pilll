@@ -1,4 +1,7 @@
-• Beim Ändern einer Pillenpause sehen Sie jetzt vor dem Speichern, wie sich die heutige Pillennummer ändert
-• Ein Fehler wurde behoben, durch den sich Inhalte auf einigen Geräten überlappten
+• Sie können die App jetzt sperren. Wenn Sie die Sperre in den Einstellungen aktivieren, müssen Sie sich beim Öffnen z. B. mit Face ID oder Ihrem Code identifizieren
+• Ein Fehler wurde behoben, durch den der gewählte Pillenblister oder die Pillennummer während der Ersteinrichtung verschwinden konnte
+• Ein Fehler wurde behoben, durch den nach einer Neuinstallation der App manchmal keine Erinnerungen an die Pilleneinnahme ankamen
+• Ein Fehler wurde behoben, durch den Pillenpausen und Pillennummern manchmal nicht richtig angezeigt wurden
+• Fehler wurden behoben, durch die in anderen Sprachen einzelne Texte auf Japanisch blieben oder nicht auf den Bildschirm passten
 
 Wenn Sie weitere Wünsche oder Rückmeldungen haben, kontaktieren Sie uns bitte über das ‚Kontaktformular‘ in den Einstellungen.

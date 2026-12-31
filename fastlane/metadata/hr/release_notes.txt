@@ -1,4 +1,7 @@
-• Pri promjeni razdoblja prekida uzimanja sada prije spremanja možete vidjeti kako će se promijeniti broj današnje tablete
-• Ispravili smo pogrešku zbog koje se sadržaj preklapao na nekim uređajima
+• Aplikaciju sada možete zaključati. Kada to uključite u postavkama, pri otvaranju će se tražiti potvrda identiteta, primjerice putem Face ID-a ili šifre
+• Ispravili smo pogrešku zbog koje su odabrani blister ili broj tablete mogli nestati tijekom početnog postavljanja
+• Ispravili smo pogrešku zbog koje nakon ponovne instalacije aplikacije podsjetnici za uzimanje pilule ponekad nisu stizali
+• Ispravili smo pogrešku zbog koje se razdoblja prekida uzimanja i brojevi tableta ponekad nisu ispravno prikazivali
+• Ispravili smo pogreške zbog kojih je na drugim jezicima dio teksta ostajao na japanskom ili nije stao na zaslon
 
 Ako imate dodatne zahtjeve ili povratne informacije, molimo kontaktirajte nas putem "Obrasca za kontakt" u postavkama.

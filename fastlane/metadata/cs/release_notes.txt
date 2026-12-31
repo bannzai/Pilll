@@ -1,4 +1,7 @@
-• Při změně pozastavení užívání nyní před uložením uvidíte, jak se změní číslo dnešní tablety
-• Opravili jsme chybu, kvůli které se na některých zařízeních překrýval obsah
+• Aplikaci teď můžete zamknout. Po zapnutí v nastavení bude při otevření vyžadovat ověření totožnosti, například pomocí Face ID nebo kódu
+• Opravili jsme chybu, kvůli které mohl během úvodního nastavení zmizet vybraný blistr nebo číslo tablety
+• Opravili jsme chybu, kvůli které po opětovné instalaci aplikace někdy nepřicházela připomenutí užití pilulky
+• Opravili jsme chybu, kvůli které se někdy nesprávně zobrazovala období pozastavení užívání a čísla tablet
+• Opravili jsme chyby, kvůli kterým v jiných jazycích zůstávaly některé texty v japonštině nebo se nevešly na obrazovku
 
 Máte-li další požadavky nebo připomínky, kontaktujte nás prosím prostřednictvím „Kontaktního formuláře“ v nastavení.

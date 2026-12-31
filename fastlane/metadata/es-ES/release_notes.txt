@@ -1,4 +1,7 @@
-• Al cambiar una pausa, ahora puedes ver cómo cambiará el número de la píldora de hoy antes de guardar
-• Corregimos un problema por el que el contenido se superponía en algunos dispositivos
+• Ahora puedes bloquear la aplicación. Si lo activas en Ajustes, al abrirla se te pedirá que verifiques tu identidad con Face ID, tu código u otro método
+• Corregimos un problema por el que el blíster o el número de píldora elegidos podían desaparecer durante la configuración inicial
+• Corregimos un problema por el que a veces no llegaban los recordatorios para tomar la píldora después de reinstalar la aplicación
+• Corregimos un problema por el que a veces las pausas y los números de píldora no se mostraban correctamente
+• Corregimos problemas por los que, en otros idiomas, algunos textos seguían en japonés o no cabían en la pantalla
 
 Si tienes otras solicitudes o comentarios, ponte en contacto con nosotros desde el “Formulario de contacto” en la pantalla de Ajustes.

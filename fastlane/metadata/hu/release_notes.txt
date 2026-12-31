@@ -1,4 +1,7 @@
-• A szedés szüneteltetésének módosításakor mostantól mentés előtt láthatja, hogyan változik a mai tabletta száma
-• Kijavítottunk egy hibát, amely miatt a tartalom egyes eszközökön átfedésbe került
+• Mostantól zárolhatja az alkalmazást. Ha bekapcsolja a Beállításokban, megnyitáskor személyazonosság-ellenőrzésre lesz szükség, például Face ID-val vagy jelkóddal
+• Kijavítottunk egy hibát, amely miatt a kiválasztott tablettacsomag vagy tablettaszám eltűnhetett a kezdeti beállítás során
+• Kijavítottunk egy hibát, amely miatt az alkalmazás újratelepítése után néha nem érkeztek meg a tablettaszedési emlékeztetők
+• Kijavítottunk egy hibát, amely miatt a szüneteltetési időszakok és a tabletták száma néha helytelenül jelent meg
+• Kijavítottunk olyan hibákat, amelyek miatt más nyelveken egyes szövegek japánul maradtak, vagy nem fértek ki a képernyőre
 
 Ha további kérése vagy észrevétele van, kérjük, vegye fel velünk a kapcsolatot a Beállításokban található „Kapcsolatfelvételi űrlap” menüponton keresztül.

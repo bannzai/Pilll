@@ -1,4 +1,7 @@
-• Når du endrer en inntakspause, kan du nå se hvordan dagens pillenummer endres før du lagrer
-• Vi har rettet en feil der innhold overlappet på enkelte enheter
+• Du kan nå låse appen. Når du slår det på i innstillingene, må du bekrefte identiteten din med for eksempel Face ID eller kode når du åpner appen
+• Vi har rettet en feil der det valgte pillebrettet eller pillenummeret kunne forsvinne under førstegangsoppsettet
+• Vi har rettet en feil der påminnelser om p-piller noen ganger ikke kom frem etter at appen var installert på nytt
+• Vi har rettet en feil der inntakspauser og pillenumre noen ganger ble vist feil
+• Vi har rettet feil der noen tekster forble på japansk eller ikke fikk plass på skjermen på andre språk
 
 Hvis du har andre ønsker eller tilbakemeldinger, kan du kontakte oss via "Kontaktskjema" på innstillingsskjermen.

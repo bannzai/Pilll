@@ -1,4 +1,7 @@
-• Kun muutat taukojaksoa, näet nyt ennen tallentamista, miten tämän päivän pillerin numero muuttuu
-• Korjasimme virheen, jonka vuoksi sisältö meni päällekkäin joillakin laitteilla
+• Voit nyt lukita sovelluksen. Kun otat lukituksen käyttöön asetuksissa, sovellus pyytää avattaessa vahvistamaan henkilöllisyytesi esimerkiksi Face ID:llä tai pääsykoodilla
+• Korjasimme virheen, jonka vuoksi valittu pilleriliuska tai pillerin numero saattoi kadota alkumäärityksen aikana
+• Korjasimme virheen, jonka vuoksi pillerimuistutukset eivät aina tulleet perille sovelluksen uudelleenasennuksen jälkeen
+• Korjasimme virheen, jonka vuoksi taukojaksot ja pillerien numerot näkyivät joskus väärin
+• Korjasimme virheitä, joiden vuoksi osa teksteistä jäi muissa kielissä japaninkielisiksi tai ei mahtunut näytölle
 
 Jos sinulla on muita toiveita tai palautetta, ota yhteyttä Asetukset-valikon "Ota yhteyttä" -lomakkeen kautta.

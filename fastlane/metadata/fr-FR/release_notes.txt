@@ -1,4 +1,7 @@
-• Lorsque vous modifiez une pause de prise, vous pouvez désormais voir avant d'enregistrer comment le numéro de la pilule du jour va changer
-• Correction d'un problème de superposition de l'affichage sur certains appareils
+• Vous pouvez désormais verrouiller l'application. Une fois l'option activée dans les Réglages, une vérification d'identité (Face ID, code, etc.) est demandée à l'ouverture
+• Correction d'un problème qui pouvait faire disparaître la plaquette ou le numéro de pilule choisis pendant la configuration initiale
+• Correction d'un problème qui empêchait parfois la réception des rappels de prise de pilule après une réinstallation de l'application
+• Correction d'un problème d'affichage parfois incorrect des pauses de prise et des numéros de pilule
+• Correction de problèmes d'affichage dans les autres langues : certains textes restaient en japonais ou dépassaient de l'écran
 
 Si vous avez d'autres demandes ou commentaires, contactez-nous via le formulaire « Nous contacter » dans les Réglages.

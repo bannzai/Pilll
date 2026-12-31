@@ -1,4 +1,7 @@
-• Saat mengubah periode jeda minum, kini Anda dapat melihat bagaimana nomor pil hari ini akan berubah sebelum menyimpan
-• Memperbaiki masalah tampilan yang tumpang tindih pada beberapa perangkat
+• Kini Anda dapat mengunci aplikasi. Jika diaktifkan di Pengaturan, verifikasi identitas seperti Face ID atau kode sandi akan diminta saat aplikasi dibuka
+• Memperbaiki masalah strip pil atau nomor pil yang dipilih terkadang hilang saat pengaturan awal
+• Memperbaiki masalah pengingat minum pil yang terkadang tidak muncul setelah aplikasi dipasang ulang
+• Memperbaiki masalah periode jeda minum dan nomor pil yang terkadang tidak ditampilkan dengan benar
+• Memperbaiki masalah sebagian teks yang tetap berbahasa Jepang atau tidak muat di layar pada bahasa lain
 
 Jika Anda memiliki permintaan atau saran lainnya, silakan hubungi kami melalui “Formulir Kontak” di menu Pengaturan.
