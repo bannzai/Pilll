@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "With Quick record, you can log taking your pill from the notification without opening the app.",
   "unsubscribeSurveyOpenManagement": "Manage subscription",
   "purchaseCancelReasonUnclear": "I wasn't sure which features I'd get",
-  "purchaseCancelReasonBrowsing": "Just wanted to see the details / tapped by mistake"
+  "purchaseCancelReasonBrowsing": "Just wanted to see the details / tapped by mistake",
+  "purchaseCancelReasonRenewal": "I was unsure about auto-renewal and how to cancel"
 }

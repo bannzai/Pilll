@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Me regjistrimin e shpejtë mund ta shënoni marrjen e pilulës nga njoftimi, pa e hapur aplikacionin.",
   "unsubscribeSurveyOpenManagement": "Hapni menaxhimin e abonimit",
   "purchaseCancelReasonUnclear": "Nuk ishte e qartë cilat funksione do të mund të përdorja",
-  "purchaseCancelReasonBrowsing": "Doja vetëm të shihja hollësitë / e preka gabimisht"
+  "purchaseCancelReasonBrowsing": "Doja vetëm të shihja hollësitë / e preka gabimisht",
+  "purchaseCancelReasonRenewal": "Më shqetësonin rinovimi automatik dhe mënyra e anulimit të abonimit"
 }

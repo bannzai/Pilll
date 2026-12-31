@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "ជាមួយការកត់ត្រារហ័ស អ្នកអាចកត់ត្រាការលេបថ្នាំពីការជូនដំណឹង ដោយមិនចាំបាច់បើកកម្មវិធី។",
   "unsubscribeSurveyOpenManagement": "បើកការគ្រប់គ្រងការជាវ",
   "purchaseCancelReasonUnclear": "ខ្ញុំមិនទាន់យល់ច្បាស់ថាអាចប្រើមុខងារអ្វីខ្លះ",
-  "purchaseCancelReasonBrowsing": "គ្រាន់តែចង់មើលព័ត៌មានលម្អិត / ចុចដោយចៃដន្យ"
+  "purchaseCancelReasonBrowsing": "គ្រាន់តែចង់មើលព័ត៌មានលម្អិត / ចុចដោយចៃដន្យ",
+  "purchaseCancelReasonRenewal": "បារម្ភអំពីការបន្តដោយស្វ័យប្រវត្តិ និងរបៀបបោះបង់ការជាវ"
 }

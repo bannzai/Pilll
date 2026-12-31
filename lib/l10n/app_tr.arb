@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Hızlı Kayıt ile uygulamayı açmadan bildirimden hap aldığınızı kaydedebilirsiniz.",
   "unsubscribeSurveyOpenManagement": "Abonelik yönetimini açın",
   "purchaseCancelReasonUnclear": "Hangi özellikleri kullanabileceğim pek açık değildi",
-  "purchaseCancelReasonBrowsing": "Sadece ayrıntılara bakmak istedim / yanlışlıkla dokundum"
+  "purchaseCancelReasonBrowsing": "Sadece ayrıntılara bakmak istedim / yanlışlıkla dokundum",
+  "purchaseCancelReasonRenewal": "Otomatik yenileme ve aboneliği nasıl iptal edeceğim konusunda endişeliydim"
 }

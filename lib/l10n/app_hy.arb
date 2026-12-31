@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Արագ գրանցմամբ Դուք կարող եք ծանուցումից գրանցել հաբի ընդունումը՝ առանց հավելվածը բացելու։",
   "unsubscribeSurveyOpenManagement": "Բացել բաժանորդագրության կառավարումը",
   "purchaseCancelReasonUnclear": "Պարզ չէր, թե որ հնարավորությունները հասանելի կդառնան",
-  "purchaseCancelReasonBrowsing": "Միայն մանրամասները տեսնել էի ուզում / սխալմամբ սեղմեցի"
+  "purchaseCancelReasonBrowsing": "Միայն մանրամասները տեսնել էի ուզում / սխալմամբ սեղմեցի",
+  "purchaseCancelReasonRenewal": "Ինձ անհանգստացնում էին ավտոմատ երկարաձգումն ու բաժանորդագրությունը չեղարկելու ձևը"
 }

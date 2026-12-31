@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "क्विक रिकॉर्ड से आप ऐप खोले बिना नोटिफ़िकेशन से ही गोली लेने का रिकॉर्ड दर्ज कर सकती हैं।",
   "unsubscribeSurveyOpenManagement": "सदस्यता प्रबंधन खोलें",
   "purchaseCancelReasonUnclear": "यह स्पष्ट नहीं था कि कौन-सी सुविधाएँ इस्तेमाल कर पाऊँगी",
-  "purchaseCancelReasonBrowsing": "सिर्फ़ विवरण देखना था / गलती से टैप हो गया"
+  "purchaseCancelReasonBrowsing": "सिर्फ़ विवरण देखना था / गलती से टैप हो गया",
+  "purchaseCancelReasonRenewal": "अपने-आप नवीनीकरण होने और सदस्यता रद्द करने के तरीके को लेकर चिंता थी"
 }

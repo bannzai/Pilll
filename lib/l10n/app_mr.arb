@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "झटपट नोंदीमुळे तुम्ही ॲप न उघडता सूचनेतून गोळी घेतल्याची नोंद करू शकता.",
   "unsubscribeSurveyOpenManagement": "सदस्यत्व व्यवस्थापन उघडा",
   "purchaseCancelReasonUnclear": "कोणती वैशिष्ट्ये वापरता येतील हे स्पष्ट नव्हते",
-  "purchaseCancelReasonBrowsing": "फक्त तपशील पाहायचे होते / चुकून टॅप केले"
+  "purchaseCancelReasonBrowsing": "फक्त तपशील पाहायचे होते / चुकून टॅप केले",
+  "purchaseCancelReasonRenewal": "आपोआप नूतनीकरण आणि सदस्यता कशी रद्द करायची याबद्दल चिंता होती"
 }

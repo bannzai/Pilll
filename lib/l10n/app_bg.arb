@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "С бърз запис можете да отбележите приема на хапчето направо от известието, без да отваряте приложението.",
   "unsubscribeSurveyOpenManagement": "Отворете управлението на абонамента",
   "purchaseCancelReasonUnclear": "Не беше ясно кои функции ще станат достъпни",
-  "purchaseCancelReasonBrowsing": "Исках само да видя подробностите / натиснах по погрешка"
+  "purchaseCancelReasonBrowsing": "Исках само да видя подробностите / натиснах по погрешка",
+  "purchaseCancelReasonRenewal": "Притесняваха ме автоматичното подновяване и начинът за отказ от абонамента"
 }

@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Con el registro rápido, puedes registrar la toma de la píldora desde la notificación sin abrir la aplicación.",
   "unsubscribeSurveyOpenManagement": "Abrir gestión de suscripción",
   "purchaseCancelReasonUnclear": "No tenía claro qué funciones podría usar",
-  "purchaseCancelReasonBrowsing": "Solo quería ver los detalles / lo pulsé por error"
+  "purchaseCancelReasonBrowsing": "Solo quería ver los detalles / lo pulsé por error",
+  "purchaseCancelReasonRenewal": "Me preocupaban la renovación automática y cómo cancelar la suscripción"
 }

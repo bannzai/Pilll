@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "ਤੁਰੰਤ ਰਿਕਾਰਡ ਨਾਲ ਤੁਸੀਂ ਐਪ ਖੋਲ੍ਹੇ ਬਿਨਾਂ ਸੂਚਨਾ ਤੋਂ ਹੀ ਗੋਲੀ ਲੈਣ ਦਾ ਰਿਕਾਰਡ ਦਰਜ ਕਰ ਸਕਦੇ ਹੋ।",
   "unsubscribeSurveyOpenManagement": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਪ੍ਰਬੰਧਨ ਖੋਲ੍ਹੋ",
   "purchaseCancelReasonUnclear": "ਇਹ ਸਪਸ਼ਟ ਨਹੀਂ ਸੀ ਕਿ ਕਿਹੜੀਆਂ ਸਹੂਲਤਾਂ ਵਰਤ ਸਕਾਂਗੇ",
-  "purchaseCancelReasonBrowsing": "ਸਿਰਫ਼ ਵੇਰਵੇ ਦੇਖਣੇ ਸਨ / ਗਲਤੀ ਨਾਲ ਟੈਪ ਹੋ ਗਿਆ"
+  "purchaseCancelReasonBrowsing": "ਸਿਰਫ਼ ਵੇਰਵੇ ਦੇਖਣੇ ਸਨ / ਗਲਤੀ ਨਾਲ ਟੈਪ ਹੋ ਗਿਆ",
+  "purchaseCancelReasonRenewal": "ਆਪਣੇ ਆਪ ਨਵਿਆਉਣ ਅਤੇ ਗਾਹਕੀ ਰੱਦ ਕਰਨ ਦੇ ਤਰੀਕੇ ਬਾਰੇ ਚਿੰਤਾ ਸੀ"
 }

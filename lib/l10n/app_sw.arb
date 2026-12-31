@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Kwa rekodi ya haraka, unaweza kurekodi kumeza kidonge kupitia arifa bila kufungua programu.",
   "unsubscribeSurveyOpenManagement": "Tafadhali fungua usimamizi wa usajili",
   "purchaseCancelReasonUnclear": "Haikuwa wazi ni vipengele vipi ningepata kutumia",
-  "purchaseCancelReasonBrowsing": "Nilitaka tu kuona maelezo / niligusa kimakosa"
+  "purchaseCancelReasonBrowsing": "Nilitaka tu kuona maelezo / niligusa kimakosa",
+  "purchaseCancelReasonRenewal": "Nilikuwa na wasiwasi kuhusu kusasishwa kiotomatiki na jinsi ya kughairi usajili"
 }

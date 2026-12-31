@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "فوری اندراج کے ذریعے آپ ایپ کھولے بغیر اطلاع سے گولی لینے کا اندراج کر سکتی ہیں۔",
   "unsubscribeSurveyOpenManagement": "سبسکرپشن کا انتظام کھولیں",
   "purchaseCancelReasonUnclear": "یہ واضح نہیں تھا کہ کون سی خصوصیات استعمال کی جا سکیں گی",
-  "purchaseCancelReasonBrowsing": "صرف تفصیلات دیکھنا چاہتی تھی / غلطی سے دبا دیا"
+  "purchaseCancelReasonBrowsing": "صرف تفصیلات دیکھنا چاہتی تھی / غلطی سے دبا دیا",
+  "purchaseCancelReasonRenewal": "خودکار تجدید اور رکنیت منسوخ کرنے کے طریقے کے بارے میں فکر تھی"
 }

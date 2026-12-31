@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "בעזרת תיעוד מהיר אפשר לתעד את נטילת הגלולה ישירות מההתראה, בלי לפתוח את האפליקציה.",
   "unsubscribeSurveyOpenManagement": "פתיחת ניהול המינוי",
   "purchaseCancelReasonUnclear": "לא היה ברור לי אילו אפשרויות יהיו זמינות",
-  "purchaseCancelReasonBrowsing": "רק רציתי לראות את הפרטים / לחצתי בטעות"
+  "purchaseCancelReasonBrowsing": "רק רציתי לראות את הפרטים / לחצתי בטעות",
+  "purchaseCancelReasonRenewal": "החידוש האוטומטי והדרך לבטל את המינוי עוררו בי חשש"
 }

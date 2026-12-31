@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Dengan Rekod Pantas, anda boleh merekodkan pengambilan pil terus daripada pemberitahuan tanpa membuka aplikasi.",
   "unsubscribeSurveyOpenManagement": "Buka pengurusan langganan",
   "purchaseCancelReasonUnclear": "Saya kurang jelas ciri yang boleh digunakan",
-  "purchaseCancelReasonBrowsing": "Cuma ingin lihat butiran / tersentuh secara tidak sengaja"
+  "purchaseCancelReasonBrowsing": "Cuma ingin lihat butiran / tersentuh secara tidak sengaja",
+  "purchaseCancelReasonRenewal": "Saya bimbang tentang pembaharuan automatik dan cara membatalkan langganan"
 }

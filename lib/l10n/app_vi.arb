@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Với tính năng ghi nhanh, bạn có thể ghi lại việc uống thuốc ngay từ thông báo mà không cần mở ứng dụng.",
   "unsubscribeSurveyOpenManagement": "Mở trang quản lý gói đăng ký",
   "purchaseCancelReasonUnclear": "Tôi chưa rõ mình sẽ dùng được những tính năng nào",
-  "purchaseCancelReasonBrowsing": "Chỉ muốn xem chi tiết / vô tình nhấn nhầm"
+  "purchaseCancelReasonBrowsing": "Chỉ muốn xem chi tiết / vô tình nhấn nhầm",
+  "purchaseCancelReasonRenewal": "Tôi lo về việc tự động gia hạn và cách hủy gói đăng ký"
 }

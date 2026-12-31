@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "使用快速记录，无需打开应用，就能直接从通知中记录服药情况。",
   "unsubscribeSurveyOpenManagement": "打开订阅管理页面",
   "purchaseCancelReasonUnclear": "不太清楚能使用哪些功能",
-  "purchaseCancelReasonBrowsing": "只是想看看详情／不小心点到了"
+  "purchaseCancelReasonBrowsing": "只是想看看详情／不小心点到了",
+  "purchaseCancelReasonRenewal": "担心自动续费和取消订阅的方式"
 }

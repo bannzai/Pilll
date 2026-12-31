@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "ፈጣን የክኒን መዝገብን በመጠቀም መተግበሪያውን ሳይከፍቱ ክኒን መውሰድዎን ከማሳወቂያው መመዝገብ ይችላሉ።",
   "unsubscribeSurveyOpenManagement": "የደንበኝነት አስተዳደርን ይክፈቱ",
   "purchaseCancelReasonUnclear": "የትኞቹን ባህሪያት መጠቀም እንደምችል ግልጽ አልነበረልኝም",
-  "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት"
+  "purchaseCancelReasonBrowsing": "ዝርዝሩን ለማየት ብቻ ነበር / በስህተት ነካሁት",
+  "purchaseCancelReasonRenewal": "ራስ-ሰር እድሳትና የምዝገባ ስረዛ መንገድ አሳስበውኝ ነበር"
 }

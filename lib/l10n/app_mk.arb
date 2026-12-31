@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Со Брз запис за земање можете да го забележите земањето таблета од известувањето, без да ја отворите апликацијата.",
   "unsubscribeSurveyOpenManagement": "Отворете управување со претплата",
   "purchaseCancelReasonUnclear": "Не ми беше јасно кои функции ќе можам да ги користам",
-  "purchaseCancelReasonBrowsing": "Сакав само да ги видам деталите / притиснав по грешка"
+  "purchaseCancelReasonBrowsing": "Сакав само да ги видам деталите / притиснав по грешка",
+  "purchaseCancelReasonRenewal": "Ме загрижуваа автоматското обновување и начинот на откажување на претплатата"
 }

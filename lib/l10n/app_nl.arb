@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Met Snel registreren kun je het innemen van je pil direct vanuit de melding vastleggen, zonder de app te openen.",
   "unsubscribeSurveyOpenManagement": "Abonnementbeheer openen",
   "purchaseCancelReasonUnclear": "Het was me niet duidelijk welke functies ik zou kunnen gebruiken",
-  "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk"
+  "purchaseCancelReasonBrowsing": "Wilde alleen de details bekijken / tikte per ongeluk",
+  "purchaseCancelReasonRenewal": "Ik maakte me zorgen over automatische verlenging en hoe ik mijn abonnement opzeg"
 }

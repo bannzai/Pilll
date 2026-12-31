@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Тез жазуу менен колдонмону ачпай эле, эскертмеден таблетка ичкениңизди белгилей аласыз.",
   "unsubscribeSurveyOpenManagement": "Жазылууну башкарууну ачыңыз",
   "purchaseCancelReasonUnclear": "Кайсы мүмкүнчүлүктөрдү колдоно аларым түшүнүксүз болду",
-  "purchaseCancelReasonBrowsing": "Жөн гана чоо-жайын көргүм келген / жаңылыш басып алдым"
+  "purchaseCancelReasonBrowsing": "Жөн гана чоо-жайын көргүм келген / жаңылыш басып алдым",
+  "purchaseCancelReasonRenewal": "Автоматтык узартуу жана жазылууну кантип токтотуу керектиги тынчсыздандырды"
 }

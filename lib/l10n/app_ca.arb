@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Amb el registre ràpid pots anotar que has pres la píndola des de la notificació, sense obrir l'aplicació.",
   "unsubscribeSurveyOpenManagement": "Obre la gestió de la subscripció",
   "purchaseCancelReasonUnclear": "No tenia clar quines funcions podria fer servir",
-  "purchaseCancelReasonBrowsing": "Només volia veure'n els detalls / ho he tocat per error"
+  "purchaseCancelReasonBrowsing": "Només volia veure'n els detalls / ho he tocat per error",
+  "purchaseCancelReasonRenewal": "Em preocupaven la renovació automàtica i com cancel·lar la subscripció"
 }

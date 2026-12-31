@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "త్వరిత నమోదు ద్వారా యాప్‌ను తెరవకుండానే నోటిఫికేషన్‌ నుంచి మాత్ర తీసుకున్నట్లు నమోదు చేయవచ్చు.",
   "unsubscribeSurveyOpenManagement": "చందా నిర్వహణను తెరవండి",
   "purchaseCancelReasonUnclear": "ఏ ఫీచర్‌లను ఉపయోగించవచ్చో స్పష్టంగా తెలియలేదు",
-  "purchaseCancelReasonBrowsing": "వివరాలు మాత్రమే చూడాలనుకున్నాను / పొరపాటున నొక్కాను"
+  "purchaseCancelReasonBrowsing": "వివరాలు మాత్రమే చూడాలనుకున్నాను / పొరపాటున నొక్కాను",
+  "purchaseCancelReasonRenewal": "ఆటోమేటిక్ పునరుద్ధరణ, సభ్యత్వాన్ని ఎలా రద్దు చేయాలి అనే విషయాలపై ఆందోళన కలిగింది"
 }

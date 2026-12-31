@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Vďaka rýchlemu záznamu môžete užitie tabletky zaznamenať priamo z upozornenia bez otvorenia aplikácie.",
   "unsubscribeSurveyOpenManagement": "Otvorte správu predplatného",
   "purchaseCancelReasonUnclear": "Nebolo jasné, ktoré funkcie budem môcť používať",
-  "purchaseCancelReasonBrowsing": "Chcela som si len pozrieť podrobnosti / klepla som omylom"
+  "purchaseCancelReasonBrowsing": "Chcela som si len pozrieť podrobnosti / klepla som omylom",
+  "purchaseCancelReasonRenewal": "Znepokojovalo ma automatické obnovenie a spôsob zrušenia predplatného"
 }

@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "S hitrim zapisom lahko jemanje tabletke zabeležite neposredno iz obvestila, ne da bi odprli aplikacijo.",
   "unsubscribeSurveyOpenManagement": "Odprite upravljanje naročnine",
   "purchaseCancelReasonUnclear": "Ni bilo jasno, katere funkcije bodo na voljo",
-  "purchaseCancelReasonBrowsing": "Želela sem si le ogledati podrobnosti / tapnila sem po pomoti"
+  "purchaseCancelReasonBrowsing": "Želela sem si le ogledati podrobnosti / tapnila sem po pomoti",
+  "purchaseCancelReasonRenewal": "Skrbela sta me samodejno podaljšanje in način preklica naročnine"
 }

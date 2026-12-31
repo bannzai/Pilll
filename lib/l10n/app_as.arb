@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "দ্ৰুত ৰেকৰ্ড ব্যৱহাৰ কৰি আপুনি এপটো নোখোলাকৈ জাননীৰ পৰাই বড়ি খোৱাৰ তথ্য লিখি ৰাখিব পাৰে।",
   "unsubscribeSurveyOpenManagement": "চাবস্ক্ৰিপশ্যন পৰিচালনা খোলক",
   "purchaseCancelReasonUnclear": "কোনবোৰ সুবিধা ব্যৱহাৰ কৰিব পাৰিম সেয়া স্পষ্ট নাছিল",
-  "purchaseCancelReasonBrowsing": "কেৱল সবিশেষ চাব বিচাৰিছিলোঁ / ভুলতে টিপিলোঁ"
+  "purchaseCancelReasonBrowsing": "কেৱল সবিশেষ চাব বিচাৰিছিলোঁ / ভুলতে টিপিলোঁ",
+  "purchaseCancelReasonRenewal": "স্বয়ংক্ৰিয় নবীকৰণ আৰু সদস্যতা বাতিল কৰাৰ উপায়ক লৈ চিন্তা হৈছিল"
 }

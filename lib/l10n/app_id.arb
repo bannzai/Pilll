@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Dengan Catat Cepat, Anda dapat mencatat konsumsi pil langsung dari notifikasi tanpa membuka aplikasi.",
   "unsubscribeSurveyOpenManagement": "Buka pengelolaan langganan",
   "purchaseCancelReasonUnclear": "Saya belum paham fitur apa saja yang bisa digunakan",
-  "purchaseCancelReasonBrowsing": "Hanya ingin melihat detailnya / tidak sengaja mengetuk"
+  "purchaseCancelReasonBrowsing": "Hanya ingin melihat detailnya / tidak sengaja mengetuk",
+  "purchaseCancelReasonRenewal": "Saya khawatir tentang perpanjangan otomatis dan cara membatalkan langganan"
 }

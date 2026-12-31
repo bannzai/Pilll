@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Með fljótlegri skráningu geturðu skráð töku pillunnar beint úr tilkynningu án þess að opna appið.",
   "unsubscribeSurveyOpenManagement": "Opna umsjón með áskrift",
   "purchaseCancelReasonUnclear": "Það var ekki alveg ljóst hvaða eiginleikar yrðu í boði",
-  "purchaseCancelReasonBrowsing": "Vildi bara sjá nánari upplýsingar / ýtti óvart"
+  "purchaseCancelReasonBrowsing": "Vildi bara sjá nánari upplýsingar / ýtti óvart",
+  "purchaseCancelReasonRenewal": "Sjálfvirk endurnýjun og hvernig segja mætti upp áskriftinni ollu mér áhyggjum"
 }

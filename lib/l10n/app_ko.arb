@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "빠른 복용 기록을 사용하면 앱을 열지 않고 알림에서 바로 복용을 기록할 수 있어요.",
   "unsubscribeSurveyOpenManagement": "구독 관리 화면 열기",
   "purchaseCancelReasonUnclear": "어떤 기능을 쓸 수 있게 되는지 잘 몰랐어요",
-  "purchaseCancelReasonBrowsing": "내용만 보고 싶었어요 / 실수로 눌렀어요"
+  "purchaseCancelReasonBrowsing": "내용만 보고 싶었어요 / 실수로 눌렀어요",
+  "purchaseCancelReasonRenewal": "자동 갱신과 구독 취소 방법이 걱정됐어요"
 }

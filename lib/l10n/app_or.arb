@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "ଶୀଘ୍ର ରେକର୍ଡ ବ୍ୟବହାର କରି ଆପଣ ଆପ୍‌ ନ ଖୋଲି ବିଜ୍ଞପ୍ତିରୁ ବଟିକା ଖାଇଥିବାର ରେକର୍ଡ କରିପାରିବେ।",
   "unsubscribeSurveyOpenManagement": "ସବ୍‌ସ୍କ୍ରିପ୍‌ସନ୍ ପରିଚାଳନା ଖୋଲନ୍ତୁ",
   "purchaseCancelReasonUnclear": "କେଉଁ ସୁବିଧାଗୁଡ଼ିକ ବ୍ୟବହାର କରିପାରିବି, ତାହା ସ୍ପଷ୍ଟ ନଥିଲା",
-  "purchaseCancelReasonBrowsing": "କେବଳ ବିବରଣୀ ଦେଖିବାକୁ ଚାହୁଁଥିଲି / ଭୁଲରେ ଟ୍ୟାପ୍ କରିଥିଲି"
+  "purchaseCancelReasonBrowsing": "କେବଳ ବିବରଣୀ ଦେଖିବାକୁ ଚାହୁଁଥିଲି / ଭୁଲରେ ଟ୍ୟାପ୍ କରିଥିଲି",
+  "purchaseCancelReasonRenewal": "ସ୍ୱୟଂଚାଳିତ ନବୀକରଣ ଏବଂ ସବସ୍କ୍ରିପ୍ସନ୍ କିପରି ବାତିଲ କରିବେ, ସେଥିପାଇଁ ଚିନ୍ତା ଥିଲା"
 }

@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Kiire märkega saad pilli võtmise märkida otse teavitusest, ilma rakendust avamata.",
   "unsubscribeSurveyOpenManagement": "Ava tellimuse haldus",
   "purchaseCancelReasonUnclear": "Polnud selge, milliseid funktsioone saaksin kasutada",
-  "purchaseCancelReasonBrowsing": "Tahtsin ainult üksikasju vaadata / puudutasin kogemata"
+  "purchaseCancelReasonBrowsing": "Tahtsin ainult üksikasju vaadata / puudutasin kogemata",
+  "purchaseCancelReasonRenewal": "Automaatne uuendamine ja tellimuse tühistamise viis tekitasid minus muret"
 }

@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Mit der schnellen Erfassung kannst du die Einnahme deiner Pille direkt über die Benachrichtigung erfassen, ohne die App zu öffnen.",
   "unsubscribeSurveyOpenManagement": "Aboverwaltung öffnen",
   "purchaseCancelReasonUnclear": "Mir war nicht klar, welche Funktionen ich nutzen könnte",
-  "purchaseCancelReasonBrowsing": "Ich wollte mir nur die Details ansehen / habe versehentlich getippt"
+  "purchaseCancelReasonBrowsing": "Ich wollte mir nur die Details ansehen / habe versehentlich getippt",
+  "purchaseCancelReasonRenewal": "Ich war unsicher wegen der automatischen Verlängerung und der Kündigung"
 }

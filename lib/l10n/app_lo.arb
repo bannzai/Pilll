@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "ດ້ວຍການບັນທຶກດ່ວນ ທ່ານສາມາດບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນໄດ້ ໂດຍບໍ່ຕ້ອງເປີດແອັບ.",
   "unsubscribeSurveyOpenManagement": "ເປີດການຈັດການການສະໝັກໃຊ້",
   "purchaseCancelReasonUnclear": "ບໍ່ແນ່ໃຈວ່າຈະໃຊ້ຟັງຊັນໃດໄດ້ແດ່",
-  "purchaseCancelReasonBrowsing": "ພຽງແຕ່ຢາກເບິ່ງລາຍລະອຽດ / ກົດຜິດໂດຍບັງເອີນ"
+  "purchaseCancelReasonBrowsing": "ພຽງແຕ່ຢາກເບິ່ງລາຍລະອຽດ / ກົດຜິດໂດຍບັງເອີນ",
+  "purchaseCancelReasonRenewal": "ກັງວົນເລື່ອງການຕໍ່ອາຍຸອັດຕະໂນມັດ ແລະວິທີຍົກເລີກການສະໝັກ"
 }

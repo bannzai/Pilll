@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "با ثبت سریع می‌توانید مصرف قرص را از طریق اعلان ثبت کنید، بدون اینکه برنامه را باز کنید.",
   "unsubscribeSurveyOpenManagement": "باز کردن مدیریت اشتراک",
   "purchaseCancelReasonUnclear": "برایم روشن نبود به چه امکاناتی دسترسی پیدا می‌کنم",
-  "purchaseCancelReasonBrowsing": "فقط می‌خواستم جزئیات را ببینم / اشتباهی لمس کردم"
+  "purchaseCancelReasonBrowsing": "فقط می‌خواستم جزئیات را ببینم / اشتباهی لمس کردم",
+  "purchaseCancelReasonRenewal": "درباره تمدید خودکار و روش لغو اشتراک نگران بودم"
 }

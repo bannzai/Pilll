@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "З хуткім запісам вы можаце адзначыць прыём пігулкі з апавяшчэння, не адкрываючы праграму.",
   "unsubscribeSurveyOpenManagement": "Адкрыць кіраванне падпіскай",
   "purchaseCancelReasonUnclear": "Было незразумела, якія функцыі стануць даступныя",
-  "purchaseCancelReasonBrowsing": "Хацелася толькі паглядзець падрабязнасці / націснулі выпадкова"
+  "purchaseCancelReasonBrowsing": "Хацелася толькі паглядзець падрабязнасці / націснулі выпадкова",
+  "purchaseCancelReasonRenewal": "Мяне непакоілі аўтаматычнае падаўжэнне і тое, як скасаваць падпіску"
 }

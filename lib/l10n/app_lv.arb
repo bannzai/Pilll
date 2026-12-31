@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Ar ātro atzīmēšanu varat atzīmēt tabletes lietošanu tieši paziņojumā, neatverot lietotni.",
   "unsubscribeSurveyOpenManagement": "Atveriet abonementa pārvaldību",
   "purchaseCancelReasonUnclear": "Nebija skaidrs, kuras funkcijas varēšu izmantot",
-  "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši"
+  "purchaseCancelReasonBrowsing": "Gribēju tikai apskatīt informāciju / nospiedu nejauši",
+  "purchaseCancelReasonRenewal": "Mani satrauca automātiskā atjaunošana un tas, kā atcelt abonementu"
 }

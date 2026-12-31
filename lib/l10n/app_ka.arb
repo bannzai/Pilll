@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "სწრაფი აღრიცხვით შეგიძლიათ აბის მიღება შეტყობინებიდანვე აღრიცხოთ, აპის გახსნის გარეშე.",
   "unsubscribeSurveyOpenManagement": "გამოწერის მართვის გახსნა",
   "purchaseCancelReasonUnclear": "გაურკვეველი იყო, რომელი ფუნქციებით შევძლებდი სარგებლობას",
-  "purchaseCancelReasonBrowsing": "მხოლოდ დეტალების ნახვა მინდოდა / შეცდომით დავაჭირე"
+  "purchaseCancelReasonBrowsing": "მხოლოდ დეტალების ნახვა მინდოდა / შეცდომით დავაჭირე",
+  "purchaseCancelReasonRenewal": "ავტომატური განახლება და გამოწერის გაუქმების გზა მაწუხებდა"
 }

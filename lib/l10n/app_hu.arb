@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "A gyors rögzítéssel az értesítésből is feljegyezheted a tabletta bevételét, az alkalmazás megnyitása nélkül.",
   "unsubscribeSurveyOpenManagement": "Előfizetés kezelése",
   "purchaseCancelReasonUnclear": "Nem volt világos, mely funkciókat használhatom majd",
-  "purchaseCancelReasonBrowsing": "Csak a részleteket szerettem volna megnézni / véletlenül koppintottam rá"
+  "purchaseCancelReasonBrowsing": "Csak a részleteket szerettem volna megnézni / véletlenül koppintottam rá",
+  "purchaseCancelReasonRenewal": "Aggódtam az automatikus megújulás és az előfizetés lemondásának módja miatt"
 }

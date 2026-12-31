@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Erregistro azkarrarekin, pilula hartu duzula jakinarazpenetik bertatik erregistra dezakezu, aplikazioa ireki gabe.",
   "unsubscribeSurveyOpenManagement": "Ireki harpidetzaren kudeaketa",
   "purchaseCancelReasonUnclear": "Ez nuen argi zer funtzio erabili ahal izango nituen",
-  "purchaseCancelReasonBrowsing": "Xehetasunak ikusi besterik ez nuen nahi / nahi gabe sakatu nuen"
+  "purchaseCancelReasonBrowsing": "Xehetasunak ikusi besterik ez nuen nahi / nahi gabe sakatu nuen",
+  "purchaseCancelReasonRenewal": "Kezkatzen ninduten berritze automatikoak eta harpidetza nola utzi"
 }

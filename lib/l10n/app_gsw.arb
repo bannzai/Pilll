@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Mit de schnälle Ufzeichnig chasch d Iinahm vo dinere Pille grad über d Benachrichtigung iiträge, ohni d App ufzmache.",
   "unsubscribeSurveyOpenManagement": "Aboverwaltig uftue",
   "purchaseCancelReasonUnclear": "Ich ha nöd rächt gwüsst, weli Funktione ich chönnt bruuche",
-  "purchaseCancelReasonBrowsing": "Ich ha nume d Details wele aluege / us Verseh drufdrückt"
+  "purchaseCancelReasonBrowsing": "Ich ha nume d Details wele aluege / us Verseh drufdrückt",
+  "purchaseCancelReasonRenewal": "Ich bi mer nöd sicher gsi, wie s Abo automatisch verlängeret wird und wie ichs chündige cha"
 }

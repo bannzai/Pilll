@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Dzięki szybkiemu zapisowi możesz odnotować przyjęcie tabletki bezpośrednio z powiadomienia, bez otwierania aplikacji.",
   "unsubscribeSurveyOpenManagement": "Otwórz zarządzanie subskrypcją",
   "purchaseCancelReasonUnclear": "Nie było jasne, z jakich funkcji będzie można korzystać",
-  "purchaseCancelReasonBrowsing": "Chodziło tylko o sprawdzenie szczegółów / przypadkowe stuknięcie"
+  "purchaseCancelReasonBrowsing": "Chodziło tylko o sprawdzenie szczegółów / przypadkowe stuknięcie",
+  "purchaseCancelReasonRenewal": "Niepokoiło mnie automatyczne odnawianie i sposób anulowania subskrypcji"
 }

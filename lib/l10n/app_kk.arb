@@ -619,5 +619,6 @@
   "unsubscribeSurveyGuidanceFreeIsEnough": "Жылдам тіркеу арқылы қолданбаны ашпай-ақ, хабарландырудан таблетка қабылдағаныңызды белгілей аласыз.",
   "unsubscribeSurveyOpenManagement": "Жазылымды басқаруды ашыңыз",
   "purchaseCancelReasonUnclear": "Қандай мүмкіндіктер қолжетімді болатыны түсініксіз болды",
-  "purchaseCancelReasonBrowsing": "Тек мәліметтерін көргім келді / байқаусызда бастым"
+  "purchaseCancelReasonBrowsing": "Тек мәліметтерін көргім келді / байқаусызда бастым",
+  "purchaseCancelReasonRenewal": "Автоматты ұзарту мен жазылымнан қалай бас тартуға болатыны алаңдатты"
 }
