@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "اب ایپ کا استعمال کم ہے",
   "unsubscribeSurveyGuidanceGeneral": "پریمیم جاری رکھنے پر آپ اطلاعات سے گولی لینے کا ریکارڈ درج کرنے اور پٹی خودکار طور پر شامل کرنے کی سہولت استعمال کرتے رہ سکتی ہیں۔",
   "unsubscribeSurveyGuidanceFreeIsEnough": "فوری اندراج کے ذریعے آپ ایپ کھولے بغیر اطلاع سے گولی لینے کا اندراج کر سکتی ہیں۔",
-  "unsubscribeSurveyOpenManagement": "سبسکرپشن کا انتظام کھولیں"
+  "unsubscribeSurveyOpenManagement": "سبسکرپشن کا انتظام کھولیں",
+  "purchaseCancelReasonUnclear": "یہ واضح نہیں تھا کہ کون سی خصوصیات استعمال کی جا سکیں گی"
 }

@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "ខ្ញុំប្រើកម្មវិធីនេះតិចជាងមុន",
   "unsubscribeSurveyGuidanceGeneral": "បើអ្នកបន្តប្រើ ព្រីមៀម អ្នកនៅតែអាចប្រើកំណត់ត្រាការលេបថ្នាំតាមការជូនដំណឹង និងការបន្ថែមបន្ទះថ្នាំគ្រាប់ដោយស្វ័យប្រវត្តិបាន។",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ជាមួយការកត់ត្រារហ័ស អ្នកអាចកត់ត្រាការលេបថ្នាំពីការជូនដំណឹង ដោយមិនចាំបាច់បើកកម្មវិធី។",
-  "unsubscribeSurveyOpenManagement": "បើកការគ្រប់គ្រងការជាវ"
+  "unsubscribeSurveyOpenManagement": "បើកការគ្រប់គ្រងការជាវ",
+  "purchaseCancelReasonUnclear": "ខ្ញុំមិនទាន់យល់ច្បាស់ថាអាចប្រើមុខងារអ្វីខ្លះ"
 }

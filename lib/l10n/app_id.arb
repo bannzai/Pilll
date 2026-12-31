@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Saya lebih jarang menggunakan aplikasi",
   "unsubscribeSurveyGuidanceGeneral": "Jika Anda melanjutkan premium, Anda tetap dapat membuat catatan minum pil dari notifikasi dan menambahkan strip pil secara otomatis.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Dengan Catat Cepat, Anda dapat mencatat konsumsi pil langsung dari notifikasi tanpa membuka aplikasi.",
-  "unsubscribeSurveyOpenManagement": "Buka pengelolaan langganan"
+  "unsubscribeSurveyOpenManagement": "Buka pengelolaan langganan",
+  "purchaseCancelReasonUnclear": "Saya belum paham fitur apa saja yang bisa digunakan"
 }

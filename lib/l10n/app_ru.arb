@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Реже пользуюсь приложением",
   "unsubscribeSurveyGuidanceGeneral": "Если вы продолжите пользоваться премиумом, вам по-прежнему будут доступны записи в журнал приёма таблеток из уведомлений и автоматическое добавление блистеров.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "С быстрой записью вы можете отметить приём таблетки прямо из уведомления, не открывая приложение.",
-  "unsubscribeSurveyOpenManagement": "Открыть управление подпиской"
+  "unsubscribeSurveyOpenManagement": "Открыть управление подпиской",
+  "purchaseCancelReasonUnclear": "Было не совсем понятно, какие функции станут доступны"
 }

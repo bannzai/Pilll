@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "હવે એપનો ઉપયોગ ઓછો કરું છું",
   "unsubscribeSurveyGuidanceGeneral": "પ્રીમિયમ ચાલુ રાખશો તો તમે સૂચનાઓમાંથી ગોળી સેવનની નોંધ કરી શકશો અને ગોળીની સ્ટ્રિપ આપમેળે ઉમેરવાની સુવિધા વાપરી શકશો.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ઝડપી નોંધથી તમે ઍપ ખોલ્યા વિના સૂચનામાંથી ગોળી લીધી હોવાની નોંધ કરી શકો છો.",
-  "unsubscribeSurveyOpenManagement": "સબ્સ્ક્રિપ્શન વ્યવસ્થાપન ખોલો"
+  "unsubscribeSurveyOpenManagement": "સબ્સ્ક્રિપ્શન વ્યવસ્થાપન ખોલો",
+  "purchaseCancelReasonUnclear": "કઈ સુવિધાઓ વાપરી શકીશ તે સ્પષ્ટ નહોતું"
 }

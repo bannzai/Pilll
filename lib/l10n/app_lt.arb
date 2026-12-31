@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Programėlę naudoju rečiau",
   "unsubscribeSurveyGuidanceGeneral": "Jei toliau naudositės Premium, galėsite ir toliau kurti vartojimo įrašus iš pranešimų bei automatiškai pridėti tablečių plokšteles.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Naudodami greitąjį įrašą galite pažymėti tabletės vartojimą tiesiai pranešime, neatidarę programėlės.",
-  "unsubscribeSurveyOpenManagement": "Atidarykite prenumeratos valdymą"
+  "unsubscribeSurveyOpenManagement": "Atidarykite prenumeratos valdymą",
+  "purchaseCancelReasonUnclear": "Nebuvo aišku, kokiomis funkcijomis galėsiu naudotis"
 }

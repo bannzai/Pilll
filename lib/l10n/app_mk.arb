@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Поретко ја користам апликацијата",
   "unsubscribeSurveyGuidanceGeneral": "Ако продолжите со премиум, и понатаму ќе можете да правите Запис за земање преку известувањата и автоматски да додавате блистер.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Со Брз запис за земање можете да го забележите земањето таблета од известувањето, без да ја отворите апликацијата.",
-  "unsubscribeSurveyOpenManagement": "Отворете управување со претплата"
+  "unsubscribeSurveyOpenManagement": "Отворете управување со претплата",
+  "purchaseCancelReasonUnclear": "Не ми беше јасно кои функции ќе можам да ги користам"
 }

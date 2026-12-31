@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Uygulamayı daha seyrek kullanıyorum",
   "unsubscribeSurveyGuidanceGeneral": "Premium'a devam ederseniz bildirimlerden hap kullanım kaydı oluşturmayı ve blister paketlerini otomatik eklemeyi kullanmaya devam edebilirsiniz.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Hızlı Kayıt ile uygulamayı açmadan bildirimden hap aldığınızı kaydedebilirsiniz.",
-  "unsubscribeSurveyOpenManagement": "Abonelik yönetimini açın"
+  "unsubscribeSurveyOpenManagement": "Abonelik yönetimini açın",
+  "purchaseCancelReasonUnclear": "Hangi özellikleri kullanabileceğim pek açık değildi"
 }

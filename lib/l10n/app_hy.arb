@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Հավելվածից ավելի հազվադեպ եմ օգտվում",
   "unsubscribeSurveyGuidanceGeneral": "Եթե շարունակեք օգտվել պրեմիումից, կկարողանաք ծանուցումներից շարունակել ընդունման գրառում անել և ինքնաշխատ ավելացնել հաբերի բլիստեր։",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Արագ գրանցմամբ Դուք կարող եք ծանուցումից գրանցել հաբի ընդունումը՝ առանց հավելվածը բացելու։",
-  "unsubscribeSurveyOpenManagement": "Բացել բաժանորդագրության կառավարումը"
+  "unsubscribeSurveyOpenManagement": "Բացել բաժանորդագրության կառավարումը",
+  "purchaseCancelReasonUnclear": "Պարզ չէր, թե որ հնարավորությունները հասանելի կդառնան"
 }

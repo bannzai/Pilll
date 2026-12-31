@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "अब ऐप का इस्तेमाल कम होता है",
   "unsubscribeSurveyGuidanceGeneral": "प्रीमियम जारी रखने पर, आप नोटिफ़िकेशन से सेवन रिकॉर्ड दर्ज करने और पिल स्ट्रिप अपने आप जोड़ने की सुविधा का इस्तेमाल जारी रख सकती हैं।",
   "unsubscribeSurveyGuidanceFreeIsEnough": "क्विक रिकॉर्ड से आप ऐप खोले बिना नोटिफ़िकेशन से ही गोली लेने का रिकॉर्ड दर्ज कर सकती हैं।",
-  "unsubscribeSurveyOpenManagement": "सदस्यता प्रबंधन खोलें"
+  "unsubscribeSurveyOpenManagement": "सदस्यता प्रबंधन खोलें",
+  "purchaseCancelReasonUnclear": "यह स्पष्ट नहीं था कि कौन-सी सुविधाएँ इस्तेमाल कर पाऊँगी"
 }

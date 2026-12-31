@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "ಆ್ಯಪ್ ಅನ್ನು ಈಗ ಕಡಿಮೆ ಬಳಸುತ್ತೇನೆ",
   "unsubscribeSurveyGuidanceGeneral": "ಪ್ರೀಮಿಯಂ ಮುಂದುವರಿಸಿದರೆ, ಅಧಿಸೂಚನೆಗಳಿಂದ ಸೇವನೆಯ ದಾಖಲೆ ಮಾಡುವುದು ಮತ್ತು ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸೇರಿಸುವುದನ್ನು ನೀವು ಮುಂದುವರಿಸಬಹುದು.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ತ್ವರಿತ ದಾಖಲೆಯ ಮೂಲಕ ಆ್ಯಪ್ ತೆರೆಯದೆಯೇ ಅಧಿಸೂಚನೆಯಿಂದ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡಿರುವುದನ್ನು ದಾಖಲಿಸಬಹುದು.",
-  "unsubscribeSurveyOpenManagement": "ಚಂದಾದಾರಿಕೆ ನಿರ್ವಹಣೆಯನ್ನು ತೆರೆಯಿರಿ"
+  "unsubscribeSurveyOpenManagement": "ಚಂದಾದಾರಿಕೆ ನಿರ್ವಹಣೆಯನ್ನು ತೆರೆಯಿರಿ",
+  "purchaseCancelReasonUnclear": "ಯಾವ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಬಹುದು ಎಂಬುದು ಸ್ಪಷ್ಟವಾಗಿರಲಿಲ್ಲ"
 }

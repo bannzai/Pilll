@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "आता ॲप कमी वापरते",
   "unsubscribeSurveyGuidanceGeneral": "प्रीमियम सुरू ठेवल्यास, तुम्ही सूचनांमधून सेवन नोंद करू शकता आणि पिल शीट आपोआप जोडण्याची सुविधा वापरत राहू शकता.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "झटपट नोंदीमुळे तुम्ही ॲप न उघडता सूचनेतून गोळी घेतल्याची नोंद करू शकता.",
-  "unsubscribeSurveyOpenManagement": "सदस्यत्व व्यवस्थापन उघडा"
+  "unsubscribeSurveyOpenManagement": "सदस्यत्व व्यवस्थापन उघडा",
+  "purchaseCancelReasonUnclear": "कोणती वैशिष्ट्ये वापरता येतील हे स्पष्ट नव्हते"
 }

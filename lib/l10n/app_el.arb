@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Χρησιμοποιώ την εφαρμογή λιγότερο συχνά",
   "unsubscribeSurveyGuidanceGeneral": "Αν συνεχίσετε το Premium, θα μπορείτε να χρησιμοποιείτε την καταγραφή λήψης από τις ειδοποιήσεις και την αυτόματη προσθήκη καρτέλας χαπιών.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Με τη γρήγορη καταγραφή μπορείτε να καταγράψετε τη λήψη του χαπιού από την ειδοποίηση, χωρίς να ανοίξετε την εφαρμογή.",
-  "unsubscribeSurveyOpenManagement": "Ανοίξτε τη διαχείριση συνδρομής"
+  "unsubscribeSurveyOpenManagement": "Ανοίξτε τη διαχείριση συνδρομής",
+  "purchaseCancelReasonUnclear": "Δεν ήταν σαφές ποιες λειτουργίες θα μπορούσα να χρησιμοποιήσω"
 }

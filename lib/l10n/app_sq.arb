@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "E përdor aplikacionin më rrallë",
   "unsubscribeSurveyGuidanceGeneral": "Nëse vazhdoni me premium, mund të përdorni ende regjistrimin e marrjes nga njoftimet dhe shtimin automatik të blisterëve.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Me regjistrimin e shpejtë mund ta shënoni marrjen e pilulës nga njoftimi, pa e hapur aplikacionin.",
-  "unsubscribeSurveyOpenManagement": "Hapni menaxhimin e abonimit"
+  "unsubscribeSurveyOpenManagement": "Hapni menaxhimin e abonimit",
+  "purchaseCancelReasonUnclear": "Nuk ishte e qartë cilat funksione do të mund të përdorja"
 }

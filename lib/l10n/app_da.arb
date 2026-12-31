@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Jeg bruger appen sjældnere",
   "unsubscribeSurveyGuidanceGeneral": "Hvis du fortsætter med Premium, kan du stadig bruge pilleregistrering fra notifikationer og automatisk tilføjelse af pillekort.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Med hurtig registrering kan du registrere, at du har taget din p-pille, direkte fra notifikationen uden at åbne appen.",
-  "unsubscribeSurveyOpenManagement": "Åbn abonnementsstyring"
+  "unsubscribeSurveyOpenManagement": "Åbn abonnementsstyring",
+  "purchaseCancelReasonUnclear": "Det var uklart, hvilke funktioner jeg ville få adgang til"
 }

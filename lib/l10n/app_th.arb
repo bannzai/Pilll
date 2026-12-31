@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "ใช้แอปน้อยลง",
   "unsubscribeSurveyGuidanceGeneral": "หากใช้พรีเมียมต่อ คุณจะยังบันทึกการทานยาจากการแจ้งเตือนและเพิ่มแผงยาโดยอัตโนมัติได้ค่ะ",
   "unsubscribeSurveyGuidanceFreeIsEnough": "บันทึกการทานยาอย่างรวดเร็วช่วยให้บันทึกการทานยาจากการแจ้งเตือนได้โดยไม่ต้องเปิดแอปค่ะ",
-  "unsubscribeSurveyOpenManagement": "เปิดหน้าจัดการการสมัครสมาชิก"
+  "unsubscribeSurveyOpenManagement": "เปิดหน้าจัดการการสมัครสมาชิก",
+  "purchaseCancelReasonUnclear": "ยังไม่ค่อยชัดเจนว่าจะใช้ฟีเจอร์อะไรได้บ้าง"
 }

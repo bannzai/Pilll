@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Aplikazioa gutxiagotan erabiltzen dut",
   "unsubscribeSurveyGuidanceGeneral": "Premium planarekin jarraituz gero, jakinarazpenetatik hartze-erregistroak egiten eta pilula-blisterrak automatikoki gehitzen jarraitu ahal izango duzu.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Erregistro azkarrarekin, pilula hartu duzula jakinarazpenetik bertatik erregistra dezakezu, aplikazioa ireki gabe.",
-  "unsubscribeSurveyOpenManagement": "Ireki harpidetzaren kudeaketa"
+  "unsubscribeSurveyOpenManagement": "Ireki harpidetzaren kudeaketa",
+  "purchaseCancelReasonUnclear": "Ez nuen argi zer funtzio erabili ahal izango nituen"
 }

@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Mas madalang ko nang gamitin ang app",
   "unsubscribeSurveyGuidanceGeneral": "Kung ipagpapatuloy ninyo ang Premium, magagamit pa rin ninyo ang tala ng pag-inom mula sa mga abiso at ang awtomatikong pagdagdag ng pakete ng pildoras.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Sa Mabilis na pagtatala, maaari ninyong itala ang pag-inom ng pildoras mula sa abiso nang hindi binubuksan ang app.",
-  "unsubscribeSurveyOpenManagement": "Buksan ang pamamahala ng suskripsiyon"
+  "unsubscribeSurveyOpenManagement": "Buksan ang pamamahala ng suskripsiyon",
+  "purchaseCancelReasonUnclear": "Hindi malinaw kung aling mga tampok ang magagamit ko"
 }

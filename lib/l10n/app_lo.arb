@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "ໃຊ້ແອັບໜ້ອຍລົງ",
   "unsubscribeSurveyGuidanceGeneral": "ຖ້າສືບຕໍ່ໃຊ້ Premium ກໍຍັງສາມາດໃຊ້ບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນ ແລະ ເພີ່ມແຜງຢາຄຸມໂດຍອັດຕະໂນມັດໄດ້.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "ດ້ວຍການບັນທຶກດ່ວນ ທ່ານສາມາດບັນທຶກການກິນຢາຈາກການແຈ້ງເຕືອນໄດ້ ໂດຍບໍ່ຕ້ອງເປີດແອັບ.",
-  "unsubscribeSurveyOpenManagement": "ເປີດການຈັດການການສະໝັກໃຊ້"
+  "unsubscribeSurveyOpenManagement": "ເປີດການຈັດການການສະໝັກໃຊ້",
+  "purchaseCancelReasonUnclear": "ບໍ່ແນ່ໃຈວ່າຈະໃຊ້ຟັງຊັນໃດໄດ້ແດ່"
 }

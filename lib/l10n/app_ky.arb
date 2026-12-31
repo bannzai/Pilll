@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Колдонмону мурункуга караганда азыраак колдоном",
   "unsubscribeSurveyGuidanceGeneral": "Эгер премиум кызматын улантсаңыз, эскертмелерден таблетка ичүү жазуусун түзүү жана таблетка блистер таңгактарын автоматтык түрдө кошуу мүмкүнчүлүктөрүн колдоно бересиз.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Тез жазуу менен колдонмону ачпай эле, эскертмеден таблетка ичкениңизди белгилей аласыз.",
-  "unsubscribeSurveyOpenManagement": "Жазылууну башкарууну ачыңыз"
+  "unsubscribeSurveyOpenManagement": "Жазылууну башкарууну ачыңыз",
+  "purchaseCancelReasonUnclear": "Кайсы мүмкүнчүлүктөрдү колдоно аларым түшүнүксүз болду"
 }

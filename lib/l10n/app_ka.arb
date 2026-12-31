@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "აპს უფრო იშვიათად ვიყენებ",
   "unsubscribeSurveyGuidanceGeneral": "თუ პრემიუმს გააგრძელებთ, კვლავ შეძლებთ შეტყობინებებიდან მიღების ჩანაწერის შექმნას და აბების ბლისტერის ავტომატურად დამატებას.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "სწრაფი აღრიცხვით შეგიძლიათ აბის მიღება შეტყობინებიდანვე აღრიცხოთ, აპის გახსნის გარეშე.",
-  "unsubscribeSurveyOpenManagement": "გამოწერის მართვის გახსნა"
+  "unsubscribeSurveyOpenManagement": "გამოწერის მართვის გახსნა",
+  "purchaseCancelReasonUnclear": "გაურკვეველი იყო, რომელი ფუნქციებით შევძლებდი სარგებლობას"
 }

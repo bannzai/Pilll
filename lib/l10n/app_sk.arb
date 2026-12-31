@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Aplikáciu používam menej často",
   "unsubscribeSurveyGuidanceGeneral": "Ak budete pokračovať s Premium, stále môžete vytvárať záznam o užití z upozornení a automaticky pridávať blistre.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Vďaka rýchlemu záznamu môžete užitie tabletky zaznamenať priamo z upozornenia bez otvorenia aplikácie.",
-  "unsubscribeSurveyOpenManagement": "Otvorte správu predplatného"
+  "unsubscribeSurveyOpenManagement": "Otvorte správu predplatného",
+  "purchaseCancelReasonUnclear": "Nebolo jasné, ktoré funkcie budem môcť používať"
 }

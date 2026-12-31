@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "অ্যাপটি এখন কম ব্যবহার করি",
   "unsubscribeSurveyGuidanceGeneral": "প্রিমিয়াম চালু রাখলে, আপনি বিজ্ঞপ্তি থেকে সেবনের রেকর্ড রাখা এবং স্বয়ংক্রিয়ভাবে পিল শিট যোগ করার সুবিধা ব্যবহার করতে পারবেন।",
   "unsubscribeSurveyGuidanceFreeIsEnough": "দ্রুত রেকর্ড ব্যবহার করে আপনি অ্যাপ না খুলেই বিজ্ঞপ্তি থেকে পিল খাওয়ার তথ্য নথিভুক্ত করতে পারেন।",
-  "unsubscribeSurveyOpenManagement": "সাবস্ক্রিপশন ব্যবস্থাপনা খুলুন"
+  "unsubscribeSurveyOpenManagement": "সাবস্ক্রিপশন ব্যবস্থাপনা খুলুন",
+  "purchaseCancelReasonUnclear": "কোন সুবিধাগুলো ব্যবহার করতে পারব, তা স্পষ্ট ছিল না"
 }

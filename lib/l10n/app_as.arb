@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "এপটো আগতকৈ কম ব্যৱহাৰ কৰোঁ",
   "unsubscribeSurveyGuidanceGeneral": "প্ৰিমিয়াম অব্যাহত ৰাখিলে, জাননীৰ পৰা ঔষধ সেৱনৰ ৰেকৰ্ড ৰখা আৰু পিলৰ ষ্ট্ৰিপ স্বয়ংক্ৰিয়ভাৱে যোগ কৰাৰ সুবিধা ব্যৱহাৰ কৰি থাকিব পাৰিব।",
   "unsubscribeSurveyGuidanceFreeIsEnough": "দ্ৰুত ৰেকৰ্ড ব্যৱহাৰ কৰি আপুনি এপটো নোখোলাকৈ জাননীৰ পৰাই বড়ি খোৱাৰ তথ্য লিখি ৰাখিব পাৰে।",
-  "unsubscribeSurveyOpenManagement": "চাবস্ক্ৰিপশ্যন পৰিচালনা খোলক"
+  "unsubscribeSurveyOpenManagement": "চাবস্ক্ৰিপশ্যন পৰিচালনা খোলক",
+  "purchaseCancelReasonUnclear": "কোনবোৰ সুবিধা ব্যৱহাৰ কৰিব পাৰিম সেয়া স্পষ্ট নাছিল"
 }

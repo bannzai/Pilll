@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Käytän sovellusta harvemmin",
   "unsubscribeSurveyGuidanceGeneral": "Kun jatkat Premiumin käyttöä, voit edelleen tehdä merkintöjä pillerilokiin ilmoituksista ja lisätä pilleriliuskoja automaattisesti.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Pikakirjauksella voit merkitä pillerin otetuksi suoraan ilmoituksesta avaamatta sovellusta.",
-  "unsubscribeSurveyOpenManagement": "Avaa tilauksen hallinta"
+  "unsubscribeSurveyOpenManagement": "Avaa tilauksen hallinta",
+  "purchaseCancelReasonUnclear": "En tiennyt tarkkaan, mitä ominaisuuksia saisin käyttööni"
 }

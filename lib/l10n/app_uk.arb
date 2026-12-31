@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Рідше користуюся застосунком",
   "unsubscribeSurveyGuidanceGeneral": "Якщо ви продовжите користуватися преміумом, то й надалі зможете створювати запис прийому зі сповіщень і автоматично додавати блістери.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "За допомогою швидкого запису ви можете відзначити прийом пігулки просто зі сповіщення, не відкриваючи застосунок.",
-  "unsubscribeSurveyOpenManagement": "Відкрити керування підпискою"
+  "unsubscribeSurveyOpenManagement": "Відкрити керування підпискою",
+  "purchaseCancelReasonUnclear": "Було не зовсім зрозуміло, які функції стануть доступними"
 }

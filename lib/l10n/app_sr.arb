@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Ређе користим апликацију",
   "unsubscribeSurveyGuidanceGeneral": "Ако наставите да користите премијум, и даље можете да уносите записе у евиденцију узимања из обавештења и аутоматски додајете блистер.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Уз брзи запис можете да забележите узимање пилуле директно из обавештења, без отварања апликације.",
-  "unsubscribeSurveyOpenManagement": "Отворите управљање претплатом"
+  "unsubscribeSurveyOpenManagement": "Отворите управљање претплатом",
+  "purchaseCancelReasonUnclear": "Није ми било јасно које функције ће бити доступне"
 }

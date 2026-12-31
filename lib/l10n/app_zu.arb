@@ -617,5 +617,6 @@
   "unsubscribeReasonUseLess": "Sengisebenzisa uhlelo lokusebenza kancane",
   "unsubscribeSurveyGuidanceGeneral": "Uma uqhubeka ne-Premium, usengasebenzisa irekhodi lokuphuza amaphilisi ngezaziso nokwengeza ishidi lamaphilisi ngokuzenzakalelayo.",
   "unsubscribeSurveyGuidanceFreeIsEnough": "Ngokuqopha ngokushesha, ungabhala ukuthi uphuze iphilisi esazisweni ngaphandle kokuvula uhlelo lokusebenza.",
-  "unsubscribeSurveyOpenManagement": "Sicela uvule ukuphathwa kokubhalisa"
+  "unsubscribeSurveyOpenManagement": "Sicela uvule ukuphathwa kokubhalisa",
+  "purchaseCancelReasonUnclear": "Bengingaqondi kahle ukuthi yiziphi izici engingazisebenzisa"
 }
