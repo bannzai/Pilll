@@ -332,6 +332,7 @@ class AppOutlinedButton extends HookWidget {
             child: Center(
               child: Text(
                 text,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: isProcessing.value ? TextColor.gray : TextColor.main,
                   fontSize: 16,
