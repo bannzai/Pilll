@@ -29,26 +29,32 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
-            locale: locale,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
-              body: PurchaseButtons(
-                source: PaywallSource.appLaunch,
-                offeringType: offeringType,
-                monthlyPackage: FakeRevenueCatPackage(
-                  fakeStoreProduct: FakeStoreProduct(fakePrice: 2.99, fakePriceString: '\$2.99', fakeCurrencyCode: 'USD'),
+              // MaterialApp の locale に渡すと、Flutter が翻訳を持たない言語 (ps) で警告の例外が出て、はみ出しの例外と区別できない
+              body: Builder(
+                builder: (context) => Localizations.override(
+                  context: context,
+                  locale: locale,
+                  child: PurchaseButtons(
+                    source: PaywallSource.appLaunch,
+                    offeringType: offeringType,
+                    monthlyPackage: FakeRevenueCatPackage(
+                      fakeStoreProduct: FakeStoreProduct(fakePrice: 2.99, fakePriceString: '\$2.99', fakeCurrencyCode: 'USD'),
+                    ),
+                    annualPackage: FakeRevenueCatPackage(
+                      fakeStoreProduct: FakeStoreProduct(fakePrice: 27.49, fakePriceString: '\$27.49', fakeCurrencyCode: 'USD'),
+                    ),
+                    lifetimePackage: null,
+                    monthlyPremiumPackage: FakeRevenueCatPackage(
+                      fakeStoreProduct: FakeStoreProduct(fakePrice: 3.99, fakePriceString: '\$3.99', fakeCurrencyCode: 'USD'),
+                    ),
+                    isLoading: isLoading,
+                    lifetimeDiscountRate: null,
+                    lifetimePremiumPackage: null,
+                  ),
                 ),
-                annualPackage: FakeRevenueCatPackage(
-                  fakeStoreProduct: FakeStoreProduct(fakePrice: 27.49, fakePriceString: '\$27.49', fakeCurrencyCode: 'USD'),
-                ),
-                lifetimePackage: null,
-                monthlyPremiumPackage: FakeRevenueCatPackage(
-                  fakeStoreProduct: FakeStoreProduct(fakePrice: 3.99, fakePriceString: '\$3.99', fakeCurrencyCode: 'USD'),
-                ),
-                isLoading: isLoading,
-                lifetimeDiscountRate: null,
-                lifetimePremiumPackage: null,
               ),
             ),
           ),

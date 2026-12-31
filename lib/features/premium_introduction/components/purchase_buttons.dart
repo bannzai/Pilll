@@ -45,8 +45,9 @@ class PurchaseButtons extends HookConsumerWidget {
         // NOTE: 訳文の長い言語では2つのボタンの自然な幅の合計が画面の幅を超える。
         // 月額と年額を同じ文字の大きさで読み比べられるように、ボタンごとではなく行をまとめて縮める
         Padding(
-          // 20は、枠が画面の端に付いて見えず、幅360の画面でも日本語の行(幅約316)が縮まない値
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          // 22は、幅360の画面で日本語の行(幅316)が縮まない最大の値。
+          // 割引の札が長い言語では、札が行の始まりより外へ出るため、その分の余白も兼ねる
+          padding: const EdgeInsets.symmetric(horizontal: 22),
           child: Center(
             child: FittedBox(
               fit: BoxFit.scaleDown,
