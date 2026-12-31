@@ -45,8 +45,8 @@ struct SmallWidget: WidgetView {
                   // 長い訳を 1 行に収めるため縮める。0.5 は約 8pt になり、読める下限として選んだ
                   .minimumScaleFactor(0.5)
 
-                if alreadyTaken, let alreadyTakenLabel = entry.alreadyTakenLabel {
-                  Text(alreadyTakenLabel)
+                if alreadyTaken {
+                  Text(entry.alreadyTakenLabel)
                     .foregroundColor(.mainText)
                     .font(.system(size: 12))
                     .fontWeight(.medium)

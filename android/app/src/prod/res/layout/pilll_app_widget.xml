@@ -70,12 +70,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:ems="10"
-                    android:inputType="textPersonName"
                     android:text="18"
                     android:textSize="15sp"
                     android:textFontWeight="600"
                     android:background="@android:color/transparent"
                     android:maxLines="1"
+                    android:ellipsize="end"
                     />
 
                 <TextView
@@ -87,6 +87,7 @@
                     android:textFontWeight="600"
                     android:background="@android:color/transparent"
                     android:maxLines="2"
+                    android:ellipsize="end"
                     android:layout_marginTop="10dp"
                     />
             </LinearLayout>

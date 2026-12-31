@@ -70,6 +70,9 @@ class PilllAppWidget : HomeWidgetProvider() {
         }
 
 
+        // アップデートの後にアプリを一度も開いていない間は値が無いため、端末の言語の訳 (widget_strings.xml) で補う
+        val dayNumberFormat = sharedPreferences.getString(Const.widgetDayNumberFormat, null) ?: context.getString(R.string.widget_day_number_format)
+
         val now = LocalDate.now()
         val dayOfWeekName = now.format(DateTimeFormatter.ofPattern("EEEE"))
         views.setTextViewText(R.id.widget_weekday, dayOfWeekName)
@@ -89,7 +92,7 @@ class PilllAppWidget : HomeWidgetProvider() {
                 sharedPreferences.getInt(Const.pillSheetTodayPillNumber, 0)
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
-            views.setTextViewText(R.id.widget_todayPillNumber, numberText(sharedPreferences, Const.widgetDayNumberFormat, 1))
+            views.setTextViewText(R.id.widget_todayPillNumber, dayNumberFormat.replace("{number}", "1"))
             if (todayPillNumberBase != 0) {
                 val diff = now.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth
                 val todayPillNumber = todayPillNumberBase + max(0, diff)
@@ -97,10 +100,13 @@ class PilllAppWidget : HomeWidgetProvider() {
                 Log.d("[DEBUG]", "pillSheetEndDisplayPillNumber: $pillSheetEndDisplayPillNumber, todayPillNumber: $todayPillNumber")
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
-                    numberText(
-                        sharedPreferences,
-                        if (settingPillSheetAppearanceMode == "sequential") Const.widgetDayNumberFormat else Const.widgetPillNumberFormat,
-                        if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber
+                    (if (settingPillSheetAppearanceMode == "sequential") {
+                        dayNumberFormat
+                    } else {
+                        sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
+                    }).replace(
+                        "{number}",
+                        (if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber).toString()
                     )
                 )
             }
@@ -111,21 +117,15 @@ class PilllAppWidget : HomeWidgetProvider() {
             val pillSheetLastTakenDate = Instant.ofEpochMilli(pillSheetLastTakenDateMilliSecond).atZone(ZoneId.systemDefault()).toLocalDate()
             if (now.isEqual(pillSheetLastTakenDate)) {
                 views.setViewVisibility(R.id.widget_check_on, View.VISIBLE)
-                sharedPreferences.getString(Const.widgetAlreadyTakenLabel, null)?.let {
-                    views.setTextViewText(R.id.widget_status, it)
-                    views.setViewVisibility(R.id.widget_status, View.VISIBLE)
-                }
+                views.setTextViewText(
+                    R.id.widget_status,
+                    sharedPreferences.getString(Const.widgetAlreadyTakenLabel, null) ?: context.getString(R.string.widget_already_taken_label)
+                )
+                views.setViewVisibility(R.id.widget_status, View.VISIBLE)
             }
         }
 
         // Instruct the widget manager to update the widget
         appWidgetManager.updateAppWidget(appWidgetId, views)
     }
-
-    /**
-     * [formatKey] の書式に [number] を入れた文を返す。
-     * 書式が無いのは、アップデートの後にアプリを一度も開いていない間だけ。表示言語が分からないため、どの言語でも読める番号だけを出す
-     */
-    private fun numberText(sharedPreferences: SharedPreferences, formatKey: String, number: Int): String =
-        (sharedPreferences.getString(formatKey, null) ?: "{number}").replace("{number}", number.toString())
 }

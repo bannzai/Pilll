@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""ウィジェットを追加する OS の画面に出る説明文を、arb の訳から iOS と Android のネイティブの文言に書き出す。
+"""ウィジェットが Dart の L を使えない場面で出す文言を、arb の訳から iOS と Android のネイティブの文言に書き出す。
 
-OS はアプリを起動せずにこの説明文を表示するため、Dart の L から渡せない。訳の正は lib/l10n/app_*.arb の
-homeWidgetGalleryDescription で、出力の 2 種類のファイルは手で編集しない。arb の訳を変えた時に実行し直す
+対象は、OS がアプリを起動せずに出す追加画面の説明文と、アップデートの後にアプリを一度も開いておらず
+lib/native/widget.dart からまだ文言が渡されていない間のウィジェットの文言。訳の正は lib/l10n/app_*.arb で、
+出力の 2 種類のファイルは手で編集しない。arb の訳を変えた時に実行し直す
 (ずれは test/l10n/widget_strings_test.dart が検出する)。何度実行しても結果は同じ。
 
 使い方: python3 scripts/generate_widget_strings.py
@@ -16,8 +17,13 @@ import json
 import pathlib
 from xml.sax.saxutils import escape
 
-# arb のキー。iOS の文言のキーにも同じ名前を使う
-ARB_KEY = "homeWidgetGalleryDescription"
+# 書き出す文言。arb のキー (iOS の文言のキーにも同じ名前を使う) と、Android の文字列リソースの名前の対応
+ANDROID_NAMES = {
+    "homeWidgetGalleryDescription": "app_widget_description",
+    "withNumber": "widget_pill_number_format",
+    "withDay": "widget_day_number_format",
+    "alreadyTaken": "widget_already_taken_label",
+}
 # Android のリソースのディレクトリは、ヘブライ語とインドネシア語を ISO 639-1 の旧コードで表す
 # (https://developer.android.com/reference/java/util/Locale の「Legacy language codes」)
 ANDROID_LEGACY_LANGUAGE_CODES = {"he": "iw", "id": "in"}
@@ -25,9 +31,16 @@ ANDROID_LEGACY_LANGUAGE_CODES = {"he": "iw", "id": "in"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
+def escape_android(text: str) -> str:
+    """Android の文字列リソースに書ける形にした [text] を返す。XML の記号に加えて、' と " と \\ を \\ でエスケープする。"""
+    return escape(text.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"'))
+
+
 def main() -> None:
+    """lib/l10n の全言語の arb を読み、iOS と Android の文言のファイルを上書きする。無い values-<言語> のディレクトリは作る。"""
     translations = {
-        arb["@@locale"]: arb[ARB_KEY]
+        # ネイティブ側は番号の入る場所を {number} で探すため、withDay の {word} をそろえる
+        arb["@@locale"]: {key: arb[key].replace("{word}", "{number}") for key in ANDROID_NAMES}
         for arb in (json.loads(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "lib/l10n").glob("app_*.arb")))
     }
 
@@ -36,13 +49,14 @@ def main() -> None:
             {
                 "sourceLanguage": "ja",
                 "strings": {
-                    ARB_KEY: {
+                    key: {
                         "extractionState": "manual",
                         "localizations": {
-                            language: {"stringUnit": {"state": "translated", "value": text}}
-                            for language, text in translations.items()
+                            language: {"stringUnit": {"state": "translated", "value": texts[key]}}
+                            for language, texts in translations.items()
                         },
                     }
+                    for key in ANDROID_NAMES
                 },
                 "version": "1.0",
             },
@@ -54,19 +68,17 @@ def main() -> None:
         encoding="utf-8",
     )
 
-    for language, text in translations.items():
+    for language, texts in translations.items():
         directory = ROOT / "android/app/src/main/res" / (
             "values" if language == "en" else f"values-{ANDROID_LEGACY_LANGUAGE_CODES.get(language, language)}"
         )
         directory.mkdir(exist_ok=True)
-        # Android の文字列リソースでは ' と " と \ を \ でエスケープする
-        android_text = escape(text.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"'))
         (directory / "widget_strings.xml").write_text(
             '<?xml version="1.0" encoding="utf-8"?>\n'
             "<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->\n"
             "<resources>\n"
-            f'    <string name="app_widget_description">{android_text}</string>\n'
-            "</resources>\n",
+            + "".join(f'    <string name="{name}">{escape_android(texts[key])}</string>\n' for key, name in ANDROID_NAMES.items())
+            + "</resources>\n",
             encoding="utf-8",
         )
 

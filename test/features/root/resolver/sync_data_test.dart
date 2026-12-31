@@ -15,7 +15,8 @@ import 'package:pilll/utils/datetime/day.dart';
 
 void main() {
   group('#SyncDataResolver', () {
-    testWidgets('ピルシートグループが変わらなくても、端末の言語が変わった時はウィジェットの文言を渡し直す', (tester) async {
+    testWidgets('ピルシートグループが変わらなくても、端末の言語かアプリの表示言語が変わった時はウィジェットの文言を渡し直す',
+        (tester) async {
       // home_widget plugin の Dart 側が使う MethodChannel
       const homeWidgetChannel = MethodChannel('home_widget');
       // ウィジェットに渡した服用済みの文言。渡した順に並ぶ
@@ -43,8 +44,9 @@ void main() {
             .setMockMethodCallHandler(homeWidgetChannel, null);
       });
 
-      /// 端末の言語が [locale] の時の画面を組み立てる
-      Future<void> pumpWithLocale(Locale locale) async {
+      /// 端末の言語が [locale]、アプリの表示言語が [appLocale] の時の画面を組み立てる
+      Future<void> pumpWithLocale(Locale locale,
+          {required Locale appLocale}) async {
         await tester.pumpWidget(
           ProviderScope(
             overrides: [
@@ -56,26 +58,33 @@ void main() {
               locale: locale,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              // 本番の AppLocalizationResolver の release ビルドと同じく、Localizations の言語を L に入れる
+              // 本番では AppLocalizationResolver が L を入れる。debug ビルドの開発者オプションでは端末と別の言語になる
               builder: (context, child) {
-                L = AppLocalizations.of(context)!;
+                L = lookupAppLocalizations(appLocale);
                 return child!;
               },
               // ListView に入れるのは、SyncDataResolver の useAutomaticKeepAlive が親に KeepAlive の受け手を前提にするため
-              home: ListView(children: const [SyncDataResolver()]),
+              // const にしないのは、L だけが変わった時にも build し直させるため
+              // ignore: prefer_const_constructors, prefer_const_literals_to_create_immutables
+              home: ListView(children: [SyncDataResolver()]),
             ),
           ),
         );
         await tester.pumpAndSettle();
       }
 
-      await pumpWithLocale(const Locale('ja'));
+      await pumpWithLocale(const Locale('ja'), appLocale: const Locale('ja'));
       expect(alreadyTakenLabels.last,
           lookupAppLocalizations(const Locale('ja')).alreadyTaken);
 
-      await pumpWithLocale(const Locale('en'));
+      await pumpWithLocale(const Locale('en'), appLocale: const Locale('en'));
       expect(alreadyTakenLabels.last,
           lookupAppLocalizations(const Locale('en')).alreadyTaken);
+
+      // 端末の言語は変わらず、アプリの表示言語だけが変わった時
+      await pumpWithLocale(const Locale('en'), appLocale: const Locale('fr'));
+      expect(alreadyTakenLabels.last,
+          lookupAppLocalizations(const Locale('fr')).alreadyTaken);
     });
   });
 }

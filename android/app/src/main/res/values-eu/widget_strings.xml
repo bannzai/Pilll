@@ -2,4 +2,7 @@
 <!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
 <resources>
     <string name="app_widget_description">Gaurko pilula begiratu batean</string>
+    <string name="widget_pill_number_format">{number}. pilula</string>
+    <string name="widget_day_number_format">{number}. eguna</string>
+    <string name="widget_already_taken_label">Pilula hartuta</string>
 </resources>
