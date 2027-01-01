@@ -64,7 +64,7 @@ DarwinNotificationCategory iOSQuickRecordPillCategory() {
 /// 許可が無いまま alarmClock で登録すると、プラグインは通知を登録せずに exact_alarms_not_permitted の例外を返す。
 /// iOS では使われない値なので、許可を確かめずに alarmClock を返す
 Future<AndroidScheduleMode> androidScheduleModeByExactAlarmPermission() async {
-  return switch (await FlutterLocalNotificationsPlugin()
+  return switch (await localNotificationService.plugin
       .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
       ?.canScheduleExactNotifications()) {
     false => AndroidScheduleMode.inexactAllowWhileIdle,

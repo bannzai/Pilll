@@ -68,6 +68,11 @@ class _InMemoryNotificationsPlugin extends Fake
   Future<List<PendingNotificationRequest>>
       pendingNotificationRequests() async =>
           pendingNotificationRequestsByID.values.toList();
+
+  /// メモリに持つだけで、OS ごとの実装は無い
+  @override
+  T? resolvePlatformSpecificImplementation<
+      T extends FlutterLocalNotificationsPlatform>() => null;
 }
 
 /// 通知の予約先を [_InMemoryNotificationsPlugin] に差し替えた LocalNotificationService
