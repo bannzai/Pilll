@@ -261,5 +261,211 @@ void main() {
         expect(find.text('29日目'), findsOneWidget);
       });
     });
+
+    group('最後の錠まで服用済みのピルシートがある場合', () {
+      /// 表示モードが number のグループを、指定したピルシートで作る
+      PillSheetGroup pillSheetGroup({required List<PillSheet> pillSheets}) =>
+          PillSheetGroup(
+            id: 'group_id',
+            pillSheetIDs: pillSheets.map((pillSheet) => pillSheet.id!).toList(),
+            pillSheets: pillSheets,
+            createdAt: DateTime(2020, 9, 1),
+            pillSheetAppearanceMode: PillSheetAppearanceMode.number,
+          );
+
+      /// 2020-09-28 (最後の錠の日) に服用お休みをして翌日に再開した 28 錠 v1 ピルシートを、指定した最終服用日で作る
+      PillSheet restedPillSheet({required DateTime lastTakenDate}) =>
+          PillSheet.v1(
+            id: 'pill_sheet_id_1',
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime(2020, 9, 1),
+            lastTakenDate: lastTakenDate,
+            createdAt: DateTime(2020, 9, 1),
+            restDurations: [
+              RestDuration(
+                id: 'rest_duration_id',
+                beginDate: DateTime(2020, 9, 28),
+                endDate: DateTime(2020, 9, 29),
+                createdDate: DateTime(2020, 9, 28),
+              ),
+            ],
+          );
+
+      /// 指定した before / after の服用記録の行を表示する
+      Future<void> pumpTakenPillAction(
+        WidgetTester tester, {
+        required DateTime estimatedEventCausingDate,
+        required PillSheetGroup beforePillSheetGroup,
+        required PillSheetGroup afterPillSheetGroup,
+      }) async {
+        final mockTodayRepository = MockTodayService();
+        todayRepository = mockTodayRepository;
+        when(mockTodayRepository.now()).thenReturn(estimatedEventCausingDate);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              databaseProvider.overrideWith((ref) => MockDatabaseConnection()),
+            ],
+            child: MaterialApp(
+              home: Material(
+                child: PillSheetModifiedHistoryTakenPillAction(
+                  premiumOrTrial: true,
+                  estimatedEventCausingDate: estimatedEventCausingDate,
+                  history: PillSheetModifiedHistory(
+                    id: 'taken_pill_history_id',
+                    actionType: PillSheetModifiedActionType.takenPill.name,
+                    estimatedEventCausingDate: estimatedEventCausingDate,
+                    createdAt: estimatedEventCausingDate,
+                    value: const PillSheetModifiedHistoryValue(
+                        takenPill: TakenPillValue()),
+                    beforePillSheetGroup: beforePillSheetGroup,
+                    afterPillSheetGroup: afterPillSheetGroup,
+                  ),
+                  value: const TakenPillValue(),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      /// 1 枚目の続きの 2020-09-29 開始の 28 錠 v1 ピルシートを、指定した最終服用日で作る
+      PillSheet nextPillSheet({required DateTime? lastTakenDate}) =>
+          PillSheet.v1(
+            id: 'pill_sheet_id_2',
+            groupIndex: 1,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime(2020, 9, 29),
+            lastTakenDate: lastTakenDate,
+            createdAt: DateTime(2020, 9, 1),
+          );
+
+      testWidgets('最後の錠の日に服用お休みが重なった翌日の服用記録は「28番」と表示される', (tester) async {
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            restedPillSheet(lastTakenDate: DateTime(2020, 9, 28)),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [
+            restedPillSheet(lastTakenDate: DateTime(2020, 9, 29)),
+          ]),
+        );
+
+        expect(find.text('28番'), findsOneWidget);
+      });
+
+      testWidgets('v2 (2錠飲み) の最後の錠の 2 回目の服用記録は「28番」と表示される', (tester) async {
+        final takenAllPillSheet = PillSheet.create(
+          PillSheetType.pillsheet_28_0,
+          beginDate: DateTime(2020, 9, 1),
+          lastTakenDate: DateTime(2020, 9, 28),
+          pillTakenCount: 2,
+        ).copyWith(id: 'pill_sheet_id_1') as PillSheetV2;
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 28, 20),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            takenAllPillSheet.copyWith(pills: [
+              ...takenAllPillSheet.pills.take(27),
+              takenAllPillSheet.pills.last.copyWith(
+                  pillTakens: [takenAllPillSheet.pills.last.pillTakens.first]),
+            ]),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [takenAllPillSheet]),
+        );
+
+        expect(find.text('28番'), findsOneWidget);
+      });
+
+      testWidgets('次のピルシートの最初の 1 錠の服用記録は「1番」と表示される', (tester) async {
+        final takenAllPillSheet = PillSheet.v1(
+          id: 'pill_sheet_id_1',
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime(2020, 9, 1),
+          lastTakenDate: DateTime(2020, 9, 28),
+          createdAt: DateTime(2020, 9, 1),
+        );
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            takenAllPillSheet,
+            nextPillSheet(lastTakenDate: null),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [
+            takenAllPillSheet,
+            nextPillSheet(lastTakenDate: DateTime(2020, 9, 29)),
+          ]),
+        );
+
+        expect(find.text('1番'), findsOneWidget);
+      });
+
+      testWidgets('前のピルシートを 26 番までしか服用していない時は、次のピルシートの服用記録の番号を省略せず「27-1番」と表示される',
+          (tester) async {
+        final takenUntil26PillSheet = PillSheet.v1(
+          id: 'pill_sheet_id_1',
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime(2020, 9, 1),
+          lastTakenDate: DateTime(2020, 9, 26),
+          createdAt: DateTime(2020, 9, 1),
+        ) as PillSheetV1;
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            takenUntil26PillSheet,
+            nextPillSheet(lastTakenDate: null),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [
+            takenUntil26PillSheet.copyWith(lastTakenDate: DateTime(2020, 9, 28)),
+            nextPillSheet(lastTakenDate: DateTime(2020, 9, 29)),
+          ]),
+        );
+
+        expect(find.text('27-1番'), findsOneWidget);
+      });
+
+      testWidgets(
+          '開始番号が 29 の cyclicSequential で 2 枚とも未服用の時は、2 枚目の服用記録の番号を省略せず「29-57日目」と表示される',
+          (tester) async {
+        /// 開始番号 29 の cyclicSequential 表示のグループを、2 枚の 28 錠 v1 ピルシート (指定した最終服用日) で作る
+        PillSheetGroup cyclicSequentialPillSheetGroup({
+          required DateTime? firstLastTakenDate,
+          required DateTime? nextLastTakenDate,
+        }) =>
+            pillSheetGroup(pillSheets: [
+              PillSheet.v1(
+                id: 'pill_sheet_id_1',
+                typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                beginDate: DateTime(2020, 9, 1),
+                lastTakenDate: firstLastTakenDate,
+                createdAt: DateTime(2020, 9, 1),
+              ),
+              nextPillSheet(lastTakenDate: nextLastTakenDate),
+            ]).copyWith(
+              pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
+              displayNumberSetting:
+                  const PillSheetGroupDisplayNumberSetting(beginPillNumber: 29),
+            );
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: cyclicSequentialPillSheetGroup(
+              firstLastTakenDate: null, nextLastTakenDate: null),
+          afterPillSheetGroup: cyclicSequentialPillSheetGroup(
+              firstLastTakenDate: DateTime(2020, 9, 28),
+              nextLastTakenDate: DateTime(2020, 9, 29)),
+        );
+
+        expect(find.text('29-57日目'), findsOneWidget);
+      });
+    });
   });
 }

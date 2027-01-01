@@ -1329,6 +1329,199 @@ void main() {
         expect(result, null);
       });
     });
+
+    group("最後の錠を飲んだ日に服用お休みが重なり、翌日も最後の錠の日になっている時", () {
+      final takenDate = DateTime.parse("2026-11-29T20:00:00");
+
+      /// 28番を 11/28 に飲み、服用お休みを 11/28 に始めて 11/29 に再開したピルシート。お休みの1日を引くため 11/29 も28番になる
+      PillSheetV1 pillSheetOfLastPillWithRestDuration({required int groupIndex}) =>
+          PillSheet.v1(
+            id: "last_pill_sheet_id",
+            groupIndex: groupIndex,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime.parse("2026-11-01"),
+            lastTakenDate: DateTime.parse("2026-11-28T20:00:00"),
+            createdAt: DateTime.parse("2026-11-01"),
+            restDurations: [
+              RestDuration(
+                id: "rest_duration_id",
+                beginDate: DateTime.parse("2026-11-28"),
+                endDate: DateTime.parse("2026-11-29"),
+                createdDate: DateTime.parse("2026-11-29"),
+              ),
+            ],
+          ) as PillSheetV1;
+
+      setUp(() {
+        when(todayRepository.now()).thenReturn(takenDate);
+      });
+
+      test("今日の日付で服用が記録され、今日の錠が服用済みになる", () async {
+        final lastPillSheet = pillSheetOfLastPillWithRestDuration(groupIndex: 0);
+        expect(lastPillSheet.todayPillNumber, 28);
+        expect(lastPillSheet.lastTakenOrZeroPillNumber, 28);
+        expect(lastPillSheet.todayPillIsAlreadyTaken, isFalse);
+
+        final pillSheetGroup = PillSheetGroup(
+          id: "group_id",
+          pillSheetIDs: [lastPillSheet.id!],
+          pillSheets: [lastPillSheet],
+          createdAt: DateTime.parse("2026-11-01"),
+        );
+        expect(pillSheetGroup.activePillSheet, lastPillSheet);
+
+        final updatedPillSheetGroup = pillSheetGroup.copyWith(
+          pillSheets: [lastPillSheet.copyWith(lastTakenDate: takenDate)],
+        );
+        final history = PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
+          isQuickRecord: false,
+          beforePillSheetGroup: pillSheetGroup,
+          afterPillSheetGroup: updatedPillSheetGroup,
+        );
+        final batchFactory = MockBatchFactory();
+        final batch = MockWriteBatch();
+        when(batchFactory.batch()).thenReturn(batch);
+        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+        when(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).thenReturn(updatedPillSheetGroup);
+        final batchSetPillSheetModifiedHistory = MockBatchSetPillSheetModifiedHistory();
+        when(batchSetPillSheetModifiedHistory(batch, history)).thenReturn(null);
+
+        final result = await TakePill(
+          batchFactory: batchFactory,
+          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+          batchSetPillSheetGroup: batchSetPillSheetGroup,
+        )(
+          takenDate: takenDate,
+          activePillSheet: lastPillSheet,
+          pillSheetGroup: pillSheetGroup,
+          isQuickRecord: false,
+        );
+
+        expect(result?.pillSheets.single.lastTakenDate, DateTime.parse("2026-11-29T20:00:00"));
+        expect((result?.pillSheets.single as PillSheetV1?)?.todayPillIsAlreadyTaken, isTrue);
+        verify(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).called(1);
+        verify(batchSetPillSheetModifiedHistory(batch, history)).called(1);
+      });
+
+      test("すべて服用済みの前のピルシートとまだ始まっていない次のピルシートは変わらない", () async {
+        final previousPillSheet = PillSheet.v1(
+          id: "previous_pill_sheet_id",
+          groupIndex: 0,
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime.parse("2026-10-04"),
+          lastTakenDate: DateTime.parse("2026-10-31T20:00:00"),
+          createdAt: DateTime.parse("2026-10-04"),
+        );
+        final lastPillSheet = pillSheetOfLastPillWithRestDuration(groupIndex: 1);
+        final nextPillSheet = PillSheet.v1(
+          id: "next_pill_sheet_id",
+          groupIndex: 2,
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime.parse("2026-11-30"),
+          lastTakenDate: null,
+          createdAt: DateTime.parse("2026-10-04"),
+        );
+        final pillSheetGroup = PillSheetGroup(
+          id: "group_id",
+          pillSheetIDs: [previousPillSheet.id!, lastPillSheet.id!, nextPillSheet.id!],
+          pillSheets: [previousPillSheet, lastPillSheet, nextPillSheet],
+          createdAt: DateTime.parse("2026-10-04"),
+        );
+        expect(pillSheetGroup.activePillSheet, lastPillSheet);
+
+        final updatedPillSheetGroup = pillSheetGroup.copyWith(
+          pillSheets: [previousPillSheet, lastPillSheet.copyWith(lastTakenDate: takenDate), nextPillSheet],
+        );
+        final history = PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
+          isQuickRecord: false,
+          beforePillSheetGroup: pillSheetGroup,
+          afterPillSheetGroup: updatedPillSheetGroup,
+        );
+        final batchFactory = MockBatchFactory();
+        final batch = MockWriteBatch();
+        when(batchFactory.batch()).thenReturn(batch);
+        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+        when(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).thenReturn(updatedPillSheetGroup);
+        final batchSetPillSheetModifiedHistory = MockBatchSetPillSheetModifiedHistory();
+        when(batchSetPillSheetModifiedHistory(batch, history)).thenReturn(null);
+
+        final result = await TakePill(
+          batchFactory: batchFactory,
+          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+          batchSetPillSheetGroup: batchSetPillSheetGroup,
+        )(
+          takenDate: takenDate,
+          activePillSheet: lastPillSheet,
+          pillSheetGroup: pillSheetGroup,
+          isQuickRecord: false,
+        );
+
+        expect(result?.pillSheets[0], previousPillSheet);
+        expect(result?.pillSheets[1].lastTakenDate, DateTime.parse("2026-11-29T20:00:00"));
+        expect(result?.pillSheets[2], nextPillSheet);
+      });
+    });
+
+    group("最後の錠まで服用済みのピルシートの次のピルシートを記録する時", () {
+      test("服用済みの前のピルシートは変わらない", () async {
+        final takenDate = DateTime.parse("2026-11-29T20:00:00");
+        when(todayRepository.now()).thenReturn(takenDate);
+
+        final previousPillSheet = PillSheet.v1(
+          id: "previous_pill_sheet_id",
+          groupIndex: 0,
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime.parse("2026-11-01"),
+          lastTakenDate: DateTime.parse("2026-11-28T20:00:00"),
+          createdAt: DateTime.parse("2026-11-01"),
+        );
+        final nextPillSheet = PillSheet.v1(
+          id: "next_pill_sheet_id",
+          groupIndex: 1,
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime.parse("2026-11-29"),
+          lastTakenDate: null,
+          createdAt: DateTime.parse("2026-11-01"),
+        ) as PillSheetV1;
+        final pillSheetGroup = PillSheetGroup(
+          id: "group_id",
+          pillSheetIDs: [previousPillSheet.id!, nextPillSheet.id!],
+          pillSheets: [previousPillSheet, nextPillSheet],
+          createdAt: DateTime.parse("2026-11-01"),
+        );
+        expect(pillSheetGroup.activePillSheet, nextPillSheet);
+
+        final updatedPillSheetGroup = pillSheetGroup.copyWith(
+          pillSheets: [previousPillSheet, nextPillSheet.copyWith(lastTakenDate: takenDate)],
+        );
+        final history = PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
+          isQuickRecord: false,
+          beforePillSheetGroup: pillSheetGroup,
+          afterPillSheetGroup: updatedPillSheetGroup,
+        );
+        final batchFactory = MockBatchFactory();
+        final batch = MockWriteBatch();
+        when(batchFactory.batch()).thenReturn(batch);
+        final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
+        when(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).thenReturn(updatedPillSheetGroup);
+        final batchSetPillSheetModifiedHistory = MockBatchSetPillSheetModifiedHistory();
+        when(batchSetPillSheetModifiedHistory(batch, history)).thenReturn(null);
+
+        final result = await TakePill(
+          batchFactory: batchFactory,
+          batchSetPillSheetModifiedHistory: batchSetPillSheetModifiedHistory,
+          batchSetPillSheetGroup: batchSetPillSheetGroup,
+        )(
+          takenDate: takenDate,
+          activePillSheet: nextPillSheet,
+          pillSheetGroup: pillSheetGroup,
+          isQuickRecord: false,
+        );
+
+        expect(result?.pillSheets[0], previousPillSheet);
+        expect(result?.pillSheets[1].lastTakenDate, DateTime.parse("2026-11-29T20:00:00"));
+      });
+    });
   });
 
   group("#TakenPillSheet extension", () {
