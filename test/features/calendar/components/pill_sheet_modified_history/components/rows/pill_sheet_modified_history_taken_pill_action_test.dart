@@ -413,7 +413,7 @@ void main() {
           beginDate: DateTime(2020, 9, 1),
           lastTakenDate: DateTime(2020, 9, 26),
           createdAt: DateTime(2020, 9, 1),
-        );
+        ) as PillSheetV1;
 
         await pumpTakenPillAction(
           tester,
