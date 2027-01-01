@@ -191,7 +191,8 @@ class PilllAppWidgetTest {
                 val day = view.findViewById<TextView>(R.id.widget_day)
                 val ellipsisCount = (0 until status.layout.lineCount).sumOf { status.layout.getEllipsisCount(it) }
                 val statusTop = Rect().also { view.offsetDescendantRectToMyCoords(status, it) }.top
-                val dayBottom = Rect(0, day.height, 0, day.height).also { view.offsetDescendantRectToMyCoords(day, it) }.top
+                // 日付は数字だけでベースラインより下に字が無いため、View の下端ではなくベースラインを字の下端とする
+                val dayBottom = Rect(0, day.baseline, 0, day.baseline).also { view.offsetDescendantRectToMyCoords(day, it) }.top
                 if (ellipsisCount == 0 && statusTop >= dayBottom) null else "${directory.name}: ${status.text} 切れた文字数=$ellipsisCount 文言の上端=$statusTop 日付の下端=$dayBottom"
             },
         )
