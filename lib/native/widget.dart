@@ -13,6 +13,11 @@ import 'package:pilll/native/channel.dart';
 Future<void> syncActivePillSheetValue({
   required PillSheetGroup? pillSheetGroup,
 }) async {
+  // 破棄は文書を消さず deletedAt を入れるだけで、次のシートを作るまで破棄したグループが渡ってくる
+  if (pillSheetGroup?.deletedAt != null) {
+    return syncActivePillSheetValue(pillSheetGroup: null);
+  }
+
   try {
     final map = {
       // ネイティブ実装(ios/Widget/Entry.swift, android/PilllAppWidget.kt)は「この日時が今日と同日なら服用済みチェック」を表示する。
