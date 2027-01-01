@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "免费功能对我来说已经够用了",
   "unsubscribeReasonTrouble": "应用不太好用或运行不正常",
   "unsubscribeSurveyGuidanceTrouble": "如果有不好用或无法正常使用的地方，请通过“联系我们”告诉我们。",
-  "homeWidgetGalleryDescription": "今天要服用的药片，一眼就能看到"
+  "homeWidgetGalleryDescription": "今天要服用的药片，一眼就能看到",
+  "homeWidgetPillSheetNotFound": "暂无药板",
+  "homeWidgetPremiumOnly": "仅限高级会员"
 }

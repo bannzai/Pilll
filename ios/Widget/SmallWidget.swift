@@ -76,10 +76,13 @@ struct SmallWidget: WidgetView {
                 .cornerRadius(2)
 
               VStack(alignment: .leading, spacing: 2) {
-                Text("シートがありません")
+                Text(entry.pillSheetNotFoundLabel)
                   .foregroundColor(.orange)
                   .font(.system(size: 12))
                   .fontWeight(.medium)
+                  // 長い訳を高さ 40 の欄で「…」で切らずに出すため、服用済みの文言と同じ行数と下限で縮める
+                  .lineLimit(2)
+                  .minimumScaleFactor(0.6)
                   .background(Color(red: 230 / 255, green: 94 / 255, blue: 90 / 255, opacity: 0.1))
               }
             }
@@ -101,8 +104,10 @@ struct SmallWidget: WidgetView {
             .padding(.horizontal, 8)
         }
         Spacer()
-        Text("プレミアムユーザーのみご利用できます")
+        Text(entry.premiumOnlyLabel)
           .foregroundColor(.gray)
+          // 長い訳を「…」で切らずに出すため縮める。0.5 は標準の文字サイズ (17pt) で約 8pt になり、番号の文言と同じ読める下限として選んだ
+          .minimumScaleFactor(0.5)
 
         Spacer()
       }

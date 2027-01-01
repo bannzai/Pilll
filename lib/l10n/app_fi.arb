@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Ilmaiset ominaisuudet riittävät minulle",
   "unsubscribeReasonTrouble": "Sovellusta oli hankala käyttää tai se ei toiminut kunnolla",
   "unsubscribeSurveyGuidanceTrouble": "Jos jokin on hankala käyttää tai ei toimi oikein, kerro siitä meille kohdassa ”Ota yhteyttä”.",
-  "homeWidgetGalleryDescription": "Päivän pilleri yhdellä silmäyksellä"
+  "homeWidgetGalleryDescription": "Päivän pilleri yhdellä silmäyksellä",
+  "homeWidgetPillSheetNotFound": "Ei pilleriliuskaa",
+  "homeWidgetPremiumOnly": "Vain Premium-käyttäjille"
 }

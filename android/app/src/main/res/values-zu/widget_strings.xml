@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Inombolo {number}</string>
     <string name="widget_day_number_format">Usuku {number}</string>
     <string name="widget_already_taken_label">Iphilisi seliphuzwe</string>
+    <string name="widget_pill_sheet_not_found_label">Alikho ishidi lamaphilisi</string>
+    <string name="widget_premium_only_label">Okwabasebenzisi be-Premium kuphela</string>
     <string name="widget_day_number_sample">Usuku 18</string>
 </resources>

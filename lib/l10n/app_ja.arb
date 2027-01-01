@@ -3062,5 +3062,13 @@
   "homeWidgetGalleryDescription": "今日飲むピルが一目でわかる",
   "@homeWidgetGalleryDescription": {
     "description": "ホーム画面にウィジェットを追加する OS の画面 (iPhone のウィジェットギャラリー・Android のウィジェットの一覧) に出る、Pilll のウィジェットの短い見出しです。ウィジェットには今日飲むピルの番号と、服用済みかどうかが出ます。1 行に収まる短い句にし、命令文にしません。Dart のコードからは使わず、scripts/generate_widget_strings.py がこの訳を iOS と Android のネイティブの文言に書き出します。"
+  },
+  "homeWidgetPillSheetNotFound": "シートがありません",
+  "@homeWidgetPillSheetNotFound": {
+    "description": "ホーム画面の小さいウィジェットに、使用中のピルシートが無い時に出す文言です。「シート」はピルシートのことで、用語集の「ピルシート」と同じ訳語にします。幅の狭い欄に小さい文字で出すため、できるだけ短くします。句点・ピリオドを付けません。"
+  },
+  "homeWidgetPremiumOnly": "プレミアムユーザーのみご利用できます",
+  "@homeWidgetPremiumOnly": {
+    "description": "有料会員でもお試し中でもない人のホーム画面の小さいウィジェットに、番号や日付の代わりに出す文言です。ウィジェットがプレミアム会員だけの機能であることを伝えます。狭い欄に出すため、できるだけ短くします。句点・ピリオドを付けません。"
   }
 }

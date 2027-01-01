@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Bezplatné funkcie mi stačia",
   "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne",
   "unsubscribeSurveyGuidanceTrouble": "Ak sa vám niečo ťažko používa alebo nefunguje správne, dajte nám, prosím, vedieť cez „Kontaktujte nás“.",
-  "homeWidgetGalleryDescription": "Dnešná tabletka na prvý pohľad"
+  "homeWidgetGalleryDescription": "Dnešná tabletka na prvý pohľad",
+  "homeWidgetPillSheetNotFound": "Žiadny blister",
+  "homeWidgetPremiumOnly": "Len pre používateľov Premium"
 }

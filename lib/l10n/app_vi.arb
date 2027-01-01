@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Các tính năng miễn phí đã đủ cho mình",
   "unsubscribeReasonTrouble": "Ứng dụng khó sử dụng hoặc hoạt động không đúng cách",
   "unsubscribeSurveyGuidanceTrouble": "Nếu có phần nào khó sử dụng hoặc hoạt động không đúng, vui lòng cho chúng tôi biết qua mục “Liên hệ với chúng tôi”.",
-  "homeWidgetGalleryDescription": "Viên thuốc hôm nay trong tầm mắt"
+  "homeWidgetGalleryDescription": "Viên thuốc hôm nay trong tầm mắt",
+  "homeWidgetPillSheetNotFound": "Chưa có vỉ thuốc",
+  "homeWidgetPremiumOnly": "Chỉ dành cho thành viên Premium"
 }

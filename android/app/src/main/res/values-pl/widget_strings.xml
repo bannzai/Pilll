@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Nr {number}</string>
     <string name="widget_day_number_format">Dzień {number}</string>
     <string name="widget_already_taken_label">Tabletka przyjęta</string>
+    <string name="widget_pill_sheet_not_found_label">Brak blistra</string>
+    <string name="widget_premium_only_label">Tylko dla użytkowników premium</string>
     <string name="widget_day_number_sample">Dzień 18</string>
 </resources>

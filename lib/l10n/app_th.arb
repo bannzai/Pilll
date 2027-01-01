@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว",
   "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง",
   "unsubscribeSurveyGuidanceTrouble": "หากมีส่วนที่ใช้งานยากหรือทำงานผิดปกติ โปรดแจ้งให้เราทราบผ่าน «ติดต่อเรา» ค่ะ",
-  "homeWidgetGalleryDescription": "ยาเม็ดที่ต้องทานวันนี้ ดูได้ในพริบตา"
+  "homeWidgetGalleryDescription": "ยาเม็ดที่ต้องทานวันนี้ ดูได้ในพริบตา",
+  "homeWidgetPillSheetNotFound": "ไม่มีแผงยา",
+  "homeWidgetPremiumOnly": "สำหรับสมาชิกพรีเมียมเท่านั้น"
 }

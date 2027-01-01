@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "უფასო ფუნქციები ჩემთვის საკმარისია",
   "unsubscribeReasonTrouble": "აპლიკაციის გამოყენება რთული იყო ან გამართულად არ მუშაობდა",
   "unsubscribeSurveyGuidanceTrouble": "თუ რაიმეს გამოყენება რთულია ან გამართულად არ მუშაობს, გთხოვთ, შეგვატყობინოთ „დაგვიკავშირდით“ განყოფილებიდან.",
-  "homeWidgetGalleryDescription": "დღევანდელი აბი ერთი შეხედვით"
+  "homeWidgetGalleryDescription": "დღევანდელი აბი ერთი შეხედვით",
+  "homeWidgetPillSheetNotFound": "აბების ბლისტერი არ არის",
+  "homeWidgetPremiumOnly": "მხოლოდ პრემიუმ მომხმარებლებისთვის"
 }

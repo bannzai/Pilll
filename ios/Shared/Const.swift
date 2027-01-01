@@ -21,6 +21,10 @@ enum Const {
     static let widgetDayNumberFormat = "widgetDayNumberFormat"
     /// 服用を終えたことを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
     static let widgetAlreadyTakenLabel = "widgetAlreadyTakenLabel"
+    /// ピルシートが無いことを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
+    static let widgetPillSheetNotFoundLabel = "widgetPillSheetNotFoundLabel"
+    /// ウィジェットがプレミアム会員だけの機能であることを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
+    static let widgetPremiumOnlyLabel = "widgetPremiumOnlyLabel"
 }
 
 enum Plist {

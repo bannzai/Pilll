@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "ମାଗଣା ସୁବିଧାଗୁଡ଼ିକ ମୋ ପାଇଁ ଯଥେଷ୍ଟ",
   "unsubscribeReasonTrouble": "ଆପ୍‌ଟି ବ୍ୟବହାର କରିବାରେ ଅସୁବିଧା ହେଉଥିଲା କିମ୍ବା ଏହା ଠିକ୍‌ ଭାବେ କାମ କରୁନଥିଲା",
   "unsubscribeSurveyGuidanceTrouble": "କିଛି ବ୍ୟବହାର କରିବାରେ ଅସୁବିଧା ହେଉଥିଲେ କିମ୍ବା ଠିକ୍‌ ଭାବେ କାମ କରୁ ନଥିଲେ, ଦୟାକରି ‘ଆମ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ’ ମାଧ୍ୟମରେ ଆମକୁ ଜଣାନ୍ତୁ।",
-  "homeWidgetGalleryDescription": "ଆଜିର ବଟିକା ଏକ ନଜରରେ"
+  "homeWidgetGalleryDescription": "ଆଜିର ବଟିକା ଏକ ନଜରରେ",
+  "homeWidgetPillSheetNotFound": "ବଟିକା ସିଟ ନାହିଁ",
+  "homeWidgetPremiumOnly": "କେବଳ ପ୍ରିମିୟମ୍ ବ୍ୟବହାରକାରୀଙ୍କ ପାଇଁ"
 }

@@ -17,9 +17,10 @@
 
 
         <TextView
+            android:id="@+id/widget_premium_only"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="プレミアムユーザーのみご利用できます"
+            android:text="@string/widget_premium_only_label"
             android:textAlignment="center"
             >
     </TextView>

@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Bezplatné funkce mi stačí",
   "unsubscribeReasonTrouble": "Aplikace se obtížně používala nebo nefungovala správně",
   "unsubscribeSurveyGuidanceTrouble": "Pokud se vám něco špatně používá nebo nefunguje správně, dejte nám prosím vědět přes „Kontaktovat nás“.",
-  "homeWidgetGalleryDescription": "Dnešní pilulka na první pohled"
+  "homeWidgetGalleryDescription": "Dnešní pilulka na první pohled",
+  "homeWidgetPillSheetNotFound": "Žádný blistr",
+  "homeWidgetPremiumOnly": "Pouze pro uživatele Premium"
 }

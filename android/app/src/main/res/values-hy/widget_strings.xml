@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">№ {number}</string>
     <string name="widget_day_number_format">{number}-րդ օր</string>
     <string name="widget_already_taken_label">Հաբն ընդունված է</string>
+    <string name="widget_pill_sheet_not_found_label">Հաբերի բլիստեր չկա</string>
+    <string name="widget_premium_only_label">Միայն պրեմիում օգտատերերի համար</string>
     <string name="widget_day_number_sample">18-րդ օր</string>
 </resources>

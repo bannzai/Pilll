@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "મારા માટે મફત સુવિધાઓ પૂરતી છે",
   "unsubscribeReasonTrouble": "ઍપ વાપરવામાં મુશ્કેલી હતી અથવા તે બરાબર કામ કરતી નહોતી",
   "unsubscribeSurveyGuidanceTrouble": "કંઈક વાપરવામાં મુશ્કેલી પડતી હોય અથવા બરાબર કામ ન કરતું હોય, તો કૃપા કરીને ‘અમારો સંપર્ક કરો’ દ્વારા અમને જણાવો.",
-  "homeWidgetGalleryDescription": "આજની ગોળી એક નજરમાં"
+  "homeWidgetGalleryDescription": "આજની ગોળી એક નજરમાં",
+  "homeWidgetPillSheetNotFound": "ગોળીની સ્ટ્રિપ નથી",
+  "homeWidgetPremiumOnly": "માત્ર પ્રીમિયમ વપરાશકર્તાઓ માટે"
 }

@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Бесплатните функции ми се доволни",
   "unsubscribeReasonTrouble": "Апликацијата беше тешка за користење или не работеше правилно",
   "unsubscribeSurveyGuidanceTrouble": "Ако нешто е тешко за користење или не работи правилно, ве молиме известете нè преку „Контактирајте нè“.",
-  "homeWidgetGalleryDescription": "Денешната таблета на прв поглед"
+  "homeWidgetGalleryDescription": "Денешната таблета на прв поглед",
+  "homeWidgetPillSheetNotFound": "Нема блистер",
+  "homeWidgetPremiumOnly": "Само за премиум корисници"
 }

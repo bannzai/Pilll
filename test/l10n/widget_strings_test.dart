@@ -12,6 +12,8 @@ void main() {
     ('withNumber', 'widget_pill_number_format'),
     ('withDay', 'widget_day_number_format'),
     ('alreadyTaken', 'widget_already_taken_label'),
+    ('homeWidgetPillSheetNotFound', 'widget_pill_sheet_not_found_label'),
+    ('homeWidgetPremiumOnly', 'widget_premium_only_label'),
   ]) {
     group('#$arbKey', () {
       test('iOS のウィジェットの Localizable.xcstrings が、全言語で arb の訳と一致する', () {
@@ -73,6 +75,89 @@ void main() {
           reason: flavor,
         );
       }
+    });
+  });
+
+  group('#pilll_app_invalid_widget', () {
+    // 製品版のビルドは prod のレイアウトで main を上書きするため、片方だけ直すと製品版に日本語が残る
+    for (final flavor in ['main', 'prod']) {
+      test('$flavor のレイアウトは、文言を訳のリソースから出す', () {
+        expect(
+          RegExp('android:text="([^"]*)"')
+              .allMatches(File(
+                      'android/app/src/$flavor/res/layout/pilll_app_invalid_widget.xml')
+                  .readAsStringSync())
+              .map((match) => match.group(1)),
+          ['@string/widget_premium_only_label'],
+        );
+      });
+    }
+  });
+
+  group('#ウィジェットの文言の受け渡し', () {
+    // ネイティブのウィジェットのテストのターゲットが無いため、キーの綴りと読み出しがずれて端末の言語の訳が出続けることを、ソースの照合で防ぐ。
+    // 渡す側のキーは test/native/widget_test.dart が確かめる
+    for (final (key, arbKey, entryProperty) in [
+      (
+        'widgetPillSheetNotFoundLabel',
+        'homeWidgetPillSheetNotFound',
+        'pillSheetNotFoundLabel',
+      ),
+      ('widgetPremiumOnlyLabel', 'homeWidgetPremiumOnly', 'premiumOnlyLabel'),
+    ]) {
+      test('iOS のソースに、$key を読む行、$arbKey の訳で補う行、その文言を表示する行がある', () {
+        expect(
+          File('ios/Shared/Const.swift').readAsStringSync(),
+          contains('static let $key = "$key"\n'),
+        );
+        expect(
+          File('ios/Widget/Entry.swift').readAsStringSync(),
+          contains(
+            'self.$entryProperty = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.$key) ?? NSLocalizedString("$arbKey", comment: "")\n',
+          ),
+        );
+        expect(
+          File('ios/Widget/SmallWidget.swift').readAsStringSync(),
+          contains('Text(entry.$entryProperty)\n'),
+        );
+      });
+    }
+
+    test('Android のソースに、widgetPremiumOnlyLabel を読んでレイアウトの文言に入れる行がある',
+        () {
+      expect(
+        File('android/app/src/main/kotlin/com/example/Pilll/Const.kt')
+            .readAsStringSync(),
+        contains(
+          'const val widgetPremiumOnlyLabel = "widgetPremiumOnlyLabel"\n',
+        ),
+      );
+      expect(
+        File(
+          'android/app/src/main/java/com/mizuki/Ohashi/Pilll/PilllAppWidget.kt',
+        ).readAsStringSync(),
+        contains(
+          'sharedPreferences.getString(Const.widgetPremiumOnlyLabel, null)?.let { setTextViewText(R.id.widget_premium_only, it) }\n',
+        ),
+      );
+      for (final flavor in ['main', 'prod']) {
+        expect(
+          File(
+            'android/app/src/$flavor/res/layout/pilll_app_invalid_widget.xml',
+          ).readAsStringSync(),
+          contains('android:id="@+id/widget_premium_only"'),
+          reason: flavor,
+        );
+      }
+    });
+
+    test('SmallWidget.swift の文字列に日本語を直接書かない', () {
+      expect(
+        RegExp('"[^"\\n]*[ぁ-んァ-ヶ一-龠][^"\\n]*"')
+            .allMatches(File('ios/Widget/SmallWidget.swift').readAsStringSync())
+            .map((match) => match.group(0)),
+        isEmpty,
+      );
     });
   });
 

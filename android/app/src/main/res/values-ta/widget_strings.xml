@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">மாத்திரை எண் {number}</string>
     <string name="widget_day_number_format">{number}ஆம் நாள்</string>
     <string name="widget_already_taken_label">மாத்திரை உட்கொள்ளப்பட்டது</string>
+    <string name="widget_pill_sheet_not_found_label">மாத்திரை அட்டை இல்லை</string>
+    <string name="widget_premium_only_label">பிரீமியம் பயனர்களுக்கு மட்டும்</string>
     <string name="widget_day_number_sample">18ஆம் நாள்</string>
 </resources>

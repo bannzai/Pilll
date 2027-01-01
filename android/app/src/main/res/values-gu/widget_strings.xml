@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">ગોળી નંબર {number}</string>
     <string name="widget_day_number_format">{number}મો દિવસ</string>
     <string name="widget_already_taken_label">ગોળી લઈ લીધી છે</string>
+    <string name="widget_pill_sheet_not_found_label">ગોળીની સ્ટ્રિપ નથી</string>
+    <string name="widget_premium_only_label">માત્ર પ્રીમિયમ વપરાશકર્તાઓ માટે</string>
     <string name="widget_day_number_sample">18મો દિવસ</string>
 </resources>

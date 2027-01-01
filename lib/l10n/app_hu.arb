@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Az ingyenes funkciók elegendők nekem",
   "unsubscribeReasonTrouble": "Az alkalmazást nehéz volt használni, vagy nem működött megfelelően",
   "unsubscribeSurveyGuidanceTrouble": "Ha valamit nehéz használni, vagy nem működik megfelelően, jelezd nekünk a „Lépj kapcsolatba velünk” menüpontban.",
-  "homeWidgetGalleryDescription": "A mai tabletta egy pillantással"
+  "homeWidgetGalleryDescription": "A mai tabletta egy pillantással",
+  "homeWidgetPillSheetNotFound": "Nincs tablettacsomag",
+  "homeWidgetPremiumOnly": "Csak prémium felhasználóknak"
 }

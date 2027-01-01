@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "ຄຸນສົມບັດຟຣີກໍພຽງພໍສຳລັບຂ້ອຍ",
   "unsubscribeReasonTrouble": "ແອັບໃຊ້ຍາກ ຫຼືເຮັດວຽກບໍ່ຖືກຕ້ອງ",
   "unsubscribeSurveyGuidanceTrouble": "ຖ້າມີສ່ວນໃດໃຊ້ງານຍາກ ຫຼື ເຮັດວຽກບໍ່ຖືກຕ້ອງ ກະລຸນາແຈ້ງໃຫ້ພວກເຮົາຮູ້ຜ່ານ «ຕິດຕໍ່ພວກເຮົາ».",
-  "homeWidgetGalleryDescription": "ຢາເມັດຂອງມື້ນີ້ ເຫັນໄດ້ໃນພິບຕາ"
+  "homeWidgetGalleryDescription": "ຢາເມັດຂອງມື້ນີ້ ເຫັນໄດ້ໃນພິບຕາ",
+  "homeWidgetPillSheetNotFound": "ບໍ່ມີແຜງຢາຄຸມ",
+  "homeWidgetPremiumOnly": "ສຳລັບຜູ້ໃຊ້ Premium ເທົ່ານັ້ນ"
 }

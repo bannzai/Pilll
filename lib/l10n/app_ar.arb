@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "الميزات المجانية تكفيني",
   "unsubscribeReasonTrouble": "كان التطبيق صعب الاستخدام أو لم يعمل بشكل صحيح",
   "unsubscribeSurveyGuidanceTrouble": "إذا واجهتِ صعوبة في الاستخدام أو خللًا، فأخبرينا عبر «تواصلي معنا».",
-  "homeWidgetGalleryDescription": "حبة اليوم بنظرة سريعة"
+  "homeWidgetGalleryDescription": "حبة اليوم بنظرة سريعة",
+  "homeWidgetPillSheetNotFound": "لا يوجد شريط حبوب",
+  "homeWidgetPremiumOnly": "لمستخدمات بريميوم فقط"
 }

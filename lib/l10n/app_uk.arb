@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "Мені достатньо безкоштовних функцій",
   "unsubscribeReasonTrouble": "Застосунком було незручно користуватися або він працював неправильно",
   "unsubscribeSurveyGuidanceTrouble": "Якщо чимось незручно користуватися або щось працює неправильно, повідомте нам через розділ «Зв’язатися з нами».",
-  "homeWidgetGalleryDescription": "Сьогоднішня пігулка з одного погляду"
+  "homeWidgetGalleryDescription": "Сьогоднішня пігулка з одного погляду",
+  "homeWidgetPillSheetNotFound": "Немає блістера",
+  "homeWidgetPremiumOnly": "Лише для користувачів преміум"
 }

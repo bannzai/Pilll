@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Pil nombor {number}</string>
     <string name="widget_day_number_format">Hari ke-{number}</string>
     <string name="widget_already_taken_label">Pil sudah diambil</string>
+    <string name="widget_pill_sheet_not_found_label">Tiada pek pil</string>
+    <string name="widget_premium_only_label">Untuk pengguna premium sahaja</string>
     <string name="widget_day_number_sample">Hari ke-18</string>
 </resources>

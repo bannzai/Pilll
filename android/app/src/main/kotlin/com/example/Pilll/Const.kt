@@ -25,5 +25,8 @@ abstract class Const {
 
         /** 服用を終えたことを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
         const val widgetAlreadyTakenLabel = "widgetAlreadyTakenLabel"
+
+        /** ウィジェットがプレミアム会員だけの機能であることを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
+        const val widgetPremiumOnlyLabel = "widgetPremiumOnlyLabel"
     }
 }

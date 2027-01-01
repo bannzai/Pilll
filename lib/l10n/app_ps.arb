@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "وړیا ځانګړنې راته بس دي",
   "unsubscribeReasonTrouble": "د اپ کارول ستونزمن وو یا سم کار یې نه کاوه",
   "unsubscribeSurveyGuidanceTrouble": "که د کومې برخې کارول ستونزمن وي یا سم کار نه کوي، مهرباني وکړئ د «له موږ سره اړیکه ونیسئ» له لارې موږ خبر کړئ.",
-  "homeWidgetGalleryDescription": "د نن ورځې ګولۍ په یوه نظر"
+  "homeWidgetGalleryDescription": "د نن ورځې ګولۍ په یوه نظر",
+  "homeWidgetPillSheetNotFound": "د ګولیو پاڼه نشته",
+  "homeWidgetPremiumOnly": "یوازې د پریمیم کاروونکو لپاره"
 }

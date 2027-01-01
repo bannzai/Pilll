@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">{number}号</string>
     <string name="widget_day_number_format">第{number}天</string>
     <string name="widget_already_taken_label">已服药</string>
+    <string name="widget_pill_sheet_not_found_label">暂无药板</string>
+    <string name="widget_premium_only_label">仅限高级会员</string>
     <string name="widget_day_number_sample">第18天</string>
 </resources>

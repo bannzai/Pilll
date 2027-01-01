@@ -624,5 +624,7 @@
   "unsubscribeReasonFreeIsEnough": "De gratis functies zijn genoeg voor mij",
   "unsubscribeReasonTrouble": "De app was lastig te gebruiken of werkte niet goed",
   "unsubscribeSurveyGuidanceTrouble": "Is iets lastig te gebruiken of werkt het niet goed? Laat het ons weten via ‘Neem contact met ons op’.",
-  "homeWidgetGalleryDescription": "De pil van vandaag in één oogopslag"
+  "homeWidgetGalleryDescription": "De pil van vandaag in één oogopslag",
+  "homeWidgetPillSheetNotFound": "Geen pillenstrip",
+  "homeWidgetPremiumOnly": "Alleen voor premiumgebruikers"
 }
