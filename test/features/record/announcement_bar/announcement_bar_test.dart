@@ -3233,8 +3233,10 @@ void main() {
     /// AnnouncementBar を表示し、google_mobile_ads のプラットフォームチャネルで呼ばれたメソッド名を返す。
     /// AdMob より先に判定する値 ([appIsReleased]・[pilllAds]・[pillSheetModifiedHistories]) を引数で差し替える。
     /// [firebaseUserCreationDaysAgo] は利用開始から今日までの日数で、null なら利用開始日を取得できていない状態にする。
-    /// 買い切りオファー (lifetimeOfferEnabled) を有効にした時だけ、[isLifetimePurchased]・[purchaseOfferings]・[lifetimeOfferEntitlementExpirationDate] と、
-    /// 利用 3 年以上の無料ユーザーでは [hasPurchasedAnyProduct] を AdMob の前に待つ
+    /// [specialOfferingUserCreationDateTimeOffset] は年額の特別オファーの対象になる、利用開始からの日数。
+    /// [purchaseOfferings] は、年額か月額の特別オファーの対象の時と、買い切りオファー (lifetimeOfferEnabled) を有効にした時に AdMob の前に待つ。
+    /// 買い切りオファーを有効にした時は、[isLifetimePurchased]・[lifetimeOfferEntitlementExpirationDate] と、
+    /// 利用 3 年以上の無料ユーザーでは [hasPurchasedAnyProduct] も AdMob の前に待つ
     Future<List<String>> pumpAnnouncementBar(
       WidgetTester tester, {
       required User user,

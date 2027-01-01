@@ -40,7 +40,7 @@ Offerings specialAndPremiumOfferings({
   required double? monthlyPremiumPrice,
 }) {
   /// [offeringType] の Offering に、null でない値段の年額と月額のプランを入れて返す
-  Offering offering({required OfferingType offeringType, required double? annualPrice, required double? monthlyPrice}) => Offering(
+  Offering buildOffering({required OfferingType offeringType, required double? annualPrice, required double? monthlyPrice}) => Offering(
         offeringType.identifier,
         '',
         const {},
@@ -52,11 +52,11 @@ Offerings specialAndPremiumOfferings({
         ],
       );
   return Offerings({
-    for (final value in [
-      offering(offeringType: OfferingType.specialOffering, annualPrice: annualSpecialPrice, monthlyPrice: monthlySpecialPrice),
-      offering(offeringType: OfferingType.premium, annualPrice: annualPremiumPrice, monthlyPrice: monthlyPremiumPrice),
+    for (final offering in [
+      buildOffering(offeringType: OfferingType.specialOffering, annualPrice: annualSpecialPrice, monthlyPrice: monthlySpecialPrice),
+      buildOffering(offeringType: OfferingType.premium, annualPrice: annualPremiumPrice, monthlyPrice: monthlyPremiumPrice),
     ])
-      value.identifier: value,
+      offering.identifier: offering,
   });
 }
 
