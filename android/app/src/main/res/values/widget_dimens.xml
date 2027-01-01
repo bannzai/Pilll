@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- build.gradle の copySources は src/prod/res の同名のファイルで main を上書きするため、prod にある dimens.xml とは別のファイルに置く -->
+<resources>
+    <!-- ウィジェットの番号の欄の幅。右下の 48dp のチェックの印に重ならない幅にする -->
+    <dimen name="widget_today_pill_number_width">140dp</dimen>
+    <!-- ウィジェットの番号の文字の大きさ。同じ欄の服用済みの文言の大きさに合わせる -->
+    <dimen name="widget_today_pill_number_text_size">15sp</dimen>
+    <!-- ウィジェットの番号の文字の太さ。同じ欄の服用済みの文言の太さに合わせる -->
+    <integer name="widget_today_pill_number_font_weight">600</integer>
+</resources>

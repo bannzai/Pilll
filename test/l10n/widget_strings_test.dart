@@ -90,6 +90,28 @@ void main() {
       }
     });
   });
+
+  group('#copySources', () {
+    // android/app/build.gradle の copySources が、ビルドの前に flavor の res を main の res へ上書きでコピーする
+    for (final flavor in ['dev', 'prod']) {
+      test('$flavor の res を上書きしても、main の values で定義したリソースが消えない', () {
+        for (final flavorFile in Directory('android/app/src/$flavor/res/values')
+            .listSync()
+            .whereType<File>()) {
+          final mainFile =
+              File(flavorFile.path.replaceFirst('/$flavor/', '/main/'));
+          if (!mainFile.existsSync()) {
+            continue;
+          }
+          expect(
+            _resourceNames(flavorFile),
+            containsAll(_resourceNames(mainFile)),
+            reason: flavorFile.path,
+          );
+        }
+      });
+    }
+  });
 }
 
 /// arb の言語コードと、その言語の [arbKey] の訳の対応。番号の入る場所はネイティブ側が探す {number} にそろえる
@@ -102,3 +124,10 @@ Map<String, String> _arbTranslations({required String arbKey}) => {
             ((jsonDecode(file.readAsStringSync()) as Map)[arbKey] as String)
                 .replaceAll('{word}', '{number}'),
     };
+
+/// Android の values の XML ファイルが定義しているリソースの名前の一覧を返す。
+Set<String> _resourceNames(File valuesFile) => RegExp(
+        r'<(?:string|dimen|integer|color|style|bool|attr|declare-styleable) name="([^"]+)"')
+    .allMatches(valuesFile.readAsStringSync())
+    .map((match) => match.group(1)!)
+    .toSet();
