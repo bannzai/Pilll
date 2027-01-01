@@ -111,7 +111,7 @@ class PilllAppWidget : HomeWidgetProvider() {
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
             if (todayPillNumberBase == 0) {
                 // ジョージア語などの長い訳が2行でも「…」で切れたため3行にする
-                views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 3)
+                views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 2)
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
                     sharedPreferences.getString(Const.widgetPillSheetNotFoundLabel, null) ?: context.getString(R.string.widget_pill_sheet_not_found_label)
