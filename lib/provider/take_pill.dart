@@ -60,8 +60,7 @@ class TakePill {
       // ピルシートが終了しているかどうかを判定
       // v1: 最後の錠を飲んだ日に服用お休みが重なると、翌日も最後の錠の日になる。今日の服用がまだのactivePillSheetは、最後の錠まで服用済みでも終了とみなさない
       final isEnded = switch (pillSheet) {
-        PillSheetV1() =>
-          pillSheet.groupIndex != activePillSheet.groupIndex && pillSheet.typeInfo.totalCount == pillSheet.lastTakenOrZeroPillNumber,
+        PillSheetV1() => pillSheet.groupIndex != activePillSheet.groupIndex && pillSheet.typeInfo.totalCount == pillSheet.lastTakenOrZeroPillNumber,
         PillSheetV2() => pillSheet.typeInfo.totalCount == pillSheet.lastCompletedPillNumber,
       };
       if (isEnded) {
