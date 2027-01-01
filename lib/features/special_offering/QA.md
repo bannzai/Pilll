@@ -14,9 +14,9 @@ last_verified_at: 2026-10-08
 ## 1. 表示・起動
 
 - [ ] **バー1からの起動 (年額オファー)**: 記録画面の特別オファーバー(`SpecialOfferingAnnouncementBar`)をタップすると、`SpecialOfferingPage` がドラッグ不可のモーダル(高さ90%)で表示される
-  - ⏭️ スキップ: `SpecialOfferingAnnouncementBar` の表示条件 (`lib/features/record/components/announcement_bar/announcement_bar.dart` の `_body`) は、非プレミアム・非トライアルで `daysBetween(userBeginDate, today) >= specialOfferingUserCreationDateTimeOffset` (dev 環境の実測値 40000 日) を満たす必要がある。`userBeginDate` は Firebase Auth のアカウント作成日時で不変のため、新規の匿名アカウントでは到達できない。トライアル解除直後は `discountEntitlementDeadlineDate` による割引期限バー (`DiscountPriceDeadline`) が優先表示されることを 2026-10-08 に確認した (record の「状態に応じた表示切替」)。開発者オプションに本画面を直接開く導線は無い
+  - ⏭️ スキップ: `SpecialOfferingAnnouncementBar` の表示条件 (`lib/features/record/components/announcement_bar/announcement_bar.dart` の `_body`) は、非プレミアム・非トライアルで `daysBetween(userBeginDate, today) >= specialOfferingUserCreationDateTimeOffset` (dev 環境の実測値 40000 日) と、特別価格の年額が通常の年額より安いことを満たす必要がある。`userBeginDate` は Firebase Auth のアカウント作成日時で不変のため、新規の匿名アカウントでは到達できない。トライアル解除直後は `discountEntitlementDeadlineDate` による割引期限バー (`DiscountPriceDeadline`) が優先表示されることを 2026-10-08 に確認した (record の「状態に応じた表示切替」)。開発者オプションに本画面を直接開く導線は無い
 - [ ] **バー2からの起動 (月額オファー)**: 別の特別オファーバー(`SpecialOfferingAnnouncementBar2`、未記録日数に応じた文言が出る方)をタップすると、`SpecialOfferingPage2` が同様にモーダル表示される
-  - ⏭️ スキップ: 表示条件が `specialOfferingUserCreationDateTimeOffsetSince` (390 日) 以上 `Until` (400 日) 以下かつ直近 30 日に未記録日が 1 日以上で、「バー1からの起動」と同じ理由で新規アカウントでは満たせない
+  - ⏭️ スキップ: 表示条件が `specialOfferingUserCreationDateTimeOffsetSince` (390 日) 以上 `Until` (400 日) 以下かつ直近 30 日に未記録日が 1 日以上、特別価格の月額が通常の月額より安いことで、「バー1からの起動」と同じ理由で新規アカウントでは満たせない
 - [ ] **スワイプ・外側タップでは閉じない**: `enableDrag: false` / `isDismissible: false` のため、シートを下にスワイプしたり背景をタップしても画面が閉じないことを確認する
   - ⏭️ スキップ: 画面自体を開けなかったため未実施
 
