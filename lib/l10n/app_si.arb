@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "අමතක නොවීමට ස්වයංක්‍රීය අලුත් කිරීම කලින්ම නතර කළා",
   "unsubscribeReasonFreeIsEnough": "නොමිලේ ඇති විශේෂාංග මට ප්‍රමාණවත්",
   "unsubscribeReasonTrouble": "යෙදුම භාවිත කිරීමට අපහසු වුණා හෝ එය නිසි ලෙස ක්‍රියා කළේ නැහැ",
-  "unsubscribeSurveyGuidanceTrouble": "යමක් භාවිත කිරීමට අපහසු නම් හෝ නිසි ලෙස ක්‍රියා නොකරන්නේ නම්, කරුණාකර ‘අප හා සම්බන්ධ වන්න’ හරහා අපට දන්වන්න."
+  "unsubscribeSurveyGuidanceTrouble": "යමක් භාවිත කිරීමට අපහසු නම් හෝ නිසි ලෙස ක්‍රියා නොකරන්නේ නම්, කරුණාකර ‘අප හා සම්බන්ධ වන්න’ හරහා අපට දන්වන්න.",
+  "homeWidgetGalleryDescription": "අද ගත යුතු පෙත්ත එක බැල්මකින්"
 }

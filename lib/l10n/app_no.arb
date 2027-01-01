@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Jeg slo av automatisk fornyelse tidlig, så jeg ikke skulle glemme det",
   "unsubscribeReasonFreeIsEnough": "Gratis funksjoner er nok for meg",
   "unsubscribeReasonTrouble": "Appen var vanskelig å bruke eller fungerte ikke som den skulle",
-  "unsubscribeSurveyGuidanceTrouble": "Hvis noe er vanskelig å bruke eller ikke fungerer som det skal, kan du gi oss beskjed via «Kontakt oss»."
+  "unsubscribeSurveyGuidanceTrouble": "Hvis noe er vanskelig å bruke eller ikke fungerer som det skal, kan du gi oss beskjed via «Kontakt oss».",
+  "homeWidgetGalleryDescription": "Dagens p-pille med et blikk"
 }

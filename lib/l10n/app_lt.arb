@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Automatinį pratęsimą išjungiau iš anksto, kad nepamirščiau",
   "unsubscribeReasonFreeIsEnough": "Nemokamų funkcijų man pakanka",
   "unsubscribeReasonTrouble": "Programėle buvo sunku naudotis arba ji veikė netinkamai",
-  "unsubscribeSurveyGuidanceTrouble": "Jei kuo nors sunku naudotis arba kas nors neveikia tinkamai, praneškite mums skiltyje „Susisiekti su mumis“."
+  "unsubscribeSurveyGuidanceTrouble": "Jei kuo nors sunku naudotis arba kas nors neveikia tinkamai, praneškite mums skiltyje „Susisiekti su mumis“.",
+  "homeWidgetGalleryDescription": "Šiandienos tabletė vienu žvilgsniu"
 }

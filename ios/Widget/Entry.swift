@@ -20,6 +20,14 @@ struct Entry: TimelineEntry {
   // Timestamp
   let pillSheetValueLastUpdateDateTime: Date?
 
+  // Localized text property
+  /// ピルの番号の書式。`{number}` を番号に置き換えて使う
+  let pillNumberFormat: String
+  /// 何日目かの書式。`{number}` を日数に置き換えて使う
+  let dayNumberFormat: String
+  /// 服用を終えたことを表す文言
+  let alreadyTakenLabel: String
+
   init(date: Date) {
     self.date = date
 
@@ -60,6 +68,11 @@ struct Entry: TimelineEntry {
     } else {
       self.pillSheetValueLastUpdateDateTime = nil
     }
+
+    // アップデートの後にアプリを一度も開いていない間は値が無いため、端末の言語の訳 (Localizable.xcstrings) で補う
+    self.pillNumberFormat = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetPillNumberFormat) ?? NSLocalizedString("withNumber", comment: "")
+    self.dayNumberFormat = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetDayNumberFormat) ?? NSLocalizedString("withDay", comment: "")
+    self.alreadyTakenLabel = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetAlreadyTakenLabel) ?? NSLocalizedString("alreadyTaken", comment: "")
   }
 
 }
@@ -104,6 +117,18 @@ extension Entry {
       return false
     }
     return calendar.isDate(date, inSameDayAs: pillSheetLastTakenDate)
+  }
+
+  /// 今日のピルの番号 [todayPillNumber] を、番号の表示の設定に合った書式の文にする
+  func displayTodayPillNumber(todayPillNumber: Int) -> String {
+    let format: String
+    switch settingPillSheetAppearanceMode {
+    case .number, .date:
+      format = pillNumberFormat
+    case .sequential, .cyclicSequential:
+      format = dayNumberFormat
+    }
+    return format.replacingOccurrences(of: "{number}", with: "\(todayPillNumber)")
   }
 
   var status: Status {

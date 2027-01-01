@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
+<resources>
+    <string name="app_widget_description">Dnešná tabletka na prvý pohľad</string>
+    <string name="widget_pill_number_format">Č. {number}</string>
+    <string name="widget_day_number_format">{number}. deň</string>
+    <string name="widget_already_taken_label">Tabletka užitá</string>
+    <string name="widget_day_number_sample">18. deň</string>
+</resources>

@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Unutmamaq üçün avtomatik yenilənməni əvvəlcədən dayandırdım",
   "unsubscribeReasonFreeIsEnough": "Pulsuz funksiyalar mənim üçün kifayətdir",
   "unsubscribeReasonTrouble": "Tətbiqdən istifadə çətin idi və ya düzgün işləmirdi",
-  "unsubscribeSurveyGuidanceTrouble": "İstifadədə çətinlik və ya nasazlıqla üzləşsəniz, zəhmət olmasa, «Bizimlə əlaqə saxlayın» bölməsindən bizə bildirin."
+  "unsubscribeSurveyGuidanceTrouble": "İstifadədə çətinlik və ya nasazlıqla üzləşsəniz, zəhmət olmasa, «Bizimlə əlaqə saxlayın» bölməsindən bizə bildirin.",
+  "homeWidgetGalleryDescription": "Bugünkü həb bir baxışda"
 }

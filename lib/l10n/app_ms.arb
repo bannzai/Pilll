@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Saya matikan pembaharuan automatik lebih awal supaya tidak terlupa",
   "unsubscribeReasonFreeIsEnough": "Ciri percuma sudah mencukupi untuk saya",
   "unsubscribeReasonTrouble": "Aplikasi sukar digunakan atau tidak berfungsi dengan baik",
-  "unsubscribeSurveyGuidanceTrouble": "Jika ada bahagian yang sukar digunakan atau tidak berfungsi dengan baik, sila maklumkan kepada kami melalui Hubungi kami."
+  "unsubscribeSurveyGuidanceTrouble": "Jika ada bahagian yang sukar digunakan atau tidak berfungsi dengan baik, sila maklumkan kepada kami melalui Hubungi kami.",
+  "homeWidgetGalleryDescription": "Pil hari ini sepintas lalu"
 }

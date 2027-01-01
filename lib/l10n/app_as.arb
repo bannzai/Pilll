@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "পাহৰি নাযাবলৈ স্বয়ংক্ৰিয় নবীকৰণ আগতেই বন্ধ কৰি থৈছিলোঁ",
   "unsubscribeReasonFreeIsEnough": "বিনামূলীয়া সুবিধাবোৰেই মোৰ বাবে যথেষ্ট",
   "unsubscribeReasonTrouble": "এপটো ব্যৱহাৰ কৰাত অসুবিধা হৈছিল বা সঠিকভাৱে কাম কৰা নাছিল",
-  "unsubscribeSurveyGuidanceTrouble": "ব্যৱহাৰত অসুবিধা বা কোনো সমস্যা পালে, অনুগ্ৰহ কৰি «আমাৰ সৈতে যোগাযোগ কৰক»ৰ জৰিয়তে আমাক জনাওক।"
+  "unsubscribeSurveyGuidanceTrouble": "ব্যৱহাৰত অসুবিধা বা কোনো সমস্যা পালে, অনুগ্ৰহ কৰি «আমাৰ সৈতে যোগাযোগ কৰক»ৰ জৰিয়তে আমাক জনাওক।",
+  "homeWidgetGalleryDescription": "আজিৰ পিলটো একে চকুতে"
 }

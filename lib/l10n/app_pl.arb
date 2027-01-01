@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Automatyczne odnawianie wyłączone wcześniej, żeby o tym nie zapomnieć",
   "unsubscribeReasonFreeIsEnough": "Wystarczają mi bezpłatne funkcje",
   "unsubscribeReasonTrouble": "Aplikacja była trudna w obsłudze lub nie działała prawidłowo",
-  "unsubscribeSurveyGuidanceTrouble": "Jeśli coś jest trudne w obsłudze lub nie działa prawidłowo, daj nam znać przez „Skontaktuj się z nami”."
+  "unsubscribeSurveyGuidanceTrouble": "Jeśli coś jest trudne w obsłudze lub nie działa prawidłowo, daj nam znać przez „Skontaktuj się z nami”.",
+  "homeWidgetGalleryDescription": "Dzisiejsza tabletka w skrócie"
 }

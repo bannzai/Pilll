@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "잊지 않으려고 자동 갱신을 미리 꺼뒀어요",
   "unsubscribeReasonFreeIsEnough": "무료 기능만으로 충분해요",
   "unsubscribeReasonTrouble": "앱이 사용하기 어렵거나 제대로 작동하지 않았어요",
-  "unsubscribeSurveyGuidanceTrouble": "사용하기 어렵거나 제대로 작동하지 않는 부분이 있다면 ‘문의하기’를 통해 알려주세요."
+  "unsubscribeSurveyGuidanceTrouble": "사용하기 어렵거나 제대로 작동하지 않는 부분이 있다면 ‘문의하기’를 통해 알려주세요.",
+  "homeWidgetGalleryDescription": "오늘 먹을 약을 한눈에"
 }

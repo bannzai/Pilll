@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Nilizima usasishaji wa kiotomatiki mapema ili nisisahau",
   "unsubscribeReasonFreeIsEnough": "Vipengele vya bure vinanitosha",
   "unsubscribeReasonTrouble": "Programu ilikuwa ngumu kutumia au haikufanya kazi ipasavyo",
-  "unsubscribeSurveyGuidanceTrouble": "Ikiwa kuna jambo gumu kutumia au lisilofanya kazi vizuri, tafadhali tujulishe kupitia “Wasiliana nasi”."
+  "unsubscribeSurveyGuidanceTrouble": "Ikiwa kuna jambo gumu kutumia au lisilofanya kazi vizuri, tafadhali tujulishe kupitia “Wasiliana nasi”.",
+  "homeWidgetGalleryDescription": "Kidonge cha leo kwa mtazamo mmoja"
 }

@@ -18,8 +18,14 @@ struct AccessoryCircularWidget: WidgetView {
                   .resizable()
                   .frame(width: 18, height: 18)
               } else {
-                Text(displayTodayPillNumber(todayPillNumber: todayPillNumber, appearanceMode: entry.settingPillSheetAppearanceMode))
-                  .bold()
+                // 番号の書式の訳が長い言語では、省略記号で番号まで消えるため、丸に収まらない時は番号だけを出す
+                ViewThatFits(in: .horizontal) {
+                  Text(entry.displayTodayPillNumber(todayPillNumber: todayPillNumber))
+                    .bold()
+                    .lineLimit(1)
+                  Text("\(todayPillNumber)")
+                    .bold()
+                }
               }
             }
           }

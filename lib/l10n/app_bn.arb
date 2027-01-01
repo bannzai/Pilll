@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "ভুলে না যাওয়ার জন্য আগেই স্বয়ংক্রিয় নবায়ন বন্ধ করে রেখেছি",
   "unsubscribeReasonFreeIsEnough": "বিনামূল্যের সুবিধাগুলোই আমার জন্য যথেষ্ট",
   "unsubscribeReasonTrouble": "অ্যাপটি ব্যবহার করা কঠিন ছিল বা ঠিকমতো কাজ করছিল না",
-  "unsubscribeSurveyGuidanceTrouble": "ব্যবহারে অসুবিধা বা কোনো সমস্যা হলে, অনুগ্রহ করে ‘আমাদের সঙ্গে যোগাযোগ করুন’ থেকে আমাদের জানান।"
+  "unsubscribeSurveyGuidanceTrouble": "ব্যবহারে অসুবিধা বা কোনো সমস্যা হলে, অনুগ্রহ করে ‘আমাদের সঙ্গে যোগাযোগ করুন’ থেকে আমাদের জানান।",
+  "homeWidgetGalleryDescription": "আজকের পিল এক নজরে"
 }

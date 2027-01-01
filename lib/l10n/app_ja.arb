@@ -3058,5 +3058,9 @@
   "unsubscribeSurveyGuidanceTrouble": "使いにくい所や不具合を、お問い合わせからお知らせください。",
   "@unsubscribeSurveyGuidanceTrouble": {
     "description": "自動更新を止めた理由に「使いにくい所や不具合があった」を選んだ人に出す案内です。この下にお問い合わせの画面を開くボタン (contactUs) を表示します。お問い合わせは contactUs と同じ訳語にします。"
+  },
+  "homeWidgetGalleryDescription": "今日飲むピルが一目でわかる",
+  "@homeWidgetGalleryDescription": {
+    "description": "ホーム画面にウィジェットを追加する OS の画面 (iPhone のウィジェットギャラリー・Android のウィジェットの一覧) に出る、Pilll のウィジェットの短い見出しです。ウィジェットには今日飲むピルの番号と、服用済みかどうかが出ます。1 行に収まる短い句にし、命令文にしません。Dart のコードからは使わず、scripts/generate_widget_strings.py がこの訳を iOS と Android のネイティブの文言に書き出します。"
   }
 }

@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Ich habe die automatische Verlängerung frühzeitig ausgeschaltet, damit ich es nicht vergesse",
   "unsubscribeReasonFreeIsEnough": "Die kostenlosen Funktionen reichen mir",
   "unsubscribeReasonTrouble": "Die App war schwer zu bedienen oder funktionierte nicht richtig",
-  "unsubscribeSurveyGuidanceTrouble": "Wenn etwas schwer zu bedienen ist oder nicht richtig funktioniert, teile es uns bitte über „Kontaktiere uns“ mit."
+  "unsubscribeSurveyGuidanceTrouble": "Wenn etwas schwer zu bedienen ist oder nicht richtig funktioniert, teile es uns bitte über „Kontaktiere uns“ mit.",
+  "homeWidgetGalleryDescription": "Die heutige Pille auf einen Blick"
 }

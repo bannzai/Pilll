@@ -87,6 +87,8 @@ android {
 
     lintOptions {
         disable 'InvalidPackage'
+        // values-<言語> はウィジェットの文字列 (widget_strings.xml) の訳だけを持ち、strings.xml の文字列には訳を置かないため
+        disable 'MissingTranslation'
     }
     
     defaultConfig {

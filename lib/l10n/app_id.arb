@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Saya mematikan perpanjangan otomatis lebih awal agar tidak lupa",
   "unsubscribeReasonFreeIsEnough": "Fitur gratis sudah cukup bagi saya",
   "unsubscribeReasonTrouble": "Aplikasi sulit digunakan atau tidak berfungsi dengan baik",
-  "unsubscribeSurveyGuidanceTrouble": "Jika ada bagian yang sulit digunakan atau tidak berfungsi dengan baik, silakan beri tahu kami melalui Hubungi kami."
+  "unsubscribeSurveyGuidanceTrouble": "Jika ada bagian yang sulit digunakan atau tidak berfungsi dengan baik, silakan beri tahu kami melalui Hubungi kami.",
+  "homeWidgetGalleryDescription": "Pil hari ini sekilas"
 }

@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "ปิดการต่ออายุอัตโนมัติไว้ก่อน เพื่อไม่ให้ลืม",
   "unsubscribeReasonFreeIsEnough": "ฟีเจอร์ฟรีก็เพียงพอแล้ว",
   "unsubscribeReasonTrouble": "แอปใช้งานยากหรือทำงานไม่ถูกต้อง",
-  "unsubscribeSurveyGuidanceTrouble": "หากมีส่วนที่ใช้งานยากหรือทำงานผิดปกติ โปรดแจ้งให้เราทราบผ่าน «ติดต่อเรา» ค่ะ"
+  "unsubscribeSurveyGuidanceTrouble": "หากมีส่วนที่ใช้งานยากหรือทำงานผิดปกติ โปรดแจ้งให้เราทราบผ่าน «ติดต่อเรา» ค่ะ",
+  "homeWidgetGalleryDescription": "ยาเม็ดที่ต้องทานวันนี้ ดูได้ในพริบตา"
 }

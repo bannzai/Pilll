@@ -6,6 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Typeface
+import android.os.Build
+import android.text.TextPaint
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -70,6 +73,9 @@ class PilllAppWidget : HomeWidgetProvider() {
         }
 
 
+        // アップデートの後にアプリを一度も開いていない間は値が無いため、端末の言語の訳 (widget_strings.xml) で補う
+        val dayNumberFormat = sharedPreferences.getString(Const.widgetDayNumberFormat, null) ?: context.getString(R.string.widget_day_number_format)
+
         val now = LocalDate.now()
         val dayOfWeekName = now.format(DateTimeFormatter.ofPattern("EEEE"))
         views.setTextViewText(R.id.widget_weekday, dayOfWeekName)
@@ -89,18 +95,24 @@ class PilllAppWidget : HomeWidgetProvider() {
                 sharedPreferences.getInt(Const.pillSheetTodayPillNumber, 0)
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
-            views.setTextViewText(R.id.widget_todayPillNumber, "1日目")
+            views.setTextViewText(R.id.widget_todayPillNumber, displayTodayPillNumber(context = context, format = dayNumberFormat, todayPillNumber = 1))
             if (todayPillNumberBase != 0) {
                 val diff = now.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth
                 val todayPillNumber = todayPillNumberBase + max(0, diff)
                 val pillSheetEndDisplayPillNumber = sharedPreferences.getInt(Const.pillSheetEndDisplayPillNumber, 0)
                 Log.d("[DEBUG]", "pillSheetEndDisplayPillNumber: $pillSheetEndDisplayPillNumber, todayPillNumber: $todayPillNumber")
-                val suffix = if(sharedPreferences.getString(Const.settingPillSheetAppearanceMode, "number") == "sequential")  "日目" else "番"
-                if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) {
-                    views.setTextViewText(R.id.widget_todayPillNumber,  "1$suffix")
-                } else {
-                    views.setTextViewText(R.id.widget_todayPillNumber, "${todayPillNumber}${suffix}")
-                }
+                views.setTextViewText(
+                    R.id.widget_todayPillNumber,
+                    displayTodayPillNumber(
+                        context = context,
+                        format = if (settingPillSheetAppearanceMode == "sequential") {
+                            dayNumberFormat
+                        } else {
+                            sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
+                        },
+                        todayPillNumber = if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber,
+                    )
+                )
             }
         }
 
@@ -109,11 +121,37 @@ class PilllAppWidget : HomeWidgetProvider() {
             val pillSheetLastTakenDate = Instant.ofEpochMilli(pillSheetLastTakenDateMilliSecond).atZone(ZoneId.systemDefault()).toLocalDate()
             if (now.isEqual(pillSheetLastTakenDate)) {
                 views.setViewVisibility(R.id.widget_check_on, View.VISIBLE)
+                views.setTextViewText(
+                    R.id.widget_status,
+                    sharedPreferences.getString(Const.widgetAlreadyTakenLabel, null) ?: context.getString(R.string.widget_already_taken_label)
+                )
                 views.setViewVisibility(R.id.widget_status, View.VISIBLE)
             }
         }
 
         // Instruct the widget manager to update the widget
         appWidgetManager.updateAppWidget(appWidgetId, views)
+    }
+
+    /**
+     * 番号の書式 [format] の `{number}` を [todayPillNumber] に置き換えた文を返す。
+     * 訳が長い言語と大きい文字の設定では、省略記号で番号まで消えるため、番号の欄の幅に収まらない時は番号だけを返す。
+     * 幅・文字の大きさ・太さは、TextView が描く値 (大きさは整数のピクセルに丸めた値) に揃えて比べる。揃えないと、収まる文言も収まらないと判定する。
+     */
+    private fun displayTodayPillNumber(context: Context, format: String, todayPillNumber: Int): String {
+        val text = format.replace("{number}", todayPillNumber.toString())
+        return if (
+            TextPaint().apply {
+                textSize = context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_text_size).toFloat()
+                // textFontWeight は API 28 で足された属性で、それより前の OS では TextView が標準の太さで描く
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    typeface = Typeface.create(Typeface.DEFAULT, context.resources.getInteger(R.integer.widget_today_pill_number_font_weight), false)
+                }
+            }.measureText(text) <= context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_width)
+        ) {
+            text
+        } else {
+            todayPillNumber.toString()
+        }
     }
 }

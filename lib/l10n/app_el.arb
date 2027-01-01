@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Απενεργοποίησα νωρίς την αυτόματη ανανέωση για να μην το ξεχάσω",
   "unsubscribeReasonFreeIsEnough": "Οι δωρεάν λειτουργίες μου αρκούν",
   "unsubscribeReasonTrouble": "Η εφαρμογή ήταν δύσχρηστη ή δεν λειτουργούσε σωστά",
-  "unsubscribeSurveyGuidanceTrouble": "Αν κάτι σας δυσκολεύει στη χρήση ή δεν λειτουργεί σωστά, ενημερώστε μας μέσω του «Επικοινωνήστε μαζί μας»."
+  "unsubscribeSurveyGuidanceTrouble": "Αν κάτι σας δυσκολεύει στη χρήση ή δεν λειτουργεί σωστά, ενημερώστε μας μέσω του «Επικοινωνήστε μαζί μας».",
+  "homeWidgetGalleryDescription": "Το σημερινό χάπι με μια ματιά"
 }

@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Искључила сам аутоматско обнављање раније да не бих заборавила",
   "unsubscribeReasonFreeIsEnough": "Бесплатне функције су ми довољне",
   "unsubscribeReasonTrouble": "Апликација је била тешка за коришћење или није радила како треба",
-  "unsubscribeSurveyGuidanceTrouble": "Ако Вам је нешто тешко за коришћење или не ради како треба, можете нам јавити преко опције „Контактирајте нас“."
+  "unsubscribeSurveyGuidanceTrouble": "Ако Вам је нешто тешко за коришћење или не ради како треба, можете нам јавити преко опције „Контактирајте нас“.",
+  "homeWidgetGalleryDescription": "Данашња пилула на први поглед"
 }

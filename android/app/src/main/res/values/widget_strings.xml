@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
+<resources>
+    <string name="app_widget_description">Today’s pill at a glance</string>
+    <string name="widget_pill_number_format">Pill {number}</string>
+    <string name="widget_day_number_format">Day {number}</string>
+    <string name="widget_already_taken_label">Pill taken</string>
+    <string name="widget_day_number_sample">Day 18</string>
+</resources>

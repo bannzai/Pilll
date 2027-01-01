@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
+<resources>
+    <string name="app_widget_description">Pildoras ngayong araw sa isang tingin</string>
+    <string name="widget_pill_number_format">Blg. {number}</string>
+    <string name="widget_day_number_format">Araw {number}</string>
+    <string name="widget_already_taken_label">Nainom na ang pildoras</string>
+    <string name="widget_day_number_sample">Araw 18</string>
+</resources>

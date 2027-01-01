@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Maaga kong inihinto ang awtomatikong pag-renew para hindi ko ito makalimutan",
   "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng feature",
   "unsubscribeReasonTrouble": "Mahirap gamitin ang app o hindi ito gumagana nang maayos",
-  "unsubscribeSurveyGuidanceTrouble": "Kung may mahirap gamitin o hindi gumagana nang maayos, ipaalam po sa amin sa pamamagitan ng “Makipag-ugnayan sa amin”."
+  "unsubscribeSurveyGuidanceTrouble": "Kung may mahirap gamitin o hindi gumagana nang maayos, ipaalam po sa amin sa pamamagitan ng “Makipag-ugnayan sa amin”.",
+  "homeWidgetGalleryDescription": "Pildoras ngayong araw sa isang tingin"
 }

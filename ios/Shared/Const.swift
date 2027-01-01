@@ -14,6 +14,13 @@ enum Const {
     static let pillSheetValueLastUpdateDateTime = "pillSheetValueLastUpdateDateTime"
 
     static let settingPillSheetAppearanceMode = "settingPillSheetAppearanceMode" // number or date or sequential or cyclicSequential
+
+    /// ピルの番号の書式のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
+    static let widgetPillNumberFormat = "widgetPillNumberFormat"
+    /// 何日目かの書式のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
+    static let widgetDayNumberFormat = "widgetDayNumberFormat"
+    /// 服用を終えたことを表す文言のキー。値は lib/native/widget.dart がアプリの表示言語で渡す
+    static let widgetAlreadyTakenLabel = "widgetAlreadyTakenLabel"
 }
 
 enum Plist {

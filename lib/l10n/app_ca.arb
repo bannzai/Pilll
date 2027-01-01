@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "He desactivat la renovació automàtica amb temps per no oblidar-me'n",
   "unsubscribeReasonFreeIsEnough": "Amb les funcions gratuïtes en tinc prou",
   "unsubscribeReasonTrouble": "L'aplicació era difícil d'utilitzar o no funcionava bé",
-  "unsubscribeSurveyGuidanceTrouble": "Si alguna cosa et resulta difícil de fer servir o no funciona bé, fes-nos-ho saber a través de «Contacta amb nosaltres»."
+  "unsubscribeSurveyGuidanceTrouble": "Si alguna cosa et resulta difícil de fer servir o no funciona bé, fes-nos-ho saber a través de «Contacta amb nosaltres».",
+  "homeWidgetGalleryDescription": "La píndola d’avui d’un cop d’ull"
 }

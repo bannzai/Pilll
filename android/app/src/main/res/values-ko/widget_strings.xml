@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->
+<resources>
+    <string name="app_widget_description">오늘 먹을 약을 한눈에</string>
+    <string name="widget_pill_number_format">{number}번</string>
+    <string name="widget_day_number_format">{number}일째</string>
+    <string name="widget_already_taken_label">복용 완료</string>
+    <string name="widget_day_number_sample">18일째</string>
+</resources>

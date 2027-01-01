@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Ngivale ukuvuselelwa okuzenzakalelayo kusenesikhathi ukuze ngingakhohlwa",
   "unsubscribeReasonFreeIsEnough": "Izici zamahhala zinganele",
   "unsubscribeReasonTrouble": "Uhlelo lokusebenza belunzima ukulusebenzisa noma lungasebenzi kahle",
-  "unsubscribeSurveyGuidanceTrouble": "Uma kukhona okunzima ukukusebenzisa noma okungasebenzi kahle, sicela usazise ngokuthi “Xhumana nathi”."
+  "unsubscribeSurveyGuidanceTrouble": "Uma kukhona okunzima ukukusebenzisa noma okungasebenzi kahle, sicela usazise ngokuthi “Xhumana nathi”.",
+  "homeWidgetGalleryDescription": "Iphilisi lanamuhla ngokubuka nje"
 }

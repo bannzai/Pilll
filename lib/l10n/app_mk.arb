@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Предвреме го исклучив автоматското обновување за да не заборавам",
   "unsubscribeReasonFreeIsEnough": "Бесплатните функции ми се доволни",
   "unsubscribeReasonTrouble": "Апликацијата беше тешка за користење или не работеше правилно",
-  "unsubscribeSurveyGuidanceTrouble": "Ако нешто е тешко за користење или не работи правилно, ве молиме известете нè преку „Контактирајте нè“."
+  "unsubscribeSurveyGuidanceTrouble": "Ако нешто е тешко за користење или не работи правилно, ве молиме известете нè преку „Контактирајте нè“.",
+  "homeWidgetGalleryDescription": "Денешната таблета на прв поглед"
 }

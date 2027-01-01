@@ -623,5 +623,6 @@
   "unsubscribeReasonStoppedAhead": "Automatické obnovení jsem vypnula předem, abych na to nezapomněla",
   "unsubscribeReasonFreeIsEnough": "Bezplatné funkce mi stačí",
   "unsubscribeReasonTrouble": "Aplikace se obtížně používala nebo nefungovala správně",
-  "unsubscribeSurveyGuidanceTrouble": "Pokud se vám něco špatně používá nebo nefunguje správně, dejte nám prosím vědět přes „Kontaktovat nás“."
+  "unsubscribeSurveyGuidanceTrouble": "Pokud se vám něco špatně používá nebo nefunguje správně, dejte nám prosím vědět přes „Kontaktovat nás“.",
+  "homeWidgetGalleryDescription": "Dnešní pilulka na první pohled"
 }

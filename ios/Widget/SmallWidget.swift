@@ -37,16 +37,23 @@ struct SmallWidget: WidgetView {
                 .cornerRadius(2)
 
               VStack(alignment: .leading, spacing: 2) {
-                Text(displayTodayPillNumber(todayPillNumber: todayPillNumber, appearanceMode: entry.settingPillSheetAppearanceMode))
+                Text(entry.displayTodayPillNumber(todayPillNumber: todayPillNumber))
                   .foregroundColor(.mainText)
                   .font(.system(size: 15))
                   .fontWeight(.semibold)
+                  .lineLimit(1)
+                  // 長い訳を 1 行に収めるため縮める。0.5 は約 8pt になり、読める下限として選んだ
+                  .minimumScaleFactor(0.5)
 
                 if alreadyTaken {
-                  Text("服用済み")
+                  Text(entry.alreadyTakenLabel)
                     .foregroundColor(.mainText)
                     .font(.system(size: 12))
                     .fontWeight(.medium)
+                    // 1 行に収まらない長い訳 (kk・ta 等) を「…」で切らずに出す
+                    .lineLimit(2)
+                    // 2 行にした訳を番号と合わせて高さ 40 に収めるため縮める。0.6 は約 7pt になり、読める下限として選んだ
+                    .minimumScaleFactor(0.6)
                 }
               }
             }
