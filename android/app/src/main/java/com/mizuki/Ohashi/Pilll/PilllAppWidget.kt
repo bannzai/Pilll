@@ -135,14 +135,15 @@ class PilllAppWidget : HomeWidgetProvider() {
     /**
      * 番号の書式 [format] の `{number}` を [todayPillNumber] に置き換えた文を返す。
      * 訳が長い言語と大きい文字の設定では、省略記号で番号まで消えるため、番号の欄の幅に収まらない時は番号だけを返す。
+     * 幅と文字の大きさは、TextView と同じ整数のピクセルに丸めて比べる。丸めないと、収まる文言も収まらないと判定する。
      */
     private fun displayTodayPillNumber(context: Context, format: String, todayPillNumber: Int): String {
         val text = format.replace("{number}", todayPillNumber.toString())
         return if (
             TextPaint().apply {
-                textSize = context.resources.getDimension(R.dimen.widget_today_pill_number_text_size)
+                textSize = context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_text_size).toFloat()
                 typeface = Typeface.DEFAULT_BOLD
-            }.measureText(text) <= context.resources.getDimension(R.dimen.widget_today_pill_number_width)
+            }.measureText(text) <= context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_width)
         ) {
             text
         } else {
