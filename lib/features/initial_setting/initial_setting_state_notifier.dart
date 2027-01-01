@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/batch.dart';
 import 'package:pilll/provider/database.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state.codegen.dart';
@@ -25,9 +25,8 @@ import 'package:riverpod/riverpod.dart';
 /// 初期設定の入力の状態。利用者の ID が変わった時は、入力を捨てて新しい利用者の接続で作り直す
 final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<InitialSettingStateNotifier, InitialSettingState>(
   (ref) {
-    // FirebaseAuth の userChanges は同じ利用者のトークンの更新でも通知を出し、そのたびに databaseProvider が作り直される
-    // (出典: firebase_auth 6.7.1 の FirebaseAuth.userChanges の文書コメント「signed-in, signed-out, different user & token refresh」)。
-    // 接続を持つ Provider を watch すると通知のたびに入力が消えるため、ID だけを watch して接続は read で受け取る
+    // エラー画面の再読み込み (refreshAppProvider) では、利用者が同じでも databaseProvider が作り直される。
+    // 接続を持つ Provider を watch すると再読み込みで入力が消えるため、ID だけを watch して接続は read で受け取る
     ref.watch(databaseProvider.select((database) => database.userIDOrNull));
     return InitialSettingStateNotifier(
       ref.read(endInitialSettingProvider),
@@ -43,9 +42,6 @@ final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<In
     );
   },
 );
-
-/// ログイン中の利用者を読む FirebaseAuth を提供する。テストでは Firebase を呼ばない Fake に差し替える
-final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
 
 /// ログインした利用者の通知が databaseProvider にまだ届いていないかを返す関数を提供する。
 /// 届くと入力の状態が作り直されて HUD が消える。同じ利用者での再ログインや、通知が先に届いた時は作り直されないため、HUD を出すと消えなくなる。

@@ -6,7 +6,7 @@ part of 'database.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$databaseHash() => r'28567367b7034c4ae52606373e30c94f89bacbd4';
+String _$databaseHash() => r'0710137542e74abdfb70c4e0cbc1b45fce33f7b5';
 
 /// See also [database].
 @ProviderFor(database)

@@ -23,6 +23,7 @@ import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/pill_sheet_modified_history.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
+import 'package:pilll/provider/root.dart';
 import 'package:pilll/provider/setting.dart';
 import 'package:pilll/provider/user.dart';
 import 'package:pilll/provider/yaz_flex_initial_setting_attribute.dart';
@@ -1899,7 +1900,7 @@ void main() {
 
   group("#initialSettingStateNotifierProvider", () {
     /// 1 回目の通知で userID の利用者がログイン済みになった ProviderContainer を返す。
-    /// 2 回目以降の通知は userChanges に流して再現する。databaseProvider は最初の通知が届くまで FirebaseAuth を直接読むため、1 回目の通知を届けてから返す
+    /// 2 回目以降の通知は userChanges に流して再現する
     Future<ProviderContainer> containerWithSignedInUser({
       required StreamController<firebase_auth.User?> userChanges,
       required String userID,
@@ -1907,6 +1908,11 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           firebaseUserStateProvider.overrideWith((ref) => userChanges.stream),
+          firebaseAuthProvider.overrideWithValue(
+            FakeFirebaseAuth(
+              fakeCurrentUser: FakeFirebaseAuthUser(fakeUID: userID),
+            ),
+          ),
           remoteConfigParameterProvider.overrideWithValue(
             RemoteConfigParameter(),
           ),
@@ -1928,7 +1934,7 @@ void main() {
       return container;
     }
 
-    test("ピルシートと今日飲む番号を選んだ後に同じ ID の利用者の通知がもう 1 回届いても、選んだ内容が残る", () async {
+    test("ピルシートと今日飲む番号を選んだ後に同じ ID の利用者の通知と再読み込みがあっても、選んだ内容が残る", () async {
       final userChanges = StreamController<firebase_auth.User?>();
       final container = await containerWithSignedInUser(
         userChanges: userChanges,
@@ -1941,10 +1947,14 @@ void main() {
       store.setTodayPillNumber(pageIndex: 0, pillNumberInPillSheet: 3);
       final databaseBeforeNotification = container.read(databaseProvider);
 
-      userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
+      final notifiedUser = FakeFirebaseAuthUser(fakeUID: 'user_1');
+      userChanges.add(notifiedUser);
+      await container.pump();
+      expect(container.read(firebaseUserStateProvider).value, same(notifiedUser));
+      container.invalidate(refreshAppProvider);
       await container.pump();
 
-      // 2 回目の通知が databaseProvider まで届いている
+      // 再読み込みで接続が作り直されている
       expect(
         container.read(databaseProvider),
         isNot(same(databaseBeforeNotification)),
