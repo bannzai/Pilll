@@ -430,6 +430,42 @@ void main() {
 
         expect(find.text('27-1番'), findsOneWidget);
       });
+
+      testWidgets(
+          '開始番号が 29 の cyclicSequential で 2 枚とも未服用の時は、2 枚目の服用記録の番号を省略せず「29-57日目」と表示される',
+          (tester) async {
+        /// 開始番号 29 の cyclicSequential 表示のグループを、2 枚の 28 錠 v1 ピルシート (指定した最終服用日) で作る
+        PillSheetGroup cyclicSequentialPillSheetGroup({
+          required DateTime? firstLastTakenDate,
+          required DateTime? nextLastTakenDate,
+        }) =>
+            pillSheetGroup(pillSheets: [
+              PillSheet.v1(
+                id: 'pill_sheet_id_1',
+                typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+                beginDate: DateTime(2020, 9, 1),
+                lastTakenDate: firstLastTakenDate,
+                createdAt: DateTime(2020, 9, 1),
+              ),
+              nextPillSheet(lastTakenDate: nextLastTakenDate),
+            ]).copyWith(
+              pillSheetAppearanceMode: PillSheetAppearanceMode.cyclicSequential,
+              displayNumberSetting:
+                  const PillSheetGroupDisplayNumberSetting(beginPillNumber: 29),
+            );
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: cyclicSequentialPillSheetGroup(
+              firstLastTakenDate: null, nextLastTakenDate: null),
+          afterPillSheetGroup: cyclicSequentialPillSheetGroup(
+              firstLastTakenDate: DateTime(2020, 9, 28),
+              nextLastTakenDate: DateTime(2020, 9, 29)),
+        );
+
+        expect(find.text('29-57日目'), findsOneWidget);
+      });
     });
   });
 }
