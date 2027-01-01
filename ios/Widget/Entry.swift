@@ -103,11 +103,12 @@ extension Entry {
       todayPillNumberBase = recordedPillSheetGroupTodayPillNumber
     }
 
-    guard let dateDay = calendar.dateComponents([.day], from: date).day,
-          let pillSheetValueLastUpdateDateTimeDay = calendar.dateComponents([.day], from: pillSheetValueLastUpdateDateTime).day else {
+    // 夏時間が0時に始まる地域 (America/Santiago など) では、その日の始まりが1時になり、startOfDay どうしの差は翌日までが0日になる。どの地域にもある正午どうしで数える
+    guard let pillSheetValueLastUpdateNoon = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: pillSheetValueLastUpdateDateTime),
+          let noon = calendar.date(bySettingHour: 12, minute: 0, second: 0, of: date),
+          let diff = calendar.dateComponents([.day], from: pillSheetValueLastUpdateNoon, to: noon).day else {
       return todayPillNumberBase
     }
-    let diff = dateDay - pillSheetValueLastUpdateDateTimeDay
     let todayPillNumber = todayPillNumberBase + max(0, diff)
 
     if let pillSheetEndDisplayPillNumber = pillSheetEndDisplayPillNumber, todayPillNumber > pillSheetEndDisplayPillNumber {

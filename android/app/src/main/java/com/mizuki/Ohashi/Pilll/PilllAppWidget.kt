@@ -13,12 +13,23 @@ import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
 import com.mizuki.Ohashi.Pilll.Const
-import org.threeten.bp.Instant
-import org.threeten.bp.LocalDate
-import org.threeten.bp.ZoneId
-import org.threeten.bp.format.DateTimeFormatter
 import java.lang.Integer.max
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import es.antonborri.home_widget.HomeWidgetProvider
+
+/**
+ * ウィジェットに出す今日 [today] のピルの番号を返す。
+ * アプリが [pillSheetValueLastUpdateDate] に渡した番号 [todayPillNumberBase] に、その日から経った日数を足す。端末の日付が戻された時は足さない。
+ * [pillSheetEndDisplayPillNumber] は利用者が決めた最後の番号で、決めていなければ 0。最後の番号を超えた後は、アプリが番号を渡し直すまで 1 を返す。
+ */
+internal fun todayPillNumber(todayPillNumberBase: Int, pillSheetValueLastUpdateDate: LocalDate, pillSheetEndDisplayPillNumber: Int, today: LocalDate): Int {
+    val todayPillNumber = todayPillNumberBase + max(0, ChronoUnit.DAYS.between(pillSheetValueLastUpdateDate, today).toInt())
+    return if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber
+}
 
 /**
  * Implementation of App Widget functionality.
@@ -88,10 +99,9 @@ class PilllAppWidget : HomeWidgetProvider() {
         var pillSheetValueLastUpdateDateEpochMilliSecond = sharedPreferences.getLong(Const.pillSheetValueLastUpdateDateTime, -1)
         Log.d("[DEBUG]", "pillSheetValueLastUpdateDateEpochMilliSecond: $pillSheetValueLastUpdateDateEpochMilliSecond")
         if (pillSheetValueLastUpdateDateEpochMilliSecond > 0) {
-            val pillSheetValueLastUpdateDate = Instant.ofEpochMilli(pillSheetValueLastUpdateDateEpochMilliSecond).atZone(ZoneId.systemDefault()).toLocalDate()
-            val settingPillSheetAppearanceMode =
-                sharedPreferences.getString(Const.settingPillSheetAppearanceMode, "number")
-            val todayPillNumberBase = if (settingPillSheetAppearanceMode == "sequential") {
+            // 値は lib/entity/pill_sheet_group.codegen.dart の PillSheetAppearanceMode の名前。sequential は cyclicSequential に変わる前の古い値
+            val isSequential = sharedPreferences.getString(Const.settingPillSheetAppearanceMode, null) in setOf("sequential", "cyclicSequential")
+            val todayPillNumberBase = if (isSequential) {
                 sharedPreferences.getInt(Const.pillSheetGroupTodayPillNumber, 0)
             } else {
                 sharedPreferences.getInt(Const.pillSheetTodayPillNumber, 0)
@@ -99,20 +109,21 @@ class PilllAppWidget : HomeWidgetProvider() {
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
             views.setTextViewText(R.id.widget_todayPillNumber, displayTodayPillNumber(context = context, format = dayNumberFormat, todayPillNumber = 1))
             if (todayPillNumberBase != 0) {
-                val diff = now.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth
-                val todayPillNumber = todayPillNumberBase + max(0, diff)
-                val pillSheetEndDisplayPillNumber = sharedPreferences.getInt(Const.pillSheetEndDisplayPillNumber, 0)
-                Log.d("[DEBUG]", "pillSheetEndDisplayPillNumber: $pillSheetEndDisplayPillNumber, todayPillNumber: $todayPillNumber")
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
                     displayTodayPillNumber(
                         context = context,
-                        format = if (settingPillSheetAppearanceMode == "sequential") {
+                        format = if (isSequential) {
                             dayNumberFormat
                         } else {
                             sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
                         },
-                        todayPillNumber = if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber,
+                        todayPillNumber = todayPillNumber(
+                            todayPillNumberBase = todayPillNumberBase,
+                            pillSheetValueLastUpdateDate = Instant.ofEpochMilli(pillSheetValueLastUpdateDateEpochMilliSecond).atZone(ZoneId.systemDefault()).toLocalDate(),
+                            pillSheetEndDisplayPillNumber = sharedPreferences.getInt(Const.pillSheetEndDisplayPillNumber, 0),
+                            today = now,
+                        ),
                     )
                 )
             }
