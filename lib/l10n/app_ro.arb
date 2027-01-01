@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Funcțiile gratuite îmi sunt suficiente",
   "unsubscribeReasonTrouble": "Aplicația era greu de folosit sau nu funcționa corect",
   "unsubscribeSurveyGuidanceTrouble": "Dacă ceva este greu de folosit sau nu funcționează bine, spune-ne prin „Contactează-ne”.",
-  "homeWidgetGalleryDescription": "Pilula de azi dintr-o privire"
+  "homeWidgetGalleryDescription": "Pilula de azi dintr-o privire",
+  "homeWidgetPillSheetNotFound": "Nicio folie cu pilule"
 }

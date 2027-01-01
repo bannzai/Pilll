@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Маған тегін мүмкіндіктер жеткілікті",
   "unsubscribeReasonTrouble": "Қолданбаны пайдалану қиын болды немесе ол дұрыс жұмыс істемеді",
   "unsubscribeSurveyGuidanceTrouble": "Бір нәрсені қолдану қиын болса немесе дұрыс жұмыс істемесе, «Бізбен байланысыңыз» бөлімі арқылы бізге хабарлаңыз.",
-  "homeWidgetGalleryDescription": "Бүгінгі таблетка бір қарағанда"
+  "homeWidgetGalleryDescription": "Бүгінгі таблетка бір қарағанда",
+  "homeWidgetPillSheetNotFound": "Таблетка блистері жоқ"
 }

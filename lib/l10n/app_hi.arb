@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "मुफ़्त सुविधाएँ मेरे लिए काफ़ी हैं",
   "unsubscribeReasonTrouble": "ऐप इस्तेमाल करने में कठिनाई थी या वह ठीक से काम नहीं कर रहा था",
   "unsubscribeSurveyGuidanceTrouble": "अगर कुछ इस्तेमाल करने में कठिनाई हो या ठीक से काम न कर रहा हो, तो कृपया ‘हमसे संपर्क करें’ के ज़रिए हमें बताएं।",
-  "homeWidgetGalleryDescription": "आज की गोली एक नज़र में"
+  "homeWidgetGalleryDescription": "आज की गोली एक नज़र में",
+  "homeWidgetPillSheetNotFound": "गोली की स्ट्रिप नहीं है"
 }

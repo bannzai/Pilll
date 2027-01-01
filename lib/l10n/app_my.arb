@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "အခမဲ့လုပ်ဆောင်ချက်တွေနဲ့တင် လုံလောက်ပါတယ်",
   "unsubscribeReasonTrouble": "အက်ပ်ကို အသုံးပြုရခက်ခဲတာ သို့မဟုတ် ကောင်းကောင်းအလုပ်မလုပ်တာ",
   "unsubscribeSurveyGuidanceTrouble": "အသုံးပြုရခက်ခဲတာ သို့မဟုတ် ကောင်းကောင်းအလုပ်မလုပ်တာရှိရင် «ကျွန်ုပ်တို့ကို ဆက်သွယ်ရန်» မှတစ်ဆင့် ကျွန်ုပ်တို့ကို အသိပေးပါ။",
-  "homeWidgetGalleryDescription": "ဒီနေ့သောက်ရမည့်ဆေးလုံးကို တစ်ချက်ကြည့်ရုံဖြင့်"
+  "homeWidgetGalleryDescription": "ဒီနေ့သောက်ရမည့်ဆေးလုံးကို တစ်ချက်ကြည့်ရုံဖြင့်",
+  "homeWidgetPillSheetNotFound": "ဆေးကတ် မရှိပါ"
 }

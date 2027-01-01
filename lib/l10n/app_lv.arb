@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Ar bezmaksas iespējām man pietiek",
   "unsubscribeReasonTrouble": "Lietotni bija grūti lietot vai tā nedarbojās pareizi",
   "unsubscribeSurveyGuidanceTrouble": "Ja kaut ko ir grūti lietot vai tas nedarbojas pareizi, lūdzu, ziņojiet mums sadaļā „Sazināties ar mums“.",
-  "homeWidgetGalleryDescription": "Šodienas tablete vienā acu uzmetienā"
+  "homeWidgetGalleryDescription": "Šodienas tablete vienā acu uzmetienā",
+  "homeWidgetPillSheetNotFound": "Nav tablešu plāksnītes"
 }

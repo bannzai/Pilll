@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "বিনামূল্যের সুবিধাগুলোই আমার জন্য যথেষ্ট",
   "unsubscribeReasonTrouble": "অ্যাপটি ব্যবহার করা কঠিন ছিল বা ঠিকমতো কাজ করছিল না",
   "unsubscribeSurveyGuidanceTrouble": "ব্যবহারে অসুবিধা বা কোনো সমস্যা হলে, অনুগ্রহ করে ‘আমাদের সঙ্গে যোগাযোগ করুন’ থেকে আমাদের জানান।",
-  "homeWidgetGalleryDescription": "আজকের পিল এক নজরে"
+  "homeWidgetGalleryDescription": "আজকের পিল এক নজরে",
+  "homeWidgetPillSheetNotFound": "পিলের পাতা নেই"
 }

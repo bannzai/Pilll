@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Sapat na po sa akin ang mga libreng tampok",
   "unsubscribeReasonTrouble": "Mahirap gamitin ang app o hindi ito gumagana nang maayos",
   "unsubscribeSurveyGuidanceTrouble": "Kung may mahirap gamitin o hindi gumagana nang maayos, ipaalam po sa amin sa pamamagitan ng “Makipag-ugnayan sa amin”.",
-  "homeWidgetGalleryDescription": "Pildoras ngayong araw sa isang tingin"
+  "homeWidgetGalleryDescription": "Pildoras ngayong araw sa isang tingin",
+  "homeWidgetPillSheetNotFound": "Walang pakete ng pildoras"
 }

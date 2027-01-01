@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Mae'r nodweddion am ddim yn ddigon i mi",
   "unsubscribeReasonTrouble": "Roedd yr ap yn anodd ei ddefnyddio neu nid oedd yn gweithio'n iawn",
   "unsubscribeSurveyGuidanceTrouble": "Os yw rhywbeth yn anodd ei ddefnyddio neu ddim yn gweithio’n iawn, rhowch wybod i ni drwy «Cysylltwch â ni».",
-  "homeWidgetGalleryDescription": "Pilsen heddiw ar gip"
+  "homeWidgetGalleryDescription": "Pilsen heddiw ar gip",
+  "homeWidgetPillSheetNotFound": "Dim pecyn pils"
 }

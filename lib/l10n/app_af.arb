@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Die gratis funksies is genoeg vir my",
   "unsubscribeReasonTrouble": "Die app was moeilik om te gebruik of het nie reg gewerk nie",
   "unsubscribeSurveyGuidanceTrouble": "Laat weet ons asseblief via Kontak ons as iets moeilik is om te gebruik of nie reg werk nie.",
-  "homeWidgetGalleryDescription": "Vandag se pil in een oogopslag"
+  "homeWidgetGalleryDescription": "Vandag se pil in een oogopslag",
+  "homeWidgetPillSheetNotFound": "Geen pilstrook nie"
 }

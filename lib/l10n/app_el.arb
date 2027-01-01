@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Οι δωρεάν λειτουργίες μου αρκούν",
   "unsubscribeReasonTrouble": "Η εφαρμογή ήταν δύσχρηστη ή δεν λειτουργούσε σωστά",
   "unsubscribeSurveyGuidanceTrouble": "Αν κάτι σας δυσκολεύει στη χρήση ή δεν λειτουργεί σωστά, ενημερώστε μας μέσω του «Επικοινωνήστε μαζί μας».",
-  "homeWidgetGalleryDescription": "Το σημερινό χάπι με μια ματιά"
+  "homeWidgetGalleryDescription": "Το σημερινό χάπι με μια ματιά",
+  "homeWidgetPillSheetNotFound": "Δεν υπάρχει καρτέλα χαπιών"
 }

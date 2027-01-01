@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Ücretsiz özellikler benim için yeterli",
   "unsubscribeReasonTrouble": "Uygulamayı kullanmak zordu veya uygulama düzgün çalışmıyordu",
   "unsubscribeSurveyGuidanceTrouble": "Kullanımı zor olan veya düzgün çalışmayan bir şey varsa lütfen “Bize ulaşın” üzerinden bize bildirin.",
-  "homeWidgetGalleryDescription": "Bugünkü hap bir bakışta"
+  "homeWidgetGalleryDescription": "Bugünkü hap bir bakışta",
+  "homeWidgetPillSheetNotFound": "Hap blisteri yok"
 }

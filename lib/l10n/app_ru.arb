@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Мне достаточно бесплатных функций",
   "unsubscribeReasonTrouble": "Приложением было неудобно пользоваться или оно работало некорректно",
   "unsubscribeSurveyGuidanceTrouble": "Если чем-то неудобно пользоваться или что-то работает неправильно, сообщите нам через раздел «Связаться с нами».",
-  "homeWidgetGalleryDescription": "Сегодняшняя таблетка с одного взгляда"
+  "homeWidgetGalleryDescription": "Сегодняшняя таблетка с одного взгляда",
+  "homeWidgetPillSheetNotFound": "Нет блистера с таблетками"
 }

@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "ነፃ ባህሪያት በቂ ናቸው",
   "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም",
   "unsubscribeSurveyGuidanceTrouble": "ለመጠቀም የሚያስቸግርዎት ነገር ወይም ችግር ካለ፣ በ«ያግኙን» በኩል ያሳውቁን።",
-  "homeWidgetGalleryDescription": "የዛሬው ክኒን በአንድ እይታ"
+  "homeWidgetGalleryDescription": "የዛሬው ክኒን በአንድ እይታ",
+  "homeWidgetPillSheetNotFound": "የክኒን ሉህ የለም"
 }

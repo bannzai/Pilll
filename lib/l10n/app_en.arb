@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "The free features are enough for me",
   "unsubscribeReasonTrouble": "The app was hard to use or didn’t work properly",
   "unsubscribeSurveyGuidanceTrouble": "If something is hard to use or isn’t working properly, please let us know through Contact us.",
-  "homeWidgetGalleryDescription": "Today’s pill at a glance"
+  "homeWidgetGalleryDescription": "Today’s pill at a glance",
+  "homeWidgetPillSheetNotFound": "No pill sheet"
 }

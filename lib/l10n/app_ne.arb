@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "निःशुल्क सुविधाहरू नै मेरा लागि पर्याप्त छन्",
   "unsubscribeReasonTrouble": "एप प्रयोग गर्न गाह्रो थियो वा राम्ररी काम गर्दैनथ्यो",
   "unsubscribeSurveyGuidanceTrouble": "कुनै कुरा प्रयोग गर्न गाह्रो भएमा वा राम्ररी काम नगरेमा, कृपया ‘हामीलाई सम्पर्क गर्नुहोस्’ मार्फत हामीलाई जानकारी दिनुहोस्।",
-  "homeWidgetGalleryDescription": "आजको चक्की एकै नजरमा"
+  "homeWidgetGalleryDescription": "आजको चक्की एकै नजरमा",
+  "homeWidgetPillSheetNotFound": "चक्कीको पत्ता छैन"
 }

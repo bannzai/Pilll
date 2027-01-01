@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "As funcións gratuítas chéganme",
   "unsubscribeReasonTrouble": "A aplicación era difícil de usar ou non funcionaba ben",
   "unsubscribeSurveyGuidanceTrouble": "Se algo che resulta difícil de usar ou non funciona ben, cóntanolo en «Contacta connosco».",
-  "homeWidgetGalleryDescription": "A pílula de hoxe dunha ollada"
+  "homeWidgetGalleryDescription": "A pílula de hoxe dunha ollada",
+  "homeWidgetPillSheetNotFound": "Non hai blíster de pílulas"
 }

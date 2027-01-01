@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Brezplačne funkcije mi zadostujejo",
   "unsubscribeReasonTrouble": "Aplikacijo je bilo težko uporabljati ali ni delovala pravilno",
   "unsubscribeSurveyGuidanceTrouble": "Če je kaj težko uporabljati ali ne deluje pravilno, nam to sporočite prek možnosti »Stopite v stik z nami«.",
-  "homeWidgetGalleryDescription": "Današnja tableta na prvi pogled"
+  "homeWidgetGalleryDescription": "Današnja tableta na prvi pogled",
+  "homeWidgetPillSheetNotFound": "Ni omota s tabletami"
 }

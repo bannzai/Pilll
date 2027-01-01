@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Tasuta funktsioonidest piisab mulle",
   "unsubscribeReasonTrouble": "Rakendust oli raske kasutada või see ei töötanud korralikult",
   "unsubscribeSurveyGuidanceTrouble": "Kui midagi on raske kasutada või see ei tööta korralikult, anna meile sellest teada jaotises „Võta meiega ühendust“.",
-  "homeWidgetGalleryDescription": "Tänane pill ühe pilguga"
+  "homeWidgetGalleryDescription": "Tänane pill ühe pilguga",
+  "homeWidgetPillSheetNotFound": "Pillilehte pole"
 }

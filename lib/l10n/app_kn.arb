@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "ಉಚಿತ ಸೌಲಭ್ಯಗಳೇ ನನಗೆ ಸಾಕು",
   "unsubscribeReasonTrouble": "ಆ್ಯಪ್ ಬಳಸಲು ಕಷ್ಟವಾಗುತ್ತಿತ್ತು ಅಥವಾ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡುತ್ತಿರಲಿಲ್ಲ",
   "unsubscribeSurveyGuidanceTrouble": "ಏನಾದರೂ ಬಳಸಲು ಕಷ್ಟವಾಗುತ್ತಿದ್ದರೆ ಅಥವಾ ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ದಯವಿಟ್ಟು ‘ನಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸಿ’ ಮೂಲಕ ನಮಗೆ ತಿಳಿಸಿ.",
-  "homeWidgetGalleryDescription": "ಇಂದಿನ ಮಾತ್ರೆ ಒಂದು ನೋಟದಲ್ಲಿ"
+  "homeWidgetGalleryDescription": "ಇಂದಿನ ಮಾತ್ರೆ ಒಂದು ನೋಟದಲ್ಲಿ",
+  "homeWidgetPillSheetNotFound": "ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಇಲ್ಲ"
 }

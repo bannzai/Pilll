@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Үнэгүй боломжууд надад хангалттай",
   "unsubscribeReasonTrouble": "Аппыг ашиглахад хүндрэлтэй байсан эсвэл зөв ажиллаагүй",
   "unsubscribeSurveyGuidanceTrouble": "Ямар нэг зүйлийг ашиглахад хүндрэлтэй эсвэл зөв ажиллахгүй байвал «Бидэнтэй холбогдох» хэсгээр бидэнд мэдэгдэнэ үү.",
-  "homeWidgetGalleryDescription": "Өнөөдрийн эм нэг харцаар"
+  "homeWidgetGalleryDescription": "Өнөөдрийн эм нэг харцаар",
+  "homeWidgetPillSheetNotFound": "Эмийн блистер алга"
 }

@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "De gratis funktioner er nok for mig",
   "unsubscribeReasonTrouble": "Appen var svær at bruge eller virkede ikke, som den skulle",
   "unsubscribeSurveyGuidanceTrouble": "Hvis noget er svært at bruge eller ikke virker, kan du fortælle os det via »Kontakt os«.",
-  "homeWidgetGalleryDescription": "Dagens p-pille med et blik"
+  "homeWidgetGalleryDescription": "Dagens p-pille med et blik",
+  "homeWidgetPillSheetNotFound": "Ingen p-pillepakke"
 }

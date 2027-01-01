@@ -624,5 +624,6 @@
   "unsubscribeReasonFreeIsEnough": "Veçoritë falas më mjaftojnë",
   "unsubscribeReasonTrouble": "Aplikacioni ishte i vështirë për t’u përdorur ose nuk punonte siç duhet",
   "unsubscribeSurveyGuidanceTrouble": "Nëse diçka është e vështirë për t’u përdorur ose nuk funksionon siç duhet, ju lutemi na njoftoni te «Na kontaktoni».",
-  "homeWidgetGalleryDescription": "Pilula e sotme me një shikim"
+  "homeWidgetGalleryDescription": "Pilula e sotme me një shikim",
+  "homeWidgetPillSheetNotFound": "Nuk ka blister me pilula"
 }
