@@ -1432,20 +1432,18 @@ void main() {
         final updatedPillSheetGroup = pillSheetGroup.copyWith(
           pillSheets: [previousPillSheet, lastPillSheet.copyWith(lastTakenDate: takenDate), nextPillSheet],
         );
+        final history = PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
+          isQuickRecord: false,
+          beforePillSheetGroup: pillSheetGroup,
+          afterPillSheetGroup: updatedPillSheetGroup,
+        );
         final batchFactory = MockBatchFactory();
         final batch = MockWriteBatch();
         when(batchFactory.batch()).thenReturn(batch);
         final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
         when(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).thenReturn(updatedPillSheetGroup);
         final batchSetPillSheetModifiedHistory = MockBatchSetPillSheetModifiedHistory();
-        when(batchSetPillSheetModifiedHistory(
-          batch,
-          PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
-            isQuickRecord: false,
-            beforePillSheetGroup: pillSheetGroup,
-            afterPillSheetGroup: updatedPillSheetGroup,
-          ),
-        )).thenReturn(null);
+        when(batchSetPillSheetModifiedHistory(batch, history)).thenReturn(null);
 
         final result = await TakePill(
           batchFactory: batchFactory,
@@ -1496,20 +1494,18 @@ void main() {
         final updatedPillSheetGroup = pillSheetGroup.copyWith(
           pillSheets: [previousPillSheet, nextPillSheet.copyWith(lastTakenDate: takenDate)],
         );
+        final history = PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
+          isQuickRecord: false,
+          beforePillSheetGroup: pillSheetGroup,
+          afterPillSheetGroup: updatedPillSheetGroup,
+        );
         final batchFactory = MockBatchFactory();
         final batch = MockWriteBatch();
         when(batchFactory.batch()).thenReturn(batch);
         final batchSetPillSheetGroup = MockBatchSetPillSheetGroup();
         when(batchSetPillSheetGroup(batch, updatedPillSheetGroup)).thenReturn(updatedPillSheetGroup);
         final batchSetPillSheetModifiedHistory = MockBatchSetPillSheetModifiedHistory();
-        when(batchSetPillSheetModifiedHistory(
-          batch,
-          PillSheetModifiedHistoryServiceActionFactory.createTakenPillAction(
-            isQuickRecord: false,
-            beforePillSheetGroup: pillSheetGroup,
-            afterPillSheetGroup: updatedPillSheetGroup,
-          ),
-        )).thenReturn(null);
+        when(batchSetPillSheetModifiedHistory(batch, history)).thenReturn(null);
 
         final result = await TakePill(
           batchFactory: batchFactory,
