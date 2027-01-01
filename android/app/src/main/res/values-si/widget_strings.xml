@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">අංක {number}</string>
     <string name="widget_day_number_format">{number} වන දිනය</string>
     <string name="widget_already_taken_label">පෙත්ත ගෙන ඇත</string>
+    <string name="widget_day_number_sample">18 වන දිනය</string>
 </resources>

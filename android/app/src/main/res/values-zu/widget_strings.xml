@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Inombolo {number}</string>
     <string name="widget_day_number_format">Usuku {number}</string>
     <string name="widget_already_taken_label">Iphilisi seliphuzwe</string>
+    <string name="widget_day_number_sample">Usuku 18</string>
 </resources>

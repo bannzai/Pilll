@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">ቁጥር {number}</string>
     <string name="widget_day_number_format">ቀን {number}</string>
     <string name="widget_already_taken_label">ክኒን ተወስዷል</string>
+    <string name="widget_day_number_sample">ቀን 18</string>
 </resources>

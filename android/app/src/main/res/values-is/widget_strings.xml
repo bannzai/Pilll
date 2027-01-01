@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Nr. {number}</string>
     <string name="widget_day_number_format">Dagur {number}</string>
     <string name="widget_already_taken_label">Pillan tekin</string>
+    <string name="widget_day_number_sample">Dagur 18</string>
 </resources>

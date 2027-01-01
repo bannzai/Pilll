@@ -26,7 +26,13 @@ ANDROID_NAMES = {
 }
 # Android のリソースのディレクトリは、ヘブライ語とインドネシア語を ISO 639-1 の旧コードで表す
 # (https://developer.android.com/reference/java/util/Locale の「Legacy language codes」)
-ANDROID_LEGACY_LANGUAGE_CODES = {"he": "iw", "id": "in"}
+# 文字体系の指定は BCP 47 の形 (b+) で表す
+ANDROID_LANGUAGE_QUALIFIERS = {"he": "iw", "id": "in", "zh-Hant": "b+zh+Hant"}
+
+# 追加画面の見本と、置いた直後のウィジェットに出す「何日目」の文言の、リソースの名前と番号
+ANDROID_DAY_NUMBER_SAMPLE_NAME = "widget_day_number_sample"
+# 18 は、訳を分ける前からレイアウトに直接書かれていた見本の番号。日本語の見本を前と同じ「18日目」に保つ
+ANDROID_DAY_NUMBER_SAMPLE = 18
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -43,6 +49,12 @@ def main() -> None:
         arb["@@locale"]: {key: arb[key].replace("{word}", "{number}") for key in ANDROID_NAMES}
         for arb in (json.loads(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "lib/l10n").glob("app_*.arb")))
     }
+
+    # 繁体字の端末は iOS でも Android でも zh の訳を使わず en に落ちる
+    # (Android: https://developer.android.com/guide/topics/resources/multilingual-support 。
+    # iOS: Foundation の Bundle.preferredLocalizations に zh-Hant-TW を渡した結果)。
+    # アプリは繁体字の端末にも zh の訳を出すため、同じ訳を繁体字の指定でも置く
+    translations["zh-Hant"] = translations["zh"]
 
     (ROOT / "ios/Widget/Localizable.xcstrings").write_text(
         json.dumps(
@@ -70,7 +82,7 @@ def main() -> None:
 
     for language, texts in translations.items():
         directory = ROOT / "android/app/src/main/res" / (
-            "values" if language == "en" else f"values-{ANDROID_LEGACY_LANGUAGE_CODES.get(language, language)}"
+            "values" if language == "en" else f"values-{ANDROID_LANGUAGE_QUALIFIERS.get(language, language)}"
         )
         directory.mkdir(exist_ok=True)
         (directory / "widget_strings.xml").write_text(
@@ -78,6 +90,7 @@ def main() -> None:
             "<!-- scripts/generate_widget_strings.py が lib/l10n の訳から書き出す。手で編集しない -->\n"
             "<resources>\n"
             + "".join(f'    <string name="{name}">{escape_android(texts[key])}</string>\n' for key, name in ANDROID_NAMES.items())
+            + f'    <string name="{ANDROID_DAY_NUMBER_SAMPLE_NAME}">{escape_android(texts["withDay"].replace("{number}", str(ANDROID_DAY_NUMBER_SAMPLE)))}</string>\n'
             + "</resources>\n",
             encoding="utf-8",
         )

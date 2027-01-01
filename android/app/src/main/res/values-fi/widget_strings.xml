@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Nro {number}</string>
     <string name="widget_day_number_format">{number}. päivä</string>
     <string name="widget_already_taken_label">Pilleri otettu</string>
+    <string name="widget_day_number_sample">18. päivä</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">{number}号</string>
     <string name="widget_day_number_format">第{number}天</string>
     <string name="widget_already_taken_label">已服药</string>
+    <string name="widget_day_number_sample">第18天</string>
 </resources>

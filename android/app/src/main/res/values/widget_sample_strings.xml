@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 追加画面の見本と、置いた直後のウィジェットに出す曜日。アプリに曜日の訳が無いため、日本語以外では空にする -->
+    <string name="widget_weekday_sample"></string>
+</resources>

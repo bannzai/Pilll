@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">№ {number}</string>
     <string name="widget_day_number_format">{number}-күн</string>
     <string name="widget_already_taken_label">Таблетка ичилди</string>
+    <string name="widget_day_number_sample">18-күн</string>
 </resources>

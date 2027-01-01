@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Бр. {number}</string>
     <string name="widget_day_number_format">Ден {number}</string>
     <string name="widget_already_taken_label">Земена</string>
+    <string name="widget_day_number_sample">Ден 18</string>
 </resources>

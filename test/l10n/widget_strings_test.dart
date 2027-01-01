@@ -29,38 +29,23 @@ void main() {
           'Android の widget_strings.xml が、全言語で arb の訳と一致し、言語の指定が無い values は en になる',
           () {
         expect(
-          {
-            for (final directory in Directory('android/app/src/main/res')
-                .listSync()
-                .whereType<Directory>())
-              if (File('${directory.path}/widget_strings.xml').existsSync())
-                directory.path.split('/').last:
-                    RegExp('<string name="$androidName">(.*)</string>')
-                        .firstMatch(File('${directory.path}/widget_strings.xml')
-                            .readAsStringSync())!
-                        .group(1)!
-                        .replaceAllMapped(
-                            RegExp(r'\\(.)'), (match) => match.group(1)!)
-                        .replaceAll('&lt;', '<')
-                        .replaceAll('&gt;', '>')
-                        .replaceAll('&amp;', '&'),
-          },
-          _arbTranslations(arbKey: arbKey).map(
-            (language, translation) => MapEntry(
-              switch (language) {
-                'en' => 'values',
-                // Android のリソースはヘブライ語とインドネシア語を旧コードで表す
-                'he' => 'values-iw',
-                'id' => 'values-in',
-                _ => 'values-$language',
-              },
-              translation,
-            ),
-          ),
+          _androidStrings(name: androidName),
+          _androidTranslations(_arbTranslations(arbKey: arbKey)),
         );
       });
     });
   }
+
+  group('#widget_day_number_sample', () {
+    test('Android の見本の文言が、全言語で 18 を入れた「何日目」の訳と一致する', () {
+      expect(
+        _androidStrings(name: 'widget_day_number_sample'),
+        _androidTranslations(_arbTranslations(arbKey: 'withDay')).map(
+            (directoryName, translation) => MapEntry(
+                directoryName, translation.replaceAll('{number}', '18'))),
+      );
+    });
+  });
 
   group('#escape_android', () {
     test('XML の記号と、Android の文字列リソースで特別な意味を持つ引用符とバックスラッシュをエスケープする', () {
@@ -114,15 +99,53 @@ void main() {
   });
 }
 
-/// arb の言語コードと、その言語の [arbKey] の訳の対応。番号の入る場所はネイティブ側が探す {number} にそろえる
+/// ネイティブの文言が持つ言語コードと、その言語の [arbKey] の訳の対応。番号の入る場所はネイティブ側が探す {number} にそろえる。
+/// 繁体字の中国語の端末は zh の文言を使わないため、zh の訳を zh-Hant にも対応させる
 Map<String, String> _arbTranslations({required String arbKey}) => {
       for (final file in Directory('lib/l10n')
           .listSync()
           .whereType<File>()
           .where((file) => file.path.endsWith('.arb')))
-        (jsonDecode(file.readAsStringSync()) as Map)['@@locale'] as String:
-            ((jsonDecode(file.readAsStringSync()) as Map)[arbKey] as String)
-                .replaceAll('{word}', '{number}'),
+        for (final language in switch ((jsonDecode(file.readAsStringSync())
+            as Map)['@@locale'] as String) {
+          'zh' => ['zh', 'zh-Hant'],
+          final language => [language],
+        })
+          language:
+              ((jsonDecode(file.readAsStringSync()) as Map)[arbKey] as String)
+                  .replaceAll('{word}', '{number}'),
+    };
+
+/// 言語コードごとの訳を、Android のリソースのディレクトリの名前ごとの訳に並べ替えて返す。
+Map<String, String> _androidTranslations(Map<String, String> translations) => {
+      for (final MapEntry(key: language, value: translation)
+          in translations.entries)
+        switch (language) {
+          'en' => 'values',
+          // Android のリソースはヘブライ語とインドネシア語を旧コードで表す
+          'he' => 'values-iw',
+          'id' => 'values-in',
+          'zh-Hant' => 'values-b+zh+Hant',
+          _ => 'values-$language',
+        }: translation,
+    };
+
+/// 各言語の widget_strings.xml にある [name] の文言を、ディレクトリの名前ごとに、エスケープを戻して返す。
+Map<String, String> _androidStrings({required String name}) => {
+      for (final directory in Directory('android/app/src/main/res')
+          .listSync()
+          .whereType<Directory>())
+        if (File('${directory.path}/widget_strings.xml').existsSync())
+          directory.path.split('/').last:
+              RegExp('<string name="$name">(.*)</string>')
+                  .firstMatch(File('${directory.path}/widget_strings.xml')
+                      .readAsStringSync())!
+                  .group(1)!
+                  .replaceAllMapped(
+                      RegExp(r'\\(.)'), (match) => match.group(1)!)
+                  .replaceAll('&lt;', '<')
+                  .replaceAll('&gt;', '>')
+                  .replaceAll('&amp;', '&'),
     };
 
 /// Android の values の XML ファイルが定義しているリソースの名前の一覧を返す。

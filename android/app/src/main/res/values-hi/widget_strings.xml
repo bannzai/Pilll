@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">गोली नंबर {number}</string>
     <string name="widget_day_number_format">{number}वाँ दिन</string>
     <string name="widget_already_taken_label">ली जा चुकी</string>
+    <string name="widget_day_number_sample">18वाँ दिन</string>
 </resources>

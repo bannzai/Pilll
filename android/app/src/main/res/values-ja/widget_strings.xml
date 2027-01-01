@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">{number}番</string>
     <string name="widget_day_number_format">{number}日目</string>
     <string name="widget_already_taken_label">服用済み</string>
+    <string name="widget_day_number_sample">18日目</string>
 </resources>

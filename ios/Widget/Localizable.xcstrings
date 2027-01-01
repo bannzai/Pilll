@@ -477,6 +477,12 @@
             "state" : "translated",
             "value" : "Iphilisi lanamuhla ngokubuka nje"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天要服用的药片，一眼就能看到"
+          }
         }
       }
     },
@@ -955,6 +961,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inombolo {number}"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{number}号"
           }
         }
       }
@@ -1435,6 +1447,12 @@
             "state" : "translated",
             "value" : "Usuku {number}"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第{number}天"
+          }
         }
       }
     },
@@ -1913,6 +1931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iphilisi seliphuzwe"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已服药"
           }
         }
       }

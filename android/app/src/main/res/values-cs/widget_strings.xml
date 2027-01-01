@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Č. {number}</string>
     <string name="widget_day_number_format">Den {number}</string>
     <string name="widget_already_taken_label">Tableta užita</string>
+    <string name="widget_day_number_sample">Den 18</string>
 </resources>

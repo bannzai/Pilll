@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">{number}. pilula</string>
     <string name="widget_day_number_format">{number}. eguna</string>
     <string name="widget_already_taken_label">Pilula hartuta</string>
+    <string name="widget_day_number_sample">18. eguna</string>
 </resources>

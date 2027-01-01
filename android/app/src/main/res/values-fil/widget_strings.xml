@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Blg. {number}</string>
     <string name="widget_day_number_format">Ika-{number} araw</string>
     <string name="widget_already_taken_label">Nainom na ang pildoras</string>
+    <string name="widget_day_number_sample">Ika-18 araw</string>
 </resources>

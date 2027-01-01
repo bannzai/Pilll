@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">Nambari {number}</string>
     <string name="widget_day_number_format">Siku ya {number}</string>
     <string name="widget_already_taken_label">Kidonge kimemezwa</string>
+    <string name="widget_day_number_sample">Siku ya 18</string>
 </resources>

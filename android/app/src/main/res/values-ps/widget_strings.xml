@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">شمېره {number}</string>
     <string name="widget_day_number_format">{number}مه ورځ</string>
     <string name="widget_already_taken_label">ګولۍ اخیستل شوې ده</string>
+    <string name="widget_day_number_sample">18مه ورځ</string>
 </resources>

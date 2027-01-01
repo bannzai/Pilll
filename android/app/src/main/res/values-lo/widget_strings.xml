@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">ເມັດທີ {number}</string>
     <string name="widget_day_number_format">ມື້ທີ {number}</string>
     <string name="widget_already_taken_label">ກິນຢາແລ້ວ</string>
+    <string name="widget_day_number_sample">ມື້ທີ 18</string>
 </resources>

@@ -5,4 +5,5 @@
     <string name="widget_pill_number_format">رقم {number}</string>
     <string name="widget_day_number_format">اليوم {number}</string>
     <string name="widget_already_taken_label">تم تناول الحبة</string>
+    <string name="widget_day_number_sample">اليوم 18</string>
 </resources>
