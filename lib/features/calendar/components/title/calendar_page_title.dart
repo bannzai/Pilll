@@ -23,15 +23,19 @@ class CalendarPageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isFirstPage = page.value <= 0;
+    final isLastPage = page.value >= pageCount - 1;
+    final disabledColorFilter = ColorFilter.mode(Theme.of(context).disabledColor, BlendMode.srcIn);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
           icon: SvgPicture.asset(
             'images/arrow_left.svg',
-            colorFilter: page.value <= 0 ? ColorFilter.mode(Theme.of(context).disabledColor, BlendMode.srcIn) : null,
+            colorFilter: isFirstPage ? disabledColorFilter : null,
           ),
-          onPressed: page.value <= 0
+          onPressed: isFirstPage
               ? null
               : () {
                   final previousMonthIndex = page.value - 1;
@@ -60,9 +64,9 @@ class CalendarPageTitle extends StatelessWidget {
         IconButton(
           icon: SvgPicture.asset(
             'images/arrow_right.svg',
-            colorFilter: page.value >= pageCount - 1 ? ColorFilter.mode(Theme.of(context).disabledColor, BlendMode.srcIn) : null,
+            colorFilter: isLastPage ? disabledColorFilter : null,
           ),
-          onPressed: page.value >= pageCount - 1
+          onPressed: isLastPage
               ? null
               : () {
                   final nextMonthIndex = page.value + 1;
