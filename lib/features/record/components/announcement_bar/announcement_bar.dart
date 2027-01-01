@@ -233,9 +233,10 @@ class AnnouncementBar extends HookConsumerWidget {
           );
         }
 
-        if (userBeginDate != null &&
+        final isInSpecialOfferingPeriod = userBeginDate != null &&
             daysBetween(userBeginDate, today()) >= remoteConfigParameter.specialOfferingUserCreationDateTimeOffset &&
-            !specialOfferingIsClosed.value) {
+            !specialOfferingIsClosed.value;
+        if (isInSpecialOfferingPeriod && ref.watch(isAnnualSpecialOfferingCheaperProvider)) {
           return SpecialOfferingAnnouncementBar(
             specialOfferingIsClosed: specialOfferingIsClosed,
           );
@@ -245,7 +246,7 @@ class AnnouncementBar extends HookConsumerWidget {
             daysBetween(userBeginDate, today()) >= remoteConfigParameter.specialOfferingUserCreationDateTimeOffsetSince &&
             daysBetween(userBeginDate, today()) <= remoteConfigParameter.specialOfferingUserCreationDateTimeOffsetUntil &&
             !specialOfferingIsClosed2.value;
-        if (isInSpecialOffering2Period && missedDays >= 1) {
+        if (isInSpecialOffering2Period && missedDays >= 1 && ref.watch(isMonthlySpecialOfferingCheaperProvider)) {
           return SpecialOfferingAnnouncementBar2(
             specialOfferingIsClosed2: specialOfferingIsClosed2,
             missedDays: missedDays,
@@ -259,6 +260,10 @@ class AnnouncementBar extends HookConsumerWidget {
           return null;
         }
         if (isInSpecialOffering2Period && _isWaitingFirstValue(historiesAsync)) {
+          return null;
+        }
+        if ((isInSpecialOfferingPeriod || (isInSpecialOffering2Period && missedDays >= 1)) &&
+            _isWaitingFirstValue(ref.watch(purchaseOfferingsProvider))) {
           return null;
         }
         // 買い切りを買っている時と購入状況を取得できなかった時は、買い切りオファーを出さない (shouldShowLifetimeOfferProvider) ため待たない

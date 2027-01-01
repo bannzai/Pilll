@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -48,6 +49,168 @@ void main() {
       await expectLater(
           purchaseWithStoreError(code: PurchasesErrorCode.storeProblemError),
           throwsA(anything));
+    });
+  });
+
+  /// [purchaseOfferings] をストアから取った商品として、[provider] が返す「特別価格の方が安いか」を読む
+  Future<bool> readCheaper({required ProviderListenable<bool> provider, required Offerings purchaseOfferings}) async {
+    final container = ProviderContainer(overrides: [purchaseOfferingsProvider.overrideWith((ref) => purchaseOfferings)]);
+    addTearDown(container.dispose);
+    await container.read(purchaseOfferingsProvider.future);
+    return container.read(provider);
+  }
+
+  group('#isAnnualSpecialOfferingCheaperProvider', () {
+    test('特別価格の年額が通常の年額より安ければ true', () async {
+      expect(
+        await readCheaper(
+          provider: isAnnualSpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: 29.99,
+            monthlySpecialPrice: 3.99,
+            monthlyPremiumPrice: 3.49,
+          ),
+        ),
+        isTrue,
+      );
+    });
+
+    test('特別価格の年額が通常の年額より高ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isAnnualSpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            annualSpecialPrice: 29.99,
+            annualPremiumPrice: 25.99,
+            monthlySpecialPrice: 3.49,
+            monthlyPremiumPrice: 3.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('特別価格の年額が通常の年額と同じなら false', () async {
+      expect(
+        await readCheaper(
+          provider: isAnnualSpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            annualSpecialPrice: 29.99,
+            annualPremiumPrice: 29.99,
+            monthlySpecialPrice: 3.49,
+            monthlyPremiumPrice: 3.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('特別価格の年額が無ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isAnnualSpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            annualSpecialPrice: null,
+            annualPremiumPrice: 29.99,
+            monthlySpecialPrice: 3.49,
+            monthlyPremiumPrice: 3.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('通常の年額が無ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isAnnualSpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: null,
+            monthlySpecialPrice: 3.49,
+            monthlyPremiumPrice: 3.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+  });
+
+  group('#isMonthlySpecialOfferingCheaperProvider', () {
+    test('特別価格の月額が通常の月額より安ければ true', () async {
+      expect(
+        await readCheaper(
+          provider: isMonthlySpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            monthlySpecialPrice: 3.98,
+            monthlyPremiumPrice: 3.99,
+            annualSpecialPrice: 29.99,
+            annualPremiumPrice: 25.99,
+          ),
+        ),
+        isTrue,
+      );
+    });
+
+    test('特別価格の月額が通常の月額より高ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isMonthlySpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            monthlySpecialPrice: 3.99,
+            monthlyPremiumPrice: 3.98,
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: 29.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('特別価格の月額が通常の月額と同じなら false', () async {
+      expect(
+        await readCheaper(
+          provider: isMonthlySpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            monthlySpecialPrice: 3.99,
+            monthlyPremiumPrice: 3.99,
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: 29.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('特別価格の月額が無ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isMonthlySpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            monthlySpecialPrice: null,
+            monthlyPremiumPrice: 3.99,
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: 29.99,
+          ),
+        ),
+        isFalse,
+      );
+    });
+
+    test('通常の月額が無ければ false', () async {
+      expect(
+        await readCheaper(
+          provider: isMonthlySpecialOfferingCheaperProvider,
+          purchaseOfferings: specialAndPremiumOfferings(
+            monthlySpecialPrice: 3.98,
+            monthlyPremiumPrice: null,
+            annualSpecialPrice: 25.99,
+            annualPremiumPrice: 29.99,
+          ),
+        ),
+        isFalse,
+      );
     });
   });
 

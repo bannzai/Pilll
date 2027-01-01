@@ -9,14 +9,14 @@ last_verified_at: 2026-10-08
 
 確認環境 (2026-10-05 と 2026-10-08 の記録): iPhone 16 Pro シミュレータ (iOS 27.0、ローカル sim-boot、`SIMSLIM_EXCEPT=store,health,icloud`) の dev ビルド (commit 75c754dd72 を Xcode 26.5 でビルド。`lib/features` は HEAD と同一)。
 
-本 feature の画面は、記録画面の特別オファーバーからしか開けず、バーの表示条件がアカウント作成日からの経過日数 (dev 環境の Remote Config の実測値: `specialOfferingUserCreationDateTimeOffset = 40000` 日、`specialOfferingUserCreationDateTimeOffsetSince / Until = 390 / 400` 日) に依存する。QA で使う新規の匿名アカウントでは条件を満たせないため、全項目をスキップとして記録している。前回リリース以降の変更 (`page.dart` / `page2.dart` の配色・文言の刷新) も同じ理由で画面では未確認。開発者オプションから開く導線を追加すれば確認できる (未実装)。
+本 feature の画面は、記録画面の特別オファーバーからしか開けず、バーの表示条件がアカウント作成日からの経過日数 (dev 環境の Remote Config の実測値: `specialOfferingUserCreationDateTimeOffset = 40000` 日、`specialOfferingUserCreationDateTimeOffsetSince / Until = 390 / 400` 日) と、ストアの特別価格が通常の価格より安いこと (`isAnnualSpecialOfferingCheaperProvider` / `isMonthlySpecialOfferingCheaperProvider`) に依存する。QA で使う新規の匿名アカウントでは条件を満たせないため、全項目をスキップとして記録している。前回リリース以降の変更 (`page.dart` / `page2.dart` の配色・文言の刷新) も同じ理由で画面では未確認。開発者オプションから開く導線を追加すれば確認できる (未実装)。
 
 ## 1. 表示・起動
 
 - [ ] **バー1からの起動 (年額オファー)**: 記録画面の特別オファーバー(`SpecialOfferingAnnouncementBar`)をタップすると、`SpecialOfferingPage` がドラッグ不可のモーダル(高さ90%)で表示される
-  - ⏭️ スキップ: `SpecialOfferingAnnouncementBar` の表示条件 (`lib/features/record/components/announcement_bar/announcement_bar.dart` の `_body`) は、非プレミアム・非トライアルで `daysBetween(userBeginDate, today) >= specialOfferingUserCreationDateTimeOffset` (dev 環境の実測値 40000 日) を満たす必要がある。`userBeginDate` は Firebase Auth のアカウント作成日時で不変のため、新規の匿名アカウントでは到達できない。トライアル解除直後は `discountEntitlementDeadlineDate` による割引期限バー (`DiscountPriceDeadline`) が優先表示されることを 2026-10-08 に確認した (record の「状態に応じた表示切替」)。開発者オプションに本画面を直接開く導線は無い
+  - ⏭️ スキップ: `SpecialOfferingAnnouncementBar` の表示条件 (`lib/features/record/components/announcement_bar/announcement_bar.dart` の `_body`) は、非プレミアム・非トライアルで `daysBetween(userBeginDate, today) >= specialOfferingUserCreationDateTimeOffset` (dev 環境の実測値 40000 日) と、特別価格の年額が通常の年額より安いことを満たす必要がある。`userBeginDate` は Firebase Auth のアカウント作成日時で不変のため、新規の匿名アカウントでは到達できない。トライアル解除直後は `discountEntitlementDeadlineDate` による割引期限バー (`DiscountPriceDeadline`) が優先表示されることを 2026-10-08 に確認した (record の「状態に応じた表示切替」)。開発者オプションに本画面を直接開く導線は無い
 - [ ] **バー2からの起動 (月額オファー)**: 別の特別オファーバー(`SpecialOfferingAnnouncementBar2`、未記録日数に応じた文言が出る方)をタップすると、`SpecialOfferingPage2` が同様にモーダル表示される
-  - ⏭️ スキップ: 表示条件が `specialOfferingUserCreationDateTimeOffsetSince` (390 日) 以上 `Until` (400 日) 以下かつ直近 30 日に未記録日が 1 日以上で、「バー1からの起動」と同じ理由で新規アカウントでは満たせない
+  - ⏭️ スキップ: 表示条件が `specialOfferingUserCreationDateTimeOffsetSince` (390 日) 以上 `Until` (400 日) 以下かつ直近 30 日に未記録日が 1 日以上、特別価格の月額が通常の月額より安いことで、「バー1からの起動」と同じ理由で新規アカウントでは満たせない
 - [ ] **スワイプ・外側タップでは閉じない**: `enableDrag: false` / `isDismissible: false` のため、シートを下にスワイプしたり背景をタップしても画面が閉じないことを確認する
   - ⏭️ スキップ: 画面自体を開けなかったため未実施
 
