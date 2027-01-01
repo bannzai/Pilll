@@ -3700,6 +3700,79 @@ void main() {
         expect(find.byType(SpecialOfferingAnnouncementBar2), findsOneWidget);
         expect(find.byType(AdMob), findsNothing);
       });
+
+      testWidgets('特別価格の年額が安くても、帯を閉じた後なら出さず、AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(const <PillSheetModifiedHistory>[]),
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            specialOfferingUserCreationDateTimeOffset: daysInSpecialOffering2Period,
+            initialSharedPreferencesValues: {BoolKey.specialOfferingIsClosed: true},
+            purchaseOfferings: Future.value(
+              specialAndPremiumOfferings(
+                annualSpecialPrice: 3600,
+                annualPremiumPrice: 4800,
+                monthlySpecialPrice: 480,
+                monthlyPremiumPrice: 600,
+              ),
+            ),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('特別価格の年額が安くても、対象になる日の前日なら出さず、AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(const <PillSheetModifiedHistory>[]),
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            specialOfferingUserCreationDateTimeOffset: daysInSpecialOffering2Period + 1,
+            purchaseOfferings: Future.value(
+              specialAndPremiumOfferings(
+                annualSpecialPrice: 3600,
+                annualPremiumPrice: 4800,
+                monthlySpecialPrice: 480,
+                monthlyPremiumPrice: 600,
+              ),
+            ),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('帯を閉じた後なら、ストアの商品の読み込みを待たずに AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(const <PillSheetModifiedHistory>[]),
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            specialOfferingUserCreationDateTimeOffset: daysInSpecialOffering2Period,
+            initialSharedPreferencesValues: {BoolKey.specialOfferingIsClosed: true},
+            purchaseOfferings: Completer<Offerings>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
     });
 
     group('#SpecialOfferingAnnouncementBar2', () {
@@ -3899,6 +3972,94 @@ void main() {
             pilllAds: Stream.value(null),
             pillSheetModifiedHistories: Stream.value(const <PillSheetModifiedHistory>[]),
             firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            purchaseOfferings: Completer<Offerings>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('飲み忘れがあり特別価格の月額が安くても、対象期間の前なら出さず、AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(missedOneDayHistories),
+            firebaseUserCreationDaysAgo: daysBeforeSpecialOffering2Period,
+            purchaseOfferings: Future.value(
+              specialAndPremiumOfferings(
+                annualSpecialPrice: 3600,
+                annualPremiumPrice: 4800,
+                monthlySpecialPrice: 480,
+                monthlyPremiumPrice: 600,
+              ),
+            ),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('飲み忘れがあり特別価格の月額が安くても、帯を閉じた後なら出さず、AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(missedOneDayHistories),
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            initialSharedPreferencesValues: {BoolKey.specialOfferingIsClosed2: true},
+            purchaseOfferings: Future.value(
+              specialAndPremiumOfferings(
+                annualSpecialPrice: 3600,
+                annualPremiumPrice: 4800,
+                monthlySpecialPrice: 480,
+                monthlyPremiumPrice: 600,
+              ),
+            ),
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('飲み忘れがあっても、対象期間の前なら、ストアの商品の読み込みを待たずに AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(missedOneDayHistories),
+            firebaseUserCreationDaysAgo: daysBeforeSpecialOffering2Period,
+            purchaseOfferings: Completer<Offerings>().future,
+          ),
+          contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
+        );
+        expect(find.byType(SpecialOfferingAnnouncementBar), findsNothing);
+        expect(find.byType(SpecialOfferingAnnouncementBar2), findsNothing);
+        expect(find.byType(AdMob), findsOneWidget);
+      });
+
+      testWidgets('飲み忘れがあっても、帯を閉じた後なら、ストアの商品の読み込みを待たずに AdMob を出す', (tester) async {
+        expect(
+          await pumpAnnouncementBar(
+            tester,
+            user: freeUser,
+            appIsReleased: Future.value(true),
+            pilllAds: Stream.value(null),
+            pillSheetModifiedHistories: Stream.value(missedOneDayHistories),
+            firebaseUserCreationDaysAgo: daysInSpecialOffering2Period,
+            initialSharedPreferencesValues: {BoolKey.specialOfferingIsClosed2: true},
             purchaseOfferings: Completer<Offerings>().future,
           ),
           contains('AdSize#getLargeAnchoredAdaptiveBannerAdSize'),
