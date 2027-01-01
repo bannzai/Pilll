@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Nr {number}</string>
     <string name="widget_day_number_format">{number}. päev</string>
     <string name="widget_already_taken_label">Pill võetud</string>
+    <string name="widget_pill_sheet_not_found_label">Pillileht puudub</string>
+    <string name="widget_premium_only_label">Ainult premium-kasutajatele</string>
     <string name="widget_day_number_sample">18. päev</string>
 </resources>

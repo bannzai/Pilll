@@ -625,6 +625,6 @@
   "unsubscribeReasonTrouble": "መተግበሪያውን መጠቀም አስቸጋሪ ነበር ወይም በትክክል አልሰራም",
   "unsubscribeSurveyGuidanceTrouble": "ለመጠቀም የሚያስቸግርዎት ነገር ወይም ችግር ካለ፣ በ«ያግኙን» በኩል ያሳውቁን።",
   "homeWidgetGalleryDescription": "የዛሬው ክኒን በአንድ እይታ",
-  "homeWidgetPillSheetNotFound": "የክኒን ሉህ የለም",
+  "homeWidgetPillSheetNotFound": "ክኒን ሉህ የለም",
   "homeWidgetPremiumOnly": "ለፕሪሚየም ተጠቃሚዎች ብቻ"
 }

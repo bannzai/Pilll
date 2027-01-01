@@ -57,7 +57,7 @@ void main() {
 
     // ネイティブ側は {number} を番号に置き換えて表示するため、全言語の書式に {number} がそのまま残ることを確かめる
     for (final locale in AppLocalizations.supportedLocales) {
-      test('表示言語が $locale の時は、その言語の番号の書式と服用済みの文言を渡す', () async {
+      test('表示言語が $locale の時は、その言語の番号の書式と、服用済み・シートが無い時・プレミアム会員だけの機能の文言を渡す', () async {
         TestWidgetsFlutterBinding.ensureInitialized();
         final homeWidgetCalls = <MethodCall>[];
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(homeWidgetChannel, (call) async {
@@ -83,6 +83,8 @@ void main() {
         expect(savedWidgetData['widgetPillNumberFormat'], contains('{number}'));
         expect(savedWidgetData['widgetDayNumberFormat'], contains('{number}'));
         expect(savedWidgetData['widgetAlreadyTakenLabel'], L.alreadyTaken);
+        expect(savedWidgetData['widgetPillSheetNotFoundLabel'], L.homeWidgetPillSheetNotFound);
+        expect(savedWidgetData['widgetPremiumOnlyLabel'], L.homeWidgetPremiumOnly);
       });
     }
   });

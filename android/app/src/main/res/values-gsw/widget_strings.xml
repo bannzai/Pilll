@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Nr. {number}</string>
     <string name="widget_day_number_format">Tag {number}</string>
     <string name="widget_already_taken_label">Pille gnoh</string>
+    <string name="widget_pill_sheet_not_found_label">Kei Pilleblister</string>
+    <string name="widget_premium_only_label">Nur für Premium-Nutzerinne</string>
     <string name="widget_day_number_sample">Tag 18</string>
 </resources>

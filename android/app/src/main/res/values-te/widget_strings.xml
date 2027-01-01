@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">మాత్ర సంఖ్య {number}</string>
     <string name="widget_day_number_format">{number}వ రోజు</string>
     <string name="widget_already_taken_label">మాత్ర తీసుకున్నారు</string>
+    <string name="widget_pill_sheet_not_found_label">మాత్రల స్ట్రిప్ లేదు</string>
+    <string name="widget_premium_only_label">ప్రీమియం వినియోగదారులకు మాత్రమే</string>
     <string name="widget_day_number_sample">18వ రోజు</string>
 </resources>

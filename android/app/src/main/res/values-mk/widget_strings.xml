@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Бр. {number}</string>
     <string name="widget_day_number_format">Ден {number}</string>
     <string name="widget_already_taken_label">Земена</string>
+    <string name="widget_pill_sheet_not_found_label">Нема блистер</string>
+    <string name="widget_premium_only_label">Само за премиум корисници</string>
     <string name="widget_day_number_sample">Ден 18</string>
 </resources>

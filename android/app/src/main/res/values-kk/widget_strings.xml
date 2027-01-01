@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">№ {number}</string>
     <string name="widget_day_number_format">{number}-күн</string>
     <string name="widget_already_taken_label">Таблетка қабылданды</string>
+    <string name="widget_pill_sheet_not_found_label">Таблетка блистері жоқ</string>
+    <string name="widget_premium_only_label">Тек премиум пайдаланушыларға</string>
     <string name="widget_day_number_sample">18-күн</string>
 </resources>

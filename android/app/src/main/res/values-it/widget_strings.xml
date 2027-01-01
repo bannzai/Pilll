@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">N. {number}</string>
     <string name="widget_day_number_format">Giorno {number}</string>
     <string name="widget_already_taken_label">Pillola assunta</string>
+    <string name="widget_pill_sheet_not_found_label">Nessun blister</string>
+    <string name="widget_premium_only_label">Solo per utenti Premium</string>
     <string name="widget_day_number_sample">Giorno 18</string>
 </resources>

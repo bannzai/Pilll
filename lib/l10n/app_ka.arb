@@ -625,6 +625,6 @@
   "unsubscribeReasonTrouble": "აპლიკაციის გამოყენება რთული იყო ან გამართულად არ მუშაობდა",
   "unsubscribeSurveyGuidanceTrouble": "თუ რაიმეს გამოყენება რთულია ან გამართულად არ მუშაობს, გთხოვთ, შეგვატყობინოთ „დაგვიკავშირდით“ განყოფილებიდან.",
   "homeWidgetGalleryDescription": "დღევანდელი აბი ერთი შეხედვით",
-  "homeWidgetPillSheetNotFound": "აბების ფირფიტა არ არის",
+  "homeWidgetPillSheetNotFound": "აბების ბლისტერი არ არის",
   "homeWidgetPremiumOnly": "მხოლოდ პრემიუმ მომხმარებლებისთვის"
 }

@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Nr. {number}</string>
     <string name="widget_day_number_format">{number}-oji diena</string>
     <string name="widget_already_taken_label">Tabletė išgerta</string>
+    <string name="widget_pill_sheet_not_found_label">Nėra tablečių plokštelės</string>
+    <string name="widget_premium_only_label">Tik Premium naudotojams</string>
     <string name="widget_day_number_sample">18-oji diena</string>
 </resources>

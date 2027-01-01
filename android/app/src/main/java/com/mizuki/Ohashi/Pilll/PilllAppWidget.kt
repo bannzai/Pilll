@@ -57,6 +57,8 @@ class PilllAppWidget : HomeWidgetProvider() {
                     /* flags = */ PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 )
                 setOnClickPendingIntent(R.id.widget_dummy_button, pendingIntent)
+                // 値が無い間は、レイアウトに書いた端末の言語の訳 (widget_strings.xml) のまま出す
+                sharedPreferences.getString(Const.widgetPremiumOnlyLabel, null)?.let { setTextViewText(R.id.widget_premium_only, it) }
             }
 
             appWidgetManager.updateAppWidget(appWidgetId, views)

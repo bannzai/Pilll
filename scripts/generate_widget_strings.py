@@ -23,6 +23,8 @@ ANDROID_NAMES = {
     "withNumber": "widget_pill_number_format",
     "withDay": "widget_day_number_format",
     "alreadyTaken": "widget_already_taken_label",
+    "homeWidgetPillSheetNotFound": "widget_pill_sheet_not_found_label",
+    "homeWidgetPremiumOnly": "widget_premium_only_label",
 }
 # Android のリソースのディレクトリは、ヘブライ語とインドネシア語を ISO 639-1 の旧コードで表す
 # (https://developer.android.com/reference/java/util/Locale の「Legacy language codes」)

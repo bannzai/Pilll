@@ -27,6 +27,10 @@ struct Entry: TimelineEntry {
   let dayNumberFormat: String
   /// 服用を終えたことを表す文言
   let alreadyTakenLabel: String
+  /// ピルシートが無いことを表す文言
+  let pillSheetNotFoundLabel: String
+  /// ウィジェットがプレミアム会員だけの機能であることを表す文言
+  let premiumOnlyLabel: String
 
   init(date: Date) {
     self.date = date
@@ -73,6 +77,8 @@ struct Entry: TimelineEntry {
     self.pillNumberFormat = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetPillNumberFormat) ?? NSLocalizedString("withNumber", comment: "")
     self.dayNumberFormat = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetDayNumberFormat) ?? NSLocalizedString("withDay", comment: "")
     self.alreadyTakenLabel = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetAlreadyTakenLabel) ?? NSLocalizedString("alreadyTaken", comment: "")
+    self.pillSheetNotFoundLabel = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetPillSheetNotFoundLabel) ?? NSLocalizedString("homeWidgetPillSheetNotFound", comment: "")
+    self.premiumOnlyLabel = UserDefaults(suiteName: Plist.appGroupKey)?.string(forKey: Const.widgetPremiumOnlyLabel) ?? NSLocalizedString("homeWidgetPremiumOnly", comment: "")
   }
 
 }

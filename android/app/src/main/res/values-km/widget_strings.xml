@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">លេខ {number}</string>
     <string name="widget_day_number_format">ថ្ងៃទី {number}</string>
     <string name="widget_already_taken_label">បានលេបថ្នាំគ្រាប់ហើយ</string>
+    <string name="widget_pill_sheet_not_found_label">មិនមានបន្ទះថ្នាំគ្រាប់</string>
+    <string name="widget_premium_only_label">សម្រាប់អ្នកប្រើប្រាស់ព្រីមៀមប៉ុណ្ណោះ</string>
     <string name="widget_day_number_sample">ថ្ងៃទី 18</string>
 </resources>

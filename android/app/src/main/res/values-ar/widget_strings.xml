@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">رقم {number}</string>
     <string name="widget_day_number_format">اليوم {number}</string>
     <string name="widget_already_taken_label">تم تناول الحبة</string>
+    <string name="widget_pill_sheet_not_found_label">لا يوجد شريط حبوب</string>
+    <string name="widget_premium_only_label">لمستخدمات بريميوم فقط</string>
     <string name="widget_day_number_sample">اليوم 18</string>
 </resources>

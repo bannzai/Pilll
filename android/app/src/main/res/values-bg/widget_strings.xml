@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">№ {number}</string>
     <string name="widget_day_number_format">Ден {number}</string>
     <string name="widget_already_taken_label">Хапчето е взето</string>
+    <string name="widget_pill_sheet_not_found_label">Няма блистер</string>
+    <string name="widget_premium_only_label">Само за потребители на премиум</string>
     <string name="widget_day_number_sample">Ден 18</string>
 </resources>

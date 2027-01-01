@@ -625,6 +625,6 @@
   "unsubscribeReasonTrouble": "Приложението беше трудно за използване или не работеше правилно",
   "unsubscribeSurveyGuidanceTrouble": "Ако нещо е неудобно за ползване или не работи правилно, можете да ни пишете чрез „Свържете се с нас“.",
   "homeWidgetGalleryDescription": "Днешното хапче с един поглед",
-  "homeWidgetPillSheetNotFound": "Няма блистер с хапчета",
+  "homeWidgetPillSheetNotFound": "Няма блистер",
   "homeWidgetPremiumOnly": "Само за потребители на премиум"
 }

@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">Nr. {number}</string>
     <string name="widget_day_number_format">Dag {number}</string>
     <string name="widget_already_taken_label">P-pillen er tatt</string>
+    <string name="widget_pill_sheet_not_found_label">Ingen pillebrett</string>
+    <string name="widget_premium_only_label">Kun for premiumbrukere</string>
     <string name="widget_day_number_sample">Dag 18</string>
 </resources>

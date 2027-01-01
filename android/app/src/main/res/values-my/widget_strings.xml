@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">နံပါတ် {number}</string>
     <string name="widget_day_number_format">{number} ရက်မြောက်နေ့</string>
     <string name="widget_already_taken_label">သောက်ပြီး</string>
+    <string name="widget_pill_sheet_not_found_label">ဆေးပြားကတ် မရှိပါ</string>
+    <string name="widget_premium_only_label">ပရီမီယံ အသုံးပြုသူများအတွက်သာ</string>
     <string name="widget_day_number_sample">18 ရက်မြောက်နေ့</string>
 </resources>

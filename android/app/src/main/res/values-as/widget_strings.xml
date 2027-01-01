@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">{number} নম্বৰ</string>
     <string name="widget_day_number_format">{number} নম্বৰ দিন</string>
     <string name="widget_already_taken_label">পিল খোৱা হৈছে</string>
+    <string name="widget_pill_sheet_not_found_label">পিলৰ ষ্ট্ৰিপ নাই</string>
+    <string name="widget_premium_only_label">কেৱল প্ৰিমিয়াম ব্যৱহাৰকাৰীৰ বাবে</string>
     <string name="widget_day_number_sample">18 নম্বৰ দিন</string>
 </resources>

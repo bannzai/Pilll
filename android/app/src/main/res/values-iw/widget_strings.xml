@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">מס׳ {number}</string>
     <string name="widget_day_number_format">יום {number}</string>
     <string name="widget_already_taken_label">הגלולה ניטלה</string>
+    <string name="widget_pill_sheet_not_found_label">אין חפיסת גלולות</string>
+    <string name="widget_premium_only_label">למשתמשות פרימיום בלבד</string>
     <string name="widget_day_number_sample">יום 18</string>
 </resources>

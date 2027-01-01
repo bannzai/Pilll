@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">നമ്പർ {number}</string>
     <string name="widget_day_number_format">{number}-ാം ദിവസം</string>
     <string name="widget_already_taken_label">ഗുളിക കഴിച്ചു</string>
+    <string name="widget_pill_sheet_not_found_label">ഗുളിക സ്ട്രിപ്പ് ഇല്ല</string>
+    <string name="widget_premium_only_label">പ്രീമിയം ഉപയോക്താക്കൾക്ക് മാത്രം</string>
     <string name="widget_day_number_sample">18-ാം ദിവസം</string>
 </resources>

@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">ಸಂ. {number}</string>
     <string name="widget_day_number_format">{number}ನೇ ದಿನ</string>
     <string name="widget_already_taken_label">ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಲಾಗಿದೆ</string>
+    <string name="widget_pill_sheet_not_found_label">ಮಾತ್ರೆಗಳ ಸ್ಟ್ರಿಪ್ ಇಲ್ಲ</string>
+    <string name="widget_premium_only_label">ಪ್ರೀಮಿಯಂ ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ</string>
     <string name="widget_day_number_sample">18ನೇ ದಿನ</string>
 </resources>

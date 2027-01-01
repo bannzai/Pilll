@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">गोली नंबर {number}</string>
     <string name="widget_day_number_format">{number}वाँ दिन</string>
     <string name="widget_already_taken_label">ली जा चुकी</string>
+    <string name="widget_pill_sheet_not_found_label">पिल स्ट्रिप नहीं है</string>
+    <string name="widget_premium_only_label">सिर्फ प्रीमियम सदस्यों के लिए</string>
     <string name="widget_day_number_sample">18वाँ दिन</string>
 </resources>

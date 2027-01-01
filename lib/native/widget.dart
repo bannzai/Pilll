@@ -36,6 +36,8 @@ Future<void> syncActivePillSheetValue({
       'widgetPillNumberFormat': L.withNumber('{number}'),
       'widgetDayNumberFormat': L.withDay('{number}'),
       'widgetAlreadyTakenLabel': L.alreadyTaken,
+      'widgetPillSheetNotFoundLabel': L.homeWidgetPillSheetNotFound,
+      'widgetPremiumOnlyLabel': L.homeWidgetPremiumOnly,
     };
     for (final element in map.entries) {
       // null はキーの削除になる (iOS は home_widget 0.10.0 以降が NSNull を削除として扱う https://github.com/ABausG/home_widget/pull/450 。Android は plugin が null を削除として扱う)

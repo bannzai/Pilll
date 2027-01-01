@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">ቁጥር {number}</string>
     <string name="widget_day_number_format">ቀን {number}</string>
     <string name="widget_already_taken_label">ክኒን ተወስዷል</string>
+    <string name="widget_pill_sheet_not_found_label">ክኒን ሉህ የለም</string>
+    <string name="widget_premium_only_label">ለፕሪሚየም ተጠቃሚዎች ብቻ</string>
     <string name="widget_day_number_sample">ቀን 18</string>
 </resources>

@@ -5,5 +5,7 @@
     <string name="widget_pill_number_format">ਗੋਲੀ ਨੰਬਰ {number}</string>
     <string name="widget_day_number_format">{number}ਵਾਂ ਦਿਨ</string>
     <string name="widget_already_taken_label">ਗੋਲੀ ਲੈ ਲਈ ਗਈ ਹੈ</string>
+    <string name="widget_pill_sheet_not_found_label">ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਨਹੀਂ ਹੈ</string>
+    <string name="widget_premium_only_label">ਸਿਰਫ਼ ਪ੍ਰੀਮੀਅਮ ਵਰਤੋਂਕਾਰਾਂ ਲਈ</string>
     <string name="widget_day_number_sample">18ਵਾਂ ਦਿਨ</string>
 </resources>

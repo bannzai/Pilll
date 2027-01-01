@@ -12,6 +12,8 @@ void main() {
     ('withNumber', 'widget_pill_number_format'),
     ('withDay', 'widget_day_number_format'),
     ('alreadyTaken', 'widget_already_taken_label'),
+    ('homeWidgetPillSheetNotFound', 'widget_pill_sheet_not_found_label'),
+    ('homeWidgetPremiumOnly', 'widget_premium_only_label'),
   ]) {
     group('#$arbKey', () {
       test('iOS のウィジェットの Localizable.xcstrings が、全言語で arb の訳と一致する', () {
@@ -74,6 +76,22 @@ void main() {
         );
       }
     });
+  });
+
+  group('#pilll_app_invalid_widget', () {
+    // 製品版のビルドは prod のレイアウトで main を上書きするため、片方だけ直すと製品版に日本語が残る
+    for (final flavor in ['main', 'prod']) {
+      test('$flavor のレイアウトは、文言を訳のリソースから出す', () {
+        expect(
+          RegExp('android:text="([^"]*)"')
+              .allMatches(File(
+                      'android/app/src/$flavor/res/layout/pilll_app_invalid_widget.xml')
+                  .readAsStringSync())
+              .map((match) => match.group(1)),
+          ['@string/widget_premium_only_label'],
+        );
+      });
+    }
   });
 
   group('#copySources', () {
