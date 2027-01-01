@@ -60,6 +60,18 @@ DarwinNotificationCategory iOSQuickRecordPillCategory() {
   );
 }
 
+/// 利用者に届ける通知を Android に登録する方法。「アラームとリマインダー」の許可があれば時刻どおりに出す alarmClock、無ければ遅れうるが許可の要らない inexactAllowWhileIdle。
+/// 許可が無いまま alarmClock で登録すると、プラグインは通知を登録せずに exact_alarms_not_permitted の例外を返す。
+/// iOS では使われない値なので、許可を確かめずに alarmClock を返す
+Future<AndroidScheduleMode> androidScheduleModeByExactAlarmPermission() async {
+  return switch (await FlutterLocalNotificationsPlugin()
+      .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+      ?.canScheduleExactNotifications()) {
+    false => AndroidScheduleMode.inexactAllowWhileIdle,
+    true || null => AndroidScheduleMode.alarmClock,
+  };
+}
+
 // NOTE: It can not be use Future.wait(processes) when register notification.
 class LocalNotificationService {
   final plugin = FlutterLocalNotificationsPlugin();
@@ -585,7 +597,7 @@ class RegisterReminderLocalNotification {
                       interruptionLevel: setting.useCriticalAlert ? InterruptionLevel.critical : InterruptionLevel.active,
                     ),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.alarmClock,
+                  androidScheduleMode: await androidScheduleModeByExactAlarmPermission(),
                 );
 
                 analytics.debug(
@@ -669,7 +681,7 @@ class RegisterReminderLocalNotification {
                       interruptionLevel: setting.useCriticalAlert ? InterruptionLevel.critical : InterruptionLevel.active,
                     ),
                   ),
-                  androidScheduleMode: AndroidScheduleMode.alarmClock,
+                  androidScheduleMode: await androidScheduleModeByExactAlarmPermission(),
                 );
 
                 analytics.debug(
@@ -838,7 +850,7 @@ extension ScheduleLocalNotificationService on LocalNotificationService {
             interruptionLevel: InterruptionLevel.active,
           ),
         ),
-        androidScheduleMode: AndroidScheduleMode.alarmClock,
+        androidScheduleMode: await androidScheduleModeByExactAlarmPermission(),
       );
     }
   }
@@ -914,7 +926,7 @@ class NewPillSheetNotification {
               interruptionLevel: setting.useCriticalAlert ? InterruptionLevel.critical : InterruptionLevel.active,
             ),
           ),
-          androidScheduleMode: AndroidScheduleMode.alarmClock,
+          androidScheduleMode: await androidScheduleModeByExactAlarmPermission(),
         );
       } catch (e, st) {
         // NOTE: エラーが発生しても他の通知のスケジュールを続ける
