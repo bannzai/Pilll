@@ -73,7 +73,7 @@
                     android:ems="10"
                     android:text="18"
                     android:textSize="@dimen/widget_today_pill_number_text_size"
-                    android:textFontWeight="600"
+                    android:textFontWeight="@integer/widget_today_pill_number_font_weight"
                     android:background="@android:color/transparent"
                     android:maxLines="1"
                     android:ellipsize="end"

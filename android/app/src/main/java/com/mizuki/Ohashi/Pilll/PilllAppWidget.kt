@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Typeface
+import android.os.Build
 import android.text.TextPaint
 import android.util.Log
 import android.view.View
@@ -135,14 +136,17 @@ class PilllAppWidget : HomeWidgetProvider() {
     /**
      * 番号の書式 [format] の `{number}` を [todayPillNumber] に置き換えた文を返す。
      * 訳が長い言語と大きい文字の設定では、省略記号で番号まで消えるため、番号の欄の幅に収まらない時は番号だけを返す。
-     * 幅と文字の大きさは、TextView と同じ整数のピクセルに丸めて比べる。丸めないと、収まる文言も収まらないと判定する。
+     * 幅・文字の大きさ・太さは、TextView が描く値 (大きさは整数のピクセルに丸めた値) に揃えて比べる。揃えないと、収まる文言も収まらないと判定する。
      */
     private fun displayTodayPillNumber(context: Context, format: String, todayPillNumber: Int): String {
         val text = format.replace("{number}", todayPillNumber.toString())
         return if (
             TextPaint().apply {
                 textSize = context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_text_size).toFloat()
-                typeface = Typeface.DEFAULT_BOLD
+                // textFontWeight は API 28 で足された属性で、それより前の OS では TextView が標準の太さで描く
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    typeface = Typeface.create(Typeface.DEFAULT, context.resources.getInteger(R.integer.widget_today_pill_number_font_weight), false)
+                }
             }.measureText(text) <= context.resources.getDimensionPixelSize(R.dimen.widget_today_pill_number_width)
         ) {
             text
