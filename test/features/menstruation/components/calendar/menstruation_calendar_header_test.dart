@@ -128,4 +128,40 @@ void main() {
       });
     }
   });
+  group("PageView", () {
+    for (final firstWeekday in [Weekday.Sunday, Weekday.Monday]) {
+      // 2020-09-13 の前後 90 日は 2020-06-15 (月曜日) から 2020-12-12 (土曜日)。週の左端から右端までそろえると、
+      // 日曜日始まりは 2020-06-14 から 2020-12-12、月曜日始まりは 2020-06-15 から 2020-12-13 で、どちらも 26 週になる
+      testWidgets('週の始まりが $firstWeekday で今日が 2020-09-13 の時、ページの数は 26 で、最後のページに最後の週の日付が並ぶ', (WidgetTester tester) async {
+        final mockTodayRepository = MockTodayService();
+        todayRepository = mockTodayRepository;
+        when(mockTodayRepository.now()).thenReturn(DateTime.parse("2020-09-13"));
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [firstWeekdayProvider.overrideWithValue(firstWeekday)],
+            child: MaterialApp(
+              home: Material(
+                child: MenstruationCalendarHeader(
+                  calendarMenstruationBandModels: const [],
+                  calendarScheduledMenstruationBandModels: const [],
+                  calendarNextPillSheetBandModels: const [],
+                  diaries: const [],
+                  schedules: const [],
+                  pageController: PageController(initialPage: 25),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(tester.widget<PageView>(find.byType(PageView)).childrenDelegate.estimatedChildCount, 26);
+        expect(
+          tester.widgetList<CalendarDayTile>(find.byType(CalendarDayTile)).map((calendarDayTile) => calendarDayTile.date).toList(),
+          List.generate(7, (index) => DateTime(2020, 12, (firstWeekday == Weekday.Monday ? 7 : 6) + index)),
+        );
+      });
+    }
+  });
 }

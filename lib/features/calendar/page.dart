@@ -150,6 +150,7 @@ class _CalendarPageBody extends StatelessWidget {
               displayedMonth: displayedMonth,
               page: page,
               pageController: pageController,
+              pageCount: _calendarDataSourceLength,
             ),
             centerTitle: true,
             elevation: 0,

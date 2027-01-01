@@ -65,6 +65,7 @@ class MenstruationCalendarHeader extends HookConsumerWidget {
                 controller: pageController,
                 physics: const PageScrollPhysics(),
                 scrollDirection: Axis.horizontal,
+                itemCount: weekCalendarDataSource.length,
                 itemBuilder: (context, index) {
                   final days = weekCalendarDataSource[index];
                   return SizedBox(
