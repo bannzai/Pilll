@@ -27,7 +27,10 @@ class CalendarPageTitle extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         IconButton(
-          icon: SvgPicture.asset('images/arrow_left.svg'),
+          icon: SvgPicture.asset(
+            'images/arrow_left.svg',
+            colorFilter: page.value <= 0 ? ColorFilter.mode(Theme.of(context).disabledColor, BlendMode.srcIn) : null,
+          ),
           onPressed: page.value <= 0
               ? null
               : () {
@@ -55,7 +58,10 @@ class CalendarPageTitle extends StatelessWidget {
           ),
         ),
         IconButton(
-          icon: SvgPicture.asset('images/arrow_right.svg'),
+          icon: SvgPicture.asset(
+            'images/arrow_right.svg',
+            colorFilter: page.value >= pageCount - 1 ? ColorFilter.mode(Theme.of(context).disabledColor, BlendMode.srcIn) : null,
+          ),
           onPressed: page.value >= pageCount - 1
               ? null
               : () {
