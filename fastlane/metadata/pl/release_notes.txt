@@ -1,4 +1,7 @@
-• Przy zmianie okresu wstrzymania przyjmowania możesz teraz przed zapisaniem zobaczyć, jak zmieni się numer dzisiejszej tabletki
-• Naprawiliśmy błąd, przez który treści nakładały się na siebie na niektórych urządzeniach
+• Możesz teraz zablokować aplikację. Po włączeniu tej opcji w Ustawieniach przy otwieraniu trzeba będzie potwierdzić tożsamość, np. przez Face ID lub kod
+• Naprawiliśmy błąd, przez który wybrany blister lub numer tabletki mógł zniknąć podczas początkowej konfiguracji
+• Naprawiliśmy błąd, przez który po ponownej instalacji aplikacji czasami nie przychodziły przypomnienia o tabletce
+• Naprawiliśmy błąd, przez który okresy wstrzymania przyjmowania i numery tabletek czasami wyświetlały się nieprawidłowo
+• Naprawiliśmy błędy, przez które w innych językach część tekstów pozostawała po japońsku lub nie mieściła się na ekranie
 
 Jeśli masz inne prośby lub uwagi, skontaktuj się z nami przez formularz kontaktowy w Ustawieniach.

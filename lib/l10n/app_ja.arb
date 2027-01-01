@@ -2999,6 +2999,66 @@
   "@changePillNumberRemovesPauseDialogConfirm": {
     "description": "今日飲むピル番号の変更ページの確認ダイアログで、服用お休みを消してピル番号を変更するボタンの文言です。"
   },
+  "purchaseCancelSurveyTitle": "購入をやめた理由を教えてください",
+  "@purchaseCancelSurveyTitle": {
+    "description": "プレミアムプランの購入の確認画面で取り消した人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
+  },
+  "unsubscribeSurveyTitle": "自動更新を停止した理由を教えてください",
+  "@unsubscribeSurveyTitle": {
+    "description": "プレミアムプランの自動更新を止めて、まだ期限が残っている人に出す、理由を選ぶ画面の見出しです。責める言い方にせず、短く尋ねます。"
+  },
+  "unsubscribeReasonUseLess": "アプリを使う機会が減った",
+  "@unsubscribeReasonUseLess": {
+    "description": "自動更新を止めた理由の選択肢です。アプリ自体を使うことが減ったことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeSurveyGuidanceGeneral": "プレミアムを続けると、通知からの服用記録やピルシートの自動追加を引き続き使えます。",
+  "@unsubscribeSurveyGuidanceGeneral": {
+    "description": "自動更新を止めた理由を選んだ後に出す、プレミアムを続けると使える機能の説明です。不安をあおらず、事実だけを伝えます。"
+  },
+  "unsubscribeSurveyGuidanceFreeIsEnough": "クイックレコードを使うと、アプリを開かずに通知から服用を記録できます。",
+  "@unsubscribeSurveyGuidanceFreeIsEnough": {
+    "description": "自動更新を止めた理由に「無料の機能で足りている」を選んだ人に出す、機能の説明です。クイックレコードは quickRecord と同じ訳語にします。"
+  },
+  "unsubscribeSurveyOpenManagement": "定期購入の管理画面を開く",
+  "@unsubscribeSurveyOpenManagement": {
+    "description": "App Store か Google Play の定期購入の管理画面を開くボタンのラベルです。原文と同程度の長さの短い語句にします。"
+  },
+  "purchaseCancelReasonUnclear": "何が使えるようになるか、よくわからなかった",
+  "@purchaseCancelReasonUnclear": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。プレミアムプランを買うと何の機能が使えるようになるかが、わからなかったことを表します。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonBrowsing": "内容を見たかっただけ・間違えて押した",
+  "@purchaseCancelReasonBrowsing": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。買うつもりは無く、内容を見るために押したか、誤って押したことを表します。2 つをまとめた 1 つの選択肢です。句点・ピリオドを付けません。"
+  },
+  "purchaseCancelReasonRenewal": "自動更新や解約のしかたが不安だった",
+  "@purchaseCancelReasonRenewal": {
+    "description": "購入の確認画面で取り消した理由の選択肢です。月額・年額プランが自動で更新されることや、解約する方法に不安があったことを表します。句点・ピリオドを付けません。"
+  },
+  "surveyReasonPrice": "使える機能に対して価格が高い",
+  "@surveyReasonPrice": {
+    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢に使います。プレミアムで使える機能と比べて価格が高いと感じたことを表します。句点・ピリオドを付けません。"
+  },
+  "surveyReasonNone": "この中にはない",
+  "@surveyReasonNone": {
+    "description": "プレミアムプランの購入を取り消した理由と、自動更新を止めた理由の、両方の選択肢の最後に置きます。ほかの選択肢のどれも自分の理由に当てはまらないことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonStoppedAhead": "更新を忘れないように、先に止めておいた",
+  "@unsubscribeReasonStoppedAhead": {
+    "description": "自動更新を止めた理由の選択肢です。続けるかどうかはまだ決めていないが、自動で更新されて料金がかかるのを避けるため、早めに自動更新を止めたことを表します。更新を続けたいという意味ではありません。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonFreeIsEnough": "無料の機能で足りている",
+  "@unsubscribeReasonFreeIsEnough": {
+    "description": "自動更新を止めた理由の選択肢です。プレミアムの機能を使わなくても、無料の機能だけで十分なことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeReasonTrouble": "使いにくい所や不具合があった",
+  "@unsubscribeReasonTrouble": {
+    "description": "自動更新を止めた理由の選択肢です。アプリに使いにくい所や、正しく動かない所があったことを表します。句点・ピリオドを付けません。"
+  },
+  "unsubscribeSurveyGuidanceTrouble": "使いにくい所や不具合を、お問い合わせからお知らせください。",
+  "@unsubscribeSurveyGuidanceTrouble": {
+    "description": "自動更新を止めた理由に「使いにくい所や不具合があった」を選んだ人に出す案内です。この下にお問い合わせの画面を開くボタン (contactUs) を表示します。お問い合わせは contactUs と同じ訳語にします。"
+  },
   "homeWidgetGalleryDescription": "今日飲むピルが一目でわかる",
   "@homeWidgetGalleryDescription": {
     "description": "ホーム画面にウィジェットを追加する OS の画面 (iPhone のウィジェットギャラリー・Android のウィジェットの一覧) に出る、Pilll のウィジェットの短い見出しです。ウィジェットには今日飲むピルの番号と、服用済みかどうかが出ます。1 行に収まる短い句にし、命令文にしません。Dart のコードからは使わず、scripts/generate_widget_strings.py がこの訳を iOS と Android のネイティブの文言に書き出します。"

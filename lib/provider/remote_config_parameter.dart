@@ -78,6 +78,14 @@ RemoteConfigParameter remoteConfigParameter(RemoteConfigParameterRef ref) {
       RemoteConfigKeys.onboardingPaywallVariant,
       RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
     ),
+    purchaseCancelSurveyEnabled: remoteConfig.getBoolOrDefault(
+      RemoteConfigKeys.purchaseCancelSurveyEnabled,
+      RemoteConfigParameterDefaultValues.purchaseCancelSurveyEnabled,
+    ),
+    unsubscribeSurveyEnabled: remoteConfig.getBoolOrDefault(
+      RemoteConfigKeys.unsubscribeSurveyEnabled,
+      RemoteConfigParameterDefaultValues.unsubscribeSurveyEnabled,
+    ),
   );
 }
 

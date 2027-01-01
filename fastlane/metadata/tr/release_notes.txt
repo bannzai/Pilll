@@ -1,4 +1,7 @@
-• Ara verme dönemini değiştirirken, bugünkü hap numarasının nasıl değişeceğini artık kaydetmeden önce görebilirsiniz
-• Bazı cihazlarda içeriğin üst üste binmesine neden olan sorun düzeltildi
+• Artık uygulamayı kilitleyebilirsiniz. Ayarlar'dan açtığınızda, uygulama açılırken Face ID veya parola gibi bir yöntemle kimlik doğrulaması istenir
+• İlk kurulum sırasında seçilen blisterin veya hap numarasının kaybolabilmesine neden olan sorun düzeltildi
+• Uygulama yeniden yüklendikten sonra hap alma hatırlatmalarının bazen gelmemesine neden olan sorun düzeltildi
+• Ara verme dönemlerinin ve hap numaralarının bazen doğru gösterilmemesine neden olan sorun düzeltildi
+• Diğer dillerde bazı metinlerin Japonca kalmasına veya ekrana sığmamasına neden olan sorunlar düzeltildi
 
 Başka istek veya görüşleriniz varsa, lütfen Ayarlar ekranındaki "İletişim Formu" üzerinden bizimle iletişime geçin.

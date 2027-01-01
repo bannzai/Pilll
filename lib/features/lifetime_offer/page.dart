@@ -16,6 +16,7 @@ import 'package:pilll/features/premium_introduction/components/premium_introduct
 import 'package:pilll/features/premium_introduction/paywall_source.dart';
 import 'package:pilll/utils/analytics.dart';
 import 'package:pilll/components/app_store/app_store_review_cards.dart';
+import 'package:pilll/features/purchase_cancel_survey/purchase_cancel_survey_sheet.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:pilll/provider/root.dart';
 import 'package:pilll/provider/user.dart';
@@ -281,6 +282,8 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                                         },
                                       );
                                     }
+                                  } else if (context.mounted) {
+                                    showPurchaseCancelSurveySheet(context, ref, cancelledPackage: offerPackage, source: source);
                                   }
                                 } catch (error) {
                                   debugPrint('caused purchase error for $error');
@@ -288,7 +291,7 @@ class LifetimeOfferPageBody extends HookConsumerWidget {
                                     showErrorAlert(context, error);
                                   }
                                 } finally {
-                                  isLoading.value = false;
+                                  if (context.mounted) isLoading.value = false;
                                 }
                               },
                       ),

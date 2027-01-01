@@ -61,6 +61,12 @@ abstract class RemoteConfigKeys {
 
   /// オンボーディング内 Paywall 表示の A/B バリアント識別子キー
   static const onboardingPaywallVariant = 'onboardingPaywallVariant';
+
+  /// 購入を取り消した人に理由を聞く画面を出すかどうかのキー
+  static const purchaseCancelSurveyEnabled = 'purchaseCancelSurveyEnabled';
+
+  /// 自動更新を止めた人に理由を聞く画面を出すかどうかのキー
+  static const unsubscribeSurveyEnabled = 'unsubscribeSurveyEnabled';
 }
 
 /// Remote Configパラメータのデフォルト値定義
@@ -124,6 +130,12 @@ abstract class RemoteConfigParameterDefaultValues {
 
   /// オンボーディング内 Paywall のバリアント（空文字 = 実験未参加。割当イベントも送らず現行フローのまま）
   static const onboardingPaywallVariant = '';
+
+  /// 購入を取り消した人に理由を聞く画面を出すかどうか。Remote Config に値が無い間も出すため true
+  static const purchaseCancelSurveyEnabled = true;
+
+  /// 自動更新を止めた人に理由を聞く画面を出すかどうか。Remote Config に値が無い間も出すため true
+  static const unsubscribeSurveyEnabled = true;
 }
 
 // [RemoteConfigDefaultValues] でgrepした場所に全て設定する
@@ -231,6 +243,12 @@ class RemoteConfigParameter with _$RemoteConfigParameter {
     /// 'control' (現行フロー) / 'paywall' (initial_setting 完了後・premium_trial 紹介前に Paywall を表示) / '' (実験未参加)。
     /// Firebase A/B Testing で配信する。解釈は lib/features/initial_setting/onboarding_paywall_variant.dart
     @Default(RemoteConfigParameterDefaultValues.onboardingPaywallVariant) String onboardingPaywallVariant,
+
+    /// 購入の確認画面で取り消した人に、理由を聞く画面 (lib/features/purchase_cancel_survey/) を出すかどうか
+    @Default(RemoteConfigParameterDefaultValues.purchaseCancelSurveyEnabled) bool purchaseCancelSurveyEnabled,
+
+    /// 自動更新を止めて期限が残っている人に、理由を聞く画面 (lib/features/unsubscribe_survey/) を出すかどうか
+    @Default(RemoteConfigParameterDefaultValues.unsubscribeSurveyEnabled) bool unsubscribeSurveyEnabled,
   }) = _RemoteConfigParameter;
   RemoteConfigParameter._();
   factory RemoteConfigParameter.fromJson(Map<String, dynamic> json) => _$RemoteConfigParameterFromJson(json);

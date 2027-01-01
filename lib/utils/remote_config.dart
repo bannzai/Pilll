@@ -5,7 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/utils/error_log.dart';
 
-final remoteConfig = FirebaseRemoteConfig.instance;
+/// アプリ全体で使う Remote Config。テストでは Fake に差し替える
+FirebaseRemoteConfig remoteConfig = FirebaseRemoteConfig.instance;
 
 Future<void> setupRemoteConfig() async {
   try {
@@ -38,6 +39,8 @@ Future<void> setupRemoteConfig() async {
         RemoteConfigKeys.lifetimeOfferCopyVariant: RemoteConfigParameterDefaultValues.lifetimeOfferCopyVariant,
         RemoteConfigKeys.endedPillSheetDialogVariant: RemoteConfigParameterDefaultValues.endedPillSheetDialogVariant,
         RemoteConfigKeys.onboardingPaywallVariant: RemoteConfigParameterDefaultValues.onboardingPaywallVariant,
+        RemoteConfigKeys.purchaseCancelSurveyEnabled: RemoteConfigParameterDefaultValues.purchaseCancelSurveyEnabled,
+        RemoteConfigKeys.unsubscribeSurveyEnabled: RemoteConfigParameterDefaultValues.unsubscribeSurveyEnabled,
       }),
     ).wait;
     // 項目が増えて来てfetchが重たくなっていてアプリが開かない説があるので非同期にする。計測はしてない。since: 2025-06-25

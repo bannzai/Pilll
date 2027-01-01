@@ -8,6 +8,7 @@ import 'package:pilll/features/premium_introduction/components/annual_purchase_b
 import 'package:pilll/features/premium_introduction/components/monthly_purchase_button.dart';
 import 'package:pilll/features/premium_introduction/premium_complete_dialog.dart';
 import 'package:pilll/features/error/error_alert.dart';
+import 'package:pilll/features/purchase_cancel_survey/purchase_cancel_survey_sheet.dart';
 import 'package:pilll/provider/purchase.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
@@ -58,7 +59,7 @@ class PurchaseButtons extends HookConsumerWidget {
                         name: 'pressed_monthly_purchase_button',
                         parameters: {'paywall_source': source.value},
                       );
-                      await _purchase(context, monthlyPackage, purchase);
+                      await _purchase(context, ref, package: monthlyPackage, purchase: purchase);
                     },
                   ),
                   const SizedBox(width: 16),
@@ -72,7 +73,7 @@ class PurchaseButtons extends HookConsumerWidget {
                         name: 'pressed_annual_purchase_button',
                         parameters: {'paywall_source': source.value},
                       );
-                      await _purchase(context, annualPackage, purchase);
+                      await _purchase(context, ref, package: annualPackage, purchase: purchase);
                     },
                   ),
                 ],
@@ -92,7 +93,7 @@ class PurchaseButtons extends HookConsumerWidget {
                 name: 'pressed_lifetime_purchase_button',
                 parameters: {'paywall_source': source.value},
               );
-              await _purchase(context, lifetimePackage, purchase);
+              await _purchase(context, ref, package: lifetimePackage, purchase: purchase);
             },
           ),
         ],
@@ -102,35 +103,44 @@ class PurchaseButtons extends HookConsumerWidget {
 
   Future<void> _purchase(
     BuildContext context,
-    Package package,
-    Purchase purchase,
-  ) async {
+    WidgetRef ref, {
+    required Package package,
+    required Purchase purchase,
+  }) async {
     if (isLoading.value) {
       return;
     }
 
+    final bool isPurchased;
     isLoading.value = true;
     try {
-      final shouldShowCompleteDialog = await purchase(package, source: source);
-      if (shouldShowCompleteDialog) {
-        // ignore: use_build_context_synchronously
-        showDialog(
-          context: context,
-          builder: (_) {
-            return PremiumCompleteDialog(
-              onClose: () {
-                Navigator.of(context).pop();
-              },
-            );
-          },
-        );
-      }
+      isPurchased = await purchase(package, source: source);
     } catch (error) {
       debugPrint('caused purchase error for $error');
       if (context.mounted) showErrorAlert(context, error);
+      return;
     } finally {
       isLoading.value = false;
     }
+
+    if (!context.mounted) {
+      return;
+    }
+    if (isPurchased) {
+      showDialog(
+        context: context,
+        builder: (_) {
+          return PremiumCompleteDialog(
+            onClose: () {
+              Navigator.of(context).pop();
+            },
+          );
+        },
+      );
+      return;
+    }
+
+    await showPurchaseCancelSurveySheet(context, ref, cancelledPackage: package, source: source);
   }
 }
 

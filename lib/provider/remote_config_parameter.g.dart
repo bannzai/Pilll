@@ -6,7 +6,7 @@ part of 'remote_config_parameter.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$remoteConfigParameterHash() => r'984e3cc31bca3e5a7a31625c435cff33be359d9d';
+String _$remoteConfigParameterHash() => r'8adc42124af8c836c7291a0a07baa34c9595ac83';
 
 /// See also [remoteConfigParameter].
 @ProviderFor(remoteConfigParameter)

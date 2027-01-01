@@ -1,4 +1,7 @@
-• Ao alterar uma interrupção, agora pode ver antes de guardar como o número da pílula de hoje vai mudar
-• Corrigimos um problema em que o conteúdo ficava sobreposto em alguns dispositivos
+• Agora pode bloquear a aplicação. Ao ativar esta opção nos Ajustes, terá de confirmar a sua identidade com Face ID, código ou outro método ao abrir a aplicação
+• Corrigimos um problema em que o blister ou o número da pílula escolhidos podiam desaparecer durante a configuração inicial
+• Corrigimos um problema em que os lembretes para tomar a pílula por vezes não chegavam após reinstalar a aplicação
+• Corrigimos um problema em que as interrupções e os números das pílulas por vezes não eram apresentados corretamente
+• Corrigimos problemas em que, noutros idiomas, alguns textos continuavam em japonês ou não cabiam no ecrã
 
-Se tiver outros pedidos ou comentários, por favor contacte-nos através do "Formulário de contacto" nas Definições.
+Se tiver outros pedidos ou comentários, por favor contacte-nos através do "Formulário de contacto" nos Ajustes.
