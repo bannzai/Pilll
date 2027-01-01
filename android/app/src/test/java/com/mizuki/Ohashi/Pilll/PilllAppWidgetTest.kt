@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.TextView
 import es.antonborri.home_widget.HomeWidgetPlugin
 import java.time.LocalDate
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -92,6 +93,25 @@ class PilllAppWidgetTest {
         val widgetDay = updatedWidgetView {}.findViewById<TextView>(R.id.widget_day).text.toString()
         // 更新の途中で日付が変わった時は、後の日付が出る
         assertTrue(widgetDay, widgetDay in setOf(dayBeforeUpdate, LocalDate.now().dayOfMonth.toString()))
+    }
+
+    /** 前回の更新が40日前、その時の番号が 5、最後の番号が [pillSheetEndDisplayPillNumber] の時にウィジェットに出る番号の文を返す */
+    private fun todayPillNumberTextAfter40Days(pillSheetEndDisplayPillNumber: Int): String =
+        updatedWidgetView {
+            putInt(Const.pillSheetTodayPillNumber, 5)
+            putInt(Const.pillSheetEndDisplayPillNumber, pillSheetEndDisplayPillNumber)
+            putLong(Const.pillSheetValueLastUpdateDateTime, LocalDate.now().minusDays(40).atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli())
+        }.findViewById<TextView>(R.id.widget_todayPillNumber).text.toString()
+
+    @Test
+    fun `保存した前回の更新から経った日数だけ番号が進む`() {
+        // 更新の途中で日付が変わった時は46番になる
+        assertTrue(todayPillNumberTextAfter40Days(pillSheetEndDisplayPillNumber = 0) in setOf("45番", "46番"))
+    }
+
+    @Test
+    fun `保存した最後の番号を超えたら1番になる`() {
+        assertEquals("1番", todayPillNumberTextAfter40Days(pillSheetEndDisplayPillNumber = 28))
     }
 
     @Test
