@@ -66,6 +66,7 @@ void main() {
     test('XML の記号と、Android の文字列リソースで特別な意味を持つ引用符とバックスラッシュをエスケープする', () {
       expect(
         Process.runSync('python3', [
+          '-I',
           '-B',
           '-c',
           'import sys; sys.path.insert(0, "scripts"); from generate_widget_strings import escape_android; print(escape_android(sys.argv[1]), end="")',
