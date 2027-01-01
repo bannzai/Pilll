@@ -96,7 +96,6 @@ class PilllAppWidget : HomeWidgetProvider() {
         views.setViewVisibility(R.id.widget_check_on, View.INVISIBLE)
         views.setViewVisibility(R.id.widget_status, View.GONE)
         // ランチャーは前回の更新で隠した View を使い回すため、ピルシートを作った後に番号が出るように戻す
-        views.setViewVisibility(R.id.widget_todayPillNumber, View.VISIBLE)
 
         var pillSheetValueLastUpdateDateEpochMilliSecond = sharedPreferences.getLong(Const.pillSheetValueLastUpdateDateTime, -1)
         Log.d("[DEBUG]", "pillSheetValueLastUpdateDateEpochMilliSecond: $pillSheetValueLastUpdateDateEpochMilliSecond")
