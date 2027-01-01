@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_modified_history.codegen.dart';
 import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
+import 'package:pilll/provider/auth.dart';
 import 'package:pilll/provider/batch.dart';
 import 'package:pilll/provider/database.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state.codegen.dart';
@@ -43,9 +43,6 @@ final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<In
     );
   },
 );
-
-/// ログイン中の利用者を読む FirebaseAuth を提供する。テストでは Firebase を呼ばない Fake に差し替える
-final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
 
 /// ログインした利用者の通知が databaseProvider にまだ届いていないかを返す関数を提供する。
 /// 届くと入力の状態が作り直されて HUD が消える。同じ利用者での再ログインや、通知が先に届いた時は作り直されないため、HUD を出すと消えなくなる。

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart' as firebase_auth;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,8 +12,10 @@ import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/entity/user.codegen.dart';
 import 'package:pilll/features/home/page.dart';
 import 'package:pilll/features/root/resolver/show_paywall_on_app_launch.dart';
+import 'package:pilll/features/settings/page.dart';
 import 'package:pilll/features/store_review/pre_store_review_modal.dart';
 import 'package:pilll/provider/auth.dart';
+import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/locale.dart';
 import 'package:pilll/provider/pill_sheet_group.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
@@ -102,6 +105,91 @@ void main() {
       );
 
       expect(tester.getRect(find.text('Pill')).width, tester.renderObject<RenderParagraph>(find.text('Pill')).size.width);
+    });
+  });
+
+  group('#HomePage', () {
+    /// user_1 の利用者でログインし、設定のタブを開いた状態にする。2 回目以降の利用者の通知は userChanges に流して再現する。
+    /// 利用者とピルシートグループの読み込みは、本物と同じく databaseProvider が作り直されるとやり直す
+    Future<void> pumpHomePageOnSettingTab(WidgetTester tester, {required StreamController<firebase_auth.User?> userChanges}) async {
+      analytics = FakeAnalytics();
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({});
+      final sharedPreferences = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [
+          firebaseUserStateProvider.overrideWith((_) => userChanges.stream),
+          firebaseAuthProvider.overrideWithValue(FakeFirebaseAuth(fakeCurrentUser: FakeFirebaseAuthUser(fakeUID: 'user_1'))),
+          sharedPreferencesProvider.overrideWith((_) => sharedPreferences),
+          registerRemotePushNotificationTokenProvider.overrideWithValue(_FakeRegisterRemotePushNotificationToken()),
+          disableShouldAskCancelReasonProvider.overrideWithValue(_FakeDisableShouldAskCancelReason()),
+          isJaLocaleProvider.overrideWithValue(true),
+          remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
+          isLinkedProvider.overrideWithValue(true),
+          userProvider.overrideWith((ref) => Stream.value(User(id: ref.watch(databaseProvider).userID))),
+          latestPillSheetGroupProvider.overrideWith((ref) {
+            ref.watch(databaseProvider);
+            return Stream.value(null);
+          }),
+          // タブの中身は検証しないため、読み込み中のままにする
+          settingProvider.overrideWith((_) => Completer<Setting>().future.asStream()),
+        ],
+      );
+      addTearDown(userChanges.close);
+      addTearDown(container.dispose);
+      container.listen(firebaseUserStateProvider, (_, __) {});
+      userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
+      await tester.pump();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: const MaterialApp(home: HomePage()),
+        ),
+      );
+      // 読み込み中の表示が動き続けて pumpAndSettle が終わらないため、画面が開き終わる長さだけ進める
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      tester.widget<TabBar>(find.byType(TabBar)).controller!.index = HomePageTabType.setting.index;
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(SettingPage), findsOneWidget);
+    }
+
+    /// 利用者の通知を流し、画面の作り直しがあれば終わるまで進める
+    Future<void> notifyUser(WidgetTester tester, {required StreamController<firebase_auth.User?> userChanges, required String userID}) async {
+      userChanges.add(FakeFirebaseAuthUser(fakeUID: userID));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    testWidgets('設定のタブを開いている時に同じ ID の利用者の通知がもう 1 回届いても、設定のタブのまま', (tester) async {
+      final userChanges = StreamController<firebase_auth.User?>();
+      await pumpHomePageOnSettingTab(tester, userChanges: userChanges);
+
+      await notifyUser(tester, userChanges: userChanges, userID: 'user_1');
+
+      expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, HomePageTabType.setting.index);
+      expect(find.byType(SettingPage), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      // HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告する。検証する挙動ではないため受け取って捨てる
+      tester.takeException();
+    });
+
+    testWidgets('別の ID の利用者の通知が届くと、新しい利用者のデータに切り替わる', (tester) async {
+      final userChanges = StreamController<firebase_auth.User?>();
+      await pumpHomePageOnSettingTab(tester, userChanges: userChanges);
+      expect(tester.widget<HomePageBody>(find.byType(HomePageBody)).user.id, 'user_1');
+
+      await notifyUser(tester, userChanges: userChanges, userID: 'user_2');
+
+      expect(tester.widget<HomePageBody>(find.byType(HomePageBody)).user.id, 'user_2');
+      await tester.pumpWidget(const SizedBox());
+      // HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告する。検証する挙動ではないため受け取って捨てる
+      tester.takeException();
     });
   });
 

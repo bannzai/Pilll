@@ -8,6 +8,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth.g.dart';
 
+/// ログイン中の利用者を読む FirebaseAuth を提供する。テストでは Firebase を呼ばない Fake に差し替える
+final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => FirebaseAuth.instance);
+
 @Riverpod(keepAlive: true, dependencies: [])
 Stream<User?> firebaseUserState(FirebaseUserStateRef ref) {
   return FirebaseAuth.instance.userChanges();
