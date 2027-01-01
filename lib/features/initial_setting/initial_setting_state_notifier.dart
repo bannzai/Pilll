@@ -25,9 +25,8 @@ import 'package:riverpod/riverpod.dart';
 /// 初期設定の入力の状態。利用者の ID が変わった時は、入力を捨てて新しい利用者の接続で作り直す
 final initialSettingStateNotifierProvider = StateNotifierProvider.autoDispose<InitialSettingStateNotifier, InitialSettingState>(
   (ref) {
-    // FirebaseAuth の userChanges は同じ利用者のトークンの更新でも通知を出し、そのたびに databaseProvider が作り直される
-    // (出典: firebase_auth 6.7.1 の FirebaseAuth.userChanges の文書コメント「signed-in, signed-out, different user & token refresh」)。
-    // 接続を持つ Provider を watch すると通知のたびに入力が消えるため、ID だけを watch して接続は read で受け取る
+    // エラー画面の再読み込み (refreshAppProvider) では、利用者が同じでも databaseProvider が作り直される。
+    // 接続を持つ Provider を watch すると再読み込みで入力が消えるため、ID だけを watch して接続は read で受け取る
     ref.watch(databaseProvider.select((database) => database.userIDOrNull));
     return InitialSettingStateNotifier(
       ref.read(endInitialSettingProvider),

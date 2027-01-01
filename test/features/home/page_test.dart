@@ -41,6 +41,14 @@ class _FakeDisableShouldAskCancelReason extends Fake implements DisableShouldAsk
 }
 
 void main() {
+  /// ホーム画面を閉じる。HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告するため、
+  /// 検証する挙動の例外と分けてここで受け取る
+  Future<void> closeHomePageBody(WidgetTester tester) async {
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+    tester.takeException();
+  }
+
   group('#HomePageTabLabel', () {
     testWidgets('訳の長いラベル (de・es・pt) が 4 等分のタブの幅を超えず 1 行で表示される', (
       WidgetTester tester,
@@ -173,10 +181,7 @@ void main() {
 
       expect(tester.widget<TabBar>(find.byType(TabBar)).controller!.index, HomePageTabType.setting.index);
       expect(find.byType(SettingPage), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-      // HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告する。検証する挙動ではないため受け取って捨てる
-      tester.takeException();
+      await closeHomePageBody(tester);
     });
 
     testWidgets('別の ID の利用者の通知が届くと、新しい利用者のデータに切り替わる', (tester) async {
@@ -187,9 +192,7 @@ void main() {
       await notifyUser(tester, userChanges: userChanges, userID: 'user_2');
 
       expect(tester.widget<HomePageBody>(find.byType(HomePageBody)).user.id, 'user_2');
-      await tester.pumpWidget(const SizedBox());
-      // HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告する。検証する挙動ではないため受け取って捨てる
-      tester.takeException();
+      await closeHomePageBody(tester);
     });
   });
 
@@ -241,14 +244,6 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       return sharedPreferences;
-    }
-
-    /// ホーム画面を閉じる。HomePageBody は閉じる時に、破棄された後の ref を読んで例外を報告するため、
-    /// 検証する挙動の例外と分けてここで受け取る
-    Future<void> closeHomePageBody(WidgetTester tester) async {
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(const SizedBox());
-      tester.takeException();
     }
 
     testWidgets('ほかの画面が先に開いていない起動では、ストアのレビュー前の質問が出て、表示済みになる', (tester) async {
