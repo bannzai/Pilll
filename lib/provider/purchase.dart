@@ -100,6 +100,16 @@ final monthlyPremiumPackageProvider = Provider.autoDispose((ref) {
     (element) => element.packageType == PackageType.monthly,
   );
 });
+
+/// 割引も特別価格も付かない、通常の年額プランを返すProvider。取得中・取得に失敗した時・Offeringに年額プランが無い時はnullを返す
+final annualPremiumPackageProvider = Provider.autoDispose((ref) {
+  return ref
+      .watch(purchaseOfferingsProvider)
+      .valueOrNull
+      ?.all[OfferingType.premium.identifier]
+      ?.availablePackages
+      .firstWhereOrNull((element) => element.packageType == PackageType.annual);
+});
 final annualSpecialOfferingPackageProvider = Provider.autoDispose((ref) {
   const specialOfferingPackageOfferingType = OfferingType.specialOffering;
   final offering = ref.watch(purchaseOfferingsProvider).valueOrNull?.all[specialOfferingPackageOfferingType.identifier];
@@ -119,6 +129,28 @@ final monthlySpecialOfferingPackageProvider = Provider.autoDispose((ref) {
   return offering.availablePackages.firstWhereOrNull(
     (element) => element.packageType == PackageType.monthly,
   );
+});
+
+/// 特別価格の年額が、通常の年額より安いかどうかを返すProvider。同じ値段の時と、どちらかの値段が取れない時はfalseを返す
+///
+/// ストアの値段は国ごとに決まり、特別価格の方が高い国もあるため、特別オファーを案内する前に比べる (https://github.com/bannzai/Pilll/issues/2387)
+final isAnnualSpecialOfferingCheaperProvider = Provider.autoDispose<bool>((ref) {
+  final annualSpecialOfferingPackage = ref.watch(annualSpecialOfferingPackageProvider);
+  final annualPremiumPackage = ref.watch(annualPremiumPackageProvider);
+  if (annualSpecialOfferingPackage == null || annualPremiumPackage == null) {
+    return false;
+  }
+  return annualSpecialOfferingPackage.storeProduct.price < annualPremiumPackage.storeProduct.price;
+});
+
+/// 特別価格の月額が、通常の月額より安いかどうかを返すProvider。falseを返す条件と比べる理由は [isAnnualSpecialOfferingCheaperProvider] と同じ
+final isMonthlySpecialOfferingCheaperProvider = Provider.autoDispose<bool>((ref) {
+  final monthlySpecialOfferingPackage = ref.watch(monthlySpecialOfferingPackageProvider);
+  final monthlyPremiumPackage = ref.watch(monthlyPremiumPackageProvider);
+  if (monthlySpecialOfferingPackage == null || monthlyPremiumPackage == null) {
+    return false;
+  }
+  return monthlySpecialOfferingPackage.storeProduct.price < monthlyPremiumPackage.storeProduct.price;
 });
 final monthlyDiscountPackageProvider = Provider.autoDispose((ref) {
   const discountOfferingType = OfferingType.discount;
