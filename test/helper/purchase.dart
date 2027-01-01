@@ -32,6 +32,34 @@ const lifetimePackage = Package(
   _presentedOfferingContext,
 );
 
+/// 特別価格の Offering と通常の価格の Offering に、渡した値段のプランを入れた Offerings を返す。null の値段のプランは入れない
+Offerings specialAndPremiumOfferings({
+  required double? annualSpecialPrice,
+  required double? annualPremiumPrice,
+  required double? monthlySpecialPrice,
+  required double? monthlyPremiumPrice,
+}) {
+  /// [offeringType] の Offering に、null でない値段の年額と月額のプランを入れて返す
+  Offering offering({required OfferingType offeringType, required double? annualPrice, required double? monthlyPrice}) => Offering(
+        offeringType.identifier,
+        '',
+        const {},
+        [
+          if (annualPrice != null)
+            Package('annual', PackageType.annual, StoreProduct('annual_id', '', '', annualPrice, '$annualPrice', 'USD'), _presentedOfferingContext),
+          if (monthlyPrice != null)
+            Package('monthly', PackageType.monthly, StoreProduct('monthly_id', '', '', monthlyPrice, '$monthlyPrice', 'USD'), _presentedOfferingContext),
+        ],
+      );
+  return Offerings({
+    for (final value in [
+      offering(offeringType: OfferingType.specialOffering, annualPrice: annualSpecialPrice, monthlyPrice: monthlySpecialPrice),
+      offering(offeringType: OfferingType.premium, annualPrice: annualPremiumPrice, monthlyPrice: monthlyPremiumPrice),
+    ])
+      value.identifier: value,
+  });
+}
+
 /// 自動更新を止めて期限が残っているテスト用の契約
 const unsubscribedEntitlementInfo = EntitlementInfo(
   'Premium',
