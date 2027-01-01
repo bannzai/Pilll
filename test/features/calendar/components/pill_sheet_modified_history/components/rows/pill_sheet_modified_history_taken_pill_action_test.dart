@@ -330,6 +330,17 @@ void main() {
         );
       }
 
+      /// 1 枚目の続きの 2020-09-29 開始の 28 錠 v1 ピルシートを、指定した最終服用日で作る
+      PillSheet nextPillSheet({required DateTime? lastTakenDate}) =>
+          PillSheet.v1(
+            id: 'pill_sheet_id_2',
+            groupIndex: 1,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: DateTime(2020, 9, 29),
+            lastTakenDate: lastTakenDate,
+            createdAt: DateTime(2020, 9, 1),
+          );
+
       testWidgets('最後の錠の日に服用お休みが重なった翌日の服用記録は「28番」と表示される', (tester) async {
         await pumpTakenPillAction(
           tester,
@@ -370,16 +381,6 @@ void main() {
       });
 
       testWidgets('次のピルシートの最初の 1 錠の服用記録は「1番」と表示される', (tester) async {
-        /// 1 枚目の続きの 2020-09-29 開始の 28 錠 v1 ピルシートを、指定した最終服用日で作る
-        PillSheet nextPillSheet({required DateTime? lastTakenDate}) =>
-            PillSheet.v1(
-              id: 'pill_sheet_id_2',
-              groupIndex: 1,
-              typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-              beginDate: DateTime(2020, 9, 29),
-              lastTakenDate: lastTakenDate,
-              createdAt: DateTime(2020, 9, 1),
-            );
         final takenAllPillSheet = PillSheet.v1(
           id: 'pill_sheet_id_1',
           typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
@@ -402,6 +403,32 @@ void main() {
         );
 
         expect(find.text('1番'), findsOneWidget);
+      });
+
+      testWidgets('前のピルシートを 26 番までしか服用していない時は、次のピルシートの服用記録の番号を省略せず「27-1番」と表示される',
+          (tester) async {
+        final takenUntil26PillSheet = PillSheet.v1(
+          id: 'pill_sheet_id_1',
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: DateTime(2020, 9, 1),
+          lastTakenDate: DateTime(2020, 9, 26),
+          createdAt: DateTime(2020, 9, 1),
+        );
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 29, 10),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            takenUntil26PillSheet,
+            nextPillSheet(lastTakenDate: null),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [
+            takenUntil26PillSheet.copyWith(lastTakenDate: DateTime(2020, 9, 28)),
+            nextPillSheet(lastTakenDate: DateTime(2020, 9, 29)),
+          ]),
+        );
+
+        expect(find.text('27-1番'), findsOneWidget);
       });
     });
   });
