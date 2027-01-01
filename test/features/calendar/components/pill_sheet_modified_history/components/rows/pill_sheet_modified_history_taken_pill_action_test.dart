@@ -345,6 +345,30 @@ void main() {
         expect(find.text('28番'), findsOneWidget);
       });
 
+      testWidgets('v2 (2錠飲み) の最後の錠の 2 回目の服用記録は「28番」と表示される', (tester) async {
+        final takenAllPillSheet = PillSheet.create(
+          PillSheetType.pillsheet_28_0,
+          beginDate: DateTime(2020, 9, 1),
+          lastTakenDate: DateTime(2020, 9, 28),
+          pillTakenCount: 2,
+        ).copyWith(id: 'pill_sheet_id_1') as PillSheetV2;
+
+        await pumpTakenPillAction(
+          tester,
+          estimatedEventCausingDate: DateTime(2020, 9, 28, 20),
+          beforePillSheetGroup: pillSheetGroup(pillSheets: [
+            takenAllPillSheet.copyWith(pills: [
+              ...takenAllPillSheet.pills.take(27),
+              takenAllPillSheet.pills.last.copyWith(
+                  pillTakens: [takenAllPillSheet.pills.last.pillTakens.first]),
+            ]),
+          ]),
+          afterPillSheetGroup: pillSheetGroup(pillSheets: [takenAllPillSheet]),
+        );
+
+        expect(find.text('28番'), findsOneWidget);
+      });
+
       testWidgets('次のピルシートの最初の 1 錠の服用記録は「1番」と表示される', (tester) async {
         /// 1 枚目の続きの 2020-09-29 開始の 28 錠 v1 ピルシートを、指定した最終服用日で作る
         PillSheet nextPillSheet({required DateTime? lastTakenDate}) =>
