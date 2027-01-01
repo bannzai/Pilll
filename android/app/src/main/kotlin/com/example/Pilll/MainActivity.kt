@@ -10,7 +10,6 @@ import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import com.mizuki.Ohashi.Pilll.Const
-import com.jakewharton.threetenabp.AndroidThreeTen
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -22,7 +21,6 @@ class MainActivity: FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d("android message: ", "onCreate")
-        AndroidThreeTen.init(this);
     }
 
     override fun onStart() {

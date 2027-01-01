@@ -15,7 +15,7 @@ abstract class Const {
         const val pillSheetValueLastUpdateDateTime = "pillSheetValueLastUpdateDateTime"
 
         const val settingPillSheetAppearanceMode =
-            "settingPillSheetAppearanceMode" // number or date or sequential
+            "settingPillSheetAppearanceMode" // number or date or sequential or cyclicSequential
 
         /** ピルの番号の書式のキー。値は lib/native/widget.dart がアプリの表示言語で渡す */
         const val widgetPillNumberFormat = "widgetPillNumberFormat"
