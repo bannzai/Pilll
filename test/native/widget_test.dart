@@ -80,6 +80,7 @@ void main() {
         lastTakenDate: lastTakenDate,
         createdAt: beginDate,
         typeInfo: typeInfo,
+        restDurations: [],
       ),
       'v2': PillSheet.v2(
         id: 'pill_sheet_id',
@@ -87,6 +88,7 @@ void main() {
         beginDate: beginDate,
         createdAt: beginDate,
         typeInfo: typeInfo,
+        restDurations: [],
         pills: Pill.testGenerateAndIterateTo(
           pillSheetType: PillSheetType.pillsheet_28_0,
           fromDate: beginDate,
