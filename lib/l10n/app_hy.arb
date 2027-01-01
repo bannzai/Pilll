@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Հավելվածը դժվար էր օգտագործել կամ այն ճիշտ չէր աշխատում",
   "unsubscribeSurveyGuidanceTrouble": "Եթե որևէ բան դժվար է օգտագործել կամ ճիշտ չի աշխատում, խնդրում ենք մեզ տեղեկացնել «Կապ մեզ հետ» բաժնի միջոցով։",
   "homeWidgetGalleryDescription": "Այսօրվա հաբը՝ մեկ հայացքով",
-  "homeWidgetPillSheetNotFound": "Հաբերի թերթիկ չկա"
+  "homeWidgetPillSheetNotFound": "Հաբերի թերթիկ չկա",
+  "homeWidgetPremiumOnly": "Միայն պրեմիում օգտատերերի համար"
 }

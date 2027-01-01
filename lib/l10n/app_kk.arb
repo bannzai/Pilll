@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Қолданбаны пайдалану қиын болды немесе ол дұрыс жұмыс істемеді",
   "unsubscribeSurveyGuidanceTrouble": "Бір нәрсені қолдану қиын болса немесе дұрыс жұмыс істемесе, «Бізбен байланысыңыз» бөлімі арқылы бізге хабарлаңыз.",
   "homeWidgetGalleryDescription": "Бүгінгі таблетка бір қарағанда",
-  "homeWidgetPillSheetNotFound": "Таблетка блистері жоқ"
+  "homeWidgetPillSheetNotFound": "Таблетка блистері жоқ",
+  "homeWidgetPremiumOnly": "Тек премиум пайдаланушыларға"
 }

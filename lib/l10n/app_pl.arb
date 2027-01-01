@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Aplikacja była trudna w obsłudze lub nie działała prawidłowo",
   "unsubscribeSurveyGuidanceTrouble": "Jeśli coś jest trudne w obsłudze lub nie działa prawidłowo, daj nam znać przez „Skontaktuj się z nami”.",
   "homeWidgetGalleryDescription": "Dzisiejsza tabletka w skrócie",
-  "homeWidgetPillSheetNotFound": "Brak blistra z tabletkami"
+  "homeWidgetPillSheetNotFound": "Brak blistra z tabletkami",
+  "homeWidgetPremiumOnly": "Tylko dla użytkowników premium"
 }

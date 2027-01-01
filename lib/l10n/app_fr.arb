@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "L’application était difficile à utiliser ou ne fonctionnait pas correctement",
   "unsubscribeSurveyGuidanceTrouble": "Si quelque chose est difficile à utiliser ou ne fonctionne pas correctement, faites-le-nous savoir via « Nous contacter ».",
   "homeWidgetGalleryDescription": "La pilule du jour en un coup d’œil",
-  "homeWidgetPillSheetNotFound": "Aucune plaquette de pilules"
+  "homeWidgetPillSheetNotFound": "Aucune plaquette de pilules",
+  "homeWidgetPremiumOnly": "Réservé aux membres Premium"
 }

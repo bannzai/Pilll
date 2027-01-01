@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Aplikazioa erabiltzea zaila zen edo ez zuen behar bezala funtzionatzen",
   "unsubscribeSurveyGuidanceTrouble": "Zerbait erabiltzea zaila bazaizu edo behar bezala ez badabil, jakinarazi iezaguzu «Jarri gurekin harremanetan» atalaren bidez.",
   "homeWidgetGalleryDescription": "Gaurko pilula begiratu batean",
-  "homeWidgetPillSheetNotFound": "Ez dago pilula xaflarik"
+  "homeWidgetPillSheetNotFound": "Ez dago pilula xaflarik",
+  "homeWidgetPremiumOnly": "Premium erabiltzaileentzat soilik"
 }

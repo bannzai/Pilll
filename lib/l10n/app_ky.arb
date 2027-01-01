@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Колдонмону колдонуу кыйын болду же ал туура иштеген жок",
   "unsubscribeSurveyGuidanceTrouble": "Эгер бир нерсени колдонуу кыйын болсо же туура иштебесе, «Биз менен байланышыңыз» бөлүмү аркылуу бизге кабарлаңыз.",
   "homeWidgetGalleryDescription": "Бүгүнкү таблетка бир караганда",
-  "homeWidgetPillSheetNotFound": "Таблетка блистери жок"
+  "homeWidgetPillSheetNotFound": "Таблетка блистери жок",
+  "homeWidgetPremiumOnly": "Премиум колдонуучулар үчүн гана"
 }

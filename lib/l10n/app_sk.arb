@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Aplikácia sa ťažko používala alebo nefungovala správne",
   "unsubscribeSurveyGuidanceTrouble": "Ak sa vám niečo ťažko používa alebo nefunguje správne, dajte nám, prosím, vedieť cez „Kontaktujte nás“.",
   "homeWidgetGalleryDescription": "Dnešná tabletka na prvý pohľad",
-  "homeWidgetPillSheetNotFound": "Žiadny blister s tabletkami"
+  "homeWidgetPillSheetNotFound": "Žiadny blister s tabletkami",
+  "homeWidgetPremiumOnly": "Len pre používateľov Premium"
 }

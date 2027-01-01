@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "استفاده از برنامه سخت بود یا درست کار نمی‌کرد",
   "unsubscribeSurveyGuidanceTrouble": "اگر استفاده از بخشی دشوار است یا چیزی درست کار نمی‌کند، لطفاً از بخش «تماس با ما» به ما اطلاع دهید.",
   "homeWidgetGalleryDescription": "قرص امروز در یک نگاه",
-  "homeWidgetPillSheetNotFound": "ورق قرصی وجود ندارد"
+  "homeWidgetPillSheetNotFound": "ورق قرصی وجود ندارد",
+  "homeWidgetPremiumOnly": "فقط برای کاربران پریمیوم"
 }

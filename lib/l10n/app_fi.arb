@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Sovellusta oli hankala käyttää tai se ei toiminut kunnolla",
   "unsubscribeSurveyGuidanceTrouble": "Jos jokin on hankala käyttää tai ei toimi oikein, kerro siitä meille kohdassa ”Ota yhteyttä”.",
   "homeWidgetGalleryDescription": "Päivän pilleri yhdellä silmäyksellä",
-  "homeWidgetPillSheetNotFound": "Ei pilleriliuskaa"
+  "homeWidgetPillSheetNotFound": "Ei pilleriliuskaa",
+  "homeWidgetPremiumOnly": "Vain Premium-käyttäjille"
 }

@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "செயலியைப் பயன்படுத்துவது கடினமாக இருந்தது அல்லது அது சரியாக இயங்கவில்லை",
   "unsubscribeSurveyGuidanceTrouble": "ஏதேனும் ஒன்றைப் பயன்படுத்துவதில் சிரமம் இருந்தாலோ சரியாகச் செயல்படாவிட்டாலோ, ‘எங்களைத் தொடர்புகொள்ளுங்கள்’ வழியாக எங்களுக்குத் தெரியப்படுத்துங்கள்.",
   "homeWidgetGalleryDescription": "இன்றைய மாத்திரை ஒரே பார்வையில்",
-  "homeWidgetPillSheetNotFound": "மாத்திரை அட்டை இல்லை"
+  "homeWidgetPillSheetNotFound": "மாத்திரை அட்டை இல்லை",
+  "homeWidgetPremiumOnly": "பிரீமியம் பயனர்களுக்கு மட்டும்"
 }

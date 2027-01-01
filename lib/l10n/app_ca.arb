@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "L'aplicació era difícil d'utilitzar o no funcionava bé",
   "unsubscribeSurveyGuidanceTrouble": "Si alguna cosa et resulta difícil de fer servir o no funciona bé, fes-nos-ho saber a través de «Contacta amb nosaltres».",
   "homeWidgetGalleryDescription": "La píndola d’avui d’un cop d’ull",
-  "homeWidgetPillSheetNotFound": "No hi ha cap blíster"
+  "homeWidgetPillSheetNotFound": "No hi ha cap blíster",
+  "homeWidgetPremiumOnly": "Només per a usuaris Premium"
 }

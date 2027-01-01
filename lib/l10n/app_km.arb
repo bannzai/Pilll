@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "កម្មវិធីពិបាកប្រើ ឬដំណើរការមិនត្រឹមត្រូវ",
   "unsubscribeSurveyGuidanceTrouble": "ប្រសិនបើមានអ្វីមួយពិបាកប្រើ ឬដំណើរការមិនត្រឹមត្រូវ សូមប្រាប់យើងតាមរយៈ «ទាក់ទងមកយើង»។",
   "homeWidgetGalleryDescription": "ថ្នាំគ្រាប់ថ្ងៃនេះ មើលដឹងភ្លាម",
-  "homeWidgetPillSheetNotFound": "គ្មានបន្ទះថ្នាំគ្រាប់"
+  "homeWidgetPillSheetNotFound": "គ្មានបន្ទះថ្នាំគ្រាប់",
+  "homeWidgetPremiumOnly": "សម្រាប់អ្នកប្រើប្រាស់ព្រីមៀមប៉ុណ្ណោះ"
 }

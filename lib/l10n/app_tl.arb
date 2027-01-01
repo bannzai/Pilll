@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Mahirap gamitin ang app o hindi ito gumagana nang maayos",
   "unsubscribeSurveyGuidanceTrouble": "Kung may mahirap gamitin o hindi gumagana nang maayos, ipaalam po sa amin sa pamamagitan ng “Makipag-ugnayan sa amin”.",
   "homeWidgetGalleryDescription": "Pildoras ngayong araw sa isang tingin",
-  "homeWidgetPillSheetNotFound": "Walang pakete ng pildoras"
+  "homeWidgetPillSheetNotFound": "Walang pakete ng pildoras",
+  "homeWidgetPremiumOnly": "Para lang sa mga gumagamit ng Premium"
 }

@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "এপটো ব্যৱহাৰ কৰাত অসুবিধা হৈছিল বা সঠিকভাৱে কাম কৰা নাছিল",
   "unsubscribeSurveyGuidanceTrouble": "ব্যৱহাৰত অসুবিধা বা কোনো সমস্যা পালে, অনুগ্ৰহ কৰি «আমাৰ সৈতে যোগাযোগ কৰক»ৰ জৰিয়তে আমাক জনাওক।",
   "homeWidgetGalleryDescription": "আজিৰ পিলটো একে চকুতে",
-  "homeWidgetPillSheetNotFound": "পিলৰ ষ্ট্ৰিপ নাই"
+  "homeWidgetPillSheetNotFound": "পিলৰ ষ্ট্ৰিপ নাই",
+  "homeWidgetPremiumOnly": "কেৱল প্ৰিমিয়াম ব্যৱহাৰকাৰীৰ বাবে"
 }

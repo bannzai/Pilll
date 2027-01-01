@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Uhlelo lokusebenza belunzima ukulusebenzisa noma lungasebenzi kahle",
   "unsubscribeSurveyGuidanceTrouble": "Uma kukhona okunzima ukukusebenzisa noma okungasebenzi kahle, sicela usazise ngokuthi “Xhumana nathi”.",
   "homeWidgetGalleryDescription": "Iphilisi lanamuhla ngokubuka nje",
-  "homeWidgetPillSheetNotFound": "Alikho iphakethe lamaphilisi"
+  "homeWidgetPillSheetNotFound": "Alikho iphakethe lamaphilisi",
+  "homeWidgetPremiumOnly": "Okwabasebenzisi be-i-Premium kuphela"
 }

@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "האפליקציה הייתה קשה לשימוש או שלא פעלה כראוי",
   "unsubscribeSurveyGuidanceTrouble": "אם משהו קשה לשימוש או לא פועל כראוי, אפשר לעדכן אותנו דרך ״יצירת קשר״.",
   "homeWidgetGalleryDescription": "הגלולה של היום במבט אחד",
-  "homeWidgetPillSheetNotFound": "אין חפיסת גלולות"
+  "homeWidgetPillSheetNotFound": "אין חפיסת גלולות",
+  "homeWidgetPremiumOnly": "למשתמשות פרימיום בלבד"
 }

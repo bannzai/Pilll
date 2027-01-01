@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Die App war schwer zu bedienen oder funktionierte nicht richtig",
   "unsubscribeSurveyGuidanceTrouble": "Wenn etwas schwer zu bedienen ist oder nicht richtig funktioniert, teile es uns bitte über „Kontaktiere uns“ mit.",
   "homeWidgetGalleryDescription": "Die heutige Pille auf einen Blick",
-  "homeWidgetPillSheetNotFound": "Kein Pillenblister"
+  "homeWidgetPillSheetNotFound": "Kein Pillenblister",
+  "homeWidgetPremiumOnly": "Nur für Premium-Nutzerinnen"
 }

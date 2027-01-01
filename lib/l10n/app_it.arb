@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "L'app era difficile da usare o non funzionava bene",
   "unsubscribeSurveyGuidanceTrouble": "Se qualcosa è difficile da usare o non funziona bene, faccelo sapere tramite «Contattaci».",
   "homeWidgetGalleryDescription": "La pillola di oggi a colpo d’occhio",
-  "homeWidgetPillSheetNotFound": "Nessun blister di pillole"
+  "homeWidgetPillSheetNotFound": "Nessun blister di pillole",
+  "homeWidgetPremiumOnly": "Solo per utenti Premium"
 }

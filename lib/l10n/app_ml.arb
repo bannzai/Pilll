@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "ആപ്പ് ഉപയോഗിക്കാൻ ബുദ്ധിമുട്ടുണ്ടായിരുന്നു, അല്ലെങ്കിൽ ശരിയായി പ്രവർത്തിച്ചില്ല",
   "unsubscribeSurveyGuidanceTrouble": "എന്തെങ്കിലും ഉപയോഗിക്കാൻ ബുദ്ധിമുട്ടുണ്ടെങ്കിലോ ശരിയായി പ്രവർത്തിക്കുന്നില്ലെങ്കിലോ, ‘ഞങ്ങളുമായി ബന്ധപ്പെടൂ’ വഴി ഞങ്ങളെ അറിയിക്കൂ.",
   "homeWidgetGalleryDescription": "ഇന്നത്തെ ഗുളിക ഒറ്റനോട്ടത്തിൽ",
-  "homeWidgetPillSheetNotFound": "ഗുളിക സ്ട്രിപ്പ് ഇല്ല"
+  "homeWidgetPillSheetNotFound": "ഗുളിക സ്ട്രിപ്പ് ഇല്ല",
+  "homeWidgetPremiumOnly": "പ്രീമിയ ഉപയോക്താക്കൾക്ക് മാത്രം"
 }

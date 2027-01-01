@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "Erfitt var að nota appið eða það virkaði ekki sem skyldi",
   "unsubscribeSurveyGuidanceTrouble": "Ef eitthvað er erfitt í notkun eða virkar ekki rétt geturðu látið okkur vita í gegnum „Hafa samband“.",
   "homeWidgetGalleryDescription": "Pillan í dag í fljótu bragði",
-  "homeWidgetPillSheetNotFound": "Engin pilluspjald"
+  "homeWidgetPillSheetNotFound": "Engin pilluspjald",
+  "homeWidgetPremiumOnly": "Aðeins fyrir Premium-notendur"
 }

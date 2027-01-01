@@ -625,5 +625,6 @@
   "unsubscribeReasonTrouble": "ਐਪ ਵਰਤਣ ਵਿੱਚ ਔਖ ਸੀ ਜਾਂ ਇਹ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਹੀਂ ਕਰਦੀ ਸੀ",
   "unsubscribeSurveyGuidanceTrouble": "ਜੇ ਕੁਝ ਵਰਤਣ ਵਿੱਚ ਔਖਾ ਲੱਗਦਾ ਹੈ ਜਾਂ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਹੀਂ ਕਰਦਾ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ‘ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ’ ਰਾਹੀਂ ਸਾਨੂੰ ਦੱਸੋ।",
   "homeWidgetGalleryDescription": "ਅੱਜ ਦੀ ਗੋਲੀ ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ",
-  "homeWidgetPillSheetNotFound": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਨਹੀਂ ਹੈ"
+  "homeWidgetPillSheetNotFound": "ਗੋਲੀਆਂ ਦੀ ਪੱਤੀ ਨਹੀਂ ਹੈ",
+  "homeWidgetPremiumOnly": "ਸਿਰਫ਼ ਪ੍ਰੀਮੀਅਮ ਵਰਤੋਂਕਾਰਾਂ ਲਈ"
 }
