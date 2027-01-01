@@ -15,6 +15,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** [todayPillNumber] が返す、日付が進んだ後の番号のテスト */
 class TodayPillNumberTest {
@@ -128,5 +129,62 @@ class PilllAppWidgetTest {
     fun `numberとdateはシートの番号を番の書式で出す`() {
         assertEquals("2番", todayPillNumberText(settingPillSheetAppearanceMode = "number"))
         assertEquals("2番", todayPillNumberText(settingPillSheetAppearanceMode = "date"))
+    }
+
+    /** ピルシートが無い時に、アプリが保存する値 (番号と服用日は無く、更新日時だけがある) を入れる */
+    private fun SharedPreferences.Editor.putPillSheetNotFound() {
+        remove(Const.pillSheetTodayPillNumber)
+        remove(Const.pillSheetGroupTodayPillNumber)
+        remove(Const.pillSheetLastTakenDate)
+        putLong(Const.pillSheetValueLastUpdateDateTime, System.currentTimeMillis())
+    }
+
+    @Test
+    fun `ピルシートが無い時は、番号と服用済みの印を出さずにアプリが保存した文言を出す`() {
+        val view = updatedWidgetView {
+            putPillSheetNotFound()
+            putString(Const.widgetPillSheetNotFoundLabel, "No pill pack")
+        }
+        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_todayPillNumber).visibility)
+        assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.widget_check_on).visibility)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_status).visibility)
+        assertEquals("No pill pack", view.findViewById<TextView>(R.id.widget_status).text.toString())
+    }
+
+    @Test
+    fun `ピルシートが無く、アプリが保存した文言も無い時は、端末の言語の文言を出す`() {
+        assertEquals("シートがありません", updatedWidgetView { putPillSheetNotFound() }.findViewById<TextView>(R.id.widget_status).text.toString())
+    }
+
+    @Test
+    fun `ピルシートが無い状態の後にピルシートを作ると、同じウィジェットに番号が出る`() {
+        val application = RuntimeEnvironment.getApplication()
+        val appWidgetManager = AppWidgetManager.getInstance(application)
+        val sharedPreferences = HomeWidgetPlugin.getData(application)
+        sharedPreferences.edit().putBoolean(Const.userIsPremiumOrTrial, true).apply { putPillSheetNotFound() }.commit()
+        val appWidgetId = shadowOf(appWidgetManager).createWidget(PilllAppWidget::class.java, R.layout.pilll_app_widget)
+        sharedPreferences.edit().putInt(Const.pillSheetTodayPillNumber, 2).commit()
+        PilllAppWidget().onUpdate(application, appWidgetManager, intArrayOf(appWidgetId), sharedPreferences)
+
+        val view = shadowOf(appWidgetManager).getViewFor(appWidgetId)
+        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_todayPillNumber).visibility)
+        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_status).visibility)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // 文字の幅を実際のフォントで測るため
+    fun `ピルシートが無い時の文言は、訳の長い言語でも途中で切れない`() {
+        for (language in listOf("ja", "el", "uz", "lt", "zu", "sl", "fil", "eu", "ky", "ka", "ml")) {
+            RuntimeEnvironment.setQualifiers(language)
+            val view = updatedWidgetView { putPillSheetNotFound() }
+            val density = view.resources.displayMetrics.density
+            view.measure(
+                View.MeasureSpec.makeMeasureSpec((160 * density).toInt(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec((160 * density).toInt(), View.MeasureSpec.EXACTLY),
+            )
+            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+            val layout = view.findViewById<TextView>(R.id.widget_status).layout
+            assertEquals("$language: ${layout.text}", 0, (0 until layout.lineCount).sumOf { layout.getEllipsisCount(it) })
+        }
     }
 }
