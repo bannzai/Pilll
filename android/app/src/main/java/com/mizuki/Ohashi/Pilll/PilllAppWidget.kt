@@ -95,6 +95,8 @@ class PilllAppWidget : HomeWidgetProvider() {
         views.setTextViewText(R.id.widget_day, now.dayOfMonth.toString())
         views.setViewVisibility(R.id.widget_check_on, View.INVISIBLE)
         views.setViewVisibility(R.id.widget_status, View.GONE)
+        // ランチャーは前回の更新で変えた View を使い回すため、ピルシートが無い時に増やした行数を、番号の表示に使う1行に戻す
+        views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 1)
 
         var pillSheetValueLastUpdateDateEpochMilliSecond = sharedPreferences.getLong(Const.pillSheetValueLastUpdateDateTime, -1)
         Log.d("[DEBUG]", "pillSheetValueLastUpdateDateEpochMilliSecond: $pillSheetValueLastUpdateDateEpochMilliSecond")
@@ -107,8 +109,14 @@ class PilllAppWidget : HomeWidgetProvider() {
                 sharedPreferences.getInt(Const.pillSheetTodayPillNumber, 0)
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
-            views.setTextViewText(R.id.widget_todayPillNumber, displayTodayPillNumber(context = context, format = dayNumberFormat, todayPillNumber = 1))
-            if (todayPillNumberBase != 0) {
+            if (todayPillNumberBase == 0) {
+                // ジョージア語などの長い訳が2行でも「…」で切れたため3行にする
+                views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 3)
+                views.setTextViewText(
+                    R.id.widget_todayPillNumber,
+                    sharedPreferences.getString(Const.widgetPillSheetNotFoundLabel, null) ?: context.getString(R.string.widget_pill_sheet_not_found_label)
+                )
+            } else {
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
                     displayTodayPillNumber(

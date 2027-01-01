@@ -2,9 +2,12 @@ package com.mizuki.Ohashi.Pilll
 
 import android.appwidget.AppWidgetManager
 import android.content.SharedPreferences
+import android.graphics.Rect
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import es.antonborri.home_widget.HomeWidgetPlugin
+import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
@@ -15,6 +18,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** [todayPillNumber] が返す、日付が進んだ後の番号のテスト */
 class TodayPillNumberTest {
@@ -128,5 +132,72 @@ class PilllAppWidgetTest {
     fun `numberとdateはシートの番号を番の書式で出す`() {
         assertEquals("2番", todayPillNumberText(settingPillSheetAppearanceMode = "number"))
         assertEquals("2番", todayPillNumberText(settingPillSheetAppearanceMode = "date"))
+    }
+
+    /** ピルシートが無い時に、アプリが保存する値 (番号と服用日は無く、更新日時だけがある) を入れる */
+    private fun SharedPreferences.Editor.putPillSheetNotFound() {
+        remove(Const.pillSheetTodayPillNumber)
+        remove(Const.pillSheetGroupTodayPillNumber)
+        remove(Const.pillSheetLastTakenDate)
+        putLong(Const.pillSheetValueLastUpdateDateTime, System.currentTimeMillis())
+    }
+
+    @Test
+    fun `ピルシートが無い時は、番号の欄にアプリが保存した文言を出し、服用済みを出さない`() {
+        val view = updatedWidgetView {
+            putPillSheetNotFound()
+            putString(Const.widgetPillSheetNotFoundLabel, "No pill pack")
+        }
+        assertEquals("No pill pack", view.findViewById<TextView>(R.id.widget_todayPillNumber).text.toString())
+        assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.widget_check_on).visibility)
+        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_status).visibility)
+    }
+
+    @Test
+    fun `ピルシートが無く、アプリが保存した文言も無い時は、番号の欄に端末の言語の文言を出す`() {
+        assertEquals("シートがありません", updatedWidgetView { putPillSheetNotFound() }.findViewById<TextView>(R.id.widget_todayPillNumber).text.toString())
+    }
+
+    @Test
+    fun `ピルシートが無い状態の後にピルシートを作ると、同じウィジェットの番号の欄が1行の番号に戻る`() {
+        val application = RuntimeEnvironment.getApplication()
+        val appWidgetManager = AppWidgetManager.getInstance(application)
+        val sharedPreferences = HomeWidgetPlugin.getData(application)
+        sharedPreferences.edit().putBoolean(Const.userIsPremiumOrTrial, true).apply { putPillSheetNotFound() }.commit()
+        val appWidgetID = shadowOf(appWidgetManager).createWidget(PilllAppWidget::class.java, R.layout.pilll_app_widget)
+        sharedPreferences.edit().putInt(Const.pillSheetTodayPillNumber, 2).commit()
+        PilllAppWidget().onUpdate(application, appWidgetManager, intArrayOf(appWidgetID), sharedPreferences)
+
+        val todayPillNumber = shadowOf(appWidgetManager).getViewFor(appWidgetID).findViewById<TextView>(R.id.widget_todayPillNumber)
+        assertEquals("2番", todayPillNumber.text.toString())
+        assertEquals(1, todayPillNumber.maxLines)
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE) // 文字の幅を実際のフォントで測るため
+    fun `ピルシートが無い時の文言は、訳のあるどの言語でも途中で切れず日付にも重ならない`() {
+        val resourceDirectories = File("src/main/res").listFiles { directory -> File(directory, "widget_strings.xml").exists() }.orEmpty()
+        assertTrue(resourceDirectories.size > 1)
+        assertEquals(
+            emptyList<String>(),
+            resourceDirectories.sorted().mapNotNull { directory ->
+                RuntimeEnvironment.setQualifiers(directory.name.removePrefix("values").removePrefix("-"))
+                val view = updatedWidgetView { putPillSheetNotFound() } as ViewGroup
+                val size = View.MeasureSpec.makeMeasureSpec((160 * view.resources.displayMetrics.density).toInt(), View.MeasureSpec.EXACTLY)
+                view.measure(size, size)
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+                val label = view.findViewById<TextView>(R.id.widget_todayPillNumber)
+                val day = view.findViewById<TextView>(R.id.widget_day)
+                val ellipsisCount = (0 until label.layout.lineCount).sumOf { label.layout.getEllipsisCount(it) }
+                // View の上下には字の無い余白が含まれるため、描かれる字どうしの位置で比べる。日付は数字だけなので字の下端はベースライン
+                val labelTop = Rect().also {
+                    label.paint.getTextBounds(label.text.toString(), 0, label.layout.getLineEnd(0), it)
+                    it.offset(0, label.baseline)
+                    view.offsetDescendantRectToMyCoords(label, it)
+                }.top
+                val dayBottom = Rect(0, day.baseline, 0, 0).also { view.offsetDescendantRectToMyCoords(day, it) }.top
+                if (ellipsisCount == 0 && labelTop >= dayBottom) null else "${directory.name}: ${label.text} 切れた文字数=$ellipsisCount 文言の字の上端=$labelTop 日付の字の下端=$dayBottom"
+            },
+        )
     }
 }
