@@ -9,7 +9,6 @@ import 'package:pilll/entity/remote_config_parameter.codegen.dart';
 import 'package:pilll/features/initial_setting/initial_setting_state_notifier.dart';
 import 'package:pilll/features/initial_setting/today_pill_number/page.dart';
 import 'package:pilll/provider/auth.dart';
-import 'package:pilll/provider/database.dart';
 import 'package:pilll/provider/remote_config_parameter.dart';
 import 'package:pilll/provider/yaz_flex_initial_setting_attribute.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -32,6 +31,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           firebaseUserStateProvider.overrideWith((ref) => userChanges.stream),
+          firebaseAuthProvider.overrideWithValue(FakeFirebaseAuth(fakeCurrentUser: FakeFirebaseAuthUser(fakeUID: 'user_1'))),
           remoteConfigParameterProvider.overrideWithValue(RemoteConfigParameter()),
           setYazFlexInitialSettingAttributeProvider.overrideWithValue(({required bool isYazFlex}) async {}),
         ],
@@ -39,7 +39,6 @@ void main() {
       addTearDown(userChanges.close);
       addTearDown(container.dispose);
       container.listen(firebaseUserStateProvider, (_, __) {});
-      // databaseProvider は最初の通知が届くまで FirebaseAuth を直接読むため、画面を開く前に 1 回目の通知を届ける
       userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
       await tester.pump();
       container.listen(initialSettingStateNotifierProvider, (_, __) {});
@@ -54,14 +53,14 @@ void main() {
         screen: UncontrolledProviderScope(container: container, child: const InitialSettingSelectTodayPillNumberPage()),
       );
 
-      final databaseBeforeNotification = container.read(databaseProvider);
-      userChanges.add(FakeFirebaseAuthUser(fakeUID: 'user_1'));
+      final notifiedUser = FakeFirebaseAuthUser(fakeUID: 'user_1');
+      userChanges.add(notifiedUser);
       // 1 回目で通知を Provider に届け、2 回目で作り直しがあれば画面に反映する
       await tester.pump();
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      expect(container.read(databaseProvider), isNot(same(databaseBeforeNotification)));
+      expect(container.read(firebaseUserStateProvider).value, same(notifiedUser));
       expect(settingPillSheetPillNumberTexts(tester, pageIndex: 0), [for (var number = 1; number <= 28; number++) '$number']);
       expect(settingPillSheetSelectedPillNumbers(tester, pageIndex: 0), [3]);
     });

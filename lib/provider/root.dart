@@ -1,4 +1,5 @@
-import 'package:pilll/provider/auth.dart';
+import 'package:pilll/provider/database.dart';
 import 'package:riverpod/riverpod.dart';
 
-StreamProvider get refreshAppProvider => firebaseUserStateProvider;
+/// エラー画面の再読み込みで作り直す provider。Firestore を読む provider はすべて databaseProvider に依存するため、作り直すと読み込みがやり直される
+Provider<DatabaseConnection> get refreshAppProvider => databaseProvider;

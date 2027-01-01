@@ -1,6 +1,5 @@
 // ignore_for_file: prefer_function_declarations_over_variables
 
-import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:flutter/foundation.dart';
 import 'package:pilll/entity/diary.codegen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -19,9 +18,11 @@ part 'database.g.dart';
 
 @Riverpod(keepAlive: true, dependencies: [firebaseUserState])
 DatabaseConnection database(DatabaseRef ref) {
-  final stream = ref.watch(firebaseUserStateProvider);
+  final firebaseAuth = ref.watch(firebaseAuthProvider);
+  // userChanges() は同じ利用者のトークンの更新でも流れるため、利用者の ID が変わった時だけ作り直す
+  // (出典: firebase_auth 6.7.1 の FirebaseAuth.userChanges の文書コメント「signed-in, signed-out, different user & token refresh」)
   // 初回起動の時には.userChanges()のstreamは流れてこないので、currentUserのidを使う
-  final uid = stream.asData?.value?.uid ?? firebase.FirebaseAuth.instance.currentUser?.uid;
+  final uid = ref.watch(firebaseUserStateProvider.select((state) => state.asData?.value?.uid ?? firebaseAuth.currentUser?.uid));
   debugPrint('[DEBUG] database uid is $uid');
   return DatabaseConnection(uid);
 }
