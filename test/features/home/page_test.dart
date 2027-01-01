@@ -191,6 +191,8 @@ void main() {
 
       await notifyUser(tester, userChanges: userChanges, userID: 'user_2');
 
+      // 利用者が変わると前の利用者の HomePageBody が閉じるため、closeHomePageBody と同じ例外がここでも報告される
+      expect(tester.takeException(), isStateError);
       expect(tester.widget<HomePageBody>(find.byType(HomePageBody)).user.id, 'user_2');
       await closeHomePageBody(tester);
     });
