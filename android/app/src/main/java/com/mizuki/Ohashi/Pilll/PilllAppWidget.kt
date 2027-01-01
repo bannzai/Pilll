@@ -95,9 +95,8 @@ class PilllAppWidget : HomeWidgetProvider() {
         views.setTextViewText(R.id.widget_day, now.dayOfMonth.toString())
         views.setViewVisibility(R.id.widget_check_on, View.INVISIBLE)
         views.setViewVisibility(R.id.widget_status, View.GONE)
-        // ランチャーは前回の更新で変えた View を使い回すため、ピルシートが無い時の表示を戻す
-        views.setViewVisibility(R.id.widget_todayPillNumber, View.VISIBLE)
-        views.setInt(R.id.widget_status, "setMaxLines", 2)
+        // ランチャーは前回の更新で変えた View を使い回すため、ピルシートが無い時に増やした行数を、番号の表示に使う1行に戻す
+        views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 1)
 
         var pillSheetValueLastUpdateDateEpochMilliSecond = sharedPreferences.getLong(Const.pillSheetValueLastUpdateDateTime, -1)
         Log.d("[DEBUG]", "pillSheetValueLastUpdateDateEpochMilliSecond: $pillSheetValueLastUpdateDateEpochMilliSecond")
@@ -111,14 +110,12 @@ class PilllAppWidget : HomeWidgetProvider() {
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
             if (todayPillNumberBase == 0) {
-                // ピルシートが無い時は番号の代わりに文言を出す。番号の欄は1行で長い訳が切れるため、折り返す欄に出す
-                views.setViewVisibility(R.id.widget_todayPillNumber, View.GONE)
-                views.setInt(R.id.widget_status, "setMaxLines", 3)
+                // ジョージア語などの長い訳が2行でも「…」で切れたため3行にする
+                views.setInt(R.id.widget_todayPillNumber, "setMaxLines", 3)
                 views.setTextViewText(
-                    R.id.widget_status,
+                    R.id.widget_todayPillNumber,
                     sharedPreferences.getString(Const.widgetPillSheetNotFoundLabel, null) ?: context.getString(R.string.widget_pill_sheet_not_found_label)
                 )
-                views.setViewVisibility(R.id.widget_status, View.VISIBLE)
             } else {
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,

@@ -143,35 +143,34 @@ class PilllAppWidgetTest {
     }
 
     @Test
-    fun `ピルシートが無い時は、番号と服用済みの印を出さずにアプリが保存した文言を出す`() {
+    fun `ピルシートが無い時は、番号の欄にアプリが保存した文言を出し、服用済みを出さない`() {
         val view = updatedWidgetView {
             putPillSheetNotFound()
             putString(Const.widgetPillSheetNotFoundLabel, "No pill pack")
         }
-        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_todayPillNumber).visibility)
+        assertEquals("No pill pack", view.findViewById<TextView>(R.id.widget_todayPillNumber).text.toString())
         assertEquals(View.INVISIBLE, view.findViewById<View>(R.id.widget_check_on).visibility)
-        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_status).visibility)
-        assertEquals("No pill pack", view.findViewById<TextView>(R.id.widget_status).text.toString())
+        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_status).visibility)
     }
 
     @Test
-    fun `ピルシートが無く、アプリが保存した文言も無い時は、端末の言語の文言を出す`() {
-        assertEquals("シートがありません", updatedWidgetView { putPillSheetNotFound() }.findViewById<TextView>(R.id.widget_status).text.toString())
+    fun `ピルシートが無く、アプリが保存した文言も無い時は、番号の欄に端末の言語の文言を出す`() {
+        assertEquals("シートがありません", updatedWidgetView { putPillSheetNotFound() }.findViewById<TextView>(R.id.widget_todayPillNumber).text.toString())
     }
 
     @Test
-    fun `ピルシートが無い状態の後にピルシートを作ると、同じウィジェットに番号が出る`() {
+    fun `ピルシートが無い状態の後にピルシートを作ると、同じウィジェットの番号の欄が1行の番号に戻る`() {
         val application = RuntimeEnvironment.getApplication()
         val appWidgetManager = AppWidgetManager.getInstance(application)
         val sharedPreferences = HomeWidgetPlugin.getData(application)
         sharedPreferences.edit().putBoolean(Const.userIsPremiumOrTrial, true).apply { putPillSheetNotFound() }.commit()
-        val appWidgetId = shadowOf(appWidgetManager).createWidget(PilllAppWidget::class.java, R.layout.pilll_app_widget)
+        val appWidgetID = shadowOf(appWidgetManager).createWidget(PilllAppWidget::class.java, R.layout.pilll_app_widget)
         sharedPreferences.edit().putInt(Const.pillSheetTodayPillNumber, 2).commit()
-        PilllAppWidget().onUpdate(application, appWidgetManager, intArrayOf(appWidgetId), sharedPreferences)
+        PilllAppWidget().onUpdate(application, appWidgetManager, intArrayOf(appWidgetID), sharedPreferences)
 
-        val view = shadowOf(appWidgetManager).getViewFor(appWidgetId)
-        assertEquals(View.VISIBLE, view.findViewById<View>(R.id.widget_todayPillNumber).visibility)
-        assertEquals(View.GONE, view.findViewById<View>(R.id.widget_status).visibility)
+        val todayPillNumber = shadowOf(appWidgetManager).getViewFor(appWidgetID).findViewById<TextView>(R.id.widget_todayPillNumber)
+        assertEquals("2番", todayPillNumber.text.toString())
+        assertEquals(1, todayPillNumber.maxLines)
     }
 
     @Test
@@ -187,13 +186,17 @@ class PilllAppWidgetTest {
                 val size = View.MeasureSpec.makeMeasureSpec((160 * view.resources.displayMetrics.density).toInt(), View.MeasureSpec.EXACTLY)
                 view.measure(size, size)
                 view.layout(0, 0, view.measuredWidth, view.measuredHeight)
-                val status = view.findViewById<TextView>(R.id.widget_status)
+                val label = view.findViewById<TextView>(R.id.widget_todayPillNumber)
                 val day = view.findViewById<TextView>(R.id.widget_day)
-                val ellipsisCount = (0 until status.layout.lineCount).sumOf { status.layout.getEllipsisCount(it) }
-                val statusTop = Rect().also { view.offsetDescendantRectToMyCoords(status, it) }.top
-                // 日付は数字だけでベースラインより下に字が無いため、View の下端ではなくベースラインを字の下端とする
-                val dayBottom = Rect(0, day.baseline, 0, day.baseline).also { view.offsetDescendantRectToMyCoords(day, it) }.top
-                if (ellipsisCount == 0 && statusTop >= dayBottom) null else "${directory.name}: ${status.text} 切れた文字数=$ellipsisCount 文言の上端=$statusTop 日付の下端=$dayBottom"
+                val ellipsisCount = (0 until label.layout.lineCount).sumOf { label.layout.getEllipsisCount(it) }
+                // View の上下には字の無い余白が含まれるため、描かれる字どうしの位置で比べる。日付は数字だけなので字の下端はベースライン
+                val labelTop = Rect().also {
+                    label.paint.getTextBounds(label.text.toString(), 0, label.layout.getLineEnd(0), it)
+                    it.offset(0, label.baseline)
+                    view.offsetDescendantRectToMyCoords(label, it)
+                }.top
+                val dayBottom = Rect(0, day.baseline, 0, 0).also { view.offsetDescendantRectToMyCoords(day, it) }.top
+                if (ellipsisCount == 0 && labelTop >= dayBottom) null else "${directory.name}: ${label.text} 切れた文字数=$ellipsisCount 文言の字の上端=$labelTop 日付の字の下端=$dayBottom"
             },
         )
     }
