@@ -137,6 +137,8 @@ android {
             // ウィジェットのレイアウトと文字列を Robolectric から読むため
             includeAndroidResources = true
             all {
+                // Robolectric は AndroidManifest の receiver をすべて生成する。purchases_flutter が含む Amazon の ResponseReceiver は古い形式のバイトコードで、JVM の検証器が VerifyError で拒否するため検証を切る
+                jvmArgs '-XX:-BytecodeVerificationRemote'
                 testLogging {
                     events 'passed', 'skipped', 'failed'
                     exceptionFormat = 'full'
