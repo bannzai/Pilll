@@ -2,9 +2,12 @@ package com.mizuki.Ohashi.Pilll
 
 import android.appwidget.AppWidgetManager
 import android.content.SharedPreferences
+import android.graphics.Rect
 import android.view.View
+import android.view.ViewGroup
 import android.widget.TextView
 import es.antonborri.home_widget.HomeWidgetPlugin
+import java.io.File
 import java.time.LocalDate
 import java.time.ZoneId
 import org.junit.Assert.assertEquals
@@ -173,18 +176,24 @@ class PilllAppWidgetTest {
 
     @Test
     @GraphicsMode(GraphicsMode.Mode.NATIVE) // 文字の幅を実際のフォントで測るため
-    fun `ピルシートが無い時の文言は、訳の長い言語でも途中で切れない`() {
-        for (language in listOf("ja", "el", "uz", "lt", "zu", "sl", "fil", "eu", "ky", "ka", "ml")) {
-            RuntimeEnvironment.setQualifiers(language)
-            val view = updatedWidgetView { putPillSheetNotFound() }
-            val density = view.resources.displayMetrics.density
-            view.measure(
-                View.MeasureSpec.makeMeasureSpec((160 * density).toInt(), View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec((160 * density).toInt(), View.MeasureSpec.EXACTLY),
-            )
-            view.layout(0, 0, view.measuredWidth, view.measuredHeight)
-            val layout = view.findViewById<TextView>(R.id.widget_status).layout
-            assertEquals("$language: ${layout.text}", 0, (0 until layout.lineCount).sumOf { layout.getEllipsisCount(it) })
-        }
+    fun `ピルシートが無い時の文言は、訳のあるどの言語でも途中で切れず日付にも重ならない`() {
+        val resourceDirectories = File("src/main/res").listFiles { directory -> File(directory, "widget_strings.xml").exists() }.orEmpty()
+        assertTrue(resourceDirectories.size > 1)
+        assertEquals(
+            emptyList<String>(),
+            resourceDirectories.sorted().mapNotNull { directory ->
+                RuntimeEnvironment.setQualifiers(directory.name.removePrefix("values").removePrefix("-"))
+                val view = updatedWidgetView { putPillSheetNotFound() } as ViewGroup
+                val size = View.MeasureSpec.makeMeasureSpec((160 * view.resources.displayMetrics.density).toInt(), View.MeasureSpec.EXACTLY)
+                view.measure(size, size)
+                view.layout(0, 0, view.measuredWidth, view.measuredHeight)
+                val status = view.findViewById<TextView>(R.id.widget_status)
+                val day = view.findViewById<TextView>(R.id.widget_day)
+                val ellipsisCount = (0 until status.layout.lineCount).sumOf { status.layout.getEllipsisCount(it) }
+                val statusTop = Rect().also { view.offsetDescendantRectToMyCoords(status, it) }.top
+                val dayBottom = Rect(0, day.height, 0, day.height).also { view.offsetDescendantRectToMyCoords(day, it) }.top
+                if (ellipsisCount == 0 && statusTop >= dayBottom) null else "${directory.name}: ${status.text} 切れた文字数=$ellipsisCount 文言の上端=$statusTop 日付の下端=$dayBottom"
+            },
+        )
     }
 }

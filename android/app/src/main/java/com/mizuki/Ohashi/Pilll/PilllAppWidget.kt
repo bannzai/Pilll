@@ -95,8 +95,9 @@ class PilllAppWidget : HomeWidgetProvider() {
         views.setTextViewText(R.id.widget_day, now.dayOfMonth.toString())
         views.setViewVisibility(R.id.widget_check_on, View.INVISIBLE)
         views.setViewVisibility(R.id.widget_status, View.GONE)
-        // ランチャーは前回の更新で隠した View を使い回すため、ピルシートを作った後に番号が出るように戻す
+        // ランチャーは前回の更新で変えた View を使い回すため、ピルシートが無い時の表示を戻す
         views.setViewVisibility(R.id.widget_todayPillNumber, View.VISIBLE)
+        views.setInt(R.id.widget_status, "setMaxLines", 2)
 
         var pillSheetValueLastUpdateDateEpochMilliSecond = sharedPreferences.getLong(Const.pillSheetValueLastUpdateDateTime, -1)
         Log.d("[DEBUG]", "pillSheetValueLastUpdateDateEpochMilliSecond: $pillSheetValueLastUpdateDateEpochMilliSecond")
@@ -110,8 +111,9 @@ class PilllAppWidget : HomeWidgetProvider() {
             }
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
             if (todayPillNumberBase == 0) {
-                // ピルシートが無い時は番号の代わりに文言を出す。番号の欄は1行で長い訳が切れるため、2行まで折り返す欄に出す
+                // ピルシートが無い時は番号の代わりに文言を出す。番号の欄は1行で長い訳が切れるため、折り返す欄に出す
                 views.setViewVisibility(R.id.widget_todayPillNumber, View.GONE)
+                views.setInt(R.id.widget_status, "setMaxLines", 3)
                 views.setTextViewText(
                     R.id.widget_status,
                     sharedPreferences.getString(Const.widgetPillSheetNotFoundLabel, null) ?: context.getString(R.string.widget_pill_sheet_not_found_label)
