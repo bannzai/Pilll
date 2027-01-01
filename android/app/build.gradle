@@ -132,6 +132,18 @@ android {
     buildFeatures {
         viewBinding true
     }
+    testOptions {
+        unitTests {
+            // ウィジェットのレイアウトと文字列を Robolectric から読むため
+            includeAndroidResources = true
+            all {
+                testLogging {
+                    events 'passed', 'skipped', 'failed'
+                    exceptionFormat = 'full'
+                }
+            }
+        }
+    }
 }
 
 flutter {
@@ -147,6 +159,8 @@ dependencies {
     // > There have been reports that enabling desugaring may result in a Flutter apps crashing on Android 12L and above. This would be an issue with Flutter itself, not the plugin. One possible fix is adding the WindowManager library as a dependency:
     implementation 'androidx.window:window:1.0.0'
     implementation 'androidx.window:window-java:1.0.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
 }
 
 task copySources(type: Copy) {

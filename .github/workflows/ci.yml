@@ -73,6 +73,10 @@ jobs:
         flutter-version-file: .github/flutter-version.yaml
     - run: flutter pub get
     - run: flutter build apk --debug --target lib/main.dev.dart --dart-define-from-file=environment/dev.json
+    # flutter コマンドは android/app/src/test を実行しないため Gradle を直接呼ぶ。dart-defines は flutter build と同じ形 (KEY=VALUE の base64 をカンマで区切る) で渡す。渡さないと build.gradle が本番の applicationId を使い、開発用の google-services.json と合わない
+    - name: Run Android unit tests
+      working-directory: android
+      run: ./gradlew :app:testDebugUnitTest -Ptarget=lib/main.dev.dart "-Pdart-defines=$(jq -r 'to_entries | map("\(.key)=\(.value)" | @base64) | join(",")' ../environment/dev.json)"
   test:
     runs-on: ubuntu-latest
     if: ${{ !contains(github.event.pull_request.title, '[Skip CI]') }}

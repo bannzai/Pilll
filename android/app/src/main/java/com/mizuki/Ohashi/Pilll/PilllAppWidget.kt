@@ -21,6 +21,16 @@ import java.lang.Integer.max
 import es.antonborri.home_widget.HomeWidgetProvider
 
 /**
+ * ウィジェットに出す今日 [today] のピルの番号を返す。
+ * アプリが [pillSheetValueLastUpdateDate] に渡した番号 [todayPillNumberBase] に、その日から経った日数を足す。端末の日付が戻された時は足さない。
+ * [pillSheetEndDisplayPillNumber] は利用者が決めた最後の番号で、決めていなければ 0。最後の番号を超えた後は、アプリが番号を渡し直すまで 1 を返す。
+ */
+internal fun todayPillNumber(todayPillNumberBase: Int, pillSheetValueLastUpdateDate: java.time.LocalDate, pillSheetEndDisplayPillNumber: Int, today: java.time.LocalDate): Int {
+    val todayPillNumber = todayPillNumberBase + max(0, today.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth)
+    return if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber
+}
+
+/**
  * Implementation of App Widget functionality.
  */
 class PilllAppWidget : HomeWidgetProvider() {
@@ -97,10 +107,6 @@ class PilllAppWidget : HomeWidgetProvider() {
             Log.d("[DEBUG]", "todayPillNumberBase: $todayPillNumberBase")
             views.setTextViewText(R.id.widget_todayPillNumber, displayTodayPillNumber(context = context, format = dayNumberFormat, todayPillNumber = 1))
             if (todayPillNumberBase != 0) {
-                val diff = now.dayOfMonth - pillSheetValueLastUpdateDate.dayOfMonth
-                val todayPillNumber = todayPillNumberBase + max(0, diff)
-                val pillSheetEndDisplayPillNumber = sharedPreferences.getInt(Const.pillSheetEndDisplayPillNumber, 0)
-                Log.d("[DEBUG]", "pillSheetEndDisplayPillNumber: $pillSheetEndDisplayPillNumber, todayPillNumber: $todayPillNumber")
                 views.setTextViewText(
                     R.id.widget_todayPillNumber,
                     displayTodayPillNumber(
@@ -110,7 +116,12 @@ class PilllAppWidget : HomeWidgetProvider() {
                         } else {
                             sharedPreferences.getString(Const.widgetPillNumberFormat, null) ?: context.getString(R.string.widget_pill_number_format)
                         },
-                        todayPillNumber = if (pillSheetEndDisplayPillNumber in 1 until todayPillNumber) 1 else todayPillNumber,
+                        todayPillNumber = todayPillNumber(
+                            todayPillNumberBase = todayPillNumberBase,
+                            pillSheetValueLastUpdateDate = java.time.LocalDate.parse(pillSheetValueLastUpdateDate.toString()),
+                            pillSheetEndDisplayPillNumber = sharedPreferences.getInt(Const.pillSheetEndDisplayPillNumber, 0),
+                            today = java.time.LocalDate.parse(now.toString()),
+                        ),
                     )
                 )
             }
