@@ -643,7 +643,6 @@ class RegisterReminderLocalNotification {
                     },
                   );
                 } catch (e, st) {
-                  // NOTE: エラーが発生しても他の通知とアラームのスケジュールを続ける
                   errorLogger.recordError(e, st);
                 }
               }
@@ -733,7 +732,6 @@ class RegisterReminderLocalNotification {
                     },
                   );
                 } catch (e, st) {
-                  // NOTE: エラーが発生しても他の通知とアラームのスケジュールを続ける
                   errorLogger.recordError(e, st);
                 }
               }
