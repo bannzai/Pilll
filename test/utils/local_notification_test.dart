@@ -1,5 +1,7 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -9,11 +11,15 @@ import 'package:pilll/entity/pill_sheet.codegen.dart';
 import 'package:pilll/entity/pill_sheet_group.codegen.dart';
 import 'package:pilll/entity/pill_sheet_type.dart';
 import 'package:pilll/entity/reminder_notification_customization.codegen.dart';
+import 'package:pilll/entity/schedule.codegen.dart';
+import 'package:pilll/entity/setting.codegen.dart';
 import 'package:pilll/features/localizations/l.dart';
 import 'package:pilll/l10n/app_localizations.dart';
 import 'package:pilll/utils/datetime/date_add.dart';
 import 'package:pilll/utils/datetime/day.dart';
+import 'package:pilll/utils/error_log.dart';
 import 'package:pilll/utils/local_notification.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 
 import '../helper/mock.mocks.dart';
 
@@ -582,6 +588,162 @@ void main() {
           "💊 1/11 (dom)",
         );
       });
+    });
+  });
+
+  group("「アラームとリマインダー」の許可の有無と通知の登録の方法", () {
+    /// 通知のプラグインのネイティブ側を差し替え、登録に成功した通知の (id, scheduleMode) が追加されていくリストを返す
+    /// Android で許可が無い時は、プラグインの Java の実装と同じく、時刻どおりに出す方法の登録を exact_alarms_not_permitted で失敗させる
+    List<({int id, String? scheduleMode})> mockNotificationPlugin({
+      required TargetPlatform targetPlatform,
+      required bool canScheduleExactNotifications,
+    }) {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      tz.initializeTimeZones();
+      todayRepository = TodayService();
+      L = lookupAppLocalizations(const Locale('ja'));
+
+      final originalErrorLogger = errorLogger;
+      errorLogger = MockErrorLogger();
+      addTearDown(() => errorLogger = originalErrorLogger);
+
+      debugDefaultTargetPlatformOverride = targetPlatform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      switch (targetPlatform) {
+        case TargetPlatform.iOS:
+          IOSFlutterLocalNotificationsPlugin.registerWith();
+        case _:
+          AndroidFlutterLocalNotificationsPlugin.registerWith();
+      }
+
+      final registeredNotifications = <({int id, String? scheduleMode})>[];
+      const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        switch (call.method) {
+          case 'canScheduleExactNotifications':
+            // iOS のネイティブ側にはこのメソッドが無い
+            if (targetPlatform == TargetPlatform.iOS) {
+              throw MissingPluginException();
+            }
+            return canScheduleExactNotifications;
+          case 'pendingNotificationRequests':
+            return <Map<String, Object?>>[];
+          case 'zonedSchedule':
+            final scheduleMode = call.arguments['platformSpecifics']['scheduleMode'] as String?;
+            if (!canScheduleExactNotifications && ['alarmClock', 'exact', 'exactAllowWhileIdle'].contains(scheduleMode)) {
+              throw PlatformException(code: 'exact_alarms_not_permitted');
+            }
+            registeredNotifications.add((id: call.arguments['id'] as int, scheduleMode: scheduleMode));
+            return null;
+        }
+        throw MissingPluginException(call.method);
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+      return registeredNotifications;
+    }
+
+    /// 昨日開始して今日まで服用済みの 28 錠のピルシート 1 枚。今日の分のリマインドは登録されないため、登録される件数が実行する時刻で変わらない
+    PillSheetGroup takenTodayPillSheetGroup() {
+      return PillSheetGroup(
+        pillSheetIDs: ["pill_sheet_id"],
+        pillSheets: [
+          PillSheet.v1(
+            id: "pill_sheet_id",
+            groupIndex: 0,
+            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+            beginDate: yesterday(),
+            lastTakenDate: today(),
+            createdAt: yesterday(),
+          ),
+        ],
+        createdAt: yesterday(),
+      );
+    }
+
+    // 日付の書式はロケールの日付データの初期化が要るため、通知の文言に日付を出さない設定にする
+    const setting = Setting(
+      pillNumberForFromMenstruation: 22,
+      durationMenstruation: 4,
+      reminderTimes: [ReminderTime(hour: 9, minute: 0)],
+      isOnReminder: true,
+      reminderNotificationCustomization: ReminderNotificationCustomization(isInVisibleReminderDate: true),
+      timezoneDatabaseName: null,
+    );
+
+    for (final (canScheduleExactNotifications, scheduleMode) in [(false, 'inexactAllowWhileIdle'), (true, 'alarmClock')]) {
+      group("Android で許可が${canScheduleExactNotifications ? "ある" : "無い"}場合", () {
+        for (final premiumOrTrial in [true, false]) {
+          test("${premiumOrTrial ? "有料・トライアル中" : "無料"}の服用のリマインドが明日からの9日分、$scheduleMode で登録される", () async {
+            final registeredNotifications = mockNotificationPlugin(
+              targetPlatform: TargetPlatform.android,
+              canScheduleExactNotifications: canScheduleExactNotifications,
+            );
+            final pillSheetGroup = takenTodayPillSheetGroup();
+
+            await RegisterReminderLocalNotification.run(
+              pillSheetGroup: pillSheetGroup,
+              activePillSheet: pillSheetGroup.activePillSheet!,
+              premiumOrTrial: premiumOrTrial,
+              setting: setting,
+            );
+
+            expect(
+              registeredNotifications.where((e) => e.id > reminderNotificationIdentifierOffset).map((e) => e.scheduleMode),
+              List.filled(9, scheduleMode),
+            );
+          });
+        }
+
+        test("新しいピルシートの通知が $scheduleMode で登録される", () async {
+          final registeredNotifications = mockNotificationPlugin(
+            targetPlatform: TargetPlatform.android,
+            canScheduleExactNotifications: canScheduleExactNotifications,
+          );
+
+          await NewPillSheetNotification().call(pillSheetGroup: takenTodayPillSheetGroup(), setting: setting);
+
+          expect(registeredNotifications, [(id: newPillSheetNotificationIdentifier, scheduleMode: scheduleMode)]);
+        });
+
+        test("カレンダーの予定の通知が $scheduleMode で登録される", () async {
+          final registeredNotifications = mockNotificationPlugin(
+            targetPlatform: TargetPlatform.android,
+            canScheduleExactNotifications: canScheduleExactNotifications,
+          );
+
+          await localNotificationService.scheduleCalendarScheduleNotification(
+            schedule: Schedule(
+              title: "通院",
+              date: tomorrow(),
+              localNotification: LocalNotification(
+                localNotificationID: scheduleNotificationIdentifierOffset,
+                remindDateTime: now().add(const Duration(days: 1)),
+              ),
+              createdDateTime: now(),
+            ),
+          );
+
+          expect(registeredNotifications, [(id: scheduleNotificationIdentifierOffset, scheduleMode: scheduleMode)]);
+        });
+      });
+    }
+
+    test("iOS では許可の確認をせずに服用のリマインドと新しいピルシートの通知が登録される", () async {
+      final registeredNotifications = mockNotificationPlugin(
+        targetPlatform: TargetPlatform.iOS,
+        canScheduleExactNotifications: false,
+      );
+      final pillSheetGroup = takenTodayPillSheetGroup();
+
+      await RegisterReminderLocalNotification.run(
+        pillSheetGroup: pillSheetGroup,
+        activePillSheet: pillSheetGroup.activePillSheet!,
+        premiumOrTrial: true,
+        setting: setting,
+      );
+
+      expect(registeredNotifications.where((e) => e.id > reminderNotificationIdentifierOffset), hasLength(9));
+      expect(registeredNotifications.where((e) => e.id == newPillSheetNotificationIdentifier), hasLength(1));
     });
   });
 }
