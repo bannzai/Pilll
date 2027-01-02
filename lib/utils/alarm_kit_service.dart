@@ -45,10 +45,6 @@ class AlarmKitService {
   /// iOS 26+でのみtrueを返します。Android端末では常にfalseです。
   /// 設定画面での表示制御やアラーム登録前の判定に使用します。
   static Future<bool> isAvailable() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
-      return false;
-    }
-
     try {
       final result = await _channel.invokeMethod<Map<dynamic, dynamic>>(
         'isAlarmKitAvailable',
@@ -139,10 +135,6 @@ class AlarmKitService {
     required String title,
     required DateTime reminderDateTime,
   }) async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
-      throw Exception('AlarmKit is only available on iOS 26+');
-    }
-
     try {
       final result = await _channel.invokeMethod<Map<dynamic, dynamic>>('scheduleAlarmKitReminder', {
         'localNotificationID': localNotificationID,
