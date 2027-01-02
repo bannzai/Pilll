@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:pilll/utils/analytics.dart';
@@ -28,13 +27,14 @@ enum AlarmKitAuthorizationStatus {
 }
 
 /// AlarmKitが利用可能かどうか。設定画面の「アラーム機能」の行の表示判定に使う。
-/// テストでは Platform.isIOS が false になり常に利用不可になるため、override できるよう Provider にしている。
+/// テストでは defaultTargetPlatform の既定値が Android で利用不可になるため、override できるよう Provider にしている。
 final isAlarmKitAvailableProvider = FutureProvider((ref) => AlarmKitService.isAvailable());
 
 /// AlarmKit機能へのアクセスを提供するサービスクラス
 ///
 /// iOS 26+でのみ利用可能なAlarmKitの機能をFlutterから使用するためのラッパーです。
 /// Method Channelを通してiOSネイティブのAlarmKitManagerと通信します。
+/// iOSかどうかは、テストで debugDefaultTargetPlatformOverride による iOS 扱いを効かせるため、dart:io の Platform.isIOS ではなく defaultTargetPlatform で判定する。
 class AlarmKitService {
   static const MethodChannel _channel = MethodChannel(
     'method.channel.MizukiOhashi.Pilll',
@@ -45,7 +45,7 @@ class AlarmKitService {
   /// iOS 26+でのみtrueを返します。Android端末では常にfalseです。
   /// 設定画面での表示制御やアラーム登録前の判定に使用します。
   static Future<bool> isAvailable() async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       return false;
     }
 
@@ -74,7 +74,7 @@ class AlarmKitService {
   ///
   /// Returns: 現在の認証状態
   static Future<AlarmKitAuthorizationStatus> getAuthorizationStatus() async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       return AlarmKitAuthorizationStatus.notAvailable;
     }
 
@@ -103,7 +103,7 @@ class AlarmKitService {
   ///
   /// Returns: 権限が許可された場合true、拒否された場合false
   static Future<bool> requestPermission() async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       return false;
     }
 
@@ -139,7 +139,7 @@ class AlarmKitService {
     required String title,
     required DateTime reminderDateTime,
   }) async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       throw Exception('AlarmKit is only available on iOS 26+');
     }
 
@@ -183,7 +183,7 @@ class AlarmKitService {
   ///
   /// Throws: アラーム解除に失敗した場合Exception
   static Future<void> cancelAllMedicationReminders() async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       return; // Android端末では何もしない
     }
 
@@ -213,7 +213,7 @@ class AlarmKitService {
   ///
   /// Throws: アラーム停止に失敗した場合Exception
   static Future<void> stopAllAlarms() async {
-    if (!Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.iOS) {
       return; // Android端末では何もしない
     }
 
