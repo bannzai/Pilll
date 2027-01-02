@@ -591,6 +591,64 @@ void main() {
     });
   });
 
+  /// 昨日開始して今日まで服用済みの 28 錠のピルシート 1 枚。今日の分のリマインドは登録されないため、登録される件数が実行する時刻で変わらない
+  PillSheetGroup takenTodayPillSheetGroup() {
+    return PillSheetGroup(
+      pillSheetIDs: ["pill_sheet_id"],
+      pillSheets: [
+        PillSheet.v1(
+          id: "pill_sheet_id",
+          groupIndex: 0,
+          typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
+          beginDate: yesterday(),
+          lastTakenDate: today(),
+          createdAt: yesterday(),
+        ),
+      ],
+      createdAt: yesterday(),
+    );
+  }
+
+  // 日付の書式はロケールの日付データの初期化が要るため、通知の文言に日付を出さない設定にする
+  const setting = Setting(
+    pillNumberForFromMenstruation: 22,
+    durationMenstruation: 4,
+    reminderTimes: [ReminderTime(hour: 9, minute: 0)],
+    isOnReminder: true,
+    reminderNotificationCustomization: ReminderNotificationCustomization(isInVisibleReminderDate: true),
+    timezoneDatabaseName: null,
+  );
+
+  /// 服用のリマインドの登録に使う日時・文言・例外の記録先・通知のプラグインのネイティブ側を差し替え、差し替えた例外の記録先を返す
+  MockErrorLogger mockNotificationEnvironment({
+    required TargetPlatform targetPlatform,
+    required Future<Object?> Function(MethodCall call) notificationHandler,
+  }) {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    tz.initializeTimeZones();
+    todayRepository = TodayService();
+    L = lookupAppLocalizations(const Locale('ja'));
+
+    final originalErrorLogger = errorLogger;
+    final mockErrorLogger = MockErrorLogger();
+    errorLogger = mockErrorLogger;
+    addTearDown(() => errorLogger = originalErrorLogger);
+
+    debugDefaultTargetPlatformOverride = targetPlatform;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    switch (targetPlatform) {
+      case TargetPlatform.iOS:
+        IOSFlutterLocalNotificationsPlugin.registerWith();
+      case _:
+        AndroidFlutterLocalNotificationsPlugin.registerWith();
+    }
+
+    const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, notificationHandler);
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    return mockErrorLogger;
+  }
+
   group("「アラームとリマインダー」の許可の有無と通知の登録の方法", () {
     /// 通知のプラグインのネイティブ側を差し替え、登録に成功した通知の (id, scheduleMode) が追加されていくリストを返す
     /// Android で許可が無い時は、プラグインの Java の実装と同じく、時刻どおりに出す方法の登録を exact_alarms_not_permitted で失敗させる
@@ -598,77 +656,32 @@ void main() {
       required TargetPlatform targetPlatform,
       required bool canScheduleExactNotifications,
     }) {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      tz.initializeTimeZones();
-      todayRepository = TodayService();
-      L = lookupAppLocalizations(const Locale('ja'));
-
-      final originalErrorLogger = errorLogger;
-      errorLogger = MockErrorLogger();
-      addTearDown(() => errorLogger = originalErrorLogger);
-
-      debugDefaultTargetPlatformOverride = targetPlatform;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      switch (targetPlatform) {
-        case TargetPlatform.iOS:
-          IOSFlutterLocalNotificationsPlugin.registerWith();
-        case _:
-          AndroidFlutterLocalNotificationsPlugin.registerWith();
-      }
-
       final registeredNotifications = <({int id, String? scheduleMode})>[];
-      const channel = MethodChannel('dexterous.com/flutter/local_notifications');
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-        switch (call.method) {
-          case 'canScheduleExactNotifications':
-            // iOS のネイティブ側にはこのメソッドが無い
-            if (targetPlatform == TargetPlatform.iOS) {
-              throw MissingPluginException();
-            }
-            return canScheduleExactNotifications;
-          case 'pendingNotificationRequests':
-            return <Map<String, Object?>>[];
-          case 'zonedSchedule':
-            final scheduleMode = call.arguments['platformSpecifics']['scheduleMode'] as String?;
-            if (!canScheduleExactNotifications && ['alarmClock', 'exact', 'exactAllowWhileIdle'].contains(scheduleMode)) {
-              throw PlatformException(code: 'exact_alarms_not_permitted');
-            }
-            registeredNotifications.add((id: call.arguments['id'] as int, scheduleMode: scheduleMode));
-            return null;
-        }
-        throw MissingPluginException(call.method);
-      });
-      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+      mockNotificationEnvironment(
+        targetPlatform: targetPlatform,
+        notificationHandler: (call) async {
+          switch (call.method) {
+            case 'canScheduleExactNotifications':
+              // iOS のネイティブ側にはこのメソッドが無い
+              if (targetPlatform == TargetPlatform.iOS) {
+                throw MissingPluginException();
+              }
+              return canScheduleExactNotifications;
+            case 'pendingNotificationRequests':
+              return <Map<String, Object?>>[];
+            case 'zonedSchedule':
+              final scheduleMode = call.arguments['platformSpecifics']['scheduleMode'] as String?;
+              if (!canScheduleExactNotifications && ['alarmClock', 'exact', 'exactAllowWhileIdle'].contains(scheduleMode)) {
+                throw PlatformException(code: 'exact_alarms_not_permitted');
+              }
+              registeredNotifications.add((id: call.arguments['id'] as int, scheduleMode: scheduleMode));
+              return null;
+          }
+          throw MissingPluginException(call.method);
+        },
+      );
       return registeredNotifications;
     }
-
-    /// 昨日開始して今日まで服用済みの 28 錠のピルシート 1 枚。今日の分のリマインドは登録されないため、登録される件数が実行する時刻で変わらない
-    PillSheetGroup takenTodayPillSheetGroup() {
-      return PillSheetGroup(
-        pillSheetIDs: ["pill_sheet_id"],
-        pillSheets: [
-          PillSheet.v1(
-            id: "pill_sheet_id",
-            groupIndex: 0,
-            typeInfo: PillSheetType.pillsheet_28_0.typeInfo,
-            beginDate: yesterday(),
-            lastTakenDate: today(),
-            createdAt: yesterday(),
-          ),
-        ],
-        createdAt: yesterday(),
-      );
-    }
-
-    // 日付の書式はロケールの日付データの初期化が要るため、通知の文言に日付を出さない設定にする
-    const setting = Setting(
-      pillNumberForFromMenstruation: 22,
-      durationMenstruation: 4,
-      reminderTimes: [ReminderTime(hour: 9, minute: 0)],
-      isOnReminder: true,
-      reminderNotificationCustomization: ReminderNotificationCustomization(isInVisibleReminderDate: true),
-      timezoneDatabaseName: null,
-    );
 
     for (final (canScheduleExactNotifications, scheduleMode) in [(false, 'inexactAllowWhileIdle'), (true, 'alarmClock')]) {
       group("Android で許可が${canScheduleExactNotifications ? "ある" : "無い"}場合", () {
@@ -745,5 +758,122 @@ void main() {
       expect(registeredNotifications.where((e) => e.id > reminderNotificationIdentifierOffset), hasLength(9));
       expect(registeredNotifications.where((e) => e.id == newPillSheetNotificationIdentifier), hasLength(1));
     });
+  });
+
+  group("iOS でアラーム機能を使う場合の、服用のリマインドの通知とアラームの登録", () {
+    /// 服用のリマインドの通知とアラームの登録に使うネイティブ側を iOS 26 以降として差し替え、登録を試みた通知とアラームの ID が追加されていくリストと、例外の記録先を返す
+    /// 通知は、許可が無い iOS でプラグインが返すのと同じ例外で失敗させる。アラームは、AppDelegate.swift が返すのと同じ failure の結果で失敗させる
+    ({List<int> notificationIDs, List<int> alarmIDs, MockErrorLogger errorLogger}) mockNotificationAndAlarm({
+      required bool isNotificationAuthorized,
+      required bool isAlarmAuthorized,
+    }) {
+      final notificationIDs = <int>[];
+      final mockErrorLogger = mockNotificationEnvironment(
+        targetPlatform: TargetPlatform.iOS,
+        notificationHandler: (call) async {
+          switch (call.method) {
+            case 'pendingNotificationRequests':
+              return <Map<String, Object?>>[];
+            case 'zonedSchedule':
+              // 新しいピルシートの通知は対象外。例外の件数に混ざらないように成功させる
+              if (call.arguments['id'] == newPillSheetNotificationIdentifier) {
+                return null;
+              }
+              notificationIDs.add(call.arguments['id'] as int);
+              if (!isNotificationAuthorized) {
+                throw PlatformException(code: 'Error 2003', message: 'Source is not authorized');
+              }
+              return null;
+          }
+          throw MissingPluginException(call.method);
+        },
+      );
+
+      final alarmIDs = <int>[];
+      const alarmChannel = MethodChannel('method.channel.MizukiOhashi.Pilll');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(alarmChannel, (call) async {
+        switch (call.method) {
+          case 'isAlarmKitAvailable':
+            return {'result': 'success', 'isAlarmKitAvailable': true};
+          case 'scheduleAlarmKitReminder':
+            alarmIDs.add(int.parse(call.arguments['localNotificationID'] as String));
+            return isAlarmAuthorized ? {'result': 'success'} : {'result': 'failure', 'message': 'not authorized'};
+        }
+        throw MissingPluginException(call.method);
+      });
+      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(alarmChannel, null));
+      return (notificationIDs: notificationIDs, alarmIDs: alarmIDs, errorLogger: mockErrorLogger);
+    }
+
+    // 1枚目のシートの 9:00 の、明日(3番)から9日後(11番)までのリマインドの ID
+    final reminderIDs = [for (var pillNumber = 3; pillNumber <= 11; pillNumber++) reminderNotificationIdentifierOffset + 9 * 100000 + pillNumber];
+
+    for (final premiumOrTrial in [true, false]) {
+      group(premiumOrTrial ? "有料・トライアル中" : "無料", () {
+        test("通知の登録が失敗しても、明日からの9日分のアラームが登録され、通知の失敗が例外として記録される", () async {
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
+          final pillSheetGroup = takenTodayPillSheetGroup();
+
+          await RegisterReminderLocalNotification.run(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.activePillSheet!,
+            premiumOrTrial: premiumOrTrial,
+            setting: setting.copyWith(useAlarmKit: true),
+          );
+
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(argThat(isA<PlatformException>()), any)).called(9);
+          verifyNoMoreInteractions(attempted.errorLogger);
+        });
+
+        test("アラームの登録が失敗しても、明日からの9日分の通知が登録され、アラームもほかの日の登録が続く", () async {
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: true, isAlarmAuthorized: false);
+          final pillSheetGroup = takenTodayPillSheetGroup();
+
+          await RegisterReminderLocalNotification.run(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.activePillSheet!,
+            premiumOrTrial: premiumOrTrial,
+            setting: setting.copyWith(useAlarmKit: true),
+          );
+
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(any, any)).called(9);
+        });
+
+        test("通知とアラームの両方の登録が失敗しても、どちらもほかの日の登録が続き、両方の失敗が例外として記録される", () async {
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: false);
+          final pillSheetGroup = takenTodayPillSheetGroup();
+
+          await RegisterReminderLocalNotification.run(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.activePillSheet!,
+            premiumOrTrial: premiumOrTrial,
+            setting: setting.copyWith(useAlarmKit: true),
+          );
+
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(any, any)).called(18);
+        });
+
+        test("アラーム機能がオフの時は、通知の登録が失敗してもアラームは登録されない", () async {
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
+          final pillSheetGroup = takenTodayPillSheetGroup();
+
+          await RegisterReminderLocalNotification.run(
+            pillSheetGroup: pillSheetGroup,
+            activePillSheet: pillSheetGroup.activePillSheet!,
+            premiumOrTrial: premiumOrTrial,
+            setting: setting.copyWith(useAlarmKit: false),
+          );
+
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, isEmpty);
+        });
+      });
+    }
   });
 }

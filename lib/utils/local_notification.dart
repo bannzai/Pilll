@@ -609,10 +609,24 @@ class RegisterReminderLocalNotification {
                     'reminderTimeMinute': reminderTime.minute,
                   },
                 );
+              } catch (e, st) {
+                // NOTE: エラーが発生しても他の通知のスケジュールを続ける
+                errorLogger.recordError(e, st);
+                analytics.debug(
+                  name: 'rrrn_e_premium',
+                  parameters: {
+                    'dayOffset': dayOffset,
+                    'notificationID': notificationID,
+                    'reminderTimeHour': reminderTime.hour,
+                    'reminderTimeMinute': reminderTime.minute,
+                  },
+                );
+              }
 
-                // useAlarmKit の場合は AlarmKit も追加で実行
-                // AlarmKitでエラーが発生しても無視したいので、スケジュール登録の後に実行する
-                if (useAlarmKit) {
+              // useAlarmKit の場合は AlarmKit も追加で実行
+              // 通知とアラームは iOS の別々の許可で動くため、片方の登録が失敗してももう片方は登録する
+              if (useAlarmKit) {
+                try {
                   await AlarmKitService.scheduleMedicationReminder(
                     localNotificationID: notificationID.toString(),
                     title: title,
@@ -628,19 +642,9 @@ class RegisterReminderLocalNotification {
                       'reminderTimeMinute': reminderTime.minute,
                     },
                   );
+                } catch (e, st) {
+                  errorLogger.recordError(e, st);
                 }
-              } catch (e, st) {
-                // NOTE: エラーが発生しても他の通知のスケジュールを続ける
-                errorLogger.recordError(e, st);
-                analytics.debug(
-                  name: 'rrrn_e_premium',
-                  parameters: {
-                    'dayOffset': dayOffset,
-                    'notificationID': notificationID,
-                    'reminderTimeHour': reminderTime.hour,
-                    'reminderTimeMinute': reminderTime.minute,
-                  },
-                );
               }
             }),
           );
@@ -693,10 +697,25 @@ class RegisterReminderLocalNotification {
                     'reminderTimeMinute': reminderTime.minute,
                   },
                 );
+              } catch (e, st) {
+                // NOTE: エラーが発生しても他の通知のスケジュールを続ける
+                errorLogger.recordError(e, st);
 
-                // useAlarmKit の場合は AlarmKit も追加で実行
-                // AlarmKitでエラーが発生しても無視したいので、スケジュール登録の後に実行する
-                if (useAlarmKit) {
+                analytics.debug(
+                  name: 'rrrn_e_non_premium',
+                  parameters: {
+                    'dayOffset': dayOffset,
+                    'notificationID': notificationID,
+                    'reminderTimeHour': reminderTime.hour,
+                    'reminderTimeMinute': reminderTime.minute,
+                  },
+                );
+              }
+
+              // useAlarmKit の場合は AlarmKit も追加で実行
+              // 通知とアラームは iOS の別々の許可で動くため、片方の登録が失敗してももう片方は登録する
+              if (useAlarmKit) {
+                try {
                   await AlarmKitService.scheduleMedicationReminder(
                     localNotificationID: notificationID.toString(),
                     title: title,
@@ -712,20 +731,9 @@ class RegisterReminderLocalNotification {
                       'reminderTimeMinute': reminderTime.minute,
                     },
                   );
+                } catch (e, st) {
+                  errorLogger.recordError(e, st);
                 }
-              } catch (e, st) {
-                // NOTE: エラーが発生しても他の通知のスケジュールを続ける
-                errorLogger.recordError(e, st);
-
-                analytics.debug(
-                  name: 'rrrn_e_non_premium',
-                  parameters: {
-                    'dayOffset': dayOffset,
-                    'notificationID': notificationID,
-                    'reminderTimeHour': reminderTime.hour,
-                    'reminderTimeMinute': reminderTime.minute,
-                  },
-                );
               }
             }),
           );
