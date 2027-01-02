@@ -619,6 +619,36 @@ void main() {
     timezoneDatabaseName: null,
   );
 
+  /// 服用のリマインドの登録に使う日時・文言・例外の記録先・通知のプラグインのネイティブ側を差し替え、差し替えた例外の記録先を返す
+  MockErrorLogger mockNotificationEnvironment({
+    required TargetPlatform targetPlatform,
+    required Future<Object?> Function(MethodCall call) notificationHandler,
+  }) {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    tz.initializeTimeZones();
+    todayRepository = TodayService();
+    L = lookupAppLocalizations(const Locale('ja'));
+
+    final originalErrorLogger = errorLogger;
+    final mockErrorLogger = MockErrorLogger();
+    errorLogger = mockErrorLogger;
+    addTearDown(() => errorLogger = originalErrorLogger);
+
+    debugDefaultTargetPlatformOverride = targetPlatform;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    switch (targetPlatform) {
+      case TargetPlatform.iOS:
+        IOSFlutterLocalNotificationsPlugin.registerWith();
+      case _:
+        AndroidFlutterLocalNotificationsPlugin.registerWith();
+    }
+
+    const channel = MethodChannel('dexterous.com/flutter/local_notifications');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, notificationHandler);
+    addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    return mockErrorLogger;
+  }
+
   group("「アラームとリマインダー」の許可の有無と通知の登録の方法", () {
     /// 通知のプラグインのネイティブ側を差し替え、登録に成功した通知の (id, scheduleMode) が追加されていくリストを返す
     /// Android で許可が無い時は、プラグインの Java の実装と同じく、時刻どおりに出す方法の登録を exact_alarms_not_permitted で失敗させる
@@ -626,47 +656,30 @@ void main() {
       required TargetPlatform targetPlatform,
       required bool canScheduleExactNotifications,
     }) {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      tz.initializeTimeZones();
-      todayRepository = TodayService();
-      L = lookupAppLocalizations(const Locale('ja'));
-
-      final originalErrorLogger = errorLogger;
-      errorLogger = MockErrorLogger();
-      addTearDown(() => errorLogger = originalErrorLogger);
-
-      debugDefaultTargetPlatformOverride = targetPlatform;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      switch (targetPlatform) {
-        case TargetPlatform.iOS:
-          IOSFlutterLocalNotificationsPlugin.registerWith();
-        case _:
-          AndroidFlutterLocalNotificationsPlugin.registerWith();
-      }
-
       final registeredNotifications = <({int id, String? scheduleMode})>[];
-      const channel = MethodChannel('dexterous.com/flutter/local_notifications');
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
-        switch (call.method) {
-          case 'canScheduleExactNotifications':
-            // iOS のネイティブ側にはこのメソッドが無い
-            if (targetPlatform == TargetPlatform.iOS) {
-              throw MissingPluginException();
-            }
-            return canScheduleExactNotifications;
-          case 'pendingNotificationRequests':
-            return <Map<String, Object?>>[];
-          case 'zonedSchedule':
-            final scheduleMode = call.arguments['platformSpecifics']['scheduleMode'] as String?;
-            if (!canScheduleExactNotifications && ['alarmClock', 'exact', 'exactAllowWhileIdle'].contains(scheduleMode)) {
-              throw PlatformException(code: 'exact_alarms_not_permitted');
-            }
-            registeredNotifications.add((id: call.arguments['id'] as int, scheduleMode: scheduleMode));
-            return null;
-        }
-        throw MissingPluginException(call.method);
-      });
-      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+      mockNotificationEnvironment(
+        targetPlatform: targetPlatform,
+        notificationHandler: (call) async {
+          switch (call.method) {
+            case 'canScheduleExactNotifications':
+              // iOS のネイティブ側にはこのメソッドが無い
+              if (targetPlatform == TargetPlatform.iOS) {
+                throw MissingPluginException();
+              }
+              return canScheduleExactNotifications;
+            case 'pendingNotificationRequests':
+              return <Map<String, Object?>>[];
+            case 'zonedSchedule':
+              final scheduleMode = call.arguments['platformSpecifics']['scheduleMode'] as String?;
+              if (!canScheduleExactNotifications && ['alarmClock', 'exact', 'exactAllowWhileIdle'].contains(scheduleMode)) {
+                throw PlatformException(code: 'exact_alarms_not_permitted');
+              }
+              registeredNotifications.add((id: call.arguments['id'] as int, scheduleMode: scheduleMode));
+              return null;
+          }
+          throw MissingPluginException(call.method);
+        },
+      );
       return registeredNotifications;
     }
 
@@ -754,40 +767,27 @@ void main() {
       required bool isNotificationAuthorized,
       required bool isAlarmAuthorized,
     }) {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      tz.initializeTimeZones();
-      todayRepository = TodayService();
-      L = lookupAppLocalizations(const Locale('ja'));
-
-      final originalErrorLogger = errorLogger;
-      final mockErrorLogger = MockErrorLogger();
-      errorLogger = mockErrorLogger;
-      addTearDown(() => errorLogger = originalErrorLogger);
-
-      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      IOSFlutterLocalNotificationsPlugin.registerWith();
-
       final notificationIDs = <int>[];
-      const notificationChannel = MethodChannel('dexterous.com/flutter/local_notifications');
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(notificationChannel, (call) async {
-        switch (call.method) {
-          case 'pendingNotificationRequests':
-            return <Map<String, Object?>>[];
-          case 'zonedSchedule':
-            // 新しいピルシートの通知は対象外。例外の件数に混ざらないように成功させる
-            if (call.arguments['id'] == newPillSheetNotificationIdentifier) {
+      final mockErrorLogger = mockNotificationEnvironment(
+        targetPlatform: TargetPlatform.iOS,
+        notificationHandler: (call) async {
+          switch (call.method) {
+            case 'pendingNotificationRequests':
+              return <Map<String, Object?>>[];
+            case 'zonedSchedule':
+              // 新しいピルシートの通知は対象外。例外の件数に混ざらないように成功させる
+              if (call.arguments['id'] == newPillSheetNotificationIdentifier) {
+                return null;
+              }
+              notificationIDs.add(call.arguments['id'] as int);
+              if (!isNotificationAuthorized) {
+                throw PlatformException(code: 'Error 2003', message: 'Source is not authorized');
+              }
               return null;
-            }
-            notificationIDs.add(call.arguments['id'] as int);
-            if (!isNotificationAuthorized) {
-              throw PlatformException(code: 'Error 2003', message: 'Source is not authorized');
-            }
-            return null;
-        }
-        throw MissingPluginException(call.method);
-      });
-      addTearDown(() => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(notificationChannel, null));
+          }
+          throw MissingPluginException(call.method);
+        },
+      );
 
       final alarmIDs = <int>[];
       const alarmChannel = MethodChannel('method.channel.MizukiOhashi.Pilll');
@@ -806,7 +806,7 @@ void main() {
     }
 
     // 1枚目のシートの 9:00 の、明日(3番)から9日後(11番)までのリマインドの ID
-    final reminderIDs = [for (var pillNumber = 3; pillNumber <= 11; pillNumber++) 1000900000 + pillNumber];
+    final reminderIDs = [for (var pillNumber = 3; pillNumber <= 11; pillNumber++) reminderNotificationIdentifierOffset + 9 * 100000 + pillNumber];
 
     for (final premiumOrTrial in [true, false]) {
       group(premiumOrTrial ? "有料・トライアル中" : "無料", () {
