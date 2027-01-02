@@ -74,7 +74,7 @@ class AlarmKitService {
   ///
   /// Returns: 現在の認証状態
   static Future<AlarmKitAuthorizationStatus> getAuthorizationStatus() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       return AlarmKitAuthorizationStatus.notAvailable;
     }
 
@@ -103,7 +103,7 @@ class AlarmKitService {
   ///
   /// Returns: 権限が許可された場合true、拒否された場合false
   static Future<bool> requestPermission() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       return false;
     }
 
@@ -183,7 +183,7 @@ class AlarmKitService {
   ///
   /// Throws: アラーム解除に失敗した場合Exception
   static Future<void> cancelAllMedicationReminders() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       return; // Android端末では何もしない
     }
 
@@ -213,7 +213,7 @@ class AlarmKitService {
   ///
   /// Throws: アラーム停止に失敗した場合Exception
   static Future<void> stopAllAlarms() async {
-    if (defaultTargetPlatform != TargetPlatform.iOS) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
       return; // Android端末では何もしない
     }
 
