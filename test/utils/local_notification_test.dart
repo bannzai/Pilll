@@ -811,7 +811,7 @@ void main() {
     for (final premiumOrTrial in [true, false]) {
       group(premiumOrTrial ? "有料・トライアル中" : "無料", () {
         test("通知の登録が失敗しても、明日からの9日分のアラームが登録され、通知の失敗が例外として記録される", () async {
-          final registered = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
           final pillSheetGroup = takenTodayPillSheetGroup();
 
           await RegisterReminderLocalNotification.run(
@@ -821,14 +821,14 @@ void main() {
             setting: setting.copyWith(useAlarmKit: true),
           );
 
-          expect(registered.alarmIDs, unorderedEquals(reminderIDs));
-          expect(registered.notificationIDs, unorderedEquals(reminderIDs));
-          verify(registered.errorLogger.recordError(argThat(isA<PlatformException>()), any)).called(9);
-          verifyNoMoreInteractions(registered.errorLogger);
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(argThat(isA<PlatformException>()), any)).called(9);
+          verifyNoMoreInteractions(attempted.errorLogger);
         });
 
         test("アラームの登録が失敗しても、明日からの9日分の通知が登録され、アラームもほかの日の登録が続く", () async {
-          final registered = mockNotificationAndAlarm(isNotificationAuthorized: true, isAlarmAuthorized: false);
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: true, isAlarmAuthorized: false);
           final pillSheetGroup = takenTodayPillSheetGroup();
 
           await RegisterReminderLocalNotification.run(
@@ -838,13 +838,13 @@ void main() {
             setting: setting.copyWith(useAlarmKit: true),
           );
 
-          expect(registered.notificationIDs, unorderedEquals(reminderIDs));
-          expect(registered.alarmIDs, unorderedEquals(reminderIDs));
-          verify(registered.errorLogger.recordError(any, any)).called(9);
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(any, any)).called(9);
         });
 
         test("通知とアラームの両方の登録が失敗しても、どちらもほかの日の登録が続き、両方の失敗が例外として記録される", () async {
-          final registered = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: false);
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: false);
           final pillSheetGroup = takenTodayPillSheetGroup();
 
           await RegisterReminderLocalNotification.run(
@@ -854,13 +854,13 @@ void main() {
             setting: setting.copyWith(useAlarmKit: true),
           );
 
-          expect(registered.notificationIDs, unorderedEquals(reminderIDs));
-          expect(registered.alarmIDs, unorderedEquals(reminderIDs));
-          verify(registered.errorLogger.recordError(any, any)).called(18);
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, unorderedEquals(reminderIDs));
+          verify(attempted.errorLogger.recordError(any, any)).called(18);
         });
 
         test("アラーム機能がオフの時は、通知の登録が失敗してもアラームは登録されない", () async {
-          final registered = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
+          final attempted = mockNotificationAndAlarm(isNotificationAuthorized: false, isAlarmAuthorized: true);
           final pillSheetGroup = takenTodayPillSheetGroup();
 
           await RegisterReminderLocalNotification.run(
@@ -870,8 +870,8 @@ void main() {
             setting: setting.copyWith(useAlarmKit: false),
           );
 
-          expect(registered.notificationIDs, unorderedEquals(reminderIDs));
-          expect(registered.alarmIDs, isEmpty);
+          expect(attempted.notificationIDs, unorderedEquals(reminderIDs));
+          expect(attempted.alarmIDs, isEmpty);
         });
       });
     }

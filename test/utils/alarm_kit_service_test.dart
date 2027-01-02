@@ -20,6 +20,57 @@ void main() {
     return calledMethods;
   }
 
+  group("#isAvailable", () {
+    for (final isAlarmKitAvailable in [true, false]) {
+      test("iOS でネイティブ側が${isAlarmKitAvailable ? "利用可" : "利用不可"}を返す時は、$isAlarmKitAvailable を返す", () async {
+        final calledMethods = mockAlarmKit(
+          platform: TargetPlatform.iOS,
+          response: {'result': 'success', 'isAlarmKitAvailable': isAlarmKitAvailable},
+        );
+
+        expect(await AlarmKitService.isAvailable(), isAlarmKitAvailable);
+        expect(calledMethods, ['isAlarmKitAvailable']);
+      });
+    }
+
+    test("Android の時は、ネイティブ側を呼ばずに false を返す", () async {
+      final calledMethods = mockAlarmKit(
+        platform: TargetPlatform.android,
+        response: {'result': 'success', 'isAlarmKitAvailable': true},
+      );
+
+      expect(await AlarmKitService.isAvailable(), false);
+      expect(calledMethods, isEmpty);
+    });
+  });
+
+  group("#scheduleMedicationReminder", () {
+    test("iOS の時は、ネイティブ側のアラームの登録を呼ぶ", () async {
+      final calledMethods = mockAlarmKit(platform: TargetPlatform.iOS, response: {'result': 'success'});
+
+      await AlarmKitService.scheduleMedicationReminder(
+        localNotificationID: '1000900003',
+        title: '服用の時間',
+        reminderDateTime: DateTime(2027, 1, 3, 9),
+      );
+      expect(calledMethods, ['scheduleAlarmKitReminder']);
+    });
+
+    test("Android の時は、ネイティブ側を呼ばずに例外を投げる", () async {
+      final calledMethods = mockAlarmKit(platform: TargetPlatform.android, response: {'result': 'success'});
+
+      await expectLater(
+        AlarmKitService.scheduleMedicationReminder(
+          localNotificationID: '1000900003',
+          title: '服用の時間',
+          reminderDateTime: DateTime(2027, 1, 3, 9),
+        ),
+        throwsException,
+      );
+      expect(calledMethods, isEmpty);
+    });
+  });
+
   group("#getAuthorizationStatus", () {
     test("iOS の時は、ネイティブ側の許可の状態を返す", () async {
       final calledMethods = mockAlarmKit(
